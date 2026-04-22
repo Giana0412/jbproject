@@ -11,12 +11,12 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 
-AGENT_MAIN_MAP = {
-    "tech": "tech_agent.main",
-    "issue": "issue_agent.main",
-    "market": "market_agent.main",
-    "macro": "macro_agent.main",
-    # "finance": "finance_agent.main",  # 나중에 추가
+AGENT_ENTRY_MAP = {
+    "tech": ("tech_agent.runner", "main"),
+    "issue": ("issue_agent.runner", "run_issue_agent"),
+    "market": ("market_agent.runner", "run_market_reports"),
+    "macro": ("macro_agent.cli", "main"),
+    # "finance": ("finance_agent.runner", "main"),  # 나중에 추가
 }
 
 
@@ -32,26 +32,32 @@ def print_usage():
     print("")
     print("예시:")
     print("  python main.py tech --company workspace/companies/nepes/company.yaml")
-    print("  python main.py issue --company 삼성전자 --save")
+    print("  python main.py issue")
     print("  python main.py market")
     print("  python main.py macro --task fred")
 
 
 def run_agent(agent_name: str, agent_argv: list[str]) -> int:
-    module_name = AGENT_MAIN_MAP.get(agent_name)
-    if not module_name:
+    entry = AGENT_ENTRY_MAP.get(agent_name)
+    if not entry:
         print(f"[오류] 지원하지 않는 agent입니다: {agent_name}")
         print("")
         print_usage()
         return 1
 
+    module_name, func_name = entry
     module = importlib.import_module(module_name)
+    func = getattr(module, func_name)
 
-    if not hasattr(module, "main"):
-        print(f"[오류] {module_name} 안에 main() 함수가 없습니다.")
-        return 1
+    # tech, macro는 argv를 받는 형태
+    if agent_name in {"tech", "macro"}:
+        result = func(agent_argv)
+    else:
+        # issue, market는 현재 예시 코드 기준 no-arg 실행
+        if agent_argv:
+            print(f"[경고] 현재 {agent_name} agent는 추가 인자를 아직 사용하지 않습니다: {' '.join(agent_argv)}")
+        result = func()
 
-    result = module.main(agent_argv)
     return 0 if result is None else result
 
 

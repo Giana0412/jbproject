@@ -1,55 +1,75 @@
 from __future__ import annotations
-import json
-import re
-8
-from typing import Any, Callable
-import pandas as pd
-from .state import IssueAgentState
-from .tools import fetch_news_for_company, filter_rss_for_company
-def clean_json(raw_text: str) -> dict[str, Any]:
-    """LLM 응답에서 코드펜스나 앞뒤 설명을 제거하고 JSON으로 변환합니다."""
-    text = raw_text.strip()
-    text = re.sub(r"^```json\s*", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"\s*```$", "", text)
-    start = text.find("{")
-    end = text.rfind("}")
-    if start != -1 and end != -1:
-        text = text[start : end + 1]
-    return json.loads(text)
-def make_prepare_node(
-    df_keywords: pd.DataFrame,
-    df_news: pd.DataFrame,
-) -> Callable[[IssueAgentState], IssueAgentState]:
-    def prepare_node(state: IssueAgentState) -> IssueAgentState:
-        company_name = state["company_name"]
-        keyword_rows = (
-            df_keywords[df_keywords["기업명"] == company_name].fillna("").to_dict("records")
-            if "기업명" in df_keywords.columns
-            else []
-        )
-        news_rows = (
-            df_news[df_news["기업명"] == company_name].fillna("").to_dict("records")
-            if "기업명" in df_news.columns
-            else []
-        )
-        rss_rows = filter_rss_for_company(company_name, state.get("rss_pool", []))
-        live_news = fetch_news_for_company(company_name)
-        return {
-            **state,
-            "keyword_data": keyword_rows,
-            "news_data": news_rows + live_news,
-            "rss_data": rss_rows,
-        }
-    return prepare_node
-def make_analyze_node(issue_chain) -> Callable[[IssueAgentState], IssueAgentState]:
-    def analyze_node(state: IssueAgentState) -> IssueAgentState:
-        raw_result = issue_chain.invoke(
-            {
-                "company_name": state["company_name"],
-                "keyword_data": state.get("keyword_data", []),
-                "news_data": state.get("news_data", []),
-                "rss_data": state.get("rss_data", []),
-            }
-        )
-        return {**state, "analysis": clean_json(raw_result)}
-    return analyze_node
+
+from .formatter import build_issue_markdown, build_issue_prompt
+from .llm import call_issue_llm
+
+
+def _build_company_context(related_rows: list[dict]) -> str:
+    if not related_rows:
+        return "관련 내부 키워드 정보가 없습니다."
+
+    lines = []
+    for row in related_rows[:15]:
+        keyword = row.get("키워드") or row.get("keyword") or ""
+        category = row.get("카테고리") or row.get("category") or ""
+        desc = row.get("설명") or row.get("description") or ""
+        line = f"- 키워드: {keyword}"
+        if category:
+            line += f" / 카테고리: {category}"
+        if desc:
+            line += f" / 설명: {desc}"
+        lines.append(line)
+
+    return "\n".join(lines)
+
+
+def _build_news_context(news_items: list[dict], rss_items: list[dict]) -> str:
+    merged = []
+
+    for item in news_items[:10]:
+        title = item.get("title", "")
+        summary = item.get("summary", "")
+        merged.append(f"- 뉴스: {title} | {summary}")
+
+    for item in rss_items[:10]:
+        title = item.get("title", "")
+        summary = item.get("summary", "")
+        merged.append(f"- RSS: {title} | {summary}")
+
+    if not merged:
+        return "최근 수집된 뉴스/RSS 정보가 없습니다."
+
+    return "\n".join(merged)
+
+
+def run_collect_node(state: dict) -> dict:
+    related_rows = state.get("related_rows", [])
+    news_items = state.get("news_items", [])
+    rss_items = state.get("rss_items", [])
+
+    state["company_context"] = _build_company_context(related_rows)
+    state["news_context"] = _build_news_context(news_items, rss_items)
+    return state
+
+
+def run_generate_node(state: dict) -> dict:
+    company_name = state.get("company_name", "알 수 없는 기업")
+    company_context = state.get("company_context", "")
+    news_context = state.get("news_context", "")
+    related_rows = state.get("related_rows", [])
+
+    prompt = build_issue_prompt(
+        company_name=company_name,
+        company_context=company_context,
+        news_context=news_context,
+    )
+    analysis_text = call_issue_llm(prompt)
+    markdown_report = build_issue_markdown(
+        company_name=company_name,
+        analysis_text=analysis_text,
+        related_rows=related_rows,
+    )
+
+    state["analysis_text"] = analysis_text
+    state["markdown_report"] = markdown_report
+    return state
