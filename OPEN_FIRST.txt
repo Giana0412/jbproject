@@ -1,0 +1,62 @@
+[AGENT_3 시작 전 반드시 읽기]
+
+1) Python 가상환경 준비
+- 권장: .venv 사용
+- 예:
+  python -m venv .venv
+  .venv\Scripts\activate
+
+2) 패키지 설치
+- requirements.txt 기준 설치
+  pip install -r requirements.txt
+
+3) .env 파일 생성
+프로젝트 루트에 아래처럼 작성
+
+OPENAI_API_KEY=nvapi-여기에키입력
+OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1
+OPENAI_MODEL=qwen/qwen3.5-122b-a10b
+
+DART_API_KEY=여기에키입력
+
+REQUEST_TIMEOUT=25
+MAX_CONTEXT_CHARS=12000
+
+4) 폴더 구조 확인
+반드시 아래 폴더가 있어야 함
+
+docs/
+scripts/
+src/tech_agent/
+workspace/companies/
+workspace/outputs/
+workspace/templates/
+
+5) 엑셀 템플릿 준비
+- 원본 틀 파일을 아래 경로에 둔다
+  workspace/templates/tech_template_base.xlsx
+- 같은 파일을 복사해서 아래 이름으로도 둔다
+  workspace/templates/tech_template.xlsx
+
+6) 회사별 company.yaml 준비
+예:
+workspace/companies/nepes/company.yaml
+workspace/companies/hanmi/company.yaml
+workspace/companies/duksan/company.yaml
+
+7) 한 기업 테스트
+run_one_company.bat nepes
+
+8) 전체 실행
+run_all_companies.bat
+
+9) 결과 확인
+결과 파일은 아래 폴더에 생성됨
+workspace/outputs/
+
+10) 오류가 나면 먼저 확인할 것
+- .env 존재 여부
+- OPENAI_API_KEY 값
+- DART_API_KEY 값
+- company.yaml 경로
+- 엑셀 파일 열려 있는지 여부
