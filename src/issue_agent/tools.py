@@ -4,6 +4,7 @@ from typing import Any
 
 import feedparser
 import requests
+import pandas as pd
 
 from .config import (
     COMPANY_RSS_KEYWORDS,
@@ -53,23 +54,77 @@ def fetch_rss_articles(max_entries_per_feed: int = 15) -> list[dict[str, Any]]:
     return articles
 
 
-def filter_rss_for_company(
-    company_name: str,
-    rss_pool: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-    keywords = get_company_rss_keywords(company_name)
-    filtered: list[dict[str, Any]] = []
+def filter_rss_for_company(company_name, news_data):
+    company = str(company_name).strip().lower()
 
-    for article in rss_pool:
-        haystack = " ".join(
-            [
-                str(article.get("title", "")),
-                str(article.get("summary", "")),
-            ]
-        ).lower()
+    if news_data is None:
+        return []
 
-        if any(keyword.lower() in haystack for keyword in keywords):
-            filtered.append(article)
+    # DataFrame이면 dict 리스트로 변환
+    if isinstance(news_data, pd.DataFrame):
+        articles = news_data.to_dict(orient="records")
+    elif isinstance(news_data, dict):
+        articles = [news_data]
+    elif isinstance(news_data, list):
+        articles = news_data
+    else:
+        articles = [news_data]
+
+    filtered = []
+
+    for article in articles:
+        # 문자열이면 기사 제목/본문 대신 문자열 자체를 사용
+        if isinstance(article, str):
+            article = {
+                "title": article,
+                "content": article,
+            }
+        elif not isinstance(article, dict):
+            article = {
+                "title": str(article),
+                "content": str(article),
+            }
+
+        title = str(
+            article.get("title")
+            or article.get("headline")
+            or article.get("news_title")
+            or article.get("제목")
+            or ""
+        )
+
+        content = str(
+            article.get("content")
+            or article.get("summary")
+            or article.get("description")
+            or article.get("본문")
+            or ""
+        )
+
+        company_field = str(
+            article.get("company")
+            or article.get("corp_name")
+            or article.get("기업명")
+            or ""
+        )
+
+        haystack = f"{title} {content} {company_field}".lower()
+
+        if company in haystack:
+            filtered.append(
+                {
+                    "title": title,
+                    "content": content,
+                    "url": str(article.get("url") or article.get("link") or ""),
+                    "source": str(article.get("source") or article.get("publisher") or ""),
+                    "date": str(
+                        article.get("date")
+                        or article.get("pubDate")
+                        or article.get("published_at")
+                        or ""
+                    ),
+                }
+            )
 
     return filtered
 
