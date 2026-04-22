@@ -1,0 +1,43 @@
+from __future__ import annotations
+from langgraph.graph import END, StateGraph
+from .analyzer import analyze_node
+from .data_loader import WorkbookData, get_static_data
+from .schemas import MarketState
+from .sources import fetch_dart_subsidy, fetch_market_news, fetch_oecd, fetch_stock
+
+
+def build_market_graph(llm, workbook: WorkbookData):
+    oecd_cache: dict = {}
+
+    def collect_node(state: MarketState) -> dict:
+        nonlocal oecd_cache
+        company = state["company"]
+        print(f"[{company}] 데이터 수집 중...")
+
+        stock  = fetch_stock(company)
+        dart   = fetch_dart_subsidy(company)
+        news   = fetch_market_news("반도체 업황")
+        static = get_static_data(company, workbook)
+
+        if not oecd_cache:
+            oecd_cache = fetch_oecd(workbook)
+
+        print(f"[{company}] 수집 완료 - 주가 {stock.get('current_price', '?')}원")
+        return {
+            "stock_data":  stock,
+            "oecd_data":   oecd_cache,
+            "dart_data":   dart,
+            "news_data":   news,
+            "static_data": static,
+        }
+
+    def wrapped_analyze_node(state: MarketState) -> dict:
+        return analyze_node(state, llm)
+
+    builder = StateGraph(MarketState)
+    builder.add_node("collect", collect_node)
+    builder.add_node("analyze", wrapped_analyze_node)
+    builder.set_entry_point("collect")
+    builder.add_edge("collect", "analyze")
+    builder.add_edge("analyze", END)
+    return builder.compile()
