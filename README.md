@@ -1,83 +1,116 @@
-# AGENT_3 - 다기업 공통형 기술 경쟁력 분석 에이전트
+# TEAM-A 멀티 에이전트 프로젝트
 
 ## 1. 프로젝트 개요
-이 프로젝트는 특정 1개 회사에 고정되지 않고,  
-여러 기업에 대해 공통 구조로 기술 경쟁력 보고서를 생성하는 AI 에이전트입니다.
+이 프로젝트는 여러 기능별 에이전트를 하나의 저장소에서 관리하고,  
+루트 `main.py`를 공통 진입점으로 사용하는 멀티 에이전트 구조를 목표로 합니다.
 
-핵심 목적은 다음과 같습니다.
+현재 저장소는 기존 단일 `tech_agent` 중심 구조에서 확장되어,  
+기능별 에이전트를 `src/` 아래에 모듈형으로 배치하는 방식으로 정리되었습니다.
 
-- 기업별 대표 기술 추출
-- 핵심 제품/서비스 분석
-- 고객 구매 이유 정리
-- 경쟁 우위 및 대체 가능성 판단
-- 활용 산업 및 확장 가능성 정리
-- 신규 산업 진입 시 인증/개발 부담 분석
-- R&D 강도 및 투자 지속성 평가
-- 35점 만점의 기술 경쟁력 종합 판단
-- 레이더 차트 생성
-- 엑셀 템플릿 자동 반영
-- Markdown 보고서 자동 생성
+주요 목적은 다음과 같습니다.
+
+- 기능별 에이전트 코드를 하나의 저장소에서 통합 관리
+- 루트 `main.py`를 통해 에이전트를 선택 실행
+- Colab 기반 코드를 로컬 Python 패키지 구조로 변환
+- 개인명 중심 폴더가 아닌 기능명 중심 구조로 정리
+- MVP 수준에서 에이전트 간 연결 가능한 GitHub 프로젝트 구조 확보
 
 ---
 
-## 2. 가장 중요한 원칙
-이 프로젝트는 **엑셀 원본 데이터를 직접 분석하는 구조가 아닙니다.**
+## 2. 현재 반영된 에이전트
+현재 `src/` 아래에는 다음 에이전트가 정리되어 있습니다.
+
+- `tech_agent`
+- `issue_agent`
+- `market_agent`
+- `macro_agent`
+
+추후 반영 예정:
+- `finance_agent`
+
+---
+
+## 3. 현재 실행 구조
+루트 `main.py`를 공통 진입점으로 사용합니다.
+
+현재 기준으로 우선 연결 및 점검 중인 에이전트는 다음과 같습니다.
+
+- `tech`
+- `market`
+- `macro`
+
+`issue_agent`는 폴더 구조가 반영되어 있으며,  
+루트 실행 흐름과의 최종 연결은 추가 점검 예정입니다.
+
+---
+
+## 4. 가장 중요한 원칙
+이 프로젝트는 각 팀원이 사용하던 Colab 결과물을 그대로 업로드하는 방식이 아니라,  
+각자 담당 에이전트를 로컬 Python 코드 구조로 변환한 뒤  
+공통 저장소 구조에 맞게 통합하는 방식을 사용합니다.
 
 즉,
 
-- `workspace/templates/tech_template.xlsx`  
-- `workspace/templates/tech_template_base.xlsx`
+- `.ipynb` 원본을 직접 올리는 것이 아니라
+- Python 스크립트(`.py`) 기준으로 정리하고
+- 루트 `main.py` + `src/<agent_name>/` 구조로 맞추는 것이 원칙입니다.
 
-이 두 파일은 출력 형식(틀) 용도입니다.
+---
 
-실제 분석 대상 회사 정보는 아래에서 가져옵니다.
-
-- `workspace/companies/{회사폴더}/company.yaml`
-
-따라서 각 기업을 추가하거나 수정할 때는  
-엑셀보다 먼저 `company.yaml`을 수정해야 합니다.
-
-
-## 3. 폴더 구조
+## 5. 폴더 구조
 ```text
-AGENT_3/
-├─ .env
+team-a/
 ├─ main.py
 ├─ requirements.txt
 ├─ README.md
 ├─ docs/
-│  └─ ADD_NEW_COMPANY.md
-├─ run_one_company.bat
-├─ run_all_companies.bat
+├─ scripts/
 ├─ src/
-│  └─ tech_agent/
+│  ├─ tech_agent/
+│  │  ├─ __init__.py
+│  │  ├─ config.py
+│  │  ├─ dart_client.py
+│  │  ├─ excel_writer.py
+│  │  ├─ extractor.py
+│  │  ├─ graph.py
+│  │  ├─ normalizer.py
+│  │  ├─ output_validator.py
+│  │  ├─ prompts.py
+│  │  ├─ report_writer.py
+│  │  ├─ scorer.py
+│  │  ├─ schemas.py
+│  │  ├─ utils.py
+│  │  └─ assets/
+│  ├─ issue_agent/
+│  │  ├─ __init__.py
+│  │  ├─ config.py
+│  │  ├─ excel_loader.py
+│  │  ├─ formatter.py
+│  │  ├─ graph.py
+│  │  ├─ llm.py
+│  │  ├─ nodes.py
+│  │  ├─ prompts.py
+│  │  ├─ runner.py
+│  │  ├─ state.py
+│  │  └─ tools.py
+│  ├─ market_agent/
+│  │  ├─ __init__.py
+│  │  ├─ analyzer.py
+│  │  ├─ config.py
+│  │  ├─ data_loader.py
+│  │  ├─ formatter.py
+│  │  ├─ graph.py
+│  │  ├─ prompts.py
+│  │  ├─ runner.py
+│  │  ├─ schemas.py
+│  │  └─ sources.py
+│  └─ macro_agent/
 │     ├─ __init__.py
-│     ├─ config.py
-│     ├─ utils.py
-│     ├─ schemas.py
-│     ├─ prompts.py
-│     ├─ dart_client.py
-│     ├─ extractor.py
-│     ├─ scorer.py
-│     ├─ graph.py
-│     ├─ report_writer.py
-│     ├─ workbook_schema.py
-│     ├─ excel_writer.py
-│     └─ assets/
-│        └─ tech_row_schema.json
-└─ workspace/
-   ├─ companies/
-   │  ├─ nepes/
-   │  │  └─ company.yaml
-   │  ├─ duksan/
-   │  │  └─ company.yaml
-   │  ├─ hanmi/
-   │  │  └─ company.yaml
-   │  ├─ hansol/
-   │  │  └─ company.yaml
-   │  └─ ltc/
-   │     └─ company.yaml
-   ├─ outputs/
-   └─ templates/
-      ├─ tech_template.xlsx
-      └─ tech_template_base.xlsx
+│     ├─ cli.py
+│     ├─ main.py
+│     ├─ raw/
+│     └─ runners/
+├─ workspace/
+│  ├─ companies/
+│  ├─ outputs/
+│  └─ templates/
