@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from pathlib import Path
+
+from .config import SETTINGS
 from .excel_loader import load_issue_data
 from .graph import build_issue_graph
 from .tools import fetch_news_for_company, filter_rss_for_company
@@ -51,13 +54,30 @@ def run_all_companies() -> list[dict]:
     return results
 
 
-def run_issue_agent(company_name: str = "삼성전자") -> int:
-    result = run_company(company_name)
+def _save_report(company_name: str, report: str) -> Path:
+    output_dir = Path("workspace") / "outputs"
+    output_dir.mkdir(parents=True, exist_ok=True)
 
+    safe_company_name = "".join(
+        ch for ch in company_name if ch not in '\\/:*?"<>|'
+    ).strip() or "issue_report"
+
+    output_path = output_dir / f"{safe_company_name}_issue_report.md"
+    output_path.write_text(report, encoding="utf-8")
+    return output_path
+
+
+def run_issue_agent() -> int:
+    company_name = SETTINGS.default_company
+    result = run_company(company_name)
     report = result.get("markdown_report", "")
+
     if report:
+        output_path = _save_report(company_name, report)
         print(report)
+        print(f"\n[저장 완료] {output_path}")
     else:
         print(f"[완료] {company_name} 이슈 리포트 생성")
+        print("[경고] markdown_report가 비어 있어 파일 저장은 생략했습니다.")
 
     return 0
