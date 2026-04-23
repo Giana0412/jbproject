@@ -10,6 +10,7 @@ import time
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 plt.rcParams['font.family'] = 'Malgun Gothic'  # 윈도우 기본 한글 폰트
 plt.rcParams['axes.unicode_minus'] = False
@@ -84,22 +85,6 @@ df_usd  = fetch_ecos("731Y001", "D", D_START, D_END, "0000001", "원달러")
 
 # 병합
 df = pd.merge(df_rate, df_usd, on="date", how="inner")
-print(df.head())   # 앞 5개
-print(df.tail())   # 뒤 5개
-# ── 6. 시각화 ────────────────────────────────────────────
-plt.figure(figsize=(10,5))
-plt.plot(df["date"], df["국고채10년"], label="국고채10년")
-plt.plot(df["date"], df["원달러"], label="원달러")
-
-plt.legend()
-plt.title("금리 & 환율")
-plt.xticks(rotation=30)
-plt.grid()
-
-plt.tight_layout()
-plt.show()
-
-print("📈 완료")
 print(df.head())   # 앞 5개
 print(df.tail())   # 뒤 5개
 
@@ -318,29 +303,29 @@ df_quarterly = merge_dfs([d for d in quarterly_list if not d.empty])
 
 print(f"\n분기별 shape: {df_quarterly.shape if df_quarterly is not None else 'None'}")
 
+BASE_DIR = Path(__file__).resolve().parents[3]
+SAVE_DIR = BASE_DIR / "data"
+SAVE_DIR.mkdir(parents=True, exist_ok=True)
+# ════════════════════════════════════════════════════════════
+# ④ CSV 저장
+# ════════════════════════════════════════════════════════════
+today_str = TODAY.strftime("%Y%m%d")
+for name, df in [("일별", df_daily), ("월별", df_monthly), ("분기별", df_quarterly)]:
+    if df is not None and not df.empty:
+        fname = SAVE_DIR / f"ecos_{name}_{today_str}.csv"
+        df.to_csv(fname, index=False, encoding="utf-8-sig")
 
-# # ════════════════════════════════════════════════════════════
-# # ④ CSV 저장
-# # ════════════════════════════════════════════════════════════
-# today_str = TODAY.strftime("%Y%m%d")
-# for name, df in [("일별", df_daily), ("월별", df_monthly), ("분기별", df_quarterly)]:
-#     if df is not None and not df.empty:
-#         fname = f"ecos_{name}_{today_str}.csv"
-#         df.to_csv(fname, index=False, encoding="utf-8-sig")
-#         print(f"💾 {fname} ({df.shape[0]}행 × {df.shape[1]}열)")
+print("\n▶ 일별 (최근 5행):")
+if df_daily is not None:
+    print(df_daily.tail().to_string(index=False))
+else:
+    print("없음")
 
-
-# print("\n▶ 일별 (최근 5행):")
-# if df_daily is not None:
-#     print(df_daily.tail().to_string(index=False))
-# else:
-#     print("없음")
-
-# print("\n▶ 월별 (최근 5행):")
-# if df_monthly is not None:
-#     print(df_monthly.tail().to_string(index=False))
-# else:
-#     print("없음")
+print("\n▶ 월별 (최근 5행):")
+if df_monthly is not None:
+    print(df_monthly.tail().to_string(index=False))
+else:
+    print("없음")
 
 
 # # ════════════════════════════════════════════════════════════
