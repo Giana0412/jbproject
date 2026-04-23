@@ -6,65 +6,45 @@ from pathlib import Path
 
 import yaml
 
-from .data_loader import load_finance_data, load_stock_data, check_warning_stock
-from .prompts import build_prompt
 from .analyzer import analyze_finance
-from .config import WORKSPACE_DIR, COMPANIES_DIR
+from .config import COMPANIES_DIR, WORKSPACE_DIR
+from .data_loader import check_warning_stock, load_finance_data, load_stock_data
+from .prompts import build_prompt
 
 
-def load_company_config(company_dir: str) -> dict:
-    company_yaml_path = COMPANIES_DIR / company_dir / "company.yaml"
-    if not company_yaml_path.exists():
-        raise FileNotFoundError(f"company.yaml 파일이 없습니다: {company_yaml_path}")
+def load_company_profile(company_dir: str) -> dict:
+    company_yaml = COMPANIES_DIR / company_dir / "company.yaml"
+    if not company_yaml.exists():
+        raise FileNotFoundError(f"company.yaml 파일이 없습니다: {company_yaml}")
 
-    with open(company_yaml_path, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+    with open(company_yaml, "r", encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+
+    return data
 
 
-def pick_existing_file(base_dir: Path, candidates: list[str]) -> Path:
-    for name in candidates:
-        if not name:
-            continue
-        path = base_dir / name
-        if path.exists():
-            return path
+def resolve_company_files(company_dir: str, profile: dict) -> tuple[Path, Path, str]:
+    company_path = COMPANIES_DIR / company_dir
 
-    # 다 없으면 첫 번째 후보를 기준으로 에러 메시지 출력용 반환
-    first = next((x for x in candidates if x), None)
-    return base_dir / (first or "")
+    company_name = profile.get("corp_name") or company_dir
+    finance_file = profile.get("finance_file") or f"{company_name}_재무.csv"
+    stock_file = profile.get("stock_file") or f"{company_name}_주가.csv"
+
+    finance_path = company_path / finance_file
+    stock_path = company_path / stock_file
+
+    return finance_path, stock_path, company_name
 
 
 def run_finance_agent(company_dir: str, company_name: str | None = None):
-    config = load_company_config(company_dir)
-    company_path = COMPANIES_DIR / company_dir
+    profile = load_company_profile(company_dir)
+    finance_path, stock_path, yaml_company_name = resolve_company_files(company_dir, profile)
 
-    display_name = (
-        company_name
-        or config.get("corp_name")
-        or config.get("name_ko")
-        or company_dir
-    )
+    display_name = company_name or yaml_company_name
 
-    finance_candidates = [
-        config.get("finance_file"),
-        f"{display_name}_재무.csv",
-    ]
-    stock_candidates = [
-        config.get("stock_file"),
-        f"{display_name}_주가.csv",
-        f"{display_name}_주식.csv",
-    ]
+    print(f"[{company_dir}] 재무 분석을 시작합니다...")
 
-    finance_path = pick_existing_file(company_path, finance_candidates)
-    stock_path = pick_existing_file(company_path, stock_candidates)
-
-    warning_candidates = [
-        WORKSPACE_DIR / "투자경고종목.csv",
-        WORKSPACE_DIR / "data" / "투자경고종목.csv",
-    ]
-    warning_path = next((p for p in warning_candidates if p.exists()), warning_candidates[0])
-
-    print(f"[{display_name}] 재무 분석을 시작합니다...")
+    warning_path = WORKSPACE_DIR / "투자경고종목.csv"
 
     if not finance_path.exists():
         print(f"[오류] 재무 데이터 파일을 찾을 수 없습니다: {finance_path}")
@@ -103,15 +83,15 @@ def main(argv: list[str]) -> int:
         "--company-dir",
         type=str,
         required=True,
-        help="회사 폴더명 (예: duksan, hanmi, hansol, ltc, nepes)",
+        help="회사 폴더명 (예: nepes, hanmi, duksan, hansol, ltc)",
     )
     parser.add_argument(
         "--company",
         type=str,
         required=False,
-        default=None,
-        help="표시용 회사명. 생략하면 company.yaml의 corp_name 사용",
+        help="표시용 회사명. 비우면 company.yaml의 corp_name 사용",
     )
 
     args = parser.parse_args(argv)
+
     return run_finance_agent(args.company_dir, args.company)
