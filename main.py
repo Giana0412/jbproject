@@ -1,96 +1,78 @@
 from __future__ import annotations
 
-import argparse
+import importlib
 import sys
 from pathlib import Path
 
-# root/src import 가능하게
 ROOT_DIR = Path(__file__).resolve().parent
 SRC_DIR = ROOT_DIR / "src"
+
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from tech_agent.config import OUTPUT_DIR
-from tech_agent.excel_writer import write_excel_report
-from tech_agent.extractor import collect_docs, extract_categories
-from tech_agent.graph import save_radar_chart
-from tech_agent.report_writer import write_report_markdown
-from tech_agent.scorer import score_report
-from tech_agent.utils import load_yaml, safe_filename
+
+AGENT_ENTRY_MAP = {
+    "tech": ("tech_agent.runner", "main"),
+    "issue": ("issue_agent.runner", "run_issue_agent"),
+    "market": ("market_agent.runner", "run_market_reports"),
+    "macro": ("macro_agent.cli", "main"),
+    "finance": ("finance_agent.runner", "main"),
+}
 
 
-def build_parser():
-    parser = argparse.ArgumentParser(description="기업 기술 경쟁력 분석 에이전트")
-    parser.add_argument(
-        "--company",
-        required=True,
-        help="company.yaml 경로. 예: workspace/companies/nepes/company.yaml",
-    )
-    parser.add_argument(
-        "--template",
-        default="",
-        help="엑셀 템플릿 경로(optional)",
-    )
-    return parser
+def print_usage():
+    print("사용법:")
+    print("  python main.py <agent> [agent options]")
+    print("")
+    print("agent:")
+    print("  tech    기술 경쟁력 분석")
+    print("  issue   이슈 리포트")
+    print("  market  시장/재무 리포트")
+    print("  macro   거시경제 리포트")
+    print("  finance 재무 분석 에이전트")
+    print("")
+    print("예시:")
+    print("  python main.py tech --company workspace/companies/nepes/company.yaml")
+    print("  python main.py issue")
+    print("  python main.py market")
+    print("  python main.py macro --task fred")
+    print("  python main.py finance --company-dir hanmi --company 한미반도체")
+    
+
+
+def run_agent(agent_name: str, agent_argv: list[str]) -> int:
+    entry = AGENT_ENTRY_MAP.get(agent_name)
+    if not entry:
+        print(f"[오류] 지원하지 않는 agent입니다: {agent_name}")
+        print("")
+        print_usage()
+        return 1
+
+    module_name, func_name = entry
+    module = importlib.import_module(module_name)
+    func = getattr(module, func_name)
+
+    # tech, macro, finance는 argv를 받는 형태
+    if agent_name in {"tech", "macro", "finance"}:
+        result = func(agent_argv)
+    else:
+        # issue, market는 현재 예시 코드 기준 no-arg 실행
+        if agent_argv:
+            print(f"[경고] 현재 {agent_name} agent는 추가 인자를 아직 사용하지 않습니다: {' '.join(agent_argv)}")
+        result = func()
+
+    return 0 if result is None else result
 
 
 def main():
-    parser = build_parser()
-    args = parser.parse_args()
+    if len(sys.argv) < 2:
+        print_usage()
+        return 1
 
-    company_path = Path(args.company)
-    if not company_path.exists():
-        raise FileNotFoundError(f"company 파일이 없습니다: {company_path}")
-
-    company = load_yaml(company_path)
-    company_name = company.get("corp_name", "") or company_path.parent.name
-    company_slug = safe_filename(company_path.parent.name or company_name)
-
-    print(f"[1/6] 회사 정보 로드: {company_name}")
-
-    print("[2/6] 문서 수집 중...")
-    docs = collect_docs(company)
-    print(f"      수집 문서 수: {len(docs)}")
-
-    print("[3/6] 카테고리 추출 중...")
-    categories = extract_categories(company, docs)
-    print(f"      추출 완료: {len(categories)}개 카테고리")
-
-    print("[4/6] 점수 산정 중...")
-    score_result = score_report(company, categories)
-    print(f"      총점: {score_result['total_score']}/{score_result['max_score']}")
-
-    print("[5/6] 그래프/리포트 생성 중...")
-    radar_path = OUTPUT_DIR / f"{company_slug}_radar.png"
-    report_path = OUTPUT_DIR / f"{company_slug}_report.md"
-    excel_path = OUTPUT_DIR / "tech_analysis_filled.xlsx"
-
-    save_radar_chart(score_result, radar_path)
-    write_report_markdown(
-        company=company,
-        categories=categories,
-        score_result=score_result,
-        radar_image_name=radar_path.name,
-        out_path=report_path,
-    )
-
-    print("[6/6] 엑셀 반영 중...")
-    template_path = Path(args.template) if args.template else None
-    write_excel_report(
-        company=company,
-        categories=categories,
-        score_result=score_result,
-        radar_path=radar_path,
-        report_path=report_path,
-        out_path=excel_path,
-        template_path=template_path,
-    )
-
-    print("\n완료")
-    print(f"- Radar : {radar_path}")
-    print(f"- Report: {report_path}")
-    print(f"- Excel : {excel_path}")
+    agent_name = sys.argv[1].lower()
+    agent_argv = sys.argv[2:]
+    return run_agent(agent_name, agent_argv)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
