@@ -36,6 +36,8 @@ def print_usage():
     print("  python main.py issue")
     print("  python main.py market")
     print("  python main.py macro --task fred")
+    print("  python main.py finance --company-dir hanmi --company 한미반도체")
+    
 
 
 def run_agent(agent_name: str, agent_argv: list[str]) -> int:
