@@ -15,12 +15,15 @@ class WorkbookData:
     df_oecd_raw: pd.DataFrame
 
 
-def download_workbook() -> None:
-    if MARKET_WORKBOOK_PATH.exists():
-        return
-    response = requests.get(MARKET_WORKBOOK_URL, timeout=30)
-    response.raise_for_status()
-    MARKET_WORKBOOK_PATH.write_bytes(response.content)
+def download_workbook(destination=None):
+    path = Path(destination or MARKET_WORKBOOK_PATH)
+    if path.exists():
+        return path
+
+    raise FileNotFoundError(
+        f"엑셀 파일이 없습니다: {path}\n"
+        "repo 안의 workspace/data/Market_통합.xlsx 파일을 확인하세요."
+    )
 
 
 def load_workbook() -> WorkbookData:
