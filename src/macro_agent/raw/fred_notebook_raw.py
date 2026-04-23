@@ -15,7 +15,7 @@ from fredapi import Fred
 import requests
 import pandas as pd
 import yfinance as yf
-
+from pathlib import Path
 import matplotlib
 import matplotlib.pyplot as plt
 from dotenv import load_dotenv
@@ -383,7 +383,35 @@ if not df_news_all.empty:
 else:
     print("  ⚠️ df_news_all 없음")
 
+# ════════════════════════════════════════════════════════════
+# ⑥-1 CSV 저장 (일별 / 월별)
+# ════════════════════════════════════════════════════════════
+print("\n" + "=" * 55)
+print("  ⑥-1 CSV 저장")
+print("=" * 55)
 
+today_str = datetime.today().strftime("%Y%m%d")
+
+# 저장 경로 (원하면 수정)
+BASE_DIR = Path(__file__).resolve().parents[3]
+SAVE_DIR = BASE_DIR / "data"
+SAVE_DIR.mkdir(parents=True, exist_ok=True)
+
+# 일별 CSV
+if df_daily_ext is not None and not df_daily_ext.empty:
+    daily_path = os.path.join(SAVE_DIR, f"ext_일별_{today_str}.csv")
+    df_daily_ext.to_csv(daily_path, index=False, encoding="utf-8-sig")
+    print(f"  ✅ 일별 CSV 저장 완료: {daily_path}")
+else:
+    print("  ⚠️ 일별 데이터 없음 → 저장 생략")
+
+# 월별 CSV
+if df_monthly_ext is not None and not df_monthly_ext.empty:
+    monthly_path = os.path.join(SAVE_DIR, f"ext_월별_{today_str}.csv")
+    df_monthly_ext.to_csv(monthly_path, index=False, encoding="utf-8-sig")
+    print(f"  ✅ 월별 CSV 저장 완료: {monthly_path}")
+else:
+    print("  ⚠️ 월별 데이터 없음 → 저장 생략")
 # ════════════════════════════════════════════════════════════
 # ⑦ 미리보기
 # ════════════════════════════════════════════════════════════

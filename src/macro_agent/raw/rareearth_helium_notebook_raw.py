@@ -21,7 +21,8 @@ TODAY = datetime.now(timezone.utc)
 today_str = TODAY.strftime("%Y%m%d")
 
 # CSV 저장 경로 (스크립트와 같은 폴더에 저장됨)
-OUTPUT_DIR = Path(__file__).parent
+OUTPUT_DIR = Path(__file__).resolve().parents[3] / "data"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 HEADERS = {
     "User-Agent": (
@@ -184,7 +185,7 @@ def fetch_all_smm():
 USGS_RE_URL = "https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf"
 
 USGS_RE_MANUAL = {
-    "year": [2019, 2020, 2021, 2022, 2023],
+    "date": pd.to_datetime(["2019-01-01", "2020-01-01", "2021-01-01", "2022-01-01", "2023-01-01"]),
     "희토류_미국수입_천톤": [1.67, 2.13, 1.87, 1.88, 2.00],
     "네오디뮴산화물_USD_kg_참고": [55, 50, 105, 105, 60],
 }
@@ -209,7 +210,8 @@ def fetch_usgs_rare_earth():
 # ============================================================
 
 USGS_HELIUM_MANUAL = {
-    "year": [2018, 2019, 2020, 2021, 2022, 2023],
+    "date": pd.to_datetime(["2018-01-01", "2019-01-01", "2020-01-01",
+                            "2021-01-01", "2022-01-01", "2023-01-01"]),
     "헬륨_BLM입찰가_USD_Mcf": [280, 292, 294, 283, 259, 261],
     "헬륨_시장추정가_USD_리터": [0.030, 0.032, 0.031, 0.040, 0.065, 0.055],
     "헬륨_미국생산_백만m3": [74, 67, 67, 71, 71, 72],
@@ -364,9 +366,9 @@ def main():
     if not df_re_usgs.empty:
         tmp = df_re_usgs.copy(); tmp["source"] = "USGS"; rare_frames.append(tmp)
 
-    # if rare_frames:
-    #     df_rare_all = pd.concat(rare_frames, ignore_index=True, sort=False)
-    #     save_csv(df_rare_all, "희토류_통합.csv")
+    if rare_frames:
+        df_rare_all = pd.concat(rare_frames, ignore_index=True, sort=False)
+        save_csv(df_rare_all, f"희토류_{today_str}.csv")
     else:
         print("⚠️ 희토류 데이터 없음")
 
@@ -381,9 +383,9 @@ def main():
     if not df_he_news.empty:
         tmp = df_he_news.copy(); tmp["source"] = "GDELT"; helium_frames.append(tmp)
 
-    # if helium_frames:
-    #     df_helium_all = pd.concat(helium_frames, ignore_index=True, sort=False)
-    #     save_csv(df_helium_all, "헬륨_통합.csv")
+    if helium_frames:
+        df_helium_all = pd.concat(helium_frames, ignore_index=True, sort=False)
+        save_csv(df_helium_all, f"헬륨_{today_str}.csv")
     else:
         print("⚠️ 헬륨 데이터 없음")
 
