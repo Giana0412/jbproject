@@ -16,7 +16,7 @@ AGENT_ENTRY_MAP = {
     "issue": ("issue_agent.runner", "run_issue_agent"),
     "market": ("market_agent.runner", "run_market_reports"),
     "macro": ("macro_agent.cli", "main"),
-    # "finance": ("finance_agent.runner", "main"),  # 나중에 추가
+    "finance": ("finance_agent.runner", "main"),
 }
 
 
@@ -29,6 +29,7 @@ def print_usage():
     print("  issue   이슈 리포트")
     print("  market  시장/재무 리포트")
     print("  macro   거시경제 리포트")
+    print("  finance 재무 분석 에이전트")
     print("")
     print("예시:")
     print("  python main.py tech --company workspace/companies/nepes/company.yaml")
@@ -49,8 +50,8 @@ def run_agent(agent_name: str, agent_argv: list[str]) -> int:
     module = importlib.import_module(module_name)
     func = getattr(module, func_name)
 
-    # tech, macro는 argv를 받는 형태
-    if agent_name in {"tech", "macro"}:
+    # tech, macro, finance는 argv를 받는 형태
+    if agent_name in {"tech", "macro", "finance"}:
         result = func(agent_argv)
     else:
         # issue, market는 현재 예시 코드 기준 no-arg 실행
