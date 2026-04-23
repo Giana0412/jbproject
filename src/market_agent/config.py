@@ -5,8 +5,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DIR = BASE_DIR / "workspace" / "data"
+MARKET_WORKBOOK_PATH = DATA_DIR / "Market_통합.xlsx"
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 NEWS_API_KEY   = os.getenv("NEWS_API_KEY", "")
