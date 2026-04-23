@@ -1,20 +1,37 @@
+from __future__ import annotations
+
 from pathlib import Path
 
 import pandas as pd
 import requests
 
+from .config import SETTINGS
+
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT_DIR / "data"
-LOCAL_EXCEL_PATH = DATA_DIR / "Issue_Integration.xlsx"
-EXCEL_URL = "https://raw.githubusercontent.com/MuticampusFinance/IssueAgent_files/main/Issue_Integration.xlsx"
+
+
+def _resolve_excel_path() -> Path:
+    configured_path = Path(SETTINGS.excel_path)
+    if not configured_path.is_absolute():
+        configured_path = ROOT_DIR / configured_path
+    return configured_path
+
+
+LOCAL_EXCEL_PATH = _resolve_excel_path()
+EXCEL_URL = SETTINGS.excel_url
 
 
 def ensure_excel_file() -> Path:
     if LOCAL_EXCEL_PATH.exists():
         return LOCAL_EXCEL_PATH
 
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    LOCAL_EXCEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    if not EXCEL_URL:
+        raise FileNotFoundError(
+            f"엑셀 파일이 없고 다운로드 URL도 없습니다: {LOCAL_EXCEL_PATH}"
+        )
 
     response = requests.get(EXCEL_URL, timeout=30)
     response.raise_for_status()
