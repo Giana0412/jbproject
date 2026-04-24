@@ -5,7 +5,7 @@ from pathlib import Path
 from .config import SETTINGS
 from .excel_loader import load_issue_data
 from .graph import build_issue_graph
-from .tools import fetch_news_for_company, filter_rss_for_company
+from .tools import fetch_news_for_company, filter_rss_for_company, fetch_rss_articles
 
 
 def run_company(company_name: str) -> dict:
@@ -20,7 +20,8 @@ def run_company(company_name: str) -> dict:
         )
 
     news_items = fetch_news_for_company(company_name)
-    rss_items = filter_rss_for_company(company_name, df_news)
+    rss_articles = fetch_rss_articles()
+    rss_items = filter_rss_for_company(company_name, rss_articles)
 
     initial_state = {
         "company_name": company_name,

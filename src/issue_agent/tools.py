@@ -31,24 +31,22 @@ def get_company_rss_keywords(company_name: str) -> list[str]:
 
 
 def fetch_rss_articles(max_entries_per_feed: int = 15) -> list[dict[str, Any]]:
-    """여러 RSS를 긁어서 공통 형태로 반환합니다."""
     articles: list[dict[str, Any]] = []
+    headers = {"User-Agent": "Mozilla/5.0"}
 
     for source_name, url in RSS_SOURCES.items():
         try:
-            feed = feedparser.parse(url)
+            r = requests.get(url, headers=headers, timeout=10)
+            feed = feedparser.parse(r.text)
 
             for entry in feed.entries[:max_entries_per_feed]:
-                articles.append(
-                    {
-                        "source": source_name,
-                        "title": entry.get("title", ""),
-                        "summary": entry.get("summary", ""),
-                        "link": entry.get("link", ""),
-                    }
-                )
-
-        except Exception as exc:  # pragma: no cover
+                articles.append({
+                    "source": source_name,
+                    "title": entry.get("title", ""),
+                    "summary": entry.get("summary", ""),
+                    "link": entry.get("link", ""),
+                })
+        except Exception as exc:
             print(f"[RSS 경고] {source_name} 파싱 실패: {exc}")
 
     return articles
@@ -56,6 +54,7 @@ def fetch_rss_articles(max_entries_per_feed: int = 15) -> list[dict[str, Any]]:
 
 def filter_rss_for_company(company_name, news_data):
     company = str(company_name).strip().lower()
+    keywords = [k.lower() for k in get_company_rss_keywords(company_name)]
 
     if news_data is None:
         return []
@@ -110,7 +109,7 @@ def filter_rss_for_company(company_name, news_data):
 
         haystack = f"{title} {content} {company_field}".lower()
 
-        if company in haystack:
+        if company in haystack or any(k in haystack for k in keywords):
             filtered.append(
                 {
                     "title": title,
