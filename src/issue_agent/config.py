@@ -38,7 +38,7 @@ COMPANY_RSS_KEYWORDS = {
 class Settings:
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
     news_api_key: str = os.getenv("NEWS_API_KEY", "")
-    openai_model: str = os.getenv("ISSUE_OPENAI_MODEL", "gpt-4o-mini")
+    openai_model: str = os.getenv("ISSUE_OPENAI_MODEL", "qwen/qwen3.5-122b-a10b")
     excel_url: str = os.getenv("ISSUE_EXCEL_URL", DEFAULT_EXCEL_URL)
     excel_path: str = os.getenv("ISSUE_EXCEL_PATH", "workspace/data/Issue_Integration.xlsx")
     default_company: str = os.getenv("ISSUE_COMPANY", "삼성전자")

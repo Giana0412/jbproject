@@ -17,6 +17,7 @@ AGENT_ENTRY_MAP = {
     "market": ("market_agent.runner", "run_market_reports"),
     "macro": ("macro_agent.cli", "main"),
     "finance": ("finance_agent.runner", "main"),
+    "chair": ("chair_agent.runner", "main"),
 }
 
 
@@ -30,6 +31,7 @@ def print_usage():
     print("  market  시장/재무 리포트")
     print("  macro   거시경제 리포트")
     print("  finance 재무 분석 에이전트")
+    print("  chair   종합 투자 보고서 (5개 에이전트 병렬 실행)")
     print("")
     print("예시:")
     print("  python main.py tech --company workspace/companies/nepes/company.yaml")
@@ -37,6 +39,7 @@ def print_usage():
     print("  python main.py market")
     print("  python main.py macro --task fred")
     print("  python main.py finance --company-dir hanmi --company 한미반도체")
+    print("  python main.py chair --company-dir hanmi --company 한미반도체")
     
 
 
@@ -52,8 +55,8 @@ def run_agent(agent_name: str, agent_argv: list[str]) -> int:
     module = importlib.import_module(module_name)
     func = getattr(module, func_name)
 
-    # tech, macro, finance는 argv를 받는 형태
-    if agent_name in {"tech", "macro", "finance"}:
+    # tech, macro, finance, chair는 argv를 받는 형태
+    if agent_name in {"tech", "macro", "finance", "chair"}:
         result = func(agent_argv)
     else:
         # issue, market는 현재 예시 코드 기준 no-arg 실행

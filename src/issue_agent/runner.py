@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from .config import SETTINGS
@@ -32,7 +33,17 @@ def run_company(company_name: str) -> dict:
 
     graph = build_issue_graph()
     result = graph.invoke(initial_state)
-    return result
+
+    analysis_text = result.get("analysis_text", "")
+
+    return {
+        "agent": "issue",
+        "company": company_name,
+        "opinion": "보유",
+        "summary": analysis_text[:500] if analysis_text else "이슈 분석 결과 없음",
+        "key_points": [],
+        "risks": [],
+    }
 
 
 def run_all_companies() -> list[dict]:
@@ -55,30 +66,34 @@ def run_all_companies() -> list[dict]:
     return results
 
 
-def _save_report(company_name: str, report: str) -> Path:
-    output_dir = Path("workspace") / "outputs"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    safe_company_name = "".join(
-        ch for ch in company_name if ch not in '\\/:*?"<>|'
-    ).strip() or "issue_report"
-
-    output_path = output_dir / f"{safe_company_name}_issue_report.md"
-    output_path.write_text(report, encoding="utf-8")
-    return output_path
+# [주석] Markdown 저장 로직 - Chair 통합에서는 JSON 반환
+# def _save_report(company_name: str, report: str) -> Path:
+#     output_dir = Path("workspace") / "outputs"
+#     output_dir.mkdir(parents=True, exist_ok=True)
+#
+#     safe_company_name = "".join(
+#         ch for ch in company_name if ch not in '\\/:*?"<>|'
+#     ).strip() or "issue_report"
+#
+#     output_path = output_dir / f"{safe_company_name}_issue_report.md"
+#     output_path.write_text(report, encoding="utf-8")
+#     return output_path
 
 
 def run_issue_agent() -> int:
     company_name = SETTINGS.default_company
     result = run_company(company_name)
-    report = result.get("markdown_report", "")
 
-    if report:
-        output_path = _save_report(company_name, report)
-        print(report)
-        print(f"\n[저장 완료] {output_path}")
-    else:
-        print(f"[완료] {company_name} 이슈 리포트 생성")
-        print("[경고] markdown_report가 비어 있어 파일 저장은 생략했습니다.")
+    # [주석] Markdown 출력/저장 로직 - Chair 통합에서는 JSON 반환
+    # report = result.get("markdown_report", "")
+    # if report:
+    #     output_path = _save_report(company_name, report)
+    #     print(report)
+    #     print(f"\n[저장 완료] {output_path}")
+    # else:
+    #     print(f"[완료] {company_name} 이슈 리포트 생성")
+    #     print("[경고] markdown_report가 비어 있어 파일 저장은 생략했습니다.")
 
+    print("\n[분석 결과]")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

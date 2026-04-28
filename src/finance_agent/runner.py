@@ -36,7 +36,8 @@ def resolve_company_files(company_dir: str, profile: dict) -> tuple[Path, Path, 
     return finance_path, stock_path, company_name
 
 
-def run_finance_agent(company_dir: str, company_name: str | None = None):
+def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict:
+    """재무 분석을 실행하고 표준 JSON 의견서를 반환합니다."""
     profile = load_company_profile(company_dir)
     finance_path, stock_path, yaml_company_name = resolve_company_files(company_dir, profile)
 
@@ -47,12 +48,10 @@ def run_finance_agent(company_dir: str, company_name: str | None = None):
     warning_path = WORKSPACE_DIR / "투자경고종목.csv"
 
     if not finance_path.exists():
-        print(f"[오류] 재무 데이터 파일을 찾을 수 없습니다: {finance_path}")
-        return 1
+        raise FileNotFoundError(f"재무 데이터 파일을 찾을 수 없습니다: {finance_path}")
 
     if not stock_path.exists():
-        print(f"[오류] 주식 데이터 파일을 찾을 수 없습니다: {stock_path}")
-        return 1
+        raise FileNotFoundError(f"주식 데이터 파일을 찾을 수 없습니다: {stock_path}")
 
     if not warning_path.exists():
         print(f"[경고] 투자경고종목 데이터 파일을 찾을 수 없습니다: {warning_path}. 경고 검사를 생략합니다.")
@@ -71,10 +70,9 @@ def run_finance_agent(company_dir: str, company_name: str | None = None):
     )
 
     response = analyze_finance(prompt)
+    data = response.model_dump()
 
-    print("\n[분석 결과]")
-    print(json.dumps(response.model_dump(), ensure_ascii=False, indent=2))
-    return 0
+    return data
 
 
 def main(argv: list[str]) -> int:
@@ -93,5 +91,8 @@ def main(argv: list[str]) -> int:
     )
 
     args = parser.parse_args(argv)
+    result = run_finance_agent(args.company_dir, args.company)
 
-    return run_finance_agent(args.company_dir, args.company)
+    print("\n[분석 결과]")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0

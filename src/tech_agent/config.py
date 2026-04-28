@@ -29,8 +29,8 @@ TECH_ROW_SCHEMA_PATH = ASSETS_DIR / "tech_row_schema.json"
 # API / ENV
 # =========================================================
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini").strip()
+OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "").strip()
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "qwen/qwen3.5-122b-a10b").strip()
 
 DART_API_KEY = os.getenv("DART_API_KEY", "").strip()
 

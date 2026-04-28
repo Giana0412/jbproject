@@ -8,6 +8,7 @@ class EvidenceItem(BaseModel):
     rationale: str
 
 class Report(BaseModel):
+    agent: Literal["finance"] = "finance"
     company_name: str
     industry_type: str
     opinion: Literal["매수", "보유", "매도"]
