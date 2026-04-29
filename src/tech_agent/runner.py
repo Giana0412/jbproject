@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import argparse
 import html
+import json
 import os
 import re
 import time
+
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote_plus
@@ -15,6 +18,90 @@ from .extractor import collect_docs, extract_categories
 from .scorer import score_report as build_score_report
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def resolve_company_dir(company: str) -> str:
+    """회사 폴더명, company.yaml 경로, 회사명, 종목코드를 company_dir로 변환합니다.
+
+    지원 예시:
+    - nepes
+    - workspace/companies/nepes
+    - workspace/companies/nepes/company.yaml
+    - C:\\Agent_6.8\\workspace\\companies\\nepes\\company.yaml
+    - 네패스
+    - Nepes
+    - 033640
+    """
+    raw = str(company or "").strip().strip('"').strip("'")
+    if not raw:
+        raise ValueError(
+            "회사 입력값이 비어 있습니다. "
+            "예: --company workspace/companies/nepes/company.yaml"
+        )
+
+    path = Path(raw)
+    if not path.is_absolute():
+        path = ROOT / path
+
+    # company.yaml 직접 입력
+    if path.name.lower() == "company.yaml":
+        return path.parent.name
+
+    # workspace/companies/nepes 같은 디렉터리 입력
+    if path.exists() and path.is_dir():
+        company_yaml = path / "company.yaml"
+        if company_yaml.exists():
+            return path.name
+
+    # Windows/상대 경로 문자열인데 현재 환경에서 exists가 안 잡히는 경우
+    raw_path = Path(raw.replace("\\", "/"))
+    parts = raw_path.parts
+
+    if parts:
+        if parts[-1].lower() == "company.yaml" and len(parts) >= 2:
+            return parts[-2]
+
+        if "companies" in parts:
+            idx = parts.index("companies")
+            if idx + 1 < len(parts):
+                return parts[idx + 1]
+
+    # nepes 같은 폴더명 입력
+    candidate = ROOT / "workspace" / "companies" / raw / "company.yaml"
+    if candidate.exists():
+        return raw
+
+    # 네패스 / Nepes / 033640 / aliases 매칭
+    companies_root = ROOT / "workspace" / "companies"
+    if companies_root.exists():
+        lowered = raw.lower()
+
+        for yaml_path in companies_root.glob("*/company.yaml"):
+            try:
+                with yaml_path.open("r", encoding="utf-8") as f:
+                    data = yaml.safe_load(f) or {}
+            except Exception:
+                continue
+
+            aliases = data.get("aliases") or []
+
+            candidates = {
+                str(data.get("slug") or ""),
+                str(data.get("corp_name") or ""),
+                str(data.get("name") or ""),
+                str(data.get("corp_name_en") or ""),
+                str(data.get("stock_code") or ""),
+                *[str(x) for x in aliases],
+            }
+
+            if raw in candidates or lowered in {x.lower() for x in candidates if x}:
+                return yaml_path.parent.name
+
+    raise FileNotFoundError(
+        "company.yaml을 찾을 수 없습니다. "
+        f"입력값={raw!r}, "
+        "예상 예시=workspace/companies/nepes/company.yaml 또는 nepes"
+    )
 
 
 def _env_bool(name: str, default: bool = False) -> bool:
@@ -32,7 +119,9 @@ def _env_int(name: str, default: int) -> int:
 
 
 def load_company(company_dir: str) -> dict[str, Any]:
-    path = ROOT / "workspace" / "companies" / company_dir / "company.yaml"
+    resolved_dir = resolve_company_dir(company_dir)
+    path = ROOT / "workspace" / "companies" / resolved_dir / "company.yaml"
+
     with path.open("r", encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
 
@@ -506,6 +595,57 @@ def run_tech(company_dir: str, company: str | None = None) -> dict[str, Any]:
     return run_tech_agent(company_dir, company)
 
 
+def main(argv: list[str] | None = None) -> int:
+    """Tech Agent CLI entry point.
+
+    main.py의 AGENT_ENTRY_MAP이 tech_agent.runner.main을 호출하므로,
+    tech 명령만 개별 실행될 수 있도록 runner에 진입점을 제공합니다.
+
+    지원 입력 예시:
+    - python main.py tech --company workspace/companies/nepes/company.yaml
+    - python main.py tech --company workspace/companies/nepes
+    - python main.py tech --company nepes
+    - python main.py tech --company 네패스
+    """
+    parser = argparse.ArgumentParser(description="Tech Agent - 기술 경쟁력 분석")
+    parser.add_argument(
+        "--company",
+        type=str,
+        required=False,
+        help="회사 폴더명, company.yaml 경로, 회사명 또는 종목코드",
+    )
+    parser.add_argument(
+        "--company-dir",
+        type=str,
+        required=False,
+        help="회사 폴더명. 예: nepes. --company보다 우선 적용",
+    )
+    parser.add_argument(
+        "--company-name",
+        "--name",
+        dest="company_name",
+        type=str,
+        required=False,
+        help="표시용 회사명. 비우면 company.yaml의 corp_name 사용",
+    )
+
+    args = parser.parse_args(argv)
+
+    target = args.company_dir or args.company
+    if not target:
+        parser.error(
+            "--company 또는 --company-dir 중 하나는 필요합니다. "
+            "예: --company workspace/companies/nepes/company.yaml"
+        )
+
+    company_dir = resolve_company_dir(target)
+    result = run_tech_agent(company_dir, args.company_name)
+
+    print("\n[분석 결과]")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+    return 0
+
+
 if __name__ == "__main__":
-    import json
-    print(json.dumps(run("hanmi", "한미반도체"), ensure_ascii=False, indent=2))
+    raise SystemExit(main())
