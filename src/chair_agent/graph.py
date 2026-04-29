@@ -1,8 +1,19 @@
 from __future__ import annotations
 
+import json
 import os
+import re
+import traceback
+from pathlib import Path
+from typing import Any
 
-from langchain_openai import ChatOpenAI
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except Exception:
+    pass
+
 from langgraph.graph import END, START, StateGraph
 
 from .adapters import (
@@ -12,163 +23,662 @@ from .adapters import (
     run_market_for_chair,
     run_tech_for_chair,
 )
-from .prompts import build_chair_prompt
+from .prompts import END_MARKER, build_chair_prompt
 from .state import ChairState
 
 
-# ──────────────────────────────────────────────
-# Chair LLM 생성
-# ──────────────────────────────────────────────
-def _build_chair_llm() -> ChatOpenAI:
-    api_key = (
-        os.getenv("OPENAI_API_KEY")
-        or os.getenv("NVIDIA_API_KEY")
-        or ""
-    )
-    if not api_key:
-        raise ValueError(
-            "Chair LLM API 키가 없습니다. "
-            "OPENAI_API_KEY 또는 NVIDIA_API_KEY를 확인하세요."
+DEFAULT_MIN_REPORT_CHARS = 2800
+DEFAULT_REPORT_MAX_TOKENS = 9000
+MIN_REPORT_CHARS = int(os.getenv("CHAIR_MIN_REPORT_CHARS", str(DEFAULT_MIN_REPORT_CHARS)))
+REPORT_MAX_TOKENS = int(os.getenv("CHAIR_REPORT_MAX_TOKENS", str(DEFAULT_REPORT_MAX_TOKENS)))
+REPORT_MAX_RETRIES = int(os.getenv("CHAIR_REPORT_MAX_RETRIES", "2"))
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "y", "on"}
+
+OPINION_SCORE = {"매수": 1, "보유": 0, "매도": -1}
+AGENT_WEIGHTS = {
+    "finance": 0.30,
+    "market": 0.25,
+    "tech": 0.20,
+    "issue": 0.15,
+    "macro": 0.10,
+}
+AGENT_KO = {
+    "finance": "재무 분석",
+    "market": "시장 분석",
+    "tech": "기술 분석",
+    "issue": "이슈 분석",
+    "macro": "거시경제",
+}
+REQUIRED_REPORT_HEADINGS = [
+    "## 1. 최종 추천",
+    "## 2. 최종 추천 산정 근거",
+    "## 3. 핵심 근거",
+    "## 4. 하위 에이전트 의견 요약",
+    "### 재무 분석",
+    "### 시장 분석",
+    "### 기술 분석",
+    "### 이슈 분석",
+    "### 거시경제",
+    "## 5. 충돌 지점 및 해석",
+    "## 6. 주의점 및 리스크",
+    "## 7. 종합 의견",
+]
+
+
+def _as_dict(value: Any) -> dict[str, Any]:
+    if isinstance(value, dict):
+        return value
+    if hasattr(value, "model_dump"):
+        try:
+            dumped = value.model_dump()
+            return dumped if isinstance(dumped, dict) else {"value": dumped}
+        except Exception:
+            return {"value": str(value)}
+    return {"value": value}
+
+
+def _to_text(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, (int, float, bool)):
+        return str(value)
+    if isinstance(value, list):
+        return " / ".join(_to_text(v) for v in value if _to_text(v))
+    if isinstance(value, dict):
+        for key in (
+            "claim",
+            "summary",
+            "text",
+            "evidence",
+            "source_context",
+            "content",
+            "title",
+            "url",
+            "name",
+            "reason",
+            "value",
+        ):
+            if key in value and value.get(key) not in (None, ""):
+                text = _to_text(value.get(key))
+                if text:
+                    return text
+        try:
+            return json.dumps(value, ensure_ascii=False)
+        except Exception:
+            return str(value)
+    return str(value).strip()
+
+
+def _clip(text: str, limit: int = 260) -> str:
+    text = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
+
+
+def _normalize_opinion(value: Any) -> str:
+    text = _to_text(value)
+    if "매수" in text or text.lower() in {"buy", "bullish"}:
+        return "매수"
+    if "매도" in text or text.lower() in {"sell", "bearish"}:
+        return "매도"
+    return "보유"
+
+
+def _agent_name(opinion: dict[str, Any], default: str = "unknown") -> str:
+    for key in ("agent_name", "agent", "source_agent", "name"):
+        value = opinion.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip().lower()
+    return default
+
+
+def _tag_opinion(agent_name: str, opinion: Any) -> dict[str, Any]:
+    item = _as_dict(opinion)
+    item["agent_name"] = agent_name
+    item["agent"] = agent_name
+    item["opinion"] = _normalize_opinion(item.get("opinion") or item.get("recommendation") or item.get("final_opinion"))
+    item.setdefault("claims", [])
+    item.setdefault("evidences", [])
+    item.setdefault("source_contexts", [])
+    return item
+
+
+def _get_list(opinion: dict[str, Any], *keys: str) -> list[Any]:
+    for key in keys:
+        value = opinion.get(key)
+        if value is None:
+            continue
+        if isinstance(value, list):
+            return value
+        if isinstance(value, tuple):
+            return list(value)
+        if isinstance(value, str) and value.strip():
+            return [value]
+        if isinstance(value, dict):
+            return [value]
+    return []
+
+
+def _extract_claims(opinion: dict[str, Any], limit: int = 5) -> list[str]:
+    values = _get_list(opinion, "claims", "key_claims", "findings", "insights")
+    output: list[str] = []
+    for value in values:
+        text = _to_text(value)
+        if text and text not in output:
+            output.append(_clip(text, 240))
+        if len(output) >= limit:
+            break
+    return output
+
+
+def _extract_evidences(opinion: dict[str, Any], limit: int = 6) -> list[str]:
+    values = _get_list(opinion, "evidences", "evidence", "sources", "source_contexts", "source_context")
+    output: list[str] = []
+    for value in values:
+        if isinstance(value, dict):
+            title = _to_text(value.get("title") or value.get("name") or value.get("source") or value.get("filename"))
+            url = _to_text(value.get("url") or value.get("link"))
+            content = _to_text(value.get("text") or value.get("summary") or value.get("content") or value.get("evidence"))
+            parts = [p for p in (title, content, url) if p]
+            text = " - ".join(parts)
+        else:
+            text = _to_text(value)
+        if text and text not in output:
+            output.append(_clip(text, 300))
+        if len(output) >= limit:
+            break
+    return output
+
+
+def _extract_links(opinion: dict[str, Any], limit: int = 4) -> list[str]:
+    values: list[Any] = []
+    for key in ("evidences", "sources", "source_contexts", "news", "documents", "references"):
+        values.extend(_get_list(opinion, key))
+    links: list[str] = []
+    url_pattern = re.compile(r"https?://[^\s)\]}>,]+")
+    for value in values:
+        if isinstance(value, dict):
+            url = _to_text(value.get("url") or value.get("link") or value.get("href"))
+            title = _to_text(value.get("title") or value.get("name") or value.get("source") or value.get("filename"))
+            if url.startswith("http"):
+                label = title or url
+                line = f"[{_clip(label, 80)}]({url})"
+                if line not in links:
+                    links.append(line)
+        text = _to_text(value)
+        for url in url_pattern.findall(text):
+            line = f"[{url}]({url})"
+            if line not in links:
+                links.append(line)
+        if len(links) >= limit:
+            break
+    return links[:limit]
+
+
+def _latest_by_agent(opinions: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    latest: dict[str, dict[str, Any]] = {}
+    for op in opinions:
+        if not isinstance(op, dict):
+            continue
+        name = _agent_name(op)
+        latest[name] = op
+    return latest
+
+
+def _build_auditor_summary(audit_result: dict[str, Any]) -> dict[str, Any]:
+    if not audit_result:
+        return {}
+    keys = [
+        "passed",
+        "threshold",
+        "min_actual_match",
+        "avg_actual_match",
+        "failed_agents",
+        "receipt_path",
+        "rounds",
+        "web_verify",
+        "llm_judge",
+    ]
+    summary = {k: audit_result.get(k) for k in keys if k in audit_result}
+    if "agent_results" in audit_result:
+        compact: dict[str, Any] = {}
+        for agent, info in (audit_result.get("agent_results") or {}).items():
+            if not isinstance(info, dict):
+                continue
+            compact[agent] = {
+                "actual_match": info.get("actual_match"),
+                "status": info.get("status"),
+                "unsupported_count": len(info.get("unsupported_claims") or []),
+                "supported_count": len(info.get("supported_claims") or []),
+            }
+        summary["agent_results"] = compact
+    return summary
+
+
+def _strip_end_marker(report: str) -> str:
+    report = (report or "").strip()
+    report = report.replace(END_MARKER, "").strip()
+    return report
+
+
+def _is_complete_report(report: str) -> tuple[bool, list[str]]:
+    text = report or ""
+    missing = [heading for heading in REQUIRED_REPORT_HEADINGS if heading not in text]
+    if len(_strip_end_marker(text)) < MIN_REPORT_CHARS:
+        missing.append(f"본문 길이 부족({len(_strip_end_marker(text))} < {MIN_REPORT_CHARS})")
+    return (not missing), missing
+
+
+def _weighted_decision(opinions: list[dict[str, Any]]) -> tuple[str, float, dict[str, str]]:
+    latest = _latest_by_agent(opinions)
+    normalized: dict[str, str] = {}
+    weighted_sum = 0.0
+    for agent, weight in AGENT_WEIGHTS.items():
+        op = latest.get(agent, {})
+        opinion = _normalize_opinion(op.get("opinion"))
+        normalized[agent] = opinion
+        weighted_sum += OPINION_SCORE[opinion] * weight
+    if weighted_sum >= 0.25:
+        base = "매수"
+    elif weighted_sum <= -0.25:
+        base = "매도"
+    else:
+        base = "보유"
+    return base, weighted_sum, normalized
+
+
+def _risk_adjust_decision(base: str, opinions: list[dict[str, Any]]) -> tuple[str, list[str]]:
+    latest = _latest_by_agent(opinions)
+    reasons: list[str] = []
+    finance_text = json.dumps(latest.get("finance", {}), ensure_ascii=False)
+    market_text = json.dumps(latest.get("market", {}), ensure_ascii=False)
+    issue_text = json.dumps(latest.get("issue", {}), ensure_ascii=False)
+    risk_text = " ".join([finance_text, market_text, issue_text])
+
+    negative_patterns = [
+        "적자",
+        "마이너스",
+        "영업이익률 -",
+        "손실",
+        "고변동",
+        "변동성",
+        "MDD",
+        "하락",
+        "공매도",
+        "확인 제한",
+        "unsupported",
+    ]
+    if any(p in risk_text for p in negative_patterns):
+        reasons.append("재무·시장·이슈 영역에서 적자, 변동성, 하락 압력, 정보 검증 한계 중 일부가 확인되어 보수 조정 필요")
+
+    if base == "매수" and reasons:
+        return "보유", reasons
+    if base == "보유" and "매도" in [_normalize_opinion(latest.get(a, {}).get("opinion")) for a in ("finance", "market")]:
+        reasons.append("재무 또는 시장 핵심 축에서 매도 신호가 있어 하방 위험을 별도 반영")
+        return "보유", reasons
+    return base, reasons
+
+
+def _bullet_lines(items: list[str], fallback: str, prefix: str = "- ") -> str:
+    if not items:
+        return f"{prefix}{fallback}"
+    return "\n".join(f"{prefix}{item}" for item in items)
+
+
+def _agent_summary_block(agent: str, opinion: dict[str, Any]) -> str:
+    ko = AGENT_KO.get(agent, agent)
+    decision = _normalize_opinion(opinion.get("opinion"))
+    claims = _extract_claims(opinion, 4)
+    evidences = _extract_evidences(opinion, 4)
+    links = _extract_links(opinion, 3)
+
+    if agent == "tech":
+        evidence_line = _bullet_lines(
+            claims,
+            "기술 관련 정량·정성 근거가 부족하여 기술 우위의 세부 영역은 추가 확인 필요",
+            prefix="  - ",
+        )
+        link_line = _bullet_lines(
+            links or evidences[:3],
+            "기술 문서의 원문 링크 또는 출처명이 충분하지 않아 세부 고객사·양산 단계 검증은 제한됨",
+            prefix="  - ",
+        )
+        return (
+            f"### {ko}\n"
+            f"- **의견:** {decision}\n"
+            f"- **핵심 근거:**\n{evidence_line}\n"
+            f"- **출처/근거 링크:**\n{link_line}\n"
+            f"- **한계:** 기술 점수나 문서 수 자체를 투자 근거로 과장하지 않고, 고객사 채택·양산 현황·매출 전환 여부는 확인 제한 사항으로 분리합니다."
         )
 
-    model = os.getenv("CHAIR_MODEL") or os.getenv("OPENAI_MODEL") or "qwen/qwen3.5-122b-a10b"
-    base_url = os.getenv("OPENAI_BASE_URL", "").strip()
-
-    kwargs = {
-        "model": model,
-        "temperature": 0,
-        "api_key": api_key,
-        "timeout": 180,
-        "max_retries": 2,
-    }
-    if base_url:
-        kwargs["base_url"] = base_url
-
-    return ChatOpenAI(**kwargs)
+    claim_line = "; ".join(claims[:3]) if claims else "검증된 핵심 claim이 제한적입니다."
+    evidence_line = "; ".join(evidences[:3]) if evidences else "직접 확인 가능한 evidence가 제한적입니다."
+    return (
+        f"### {ko}\n"
+        f"- **의견:** {decision}\n"
+        f"- **핵심 근거:** {claim_line}\n"
+        f"- **한계:** {evidence_line}"
+    )
 
 
-# ──────────────────────────────────────────────
-# 하위 에이전트 노드
-# ──────────────────────────────────────────────
-def finance_node(state: ChairState) -> dict:
-    print("[Chair] finance 에이전트 실행 중...")
-    opinion = run_finance_for_chair(state["company_dir"], state["company"])
-    print(f"[Chair] finance 완료 → opinion: {opinion.get('opinion')}")
-    return {"opinions": [opinion]}
+def _build_deterministic_report(company: str, opinions: list[dict[str, Any]], audit_result: dict[str, Any] | None) -> str:
+    latest = _latest_by_agent(opinions)
+    base_decision, weighted_sum, normalized = _weighted_decision(opinions)
+    final_decision, adjust_reasons = _risk_adjust_decision(base_decision, opinions)
+
+    opinion_dist = "\n".join(
+        f"  - {AGENT_KO.get(agent, agent)} ({agent}): {normalized.get(agent, '보유')} ({OPINION_SCORE.get(normalized.get(agent, '보유'), 0):+d})"
+        for agent in AGENT_WEIGHTS
+    )
+    weighted_formula = " + ".join(
+        f"{AGENT_KO.get(agent, agent)} {AGENT_WEIGHTS[agent]:.2f}×{OPINION_SCORE.get(normalized.get(agent, '보유'), 0):+d}"
+        for agent in AGENT_WEIGHTS
+    )
+
+    all_claims: list[str] = []
+    for agent in ("finance", "market", "tech", "issue", "macro"):
+        for claim in _extract_claims(latest.get(agent, {}), 3):
+            if claim not in all_claims:
+                all_claims.append(f"**{AGENT_KO.get(agent, agent)}:** {claim}")
+        if len(all_claims) >= 5:
+            break
+    while len(all_claims) < 3:
+        all_claims.append("검증 가능한 핵심 근거가 제한적이므로 추가 데이터 확인이 필요합니다.")
+
+    audit_summary = _build_auditor_summary(audit_result or {})
+    min_match = audit_summary.get("min_actual_match")
+    avg_match = audit_summary.get("avg_actual_match")
+    web_verify = audit_summary.get("web_verify")
+    audit_line = ""
+    if min_match is not None or avg_match is not None:
+        audit_line = f" Auditor 검증에서는 min_actual_match={min_match}, avg_actual_match={avg_match}, web_verify={web_verify}로 기록되었습니다."
+
+    blocks = [
+        f"# {company} 종합 투자 보고서",
+        "",
+        "## 1. 최종 추천",
+        f"**{final_decision}**",
+        "",
+        "## 2. 최종 추천 산정 근거",
+        "- **하위 에이전트 의견 분포:**",
+        opinion_dist,
+        f"- **가중 판단:** {weighted_formula} = **{weighted_sum:+.2f}**입니다. 가중합 기준상 기본 추천은 **{base_decision}**입니다.",
+        "- **보수 조정 여부:** " + (" / ".join(adjust_reasons) if adjust_reasons else "핵심 위험이 기본 추천을 뒤집을 정도로 확인되지는 않아 기본 추천을 유지했습니다.") + audit_line,
+        "",
+        "## 3. 핵심 근거",
+        "\n".join(f"{i}. {claim}" for i, claim in enumerate(all_claims[:5], 1)),
+        "",
+        "## 4. 하위 에이전트 의견 요약",
+        _agent_summary_block("finance", latest.get("finance", {})),
+        "",
+        _agent_summary_block("market", latest.get("market", {})),
+        "",
+        _agent_summary_block("tech", latest.get("tech", {})),
+        "",
+        _agent_summary_block("issue", latest.get("issue", {})),
+        "",
+        _agent_summary_block("macro", latest.get("macro", {})),
+        "",
+        "## 5. 충돌 지점 및 해석",
+        "- 하위 에이전트 방향성이 모두 같지 않으면 단순 다수결이 아니라 AHP식 가중 판단으로 해석합니다.",
+        "- 재무와 시장은 개별 기업의 손익·주가 변동성을 직접 반영하므로 핵심 축으로 두고, 기술·이슈·거시는 성장성 및 환경 요인으로 보조 반영합니다.",
+        "- 기술 분석이 매수여도 고객사 채택, 양산, 매출 전환 근거가 부족하면 기술 점수 자체보다 검증 claim과 evidence를 우선합니다.",
+        "- Macro는 개별 기업의 직접 매출·이익을 확정하지 않으므로 최종 추천을 보조하는 신호로만 사용합니다.",
+        "",
+        "## 6. 주의점 및 리스크",
+        "- **재무 리스크:** 매출 성장과 별개로 영업이익률, 현금흐름, CAPEX, 부채비율의 방향성을 함께 확인해야 합니다.",
+        "- **시장/주가 변동성 리스크:** 52주 고저점, 단기 변동률, MDD, 공매도·수급 압력은 단기 추천을 보수화할 수 있습니다.",
+        "- **기술/사업화 리스크:** 기술 키워드나 점수가 높더라도 실제 고객사 채택, 양산 단계, 매출 인식이 확인되지 않으면 확인 제한으로 분리해야 합니다.",
+        "- **이슈/정보 부족 리스크:** 뉴스·RSS 수집 건수 자체는 투자 근거가 아니며, 본문에서 확인 가능한 사건과 출처가 있을 때만 반영해야 합니다.",
+        "",
+        "## 7. 종합 의견",
+        f"{company}에 대한 최종 판단은 **{final_decision}**입니다. 기본 가중합은 {weighted_sum:+.2f}로 계산되었고, 이는 하위 에이전트 의견을 AHP식으로 합산한 1차 판단입니다. 다만 최종 추천은 의견 개수보다 claims와 evidences의 품질을 우선해 조정했습니다. 재무와 시장 리스크가 강하게 확인될 경우 기술·거시의 긍정 신호는 성장성 근거로만 반영하고 즉시 매수 근거로 과장하지 않습니다. 기술 분석은 수집 문서 수나 카테고리 수가 아니라 실제 claim, 근거 링크, 고객사·양산·매출 전환 여부를 중심으로 해석해야 합니다. 따라서 현재 자료만으로는 핵심 리스크와 성장 모멘텀이 공존하며, 추가 원문 검증과 실적 확인 전까지는 보수적 판단이 필요합니다.",
+    ]
+    return "\n".join(blocks).strip()
 
 
-def market_node(state: ChairState) -> dict:
-    print("[Chair] market 에이전트 실행 중...")
-    opinion = run_market_for_chair(state["company"])
-    print(f"[Chair] market 완료 → opinion: {opinion.get('opinion')}")
-    return {"opinions": [opinion]}
+def _make_llm():
+    try:
+        from langchain_openai import ChatOpenAI
+    except Exception as exc:
+        print(f"[Chair] langchain_openai 로드 실패 → fallback 보고서 사용: {exc}")
+        return None
+
+    api_key = os.getenv("NVIDIA_PARALLEL_API_KEY") or os.getenv("NVIDIA_API_KEY")
+    base_url = os.getenv("NVIDIA_PARALLEL_BASE_URL") or os.getenv("NVIDIA_BASE_URL") or "https://integrate.api.nvidia.com/v1"
+    model = os.getenv("NVIDIA_PARALLEL_MODEL") or "qwen/qwen3.5-122b-a10b"
+    if not api_key:
+        print("[Chair] NVIDIA API 키가 없어 fallback 보고서를 생성합니다.")
+        return None
+    try:
+        return ChatOpenAI(
+            model=model,
+            api_key=api_key,
+            base_url=base_url,
+            temperature=0,
+            max_tokens=REPORT_MAX_TOKENS,
+            timeout=int(os.getenv("REQUEST_TIMEOUT", "60")),
+        )
+    except TypeError:
+        return ChatOpenAI(
+            model=model,
+            api_key=api_key,
+            base_url=base_url,
+            temperature=0,
+            max_tokens=REPORT_MAX_TOKENS,
+        )
 
 
-def tech_node(state: ChairState) -> dict:
-    print("[Chair] tech 에이전트 실행 중...")
-    opinion = run_tech_for_chair(state["company_dir"], state["company"])
-    print(f"[Chair] tech 완료 → opinion: {opinion.get('opinion')}")
-    return {"opinions": [opinion]}
-
-
-def issue_node(state: ChairState) -> dict:
-    print("[Chair] issue 에이전트 실행 중...")
-    opinion = run_issue_for_chair(state["company"])
-    print(f"[Chair] issue 완료 → opinion: {opinion.get('opinion')}")
-    return {"opinions": [opinion]}
-
-
-def macro_node(state: ChairState) -> dict:
-    print("[Chair] macro 에이전트 실행 중...")
-    opinion = run_macro_for_chair(state["company"])
-    print(f"[Chair] macro 완료 → opinion: {opinion.get('opinion')}")
-    return {"opinions": [opinion]}
-
-
-# ──────────────────────────────────────────────
-# Auditor Hook (현재 pass-through)
-#
-# 나중에 auditor_agent 패키지가 구현되면
-# 이 노드에서 auditor_agent를 import하여 검증합니다.
-# 현재는 검증 없이 통과합니다.
-# ──────────────────────────────────────────────
-def auditor_hook_node(state: ChairState) -> dict:
-    # TODO: auditor_agent 구현 후 연동
-    # from auditor_agent import validate_opinions
-    # auditor_result = validate_opinions(state.get("opinions", []))
-    # return {"auditor_result": auditor_result}
-
-    opinions = state.get("opinions", [])
-    agent_ids = [o.get("agent", "?") for o in opinions]
-    print(f"[Chair] Auditor hook (skip) - 수집된 의견서: {agent_ids}")
-    return {}
-
-
-# ──────────────────────────────────────────────
-# Chair 노드
-# ──────────────────────────────────────────────
-def chair_node(state: ChairState) -> dict:
-    """5개 하위 에이전트 JSON 의견서를 종합하여 최종 Markdown 보고서를 생성합니다."""
-    company = state.get("company", "")
-    opinions = state.get("opinions", [])
-
-    print(f"[Chair] 최종 보고서 생성 중... ({len(opinions)}개 의견서)")
-    for op in opinions:
-        print(f"  - [{op.get('agent')}] opinion={op.get('opinion')}, "
-              f"summary={op.get('summary', '')[:60]}...")
-
-    prompt = build_chair_prompt(company, opinions)
-    llm = _build_chair_llm()
+def _invoke_llm(llm: Any, prompt: str) -> str:
     result = llm.invoke(prompt)
-
-    content = result.content if hasattr(result, "content") else str(result)
+    content = getattr(result, "content", result)
     if isinstance(content, list):
-        content = "".join(getattr(item, "text", str(item)) for item in content)
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, dict):
+                parts.append(str(item.get("text") or item.get("content") or item))
+            else:
+                parts.append(str(item))
+        return "\n".join(parts).strip()
+    return str(content).strip()
 
-    report = content.strip()
-    if report.startswith("```"):
-        lines = report.split("\n")
-        if lines[-1].strip() == "```":
-            lines = lines[1:-1]
-        elif lines[0].startswith("```"):
-            lines = lines[1:]
-        report = "\n".join(lines).strip()
 
+def _write_report(company_dir: str, report: str) -> Path:
+    out_dir = Path("workspace") / "outputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{company_dir}_chair_report.md"
+    path.write_text(report, encoding="utf-8")
+    return path
+
+
+def finance_node(state: ChairState) -> dict[str, Any]:
+    print("[Chair] finance 에이전트 실행 중...")
+    try:
+        opinion = run_finance_for_chair(state["company_dir"], state["company"])
+    except Exception as exc:
+        print(f"[Chair] finance 실패 → 보유 fallback: {exc}")
+        opinion = {"opinion": "보유", "claims": [f"finance 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
+    tagged = _tag_opinion("finance", opinion)
+    print(f"[Chair] finance 완료 → opinion: {tagged.get('opinion')}")
+    return {"opinions": [tagged]}
+
+
+def issue_node(state: ChairState) -> dict[str, Any]:
+    print("[Chair] issue 에이전트 실행 중...")
+    try:
+        opinion = run_issue_for_chair(state["company"])
+    except Exception as exc:
+        print(f"[Chair] issue 실패 → 보유 fallback: {exc}")
+        opinion = {"opinion": "보유", "claims": [f"issue 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
+    tagged = _tag_opinion("issue", opinion)
+    print(f"[Chair] issue 완료 → opinion: {tagged.get('opinion')}")
+    return {"opinions": [tagged]}
+
+
+def macro_node(state: ChairState) -> dict[str, Any]:
+    print("[Chair] macro 에이전트 실행 중...")
+    try:
+        opinion = run_macro_for_chair(state["company"])
+    except Exception as exc:
+        print(f"[Chair] macro 실패 → 보유 fallback: {exc}")
+        opinion = {"opinion": "보유", "claims": [f"macro 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
+    tagged = _tag_opinion("macro", opinion)
+    print(f"[Chair] macro 완료 → opinion: {tagged.get('opinion')}")
+    return {"opinions": [tagged]}
+
+
+def market_node(state: ChairState) -> dict[str, Any]:
+    print("[Chair] market 에이전트 실행 중...")
+    try:
+        opinion = run_market_for_chair(state["company"])
+    except Exception as exc:
+        print(f"[Chair] market 실패 → 보유 fallback: {exc}")
+        opinion = {"opinion": "보유", "claims": [f"market 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
+    tagged = _tag_opinion("market", opinion)
+    print(f"[Chair] market 완료 → opinion: {tagged.get('opinion')}")
+    return {"opinions": [tagged]}
+
+
+def tech_node(state: ChairState) -> dict[str, Any]:
+    print("[Chair] tech 에이전트 실행 중...")
+    try:
+        opinion = run_tech_for_chair(state["company_dir"], state["company"])
+    except Exception as exc:
+        print(f"[Chair] tech 실패 → 보유 fallback: {exc}")
+        opinion = {"opinion": "보유", "claims": [f"tech 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
+    tagged = _tag_opinion("tech", opinion)
+    print(f"[Chair] tech 완료 → opinion: {tagged.get('opinion')}")
+    return {"opinions": [tagged]}
+
+
+def auditor_hook_node(state: ChairState) -> dict[str, Any]:
+    opinions = list(state.get("opinions") or [])
+    print(f"[Chair] First Auditor 시작 - 수집된 의견서: {[ _agent_name(o) for o in opinions if isinstance(o, dict) ]}")
+    try:
+        from auditor_agent.first_gate import run_first_auditor
+
+        result = run_first_auditor(
+            company_dir=state["company_dir"],
+            company=state["company"],
+            opinions=opinions,
+        )
+    except TypeError:
+        from auditor_agent.first_gate import run_first_auditor
+
+        result = run_first_auditor(state["company_dir"], state["company"], opinions)
+    except Exception as exc:
+        print("[Chair] First Auditor 실행 오류")
+        print(traceback.format_exc())
+        raise RuntimeError(f"First Auditor 실행 실패: {exc}") from exc
+
+    if not isinstance(result, dict):
+        result = _as_dict(result)
+
+    print(
+        "[Chair] First Auditor 결과: "
+        f"passed={result.get('passed')} "
+        f"min_actual_match={result.get('min_actual_match')} "
+        f"threshold={float(result.get('threshold', 0.85)):.0%} "
+        f"receipt={result.get('receipt_path') or result.get('receipt')}"
+    )
+
+    if not result.get("passed") and not _env_bool("AUDITOR_FIRST_FAIL_OPEN", False):
+        failed_agents = result.get("failed_agents") or []
+        raise RuntimeError(
+            "First Auditor 검증 실패: "
+            f"실제정보 일치율 {float(result.get('threshold', 0.85)):.0%} 기준 미통과. "
+            f"failed_agents={failed_agents}, receipt={result.get('receipt_path') or result.get('receipt')}"
+        )
+
+    verified = result.get("verified_opinions") or result.get("opinions") or opinions
+    if not isinstance(verified, list):
+        verified = opinions
+    verified = [_tag_opinion(_agent_name(o, f"agent_{i}"), o) for i, o in enumerate(verified) if isinstance(o, dict)]
+
+    return {"audited_opinions": verified, "auditor_result": result}
+
+
+def final_report_node(state: ChairState) -> dict[str, Any]:
+    company = state["company"]
+    company_dir = state["company_dir"]
+    opinions = list(state.get("audited_opinions") or state.get("opinions") or [])
+    audit_result = state.get("auditor_result") or {}
+    audit_summary = _build_auditor_summary(audit_result)
+
+    print(f"[Chair] 최종 보고서 생성 중... ({len(opinions)}개 검증 의견서)")
+    for op in opinions:
+        if not isinstance(op, dict):
+            continue
+        agent = _agent_name(op)
+        print(
+            f"  - [{agent}] opinion={op.get('opinion')}, "
+            f"auditor_status={op.get('auditor_status')}, "
+            f"claims={len(_get_list(op, 'claims'))}, "
+            f"evidences={len(_get_list(op, 'evidences', 'source_contexts'))}"
+        )
+
+    prompt = build_chair_prompt(company=company, opinions=opinions, auditor_summary=audit_summary)
+    llm = _make_llm()
+    report = ""
+    if llm is not None:
+        last_missing: list[str] = []
+        for attempt in range(1, REPORT_MAX_RETRIES + 2):
+            extra = "" if attempt == 1 else (
+                "\n\n[재작성 지시]\n"
+                f"이전 출력은 불완전했습니다. 누락 항목: {', '.join(last_missing)}.\n"
+                "반드시 1~7번 전체 섹션과 각 하위 에이전트 소제목을 모두 작성하고, 마지막 줄에 완료 표식을 출력하세요."
+            )
+            try:
+                candidate = _invoke_llm(llm, prompt + extra)
+            except Exception as exc:
+                print(f"[Chair] LLM 보고서 생성 실패 attempt={attempt}: {exc}")
+                break
+            complete, missing = _is_complete_report(candidate)
+            report = candidate
+            if complete:
+                break
+            last_missing = missing
+            print(f"[Chair] 보고서 불완전 → 재시도 {attempt}/{REPORT_MAX_RETRIES + 1}, missing={missing}")
+
+    report = _strip_end_marker(report)
+    complete, missing = _is_complete_report(report)
+    if not complete:
+        print(f"[Chair] LLM 보고서가 짧거나 누락 섹션 있음 → deterministic fallback 사용: {missing}")
+        report = _build_deterministic_report(company, opinions, audit_result)
+
+    path = _write_report(company_dir, report)
     print(f"[Chair] 보고서 생성 완료 ({len(report)} chars)")
+    print("\n" + "=" * 60)
+    print(f" 최종 보고서 저장 완료: {path}")
+    print("=" * 60 + "\n")
+    print(report)
     return {"chair_report": report}
 
 
-# ──────────────────────────────────────────────
-# 그래프 빌드
-# ──────────────────────────────────────────────
 def build_chair_graph():
-    """병렬 fan-out → auditor hook → chair 구조의 StateGraph를 생성합니다."""
-    builder = StateGraph(ChairState)
+    graph = StateGraph(ChairState)
 
-    builder.add_node("finance_node", finance_node)
-    builder.add_node("market_node", market_node)
-    builder.add_node("tech_node", tech_node)
-    builder.add_node("issue_node", issue_node)
-    builder.add_node("macro_node", macro_node)
-    builder.add_node("auditor_hook", auditor_hook_node)
-    builder.add_node("chair_node", chair_node)
+    graph.add_node("finance", finance_node)
+    graph.add_node("issue", issue_node)
+    graph.add_node("macro", macro_node)
+    graph.add_node("market", market_node)
+    graph.add_node("tech", tech_node)
+    graph.add_node("auditor_hook", auditor_hook_node)
+    graph.add_node("final_report", final_report_node)
 
-    # Fan-out: START → 5개 노드 (병렬 실행)
-    builder.add_edge(START, "finance_node")
-    builder.add_edge(START, "market_node")
-    builder.add_edge(START, "tech_node")
-    builder.add_edge(START, "issue_node")
-    builder.add_edge(START, "macro_node")
+    for node in ("finance", "issue", "macro", "market", "tech"):
+        graph.add_edge(START, node)
+        graph.add_edge(node, "auditor_hook")
 
-    # Fan-in: 5개 노드 → auditor_hook (전부 완료 후 실행)
-    builder.add_edge("finance_node", "auditor_hook")
-    builder.add_edge("market_node", "auditor_hook")
-    builder.add_edge("tech_node", "auditor_hook")
-    builder.add_edge("issue_node", "auditor_hook")
-    builder.add_edge("macro_node", "auditor_hook")
-
-    # auditor_hook → chair → END
-    builder.add_edge("auditor_hook", "chair_node")
-    builder.add_edge("chair_node", END)
-
-    return builder.compile()
+    graph.add_edge("auditor_hook", "final_report")
+    graph.add_edge("final_report", END)
+    return graph.compile()

@@ -3,49 +3,88 @@ from __future__ import annotations
 import json
 import os
 import time
+import warnings
 
-from langchain_openai import ChatOpenAI
+from langchain_nvidia_ai_endpoints import ChatNVIDIA
 
-from .config import OPENAI_API_KEY
+from .config import NVIDIA_PARALLEL_API_KEY, NVIDIA_PARALLEL_BASE_URL, NVIDIA_PARALLEL_MODEL
 from .prompts import MARKET_PROMPT
 from .schemas import MarketState
 
 
-def build_llm() -> ChatOpenAI:
-    api_key = (
-        os.getenv("MARKET_OPENAI_API_KEY")
-        or os.getenv("OPENAI_API_KEY")
-        or os.getenv("NVIDIA_API_KEY")
-        or OPENAI_API_KEY
-    )
-    if not api_key:
-        raise ValueError(
-            "API 키가 비어 있습니다. .env 파일의 MARKET_OPENAI_API_KEY, OPENAI_API_KEY 또는 NVIDIA_API_KEY를 확인하세요."
-        )
+warnings.filterwarnings(
+    "ignore",
+    message=r"Found .* in available_models, but type is unknown.*",
+    category=UserWarning,
+)
 
-    model = (
-        os.getenv("MARKET_OPENAI_MODEL")
-        or os.getenv("OPENAI_MODEL")
-        or "qwen/qwen3.5-122b-a10b"
-    )
 
-    base_url = (
-        os.getenv("MARKET_OPENAI_BASE_URL")
-        or os.getenv("OPENAI_BASE_URL")
-        or ""
-    ).strip()
+def _env_first(*names: str, default: str = "") -> str:
+    for name in names:
+        value = os.getenv(name)
+        if value and value.strip():
+            return value.strip()
+    return default
 
+
+def _build_chat_nvidia(
+    *,
+    api_key: str,
+    model: str,
+    base_url: str = "",
+    temperature: float = 0,
+) -> ChatNVIDIA:
     kwargs = {
         "model": model,
-        "temperature": 0,
+        "temperature": temperature,
         "api_key": api_key,
-        "timeout": 120,
-        "max_retries": 1,
     }
+
     if base_url:
         kwargs["base_url"] = base_url
 
-    return ChatOpenAI(**kwargs)
+    try:
+        return ChatNVIDIA(**kwargs)
+    except TypeError:
+        # 일부 버전에서는 base_url 인자를 직접 받지 못할 수 있어서 fallback 처리
+        kwargs.pop("base_url", None)
+        return ChatNVIDIA(**kwargs)
+
+
+def build_llm() -> ChatNVIDIA:
+    api_key = _env_first(
+        "MARKET_NVIDIA_API_KEY",
+        "NVIDIA_PARALLEL_API_KEY",
+        "OPENAI_API_KEY",
+        default=NVIDIA_PARALLEL_API_KEY,
+    )
+
+    if not api_key:
+        raise ValueError(
+            "Market LLM API 키가 없습니다. "
+            "MARKET_NVIDIA_API_KEY 또는 NVIDIA_PARALLEL_API_KEY를 확인하세요."
+        )
+
+    model = _env_first(
+        "MARKET_NVIDIA_MODEL",
+        "NVIDIA_PARALLEL_MODEL",
+        "OPENAI_MODEL",
+        default=NVIDIA_PARALLEL_MODEL,
+    )
+
+    base_url = _env_first(
+        "MARKET_NVIDIA_BASE_URL",
+        "NVIDIA_PARALLEL_BASE_URL",
+        "OPENAI_BASE_URL",
+        default=NVIDIA_PARALLEL_BASE_URL,
+    )
+
+    return _build_chat_nvidia(
+    api_key=api_key,
+    model=model,
+    base_url=base_url,
+    temperature=0,
+)
 
 
 def clean_json(text: str) -> dict:
@@ -72,6 +111,8 @@ def _normalize_content(content) -> str:
 def _fallback_analysis(company: str, error_message: str) -> dict:
     return {
         "company": company,
+        "opinion": "보유",
+        "confidence": 0.8,
         "summary": f"{company} 분석 중 LLM 호출 오류가 발생해 fallback 결과를 반환합니다.",
         "total_score": None,
         "scoring": {},
@@ -87,7 +128,7 @@ def _fallback_analysis(company: str, error_message: str) -> dict:
     }
 
 
-def analyze_node(state: MarketState, llm: ChatOpenAI) -> dict:
+def analyze_node(state: MarketState, llm: ChatNVIDIA) -> dict:
     company = state["company"]
 
     payload = {
@@ -108,8 +149,9 @@ def analyze_node(state: MarketState, llm: ChatOpenAI) -> dict:
 
     last_error = None
     content = ""
+    max_attempts = int(os.getenv("MARKET_LLM_MAX_ATTEMPTS", "1"))
 
-    for attempt in range(1, 4):
+    for attempt in range(1, max_attempts + 1):
         try:
             result = llm.invoke(prompt_text)
             content = _normalize_content(
@@ -120,6 +162,12 @@ def analyze_node(state: MarketState, llm: ChatOpenAI) -> dict:
                 raise ValueError("LLM 응답이 비어 있습니다.")
 
             analysis = clean_json(content)
+
+            if "opinion" not in analysis or analysis.get("opinion") not in {"매수", "보유", "매도"}:
+                analysis["opinion"] = "보유"
+
+            if "confidence" not in analysis or analysis.get("confidence") in (None, ""):
+                analysis["confidence"] = 0.8
 
             if "scoring" in analysis and isinstance(analysis["scoring"], dict):
                 analysis["total_score"] = sum(
@@ -133,9 +181,9 @@ def analyze_node(state: MarketState, llm: ChatOpenAI) -> dict:
 
         except Exception as e:
             last_error = str(e)
-            print(f"  [{company}] LLM 호출/파싱 오류 (시도 {attempt}/3): {e}")
+            print(f"  [{company}] LLM 호출/파싱 오류 (시도 {attempt}/{max_attempts}): {e}")
 
-            if attempt < 3:
+            if attempt < max_attempts:
                 time.sleep(2)
 
     analysis = _fallback_analysis(company, last_error or "알 수 없는 오류")

@@ -15,8 +15,9 @@ class ChairState(TypedDict, total=False):
     # 각 노드는 {"opinions": [dict]} 를 반환하고, reducer가 list를 합친다.
     opinions: Annotated[list[dict[str, Any]], operator.add]
 
-    # ── Auditor 관련 (현재 미사용, 향후 확장용) ──
+    # ── Auditor 관련 ──
     auditor_result: dict[str, Any]
+    audited_opinions: list[dict[str, Any]]
 
     # ── Chair 최종 출력 ──
     chair_report: str
