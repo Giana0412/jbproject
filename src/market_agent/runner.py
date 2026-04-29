@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 from typing import Any
 
@@ -151,16 +152,23 @@ def _build_market_evidences(result: dict, analysis: dict, company: str) -> list[
         )
         for item in news_data[:5]:
             if isinstance(item, dict):
-                title = _clean(item.get("title") or item.get("headline") or item.get("summary"), 220)
+                title = _clean(
+                    item.get("title") or item.get("headline") or item.get("summary"),
+                    220,
+                )
                 if title:
                     _add_ev(
                         rows,
                         source_type="market_news",
-                        source=_clean(item.get("source") or item.get("url") or "news_data", 160),
+                        source=_clean(
+                            item.get("source") or item.get("url") or "news_data",
+                            160,
+                        ),
                         metric="news_title",
                         value=None,
                         unit=None,
-                        period=_clean(item.get("publishedAt") or item.get("date"), 30) or None,
+                        period=_clean(item.get("publishedAt") or item.get("date"), 30)
+                        or None,
                         snippet=f"{company} 관련 마켓 뉴스 제목: {title}",
                     )
             elif item:
@@ -287,3 +295,29 @@ def run_market_reports(companies: list[str] | None = None) -> dict[str, dict]:
         print(f"\n[{company}] 분석 결과:")
         print(json.dumps(result, ensure_ascii=False, indent=2))
     return reports
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Market Agent CLI entry point.
+
+    main.py의 AGENT_ENTRY_MAP이 market_agent.runner.main을 호출하므로,
+    market 명령만 개별 실행될 수 있도록 runner에 최소 진입점을 제공합니다.
+    """
+    parser = argparse.ArgumentParser(description="Market Agent - 시장/재무 리포트 생성")
+    parser.add_argument(
+        "--company",
+        type=str,
+        required=False,
+        help="분석할 회사명 (예: 네패스). 비우면 DEFAULT_COMPANIES 전체 실행",
+    )
+
+    args = parser.parse_args(argv)
+
+    if args.company:
+        result = run_market_report(args.company)
+        print(f"\n[{args.company}] 분석 결과:")
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        run_market_reports()
+
+    return 0
