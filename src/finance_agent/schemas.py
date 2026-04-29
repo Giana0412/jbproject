@@ -1,11 +1,14 @@
 from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 
+
 class EvidenceItem(BaseModel):
+    evidence_id: Optional[str] = None
     category: Literal["financial", "price", "industry", "valuation"]
     metric: str
     value: str | float | int | None
     rationale: str
+
 
 class Report(BaseModel):
     agent: Literal["finance"] = "finance"
