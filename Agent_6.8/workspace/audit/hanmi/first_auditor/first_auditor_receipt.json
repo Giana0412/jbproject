@@ -1,0 +1,1203 @@
+{
+  "packet_version": "first_auditor_v4_with_web_verification_attached",
+  "created_at": "2026-04-29T12:38:16.088469+00:00",
+  "company_dir": "hanmi",
+  "company": "한미반도체",
+  "round": 1,
+  "max_rounds": 5,
+  "pass_threshold": 0.85,
+  "fast_mode": false,
+  "auditor_llm_judge_enabled": true,
+  "auditor_llm_enabled": true,
+  "auditor_llm_model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+  "auditor_base_url": "https://integrate.api.nvidia.com/v1",
+  "web_check_enabled": false,
+  "web_verify_info": {
+    "web_verify_model": "deepseek-ai/deepseek-v4-pro",
+    "web_verify_base_url": "https://integrate.api.nvidia.com/v1",
+    "naver_enabled": true,
+    "serper_enabled": true,
+    "web_verify_llm_enabled": true
+  },
+  "web_crosscheck": null,
+  "web_crosscheck_llm_enabled": false,
+  "web_crosscheck_model": null,
+  "web_crosscheck_base_url": "https://integrate.api.nvidia.com/v1",
+  "web_crosscheck_key_configured": null,
+  "result": {
+    "round": 1,
+    "passed": true,
+    "pass_threshold": 0.85,
+    "min_actual_match_ratio": 0.8545,
+    "avg_actual_match_ratio": 0.8932,
+    "failed_agents": [],
+    "agent_results": [
+      {
+        "agent": "tech",
+        "passed": true,
+        "actual_match_ratio": 0.8545,
+        "base_actual_match_ratio": 0.8545,
+        "pass_threshold": 0.85,
+        "local_evidence": {
+          "score": 0.8225,
+          "issues": [
+            "evidence_contract enforcement failed: enforce_evidence_contract() missing 1 required keyword-only argument: 'agent_name'"
+          ],
+          "contract": {
+            "score": 0.965,
+            "evidence_count": 10,
+            "strong_evidence_count": 9,
+            "claim_count": 6,
+            "evidence_id_coverage": 1.0,
+            "valid_evidence_ref_coverage": 1.0,
+            "non_self_evidence_coverage": 0.9
+          },
+          "claim_avg_score": 0.8912,
+          "claim_min_score": 0.7825,
+          "context_score": 0.088,
+          "claim_scores": [
+            {
+              "score": 0.7825,
+              "text_support": 0.25,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 1,
+              "claim_text": "한미반도체 기술 카테고리 category_1: category_1",
+              "evidence_ids": [
+                "tech.ev.004"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 0.7825,
+              "text_support": 0.25,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 2,
+              "claim_text": "한미반도체 기술 카테고리 category_2: category_2",
+              "evidence_ids": [
+                "tech.ev.005"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 0.7825,
+              "text_support": 0.25,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 3,
+              "claim_text": "한미반도체 기술 카테고리 category_3: category_3",
+              "evidence_ids": [
+                "tech.ev.006"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 4,
+              "claim_text": "total_score 값은 28score입니다.",
+              "evidence_ids": [
+                "tech.ev.001"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.6,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 5,
+              "claim_text": "collected_doc_count 값은 2count입니다.",
+              "evidence_ids": [
+                "tech.ev.002"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 6,
+              "claim_text": "category_count 값은 7count입니다.",
+              "evidence_ids": [
+                "tech.ev.003"
+              ],
+              "selected_evidence_count": 1
+            }
+          ]
+        },
+        "claim_evidence_packet": {
+          "score": 1.0,
+          "pass": true,
+          "pass_threshold": 0.75,
+          "claim_count": 6,
+          "supported_count": 6,
+          "unsupported_count": 0,
+          "supported_claims": [
+            "한미반도체 기술 카테고리 category_1: category_1",
+            "한미반도체 기술 카테고리 category_2: category_2",
+            "한미반도체 기술 카테고리 category_3: category_3",
+            "total_score 값은 28score입니다.",
+            "collected_doc_count 값은 2count입니다.",
+            "category_count 값은 7count입니다."
+          ],
+          "unsupported_claims": [],
+          "issues": [],
+          "claim_results": [
+            {
+              "claim_id": "tech.cl.004",
+              "text": "한미반도체 기술 카테고리 category_1: category_1",
+              "evidence_ids": [
+                "tech.ev.004"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "tech.cl.005",
+              "text": "한미반도체 기술 카테고리 category_2: category_2",
+              "evidence_ids": [
+                "tech.ev.005"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "tech.cl.006",
+              "text": "한미반도체 기술 카테고리 category_3: category_3",
+              "evidence_ids": [
+                "tech.ev.006"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "tech.auto_cl.004",
+              "text": "total_score 값은 28score입니다.",
+              "evidence_ids": [
+                "tech.ev.001"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "tech.auto_cl.006",
+              "text": "collected_doc_count 값은 2count입니다.",
+              "evidence_ids": [
+                "tech.ev.002"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "tech.auto_cl.008",
+              "text": "category_count 값은 7count입니다.",
+              "evidence_ids": [
+                "tech.ev.003"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            }
+          ],
+          "checked": true
+        },
+        "llm_judge": {
+          "checked": false,
+          "score": null,
+          "reason": "AUDITOR LLM failed: Request timed out."
+        },
+        "web_crosscheck": {
+          "checked": false,
+          "score": null,
+          "pass": false,
+          "reason": "AUDITOR_FIRST_ENABLE_WEB is disabled",
+          "supported_claims": [],
+          "unsupported_claims": []
+        }
+      },
+      {
+        "agent": "finance",
+        "passed": true,
+        "actual_match_ratio": 0.855,
+        "base_actual_match_ratio": 0.855,
+        "pass_threshold": 0.85,
+        "local_evidence": {
+          "score": 0.8232,
+          "issues": [
+            "evidence_contract enforcement failed: enforce_evidence_contract() missing 1 required keyword-only argument: 'agent_name'"
+          ],
+          "contract": {
+            "score": 0.9562,
+            "evidence_count": 8,
+            "strong_evidence_count": 7,
+            "claim_count": 5,
+            "evidence_id_coverage": 1.0,
+            "valid_evidence_ref_coverage": 1.0,
+            "non_self_evidence_coverage": 0.875
+          },
+          "claim_avg_score": 0.8695,
+          "claim_min_score": 0.532,
+          "context_score": 0.3761,
+          "claim_scores": [
+            {
+              "score": 0.8155,
+              "text_support": 0.2727,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 1,
+              "claim_text": "매출 급성장 (2024 년 251.5% 증가) 에 따른 시장 점유율 확대 및 기술력 입증",
+              "evidence_ids": [
+                "finance.ev.001"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 0.532,
+              "text_support": 0.0773,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 2,
+              "claim_text": "높은 주가 변동성 (기간 중 최대 낙폭 -68.5% 이상) 및 시장 심리 의존도",
+              "evidence_ids": [
+                "finance.ev.005",
+                "finance.ev.006",
+                "finance.ev.007"
+              ],
+              "selected_evidence_count": 3
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.6,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 3,
+              "claim_text": "2024 기준 Operating Margin 값은 -43.59%입니다.",
+              "evidence_ids": [
+                "finance.ev.002"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 4,
+              "claim_text": "2025 기준 Capex 값은 93,735,028,436원입니다.",
+              "evidence_ids": [
+                "finance.ev.003"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.6,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 5,
+              "claim_text": "2025 기준 Current Ratio 값은 410.65%입니다.",
+              "evidence_ids": [
+                "finance.ev.004"
+              ],
+              "selected_evidence_count": 1
+            }
+          ]
+        },
+        "claim_evidence_packet": {
+          "score": 1.0,
+          "pass": true,
+          "pass_threshold": 0.75,
+          "claim_count": 5,
+          "supported_count": 5,
+          "unsupported_count": 0,
+          "supported_claims": [
+            "매출 급성장 (2024 년 251.5% 증가) 에 따른 시장 점유율 확대 및 기술력 입증",
+            "높은 주가 변동성 (기간 중 최대 낙폭 -68.5% 이상) 및 시장 심리 의존도",
+            "2024 기준 Operating Margin 값은 -43.59%입니다.",
+            "2025 기준 Capex 값은 93,735,028,436원입니다.",
+            "2025 기준 Current Ratio 값은 410.65%입니다."
+          ],
+          "unsupported_claims": [],
+          "issues": [],
+          "claim_results": [
+            {
+              "claim_id": "finance.cl.001",
+              "text": "매출 급성장 (2024 년 251.5% 증가) 에 따른 시장 점유율 확대 및 기술력 입증",
+              "evidence_ids": [
+                "finance.ev.001"
+              ],
+              "supported": true,
+              "score": 0.8545,
+              "number_ratio": 1.0,
+              "token_ratio": 0.2727,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {
+                "sales_growth": [
+                  "finance.ev.001"
+                ]
+              },
+              "reason": "supported"
+            },
+            {
+              "claim_id": "finance.cl.005",
+              "text": "높은 주가 변동성 (기간 중 최대 낙폭 -68.5% 이상) 및 시장 심리 의존도",
+              "evidence_ids": [
+                "finance.ev.005",
+                "finance.ev.006",
+                "finance.ev.007"
+              ],
+              "supported": true,
+              "score": 0.8364,
+              "number_ratio": 1.0,
+              "token_ratio": 0.1818,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {
+                "mdd": [
+                  "finance.ev.005"
+                ],
+                "price": [
+                  "finance.ev.005",
+                  "finance.ev.006",
+                  "finance.ev.007"
+                ]
+              },
+              "reason": "supported"
+            },
+            {
+              "claim_id": "finance.auto_cl.003",
+              "text": "2024 기준 Operating Margin 값은 -43.59%입니다.",
+              "evidence_ids": [
+                "finance.ev.002"
+              ],
+              "supported": true,
+              "score": 0.92,
+              "number_ratio": 1.0,
+              "token_ratio": 0.6,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {
+                "operating_profit": [
+                  "finance.ev.002"
+                ]
+              },
+              "reason": "supported"
+            },
+            {
+              "claim_id": "finance.auto_cl.005",
+              "text": "2025 기준 Capex 값은 93,735,028,436원입니다.",
+              "evidence_ids": [
+                "finance.ev.003"
+              ],
+              "supported": true,
+              "score": 0.9,
+              "number_ratio": 1.0,
+              "token_ratio": 0.5,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "finance.auto_cl.007",
+              "text": "2025 기준 Current Ratio 값은 410.65%입니다.",
+              "evidence_ids": [
+                "finance.ev.004"
+              ],
+              "supported": true,
+              "score": 0.92,
+              "number_ratio": 1.0,
+              "token_ratio": 0.6,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {
+                "current_ratio": [
+                  "finance.ev.004"
+                ]
+              },
+              "reason": "supported"
+            }
+          ],
+          "checked": true
+        },
+        "llm_judge": {
+          "checked": false,
+          "score": null,
+          "reason": "AUDITOR LLM failed: Request timed out."
+        },
+        "web_crosscheck": {
+          "checked": false,
+          "score": null,
+          "pass": false,
+          "reason": "AUDITOR_FIRST_ENABLE_WEB is disabled",
+          "supported_claims": [],
+          "unsupported_claims": []
+        }
+      },
+      {
+        "agent": "market",
+        "passed": true,
+        "actual_match_ratio": 0.9228,
+        "base_actual_match_ratio": 0.9228,
+        "pass_threshold": 0.85,
+        "local_evidence": {
+          "score": 0.9058,
+          "issues": [
+            "evidence_contract enforcement failed: enforce_evidence_contract() missing 1 required keyword-only argument: 'agent_name'"
+          ],
+          "contract": {
+            "score": 0.987,
+            "evidence_count": 27,
+            "strong_evidence_count": 26,
+            "claim_count": 12,
+            "evidence_id_coverage": 1.0,
+            "valid_evidence_ref_coverage": 1.0,
+            "non_self_evidence_coverage": 0.963
+          },
+          "claim_avg_score": 1.0,
+          "claim_min_score": 1.0,
+          "context_score": 0.088,
+          "claim_scores": [
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 1,
+              "claim_text": "한미반도체 stock_data.current_price 값은 151000.0입니다.",
+              "evidence_ids": [
+                "market.ev.001"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 2,
+              "claim_text": "한미반도체 stock_data.week52_high 값은 379500.0입니다.",
+              "evidence_ids": [
+                "market.ev.002"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 3,
+              "claim_text": "한미반도체 stock_data.week52_low 값은 74600.0입니다.",
+              "evidence_ids": [
+                "market.ev.003"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.4,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 4,
+              "claim_text": "한미반도체 stock_data.beta 값은 0입니다.",
+              "evidence_ids": [
+                "market.ev.004"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.4,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 5,
+              "claim_text": "한미반도체 stock_data.volume 값은 1775578입니다.",
+              "evidence_ids": [
+                "market.ev.005"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5714,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 6,
+              "claim_text": "한미반도체 stock_data.price_change_5d 값은 25.04입니다.",
+              "evidence_ids": [
+                "market.ev.006"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 7,
+              "claim_text": "oecd_data.G20 값은 100.59입니다.",
+              "evidence_ids": [
+                "market.ev.007"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 8,
+              "claim_text": "oecd_data.한국 값은 102.28입니다.",
+              "evidence_ids": [
+                "market.ev.008"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 9,
+              "claim_text": "oecd_data.미국 값은 100.89입니다.",
+              "evidence_ids": [
+                "market.ev.009"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 10,
+              "claim_text": "oecd_data.중국 값은 98.49입니다.",
+              "evidence_ids": [
+                "market.ev.010"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 11,
+              "claim_text": "static_data.base.52주베타 값은 1.64입니다.",
+              "evidence_ids": [
+                "market.ev.015"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 12,
+              "claim_text": "news_count 값은 10count입니다.",
+              "evidence_ids": [
+                "market.ev.021"
+              ],
+              "selected_evidence_count": 1
+            }
+          ]
+        },
+        "claim_evidence_packet": {
+          "score": 1.0,
+          "pass": true,
+          "pass_threshold": 0.75,
+          "claim_count": 12,
+          "supported_count": 12,
+          "unsupported_count": 0,
+          "supported_claims": [
+            "한미반도체 stock_data.current_price 값은 151000.0입니다.",
+            "한미반도체 stock_data.week52_high 값은 379500.0입니다.",
+            "한미반도체 stock_data.week52_low 값은 74600.0입니다.",
+            "한미반도체 stock_data.beta 값은 0입니다.",
+            "한미반도체 stock_data.volume 값은 1775578입니다.",
+            "한미반도체 stock_data.price_change_5d 값은 25.04입니다.",
+            "oecd_data.G20 값은 100.59입니다.",
+            "oecd_data.한국 값은 102.28입니다.",
+            "oecd_data.미국 값은 100.89입니다.",
+            "oecd_data.중국 값은 98.49입니다.",
+            "static_data.base.52주베타 값은 1.64입니다.",
+            "news_count 값은 10count입니다."
+          ],
+          "unsupported_claims": [],
+          "issues": [],
+          "claim_results": [
+            {
+              "claim_id": "market.cl.001",
+              "text": "한미반도체 stock_data.current_price 값은 151000.0입니다.",
+              "evidence_ids": [
+                "market.ev.001"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {
+                "price": [
+                  "market.ev.001"
+                ]
+              },
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.cl.002",
+              "text": "한미반도체 stock_data.week52_high 값은 379500.0입니다.",
+              "evidence_ids": [
+                "market.ev.002"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.cl.003",
+              "text": "한미반도체 stock_data.week52_low 값은 74600.0입니다.",
+              "evidence_ids": [
+                "market.ev.003"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.cl.004",
+              "text": "한미반도체 stock_data.beta 값은 0입니다.",
+              "evidence_ids": [
+                "market.ev.004"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.cl.005",
+              "text": "한미반도체 stock_data.volume 값은 1775578입니다.",
+              "evidence_ids": [
+                "market.ev.005"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.cl.006",
+              "text": "한미반도체 stock_data.price_change_5d 값은 25.04입니다.",
+              "evidence_ids": [
+                "market.ev.006"
+              ],
+              "supported": true,
+              "score": 0.85,
+              "number_ratio": 1.0,
+              "token_ratio": 0.25,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {
+                "price": [
+                  "market.ev.006"
+                ]
+              },
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.auto_cl.007",
+              "text": "oecd_data.G20 값은 100.59입니다.",
+              "evidence_ids": [
+                "market.ev.007"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.auto_cl.009",
+              "text": "oecd_data.한국 값은 102.28입니다.",
+              "evidence_ids": [
+                "market.ev.008"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.auto_cl.011",
+              "text": "oecd_data.미국 값은 100.89입니다.",
+              "evidence_ids": [
+                "market.ev.009"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.auto_cl.013",
+              "text": "oecd_data.중국 값은 98.49입니다.",
+              "evidence_ids": [
+                "market.ev.010"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.auto_cl.015",
+              "text": "static_data.base.52주베타 값은 1.64입니다.",
+              "evidence_ids": [
+                "market.ev.015"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "market.auto_cl.017",
+              "text": "news_count 값은 10count입니다.",
+              "evidence_ids": [
+                "market.ev.021"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            }
+          ],
+          "checked": true
+        },
+        "llm_judge": {
+          "checked": false,
+          "score": null,
+          "reason": "AUDITOR LLM failed: Request timed out."
+        },
+        "web_crosscheck": {
+          "checked": false,
+          "score": null,
+          "pass": false,
+          "reason": "AUDITOR_FIRST_ENABLE_WEB is disabled",
+          "supported_claims": [],
+          "unsupported_claims": []
+        }
+      },
+      {
+        "agent": "macro",
+        "passed": true,
+        "actual_match_ratio": 0.9154,
+        "base_actual_match_ratio": 0.9154,
+        "pass_threshold": 0.85,
+        "local_evidence": {
+          "score": 0.8968,
+          "issues": [
+            "evidence_contract enforcement failed: enforce_evidence_contract() missing 1 required keyword-only argument: 'agent_name'"
+          ],
+          "contract": {
+            "score": 0.9562,
+            "evidence_count": 8,
+            "strong_evidence_count": 7,
+            "claim_count": 3,
+            "evidence_id_coverage": 1.0,
+            "valid_evidence_ref_coverage": 1.0,
+            "non_self_evidence_coverage": 0.875
+          },
+          "claim_avg_score": 1.0,
+          "claim_min_score": 1.0,
+          "context_score": 0.0688,
+          "claim_scores": [
+            {
+              "score": 1.0,
+              "text_support": 0.6,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 1,
+              "claim_text": "task_total_count 값은 4count입니다.",
+              "evidence_ids": [
+                "macro.ev.001"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.6,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 2,
+              "claim_text": "task_success_count 값은 4count입니다.",
+              "evidence_ids": [
+                "macro.ev.002"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.6,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 3,
+              "claim_text": "task_error_count 값은 0count입니다.",
+              "evidence_ids": [
+                "macro.ev.003"
+              ],
+              "selected_evidence_count": 1
+            }
+          ]
+        },
+        "claim_evidence_packet": {
+          "score": 1.0,
+          "pass": true,
+          "pass_threshold": 0.75,
+          "claim_count": 3,
+          "supported_count": 3,
+          "unsupported_count": 0,
+          "supported_claims": [
+            "task_total_count 값은 4count입니다.",
+            "task_success_count 값은 4count입니다.",
+            "task_error_count 값은 0count입니다."
+          ],
+          "unsupported_claims": [],
+          "issues": [],
+          "claim_results": [
+            {
+              "claim_id": "macro.auto_cl.001",
+              "text": "task_total_count 값은 4count입니다.",
+              "evidence_ids": [
+                "macro.ev.001"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "macro.auto_cl.003",
+              "text": "task_success_count 값은 4count입니다.",
+              "evidence_ids": [
+                "macro.ev.002"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "macro.auto_cl.005",
+              "text": "task_error_count 값은 0count입니다.",
+              "evidence_ids": [
+                "macro.ev.003"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            }
+          ],
+          "checked": true
+        },
+        "llm_judge": {
+          "checked": false,
+          "score": null,
+          "reason": "AUDITOR LLM failed: Request timed out."
+        },
+        "web_crosscheck": {
+          "checked": false,
+          "score": null,
+          "pass": false,
+          "reason": "AUDITOR_FIRST_ENABLE_WEB is disabled",
+          "supported_claims": [],
+          "unsupported_claims": []
+        }
+      },
+      {
+        "agent": "issue",
+        "passed": true,
+        "actual_match_ratio": 0.9185,
+        "base_actual_match_ratio": 0.9185,
+        "pass_threshold": 0.85,
+        "local_evidence": {
+          "score": 0.9006,
+          "issues": [
+            "evidence_contract enforcement failed: enforce_evidence_contract() missing 1 required keyword-only argument: 'agent_name'"
+          ],
+          "contract": {
+            "score": 0.9767,
+            "evidence_count": 15,
+            "strong_evidence_count": 14,
+            "claim_count": 3,
+            "evidence_id_coverage": 1.0,
+            "valid_evidence_ref_coverage": 1.0,
+            "non_self_evidence_coverage": 0.9333
+          },
+          "claim_avg_score": 1.0,
+          "claim_min_score": 1.0,
+          "context_score": 0.0599,
+          "claim_scores": [
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 1,
+              "claim_text": "news_count 값은 10count입니다.",
+              "evidence_ids": [
+                "issue.ev.001"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.5,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 2,
+              "claim_text": "rss_count 값은 13count입니다.",
+              "evidence_ids": [
+                "issue.ev.002"
+              ],
+              "selected_evidence_count": 1
+            },
+            {
+              "score": 1.0,
+              "text_support": 0.6,
+              "numeric_support": 1.0,
+              "has_strong_evidence": true,
+              "has_any_evidence": true,
+              "claim_index": 3,
+              "claim_text": "related_keyword_count 값은 1count입니다.",
+              "evidence_ids": [
+                "issue.ev.003"
+              ],
+              "selected_evidence_count": 1
+            }
+          ]
+        },
+        "claim_evidence_packet": {
+          "score": 1.0,
+          "pass": true,
+          "pass_threshold": 0.75,
+          "claim_count": 3,
+          "supported_count": 3,
+          "unsupported_count": 0,
+          "supported_claims": [
+            "news_count 값은 10count입니다.",
+            "rss_count 값은 13count입니다.",
+            "related_keyword_count 값은 1count입니다."
+          ],
+          "unsupported_claims": [],
+          "issues": [],
+          "claim_results": [
+            {
+              "claim_id": "issue.auto_cl.001",
+              "text": "news_count 값은 10count입니다.",
+              "evidence_ids": [
+                "issue.ev.001"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "issue.auto_cl.003",
+              "text": "rss_count 값은 13count입니다.",
+              "evidence_ids": [
+                "issue.ev.002"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            },
+            {
+              "claim_id": "issue.auto_cl.005",
+              "text": "related_keyword_count 값은 1count입니다.",
+              "evidence_ids": [
+                "issue.ev.003"
+              ],
+              "supported": true,
+              "score": 0.8667,
+              "number_ratio": 1.0,
+              "token_ratio": 0.3333,
+              "concept_ratio": 1.0,
+              "missing_concepts": [],
+              "concept_matches": {},
+              "reason": "supported"
+            }
+          ],
+          "checked": true
+        },
+        "llm_judge": {
+          "checked": false,
+          "score": null,
+          "reason": "AUDITOR LLM failed: Request timed out."
+        },
+        "web_crosscheck": {
+          "checked": false,
+          "score": null,
+          "pass": false,
+          "reason": "AUDITOR_FIRST_ENABLE_WEB is disabled",
+          "supported_claims": [],
+          "unsupported_claims": []
+        }
+      }
+    ],
+    "web_crosscheck": {
+      "checked": false,
+      "pass": false,
+      "score": null,
+      "reason": "AUDITOR_FIRST_ENABLE_WEB is disabled",
+      "agent_results": {},
+      "supported_claims": [],
+      "unsupported_claims": []
+    },
+    "source_files": [
+      "C:\\Agent_6.8\\workspace\\companies\\hanmi\\company.yaml",
+      "C:\\Agent_6.8\\workspace\\companies\\hanmi\\한미반도체_재무.csv",
+      "C:\\Agent_6.8\\workspace\\companies\\hanmi\\한미반도체_주식.csv"
+    ],
+    "web_items": [],
+    "has_source_context": true
+  },
+  "repair_request_paths": {}
+}

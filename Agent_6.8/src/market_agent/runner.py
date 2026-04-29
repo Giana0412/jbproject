@@ -1,0 +1,289 @@
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from common.grounded_output import finalize_agent_output
+
+from .analyzer import build_llm
+from .config import DEFAULT_COMPANIES
+from .data_loader import load_workbook
+from .graph import build_market_graph
+
+
+def _clean(value: Any, limit: int = 320) -> str:
+    if value is None:
+        return ""
+    return " ".join(str(value).split())[:limit]
+
+
+def _to_number(value: Any) -> float | int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return value
+    text = str(value).replace(",", "").replace("%", "").strip()
+    try:
+        num = float(text)
+    except Exception:
+        return None
+    return int(num) if num.is_integer() else num
+
+
+def _add_ev(
+    rows: list[dict],
+    *,
+    source_type: str,
+    source: str,
+    metric: str,
+    value: Any = None,
+    unit: str | None = None,
+    period: str | None = None,
+    snippet: str = "",
+) -> None:
+    text = _clean(snippet)
+    if not text:
+        if value is not None:
+            unit_text = unit or ""
+            period_text = f"{period} " if period else ""
+            text = f"{period_text}{metric} 값은 {value}{unit_text}입니다."
+        else:
+            return
+
+    rows.append(
+        {
+            "evidence_id": f"market.ev.{len(rows) + 1:03d}",
+            "source_type": source_type,
+            "source": source,
+            "metric": metric,
+            "value": _to_number(value),
+            "unit": unit,
+            "period": period,
+            "snippet": text,
+        }
+    )
+
+
+def _flatten(prefix: str, value: Any) -> list[tuple[str, Any]]:
+    if isinstance(value, dict):
+        items: list[tuple[str, Any]] = []
+        for key, child in value.items():
+            next_prefix = f"{prefix}.{key}" if prefix else str(key)
+            items.extend(_flatten(next_prefix, child))
+        return items
+    if isinstance(value, list):
+        return [(prefix, value)]
+    return [(prefix, value)]
+
+
+def _build_market_evidences(result: dict, analysis: dict, company: str) -> list[dict]:
+    rows: list[dict] = []
+
+    score = analysis.get("total_score")
+    if score is not None:
+        _add_ev(
+            rows,
+            source_type="market",
+            source="market_graph_analysis",
+            metric="total_score",
+            value=score,
+            unit="score",
+            period=None,
+            snippet=f"{company} 마켓 분석 total_score 값은 {score}점입니다.",
+        )
+
+    for field in ("stock_data", "oecd_data", "dart_data", "static_data"):
+        data = result.get(field)
+        if not isinstance(data, dict):
+            continue
+        for metric, value in _flatten("", data):
+            if len(rows) >= 20:
+                break
+            if isinstance(value, list):
+                _add_ev(
+                    rows,
+                    source_type="market",
+                    source=field,
+                    metric=f"{field}.{metric}.count",
+                    value=len(value),
+                    unit="count",
+                    period=None,
+                    snippet=f"{company} {field}.{metric} 항목 수는 {len(value)}건입니다.",
+                )
+            else:
+                num = _to_number(value)
+                if num is None:
+                    text = _clean(value)
+                    if text:
+                        _add_ev(
+                            rows,
+                            source_type="market",
+                            source=field,
+                            metric=f"{field}.{metric}",
+                            value=None,
+                            unit=None,
+                            period=None,
+                            snippet=f"{company} {field}.{metric}: {text}",
+                        )
+                else:
+                    _add_ev(
+                        rows,
+                        source_type="market",
+                        source=field,
+                        metric=f"{field}.{metric}",
+                        value=num,
+                        unit=None,
+                        period=None,
+                        snippet=f"{company} {field}.{metric} 값은 {num}입니다.",
+                    )
+
+    news_data = result.get("news_data")
+    if isinstance(news_data, list):
+        _add_ev(
+            rows,
+            source_type="market_news",
+            source="market_graph_news_data",
+            metric="news_count",
+            value=len(news_data),
+            unit="count",
+            period=None,
+            snippet=f"{company} 마켓 뉴스 수집 항목 수는 {len(news_data)}건입니다.",
+        )
+        for item in news_data[:5]:
+            if isinstance(item, dict):
+                title = _clean(item.get("title") or item.get("headline") or item.get("summary"), 220)
+                if title:
+                    _add_ev(
+                        rows,
+                        source_type="market_news",
+                        source=_clean(item.get("source") or item.get("url") or "news_data", 160),
+                        metric="news_title",
+                        value=None,
+                        unit=None,
+                        period=_clean(item.get("publishedAt") or item.get("date"), 30) or None,
+                        snippet=f"{company} 관련 마켓 뉴스 제목: {title}",
+                    )
+            elif item:
+                _add_ev(
+                    rows,
+                    source_type="market_news",
+                    source="news_data",
+                    metric="news_item",
+                    value=None,
+                    unit=None,
+                    period=None,
+                    snippet=f"{company} 관련 마켓 뉴스: {_clean(item, 240)}",
+                )
+
+    if not rows:
+        _add_ev(
+            rows,
+            source_type="market",
+            source="market_runner",
+            metric="data_collection_status",
+            value=0,
+            unit="count",
+            period=None,
+            snippet=f"{company} 마켓 에이전트에서 검증 가능한 수치형 원천 데이터 항목 수는 0건입니다.",
+        )
+
+    return rows
+
+
+def _claimable_evidence(ev: dict) -> bool:
+    snippet = _clean(ev.get("snippet"), 320)
+    if not snippet:
+        return False
+    if any(bad in snippet for bad in ["확인 불가", "입력해", "제공해", "요청", "예시"]):
+        return False
+    source_type = str(ev.get("source_type") or "").lower()
+    metric = str(ev.get("metric") or "").lower()
+    if source_type in {"agent_output_unverified", "llm_only", "self_generated"}:
+        return False
+    if metric in {"warning_stock"}:
+        return False
+    return True
+
+
+def _claims_from_evidences(evidences: list[dict], *, agent_name: str) -> list[dict]:
+    claims: list[dict] = []
+    for ev in evidences:
+        if not _claimable_evidence(ev):
+            continue
+        snippet = _clean(ev.get("snippet"), 300)
+        claims.append(
+            {
+                "claim_id": f"{agent_name}.cl.{len(claims) + 1:03d}",
+                "text": snippet,
+                "evidence_ids": [ev.get("evidence_id")],
+            }
+        )
+        if len(claims) >= 6:
+            break
+    return claims
+
+
+def run_market_report(company: str) -> dict:
+    """단일 회사 마켓 분석을 실행하고 표준 JSON 의견서를 반환합니다."""
+    workbook = load_workbook()
+    llm = build_llm()
+    market_graph = build_market_graph(llm=llm, workbook=workbook)
+
+    result = market_graph.invoke(
+        {
+            "company": company,
+            "stock_data": {},
+            "oecd_data": {},
+            "dart_data": {},
+            "news_data": [],
+            "static_data": {},
+            "analysis": {},
+        }
+    )
+    analysis = result.get("analysis", {}) or {}
+
+    evidences = _build_market_evidences(result, analysis, company)
+    claims = _claims_from_evidences(evidences, agent_name="market")
+
+    if claims:
+        summary = " ".join(claim["text"] for claim in claims[:2])[:700]
+    else:
+        summary = f"{company} 마켓 분석에서 검증 가능한 원천 근거가 부족합니다."
+
+    packet = {
+        "agent": "market",
+        "company_name": company,
+        "company": company,
+        "opinion": "보유",
+        "confidence": 0.45,
+        "summary": summary,
+        "key_points": [claim["text"] for claim in claims[:3]],
+        "risks": [],
+        "claims": claims,
+        "evidences": evidences,
+        "evidence": evidences,
+        "raw_payload": {
+            "analysis": analysis,
+            "original_opportunities": analysis.get("opportunities", []),
+            "original_risks": analysis.get("risks", []),
+        },
+    }
+
+    packet = finalize_agent_output(
+        packet,
+        agent_name="market",
+        company_name=company,
+    )
+    return packet
+
+
+def run_market_reports(companies: list[str] | None = None) -> dict[str, dict]:
+    """여러 회사의 마켓 분석을 실행합니다."""
+    target_companies = companies or DEFAULT_COMPANIES
+    reports: dict[str, dict] = {}
+    for company in target_companies:
+        result = run_market_report(company)
+        reports[company] = result
+        print(f"\n[{company}] 분석 결과:")
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    return reports
