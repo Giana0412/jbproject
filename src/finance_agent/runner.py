@@ -3,16 +3,13 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any
 
 import yaml
 
-from common.grounded_output import finalize_agent_output
-
 from .analyzer import analyze_finance
 from .config import COMPANIES_DIR, WORKSPACE_DIR
-from .data_loader import check_warning_stock, load_finance_data, load_stock_data
-from .prompts import build_prompt
+from .data_loader import check_warning_stock, load_finance_data, load_stock_data, get_stock_data_range
+from .prompts import build_prompt, build_extended_prompt
 
 
 def load_company_profile(company_dir: str) -> dict:
@@ -37,75 +34,6 @@ def resolve_company_files(company_dir: str, profile: dict) -> tuple[Path, Path, 
     stock_path = company_path / stock_file
 
     return finance_path, stock_path, company_name
-
-
-def _as_dict(value: Any) -> dict:
-    if hasattr(value, "model_dump"):
-        return value.model_dump()
-    if isinstance(value, dict):
-        return value
-    return {}
-
-
-def _build_finance_evidence(
-    data: dict,
-    finance_path: Path,
-    stock_path: Path,
-    warning_info: dict,
-) -> list[dict]:
-    evidence_rows: list[dict] = []
-
-    raw_evidence = data.get("evidence") or data.get("evidences") or []
-
-    if isinstance(raw_evidence, list):
-        for i, item in enumerate(raw_evidence, start=1):
-            if not isinstance(item, dict):
-                continue
-
-            category = item.get("category") or item.get("source_type") or "financial"
-            metric = item.get("metric")
-            value = item.get("value")
-            rationale = item.get("rationale") or item.get("snippet") or ""
-
-            is_price = str(category).lower() == "price" or str(metric).lower() in {
-                "기간mdd_%",
-                "mdd",
-                "current_price",
-                "return",
-                "volatility",
-            }
-
-            source = stock_path.name if is_price else finance_path.name
-            source_type = "price" if is_price else "financial"
-
-            evidence_rows.append(
-                {
-                    "evidence_id": item.get("evidence_id") or f"finance.ev.{i:03d}",
-                    "source_type": source_type,
-                    "source": source,
-                    "metric": metric,
-                    "value": value,
-                    "unit": item.get("unit"),
-                    "period": item.get("period"),
-                    "snippet": rationale or f"{metric} 값은 {value}입니다.",
-                }
-            )
-
-    if warning_info:
-        evidence_rows.append(
-            {
-                "evidence_id": f"finance.ev.{len(evidence_rows) + 1:03d}",
-                "source_type": "warning_stock",
-                "source": "투자경고종목.csv",
-                "metric": "warning_stock",
-                "value": warning_info.get("warning"),
-                "unit": None,
-                "period": warning_info.get("source_date"),
-                "snippet": warning_info.get("message") or "투자경고종목 파일 기준 경고 여부를 확인했습니다.",
-            }
-        )
-
-    return evidence_rows
 
 
 def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict:
@@ -141,31 +69,15 @@ def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict
         warning_info=warning_info,
     )
 
-    response = analyze_finance(prompt)
-    data = _as_dict(response)
+    # 추가 데이터 요청 시 콜백: 요청된 기간의 원 데이터를 가져와 확장 프롬프트 생성
+    def get_extended_data(start_date: str, end_date: str) -> str:
+        extended_data = get_stock_data_range(str(stock_path), start_date, end_date)
+        return build_extended_prompt(prompt, extended_data, start_date, end_date)
 
-    data["agent"] = "finance"
-    data["company_name"] = display_name
-    data["company"] = display_name
-    data["evidence"] = _build_finance_evidence(
-        data=data,
-        finance_path=finance_path,
-        stock_path=stock_path,
-        warning_info=warning_info,
-    )
-    data["raw_payload"] = {
-        "finance_file": finance_path.name,
-        "stock_file": stock_path.name,
-        "warning_file": warning_path.name,
-    }
+    response = analyze_finance(prompt, get_extended_data=get_extended_data)
+    data = response.model_dump()
 
-    packet = finalize_agent_output(
-        data,
-        agent_name="finance",
-        company_name=display_name,
-    )
-
-    return packet
+    return data
 
 
 def main(argv: list[str]) -> int:
