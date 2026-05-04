@@ -7,12 +7,21 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+def _env_first(*names: str, default: str = "") -> str:
+    for name in names:
+        value = os.getenv(name)
+        if value and value.strip():
+            return value.strip()
+    return default
+
+
 # =========================================================
 # Path
 # =========================================================
-BASE_DIR = Path(__file__).resolve().parent          # src/tech_agent
-SRC_DIR = BASE_DIR.parent                           # src
-ROOT_DIR = SRC_DIR.parent                           # project root
+BASE_DIR = Path(__file__).resolve().parent
+SRC_DIR = BASE_DIR.parent
+ROOT_DIR = SRC_DIR.parent
 
 ASSETS_DIR = BASE_DIR / "assets"
 WORKSPACE_DIR = ROOT_DIR / "workspace"
@@ -28,9 +37,29 @@ TECH_ROW_SCHEMA_PATH = ASSETS_DIR / "tech_row_schema.json"
 # =========================================================
 # API / ENV
 # =========================================================
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini").strip()
+NVIDIA_PARALLEL_API_KEY = _env_first(
+    "TECH_NVIDIA_API_KEY",
+    "NVIDIA_PARALLEL_API_KEY",
+    "OPENAI_API_KEY",
+)
+
+NVIDIA_PARALLEL_BASE_URL = _env_first(
+    "TECH_NVIDIA_BASE_URL",
+    "NVIDIA_PARALLEL_BASE_URL",
+    "OPENAI_BASE_URL",
+    default="https://integrate.api.nvidia.com/v1",
+)
+
+NVIDIA_PARALLEL_MODEL = _env_first(
+    "TECH_NVIDIA_MODEL",
+    "NVIDIA_PARALLEL_MODEL",
+    "OPENAI_MODEL",
+    default="qwen/qwen3.5-122b-a10b",
+)
+
+OPENAI_API_KEY = NVIDIA_PARALLEL_API_KEY
+OPENAI_BASE_URL = NVIDIA_PARALLEL_BASE_URL
+OPENAI_MODEL = NVIDIA_PARALLEL_MODEL
 
 DART_API_KEY = os.getenv("DART_API_KEY", "").strip()
 
@@ -40,7 +69,7 @@ MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", "12000"))
 USER_AGENT = os.getenv(
     "USER_AGENT",
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
 ).strip()
 
 # =========================================================
@@ -76,7 +105,7 @@ for path in [
     CACHE_DIR,
 ]:
     path.mkdir(parents=True, exist_ok=True)
-    
+
 # =========================================================
 # Backward-compatible aliases
 # =========================================================
