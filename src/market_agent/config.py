@@ -63,6 +63,27 @@ NEWS_API_KEY = os.getenv("NEWS_API_KEY", "").strip()
 
 DART_API_KEY = os.getenv("DART_API_KEY", "").strip()
 
+# Market Agent 주식 현재가/시세 provider 설정
+# 기본 순서: 국내 종목 호환성을 위해 공공데이터포털을 먼저 사용하고,
+# API 키가 없거나 응답이 비어 있으면 FMP -> Finnhub -> Alpha Vantage -> 기존 yfinance fallback 순서로 넘어갑니다.
+PUBLIC_DATA_PORTAL_API_KEY = _env_first(
+    "PUBLIC_DATA_PORTAL_API_KEY",
+    "DATA_GO_KR_API_KEY",
+    "MARKET_PUBLIC_DATA_API_KEY",
+)
+FMP_API_KEY = _env_first("FMP_API_KEY", "FINANCIAL_MODELING_PREP_API_KEY")
+FINNHUB_API_KEY = _env_first("FINNHUB_API_KEY")
+ALPHA_VANTAGE_API_KEY = _env_first("ALPHA_VANTAGE_API_KEY", "ALPHAVANTAGE_API_KEY")
+
+STOCK_PROVIDER_ORDER = [
+    item.strip()
+    for item in os.getenv(
+        "MARKET_STOCK_PROVIDER_ORDER",
+        "public_data,fmp,finnhub,alpha_vantage",
+    ).split(",")
+    if item.strip()
+]
+
 MARKET_WORKBOOK_URL = os.getenv(
     "MARKET_WORKBOOK_URL",
     "https://raw.githubusercontent.com/gyuhyeongkim412-creator/agent_fina/main/Market_통합.xlsx",

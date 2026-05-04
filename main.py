@@ -34,7 +34,7 @@ def print_usage() -> None:
     print("  chair   종합 투자 보고서")
     print("")
     print("예시:")
-    print("  python main.py tech --company workspace/companies/nepes/company.yaml")
+    print("   main.py tech --company workspace/companies/nepes/company.yaml")
     print("  python main.py issue")
     print("  python main.py market --company 네패스")
     print("  python main.py macro --task fred")
