@@ -394,7 +394,7 @@ today_str = datetime.today().strftime("%Y%m%d")
 
 # 저장 경로 (원하면 수정)
 BASE_DIR = Path(__file__).resolve().parents[3]
-SAVE_DIR = BASE_DIR / "data"
+SAVE_DIR = BASE_DIR / "data" / "macro_data"
 SAVE_DIR.mkdir(parents=True, exist_ok=True)
 
 # 일별 CSV
