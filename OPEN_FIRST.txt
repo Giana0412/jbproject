@@ -1,139 +1,292 @@
-[AGENT_3 시작 전 반드시 읽기 - 최신 버전]
+[알파프로브 최신화]
 
-1) Python 가상환경 준비
-- 권장: 프로젝트 루트에서 .venv 사용
-- 예:
+이 문서는 팀원이 각자 프로젝트 폴더를 열었을 때 최소한으로 확인해야 할 실행 안내입니다.
+프로젝트 폴더명은 사람마다 다를 수 있습니다. 예: team-a, Agent_6.8, final_project 등
+아래 명령어는 반드시 "자기 PC의 프로젝트 루트 폴더"에서 실행하세요.
+
+============================================================
+1) 프로젝트 루트로 이동
+============================================================
+
+예시입니다. 본인 폴더명에 맞게 이동하세요.
+
+PowerShell:
+  cd 경로\본인_프로젝트_폴더
+
+예:
+  cd C:\Users\사용자명\team-a
+
+프로젝트 루트에는 보통 아래 파일/폴더가 있어야 합니다.
+
+  main.py
+  requirements.txt
+  README.md
+  src/
+  workspace/
+  docs/
+  scripts/
+
+인코딩 설정:
+
+  chcp 65001
+  $env:PYTHONUTF8="1"
+  $env:PYTHONIOENCODING="utf-8"
+
+============================================================
+2) Python 가상환경 준비
+============================================================
+
+프로젝트 루트에서 실행:
+
   python -m venv .venv
-  .venv\Scripts\activate
+  .\.venv\Scripts\Activate.ps1
 
-2) 패키지 설치
-- requirements.txt 기준 설치
+이미 .venv가 있으면 활성화만 하면 됩니다.
+
+  .\.venv\Scripts\Activate.ps1
+
+============================================================
+3) 패키지 설치
+============================================================
+
+  python -m pip install --upgrade pip
   pip install -r requirements.txt
 
-3) .env 파일 생성
-- 프로젝트 루트(team-a/)에 .env 파일 생성
-- 예시는 아래와 같음
+설치 후 주요 파일 컴파일 확인:
 
-OPENAI_API_KEY=nvapi-여기에키입력
-OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1
-OPENAI_MODEL=qwen/qwen3.5-122b-a10b
+  python -m py_compile .\main.py
+  python -m py_compile .\src\finance_agent\analyzer.py
+  python -m py_compile .\src\finance_agent\runner.py
+  python -m py_compile .\src\chair_agent\graph.py
+  python -m py_compile .\src\chair_agent\tech_section.py
 
-DART_API_KEY=여기에키입력
+============================================================
+4) .env 파일 준비
+============================================================
 
-REQUEST_TIMEOUT=25
-MAX_CONTEXT_CHARS=12000
+참고:
+- 현재 finance_agent는 ChatOpenAI + NVIDIA OpenAI-compatible endpoint 방식으로 동작합니다.
+- 따라서 qwen 모델 사용 시 ChatNVIDIA의 model type 경고가 뜨면 analyzer.py가 최신인지 확인하세요.
+- 키 값은 절대 공유하지 않습니다.
 
-- 참고:
-  - 현재 구조상 OPENAI_API_KEY에 NVIDIA 키를 넣어도 동작 가능
-  - 필요 시 NVIDIA_API_KEY를 별도로 써도 되지만, 팀 공용 안내는 OPENAI_API_KEY 기준으로 맞추는 것이 가장 덜 헷갈림
+============================================================
+5) 필수 폴더 구조 확인
+============================================================
 
-4) 폴더 구조 확인
-- 반드시 아래 폴더가 있어야 함
+아래 폴더가 있어야 합니다.
 
-docs/
-scripts/
-src/tech_agent/
-src/issue_agent/
-src/market_agent/
-src/finance_agent/
-workspace/companies/
-workspace/data/
-workspace/outputs/
-workspace/templates/
+  docs/
+  scripts/
+  src/tech_agent/
+  src/issue_agent/
+  src/market_agent/
+  src/macro_agent/
+  src/finance_agent/
+  src/chair_agent/
+  src/auditor_agent/
+  workspace/companies/
+  workspace/data/
+  workspace/outputs/
+  workspace/templates/
 
-5) Tech 엑셀 템플릿 확인
-- 아래 2개 파일이 있어야 함
+없으면 최신 main 브랜치를 pull 하거나, 팀원에게 누락 파일을 받아야 합니다.
 
-workspace/templates/tech_template_base.xlsx
-workspace/templates/tech_template.xlsx
-
-- 현재는 repo에 포함해 두는 방식으로 정리되었음
-- 만약 비어 있으면 원본 파일을 넣고, 같은 파일을 복사해서 두 이름 모두 맞춰 둘 것
-
+============================================================
 6) 공용 데이터 파일 확인
-- 아래 파일들이 있어야 안정적으로 실행 가능함
+============================================================
 
-workspace/data/Issue_Integration.xlsx
-workspace/data/Market_통합.xlsx
+Tech 템플릿:
 
-- issue_agent는 workspace/data/Issue_Integration.xlsx 기준으로 통일됨
-- market_agent는 workspace/data/Market_통합.xlsx 기준으로 통일됨
+  workspace/templates/tech_template_base.xlsx
+  workspace/templates/tech_template.xlsx
 
-7) 회사별 company.yaml 준비
-- 예:
+Issue / Market 공용 데이터:
+
+  workspace/data/Issue_Integration.xlsx
+  workspace/data/Market_통합.xlsx
+
+Finance 회사별 데이터 예시:
+
   workspace/companies/nepes/company.yaml
-  workspace/companies/hanmi/company.yaml
-  workspace/companies/duksan/company.yaml
+  workspace/companies/nepes/네패스_재무.csv
+  workspace/companies/nepes/네패스_주식.csv
 
-- 권장 필드 예:
+투자경고 파일:
+
+  workspace/투자경고종목.csv
+
+파일명이 깨지거나 다르면 company.yaml의 finance_file / stock_file을 실제 파일명과 맞추세요.
+
+============================================================
+7) company.yaml 확인
+============================================================
+
+예시:
+
   slug: "nepes"
   corp_name: "네패스"
   corp_name_en: "Nepes"
   stock_code: "033640"
-
-- finance_agent까지 함께 사용할 경우 아래 항목도 넣는 것을 권장
+  ticker: "033640.KQ"
   finance_file: "네패스_재무.csv"
   stock_file: "네패스_주식.csv"
 
-- 즉, 표시용 회사명과 실제 파일명을 분리해서 관리하는 구조가 최신 기준임
+권장:
+- 폴더명은 slug 기준으로 사용합니다. 예: nepes, hanmi, hansol, duksan, ltc
+- 표시용 회사명과 실제 파일명은 company.yaml에서 분리해서 관리합니다.
 
-8) Tech 에이전트 단건 실행
-- 가장 권장하는 실행 방식:
+============================================================
+8) 단일 에이전트 실행
+============================================================
+
+Tech:
 
   python main.py tech --company workspace/companies/nepes/company.yaml
 
-- company.yaml 경로를 정확히 넣어야 함
-- 한글 폴더명 대신 실제 repo 내 slug 폴더명(nepes, hanmi 등)을 쓰는 것이 안전함
+Finance:
 
-9) Tech 결과 확인
-- 결과 파일은 보통 아래 폴더에 생성됨
+  python main.py finance --company-dir nepes --company "네패스"
 
-workspace/outputs/
+Issue:
 
-- 예:
-  nepes_radar.png
-  nepes_report.md
-  tech_analysis_filled.xlsx
-
-10) 다른 에이전트 실행 예시
-- issue:
   python main.py issue
 
-- market:
+Market:
+
   python main.py market
 
-- finance:
-  python main.py finance --company-dir nepes
-  python main.py finance --company-dir hanmi
+Macro:
 
-11) 오류가 나면 먼저 확인할 것
-- .env 파일 존재 여부
-- OPENAI_API_KEY 값 입력 여부
-- DART_API_KEY 값 입력 여부
-- workspace/templates/tech_template.xlsx 존재 여부
-- workspace/templates/tech_template_base.xlsx 존재 여부
-- workspace/data/Issue_Integration.xlsx 존재 여부
-- workspace/data/Market_통합.xlsx 존재 여부
-- company.yaml 경로가 실제 폴더명과 일치하는지
-- finance_file / stock_file 이름이 실제 CSV 파일명과 일치하는지
-- 엑셀 파일이 열려 있어서 잠겨 있지 않은지
-- OneDrive 바탕화면/로컬 바탕화면 경로를 혼동하지 않았는지
+  python main.py macro
 
-12) 실행 관련 주의
-- main.py는 최신 기준에서 별도 수정 없이 그대로 사용 가능
-- 각 agent 내부 로직만 최근에 정리되었으므로, 실행 진입점은 아래처럼 유지됨
+주의:
+- 각 팀원 브랜치에 따라 issue/market/macro 인자가 다를 수 있습니다.
+- 오류가 나면 python main.py 에서 지원 agent/인자를 먼저 확인하세요.
 
-  python main.py tech ...
-  python main.py issue
-  python main.py market
-  python main.py finance ...
+============================================================
+9) Tech ML 산출물 생성
+============================================================
 
-13) 권장 실행 순서
-- 1) .venv 활성화
-- 2) pip install -r requirements.txt
-- 3) .env 확인
-- 4) workspace/templates 확인
-- 5) workspace/data 확인
-- 6) company.yaml 확인
-- 7) python main.py tech --company ...
-- 8) 필요 시 issue / market / finance 실행
+현재 Tech 고도화 보고서에는 KIPRIS/IP, KMeans, Cosine Similarity, Reference Universe, UMAP Peer Map 결과가 들어갑니다.
+
+Reference universe 생성:
+
+  python .\scripts\build_reference_universe_from_candidates.py
+
+5개 기업 기술 유사도:
+
+  python .\scripts\run_tech_peer_similarity.py
+
+30개 reference universe 기반 peer group:
+
+  python .\scripts\run_tech_peer_clustering.py
+
+UMAP 2D peer map:
+
+  python .\scripts\run_tech_peer_map.py
+
+Peer percentile 기반 Tech-to-Value Bridge 보정:
+
+  python .\scripts\run_tech_peer_percentile.py --all
+
+생성 확인:
+
+  dir .\workspace\ml_universe
+  dir .\workspace\outputs
+  dir .\workspace\packets\nepes
+
+주요 확인 파일:
+
+  workspace\outputs\tech_peer_similarity.json
+  workspace\ml_universe\tech_peer_clusters.json
+  workspace\ml_universe\tech_peer_map.json
+  workspace\outputs\tech_peer_percentile_bridge_all.json
+  workspace\packets\nepes\tech_peer_map.json
+  workspace\packets\nepes\tech_peer_percentile_bridge.json
+
+============================================================
+10) Chair 실행
+============================================================
+
+이전 결과 삭제:
+
+  Remove-Item -Recurse -Force .\workspace\audit\nepes\first_auditor -ErrorAction SilentlyContinue
+  Remove-Item -Force .\workspace\outputs\nepes_chair_report.md -ErrorAction SilentlyContinue
+
+85% 기준 실행:
+
+  $env:CHAIR_EXCLUDE_SUPPLEMENTAL_FINANCE_ML_FROM_AUDIT="1"
+  $env:AUDITOR_FIRST_PASS_THRESHOLD="0.85"
+  $env:AUDITOR_FIRST_MAX_ROUNDS="2"
+  $env:AUDITOR_FIRST_FAIL_OPEN="0"
+
+  python main.py chair --company-dir nepes --company "네패스"
+
+보고서 형태만 먼저 확인할 때:
+
+  $env:AUDITOR_FIRST_PASS_THRESHOLD="0.80"
+  $env:AUDITOR_FIRST_FAIL_OPEN="1"
+  python main.py chair --company-dir nepes --company "네패스"
+
+보고서 확인:
+
+  notepad .\workspace\outputs\nepes_chair_report.md
+
+============================================================
+11) 정상 로그 기준
+============================================================
+
+First Auditor 통과:
+
+  [First Auditor] round 1/2 PASS
+
+또는:
+
+  [First Auditor] round 2/2 PASS
+
+Tech 섹션 자동 교체:
+
+  [Chair] 기술 분석 섹션 고도화 반영 완료
+
+최종 보고서 저장:
+
+  workspace\outputs\nepes_chair_report.md
+
+============================================================
+12) 오류가 나면 먼저 확인할 것
+============================================================
+
+공통:
+- 프로젝트 루트에서 실행했는지
+- .venv가 활성화되어 있는지
+- requirements.txt 설치가 끝났는지
+- .env 파일이 루트에 있는지
+- API 키 이름만 맞고 값은 비어 있지 않은지
+- OneDrive/바탕화면/다운로드 폴더를 혼동하지 않았는지
+
+Finance:
+- company.yaml의 finance_file / stock_file이 실제 파일명과 같은지
+- CSV 파일이 열려 있어서 잠겨 있지 않은지
+- runner.py 결과에 finance.safe_cl.xxx / finance.ev.xxx가 있는지
+- supplemental_finance_analysis와 prompt_evidence_report_items가 있는지
+
+Tech:
+- tech_template_base.xlsx / tech_template.xlsx가 있는지
+- KIPRIS CSV 또는 tech source 파일 경로가 맞는지
+- Tech ML 산출물 JSON이 workspace/outputs, workspace/ml_universe, workspace/packets에 생성됐는지
+
+Auditor:
+- 실패 시 아래 파일 확인:
+
+  notepad .\workspace\audit\nepes\first_auditor\first_auditor_receipt.json
+  dir .\workspace\audit\nepes\first_auditor
+
+============================================================
+13) 5개 기업 Chair 실행 예시
+============================================================
+
+  python main.py chair --company-dir nepes --company "네패스"
+  python main.py chair --company-dir hanmi --company "한미반도체"
+  python main.py chair --company-dir hansol --company "한솔케미칼"
+  python main.py chair --company-dir duksan --company "덕산테코피아"
+  python main.py chair --company-dir ltc --company "LTC"

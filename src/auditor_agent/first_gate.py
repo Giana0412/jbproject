@@ -13,6 +13,7 @@ from common.evidence_contract import enforce_evidence_contract, score_claim_evid
 
 from .prompts import FIRST_AUDITOR_SYSTEM_PROMPT, FIRST_AUDITOR_USER_TEMPLATE
 from .sources import ROOT, collect_source_context
+from .valuation_credit import attach_overlay_to_opinions, run_valuation_credit_overlay
 from .web_verify import (
     build_web_verify_llm,
     get_web_verify_receipt_info,
@@ -945,6 +946,29 @@ def _audit_once(
             }
         )
 
+    valuation_credit_overlay: dict[str, Any] | None = None
+    try:
+        valuation_credit_overlay = run_valuation_credit_overlay(
+            company_dir=company_dir,
+            company=company,
+            opinions=opinions,
+            source_context=source_context,
+            agent_results=agent_results,
+            audit_dir=_audit_dir(company_dir),
+        )
+        overlay_hints = valuation_credit_overlay.get("agent_hints") if isinstance(valuation_credit_overlay, dict) else {}
+        if isinstance(overlay_hints, dict):
+            for item in agent_results:
+                agent_name = _normalize_agent_name(item.get("agent")) if isinstance(item, dict) else ""
+                if agent_name in overlay_hints:
+                    item["valuation_credit_overlay"] = overlay_hints[agent_name]
+    except Exception as exc:
+        valuation_credit_overlay = {
+            "enabled": False,
+            "error": f"valuation_credit_overlay failed: {exc}",
+            "pass_fail_override": False,
+        }
+
     min_score = min((x["actual_match_ratio"] for x in agent_results), default=0.0)
     avg_score = sum(x["actual_match_ratio"] for x in agent_results) / max(1, len(agent_results))
     failed = [x["agent"] for x in agent_results if not x["passed"]]
@@ -958,6 +982,7 @@ def _audit_once(
         "failed_agents": failed,
         "agent_results": agent_results,
         "web_crosscheck": web_crosscheck,
+        "valuation_credit_overlay": valuation_credit_overlay,
         "source_files": evidence_context.get("source_files", []),
         "web_items": evidence_context.get("web_items", []),
         "has_source_context": evidence_context.get("has_context", False),
@@ -1250,6 +1275,11 @@ def run_first_auditor(
                 current_web_cross,
             )
 
+        current_opinions = attach_overlay_to_opinions(
+            current_opinions,
+            result.get("valuation_credit_overlay") if isinstance(result, dict) else None,
+        )
+
         repair_paths = (
             _write_repair_requests(company_dir, company, result, current_opinions)
             if not result["passed"]
@@ -1272,6 +1302,7 @@ def run_first_auditor(
             "web_check_enabled": ENABLE_WEB,
             "web_verify_info": web_receipt_info,
             "web_crosscheck": current_web_cross,
+            "valuation_credit_overlay": result.get("valuation_credit_overlay") if isinstance(result, dict) else None,
             "web_crosscheck_llm_enabled": web_verify_llm is not None,
             "web_crosscheck_model": web_receipt_info.get("web_verify_llm_model"),
             "web_crosscheck_base_url": web_receipt_info.get("web_verify_base_url"),
@@ -1296,6 +1327,7 @@ def run_first_auditor(
                 "rounds": rounds,
                 "final_round": result,
                 "web_crosscheck": current_web_cross,
+                "valuation_credit_overlay": result.get("valuation_credit_overlay") if isinstance(result, dict) else None,
                 "opinions": current_opinions,
             }
 
@@ -1343,6 +1375,7 @@ def run_first_auditor(
             "rounds": rounds,
             "final_round": final,
             "web_crosscheck": current_web_cross,
+            "valuation_credit_overlay": final.get("valuation_credit_overlay") if isinstance(final, dict) else None,
             "opinions": current_opinions,
         }
 
@@ -1353,5 +1386,6 @@ def run_first_auditor(
         "rounds": rounds,
         "final_round": final,
         "web_crosscheck": current_web_cross,
+        "valuation_credit_overlay": final.get("valuation_credit_overlay") if isinstance(final, dict) else None,
         "opinions": current_opinions,
     }

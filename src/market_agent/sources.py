@@ -5,8 +5,6 @@ import re
 from typing import Any
 
 import requests
-import yfinance as yf
-
 from .config import (
     CORP_CODES,
     DART_API_KEY,
@@ -20,6 +18,7 @@ from .config import (
     TICKERS,
 )
 from .data_loader import WorkbookData, fallback_oecd_from_excel
+from .stock_quote_providers import fetch_stock_quote
 
 
 def _safe_get(url: str, **kwargs) -> requests.Response:
@@ -38,23 +37,19 @@ def _strip_html(text: Any) -> str:
 def fetch_stock(company: str) -> dict:
     ticker = TICKERS.get(company, "")
     try:
-        t = yf.Ticker(ticker)
-        info = t.info
-        hist = t.history(period="5d")
-        return {
-            "current_price": info.get("currentPrice", info.get("regularMarketPrice", 0)),
-            "week52_high": info.get("fiftyTwoWeekHigh", 0),
-            "week52_low": info.get("fiftyTwoWeekLow", 0),
-            "beta": info.get("beta", 0),
-            "volume": int(hist["Volume"].iloc[-1]) if not hist.empty else 0,
-            "price_change_5d": round(
-                (hist["Close"].iloc[-1] - hist["Close"].iloc[0]) / hist["Close"].iloc[0] * 100,
-                2,
-            ) if len(hist) >= 2 else 0,
-        }
+        quote = fetch_stock_quote(company, ticker, timeout=REQUEST_TIMEOUT)
+        provider = quote.get("provider", "unknown")
+        price = quote.get("current_price", 0)
+        print(f"  [{company}] 주가 provider={provider}, current_price={price}")
+        return quote
     except Exception as e:
         print(f"  [{company}] 주가 오류: {e}")
-        return {}
+        return {
+            "provider": "none",
+            "ticker": ticker,
+            "current_price": 0,
+            "warning_stock": str(e),
+        }
 
 
 def _get_oecd_fallback(workbook: WorkbookData) -> dict:
