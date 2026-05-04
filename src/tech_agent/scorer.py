@@ -13,6 +13,28 @@ from .workbook_schema import (
 
 _NUMBER_RE = re.compile(r"\b\d+(?:[\.,]\d+)?\b")
 
+_DIRECT_VALUE_TERMS = [
+    "양산", "납품", "수주", "공급", "고객사", "고객", "채택", "승인", "인증",
+    "매출", "수익성", "영업이익", "FCF", "현금흐름", "특허", "qualification",
+]
+_LIMITATION_TERMS = ["확인 제한", "근거 부족", "미확인", "검증 제한", "추정", "불확실", "보수적으로"]
+
+
+def _section_text(section: dict) -> str:
+    parts: list[str] = [clean_text(section.get("result", ""))]
+    for item in section.get("items", []) or []:
+        if isinstance(item, dict):
+            parts.append(clean_text(item.get("name", "")))
+            parts.append(clean_text(item.get("value", "")))
+            for ev in item.get("evidence", []) or []:
+                parts.append(clean_text(ev))
+        else:
+            parts.append(clean_text(item))
+    for key in ("evidence", "quant_points", "source_types"):
+        for v in section.get(key, []) or []:
+            parts.append(clean_text(v))
+    return "\n".join(p for p in parts if p)
+
 
 def _count_quant_signals(section: dict) -> int:
     count = 0
@@ -53,6 +75,11 @@ def _conservative_score(section: dict) -> tuple[int, str]:
     evidence_count = _count_evidence_signals(section)
     item_count = len(section.get("items", []) or [])
     result = clean_text(section.get("result", ""))
+    section_text = _section_text(section)
+    source_types = [clean_text(x).lower() for x in section.get("source_types", []) or []]
+    direct_hits = [term for term in _DIRECT_VALUE_TERMS if term.lower() in section_text.lower()]
+    limitation_hits = [term for term in _LIMITATION_TERMS if term in section_text]
+    has_external_source = any(st not in {"seed", "company_yaml_seed"} for st in source_types)
 
     # 기본 보수 로직
     if not item_count and ("확인 제한" in result or "보수적으로 정리" in result):
@@ -79,9 +106,19 @@ def _conservative_score(section: dict) -> tuple[int, str]:
 
     score = max(1, min(score, 5))
 
-    if "확인 제한" in result and score > 3:
+    # v6: Tech-to-Value 관점 보정. 고객채택/양산/매출전환 근거가 없으면 고점 남발 방지.
+    if not direct_hits and score > 3:
         score = 3
-        reasons.append("직접 확인 제한으로 상한 보정")
+        reasons.append("고객채택·양산·매출전환 직접 신호 부족으로 상한 3")
+    if limitation_hits and score > 3:
+        score = 3
+        reasons.append("확인 제한 표현 포함으로 상한 보정")
+    if not has_external_source and score > 3:
+        score = 3
+        reasons.append("company.yaml 중심 근거이므로 외부 원문 확인 전 상한 3")
+    if len(direct_hits) >= 3 and has_external_source and evidence_count >= 5 and score < 4:
+        score = 4
+        reasons.append("사업화/양산/고객 관련 직접 신호와 외부 근거 존재")
 
     reason = ", ".join(reasons) if reasons else "보수 점수 부여"
     return score, reason

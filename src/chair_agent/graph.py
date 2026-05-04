@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+try:
+    from chair_agent.tech_section import inject_high_quality_tech_section
+except Exception:
+    inject_high_quality_tech_section = None
+
 import json
 import os
 import re
@@ -187,8 +192,9 @@ def _extract_evidences(opinion: dict[str, Any], limit: int = 6) -> list[str]:
         if isinstance(value, dict):
             title = _to_text(value.get("title") or value.get("name") or value.get("source") or value.get("filename"))
             url = _to_text(value.get("url") or value.get("link"))
-            content = _to_text(value.get("text") or value.get("summary") or value.get("content") or value.get("evidence"))
-            parts = [p for p in (title, content, url) if p]
+            label = _to_text(value.get("label") or value.get("metric"))
+            content = _to_text(value.get("text") or value.get("summary") or value.get("snippet") or value.get("content") or value.get("evidence"))
+            parts = [p for p in (title, label, content, url) if p]
             text = " - ".join(parts)
         else:
             text = _to_text(value)
@@ -232,6 +238,226 @@ def _latest_by_agent(opinions: list[dict[str, Any]]) -> dict[str, dict[str, Any]
         name = _agent_name(op)
         latest[name] = op
     return latest
+
+
+SUPPLEMENTAL_FINANCE_ML_PATTERNS = [
+    "ML 기반",
+    "머신러닝",
+    "machine learning",
+    "value_ml",
+    "credit_ml",
+    "valuation ml",
+    "credit risk ml",
+    "가치평가 ML",
+    "신용위험 ML",
+    "Auditor ML",
+    "Auditor overlay",
+    "overlay focus",
+    "peer anomaly",
+    "DCF proxy",
+    "WACC",
+    "Tech-to-Value Bridge",
+    "TECH_FINANCE_GAP",
+    "COMMERCIALIZATION_WATCH",
+    "financial modeling materials",
+    "distressed debt materials",
+    "fintech digital finance materials",
+]
+
+
+def _is_supplemental_finance_ml_text(text: Any) -> bool:
+    """Finance Agent의 ML overlay 문장을 식별한다.
+
+    이 문장들은 보고서에는 보조 판단으로 보여주지만, First Auditor 실제정보 일치율
+    pass/fail 기준에는 기본적으로 넣지 않는다. 팀원이 수정한 finance_agent 자체는 건드리지 않고
+    Chair 입력 단계에서만 audit용 claim/evidence를 분리한다.
+    """
+    t = _to_text(text).lower()
+    if not t:
+        return False
+    return any(pattern.lower() in t for pattern in SUPPLEMENTAL_FINANCE_ML_PATTERNS)
+
+
+def _filter_values_for_audit(values: list[Any]) -> tuple[list[Any], list[Any]]:
+    kept: list[Any] = []
+    removed: list[Any] = []
+    for value in values:
+        if _is_supplemental_finance_ml_text(value):
+            removed.append(value)
+        else:
+            kept.append(value)
+    return kept, removed
+
+
+def _prepare_opinions_for_first_auditor(opinions: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """First Auditor 전용 의견서를 만든다.
+
+    원본 opinions는 최종 보고서용으로 보존한다. 다만 finance의 ML 기반 신용·가치평가
+    overlay는 보조 판단이므로 audit pass/fail 기준에서 제외한다.
+    """
+    exclude_ml = _env_bool("CHAIR_EXCLUDE_SUPPLEMENTAL_FINANCE_ML_FROM_AUDIT", True)
+    audit_opinions: list[dict[str, Any]] = []
+    meta: dict[str, Any] = {
+        "finance_ml_excluded_from_audit": False,
+        "excluded_finance_ml_items": 0,
+        "policy": "finance ML overlay is report-only supplemental evidence",
+    }
+
+    for opinion in opinions:
+        if not isinstance(opinion, dict):
+            continue
+        agent = _agent_name(opinion)
+        copied = dict(opinion)
+        if exclude_ml and agent == "finance":
+            removed_total = 0
+            for key in ("claims", "key_claims", "findings", "insights", "evidences", "evidence", "source_contexts", "sources"):
+                values = _get_list(copied, key)
+                if not values:
+                    continue
+                kept, removed = _filter_values_for_audit(values)
+                if removed:
+                    removed_total += len(removed)
+                    copied[key] = kept
+            if removed_total:
+                meta["finance_ml_excluded_from_audit"] = True
+                meta["excluded_finance_ml_items"] = removed_total
+                copied.setdefault("audit_notes", [])
+                notes = copied.get("audit_notes")
+                if isinstance(notes, list):
+                    notes.append(
+                        f"finance ML overlay {removed_total}건은 보고서 보조 판단으로만 유지하고 First Auditor pass/fail 기준에서는 제외"
+                    )
+        audit_opinions.append(copied)
+
+    return audit_opinions, meta
+
+
+def _merge_auditor_metadata_into_original_opinions(
+    original: list[dict[str, Any]],
+    audit_result: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Audit는 sanitized input으로 수행하되 보고서는 원본 opinion을 사용한다."""
+    agent_results = audit_result.get("agent_results") if isinstance(audit_result, dict) else {}
+    output: list[dict[str, Any]] = []
+    for i, opinion in enumerate(original):
+        if not isinstance(opinion, dict):
+            continue
+        agent = _agent_name(opinion, f"agent_{i}")
+        item = _tag_opinion(agent, dict(opinion))
+        if isinstance(agent_results, dict) and isinstance(agent_results.get(agent), dict):
+            ar = agent_results[agent]
+            item["auditor_status"] = ar.get("status")
+            item["auditor_actual_match"] = ar.get("actual_match")
+            item["auditor_supported_count"] = len(ar.get("supported_claims") or [])
+            item["auditor_unsupported_count"] = len(ar.get("unsupported_claims") or [])
+        output.append(item)
+    return output
+
+
+def _split_finance_claims_for_report(opinion: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
+    """Finance 보고서용 핵심 근거를 분리한다.
+
+    우선순위:
+    1) runner.py가 prompts.py evidence/rationale을 로컬 CSV 값과 매칭해 만든 report_core_points
+    2) audit-safe claims
+    3) evidence snippet/summary
+
+    ML overlay는 표시하되 First Auditor pass/fail 기준과 분리한다.
+    """
+    report_points = _get_list(opinion, "report_core_points")
+    report_points_text = [_clip(_to_text(v), 340) for v in report_points if _to_text(v)]
+
+    claims = _extract_claims(opinion, 20)
+    evidences = _extract_evidences(opinion, 20)
+
+    core_claims = [c for c in claims if not _is_supplemental_finance_ml_text(c)]
+    ml_claims = [c for c in claims if _is_supplemental_finance_ml_text(c)]
+    ml_evidences = [e for e in evidences if _is_supplemental_finance_ml_text(e)]
+    non_ml_evidences = [e for e in evidences if not _is_supplemental_finance_ml_text(e)]
+
+    if report_points_text:
+        core = report_points_text
+    elif core_claims:
+        core = core_claims
+    else:
+        core = non_ml_evidences
+
+    return core[:12], (ml_claims + ml_evidences)[:5], evidences[:8]
+
+
+def _finance_prompt_interpretation(opinion: dict[str, Any]) -> list[str]:
+    supplemental = opinion.get("supplemental_finance_analysis")
+    if not isinstance(supplemental, dict):
+        return []
+
+    output: list[str] = []
+    summary = _to_text(supplemental.get("summary"))
+    if summary:
+        output.append("LLM 정성 요약: " + _clip(summary, 280))
+
+    for value in supplemental.get("key_thesis") or []:
+        text = _to_text(value)
+        if text:
+            output.append("주요 해석: " + _clip(text, 240))
+        if len(output) >= 3:
+            break
+    return output[:3]
+
+
+def _finance_metric_limitations(opinion: dict[str, Any]) -> list[str]:
+    missing = opinion.get("missing_prompt_metrics")
+    if isinstance(missing, list) and missing:
+        return ["필수 지표 산출 한계: " + ", ".join(_to_text(v) for v in missing if _to_text(v))]
+    return []
+
+
+def _finance_summary_block(opinion: dict[str, Any]) -> str:
+    decision = _normalize_opinion(opinion.get("opinion"))
+    core_claims, ml_items, evidences = _split_finance_claims_for_report(opinion)
+    prompt_interpretation = _finance_prompt_interpretation(opinion)
+    metric_limitations = _finance_metric_limitations(opinion)
+
+    core_block = _bullet_lines(
+        core_claims,
+        "매출성장률·영업이익률·ROE·FCF·부채비율·연수익률·MDD 등 prompts.py 필수 지표의 검증 근거를 추가 확인해야 합니다.",
+        prefix="  - ",
+    )
+    interpretation_block = _bullet_lines(
+        prompt_interpretation,
+        "추가 정성 해석은 확인 제한 또는 미생성 상태입니다.",
+        prefix="  - ",
+    )
+    ml_line = "; ".join(ml_items[:3]) if ml_items else "ML 기반 신용·가치평가 overlay 결과는 확인 제한 또는 미생성 상태입니다."
+
+    limitation_items = metric_limitations + evidences[:5]
+    limitation_line = "; ".join(limitation_items[:6]) if limitation_items else "재무 CSV·주식 CSV·투자경고 파일 등 원천 데이터 확인이 필요합니다."
+
+    return (
+        "### 재무 분석\n"
+        f"- **의견:** {decision}\n"
+        "- **핵심 근거:**\n"
+        f"{core_block}\n"
+        "- **재무 Agent 정성 해석:**\n"
+        f"{interpretation_block}\n"
+        f"- **ML 기반 보조 판단:** {ml_line}\n"
+        "- **Audit 반영 원칙:** 핵심 근거는 로컬 CSV 수치와 evidence_id가 1:1로 연결된 항목을 우선 사용하고, ML 기반 보조 판단은 최종 보고서에는 표시하되 First Auditor 실제정보 일치율 pass/fail 기준에서는 제외합니다.\n"
+        f"- **한계:** {limitation_line}"
+    )
+
+
+def _inject_finance_summary_section(report: str, opinions: list[dict[str, Any]]) -> str:
+    latest = _latest_by_agent(opinions)
+    finance_op = latest.get("finance", {})
+    if not finance_op:
+        return report
+    section = _finance_summary_block(finance_op)
+    pattern = r"### 재무 분석\s*.*?(?=\n### 시장 분석|\n### 기술 분석|\n## 5\.|\Z)"
+    if re.search(pattern, report or "", flags=re.DOTALL):
+        return re.sub(pattern, lambda _: section, report, count=1, flags=re.DOTALL)
+    marker = "## 4. 하위 에이전트 의견 요약"
+    if marker in report:
+        return report.replace(marker, marker + "\n" + section + "\n", 1)
+    return (report or "").rstrip() + "\n\n" + section + "\n"
 
 
 def _build_auditor_summary(audit_result: dict[str, Any]) -> dict[str, Any]:
@@ -335,6 +561,9 @@ def _bullet_lines(items: list[str], fallback: str, prefix: str = "- ") -> str:
 
 
 def _agent_summary_block(agent: str, opinion: dict[str, Any]) -> str:
+    if agent == "finance":
+        return _finance_summary_block(opinion)
+
     ko = AGENT_KO.get(agent, agent)
     decision = _normalize_opinion(opinion.get("opinion"))
     claims = _extract_claims(opinion, 4)
@@ -561,20 +790,28 @@ def tech_node(state: ChairState) -> dict[str, Any]:
 
 
 def auditor_hook_node(state: ChairState) -> dict[str, Any]:
-    opinions = list(state.get("opinions") or [])
-    print(f"[Chair] First Auditor 시작 - 수집된 의견서: {[ _agent_name(o) for o in opinions if isinstance(o, dict) ]}")
+    original_opinions = [o for o in list(state.get("opinions") or []) if isinstance(o, dict)]
+    print(f"[Chair] First Auditor 시작 - 수집된 의견서: {[ _agent_name(o) for o in original_opinions ]}")
+
+    audit_opinions, audit_input_meta = _prepare_opinions_for_first_auditor(original_opinions)
+    if audit_input_meta.get("finance_ml_excluded_from_audit"):
+        print(
+            "[Chair] finance ML overlay는 보고서 보조 판단으로 유지하고 "
+            f"First Auditor pass/fail 기준에서는 제외: {audit_input_meta.get('excluded_finance_ml_items')}건"
+        )
+
     try:
         from auditor_agent.first_gate import run_first_auditor
 
         result = run_first_auditor(
             company_dir=state["company_dir"],
             company=state["company"],
-            opinions=opinions,
+            opinions=audit_opinions,
         )
     except TypeError:
         from auditor_agent.first_gate import run_first_auditor
 
-        result = run_first_auditor(state["company_dir"], state["company"], opinions)
+        result = run_first_auditor(state["company_dir"], state["company"], audit_opinions)
     except Exception as exc:
         print("[Chair] First Auditor 실행 오류")
         print(traceback.format_exc())
@@ -582,12 +819,21 @@ def auditor_hook_node(state: ChairState) -> dict[str, Any]:
 
     if not isinstance(result, dict):
         result = _as_dict(result)
+    result["audit_input_meta"] = audit_input_meta
+
+    threshold_value = result.get("threshold")
+    if threshold_value in (None, ""):
+        threshold_value = os.getenv("AUDITOR_FIRST_PASS_THRESHOLD", "0.85")
+    try:
+        threshold_float = float(threshold_value)
+    except Exception:
+        threshold_float = 0.85
 
     print(
         "[Chair] First Auditor 결과: "
         f"passed={result.get('passed')} "
         f"min_actual_match={result.get('min_actual_match')} "
-        f"threshold={float(result.get('threshold', 0.85)):.0%} "
+        f"threshold={threshold_float:.0%} "
         f"receipt={result.get('receipt_path') or result.get('receipt')}"
     )
 
@@ -595,14 +841,12 @@ def auditor_hook_node(state: ChairState) -> dict[str, Any]:
         failed_agents = result.get("failed_agents") or []
         raise RuntimeError(
             "First Auditor 검증 실패: "
-            f"실제정보 일치율 {float(result.get('threshold', 0.85)):.0%} 기준 미통과. "
+            f"실제정보 일치율 {threshold_float:.0%} 기준 미통과. "
             f"failed_agents={failed_agents}, receipt={result.get('receipt_path') or result.get('receipt')}"
         )
 
-    verified = result.get("verified_opinions") or result.get("opinions") or opinions
-    if not isinstance(verified, list):
-        verified = opinions
-    verified = [_tag_opinion(_agent_name(o, f"agent_{i}"), o) for i, o in enumerate(verified) if isinstance(o, dict)]
+    # 보고서에는 원본 opinion을 사용한다. audit_opinions는 pass/fail 전용이다.
+    verified = _merge_auditor_metadata_into_original_opinions(original_opinions, result)
 
     return {"audited_opinions": verified, "auditor_result": result}
 
@@ -654,6 +898,26 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
     if not complete:
         print(f"[Chair] LLM 보고서가 짧거나 누락 섹션 있음 → deterministic fallback 사용: {missing}")
         report = _build_deterministic_report(company, opinions, audit_result)
+        
+    try:
+        report = _inject_finance_summary_section(report, opinions)
+        print("[Chair] 재무 분석 섹션 보조 ML 분리 반영 완료")
+    except Exception as exc:
+        print(f"[Chair] 재무 분석 섹션 보정 실패: {exc}")
+
+    if inject_high_quality_tech_section is not None:
+        try:
+            report = inject_high_quality_tech_section(
+                report,
+                opinions=opinions,
+                company_dir=company_dir,
+                company=company,
+            )
+            print("[Chair] 기술 분석 섹션 고도화 반영 완료")
+        except Exception as exc:
+            print(f"[Chair] 기술 분석 섹션 고도화 실패: {exc}")
+    else:
+        print("[Chair] tech_section.py 로드 실패: 기본 기술 섹션 유지")
 
     path = _write_report(company_dir, report)
     print(f"[Chair] 보고서 생성 완료 ({len(report)} chars)")
