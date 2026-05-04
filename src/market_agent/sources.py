@@ -52,28 +52,31 @@ def fetch_oecd(workbook: WorkbookData) -> dict:
 def fetch_dart_subsidy(company: str) -> dict:
     try:
         code = CORP_CODES.get(company, "")
+
         r = requests.get(
             "https://opendart.fss.or.kr/api/list.json",
             params={
-                "crtfc_key":    DART_API_KEY,
-                "corp_code":    code,
-                "pblntf_ty":    "A",
-                "last_reprt_at": "Y",
+                "crtfc_key": DART_API_KEY,
+                "corp_code": code,
             },
             timeout=15,
         )
-        r.raise_for_status()
-        items = r.json().get("list", [])
-        if items:
-            return {
-                "latest_report": items[0].get("report_nm", ""),
-                "date":          items[0].get("rcept_dt", ""),
-            }
-        return {}
-    except Exception as e:
-        print(f"  [{company}] DART 오류: {e}")
-        return {}
 
+        data = r.json()
+        items = data.get("list", [])
+
+        if not items:
+            print(f"[{company}] DART 데이터 없음")
+            return {}
+
+        return {
+            "latest_report": items[0].get("report_nm"),
+            "date": items[0].get("rcept_dt"),
+        }
+
+    except Exception as e:
+        print(f"[{company}] DART 오류:", e)
+        return {}
 
 def fetch_market_news(keyword: str = "반도체 업황") -> list[dict]:
     try:

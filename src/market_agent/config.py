@@ -11,6 +11,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 NEWS_API_KEY   = os.getenv("NEWS_API_KEY", "")
 DART_API_KEY   = os.getenv("DART_API_KEY", "")
+print("DART_API_KEY:", DART_API_KEY)
 MARKET_WORKBOOK_URL = os.getenv(
     "MARKET_WORKBOOK_URL",
     "https://raw.githubusercontent.com/gyuhyeongkim412-creator/agent_fina/main/Market_통합.xlsx",

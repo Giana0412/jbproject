@@ -201,6 +201,7 @@ def merge_dfs(dfs):
     result = None
     for df in dfs:
         if df is None or df.empty:
+
             continue
         result = df if result is None else pd.merge(result, df, on="date", how="outer")
     return result.sort_values("date").reset_index(drop=True) if result is not None else None
@@ -304,8 +305,10 @@ df_quarterly = merge_dfs([d for d in quarterly_list if not d.empty])
 print(f"\n분기별 shape: {df_quarterly.shape if df_quarterly is not None else 'None'}")
 
 BASE_DIR = Path(__file__).resolve().parents[3]
-SAVE_DIR = BASE_DIR / "data"
+SAVE_DIR = BASE_DIR / "data" / "macro_data"
 SAVE_DIR.mkdir(parents=True, exist_ok=True)
+for file in SAVE_DIR.glob("ecos_*.csv"):
+    file.unlink()
 # ════════════════════════════════════════════════════════════
 # ④ CSV 저장
 # ════════════════════════════════════════════════════════════
