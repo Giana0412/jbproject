@@ -23,7 +23,7 @@ def download_workbook(destination=None):
 
     raise FileNotFoundError(
         f"엑셀 파일이 없습니다: {path}\n"
-        "repo 안의 workspace/data/Market_통합.xlsx 파일을 확인하세요."
+        "repo 안의 data/반도체/common/data/Market_통합.xlsx 파일을 확인하세요."
     )
 
 

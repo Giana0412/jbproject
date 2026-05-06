@@ -8,7 +8,10 @@ import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
+
+from common.output_paths import agent_output_dir, output_candidates, read_json_first, read_text_first
 
 try:
     from sklearn.cluster import KMeans
@@ -22,7 +25,7 @@ except Exception:
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUTPUT_DIR = ROOT / "workspace" / "outputs"
+DEFAULT_OUTPUT_DIR = field_agent_dir("tech")
 
 
 COMPANY_ALIASES: dict[str, dict[str, Any]] = {
@@ -166,7 +169,7 @@ def read_csv_rows(path: Path) -> list[dict[str, str]]:
 
 
 def discover_patent_csv(company_dir: str, root: Path = ROOT) -> Path | None:
-    source_dir = root / "workspace" / "data" / "tech_sources" / company_dir
+    source_dir = tech_source_dir(company_dir)
     candidates = [
         source_dir / f"kipris_{company_dir}_patents.csv",
         source_dir / f"{company_dir}_kipris_patents.csv",
@@ -426,36 +429,27 @@ def run_tfidf_kmeans(rows: list[dict[str, str]], texts: list[str], keywords: lis
 
 
 def load_bridge_data(company_dir: str, root: Path = ROOT) -> dict[str, Any]:
-    candidates = [
-        root / "workspace" / "outputs" / f"{company_dir}_tech_to_value_bridge.json",
-        root / "workspace" / "outputs" / f"{company_dir}_tech_bridge.json",
-        root / "workspace" / "packets" / company_dir / "tech.json",
-    ]
-
-    for path in candidates:
-        data = read_json(path)
-        if data:
-            return data
-
-    return {}
+    candidates = [company_agent_dir(company_dir, "tech") / "tech.json"]
+    candidates.extend(output_candidates(company_dir, "tech", f"{company_dir}_tech_to_value_bridge.json", root=root))
+    candidates.extend(output_candidates(company_dir, "tech", f"{company_dir}_tech_bridge.json", root=root))
+    data = read_json_first(candidates)
+    return data if isinstance(data, dict) else {}
 
 
 def load_report_text(company_dir: str, root: Path = ROOT) -> str:
-    candidates = [
-        root / "workspace" / "outputs" / f"{company_dir}_tech_high_quality_report.md",
-        root / "workspace" / "outputs" / f"{company_dir}_tech_report.md",
-        root / "workspace" / "outputs" / f"{company_dir}_tech_patent_evidence.md",
-    ]
+    candidates: list[Path] = []
+    for filename in [
+        f"{company_dir}_tech_high_quality_report.md",
+        f"{company_dir}_tech_report.md",
+        f"{company_dir}_tech_patent_evidence.md",
+    ]:
+        candidates.extend(output_candidates(company_dir, "tech", filename, root=root))
 
     parts: list[str] = []
     for path in candidates:
-        if path.exists():
-            try:
-                parts.append(path.read_text(encoding="utf-8"))
-            except UnicodeDecodeError:
-                parts.append(path.read_text(encoding="utf-8-sig"))
-            except Exception:
-                pass
+        text = read_text_first([path])
+        if text:
+            parts.append(text)
 
     return "\n".join(parts)
 
@@ -874,8 +868,8 @@ def build_tech_ml_signal(
     }
 
     if save:
-        output_dir = root / "workspace" / "outputs"
-        packet_dir = root / "workspace" / "packets" / company_dir
+        output_dir = agent_output_dir(company_dir, "tech", root=root)
+        packet_dir = company_agent_dir(company_dir, "tech")
 
         json_path = output_dir / f"{company_dir}_tech_ml_signal.json"
         md_path = output_dir / f"{company_dir}_tech_ml_signal.md"

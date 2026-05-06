@@ -6,6 +6,7 @@ import json
 import os
 import re
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
 from urllib.parse import urljoin, urlparse
 
@@ -307,7 +308,7 @@ def _should_skip_file(path: Path) -> bool:
     if path.name.lower() == ".env" or any(x in parts for x in SKIP_DIRS):
         return True
     rel = path.as_posix().lower()
-    if "/workspace/templates/" in rel or "/workspace/outputs/" in rel or "/workspace/audit/" in rel:
+    if "/data/<분야>/common/templates/" in rel or "/workspace/outputs/" in rel or "/workspace/audit/" in rel:
         return True
     name = path.name.lower()
     skip_name_tokens = ["stock", "market", "finance", "financial", "price", "ohlcv", "주식", "재무", "시세", "#uc8fc#uc2dd", "#uc7ac#ubb34"]
@@ -371,7 +372,7 @@ def _fetch_dart_business_report(company: dict[str, Any], company_dir: str) -> li
             return docs
         text = client.get_latest_business_text(stock_code)
         if text:
-            cache = ensure_dir(ROOT_DIR / "workspace" / "data" / "tech_sources" / company_dir)
+            cache = ensure_dir(tech_source_dir(company_dir))
             cp = cache / "dart_latest_business_report.txt"
             cp.write_text(text, encoding="utf-8")
             _add_doc(docs, source_type="dart_filing", title="DART 최신 사업/반기/분기보고서", text=text, company=company, path=str(cp.relative_to(ROOT_DIR)))
@@ -458,14 +459,14 @@ def _collect_actual_docs(company: dict[str, Any], company_dir: str, framework: d
             docs.append(d)
 
     roots = [
-        ROOT_DIR / "workspace" / "companies" / company_dir,
-        ROOT_DIR / "workspace" / "data" / "tech_sources" / company_dir,
-        ROOT_DIR / "workspace" / "data" / "tech_sources",
+        company_common_dir(company_dir),
+        tech_source_dir(company_dir),
+        field_common_dir("data") / "tech_sources",
     ]
     # v11: workspace/data 전체를 무차별 스캔하지 않는다.
     # 재무/주가/시장 파일까지 읽으면 속도가 느리고 Tech 근거에 잡음이 섞이므로
     # 회사명/종목코드/tech/dart/ir/patent/사업보고서가 걸리는 파일만 보조적으로 확인한다.
-    roots.append(ROOT_DIR / "workspace" / "data")
+    roots.append(field_common_dir("data"))
     url_candidates = _seed_urls(company)
     company_file_terms = [company_dir.lower()] + [clean_text(company.get(k)).lower() for k in ["corp_name", "name", "corp_name_en", "stock_code"] if clean_text(company.get(k))]
     source_name_terms = ["tech", "technology", "dart", "ir", "patent", "kipris", "사업보고서", "분기보고서", "반기보고서", "특허", "제품", "연구개발"]
@@ -478,7 +479,7 @@ def _collect_actual_docs(company: dict[str, Any], company_dir: str, framework: d
                 continue
             rel_lower = str(path.relative_to(ROOT_DIR)).lower() if str(path).startswith(str(ROOT_DIR)) else str(path).lower()
             # workspace/data 일반 영역에서는 관련 파일만 선별
-            if (ROOT_DIR / "workspace" / "data") in path.parents and "tech_sources" not in rel_lower:
+            if (field_common_dir("data")) in path.parents and "tech_sources" not in rel_lower:
                 if not any(t and t in rel_lower for t in company_file_terms + source_name_terms):
                     continue
             scanned_files += 1

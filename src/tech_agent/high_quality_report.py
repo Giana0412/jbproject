@@ -7,6 +7,7 @@ from typing import Any
 
 from .config import OUTPUT_DIR, ROOT_DIR
 from .utils import clean_text, ensure_dir
+from common.output_paths import agent_output_path
 
 try:
     from .text_safety import deep_clean, is_probably_mojibake, normalize_spaces, repair_mojibake_text
@@ -640,7 +641,7 @@ def build_claims_and_evidences(
             ph.get("source_file")
             or ph.get("source_path")
             or ph.get("normalized_csv_path")
-            or f"workspace/data/tech_sources/{company.get('slug') or company_name}/KIPRIS patent file"
+            or f"data/{company.get('output_category') or '반도체'}/{company.get('corp_name') or company_name}/tech/source/KIPRIS patent file"
         )
 
         patent_eid = _append_evidence(
@@ -786,7 +787,7 @@ def write_outputs(
     output_dir: str | Path = OUTPUT_DIR,
 ) -> dict[str, str]:
     out = ensure_dir(Path(output_dir))
-    packet_dir = ensure_dir(ROOT_DIR / "workspace" / "packets" / company_dir)
+    packet_dir = ensure_dir(agent_output_path(company_dir, "tech", "tech.json").parent)
     packet = {
         "agent": "tech",
         "version": "v11_excel_frame_actual_source_concise_quantification",

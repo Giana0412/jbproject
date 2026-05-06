@@ -1,53 +1,17 @@
 from __future__ import annotations
 
-<<<<<<< HEAD
-from .config import DEFAULT_COMPANIES, NEWS_KEYWORD
-from .data_loader import load_workbook
-from .sources import fetch_stock, fetch_oecd, fetch_dart_subsidy, fetch_market_news
-from .preprocess import build_company_row
-from .exporter import save_csv
-
-
-def run_collection(companies: list[str] | None = None):
-    target_companies = companies or DEFAULT_COMPANIES
-
-    workbook = load_workbook()
-    oecd_data = fetch_oecd(workbook)
-    news_data = fetch_market_news(NEWS_KEYWORD)
-
-    rows = []
-
-    for company in target_companies:
-        print(f"[{company}] 데이터 수집 중...")
-
-        stock_data = fetch_stock(company)
-        dart_data = fetch_dart_subsidy(company)
-
-        row = build_company_row(
-            company=company,
-            stock_data=stock_data,
-            oecd_data=oecd_data,
-            dart_data=dart_data,
-            news_data=news_data,
-            workbook=workbook,
-        )
-
-        rows.append(row)
-
-    output_path = save_csv(rows)
-    print(f"CSV 저장 완료: {output_path}")
-
-    return output_path
-
-
-if __name__ == "__main__":
-    run_collection()
-=======
 import argparse
 import json
 from typing import Any
 
+try:
+    import yaml  # type: ignore
+except Exception:  # pragma: no cover
+    yaml = None  # type: ignore
+
 from common.grounded_output import finalize_agent_output
+from common.output_paths import agent_output_path, company_dir_from_name, write_json, rel_project_path
+from common.data_paths import company_config_path, company_name as canonical_company_name
 
 from .analyzer import build_llm
 from .config import DEFAULT_COMPANIES
@@ -72,6 +36,49 @@ def _to_number(value: Any) -> float | int | None:
     except Exception:
         return None
     return int(num) if num.is_integer() else num
+
+
+TEXT_ONLY_MARKET_METRIC_TOKENS = (
+    "as_of",
+    "date",
+    "basdt",
+    "ticker",
+    "krx_code",
+    "srtncd",
+    "isincd",
+    "itmsnm",
+    "mrktctg",
+    "currency",
+    "company_name",
+    ".name",
+)
+
+
+def _is_text_only_market_metric(metric: str) -> bool:
+    m = str(metric or "").lower()
+    return any(token in m for token in TEXT_ONLY_MARKET_METRIC_TOKENS)
+
+
+def _display_name_from_company_dir(company_dir: str, fallback: str | None = None) -> str:
+    if fallback and fallback.strip():
+        return fallback.strip()
+    cfg_path = company_config_path(company_dir)
+    if yaml is not None and cfg_path.exists():
+        try:
+            data = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
+            for key in ("display_name", "output_name", "corp_name", "name"):
+                value = str(data.get(key) or "").strip()
+                if value:
+                    return value
+        except UnicodeDecodeError:
+            data = yaml.safe_load(cfg_path.read_text(encoding="utf-8-sig")) or {}
+            for key in ("display_name", "output_name", "corp_name", "name"):
+                value = str(data.get(key) or "").strip()
+                if value:
+                    return value
+        except Exception:
+            pass
+    return canonical_company_name(company_dir)
 
 
 def _add_ev(
@@ -155,6 +162,22 @@ def _build_market_evidences(result: dict, analysis: dict, company: str) -> list[
                     snippet=f"{company} {field}.{metric} 항목 수는 {len(value)}건입니다.",
                 )
             else:
+                full_metric = f"{field}.{metric}"
+                if _is_text_only_market_metric(full_metric):
+                    text = _clean(value)
+                    if text:
+                        _add_ev(
+                            rows,
+                            source_type="market_metadata",
+                            source=field,
+                            metric=full_metric,
+                            value=None,
+                            unit=None,
+                            period=None,
+                            snippet=f"{company} {full_metric}: {text}",
+                        )
+                    continue
+
                 num = _to_number(value)
                 if num is None:
                     text = _clean(value)
@@ -163,22 +186,23 @@ def _build_market_evidences(result: dict, analysis: dict, company: str) -> list[
                             rows,
                             source_type="market",
                             source=field,
-                            metric=f"{field}.{metric}",
+                            metric=full_metric,
                             value=None,
                             unit=None,
                             period=None,
-                            snippet=f"{company} {field}.{metric}: {text}",
+                            snippet=f"{company} {full_metric}: {text}",
                         )
                 else:
+                    unit = "%" if any(k in full_metric.lower() for k in ["rate", "ratio", "mdd", "flt", "%"]) else None
                     _add_ev(
                         rows,
                         source_type="market",
                         source=field,
-                        metric=f"{field}.{metric}",
+                        metric=full_metric,
                         value=num,
-                        unit=None,
+                        unit=unit,
                         period=None,
-                        snippet=f"{company} {field}.{metric} 값은 {num}입니다.",
+                        snippet=f"{company} {full_metric} 값은 {num}{unit or ''}입니다.",
                     )
 
     news_data = result.get("news_data")
@@ -253,6 +277,10 @@ def _claimable_evidence(ev: dict) -> bool:
         return False
     if metric in {"warning_stock"}:
         return False
+    if _is_text_only_market_metric(metric):
+        return False
+    if ev.get("value") is None:
+        return False
     return True
 
 
@@ -274,8 +302,10 @@ def _claims_from_evidences(evidences: list[dict], *, agent_name: str) -> list[di
     return claims
 
 
-def run_market_report(company: str) -> dict:
+def run_market_report(company: str, company_dir: str | None = None) -> dict:
     """단일 회사 마켓 분석을 실행하고 표준 JSON 의견서를 반환합니다."""
+    company_dir = company_dir_from_name(company_dir or company)
+    company = _display_name_from_company_dir(company_dir, company)
     workbook = load_workbook()
     llm = build_llm()
     market_graph = build_market_graph(llm=llm, workbook=workbook)
@@ -325,8 +355,26 @@ def run_market_report(company: str) -> dict:
         agent_name="market",
         company_name=company,
     )
+    try:
+        saved = _save_market_packet(company, packet, company_dir=company_dir)
+        packet.setdefault("output_files", {}).update(saved)
+    except Exception as exc:
+        print(f"[market] output 저장 실패: {exc}")
     return packet
 
+
+
+
+def _save_market_packet(company: str, packet: dict[str, Any], company_dir: str | None = None) -> dict[str, str]:
+    company_dir = company_dir_from_name(company_dir or company)
+    primary = agent_output_path(company_dir, "market", f"{company_dir}_market.json")
+    packet_path = agent_output_path(company_dir, "market", f"{company_dir}_market_agent_packet.json")
+    write_json(primary, packet)
+    write_json(packet_path, packet)
+    return {
+        "market_json": rel_project_path(primary),
+        "market_agent_packet_json": rel_project_path(packet_path),
+    }
 
 def run_market_reports(companies: list[str] | None = None) -> dict[str, dict]:
     """여러 회사의 마켓 분석을 실행합니다."""
@@ -348,20 +396,33 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = argparse.ArgumentParser(description="Market Agent - 시장/재무 리포트 생성")
     parser.add_argument(
+        "--company-dir",
+        type=str,
+        required=False,
+        help="회사 slug/폴더명 (예: nepes, hanmi, hansol, duksan, ltc)",
+    )
+    parser.add_argument(
         "--company",
         type=str,
         required=False,
-        help="분석할 회사명 (예: 네패스). 비우면 DEFAULT_COMPANIES 전체 실행",
+        help="표시용 회사명 (예: 네패스). --company-dir 없이 쓰면 회사명으로 경로도 추론",
     )
 
     args = parser.parse_args(argv)
 
-    if args.company:
-        result = run_market_report(args.company)
-        print(f"\n[{args.company}] 분석 결과:")
+    if args.company_dir or args.company:
+        company_dir = company_dir_from_name(args.company_dir or args.company)
+        company_name = _display_name_from_company_dir(company_dir, args.company)
+        result = run_market_report(company_name, company_dir=company_dir)
+        try:
+            saved = result.get("output_files", {})
+            if saved.get("market_json"):
+                print(f"[market] 저장 완료: {saved.get('market_json')}")
+        except Exception:
+            pass
+        print(f"\n[{company_name}] 분석 결과:")
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         run_market_reports()
 
     return 0
->>>>>>> origin/main

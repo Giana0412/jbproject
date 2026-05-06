@@ -7,16 +7,19 @@ import re
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
+
+from common.output_paths import shared_output_dir
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "workspace" / "ml_universe"
+OUT_DIR = ml_universe_dir()
 
 DEFAULT_OVERLAY_CANDIDATE_PATHS = [
-    ROOT / "workspace" / "ml_universe" / "valuation_credit_ml_overlay_candidate.csv",
-    ROOT / "workspace" / "data" / "valuation_credit_ml_overlay_candidate.csv",
-    ROOT / "workspace" / "outputs" / "valuation_credit_ml_overlay_candidate.csv",
+    ml_universe_dir() / "valuation_credit_ml_overlay_candidate.csv",
+    field_common_dir("data") / "valuation_credit_ml_overlay_candidate.csv",
+    shared_output_dir("tech", root=ROOT) / "valuation_credit_ml_overlay_candidate.csv",
     ROOT / "valuation_credit_ml_overlay_candidate.csv",
 ]
 
@@ -134,7 +137,7 @@ def find_overlay_csv(path_arg: str | None = None) -> Path:
 
     raise FileNotFoundError(
         "valuation_credit_ml_overlay_candidate.csv를 찾지 못했습니다. "
-        "workspace/ml_universe/valuation_credit_ml_overlay_candidate.csv 위치에 저장하거나 "
+        "data/<분야>/common/ml_universe/valuation_credit_ml_overlay_candidate.csv 위치에 저장하거나 "
         "--overlay-csv 경로를 지정하세요."
     )
 

@@ -9,11 +9,14 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from importlib import import_module
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
+
+from common.output_paths import output_candidates, read_json_first, read_text_first
 
 
 ROOT = Path(__file__).resolve().parents[2]
-UNIVERSE_DIR = ROOT / "workspace" / "ml_universe"
+UNIVERSE_DIR = ml_universe_dir()
 OUTPUT_DIR = UNIVERSE_DIR
 
 DEFAULT_UNIVERSE_PATH = UNIVERSE_DIR / "deeptech_reference_universe.csv"
@@ -284,7 +287,7 @@ def as_float(value: Any, default: float = 0.0) -> float:
 def discover_patent_csv(company_dir: str, company_name: str, ticker: str) -> Path | None:
     candidates: list[Path] = []
 
-    source_dir = ROOT / "workspace" / "data" / "tech_sources" / company_dir
+    source_dir = tech_source_dir(company_dir)
     candidates.extend(
         [
             source_dir / f"kipris_{company_dir}_patents.csv",
@@ -293,7 +296,7 @@ def discover_patent_csv(company_dir: str, company_name: str, ticker: str) -> Pat
         ]
     )
 
-    patent_universe_dir = ROOT / "workspace" / "ml_universe" / "patents"
+    patent_universe_dir = ml_universe_dir() / "patents"
     if ticker:
         candidates.extend(sorted(patent_universe_dir.glob(f"*{ticker}*.csv")))
     if company_name:
@@ -337,10 +340,9 @@ def read_patent_text_from_csv(path: Path | None) -> tuple[str, int]:
 
 
 def load_focal_enrichment(company_dir: str) -> str:
-    out = ROOT / "workspace" / "outputs"
     pieces: list[str] = []
 
-    ml = read_json(out / f"{company_dir}_tech_ml_signal.json")
+    ml = read_json_first(output_candidates(company_dir, "tech", f"{company_dir}_tech_ml_signal.json", root=ROOT))
     if ml:
         for cluster in (ml.get("clustering") or {}).get("clusters", []) or []:
             if isinstance(cluster, dict):
@@ -357,7 +359,7 @@ def load_focal_enrichment(company_dir: str) -> str:
         f"{company_dir}_tech_patent_evidence.md",
         f"{company_dir}_tech_to_value_bridge.md",
     ]:
-        text = read_text(out / filename)
+        text = read_text_first(output_candidates(company_dir, "tech", filename, root=ROOT))
         if text:
             pieces.append(text[:25000])
 
@@ -877,7 +879,7 @@ def save_packet_for_focal(assignments: list[dict[str, Any]], result: dict[str, A
                 "최종 투자 판단에서는 고객 채택·양산·매출 전환·FCF 연결 근거를 별도 확인합니다."
             ),
         }
-        write_json(ROOT / "workspace" / "packets" / company_dir / "tech_peer_cluster.json", packet)
+        write_json(company_agent_dir(company_dir, "tech") / "tech_peer_cluster.json", packet)
 
 
 def run_peer_clustering(
@@ -1019,7 +1021,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--universe-csv",
         default=str(DEFAULT_UNIVERSE_PATH),
-        help="path to workspace/ml_universe/deeptech_reference_universe.csv",
+        help="path to data/<분야>/common/ml_universe/deeptech_reference_universe.csv",
     )
     parser.add_argument("--k", type=int, default=0, help="fixed K. 0 means auto-select by silhouette")
     parser.add_argument("--random-state", type=int, default=42)

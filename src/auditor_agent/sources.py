@@ -6,6 +6,7 @@ import json
 import os
 import re
 from pathlib import Path
+from common.data_paths import DATA_DIR, company_common_dir, company_root, field_common_dir
 from typing import Any
 from urllib.parse import quote_plus
 
@@ -13,7 +14,7 @@ import requests
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKSPACE = ROOT / "workspace"
+WORKSPACE = DATA_DIR
 
 
 def _env_bool(name: str, default: bool = False) -> bool:
@@ -309,7 +310,8 @@ def collect_source_context(
     이 함수는 .env 파일을 읽지 않습니다.
     환경변수는 이미 런타임에 로드된 값을 os.getenv로만 참조합니다.
     """
-    company_path = WORKSPACE / "companies" / company_dir
+    company_path = company_common_dir(company_dir)
+    company_base = company_root(company_dir)
     chunks: list[str] = []
     source_files: list[str] = []
 
@@ -318,27 +320,42 @@ def collect_source_context(
         chunks.append(f"[company.yaml]\n{_yaml_context(yaml_path)}")
         source_files.append(str(yaml_path))
 
+    scan_dirs = [
+        company_path,
+        company_base / "finance",
+        company_base / "market",
+        company_base / "tech",
+        company_base / "issue",
+        company_base / "macro",
+    ]
+
     for pattern in ("*.csv", "*.txt", "*.json", "*.md"):
-        for path in sorted(company_path.glob(pattern))[:8]:
-            if path.name == ".env" or path.suffix.lower() == ".env":
+        for scan_dir in scan_dirs:
+            if not scan_dir.exists():
                 continue
+            for path in sorted(scan_dir.glob(pattern))[:8]:
+                if path.name == ".env" or path.suffix.lower() == ".env":
+                    continue
 
-            if path.suffix.lower() == ".csv":
-                text = _csv_context(path)
-            else:
-                text = _read_text(path, 6000)
+                if path.suffix.lower() == ".csv":
+                    text = _csv_context(path)
+                else:
+                    text = _read_text(path, 6000)
 
+                if text.strip():
+                    chunks.append(f"[{path.name}]\n{text}")
+                    source_files.append(str(path))
+
+    for scan_dir in scan_dirs:
+        if not scan_dir.exists():
+            continue
+        for path in sorted(scan_dir.glob("*.xlsx"))[:5]:
+            text = _xlsx_context(path, company)
             if text.strip():
-                chunks.append(f"[{path.name}]\n{text}")
+                chunks.append(text)
                 source_files.append(str(path))
 
-    for path in sorted(company_path.glob("*.xlsx"))[:5]:
-        text = _xlsx_context(path, company)
-        if text.strip():
-            chunks.append(text)
-            source_files.append(str(path))
-
-    for path in sorted(WORKSPACE.glob("*.xlsx"))[:8]:
+    for path in sorted((field_common_dir("data")).glob("*.xlsx"))[:8]:
         text = _xlsx_context(path, company, rows=25, chars=5000)
         if text.strip():
             chunks.append(text)

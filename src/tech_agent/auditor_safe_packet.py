@@ -6,6 +6,7 @@ import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
 
 
@@ -80,7 +81,7 @@ def _read_text(path: Path, limit: int | None = None) -> str:
 
 
 def _find_dart_sentence(company_dir: str) -> str:
-    src_dir = ROOT / "workspace" / "data" / "tech_sources" / company_dir
+    src_dir = tech_source_dir(company_dir)
     dart_path = src_dir / "dart_latest_business_report.txt"
     text = _read_text(dart_path)
 
@@ -107,7 +108,7 @@ def _find_dart_sentence(company_dir: str) -> str:
 
 
 def _find_rnd_sentence(company_dir: str) -> str:
-    src_dir = ROOT / "workspace" / "data" / "tech_sources" / company_dir
+    src_dir = tech_source_dir(company_dir)
     dart_path = src_dir / "dart_latest_business_report.txt"
     text = _read_text(dart_path)
 
@@ -156,7 +157,7 @@ def _get(row: dict[str, str], *keys: str) -> str:
 
 
 def _find_kipris_files(company_dir: str) -> list[Path]:
-    src_dir = ROOT / "workspace" / "data" / "tech_sources" / company_dir
+    src_dir = tech_source_dir(company_dir)
     if not src_dir.exists():
         return []
 

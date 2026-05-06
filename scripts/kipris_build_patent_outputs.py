@@ -4,6 +4,10 @@ import argparse
 import json
 import sys
 from pathlib import Path
+import sys
+ROOT_FOR_IMPORT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_FOR_IMPORT / "src"))
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -17,7 +21,7 @@ DEFAULT_COMPANIES = ["nepes", "hanmi", "hansol", "duksan", "ltc"]
 
 
 def load_company(company_dir: str) -> dict:
-    company_yaml = ROOT / "workspace" / "companies" / company_dir / "company.yaml"
+    company_yaml = company_config_path(company_dir)
 
     if not company_yaml.exists():
         return {
@@ -85,7 +89,7 @@ def resolve_targets(args: argparse.Namespace) -> list[str]:
 
 def build_one(company_dir: str) -> dict:
     company = load_company(company_dir)
-    output_dir = ROOT / "workspace" / "outputs"
+    output_dir = field_agent_dir("tech")
 
     harvest = harvest_patent_evidence(company, company_dir)
     files = write_patent_outputs(company_dir, harvest, output_dir)
@@ -142,7 +146,7 @@ def main() -> int:
             results.append(err)
             print(f"[오류] {company_dir}: {exc}")
 
-    result_path = ROOT / "workspace" / "outputs" / "kipris_build_summary.json"
+    result_path = field_agent_dir("tech") / "kipris_build_summary.json"
     result_path.parent.mkdir(parents=True, exist_ok=True)
     result_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
 

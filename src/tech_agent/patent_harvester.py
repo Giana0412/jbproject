@@ -6,6 +6,7 @@ import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
 
 try:
@@ -17,7 +18,7 @@ try:
     from .config import ROOT_DIR, OUTPUT_DIR
 except Exception:
     ROOT_DIR = Path(__file__).resolve().parents[2]
-    OUTPUT_DIR = ROOT_DIR / "workspace" / "outputs"
+    OUTPUT_DIR = field_agent_dir("tech")
 
 try:
     from .utils import clean_text, ensure_dir
@@ -341,10 +342,10 @@ def _read_text_rows(path: Path) -> list[dict[str, Any]]:
 
 def _find_patent_files(company_dir: str) -> list[Path]:
     search_dirs = [
-        ROOT_DIR / "workspace" / "data" / "tech_sources" / company_dir,
-        ROOT_DIR / "workspace" / "data" / "patents" / company_dir,
-        ROOT_DIR / "workspace" / "data" / "patent" / company_dir,
-        ROOT_DIR / "workspace" / "data" / "kipris" / company_dir,
+        tech_source_dir(company_dir),
+        field_common_dir("data") / "patents" / company_dir,
+        field_common_dir("data") / "patent" / company_dir,
+        field_common_dir("data") / "kipris" / company_dir,
     ]
 
     files: list[Path] = []
