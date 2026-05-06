@@ -131,7 +131,7 @@ def fetch_dart_subsidy(company: str) -> dict:
             }
         return {}
     except Exception as e:
-        print(f"[{company}] DART 오류:", e)
+        print(f"  [{company}] DART 오류: {e}")
         return {}
 
 

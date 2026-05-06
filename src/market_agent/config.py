@@ -4,12 +4,12 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from common.data_paths import field_data_file
 
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = BASE_DIR / "workspace" / "data"
-MARKET_WORKBOOK_PATH = DATA_DIR / "Market_통합.xlsx"
+MARKET_WORKBOOK_PATH = field_data_file("Market_통합.xlsx")
 
 
 def _env_first(*names: str, default: str = "") -> str:
@@ -89,7 +89,9 @@ MARKET_WORKBOOK_URL = os.getenv(
     "https://raw.githubusercontent.com/gyuhyeongkim412-creator/agent_fina/main/Market_통합.xlsx",
 )
 
-MARKET_WORKBOOK_PATH = DATA_DIR / "Market_통합.xlsx"
+# Keep the canonical field-level common workbook path.
+# Do not overwrite this with data/Market_통합.xlsx; the reorganized layout is:
+# data/<field>/common/data/Market_통합.xlsx
 
 TICKERS = {
     "한미반도체": "042700.KQ",

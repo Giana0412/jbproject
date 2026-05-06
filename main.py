@@ -13,7 +13,7 @@ if str(SRC_DIR) not in sys.path:
 
 AGENT_ENTRY_MAP = {
     "tech": ("tech_agent.runner", "main"),
-    "issue": ("issue_agent.runner", "run_issue_agent"),
+    "issue": ("issue_agent.runner", "main"),
     "market": ("market_agent.runner", "main"),
     "macro": ("macro_agent.cli", "main"),
     "finance": ("finance_agent.runner", "main"),
@@ -34,12 +34,12 @@ def print_usage() -> None:
     print("  chair   종합 투자 보고서")
     print("")
     print("예시:")
-    print("   main.py tech --company workspace/companies/nepes/company.yaml")
-    print("  python main.py issue")
-    print("  python main.py market --company 네패스")
-    print("  python main.py macro --task fred")
     print("  python main.py finance --company-dir nepes --company 네패스")
-    print("  python main.py chair --company-dir nepes --company 네패스")
+    print("  python main.py market  --company-dir nepes --company 네패스")
+    print("  python main.py issue   --company-dir nepes --company 네패스")
+    print("  python main.py macro   --company-dir nepes --company 네패스")
+    print("  python main.py tech    --company-dir nepes --company-name 네패스")
+    print("  python main.py chair   --company-dir nepes --company 네패스")
 
 
 def run_agent(agent_name: str, agent_argv: list[str]) -> int:
@@ -54,15 +54,9 @@ def run_agent(agent_name: str, agent_argv: list[str]) -> int:
     module = importlib.import_module(module_name)
     func = getattr(module, func_name)
 
-    if agent_name in {"tech", "market", "macro", "finance", "chair"}:
-        result = func(agent_argv)
-    else:
-        if agent_argv:
-            print(
-                f"[경고] 현재 {agent_name} agent는 추가 인자를 사용하지 않습니다: "
-                f"{' '.join(agent_argv)}"
-            )
-        result = func()
+    # 모든 에이전트는 동일하게 `main.py <agent> --company-dir ... --company ...`
+    # 형태의 인자를 받을 수 있도록 argv를 그대로 전달한다.
+    result = func(agent_argv)
 
     if isinstance(result, int):
         return result

@@ -209,11 +209,11 @@ def run_finance_for_chair(company_dir: str, company: str) -> dict:
     )
 
 
-def run_market_for_chair(company: str) -> dict:
+def run_market_for_chair(company_dir: str, company: str) -> dict:
     from market_agent.runner import run_market_report
 
     return _with_evidence_contract(
-        run_market_report(company),
+        run_market_report(company, company_dir=company_dir),
         agent_name="market",
         company=company,
     )
@@ -229,11 +229,11 @@ def run_tech_for_chair(company_dir: str, company: str) -> dict:
     )
 
 
-def run_issue_for_chair(company: str) -> dict:
+def run_issue_for_chair(company_dir: str, company: str) -> dict:
     from issue_agent.runner import run_company
 
     return _with_evidence_contract(
-        run_company(company),
+        run_company(company, company_dir=company_dir),
         agent_name="issue",
         company=company,
     )

@@ -5,12 +5,14 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from common.data_paths import field_agent_dir, first_auditor_dir
 from typing import Any
+
+from common.output_paths import agent_output_dir, agent_output_path, output_candidates, read_json_first, read_text_first
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_DIR = ROOT / "workspace" / "outputs"
-AUDIT_DIR = ROOT / "workspace" / "audit"
+OUTPUT_DIR = field_agent_dir("tech")
 
 
 def clean_text(value: Any) -> str:
@@ -266,13 +268,10 @@ def grade_bridge(score: float, finance_detail: dict[str, Any]) -> str:
 
 
 def build_tech_to_value_bridge(company: str) -> dict[str, Any]:
-    patent_path = OUTPUT_DIR / f"{company}_tech_patent_evidence.json"
-    tech_report_path = OUTPUT_DIR / f"{company}_tech_high_quality_report.md"
+    audit_overlay_path = first_auditor_dir(company) / "valuation_credit_overlay.json"
 
-    audit_overlay_path = AUDIT_DIR / company / "first_auditor" / "valuation_credit_overlay.json"
-
-    patent_data = load_json(patent_path)
-    tech_report_text = read_text(tech_report_path)
+    patent_data = read_json_first(output_candidates(company, "tech", f"{company}_tech_patent_evidence.json", root=ROOT)) or {}
+    tech_report_text = read_text_first(output_candidates(company, "tech", f"{company}_tech_high_quality_report.md", root=ROOT))
     overlay = load_json(audit_overlay_path)
 
     patent_score, patent_reasons, patent_detail = score_patent_layer(patent_data)
@@ -353,27 +352,34 @@ def build_tech_to_value_bridge(company: str) -> dict[str, Any]:
 
 
 def write_tech_to_value_bridge(company: str, result: dict[str, Any]) -> dict[str, str]:
-    audit_out_dir = ensure_dir(AUDIT_DIR / company / "first_auditor")
-    output_out_dir = ensure_dir(OUTPUT_DIR)
+    audit_out_dir = ensure_dir(first_auditor_dir(company))
+    output_out_dir = agent_output_dir(company, "tech", root=ROOT)
+    auditor_out_dir = agent_output_dir(company, "auditor", root=ROOT)
 
     audit_json = audit_out_dir / "tech_to_value_bridge.json"
     output_json = output_out_dir / f"{company}_tech_to_value_bridge.json"
+    auditor_json = auditor_out_dir / f"{company}_tech_to_value_bridge.json"
     audit_md = audit_out_dir / "tech_to_value_bridge.md"
     output_md = output_out_dir / f"{company}_tech_to_value_bridge.md"
+    auditor_md = auditor_out_dir / f"{company}_tech_to_value_bridge.md"
 
     write_json(audit_json, result)
     write_json(output_json, result)
+    write_json(auditor_json, result)
 
     md = render_markdown(result)
 
     audit_md.write_text(md, encoding="utf-8")
     output_md.write_text(md, encoding="utf-8")
+    auditor_md.write_text(md, encoding="utf-8")
 
     return {
         "audit_json": str(audit_json),
         "output_json": str(output_json),
+        "auditor_json": str(auditor_json),
         "audit_md": str(audit_md),
         "output_md": str(output_md),
+        "auditor_md": str(auditor_md),
     }
 
 

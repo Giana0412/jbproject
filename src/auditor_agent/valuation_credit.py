@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, field_common_dir
 from statistics import mean, median, pstdev
 from typing import Any
 
@@ -303,7 +304,7 @@ def _load_trained_ml_artifacts() -> dict[str, Any]:
 
 
 def _candidate_ticker_from_company_files(company_dir: str) -> str | None:
-    company_path = ROOT / "workspace" / "companies" / company_dir
+    company_path = company_common_dir(company_dir)
     for csv_path in sorted(company_path.glob("*.csv")):
         rows = _read_csv_rows(csv_path)
         for row in rows[:5]:
@@ -974,11 +975,17 @@ def _pick_latest_financial(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 
 def _snapshot_from_company_dir(company_dir: str) -> tuple[FinancialSnapshot | None, MarketSnapshot]:
-    company_path = ROOT / "workspace" / "companies" / company_dir
+    # Finance Agent owns both financial CSV and local stock-price CSV in the
+    # reorganized layout: data/<field>/<company>/finance/.
+    # company/common is kept as a fallback for older migrated folders.
+    finance_path = company_agent_dir(company_dir, "finance", create=True)
+    common_path = company_common_dir(company_dir)
+    candidate_paths = [finance_path, common_path]
+
     fin_snapshot: FinancialSnapshot | None = None
     market_snapshot = MarketSnapshot()
 
-    for csv_path in _financial_csvs(company_path):
+    for csv_path in [p for base in candidate_paths for p in _financial_csvs(base)]:
         rows = _read_csv_rows(csv_path)
         latest = _pick_latest_financial(rows)
         if not latest:
@@ -1009,7 +1016,7 @@ def _snapshot_from_company_dir(company_dir: str) -> tuple[FinancialSnapshot | No
         )
         break
 
-    for csv_path in _stock_csvs(company_path):
+    for csv_path in [p for base in candidate_paths for p in _stock_csvs(base)]:
         rows = _read_csv_rows(csv_path)
         if not rows:
             continue
@@ -1049,7 +1056,7 @@ def _snapshot_from_company_dir(company_dir: str) -> tuple[FinancialSnapshot | No
 
 
 def _peer_snapshots() -> list[FinancialSnapshot]:
-    base = ROOT / "workspace" / "companies"
+    base = field_common_dir("companies")
     peers: list[FinancialSnapshot] = []
     if not base.exists():
         return peers
