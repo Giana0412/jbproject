@@ -10,29 +10,21 @@ from typing import Any
 import yaml
 
 from .analyzer import analyze_finance
-from .config import WORKSPACE_DIR
+from .config import COMPANIES_DIR, WORKSPACE_DIR
 from .data_loader import check_warning_stock, load_finance_data, load_stock_data, get_stock_data_range
 from .prompts import build_prompt, build_extended_prompt
-from common.output_paths import agent_output_path, write_json, rel_project_path
-from common.data_paths import company_config_path, finance_csv_path, stock_csv_path, warning_csv_path
 
 
-def load_company_profile(company_dir: str) -> dict:
-    company_yaml = company_config_path(company_dir)
-    if not company_yaml.exists():
-        raise FileNotFoundError(f"company.yaml 파일이 없습니다: {company_yaml}")
+def resolve_company_files(company_name: str) -> tuple[Path, Path, str]:
+    company_name = company_name.strip()
+    company_path = COMPANIES_DIR / company_name / "finance"
 
-    with open(company_yaml, "r", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
+    finance_file = f"{company_name}_재무.csv"
+    stock_file = f"{company_name}_주식.csv"
 
-    data.setdefault("slug", company_dir)
-    return data
+    finance_path = company_path / finance_file
+    stock_path = company_path / stock_file
 
-
-def resolve_company_files(company_dir: str, profile: dict) -> tuple[Path, Path, str]:
-    company_name = profile.get("corp_name") or company_dir
-    finance_path = finance_csv_path(company_dir, profile.get("finance_file"))
-    stock_path = stock_csv_path(company_dir, profile.get("stock_file"))
     return finance_path, stock_path, company_name
 
 
@@ -40,6 +32,7 @@ def resolve_company_files(company_dir: str, profile: dict) -> tuple[Path, Path, 
 # Finance packet builder using prompts.py as the primary interpretation layer
 # -----------------------------------------------------------------------------
 # 목적
+# - 팀원이 만든 prompts.py는 그대로 사용한다.
 # - LLM이 prompts.py 규칙에 따라 만든 summary/key_thesis/key_risks/evidence/rationale을
 #   최종 Chair 보고서에 최대한 반영한다.
 # - 다만 First Auditor는 claim 단위로 숫자·기간·단위·evidence_id를 검증하므로,
@@ -555,7 +548,6 @@ def build_auditor_safe_finance_packet(
         "report_core_points": report_core_points[:12],
         "prompt_evidence_report_items": prompt_report_items,
         "missing_prompt_metrics": missing_metrics,
-        "evidence": evidences,
         "evidences": evidences,
         "claims": claims,
         "metrics": evidences,
@@ -583,16 +575,45 @@ def build_auditor_safe_finance_packet(
     return packet
 
 
-def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict:
-    """재무 분석을 실행하고 Chair/Auditor용 표준 JSON 의견서를 반환합니다."""
-    profile = load_company_profile(company_dir)
-    finance_path, stock_path, yaml_company_name = resolve_company_files(company_dir, profile)
+def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
+    """Full audit packet에서 Chair Agent/terminal용 경량 뷰만 추출한다.
 
-    display_name = company_name or yaml_company_name
+    claims, evidences, raw_payload, source_contexts, metrics 등
+    auditor 전용 필드는 포함하지 않는다.
+    """
+    # evidence 필드: snippet/summary 수준의 요약 목록만 전달
+    evidence_items: list[dict[str, Any]] = []
+    for ev in (packet.get("evidences") or []):
+        if not isinstance(ev, dict):
+            continue
+        evidence_items.append({
+            "metric": ev.get("label") or ev.get("metric"),
+            "value": ev.get("value"),
+            "unit": ev.get("unit"),
+            "period": ev.get("period"),
+            "snippet": ev.get("snippet") or ev.get("summary"),
+        })
 
-    print(f"[{company_dir}] 재무 분석을 시작합니다...")
+    return {
+        "agent": "finance",
+        "company_name": packet.get("company_name") or packet.get("company") or "",
+        "industry_type": packet.get("industry_type") or "deeptech_semiconductor",
+        "opinion": packet.get("opinion") or "보유",
+        "confidence": packet.get("confidence") or 0.55,
+        "summary": packet.get("summary") or "",
+        "key_thesis": (packet.get("key_thesis") or [])[:8],
+        "key_risks": (packet.get("key_risks") or [])[:8],
+        "evidence": evidence_items[:12],
+        "warning_note": packet.get("warning_note"),
+    }
 
-    warning_path = warning_csv_path()
+
+def run_finance_agent(company_name: str) -> dict:
+    finance_path, stock_path, display_name = resolve_company_files(company_name)
+
+    print(f"[{company_name}] 재무 분석을 시작합니다...")
+
+    warning_path = WORKSPACE_DIR / "투자경고종목.csv"
 
     if not finance_path.exists():
         raise FileNotFoundError(f"재무 데이터 파일을 찾을 수 없습니다: {finance_path}")
@@ -609,7 +630,7 @@ def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict
     finance_result = load_finance_data(str(finance_path))
     stock_result = load_stock_data(str(stock_path))
 
-    
+    # 팀원이 작성한 prompts.py를 그대로 사용한다.
     prompt = build_prompt(
         company_name=display_name,
         finance_result=finance_result,
@@ -641,8 +662,9 @@ def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict
             "llm_error": str(exc),
         }
 
-    packet = build_auditor_safe_finance_packet(
-        company_dir=company_dir,
+    # 1) Full audit packet 생성 (auditor 검증용 구조 유지)
+    full_packet = build_auditor_safe_finance_packet(
+        company_dir=company_name,
         company_name=display_name,
         finance_path=finance_path,
         stock_path=stock_path,
@@ -652,59 +674,30 @@ def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict
         warning_info=warning_info,
         llm_data=llm_data,
     )
-    try:
-        saved = _save_finance_packet(company_dir, packet)
-        packet.setdefault("output_files", {}).update(saved)
-    except Exception as exc:
-        print(f"[finance] output 저장 실패: {exc}")
-    return packet
 
+    # 2) Chair Agent / terminal에는 경량 뷰만 반환
+    #    내부적으로 full_packet은 _audit_packet 키로 보존하여
+    #    adapters.py → auditor_hook 경로에서 auditor 검증에 사용할 수 있게 한다.
+    #    Chair/terminal 최종 출력에서는 _audit_packet을 제거한다.
+    chair_view = to_chair_view(full_packet)
+    chair_view["_audit_packet"] = full_packet
+    return chair_view
 
-
-
-def _save_finance_packet(company_dir: str, packet: dict[str, Any]) -> dict[str, str]:
-    """Save Finance Agent output under data/<field>/<company>/finance/."""
-    primary = agent_output_path(company_dir, "finance", f"{company_dir}_finance.json")
-    packet_path = agent_output_path(company_dir, "finance", f"{company_dir}_finance_agent_packet.json")
-    write_json(primary, packet)
-    write_json(packet_path, packet)
-    return {
-        "finance_json": rel_project_path(primary),
-        "finance_agent_packet_json": rel_project_path(packet_path),
-    }
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Finance Agent")
     parser.add_argument(
-        "--company-dir",
-        type=str,
-        required=True,
-        help="회사 폴더명 (예: nepes, hanmi, duksan, hansol, ltc)",
-    )
-    parser.add_argument(
         "--company",
         type=str,
-        required=False,
+        required=True,
         help="표시용 회사명. 비우면 company.yaml의 corp_name 사용",
-    )
-    parser.add_argument(
-        "--company-name",
-        dest="company_name",
-        type=str,
-        required=False,
-        help="표시용 회사명 별칭. tech agent와 실행 형식을 맞추기 위한 호환 옵션",
     )
 
     args = parser.parse_args(argv)
-    display_company = args.company or args.company_name
-    result = run_finance_agent(args.company_dir, display_company)
-    try:
-        saved = _save_finance_packet(args.company_dir, result)
-        result.setdefault("output_files", {}).update(saved)
-        print(f"[finance] 저장 완료: {saved['finance_json']}")
-    except Exception as exc:
-        print(f"[finance] output 저장 실패: {exc}")
+    result = run_finance_agent(args.company)
 
-    print("\n[분석 결과]")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    # terminal 출력에서는 내부 auditor 전용 패킷을 제거한다.
+    output = {k: v for k, v in result.items() if k != "_audit_packet"}
+    print("\n[분석 결과 (Chair View)]")
+    print(json.dumps(output, ensure_ascii=False, indent=2))
     return 0

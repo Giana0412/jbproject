@@ -202,18 +202,43 @@ def _with_evidence_contract(result: dict, *, agent_name: str, company: str) -> d
 def run_finance_for_chair(company_dir: str, company: str) -> dict:
     from finance_agent.runner import run_finance_agent
 
+    result = run_finance_agent(company_dir, company)
+
+    # run_finance_agent()는 chair_view를 반환하되,
+    # _audit_packet 키에 auditor 검증용 full packet을 내장한다.
+    audit_packet = result.pop("_audit_packet", None)
+
+    if audit_packet is not None:
+        # auditor 검증 경로: full packet으로 evidence_contract + normalize 수행
+        contracted = _with_evidence_contract(
+            audit_packet,
+            agent_name="finance",
+            company=company,
+        )
+        # contracted에서 auditor 검증용 필드(claims, evidences 등)를 유지하되,
+        # Chair/terminal 출력용 최상위 필드는 chair_view 값으로 덮어씌운다.
+        for key in ("summary", "key_thesis", "key_risks", "warning_note",
+                     "opinion", "confidence", "industry_type"):
+            if key in result:
+                contracted[key] = result[key]
+        # evidence 필드: chair_view의 경량 evidence로 교체
+        contracted["evidence"] = result.get("evidence", [])
+        # 내부 auditor 전용 heavy 필드는 보존하되 Chair prompt에서는 사용되지 않는다.
+        return contracted
+
+    # _audit_packet이 없는 경우 (단독 실행 등) 기존 방식 fallback
     return _with_evidence_contract(
-        run_finance_agent(company_dir, company),
+        result,
         agent_name="finance",
         company=company,
     )
 
 
-def run_market_for_chair(company_dir: str, company: str) -> dict:
+def run_market_for_chair(company: str) -> dict:
     from market_agent.runner import run_market_report
 
     return _with_evidence_contract(
-        run_market_report(company, company_dir=company_dir),
+        run_market_report(company),
         agent_name="market",
         company=company,
     )
@@ -229,11 +254,11 @@ def run_tech_for_chair(company_dir: str, company: str) -> dict:
     )
 
 
-def run_issue_for_chair(company_dir: str, company: str) -> dict:
+def run_issue_for_chair(company: str) -> dict:
     from issue_agent.runner import run_company
 
     return _with_evidence_contract(
-        run_company(company, company_dir=company_dir),
+        run_company(company),
         agent_name="issue",
         company=company,
     )
