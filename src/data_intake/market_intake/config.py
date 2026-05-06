@@ -10,7 +10,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parents[3]
 
 DATA_DIR = BASE_DIR / "data"
-OUTPUT_DIR = DATA_DIR / "market_data"
+OUTPUT_DIR = DATA_DIR / "반도체" / "common" / "data"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,7 @@ CORP_CODES = {
     "한미반도체": "00161383",
     "덕산테코피아": "01021666",
     "네패스": "00227333",
-    "한솔케미칼": "00140956",
+    "한솔케미칼": "00140955",
     "엘티씨": "00482693",
 }
 
