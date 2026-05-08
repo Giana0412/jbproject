@@ -38,7 +38,7 @@ def print_usage() -> None:
     print("  python main.py market  --company-dir nepes --company 네패스")
     print("  python main.py issue   --company-dir nepes --company 네패스")
     print("  python main.py macro   --company-dir nepes --company 네패스")
-    print("  python main.py tech    --company-dir nepes --company-name 네패스")
+    print("  python main.py finance --company 네패스")
     print("  python main.py chair   --company-dir nepes --company 네패스")
 
 

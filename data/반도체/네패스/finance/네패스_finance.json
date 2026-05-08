@@ -1,1004 +1,113 @@
 {
   "agent": "finance",
-  "agent_name": "finance",
   "company_name": "네패스",
-  "company": "네패스",
-  "company_dir": "네패스",
   "industry_type": "deeptech_semiconductor",
   "opinion": "보유",
   "confidence": 0.55,
-  "summary": "네패스 재무 분석은 재무 Agent 필수 지표 체계에 따라 성장성, 수익성, 현금흐름, 레버리지, 주가 변동성을 함께 점검했습니다. 매출성장률 2025 기준 12.30%; 영업이익률 2025 기준 -4.56%; ROE 2025 기준 -8.21%; FCF 2025 기준 48,916,811,853원; 부채비율 2025 기준 183.67%; 연수익률 2025 기준 131.11%; 연간 MDD 2025 기준 -28.67% 해석 요약: 네패스는 2023~2024년 심한 적자와 매출 감소에서 2025년 매출 12.3% 성장과 영업손실 폭 축소로 턴어라운드의 초기 신호를 보였으나, 여전히 적자 상태이며 부채비율이 183%로 높고 주가는 연초 대비 131% 급등하여 변동성이 극심한 상황이다. 딥테크 특성상 R&D 투자와 기술 고도화 단계에서의 적자를 고려할 때, 2025년 FCF 489억 원의 양적 흐름과 매출 회복세가 긍정적이지만, 단기 주가 급등과 높은 부채 부담으로 인해 고위험 고수익의 투기적 매수 관점이 유효하다.",
+  "summary": "네패스 재무 분석은 재무 Agent 필수 지표 체계에 따라 성장성, 수익성, 현금흐름, 레버리지, 주가 변동성을 함께 점검했습니다. 매출성장률 2025 기준 12.30%; 영업이익률 2025 기준 -4.56%; ROE 2025 기준 -8.21%; FCF 2025 기준 48,916,811,853원; 부채비율 2025 기준 183.67%; 연수익률 2025 기준 131.11%; 연간 MDD 2025 기준 -28.67% 해석 요약: 네패스는 2023년과 2024년 연속 적자와 매출 감소라는 극심한 구조적 위기를 겪었으나, 2025년 매출 12.3% 성장과 영업손실 폭 대폭 축소, 그리고 강력한 현금흐름 생성 능력을 회복하며 턴어라운드의 신호를 포착했다. 주가는 연초 저점 대비 131% 상승했으나, 여전히 누적 최고가 대비 60% 이상의 드로다운 상태이며, 최근 12월 말 급락은 단기적인 조정으로 보이나, FCF 489억 원이라는 강력한 현금 창출력이 하방을 지지할 것으로 판단된다. 딥테크 특성상 초기 투자 손실은 감수하되, 2025년 실적 개선과 FCF 기반의 재무 건전성 회복을 근거로 매수 의견을 제시한다.",
   "key_thesis": [
-    "2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다.",
-    "2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다.",
-    "2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다.",
-    "2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다.",
-    "2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다.",
-    "매출성장률: 2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다. (검증값: 2025 기준 12.30%)",
-    "영업이익률: 2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다. (검증값: 2025 기준 -4.56%)",
-    "ROE: 2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다. (검증값: 2025 기준 -8.21%)"
+    "2025년 매출성장률이 12.3%로 2024년 -3.29%에서 반전하여 성장 궤도에 진입했다.",
+    "2025년 FCF가 489억 원 수준으로 유지되며, 적자 상황에서도 강력한 현금 창출 능력을 보유하고 있다.",
+    "2025년 주가 연수익률이 131.11%로 급등하며 시장이 실적 개선 기대감을 선반영하고 있다.",
+    "2025-12-23 일 거래량이 401,794주로 평소 대비 4배 이상 급증하며 11% 급락 시 대규모 매도 물량이 소화되었다.",
+    "2025-12-23 일 거래량_이동평균대비비율이 4.43배로 급증하여 해당 일의 주가 급락이 높은 거래량을 동반한 중요한 전환점임을 시사한다.",
+    "2025-12-23 일 VKOSPI가 14.0으로 낮아 시장 전체의 변동성보다는 개별 종목의 급락 요인이 작용했을 가능성이 높다."
   ],
   "key_risks": [
-    "2025년 기준 영업이익과 순이익이 여전히 적자 (-237억 원, -201억 원) 로 전환되지 않아 수익성 리스크 존재",
-    "부채비율 183.67%로 높은 레버리지 상태이며 유동비율 86.24%로 단기 부채 상환 부담 존재",
-    "2025년 주가 연수익률 131% 급등으로 인한 조정 가능성 및 12월 말 -11% 급락과 같은 고변동성 리스크",
-    "2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다.",
-    "2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다.",
-    "2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다.",
-    "2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다.",
-    "2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다."
+    "2025년 기준 영업이익과 순이익이 여전히 음수 (-237억 원, -201억 원) 로, 실제 흑자 전환 시점은 불확실하다.",
+    "누적 최고가 대비 드로다운이 -66% 이상으로, 주가 회복에 대한 심리적 부담이 여전히 존재한다.",
+    "2025년 12월 말 일일 -11% 급락과 같은 고변동성 패턴이 반복될 경우 단기 투자 손실 위험이 크다.",
+    "2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되어 수익성 개선이 가시화되었다.",
+    "2025년 ROE가 -8.21%로 2023년 -38.66% 대비 극심한 적자 수준에서 개선되었으나 여전히 음수이다.",
+    "2025년 부채비율이 183.67%로 2023년 240.12% 대비 감소하여 재무 구조가 점진적으로 안정화되고 있다.",
+    "2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 변동성이 크게 완화되었다.",
+    "영업이익률 -4.56%로 수익성 부담을 확인해야 합니다."
   ],
-  "report_core_points": [
-    "매출성장률: 2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다. (검증값: 2025 기준 12.30%)",
-    "영업이익률: 2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다. (검증값: 2025 기준 -4.56%)",
-    "ROE: 2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다. (검증값: 2025 기준 -8.21%)",
-    "FCF: 2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다. (검증값: 2025 기준 48,916,811,853원)",
-    "부채비율: 2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다. (검증값: 2025 기준 183.67%)",
-    "연수익률: 2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다. (검증값: 2025 기준 131.11%)",
-    "연간 MDD: 2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다. (검증값: 2025 기준 -28.67%)",
-    "거래량: 2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다. (검증값: 2025 기준 122050.00주)",
-    "이동평균 대비 비율: 2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다. (검증값: 2025 기준 1.05배)",
-    "변동성지수: 2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다. (검증값: 2025 기준 1620.10)"
-  ],
-  "prompt_evidence_report_items": [
-    {
-      "metric": "sales_growth_%",
-      "label": "매출성장률",
-      "prompt_value": 12.3,
-      "prompt_rationale": "2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다.",
-      "matched_evidence_id": "finance.ev.001",
-      "verified_value": 12.3,
-      "unit": "%",
-      "period": "2025",
-      "report_sentence": "매출성장률: 2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다. (검증값: 2025 기준 12.30%)"
-    },
-    {
-      "metric": "operating_margin_%",
-      "label": "영업이익률",
-      "prompt_value": -4.56,
-      "prompt_rationale": "2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다.",
-      "matched_evidence_id": "finance.ev.002",
-      "verified_value": -4.56,
-      "unit": "%",
-      "period": "2025",
-      "report_sentence": "영업이익률: 2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다. (검증값: 2025 기준 -4.56%)"
-    },
-    {
-      "metric": "ROE_%",
-      "label": "ROE",
-      "prompt_value": -8.21,
-      "prompt_rationale": "2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다.",
-      "matched_evidence_id": "finance.ev.003",
-      "verified_value": -8.21,
-      "unit": "%",
-      "period": "2025",
-      "report_sentence": "ROE: 2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다. (검증값: 2025 기준 -8.21%)"
-    },
-    {
-      "metric": "fcf",
-      "label": "FCF",
-      "prompt_value": 48916811853,
-      "prompt_rationale": "2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다.",
-      "matched_evidence_id": "finance.ev.004",
-      "verified_value": 48916811853.0,
-      "unit": "원",
-      "period": "2025",
-      "report_sentence": "FCF: 2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다. (검증값: 2025 기준 48,916,811,853원)"
-    },
-    {
-      "metric": "debt_ratio_%",
-      "label": "부채비율",
-      "prompt_value": 183.67,
-      "prompt_rationale": "2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다.",
-      "matched_evidence_id": "finance.ev.005",
-      "verified_value": 183.67,
-      "unit": "%",
-      "period": "2025",
-      "report_sentence": "부채비율: 2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다. (검증값: 2025 기준 183.67%)"
-    },
-    {
-      "metric": "annual_return_%",
-      "label": "연수익률",
-      "prompt_value": 131.11,
-      "prompt_rationale": "2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다.",
-      "matched_evidence_id": "finance.ev.007",
-      "verified_value": 131.11,
-      "unit": "%",
-      "period": "2025",
-      "report_sentence": "연수익률: 2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다. (검증값: 2025 기준 131.11%)"
-    },
-    {
-      "metric": "annual_mdd_%",
-      "label": "연간 MDD",
-      "prompt_value": -28.67,
-      "prompt_rationale": "2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다.",
-      "matched_evidence_id": "finance.ev.008",
-      "verified_value": -28.67,
-      "unit": "%",
-      "period": "2025",
-      "report_sentence": "연간 MDD: 2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다. (검증값: 2025 기준 -28.67%)"
-    },
-    {
-      "metric": "volume_mean",
-      "label": "거래량",
-      "prompt_value": 401794,
-      "prompt_rationale": "2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다.",
-      "matched_evidence_id": "finance.ev.009",
-      "verified_value": 122050.0,
-      "unit": "주",
-      "period": "2025",
-      "report_sentence": "거래량: 2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다. (검증값: 2025 기준 122050.00주)"
-    },
-    {
-      "metric": "volume_ma_ratio_mean",
-      "label": "이동평균 대비 비율",
-      "prompt_value": 4.43,
-      "prompt_rationale": "2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다.",
-      "matched_evidence_id": "finance.ev.010",
-      "verified_value": 1.0518,
-      "unit": "배",
-      "period": "2025",
-      "report_sentence": "이동평균 대비 비율: 2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다. (검증값: 2025 기준 1.05배)"
-    },
-    {
-      "metric": "vkospi_mean",
-      "label": "변동성지수",
-      "prompt_value": 14.0,
-      "prompt_rationale": "2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다.",
-      "matched_evidence_id": "finance.ev.011",
-      "verified_value": 1620.1,
-      "unit": null,
-      "period": "2025",
-      "report_sentence": "변동성지수: 2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다. (검증값: 2025 기준 1620.10)"
-    }
-  ],
-  "missing_prompt_metrics": [],
   "evidence": [
     {
-      "evidence_id": "finance.ev.001",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "sales_growth_%",
-      "label": "매출성장률",
+      "metric": "매출성장률",
       "value": 12.3,
       "unit": "%",
       "period": "2025",
-      "snippet": "네패스 2025 기준 매출성장률 값은 12.30%입니다.",
-      "summary": "네패스 2025 기준 매출성장률 값은 12.30%입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 매출성장률 값은 12.30%입니다."
     },
     {
-      "evidence_id": "finance.ev.002",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "operating_margin_%",
-      "label": "영업이익률",
+      "metric": "영업이익률",
       "value": -4.56,
       "unit": "%",
       "period": "2025",
-      "snippet": "네패스 2025 기준 영업이익률 값은 -4.56%입니다.",
-      "summary": "네패스 2025 기준 영업이익률 값은 -4.56%입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 영업이익률 값은 -4.56%입니다."
     },
     {
-      "evidence_id": "finance.ev.003",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "ROE_%",
-      "label": "ROE",
+      "metric": "ROE",
       "value": -8.21,
       "unit": "%",
       "period": "2025",
-      "snippet": "네패스 2025 기준 ROE 값은 -8.21%입니다.",
-      "summary": "네패스 2025 기준 ROE 값은 -8.21%입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 ROE 값은 -8.21%입니다."
     },
     {
-      "evidence_id": "finance.ev.004",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "fcf",
-      "label": "FCF",
+      "metric": "FCF",
       "value": 48916811853.0,
       "unit": "원",
       "period": "2025",
-      "snippet": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다.",
-      "summary": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다."
     },
     {
-      "evidence_id": "finance.ev.005",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "debt_ratio_%",
-      "label": "부채비율",
+      "metric": "부채비율",
       "value": 183.67,
       "unit": "%",
       "period": "2025",
-      "snippet": "네패스 2025 기준 부채비율 값은 183.67%입니다.",
-      "summary": "네패스 2025 기준 부채비율 값은 183.67%입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 부채비율 값은 183.67%입니다."
     },
     {
-      "evidence_id": "finance.ev.006",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "current_ratio_%",
-      "label": "유동비율",
+      "metric": "유동비율",
       "value": 86.24,
       "unit": "%",
       "period": "2025",
-      "snippet": "네패스 2025 기준 유동비율 값은 86.24%입니다.",
-      "summary": "네패스 2025 기준 유동비율 값은 86.24%입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 유동비율 값은 86.24%입니다."
     },
     {
-      "evidence_id": "finance.ev.007",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "annual_return_%",
-      "label": "연수익률",
+      "metric": "연수익률",
       "value": 131.11,
       "unit": "%",
       "period": "2025",
-      "snippet": "네패스 2025 기준 연수익률 값은 131.11%입니다.",
-      "summary": "네패스 2025 기준 연수익률 값은 131.11%입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 연수익률 값은 131.11%입니다."
     },
     {
-      "evidence_id": "finance.ev.008",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "annual_mdd_%",
-      "label": "연간 MDD",
+      "metric": "연간 MDD",
       "value": -28.67,
       "unit": "%",
       "period": "2025",
-      "snippet": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다.",
-      "summary": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다."
     },
     {
-      "evidence_id": "finance.ev.009",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "volume_mean",
-      "label": "거래량",
+      "metric": "거래량",
       "value": 122050.0,
       "unit": "주",
       "period": "2025",
-      "snippet": "네패스 2025 기준 거래량 값은 122050주입니다.",
-      "summary": "네패스 2025 기준 거래량 값은 122050주입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 거래량 값은 122050주입니다."
     },
     {
-      "evidence_id": "finance.ev.010",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "volume_ma_ratio_mean",
-      "label": "이동평균 대비 비율",
+      "metric": "이동평균 대비 비율",
       "value": 1.0518,
       "unit": "배",
       "period": "2025",
-      "snippet": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다.",
-      "summary": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다."
     },
     {
-      "evidence_id": "finance.ev.011",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "vkospi_mean",
-      "label": "변동성지수",
+      "metric": "변동성지수",
       "value": 1620.1,
       "unit": null,
       "period": "2025",
-      "snippet": "네패스 2025 기준 변동성지수 값은 1620.10입니다.",
-      "summary": "네패스 2025 기준 변동성지수 값은 1620.10입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025 기준 변동성지수 값은 1620.10입니다."
     },
     {
-      "evidence_id": "finance.ev.012",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "latest_close",
-      "label": "최근 종가",
+      "metric": "최근 종가",
       "value": 15600.0,
       "unit": "원",
       "period": "2025-12-30",
-      "snippet": "네패스 2025-12-30 최근 종가 값은 15,600원입니다.",
-      "summary": "네패스 2025-12-30 최근 종가 값은 15,600원입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.013",
-      "source_type": "warning_stock_csv",
-      "source": "투자경고종목.csv",
-      "metric": "warning_stock",
-      "label": "투자경고 여부",
-      "value": 0.0,
-      "unit": null,
-      "period": "최근",
-      "snippet": "네패스 투자경고종목 해당 여부 값은 0입니다.",
-      "summary": "네패스 투자경고종목 해당 여부 값은 0입니다.",
-      "prompt_rationale": null
+      "snippet": "네패스 2025-12-30 최근 종가 값은 15,600원입니다."
     }
   ],
-  "evidences": [
-    {
-      "evidence_id": "finance.ev.001",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "sales_growth_%",
-      "label": "매출성장률",
-      "value": 12.3,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 매출성장률 값은 12.30%입니다.",
-      "summary": "네패스 2025 기준 매출성장률 값은 12.30%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.002",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "operating_margin_%",
-      "label": "영업이익률",
-      "value": -4.56,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 영업이익률 값은 -4.56%입니다.",
-      "summary": "네패스 2025 기준 영업이익률 값은 -4.56%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.003",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "ROE_%",
-      "label": "ROE",
-      "value": -8.21,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 ROE 값은 -8.21%입니다.",
-      "summary": "네패스 2025 기준 ROE 값은 -8.21%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.004",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "fcf",
-      "label": "FCF",
-      "value": 48916811853.0,
-      "unit": "원",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다.",
-      "summary": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.005",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "debt_ratio_%",
-      "label": "부채비율",
-      "value": 183.67,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 부채비율 값은 183.67%입니다.",
-      "summary": "네패스 2025 기준 부채비율 값은 183.67%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.006",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "current_ratio_%",
-      "label": "유동비율",
-      "value": 86.24,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 유동비율 값은 86.24%입니다.",
-      "summary": "네패스 2025 기준 유동비율 값은 86.24%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.007",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "annual_return_%",
-      "label": "연수익률",
-      "value": 131.11,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 연수익률 값은 131.11%입니다.",
-      "summary": "네패스 2025 기준 연수익률 값은 131.11%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.008",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "annual_mdd_%",
-      "label": "연간 MDD",
-      "value": -28.67,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다.",
-      "summary": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.009",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "volume_mean",
-      "label": "거래량",
-      "value": 122050.0,
-      "unit": "주",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 거래량 값은 122050주입니다.",
-      "summary": "네패스 2025 기준 거래량 값은 122050주입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.010",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "volume_ma_ratio_mean",
-      "label": "이동평균 대비 비율",
-      "value": 1.0518,
-      "unit": "배",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다.",
-      "summary": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.011",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "vkospi_mean",
-      "label": "변동성지수",
-      "value": 1620.1,
-      "unit": null,
-      "period": "2025",
-      "snippet": "네패스 2025 기준 변동성지수 값은 1620.10입니다.",
-      "summary": "네패스 2025 기준 변동성지수 값은 1620.10입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.012",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "latest_close",
-      "label": "최근 종가",
-      "value": 15600.0,
-      "unit": "원",
-      "period": "2025-12-30",
-      "snippet": "네패스 2025-12-30 최근 종가 값은 15,600원입니다.",
-      "summary": "네패스 2025-12-30 최근 종가 값은 15,600원입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.013",
-      "source_type": "warning_stock_csv",
-      "source": "투자경고종목.csv",
-      "metric": "warning_stock",
-      "label": "투자경고 여부",
-      "value": 0.0,
-      "unit": null,
-      "period": "최근",
-      "snippet": "네패스 투자경고종목 해당 여부 값은 0입니다.",
-      "summary": "네패스 투자경고종목 해당 여부 값은 0입니다.",
-      "prompt_rationale": null
-    }
-  ],
-  "claims": [
-    {
-      "claim_id": "finance.safe_cl.001",
-      "text": "네패스 2025 기준 매출성장률 값은 12.30%입니다.",
-      "evidence_ids": [
-        "finance.ev.001"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.002",
-      "text": "네패스 2025 기준 영업이익률 값은 -4.56%입니다.",
-      "evidence_ids": [
-        "finance.ev.002"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.003",
-      "text": "네패스 2025 기준 ROE 값은 -8.21%입니다.",
-      "evidence_ids": [
-        "finance.ev.003"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.004",
-      "text": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다.",
-      "evidence_ids": [
-        "finance.ev.004"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.005",
-      "text": "네패스 2025 기준 부채비율 값은 183.67%입니다.",
-      "evidence_ids": [
-        "finance.ev.005"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.006",
-      "text": "네패스 2025 기준 유동비율 값은 86.24%입니다.",
-      "evidence_ids": [
-        "finance.ev.006"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.007",
-      "text": "네패스 2025 기준 연수익률 값은 131.11%입니다.",
-      "evidence_ids": [
-        "finance.ev.007"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.008",
-      "text": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다.",
-      "evidence_ids": [
-        "finance.ev.008"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.009",
-      "text": "네패스 2025 기준 거래량 값은 122050주입니다.",
-      "evidence_ids": [
-        "finance.ev.009"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.010",
-      "text": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다.",
-      "evidence_ids": [
-        "finance.ev.010"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.011",
-      "text": "네패스 2025 기준 변동성지수 값은 1620.10입니다.",
-      "evidence_ids": [
-        "finance.ev.011"
-      ],
-      "audit_safe": true
-    }
-  ],
-  "metrics": [
-    {
-      "evidence_id": "finance.ev.001",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "sales_growth_%",
-      "label": "매출성장률",
-      "value": 12.3,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 매출성장률 값은 12.30%입니다.",
-      "summary": "네패스 2025 기준 매출성장률 값은 12.30%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.002",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "operating_margin_%",
-      "label": "영업이익률",
-      "value": -4.56,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 영업이익률 값은 -4.56%입니다.",
-      "summary": "네패스 2025 기준 영업이익률 값은 -4.56%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.003",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "ROE_%",
-      "label": "ROE",
-      "value": -8.21,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 ROE 값은 -8.21%입니다.",
-      "summary": "네패스 2025 기준 ROE 값은 -8.21%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.004",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "fcf",
-      "label": "FCF",
-      "value": 48916811853.0,
-      "unit": "원",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다.",
-      "summary": "네패스 2025 기준 FCF 값은 48,916,811,853원입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.005",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "debt_ratio_%",
-      "label": "부채비율",
-      "value": 183.67,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 부채비율 값은 183.67%입니다.",
-      "summary": "네패스 2025 기준 부채비율 값은 183.67%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.006",
-      "source_type": "financial_csv",
-      "source": "네패스_재무.csv",
-      "metric": "current_ratio_%",
-      "label": "유동비율",
-      "value": 86.24,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 유동비율 값은 86.24%입니다.",
-      "summary": "네패스 2025 기준 유동비율 값은 86.24%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.007",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "annual_return_%",
-      "label": "연수익률",
-      "value": 131.11,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 연수익률 값은 131.11%입니다.",
-      "summary": "네패스 2025 기준 연수익률 값은 131.11%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.008",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "annual_mdd_%",
-      "label": "연간 MDD",
-      "value": -28.67,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다.",
-      "summary": "네패스 2025 기준 연간 MDD 값은 -28.67%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.009",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "volume_mean",
-      "label": "거래량",
-      "value": 122050.0,
-      "unit": "주",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 거래량 값은 122050주입니다.",
-      "summary": "네패스 2025 기준 거래량 값은 122050주입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.010",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "volume_ma_ratio_mean",
-      "label": "이동평균 대비 비율",
-      "value": 1.0518,
-      "unit": "배",
-      "period": "2025",
-      "snippet": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다.",
-      "summary": "네패스 2025 기준 이동평균 대비 비율 값은 1.0518배입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.011",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "vkospi_mean",
-      "label": "변동성지수",
-      "value": 1620.1,
-      "unit": null,
-      "period": "2025",
-      "snippet": "네패스 2025 기준 변동성지수 값은 1620.10입니다.",
-      "summary": "네패스 2025 기준 변동성지수 값은 1620.10입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.012",
-      "source_type": "stock_csv",
-      "source": "네패스_주식.csv",
-      "metric": "latest_close",
-      "label": "최근 종가",
-      "value": 15600.0,
-      "unit": "원",
-      "period": "2025-12-30",
-      "snippet": "네패스 2025-12-30 최근 종가 값은 15,600원입니다.",
-      "summary": "네패스 2025-12-30 최근 종가 값은 15,600원입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.013",
-      "source_type": "warning_stock_csv",
-      "source": "투자경고종목.csv",
-      "metric": "warning_stock",
-      "label": "투자경고 여부",
-      "value": 0.0,
-      "unit": null,
-      "period": "최근",
-      "snippet": "네패스 투자경고종목 해당 여부 값은 0입니다.",
-      "summary": "네패스 투자경고종목 해당 여부 값은 0입니다.",
-      "prompt_rationale": null
-    }
-  ],
-  "warning_note": null,
-  "supplemental_finance_analysis": {
-    "summary": "네패스는 2023~2024년 심한 적자와 매출 감소에서 2025년 매출 12.3% 성장과 영업손실 폭 축소로 턴어라운드의 초기 신호를 보였으나, 여전히 적자 상태이며 부채비율이 183%로 높고 주가는 연초 대비 131% 급등하여 변동성이 극심한 상황이다. 딥테크 특성상 R&D 투자와 기술 고도화 단계에서의 적자를 고려할 때, 2025년 FCF 489억 원의 양적 흐름과 매출 회복세가 긍정적이지만, 단기 주가 급등과 높은 부채 부담으로 인해 고위험 고수익의 투기적 매수 관점이 유효하다.",
-    "key_thesis": [
-      "2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다.",
-      "2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다.",
-      "2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다.",
-      "2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다.",
-      "2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다."
-    ],
-    "key_risks": [
-      "2025년 기준 영업이익과 순이익이 여전히 적자 (-237억 원, -201억 원) 로 전환되지 않아 수익성 리스크 존재",
-      "부채비율 183.67%로 높은 레버리지 상태이며 유동비율 86.24%로 단기 부채 상환 부담 존재",
-      "2025년 주가 연수익률 131% 급등으로 인한 조정 가능성 및 12월 말 -11% 급락과 같은 고변동성 리스크",
-      "2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다.",
-      "2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다.",
-      "2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다.",
-      "2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다.",
-      "2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다."
-    ],
-    "evidence": [
-      {
-        "category": "financial",
-        "metric": "매출성장률",
-        "value": 12.3,
-        "rationale": "2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다."
-      },
-      {
-        "category": "financial",
-        "metric": "영업이익률",
-        "value": -4.56,
-        "rationale": "2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다."
-      },
-      {
-        "category": "financial",
-        "metric": "ROE",
-        "value": -8.21,
-        "rationale": "2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다."
-      },
-      {
-        "category": "financial",
-        "metric": "FCF",
-        "value": 48916811853,
-        "rationale": "2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다."
-      },
-      {
-        "category": "financial",
-        "metric": "부채비율",
-        "value": 183.67,
-        "rationale": "2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다."
-      },
-      {
-        "category": "stock",
-        "metric": "연수익률",
-        "value": 131.11,
-        "rationale": "2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다."
-      },
-      {
-        "category": "stock",
-        "metric": "연간 MDD",
-        "value": -28.67,
-        "rationale": "2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다."
-      },
-      {
-        "category": "stock",
-        "metric": "거래량",
-        "value": 401794,
-        "rationale": "2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다."
-      },
-      {
-        "category": "stock",
-        "metric": "이동평균 대비 비율",
-        "value": 4.43,
-        "rationale": "2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다."
-      },
-      {
-        "category": "financial",
-        "metric": "변동성지수",
-        "value": 14.0,
-        "rationale": "2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다."
-      }
-    ],
-    "warning_note": null
-  },
-  "source_contexts": [
-    "financial_csv=네패스_재무.csv",
-    "stock_csv=네패스_주식.csv",
-    "warning_stock_csv=투자경고종목.csv",
-    "prompts.py evidence/rationale is preserved in report_core_points and supplemental_finance_analysis.",
-    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification."
-  ],
-  "raw_payload": {
-    "llm_finance_report": {
-      "agent": "finance",
-      "company_name": "네패스",
-      "industry_type": "deeptech_semiconductor",
-      "summary": "네패스는 2023~2024년 심한 적자와 매출 감소에서 2025년 매출 12.3% 성장과 영업손실 폭 축소로 턴어라운드의 초기 신호를 보였으나, 여전히 적자 상태이며 부채비율이 183%로 높고 주가는 연초 대비 131% 급등하여 변동성이 극심한 상황이다. 딥테크 특성상 R&D 투자와 기술 고도화 단계에서의 적자를 고려할 때, 2025년 FCF 489억 원의 양적 흐름과 매출 회복세가 긍정적이지만, 단기 주가 급등과 높은 부채 부담으로 인해 고위험 고수익의 투기적 매수 관점이 유효하다.",
-      "key_thesis": [
-        "2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다.",
-        "2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다.",
-        "2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다.",
-        "2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다.",
-        "2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다."
-      ],
-      "key_risks": [
-        "2025년 기준 영업이익과 순이익이 여전히 적자 (-237억 원, -201억 원) 로 전환되지 않아 수익성 리스크 존재",
-        "부채비율 183.67%로 높은 레버리지 상태이며 유동비율 86.24%로 단기 부채 상환 부담 존재",
-        "2025년 주가 연수익률 131% 급등으로 인한 조정 가능성 및 12월 말 -11% 급락과 같은 고변동성 리스크",
-        "2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다.",
-        "2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다.",
-        "2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다.",
-        "2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다.",
-        "2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다."
-      ],
-      "evidence": [
-        {
-          "category": "financial",
-          "metric": "매출성장률",
-          "value": 12.3,
-          "rationale": "2025년 매출성장률이 12.3%로 2024년 -3.29% 대비 반전하여 성장 궤도에 진입했음을 시사한다."
-        },
-        {
-          "category": "financial",
-          "metric": "영업이익률",
-          "value": -4.56,
-          "rationale": "2025년 영업이익률이 -4.56%로 2023년 -14.58% 대비 손실 폭이 크게 축소되었으나 여전히 적자 상태이다."
-        },
-        {
-          "category": "financial",
-          "metric": "ROE",
-          "value": -8.21,
-          "rationale": "2025년 ROE가 -8.21%로 개선되었으나 여전히 마이너스 수준으로 자본 효율성이 낮다."
-        },
-        {
-          "category": "financial",
-          "metric": "FCF",
-          "value": 48916811853,
-          "rationale": "2025년 FCF가 489억 원 수준으로 유지되어 현금 창출 능력은 확보되었으나 Capex 증가로 인해 전년대비 감소했다."
-        },
-        {
-          "category": "financial",
-          "metric": "부채비율",
-          "value": 183.67,
-          "rationale": "2025년 부채비율이 183.67%로 여전히 높게 유지되어 재무 건전성 리스크가 존재한다."
-        },
-        {
-          "category": "stock",
-          "metric": "연수익률",
-          "value": 131.11,
-          "rationale": "2025년 주가 연수익률이 131.11%로 급등하여 단기 과열 및 변동성 리스크가 상존한다."
-        },
-        {
-          "category": "stock",
-          "metric": "연간 MDD",
-          "value": -28.67,
-          "rationale": "2025년 연간 MDD가 -28.67%로 2024년 -73.39% 대비 하락폭이 줄어들었으나 여전히 변동성이 크다."
-        },
-        {
-          "category": "stock",
-          "metric": "거래량",
-          "value": 401794,
-          "rationale": "2025-12-23 일일 거래량이 401,794주로 급증하며 -11.09% 급락이 발생해 변동성이 극심함을 보여준다."
-        },
-        {
-          "category": "stock",
-          "metric": "이동평균 대비 비율",
-          "value": 4.43,
-          "rationale": "2025-12-23 거래량_이동평균대비비율이 4.43배로 급증하며 매도 압력이 집중되었음을 나타낸다."
-        },
-        {
-          "category": "financial",
-          "metric": "변동성지수",
-          "value": 14.0,
-          "rationale": "2025-12-23 VKOSPI가 14.0으로 낮아진 상태이나 주가 급락과 거래량 폭증은 시장 심리의 불안정성을 반영한다."
-        }
-      ],
-      "warning_note": null
-    },
-    "latest_financial_row": {
-      "year": 2025,
-      "sales": 521439287008.0,
-      "operating_income": -23761125843.0,
-      "net_income": -20158821632.0,
-      "total_assets": 696198458357.0,
-      "total_liabilities": 450773427582.0,
-      "total_equity": 245425030775.0,
-      "current_assets": 209309831594.0,
-      "current_liabilities": 242708459781.0,
-      "ocf": 103543972416.0,
-      "capex": 54627160563.0,
-      "fcf": 48916811853.0,
-      "sales_growth_%": 12.3,
-      "operating_margin_%": -4.56,
-      "net_margin_%": -3.87,
-      "debt_ratio_%": 183.67,
-      "current_ratio_%": 86.24,
-      "ROE_%": -8.21
-    },
-    "latest_stock_metric": {
-      "year": 2025,
-      "annual_return_%": 131.11,
-      "annual_mdd_%": -28.67
-    },
-    "latest_yearly_summary": {
-      "year": 2025,
-      "close_start": 6750.0,
-      "close_end": 15600.0,
-      "close_high": 18030.0,
-      "close_low": 6370.0,
-      "volume_mean": 122050.0,
-      "volume_ma_ratio_mean": 1.0518,
-      "vkospi_mean": 1620.1
-    },
-    "latest_recent_stock_row": {
-      "Date": "2025-12-30",
-      "Open": 15380,
-      "High": 15780,
-      "Low": 15300,
-      "Close": 15600,
-      "Volume": 67005,
-      "Change": 0.007751938,
-      "VIX": 14.32999992,
-      "VKOSPI": 2432.16,
-      "일수익률_%": 0.775193798,
-      "누적최고가": 47150,
-      "드로다운_%": -66.91410392,
-      "거래량_20일평균": 96909.45,
-      "거래량_이동평균대비비율": 0.691418639,
-      "기간MDD_%": -87.35949099
-    },
-    "signal_reasons": [
-      "매출 성장률 양수",
-      "FCF 양수",
-      "연간 수익률 양수",
-      "영업이익률 음수",
-      "부채비율 부담",
-      "유동비율 100% 미만"
-    ],
-    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv"
-  },
-  "packet_version": "finance_prompts_grounded_v3",
-  "output_files": {
-    "finance_json": "data/반도체/네패스/finance/네패스_finance.json",
-    "finance_agent_packet_json": "data/반도체/네패스/finance/네패스_finance_agent_packet.json"
-  }
+  "warning_note": null
 }

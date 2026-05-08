@@ -7,8 +7,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from .analyzer import analyze_finance
 from .config import COMPANIES_DIR, WORKSPACE_DIR
 from .data_loader import check_warning_stock, load_finance_data, load_stock_data, get_stock_data_range
@@ -28,6 +26,20 @@ def resolve_company_files(company_name: str) -> tuple[Path, Path, str]:
     return finance_path, stock_path, company_name
 
 
+def finance_output_paths(finance_path: Path, company_name: str) -> tuple[Path, Path]:
+    output_dir = finance_path.parent
+    return (
+        output_dir / f"{company_name}_finance.json",
+        output_dir / f"{company_name}_finance_agent_packet.json",
+    )
+
+
+def write_json(path: Path, payload: dict[str, Any]) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
 # -----------------------------------------------------------------------------
 # Finance packet builder using prompts.py as the primary interpretation layer
 # -----------------------------------------------------------------------------
@@ -43,7 +55,7 @@ def resolve_company_files(company_name: str) -> tuple[Path, Path, str]:
 # 2) llm_data.evidence의 metric/rationale을 로컬 CSV metric과 매칭
 # 3) 매칭된 항목은 보고서용 report_core_points에 반영
 # 4) Auditor용 claims[]는 evidence_id와 1:1 연결된 안전 claim만 생성
-# 5) LLM 원문 결과는 supplemental_finance_analysis/raw_payload에 보존
+# 5) 검증 packet은 중복 alias 없이 evidence/claims와 최소 raw_payload만 보존
 # -----------------------------------------------------------------------------
 
 
@@ -151,7 +163,6 @@ def _evidence(
         "unit": unit,
         "period": str(period) if period not in (None, "") else None,
         "snippet": snippet,
-        "summary": snippet,
         "prompt_rationale": prompt_rationale,
     }
 
@@ -480,7 +491,7 @@ def build_auditor_safe_finance_packet(
         )
 
     prompt_items = _prompt_evidence_items(llm_data)
-    report_core_points, prompt_report_items, missing_metrics = _build_report_points_from_prompt(
+    report_core_points, _prompt_report_items, missing_metrics = _build_report_points_from_prompt(
         company_name=company_name,
         prompt_items=prompt_items,
         evidence_by_metric=evidence_by_metric,
@@ -493,9 +504,12 @@ def build_auditor_safe_finance_packet(
         text = _clean_text(value, 220)
         if text and text not in key_thesis:
             key_thesis.append(text)
-    for point in report_core_points[:4]:
-        if point not in key_thesis:
-            key_thesis.append(point)
+    if not key_thesis:
+        for point in report_core_points[:4]:
+            clean_point = re.sub(r"\s*\(검증값:.*?\)$", "", point).strip()
+            if clean_point and clean_point not in key_thesis:
+                key_thesis.append(clean_point)
+
 
     key_risks: list[str] = []
     for value in llm_data.get("key_risks") or []:
@@ -527,17 +541,15 @@ def build_auditor_safe_finance_packet(
         f"financial_csv={finance_source}",
         f"stock_csv={stock_source}",
         f"warning_stock_csv={warning_source}",
-        "prompts.py evidence/rationale is preserved in report_core_points and supplemental_finance_analysis.",
+        "prompts.py evidence/rationale is preserved in report_core_points.",
         "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
     ]
     if missing_metrics:
         source_contexts.append("필수 지표 산출 한계: " + ", ".join(missing_metrics))
 
     packet = {
-        "agent": "finance",
         "agent_name": "finance",
         "company_name": company_name,
-        "company": company_name,
         "company_dir": company_dir,
         "industry_type": llm_data.get("industry_type") or "deeptech_semiconductor",
         "opinion": opinion,
@@ -546,22 +558,12 @@ def build_auditor_safe_finance_packet(
         "key_thesis": key_thesis[:8],
         "key_risks": key_risks[:8],
         "report_core_points": report_core_points[:12],
-        "prompt_evidence_report_items": prompt_report_items,
         "missing_prompt_metrics": missing_metrics,
-        "evidences": evidences,
+        "evidence": evidences,
         "claims": claims,
-        "metrics": evidences,
         "warning_note": warning_info.get("message") if isinstance(warning_info, dict) else None,
-        "supplemental_finance_analysis": {
-            "summary": llm_summary,
-            "key_thesis": llm_data.get("key_thesis") or [],
-            "key_risks": llm_data.get("key_risks") or [],
-            "evidence": prompt_items,
-            "warning_note": llm_data.get("warning_note"),
-        },
         "source_contexts": source_contexts,
         "raw_payload": {
-            "llm_finance_report": llm_data,
             "latest_financial_row": latest_fin,
             "latest_stock_metric": latest_stock,
             "latest_yearly_summary": latest_yearly,
@@ -569,7 +571,7 @@ def build_auditor_safe_finance_packet(
             "signal_reasons": signal_reasons,
             "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv",
         },
-        "packet_version": "finance_prompts_grounded_v3",
+        "packet_version": "finance_prompts_grounded_v4_compact",
     }
 
     return packet
@@ -578,12 +580,12 @@ def build_auditor_safe_finance_packet(
 def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
     """Full audit packet에서 Chair Agent/terminal용 경량 뷰만 추출한다.
 
-    claims, evidences, raw_payload, source_contexts, metrics 등
+    claims, evidence, raw_payload, source_contexts 등
     auditor 전용 필드는 포함하지 않는다.
     """
     # evidence 필드: snippet/summary 수준의 요약 목록만 전달
     evidence_items: list[dict[str, Any]] = []
-    for ev in (packet.get("evidences") or []):
+    for ev in (packet.get("evidence") or packet.get("evidences") or []):
         if not isinstance(ev, dict):
             continue
         evidence_items.append({
@@ -608,8 +610,9 @@ def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def run_finance_agent(company_name: str) -> dict:
-    finance_path, stock_path, display_name = resolve_company_files(company_name)
+def run_finance_agent(company_name: str, display_name: str | None = None) -> dict:
+    finance_path, stock_path, resolved_name = resolve_company_files(company_name)
+    display_name = (display_name or resolved_name).strip()
 
     print(f"[{company_name}] 재무 분석을 시작합니다...")
 
@@ -662,8 +665,8 @@ def run_finance_agent(company_name: str) -> dict:
             "llm_error": str(exc),
         }
 
-    # 1) Full audit packet 생성 (auditor 검증용 구조 유지)
-    full_packet = build_auditor_safe_finance_packet(
+    # 1) Compact audit packet 생성 (auditor 검증용 구조 유지)
+    audit_packet = build_auditor_safe_finance_packet(
         company_dir=company_name,
         company_name=display_name,
         finance_path=finance_path,
@@ -675,13 +678,20 @@ def run_finance_agent(company_name: str) -> dict:
         llm_data=llm_data,
     )
 
-    # 2) Chair Agent / terminal에는 경량 뷰만 반환
-    #    내부적으로 full_packet은 _audit_packet 키로 보존하여
-    #    adapters.py → auditor_hook 경로에서 auditor 검증에 사용할 수 있게 한다.
-    #    Chair/terminal 최종 출력에서는 _audit_packet을 제거한다.
-    chair_view = to_chair_view(full_packet)
-    chair_view["_audit_packet"] = full_packet
-    return chair_view
+    # 2) Chair JSON과 audit packet을 분리하고, 각각 별도 JSON으로 저장한다.
+    chair_json = to_chair_view(audit_packet)
+    finance_json_path, packet_json_path = finance_output_paths(finance_path, display_name)
+    write_json(finance_json_path, chair_json)
+    write_json(packet_json_path, audit_packet)
+
+    return {
+        "chair_json": chair_json,
+        "_audit_packet": audit_packet,
+        "output_files": {
+            "finance_json": str(finance_json_path),
+            "finance_agent_packet_json": str(packet_json_path),
+        },
+    }
 
 
 def main(argv: list[str]) -> int:
@@ -696,8 +706,7 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
     result = run_finance_agent(args.company)
 
-    # terminal 출력에서는 내부 auditor 전용 패킷을 제거한다.
-    output = {k: v for k, v in result.items() if k != "_audit_packet"}
+    # terminal 출력은 Chair Agent에 전달되는 경량 JSON만 사용한다.
     print("\n[분석 결과 (Chair View)]")
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+    print(json.dumps(result["chair_json"], ensure_ascii=False, indent=2))
     return 0
