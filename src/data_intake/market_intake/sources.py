@@ -97,21 +97,31 @@ def fetch_dart_subsidy(company: str) -> DartData:
                 "corp_code": code,
                 "bgn_de": "20240101",
                 "page_count": 10,
+                "sort": "date",        # ✅ 추가
+                "sort_mth": "desc",    # ✅ 최신순 정렬
             },
             timeout=15,
         )
         r.raise_for_status()
-
         data = r.json()
 
-        print(f"[{company}] corp_code={code}")
-        print(f"[{company}] DART status={data.get('status')}, message={data.get('message')}")
+        status = data.get("status")
+        message = data.get("message", "")
+
+        print(f"[{company}] corp_code={code}, status={status}, message={message}")
+
+        # ✅ status 분기 추가
+        if status == "013":  # 조회된 데이터 없음
+            print(f"[{company}] DART 공시 없음 (013)")
+            return {"latest_report": "", "date": ""}
+        
+        if status != "000":
+            print(f"[{company}] DART 오류: {status} - {message}")
+            return {"latest_report": "", "date": ""}
 
         items = data.get("list", [])
-
         if not items:
-            print(f"[{company}] DART 데이터 없음")
-            return {}
+            return {"latest_report": "", "date": ""}
 
         return {
             "latest_report": items[0].get("report_nm"),

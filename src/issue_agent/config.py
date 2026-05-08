@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from common.data_paths import field_data_file
+from src.common.data_paths import field_data_file
 from dataclasses import dataclass
 
 from dotenv import load_dotenv

@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from typing import Any
 
-from common.evidence_contract import (
+from src.common.evidence_contract import (
     enforce_evidence_contract,
     remove_unsupported_claims_from_packet,
     score_claim_evidence_packet,
