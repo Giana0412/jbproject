@@ -5,14 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-try:
-    import yaml  # type: ignore
-except Exception:  # pragma: no cover
-    yaml = None  # type: ignore
-
-from src.common.grounded_output import finalize_agent_output
-from src.common.output_paths import agent_output_path, company_dir_from_name, write_json, write_text, rel_project_path
-from src.common.data_paths import company_config_path, company_name as canonical_company_name
+from common.grounded_output import finalize_agent_output
 
 from .config import SETTINGS
 from .excel_loader import load_issue_data

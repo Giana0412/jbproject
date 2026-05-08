@@ -11,7 +11,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parents[3]
 
 DATA_DIR = BASE_DIR / "data"
-OUTPUT_DIR = DATA_DIR / "market_data"
+OUTPUT_DIR = field_common_dir("market", create=True) / "market_data"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
