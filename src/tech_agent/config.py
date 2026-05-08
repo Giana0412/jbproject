@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from common.data_paths import DATA_DIR, field_agent_dir, templates_dir
 
 load_dotenv()
 
@@ -24,10 +25,10 @@ SRC_DIR = BASE_DIR.parent
 ROOT_DIR = SRC_DIR.parent
 
 ASSETS_DIR = BASE_DIR / "assets"
-WORKSPACE_DIR = ROOT_DIR / "workspace"
-COMPANIES_DIR = WORKSPACE_DIR / "companies"
-OUTPUT_DIR = WORKSPACE_DIR / "outputs"
-TEMPLATES_DIR = WORKSPACE_DIR / "templates"
+WORKSPACE_DIR = DATA_DIR
+COMPANIES_DIR = DATA_DIR
+OUTPUT_DIR = field_agent_dir("tech")
+TEMPLATES_DIR = templates_dir()
 CACHE_DIR = ROOT_DIR / ".cache"
 
 DEFAULT_TEMPLATE_PATH = TEMPLATES_DIR / "tech_template.xlsx"

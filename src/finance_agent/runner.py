@@ -15,23 +15,12 @@ from .data_loader import check_warning_stock, load_finance_data, load_stock_data
 from .prompts import build_prompt, build_extended_prompt
 
 
-def load_company_profile(company_dir: str) -> dict:
-    company_yaml = COMPANIES_DIR / company_dir / "company.yaml"
-    if not company_yaml.exists():
-        raise FileNotFoundError(f"company.yaml 파일이 없습니다: {company_yaml}")
+def resolve_company_files(company_name: str) -> tuple[Path, Path, str]:
+    company_name = company_name.strip()
+    company_path = COMPANIES_DIR / company_name / "finance"
 
-    with open(company_yaml, "r", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
-
-    return data
-
-
-def resolve_company_files(company_dir: str, profile: dict) -> tuple[Path, Path, str]:
-    company_path = COMPANIES_DIR / company_dir
-
-    company_name = profile.get("corp_name") or company_dir
-    finance_file = profile.get("finance_file") or f"{company_name}_재무.csv"
-    stock_file = profile.get("stock_file") or f"{company_name}_주식.csv"
+    finance_file = f"{company_name}_재무.csv"
+    stock_file = f"{company_name}_주식.csv"
 
     finance_path = company_path / finance_file
     stock_path = company_path / stock_file
@@ -559,7 +548,6 @@ def build_auditor_safe_finance_packet(
         "report_core_points": report_core_points[:12],
         "prompt_evidence_report_items": prompt_report_items,
         "missing_prompt_metrics": missing_metrics,
-        "evidence": evidences,
         "evidences": evidences,
         "claims": claims,
         "metrics": evidences,
@@ -587,14 +575,43 @@ def build_auditor_safe_finance_packet(
     return packet
 
 
-def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict:
-    """재무 분석을 실행하고 Chair/Auditor용 표준 JSON 의견서를 반환합니다."""
-    profile = load_company_profile(company_dir)
-    finance_path, stock_path, yaml_company_name = resolve_company_files(company_dir, profile)
+def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
+    """Full audit packet에서 Chair Agent/terminal용 경량 뷰만 추출한다.
 
-    display_name = company_name or yaml_company_name
+    claims, evidences, raw_payload, source_contexts, metrics 등
+    auditor 전용 필드는 포함하지 않는다.
+    """
+    # evidence 필드: snippet/summary 수준의 요약 목록만 전달
+    evidence_items: list[dict[str, Any]] = []
+    for ev in (packet.get("evidences") or []):
+        if not isinstance(ev, dict):
+            continue
+        evidence_items.append({
+            "metric": ev.get("label") or ev.get("metric"),
+            "value": ev.get("value"),
+            "unit": ev.get("unit"),
+            "period": ev.get("period"),
+            "snippet": ev.get("snippet") or ev.get("summary"),
+        })
 
-    print(f"[{company_dir}] 재무 분석을 시작합니다...")
+    return {
+        "agent": "finance",
+        "company_name": packet.get("company_name") or packet.get("company") or "",
+        "industry_type": packet.get("industry_type") or "deeptech_semiconductor",
+        "opinion": packet.get("opinion") or "보유",
+        "confidence": packet.get("confidence") or 0.55,
+        "summary": packet.get("summary") or "",
+        "key_thesis": (packet.get("key_thesis") or [])[:8],
+        "key_risks": (packet.get("key_risks") or [])[:8],
+        "evidence": evidence_items[:12],
+        "warning_note": packet.get("warning_note"),
+    }
+
+
+def run_finance_agent(company_name: str) -> dict:
+    finance_path, stock_path, display_name = resolve_company_files(company_name)
+
+    print(f"[{company_name}] 재무 분석을 시작합니다...")
 
     warning_path = WORKSPACE_DIR / "투자경고종목.csv"
 
@@ -645,8 +662,9 @@ def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict
             "llm_error": str(exc),
         }
 
-    return build_auditor_safe_finance_packet(
-        company_dir=company_dir,
+    # 1) Full audit packet 생성 (auditor 검증용 구조 유지)
+    full_packet = build_auditor_safe_finance_packet(
+        company_dir=company_name,
         company_name=display_name,
         finance_path=finance_path,
         stock_path=stock_path,
@@ -657,25 +675,29 @@ def run_finance_agent(company_dir: str, company_name: str | None = None) -> dict
         llm_data=llm_data,
     )
 
+    # 2) Chair Agent / terminal에는 경량 뷰만 반환
+    #    내부적으로 full_packet은 _audit_packet 키로 보존하여
+    #    adapters.py → auditor_hook 경로에서 auditor 검증에 사용할 수 있게 한다.
+    #    Chair/terminal 최종 출력에서는 _audit_packet을 제거한다.
+    chair_view = to_chair_view(full_packet)
+    chair_view["_audit_packet"] = full_packet
+    return chair_view
+
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Finance Agent")
     parser.add_argument(
-        "--company-dir",
-        type=str,
-        required=True,
-        help="회사 폴더명 (예: nepes, hanmi, duksan, hansol, ltc)",
-    )
-    parser.add_argument(
         "--company",
         type=str,
-        required=False,
+        required=True,
         help="표시용 회사명. 비우면 company.yaml의 corp_name 사용",
     )
 
     args = parser.parse_args(argv)
-    result = run_finance_agent(args.company_dir, args.company)
+    result = run_finance_agent(args.company)
 
-    print("\n[분석 결과]")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    # terminal 출력에서는 내부 auditor 전용 패킷을 제거한다.
+    output = {k: v for k, v in result.items() if k != "_audit_packet"}
+    print("\n[분석 결과 (Chair View)]")
+    print(json.dumps(output, ensure_ascii=False, indent=2))
     return 0

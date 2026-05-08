@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from typing import Any
 
-from common.evidence_contract import (
+from src.common.evidence_contract import (
     enforce_evidence_contract,
     remove_unsupported_claims_from_packet,
     score_claim_evidence_packet,
@@ -39,6 +39,16 @@ NON_CLAIMABLE_METRICS = {
     "warning_flag",
     "status",
     "flag",
+    # Market Agent 메타데이터. 날짜/종목코드가 숫자로 변환되어
+    # "20,260,430원" 같은 잘못된 claim이 되는 것을 막는다.
+    "as_of",
+    "date",
+    "basdt",
+    "ticker",
+    "krx_code",
+    "srtncd",
+    "isincd",
+    "currency",
 }
 
 
@@ -83,6 +93,9 @@ def _is_status_or_flag_evidence(ev: dict[str, Any]) -> bool:
         return True
 
     if metric in NON_CLAIMABLE_METRICS:
+        return True
+
+    if any(token in metric for token in ["as_of", "date", "basdt", "ticker", "krx_code", "srtncd", "isincd", "currency"]):
         return True
 
     if isinstance(ev.get("value"), bool):
@@ -222,7 +235,12 @@ def _infer_unit_from_metric(metric: Any, value: Any, old_unit: Any, old_snippet:
     if any(k in metric_text for k in ["growth", "margin", "ratio", "mdd", "drawdown", "%"]):
         return "%"
 
-    if any(k in metric_text for k in ["sales", "income", "profit", "cash", "fcf", "ocf", "price", "stock"]):
+    # stock_data.as_of처럼 "stock"이라는 단어가 들어가도 날짜/코드성 메타데이터는
+    # 금액 단위가 아니다. 가격성 metric에만 원 단위를 추론한다.
+    if any(k in metric_text for k in ["as_of", "date", "basdt", "ticker", "code", "srtncd", "isincd", "currency"]):
+        return unit_text or None
+
+    if any(k in metric_text for k in ["sales", "income", "profit", "cash", "fcf", "ocf", "price", "current_price", "close", "clpr", "stock_price"]):
         return "원"
 
     if "%" in snippet:

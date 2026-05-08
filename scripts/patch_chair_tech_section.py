@@ -1,10 +1,14 @@
 from pathlib import Path
+import sys
+ROOT_FOR_IMPORT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_FOR_IMPORT / "src"))
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 import re
 
 ROOT = Path.cwd()
-REPORT = ROOT / "workspace" / "outputs" / "nepes_chair_report.md"
-TECH = ROOT / "workspace" / "outputs" / "nepes_tech_high_quality_report.md"
-BRIDGE = ROOT / "workspace" / "outputs" / "nepes_tech_to_value_bridge.md"
+REPORT = field_agent_dir("tech") / "nepes_chair_report.md"
+TECH = field_agent_dir("tech") / "nepes_tech_high_quality_report.md"
+BRIDGE = field_agent_dir("tech") / "nepes_tech_to_value_bridge.md"
 
 report = REPORT.read_text(encoding="utf-8", errors="ignore")
 tech = TECH.read_text(encoding="utf-8", errors="ignore") if TECH.exists() else ""

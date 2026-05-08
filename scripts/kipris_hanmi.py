@@ -6,6 +6,10 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import sys
+ROOT_FOR_IMPORT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_FOR_IMPORT / "src"))
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
 
 import requests
@@ -14,7 +18,7 @@ import requests
 BASE_URL = "http://plus.kipris.or.kr/kipo-api/kipi/patUtiModInfoSearchSevice/getAdvancedSearch"
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "workspace" / "data" / "tech_sources" / "hanmi"
+OUT_DIR = tech_source_dir("hanmi")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SERVICE_KEY = os.getenv("KIPRIS_PLUS_API_KEY", "").strip()

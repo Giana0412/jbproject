@@ -9,10 +9,13 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from importlib import import_module
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
 
+from common.output_paths import agent_output_path, output_candidates, read_json_first, read_text_first
+
 ROOT = Path(__file__).resolve().parents[2]
-UNIVERSE_DIR = ROOT / "workspace" / "ml_universe"
+UNIVERSE_DIR = ml_universe_dir()
 DEFAULT_UNIVERSE_PATH = UNIVERSE_DIR / "deeptech_reference_universe.csv"
 DEFAULT_CLUSTER_PATH = UNIVERSE_DIR / "tech_peer_clusters.json"
 
@@ -150,13 +153,13 @@ def company_dir_from_row(row: dict[str, str]) -> str:
 
 def discover_patent_csv(company_dir: str, company_name: str, ticker: str) -> Path | None:
     candidates: list[Path] = []
-    source_dir = ROOT / "workspace" / "data" / "tech_sources" / company_dir
+    source_dir = tech_source_dir(company_dir)
     candidates.extend([
         source_dir / f"kipris_{company_dir}_patents.csv",
         source_dir / f"{company_dir}_kipris_patents.csv",
         source_dir / "kipris_patents.csv",
     ])
-    patent_universe_dir = ROOT / "workspace" / "ml_universe" / "patents"
+    patent_universe_dir = ml_universe_dir() / "patents"
     if ticker:
         candidates.extend(sorted(patent_universe_dir.glob(f"*{ticker}*.csv")))
     if company_name:
@@ -192,9 +195,8 @@ def read_patent_text_from_csv(path: Path | None) -> tuple[str, int]:
 
 
 def load_focal_enrichment(company_dir: str) -> str:
-    out = ROOT / "workspace" / "outputs"
     pieces: list[str] = []
-    ml = read_json(out / f"{company_dir}_tech_ml_signal.json")
+    ml = read_json_first(output_candidates(company_dir, "tech", f"{company_dir}_tech_ml_signal.json", root=ROOT))
     if ml:
         for cluster in (ml.get("clustering") or {}).get("clusters", []) or []:
             if isinstance(cluster, dict):
@@ -210,7 +212,7 @@ def load_focal_enrichment(company_dir: str) -> str:
         f"{company_dir}_tech_patent_evidence.md",
         f"{company_dir}_tech_to_value_bridge.md",
     ]:
-        text = read_text(out / filename)
+        text = read_text_first(output_candidates(company_dir, "tech", filename, root=ROOT))
         if text:
             pieces.append(text[:25000])
     return "\n".join(x for x in pieces if x)
@@ -544,7 +546,8 @@ def save_focal_packets(result: dict[str, Any]) -> None:
             "csv_path": result.get("csv_path"),
             "chair_reflection": "2D peer map은 reference universe 내 기술 포트폴리오 위치를 시각화한 ML 근거입니다. 최종 투자판단에서는 재무·시장·사업화 근거와 분리해 보조적으로 반영합니다.",
         }
-        write_json(ROOT / "workspace" / "packets" / company_dir / "tech_peer_map.json", packet)
+        write_json(company_agent_dir(company_dir, "tech") / "tech_peer_map.json", packet)
+        write_json(agent_output_path(company_dir, "tech", f"{company_dir}_tech_peer_map.json", root=ROOT), packet)
 
 
 def run_peer_map(universe_csv: Path = DEFAULT_UNIVERSE_PATH, cluster_json: Path = DEFAULT_CLUSTER_PATH, random_state: int = 42, n_neighbors: int = 8, min_dist: float = 0.15, save: bool = True) -> dict[str, Any]:

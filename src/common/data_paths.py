@@ -1,0 +1,534 @@
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
+from typing import Any, Iterable
+
+try:
+    import yaml  # type: ignore
+except Exception:  # pragma: no cover
+    yaml = None  # type: ignore
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DATA_DIR = ROOT_DIR / "data"
+LEGACY_WORKSPACE_DIR = ROOT_DIR / "workspace"
+
+DEFAULT_FIELD = os.getenv("ALPHAPROVE_DATA_FIELD", "반도체").strip() or "반도체"
+
+GLOBAL_COMMON_NAME = "_global_common"
+FIELD_COMMON_NAME = "_sector_common"
+COMPANY_COMMON_NAME = "_company_common"
+FIELD_SOURCE_DATA_NAME = "source_data"
+
+# Backward compatibility aliases
+COMMON_NAME = COMPANY_COMMON_NAME
+LEGACY_COMMON_NAME = "common"
+
+KNOWN_COMPANY_DIRS = ["nepes", "hanmi", "hansol", "duksan", "ltc"]
+
+KNOWN_COMPANY_DIR_TO_NAME = {
+    "nepes": "네패스",
+    "hanmi": "한미반도체",
+    "hansol": "한솔케미칼",
+    "duksan": "덕산테코피아",
+    "ltc": "엘티씨",
+}
+
+KNOWN_COMPANY_NAME_TO_DIR = {
+    "네패스": "nepes",
+    "nepes": "nepes",
+    "033640": "nepes",
+    "한미반도체": "hanmi",
+    "hanmi": "hanmi",
+    "042700": "hanmi",
+    "한솔케미칼": "hansol",
+    "hansol": "hansol",
+    "014680": "hansol",
+    "덕산테코피아": "duksan",
+    "duksan": "duksan",
+    "317330": "duksan",
+    "엘티씨": "ltc",
+    "LTC": "ltc",
+    "ltc": "ltc",
+    "170920": "ltc",
+}
+
+AGENT_NAMES = {"finance", "market", "issue", "macro", "tech", "chair", "auditor"}
+
+
+def decode_escaped_unicode(text: Any) -> str:
+    """Decode zip-extracted names like '#Ubc18#Ub3c4#Uccb4' into Korean."""
+    s = str(text or "")
+    return re.sub(r"#U([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), s)
+
+
+def safe_name(value: Any, default: str = "output") -> str:
+    text = decode_escaped_unicode(value).strip().strip('"').strip("'")
+    text = re.sub(r'[\\/:*?"<>|]+', "_", text)
+    text = re.sub(r"\s+", "_", text).strip("._ ")
+    return text or default
+
+
+def _read_yaml(path: Path) -> dict[str, Any]:
+    if not path.exists() or yaml is None:
+        return {}
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except UnicodeDecodeError:
+        return yaml.safe_load(path.read_text(encoding="utf-8-sig")) or {}
+    except Exception:
+        return {}
+
+
+def _iter_company_yaml_paths() -> Iterable[Path]:
+    """Yield company.yaml paths from new layout first, then old fallback paths."""
+    if DATA_DIR.exists():
+        patterns = [
+            f"*/ */{COMPANY_COMMON_NAME}/company.yaml".replace(" ", ""),
+            f"*/ */{LEGACY_COMMON_NAME}/company.yaml".replace(" ", ""),
+            f"*/{FIELD_COMMON_NAME}/companies/*/company.yaml",
+            f"*/{LEGACY_COMMON_NAME}/companies/*/company.yaml",
+            "companies/*/company.yaml",
+        ]
+        seen: set[str] = set()
+        for pattern in patterns:
+            for path in DATA_DIR.glob(pattern):
+                key = str(path.resolve())
+                if key not in seen:
+                    seen.add(key)
+                    yield path
+
+    if LEGACY_WORKSPACE_DIR.exists():
+        for path in (LEGACY_WORKSPACE_DIR / "companies").glob("*/company.yaml"):
+            yield path
+
+
+def company_slug(value: Any, default: str | None = None) -> str:
+    raw = decode_escaped_unicode(value).strip().strip('"').strip("'")
+    if not raw:
+        return safe_name(default or "unknown_company")
+
+    if raw in KNOWN_COMPANY_NAME_TO_DIR:
+        return KNOWN_COMPANY_NAME_TO_DIR[raw]
+
+    lowered = raw.lower()
+    if lowered in KNOWN_COMPANY_NAME_TO_DIR:
+        return KNOWN_COMPANY_NAME_TO_DIR[lowered]
+
+    p = Path(raw.replace("\\", "/"))
+    if p.name.lower() == "company.yaml" and len(p.parts) >= 2:
+        if len(p.parts) >= 3 and p.parts[-2] in {COMPANY_COMMON_NAME, LEGACY_COMMON_NAME}:
+            parent = decode_escaped_unicode(p.parts[-3])
+        else:
+            parent = decode_escaped_unicode(p.parts[-2])
+
+        if parent in KNOWN_COMPANY_NAME_TO_DIR:
+            return KNOWN_COMPANY_NAME_TO_DIR[parent]
+        return safe_name(parent)
+
+    for yp in _iter_company_yaml_paths():
+        data = _read_yaml(yp)
+        folder_name = decode_escaped_unicode(
+            yp.parent.parent.name if yp.parent.name in {COMPANY_COMMON_NAME, LEGACY_COMMON_NAME} else yp.parent.name
+        )
+        aliases = {
+            yp.parent.name,
+            folder_name,
+            str(data.get("slug") or ""),
+            str(data.get("corp_name") or ""),
+            str(data.get("display_name") or ""),
+            str(data.get("output_name") or ""),
+            str(data.get("name") or ""),
+            str(data.get("corp_name_en") or ""),
+            str(data.get("stock_code") or ""),
+            *[str(x) for x in (data.get("aliases") or [])],
+        }
+        aliases = {decode_escaped_unicode(x).strip() for x in aliases if x and str(x).strip()}
+        if raw in aliases or lowered in {x.lower() for x in aliases}:
+            return str(data.get("slug") or KNOWN_COMPANY_NAME_TO_DIR.get(folder_name) or safe_name(folder_name))
+
+    return safe_name(default or raw, "unknown_company")
+
+
+def company_name(value: Any) -> str:
+    slug = company_slug(value)
+
+    if slug in KNOWN_COMPANY_DIR_TO_NAME:
+        return safe_name(KNOWN_COMPANY_DIR_TO_NAME[slug], slug)
+
+    for yp in _iter_company_yaml_paths():
+        data = _read_yaml(yp)
+        if str(data.get("slug") or "").strip() == slug:
+            return safe_name(
+                data.get("output_name")
+                or data.get("display_name")
+                or data.get("corp_name")
+                or yp.parent.parent.name,
+                slug,
+            )
+
+    return safe_name(value or slug, slug)
+
+
+def company_field(value: Any = None, default: str | None = None) -> str:
+    slug = company_slug(value or "") if value else ""
+
+    for yp in _iter_company_yaml_paths():
+        data = _read_yaml(yp)
+        if slug and str(data.get("slug") or "").strip() != slug:
+            continue
+
+        for key in (
+            "output_category",
+            "industry_field",
+            "field",
+            "sector",
+            "category",
+            "analysis_group",
+            "industry_theme",
+            "theme",
+        ):
+            v = str(data.get(key) or "").strip()
+            if v:
+                return safe_name(v, default or DEFAULT_FIELD)
+
+        if slug:
+            break
+
+    if slug in KNOWN_COMPANY_DIRS:
+        return safe_name(default or DEFAULT_FIELD, DEFAULT_FIELD)
+
+    return safe_name(default or os.getenv("ALPHAPROVE_DATA_FIELD", DEFAULT_FIELD), DEFAULT_FIELD)
+
+
+def field_dir(field: str | None = None, *, create: bool = True) -> Path:
+    path = DATA_DIR / safe_name(field or DEFAULT_FIELD, DEFAULT_FIELD)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def global_common_dir(subdir: str | None = None, *, create: bool = True) -> Path:
+    """Project-wide shared files.
+
+    Canonical:
+        data/common/
+        data/common/macro/
+    """
+    path = DATA_DIR / GLOBAL_COMMON_NAME
+    if subdir:
+        path = path / safe_name(subdir, subdir)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def field_common_dir(subdir: str | None = None, *, field: str | None = None, create: bool = True) -> Path:
+    """Field-level shared files.
+
+    Canonical:
+        data/<field>/field_common/
+        data/<field>/field_common/source_data/
+    """
+    path = field_dir(field, create=create) / FIELD_COMMON_NAME
+    if subdir:
+        path = path / safe_name(subdir, subdir)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def company_root(value: Any, *, field: str | None = None, create: bool = True) -> Path:
+    path = field_dir(field or company_field(value), create=create) / company_name(value)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def company_common_dir(value: Any, *, create: bool = True) -> Path:
+    """Company-level shared metadata.
+
+    Canonical:
+        data/<field>/<company>/company_common/company.yaml
+    """
+    path = company_root(value, create=create) / COMPANY_COMMON_NAME
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def company_agent_dir(value: Any, agent: str, *, create: bool = True) -> Path:
+    agent_name = safe_name(str(agent).lower().replace("_agent", ""), "agent")
+    path = company_root(value, create=create) / agent_name
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def field_agent_dir(agent: str, *, field: str | None = None, create: bool = True) -> Path:
+    agent_name = safe_name(str(agent).lower().replace("_agent", ""), "agent")
+    path = field_common_dir(agent_name, field=field, create=create)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def company_config_path(value: Any, *, create_parent: bool = False) -> Path:
+    slug = company_slug(value)
+
+    canonical = company_common_dir(slug, create=create_parent) / "company.yaml"
+    if canonical.exists():
+        return canonical
+
+    old_company_common = company_root(slug, create=False) / LEGACY_COMMON_NAME / "company.yaml"
+    if old_company_common.exists():
+        return old_company_common
+
+    legacy_candidates = [
+        field_dir(company_field(slug), create=False) / FIELD_COMMON_NAME / "companies" / slug / "company.yaml",
+        field_dir(company_field(slug), create=False) / LEGACY_COMMON_NAME / "companies" / slug / "company.yaml",
+        DATA_DIR / "companies" / slug / "company.yaml",
+        LEGACY_WORKSPACE_DIR / "companies" / slug / "company.yaml",
+    ]
+
+    for legacy in legacy_candidates:
+        if legacy.exists():
+            return legacy
+
+    return canonical
+
+
+def finance_csv_path(value: Any, filename: str | None = None) -> Path:
+    slug = company_slug(value)
+    cfg = _read_yaml(company_config_path(slug))
+    name = filename or str(cfg.get("finance_file") or f"{company_name(slug)}_재무.csv")
+
+    candidates = [
+        company_agent_dir(slug, "finance", create=True) / name,
+        company_common_dir(slug, create=True) / name,
+        LEGACY_WORKSPACE_DIR / "companies" / slug / name,
+    ]
+
+    for path in candidates:
+        if path.exists():
+            return path
+
+    return candidates[0]
+
+
+def stock_csv_path(value: Any, filename: str | None = None) -> Path:
+    """Stock CSV is now treated as finance-side input."""
+    slug = company_slug(value)
+    cfg = _read_yaml(company_config_path(slug))
+    name = filename or str(cfg.get("stock_file") or f"{company_name(slug)}_주식.csv")
+
+    candidates = [
+        company_agent_dir(slug, "finance", create=True) / name,
+        company_common_dir(slug, create=True) / name,
+        company_agent_dir(slug, "market", create=True) / name,
+        LEGACY_WORKSPACE_DIR / "companies" / slug / name,
+    ]
+
+    for path in candidates:
+        if path.exists():
+            return path
+
+    return candidates[0]
+
+
+def warning_csv_path() -> Path:
+    candidates = [
+        global_common_dir(create=True) / "투자경고종목.csv",
+        DATA_DIR / "투자경고종목.csv",
+        LEGACY_WORKSPACE_DIR / "투자경고종목.csv",
+        LEGACY_WORKSPACE_DIR / "data" / "투자경고종목.csv",
+    ]
+
+    for path in candidates:
+        if path.exists():
+            return path
+
+    return candidates[0]
+
+
+def field_data_file(filename: str, *, create_parent: bool = True) -> Path:
+    """Field-level shared source data.
+
+    Canonical:
+        data/<field>/field_common/source_data/<filename>
+    """
+    name = decode_escaped_unicode(filename)
+
+    candidates = [
+        field_common_dir(FIELD_SOURCE_DATA_NAME, create=create_parent) / name,
+        field_dir(DEFAULT_FIELD, create=create_parent) / FIELD_SOURCE_DATA_NAME / name,
+        field_dir(DEFAULT_FIELD, create=False) / LEGACY_COMMON_NAME / "data" / name,
+        field_dir(DEFAULT_FIELD, create=False) / "data" / name,
+        DATA_DIR / name,
+        LEGACY_WORKSPACE_DIR / "data" / name,
+        LEGACY_WORKSPACE_DIR / name,
+    ]
+
+    for path in candidates:
+        if path.exists():
+            return path
+
+    return candidates[0]
+
+
+def templates_dir(*, create: bool = True) -> Path:
+    candidates = [
+        field_common_dir("templates", create=create),
+        field_dir(DEFAULT_FIELD, create=False) / LEGACY_COMMON_NAME / "templates",
+        LEGACY_WORKSPACE_DIR / "templates",
+    ]
+
+    for path in candidates:
+        if path.exists() and any(path.iterdir()):
+            return path
+
+    return candidates[0]
+
+
+def ml_universe_dir(*, create: bool = True) -> Path:
+    candidates = [
+        field_common_dir("ml_universe", create=create),
+        field_dir(DEFAULT_FIELD, create=False) / LEGACY_COMMON_NAME / "ml_universe",
+        LEGACY_WORKSPACE_DIR / "ml_universe",
+    ]
+
+    for path in candidates:
+        if path.exists() and any(path.iterdir()):
+            return path
+
+    return candidates[0]
+
+
+def tech_source_dir(value: Any, *, create: bool = True) -> Path:
+    path = company_agent_dir(value, "tech", create=create) / "source"
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+
+    if path.exists() and any(path.iterdir()):
+        return path
+
+    legacy = LEGACY_WORKSPACE_DIR / "data" / "tech_sources" / company_slug(value)
+    if legacy.exists():
+        return legacy
+
+    return path
+
+
+def auditor_dir(value: Any, *, create: bool = True) -> Path:
+    path = company_agent_dir(value, "auditor", create=create)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def first_auditor_dir(value: Any, *, create: bool = True) -> Path:
+    path = auditor_dir(value, create=create) / "first_auditor"
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def chair_quality_dir(value: Any, *, create: bool = True) -> Path:
+    path = company_agent_dir(value, "chair", create=create) / "quality"
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def macro_common_dir(*, create: bool = True) -> Path:
+    """Macro raw CSV/JSON artifact dir.
+
+    Canonical:
+        data/common/macro/
+    """
+    return global_common_dir("macro", create=create)
+
+
+def rel_project_path(value: Any, *, root: Path | None = None) -> str:
+    if value is None:
+        return ""
+
+    base = root or ROOT_DIR
+    raw = str(value).strip().replace("\\", "/")
+    if not raw:
+        return ""
+
+    try:
+        p = Path(raw)
+        if p.is_absolute():
+            return str(p.resolve().relative_to(base.resolve())).replace("\\", "/")
+    except Exception:
+        pass
+
+    for prefix in ("data", "workspace", "src", "scripts"):
+        m = re.search(rf"(?:^|.*?)({prefix}[\/].*)$", raw)
+        if m:
+            return m.group(1).replace("\\", "/")
+
+    return raw
+
+
+def read_json(path: Path) -> Any | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except UnicodeDecodeError:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return None
+
+
+def write_json(path: Path, data: Any) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def write_text(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def ensure_standard_tree(
+    companies: Iterable[str] | None = None,
+    agents: Iterable[str] | None = None,
+    *,
+    field: str | None = None,
+) -> list[Path]:
+    """Create canonical AlphaProve data tree."""
+    made: list[Path] = []
+    f = safe_name(field or DEFAULT_FIELD, DEFAULT_FIELD)
+
+    made.append(global_common_dir(create=True))
+    made.append(global_common_dir("macro", create=True))
+
+    for sub in (
+        FIELD_SOURCE_DATA_NAME,
+        "ml_universe",
+        "templates",
+        "migration",
+        "scripts",
+        "tech",
+        "market",
+        "issue",
+        "macro",
+        "finance",
+        "chair",
+        "auditor",
+    ):
+        made.append(field_common_dir(sub, field=f, create=True))
+
+    for company in companies or KNOWN_COMPANY_DIRS:
+        made.append(company_common_dir(company, create=True))
+        for agent in agents or sorted(AGENT_NAMES):
+            made.append(company_agent_dir(company, agent, create=True))
+        made.append(company_agent_dir(company, "tech", create=True) / "source")
+
+    return made

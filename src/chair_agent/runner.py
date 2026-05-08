@@ -3,18 +3,17 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from common.output_paths import agent_output_path
+
 from .graph import build_chair_graph
 
 
 def _save_report(company_dir: str, report: str) -> Path:
-    output_dir = Path("workspace") / "outputs"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
     safe_name = "".join(
         ch for ch in company_dir if ch not in '\\/:*?"<>|'
     ).strip() or "chair"
 
-    output_path = output_dir / f"{safe_name}_chair_report.md"
+    output_path = agent_output_path(safe_name, "chair", f"{safe_name}_chair_report.md")
     output_path.write_text(report, encoding="utf-8")
     return output_path
 

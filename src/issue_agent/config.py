@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from src.common.data_paths import field_data_file
 from dataclasses import dataclass
 
 from dotenv import load_dotenv
@@ -92,8 +93,11 @@ class Settings:
     request_timeout: int = int(os.getenv("REQUEST_TIMEOUT", "15") or 15)
 
     excel_url: str = os.getenv("ISSUE_EXCEL_URL", DEFAULT_EXCEL_URL)
-    excel_path: str = os.getenv("ISSUE_EXCEL_PATH", "workspace/data/Issue_Integration.xlsx")
-    default_company: str = os.getenv("ISSUE_COMPANY", "삼성전자")
+    excel_path: str = os.getenv("ISSUE_EXCEL_PATH", str(field_data_file("Issue_Integration.xlsx")))
+    # 기본값은 삼성전자 대신 현재 micro-MVP 첫 기업인 네패스로 둔다.
+    # 실제 실행은 `python main.py issue --company-dir nepes --company "네패스"`처럼
+    # 명시 인자를 주는 것을 권장한다.
+    default_company: str = os.getenv("ISSUE_COMPANY", "네패스")
 
 
 SETTINGS = Settings()

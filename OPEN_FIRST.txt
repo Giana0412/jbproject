@@ -1,292 +1,218 @@
-[알파프로브 최신화]
+[AlphaProve 실행 전 먼저 열기]
 
-이 문서는 팀원이 각자 프로젝트 폴더를 열었을 때 최소한으로 확인해야 할 실행 안내입니다.
-프로젝트 폴더명은 사람마다 다를 수 있습니다. 예: team-a, Agent_6.8, final_project 등
-아래 명령어는 반드시 "자기 PC의 프로젝트 루트 폴더"에서 실행하세요.
-
-============================================================
-1) 프로젝트 루트로 이동
-============================================================
-
-예시입니다. 본인 폴더명에 맞게 이동하세요.
-
-PowerShell:
-  cd 경로\본인_프로젝트_폴더
+이 프로젝트는 src 구조는 유지하고, 데이터와 산출물은 data 중심 구조로 정리한 버전입니다.
+반드시 프로젝트 루트에서 실행하세요.
 
 예:
-  cd C:\Users\사용자명\team-a
+  cd C:\Agent_6.8
 
-프로젝트 루트에는 보통 아래 파일/폴더가 있어야 합니다.
-
+루트에 있어야 하는 항목:
   main.py
   requirements.txt
   README.md
-  src/
-  workspace/
-  docs/
-  scripts/
+  OPEN_FIRST.txt
+  src\
+  scripts\
+  data\
 
-인코딩 설정:
+============================================================
+1) 인코딩 설정
+============================================================
 
+PowerShell:
+  cd C:\Agent_6.8
   chcp 65001
   $env:PYTHONUTF8="1"
   $env:PYTHONIOENCODING="utf-8"
 
 ============================================================
-2) Python 가상환경 준비
+2) 가상환경 및 패키지 설치
 ============================================================
 
-프로젝트 루트에서 실행:
-
+처음 설치:
   python -m venv .venv
   .\.venv\Scripts\Activate.ps1
+  python -m pip install --upgrade pip
+  python -m pip install -r requirements.txt
 
-이미 .venv가 있으면 활성화만 하면 됩니다.
-
+이미 .venv가 있으면:
   .\.venv\Scripts\Activate.ps1
 
-============================================================
-3) 패키지 설치
-============================================================
-
-  python -m pip install --upgrade pip
-  pip install -r requirements.txt
-
-설치 후 주요 파일 컴파일 확인:
-
-  python -m py_compile .\main.py
-  python -m py_compile .\src\finance_agent\analyzer.py
-  python -m py_compile .\src\finance_agent\runner.py
-  python -m py_compile .\src\chair_agent\graph.py
-  python -m py_compile .\src\chair_agent\tech_section.py
-
-============================================================
-4) .env 파일 준비
-============================================================
+PowerShell 실행 정책 오류가 나면 현재 창에서만 허용:
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+  .\.venv\Scripts\Activate.ps1
 
 참고:
-- 현재 finance_agent는 ChatOpenAI + NVIDIA OpenAI-compatible endpoint 방식으로 동작합니다.
-- 따라서 qwen 모델 사용 시 ChatNVIDIA의 model type 경고가 뜨면 analyzer.py가 최신인지 확인하세요.
-- 키 값은 절대 공유하지 않습니다.
+  Python 3.12에서는 scipy==1.10.1 같은 구버전 핀이 설치되지 않습니다.
+  requirements.txt는 Python 3.12 호환 버전으로 맞춰야 합니다.
 
 ============================================================
-5) 필수 폴더 구조 확인
+3) .env 주의
 ============================================================
 
-아래 폴더가 있어야 합니다.
+.env는 절대 열람/공유/커밋하지 않습니다.
+키 값은 캡처, README, PR, 이슈에 노출하지 않습니다.
 
-  docs/
-  scripts/
-  src/tech_agent/
-  src/issue_agent/
-  src/market_agent/
-  src/macro_agent/
-  src/finance_agent/
-  src/chair_agent/
-  src/auditor_agent/
-  workspace/companies/
-  workspace/data/
-  workspace/outputs/
-  workspace/templates/
-
-없으면 최신 main 브랜치를 pull 하거나, 팀원에게 누락 파일을 받아야 합니다.
-
-============================================================
-6) 공용 데이터 파일 확인
-============================================================
-
-Tech 템플릿:
-
-  workspace/templates/tech_template_base.xlsx
-  workspace/templates/tech_template.xlsx
-
-Issue / Market 공용 데이터:
-
-  workspace/data/Issue_Integration.xlsx
-  workspace/data/Market_통합.xlsx
-
-Finance 회사별 데이터 예시:
-
-  workspace/companies/nepes/company.yaml
-  workspace/companies/nepes/네패스_재무.csv
-  workspace/companies/nepes/네패스_주식.csv
-
-투자경고 파일:
-
-  workspace/투자경고종목.csv
-
-파일명이 깨지거나 다르면 company.yaml의 finance_file / stock_file을 실제 파일명과 맞추세요.
+필요한 키 이름만 확인하세요:
+  OPENAI_API_KEY
+  OPENAI_BASE_URL
+  OPENAI_MODEL
+  NVIDIA_PARALLEL_API_KEY
+  NVIDIA_PARALLEL_BASE_URL
+  NVIDIA_PARALLEL_MODEL
+  NVIDIA_API_KEY
+  NVIDIA_BASE_URL
+  NVIDIA_AUDITOR_MODEL
+  NVIDIA_WEB_VERIFY_KEY
+  NVIDIA_WEB_VERIFY_BASE_URL
+  NVIDIA_WEB_VERIFY_MODEL
+  DART_API_KEY
+  NEWS_API_KEY
+  ECOS_API_KEY
+  FRED_API_KEY
+  SERPER_API_KEY
+  KIPRIS_PLUS_API_KEY
 
 ============================================================
-7) company.yaml 확인
+4) 표준 data 구조
 ============================================================
 
-예시:
+새 기준 구조:
 
-  slug: "nepes"
-  corp_name: "네패스"
-  corp_name_en: "Nepes"
-  stock_code: "033640"
-  ticker: "033640.KQ"
-  finance_file: "네패스_재무.csv"
-  stock_file: "네패스_주식.csv"
+  data\반도체\common\data\Issue_Integration.xlsx
+  data\반도체\common\data\Market_통합.xlsx
+  data\반도체\common\templates\tech_template.xlsx
+  data\반도체\common\templates\tech_template_base.xlsx
 
-권장:
-- 폴더명은 slug 기준으로 사용합니다. 예: nepes, hanmi, hansol, duksan, ltc
-- 표시용 회사명과 실제 파일명은 company.yaml에서 분리해서 관리합니다.
+  data\반도체\네패스\common\company.yaml
+  data\반도체\네패스\finance\네패스_재무.csv
+  data\반도체\네패스\finance\네패스_주식.csv
+  data\반도체\네패스\market\
+  data\반도체\네패스\issue\
+  data\반도체\네패스\macro\
+  data\반도체\네패스\tech\source\
+  data\반도체\네패스\chair\
+  data\반도체\네패스\auditor\
+
+중요:
+  *_주식.csv는 market이 아니라 finance 폴더에 둡니다.
+  Market_통합.xlsx는 분야별 common/data에 둡니다.
+  Issue_Integration.xlsx는 분야별 common/data에 둡니다.
+  KIPRIS/특허 원천 CSV는 기업별 tech/source에 둡니다.
 
 ============================================================
-8) 단일 에이전트 실행
+5) 필수 파일 빠른 확인
 ============================================================
 
-Tech:
+  dir .\data\반도체\common\data\Issue_Integration.xlsx
+  dir .\data\반도체\common\data\Market_통합.xlsx
+  dir .\data\반도체\common\templates\tech_template.xlsx
+  dir .\data\반도체\common\templates\tech_template_base.xlsx
+  dir .\data\반도체\네패스\common\company.yaml
+  dir .\data\반도체\네패스\finance\네패스_재무.csv
+  dir .\data\반도체\네패스\finance\네패스_주식.csv
 
-  python main.py tech --company workspace/companies/nepes/company.yaml
+============================================================
+6) 컴파일 점검
+============================================================
 
-Finance:
+  python -m py_compile .\main.py
+  python -m py_compile .\src\common\data_paths.py
+  python -m py_compile .\src\common\output_paths.py
+  python -m py_compile .\src\common\grounded_output.py
+  python -m py_compile .\src\finance_agent\runner.py
+  python -m py_compile .\src\market_agent\runner.py
+  python -m py_compile .\src\issue_agent\runner.py
+  python -m py_compile .\src\macro_agent\cli.py
+  python -m py_compile .\src\chair_agent\adapters.py
+  python -m py_compile .\src\chair_agent\graph.py
+  python -m py_compile .\src\tech_agent\runner.py
 
+============================================================
+7) 공통 실행 명령
+============================================================
+
+모든 에이전트는 아래처럼 실행하는 것을 권장합니다.
+
+  python main.py <agent> --company-dir <slug> --company "<기업명>"
+
+예:
   python main.py finance --company-dir nepes --company "네패스"
+  python main.py market  --company-dir nepes --company "네패스"
+  python main.py issue   --company-dir nepes --company "네패스"
+  python main.py macro   --company-dir nepes --company "네패스"
+  python main.py tech    --company-dir nepes --company-name "네패스"
+  python main.py chair   --company-dir nepes --company "네패스"
 
-Issue:
-
-  python main.py issue
-
-Market:
-
-  python main.py market
-
-Macro:
-
-  python main.py macro
-
-주의:
-- 각 팀원 브랜치에 따라 issue/market/macro 인자가 다를 수 있습니다.
-- 오류가 나면 python main.py 에서 지원 agent/인자를 먼저 확인하세요.
+slug 목록:
+  nepes  = 네패스
+  hanmi  = 한미반도체
+  hansol = 한솔케미칼
+  duksan = 덕산테코피아
+  ltc    = 엘티씨
 
 ============================================================
-9) Tech ML 산출물 생성
+8) 문제 발생 시 우선 확인
 ============================================================
 
-현재 Tech 고도화 보고서에는 KIPRIS/IP, KMeans, Cosine Similarity, Reference Universe, UMAP Peer Map 결과가 들어갑니다.
+company.yaml 오류:
+  data\반도체\<기업명>\common\company.yaml 위치 확인
 
-Reference universe 생성:
+finance CSV 오류:
+  data\반도체\<기업명>\finance\*_재무.csv
+  data\반도체\<기업명>\finance\*_주식.csv
 
-  python .\scripts\build_reference_universe_from_candidates.py
+market 인자 오류:
+  최신 패치에서는 market도 --company-dir를 받습니다.
+  python main.py market --company-dir nepes --company "네패스"
 
-5개 기업 기술 유사도:
+issue가 삼성전자로 실행되는 문제:
+  최신 패치에서는 issue도 --company-dir/--company를 받습니다.
+  python main.py issue --company-dir nepes --company "네패스"
 
-  python .\scripts\run_tech_peer_similarity.py
+macro --task 필수 오류:
+  최신 패치에서는 --task 없이 전체 macro packet을 실행합니다.
+  python main.py macro --company-dir nepes --company "네패스"
 
-30개 reference universe 기반 peer group:
+[Finance Agent 기준]
+- Finance Agent는 Agent_6.8(4)(5)의 산출물 구조를 유지합니다.
+- 단, 데이터 위치는 최신 구조를 따릅니다.
+- 주식 CSV는 market 폴더가 아니라 finance 폴더에 둡니다.
+  예: data/반도체/네패스/finance/네패스_주식.csv
 
-  python .\scripts\run_tech_peer_clustering.py
+---
+## AlphaProve data layout
 
-UMAP 2D peer map:
+표준 구조는 `data/common`, `data/<분야>/common`, `data/<분야>/<기업명>/common` 입니다.
 
-  python .\scripts\run_tech_peer_map.py
+새 분야 생성 예시:
 
-Peer percentile 기반 Tech-to-Value Bridge 보정:
+```powershell
+python scripts\create_field_structure.py --field 이차전지
+python scripts\create_field_structure.py --field 바이오 --company samsungbio:삼성바이오로직스:207940:KOSPI
+```
 
-  python .\scripts\run_tech_peer_percentile.py --all
+---
+## Current Data Layout Standard
 
-생성 확인:
-
-  dir .\workspace\ml_universe
-  dir .\workspace\outputs
-  dir .\workspace\packets\nepes
-
-주요 확인 파일:
-
-  workspace\outputs\tech_peer_similarity.json
-  workspace\ml_universe\tech_peer_clusters.json
-  workspace\ml_universe\tech_peer_map.json
-  workspace\outputs\tech_peer_percentile_bridge_all.json
-  workspace\packets\nepes\tech_peer_map.json
-  workspace\packets\nepes\tech_peer_percentile_bridge.json
-
-============================================================
-10) Chair 실행
-============================================================
-
-이전 결과 삭제:
-
-  Remove-Item -Recurse -Force .\workspace\audit\nepes\first_auditor -ErrorAction SilentlyContinue
-  Remove-Item -Force .\workspace\outputs\nepes_chair_report.md -ErrorAction SilentlyContinue
-
-85% 기준 실행:
-
-  $env:CHAIR_EXCLUDE_SUPPLEMENTAL_FINANCE_ML_FROM_AUDIT="1"
-  $env:AUDITOR_FIRST_PASS_THRESHOLD="0.85"
-  $env:AUDITOR_FIRST_MAX_ROUNDS="2"
-  $env:AUDITOR_FIRST_FAIL_OPEN="0"
-
-  python main.py chair --company-dir nepes --company "네패스"
-
-보고서 형태만 먼저 확인할 때:
-
-  $env:AUDITOR_FIRST_PASS_THRESHOLD="0.80"
-  $env:AUDITOR_FIRST_FAIL_OPEN="1"
-  python main.py chair --company-dir nepes --company "네패스"
-
-보고서 확인:
-
-  notepad .\workspace\outputs\nepes_chair_report.md
-
-============================================================
-11) 정상 로그 기준
-============================================================
-
-First Auditor 통과:
-
-  [First Auditor] round 1/2 PASS
-
-또는:
-
-  [First Auditor] round 2/2 PASS
-
-Tech 섹션 자동 교체:
-
-  [Chair] 기술 분석 섹션 고도화 반영 완료
-
-최종 보고서 저장:
-
-  workspace\outputs\nepes_chair_report.md
-
-============================================================
-12) 오류가 나면 먼저 확인할 것
-============================================================
-
-공통:
-- 프로젝트 루트에서 실행했는지
-- .venv가 활성화되어 있는지
-- requirements.txt 설치가 끝났는지
-- .env 파일이 루트에 있는지
-- API 키 이름만 맞고 값은 비어 있지 않은지
-- OneDrive/바탕화면/다운로드 폴더를 혼동하지 않았는지
-
-Finance:
-- company.yaml의 finance_file / stock_file이 실제 파일명과 같은지
-- CSV 파일이 열려 있어서 잠겨 있지 않은지
-- runner.py 결과에 finance.safe_cl.xxx / finance.ev.xxx가 있는지
-- supplemental_finance_analysis와 prompt_evidence_report_items가 있는지
-
-Tech:
-- tech_template_base.xlsx / tech_template.xlsx가 있는지
-- KIPRIS CSV 또는 tech source 파일 경로가 맞는지
-- Tech ML 산출물 JSON이 workspace/outputs, workspace/ml_universe, workspace/packets에 생성됐는지
-
-Auditor:
-- 실패 시 아래 파일 확인:
-
-  notepad .\workspace\audit\nepes\first_auditor\first_auditor_receipt.json
-  dir .\workspace\audit\nepes\first_auditor
-
-============================================================
-13) 5개 기업 Chair 실행 예시
-============================================================
-
-  python main.py chair --company-dir nepes --company "네패스"
-  python main.py chair --company-dir hanmi --company "한미반도체"
-  python main.py chair --company-dir hansol --company "한솔케미칼"
-  python main.py chair --company-dir duksan --company "덕산테코피아"
-  python main.py chair --company-dir ltc --company "LTC"
+```text
+data/
+  common/                         # 전체 분야 공통
+    macro/
+    투자경고종목.csv
+  반도체/
+    common/                       # 반도체 5개 기업 공통
+      data/
+      templates/
+      ml_universe/
+    네패스/
+      common/                     # 네패스의 모든 에이전트 공통
+        company.yaml
+      finance/
+      market/
+      issue/
+      macro/
+      tech/
+      chair/
+      auditor/
+```

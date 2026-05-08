@@ -1,10 +1,18 @@
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any
 
-from common.grounded_output import finalize_agent_output
+try:
+    import yaml  # type: ignore
+except Exception:  # pragma: no cover
+    yaml = None  # type: ignore
+
+from src.common.grounded_output import finalize_agent_output
+from src.common.output_paths import agent_output_path, company_dir_from_name, write_json, write_text, rel_project_path
+from src.common.data_paths import company_config_path, company_name as canonical_company_name
 
 from .config import SETTINGS
 from .excel_loader import load_issue_data
@@ -14,6 +22,24 @@ from .tools import fetch_news_for_company, filter_rss_for_company, fetch_rss_art
 
 def _safe_list(value: Any) -> list:
     return value if isinstance(value, list) else []
+
+
+def _display_name_from_company_dir(company_dir: str, fallback: str | None = None) -> str:
+    if fallback and fallback.strip():
+        return fallback.strip()
+    cfg_path = company_config_path(company_dir)
+    if yaml is not None and cfg_path.exists():
+        try:
+            data = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
+        except UnicodeDecodeError:
+            data = yaml.safe_load(cfg_path.read_text(encoding="utf-8-sig")) or {}
+        except Exception:
+            data = {}
+        for key in ("display_name", "output_name", "corp_name", "name"):
+            value = str(data.get(key) or "").strip()
+            if value:
+                return value
+    return canonical_company_name(company_dir)
 
 
 def _clean(value: Any, limit: int = 320) -> str:
@@ -252,7 +278,9 @@ def _claims_from_evidences(evidences: list[dict], *, agent_name: str) -> list[di
     return claims
 
 
-def run_company(company_name: str) -> dict:
+def run_company(company_name: str, company_dir: str | None = None) -> dict:
+    company_dir = company_dir_from_name(company_dir or company_name)
+    company_name = _display_name_from_company_dir(company_dir, company_name)
     df_keywords, df_news = load_issue_data()
 
     related_rows = []
@@ -301,7 +329,8 @@ def run_company(company_name: str) -> dict:
         "agent": "issue",
         "company_name": company_name,
         "company": company_name,
-        "opinion": "보류" if fallback_used else "보유",
+        "company_dir": company_dir,
+        "opinion": "보유",
         "confidence": 0.35 if fallback_used else 0.50,
         "summary": summary,
         "key_points": [claim["text"] for claim in claims[:3]],
@@ -327,8 +356,32 @@ def run_company(company_name: str) -> dict:
         },
     }
 
-    return finalize_agent_output(packet, agent_name="issue", company_name=company_name)
+    packet = finalize_agent_output(packet, agent_name="issue", company_name=company_name)
+    try:
+        saved = _save_issue_packet(company_name, packet, company_dir=company_dir)
+        packet.setdefault("output_files", {}).update({k: v for k, v in saved.items() if v})
+    except Exception as exc:
+        print(f"[issue] output 저장 실패: {exc}")
+    return packet
 
+
+
+
+def _save_issue_packet(company_name: str, packet: dict[str, Any], company_dir: str | None = None) -> dict[str, str]:
+    company_dir = company_dir_from_name(company_dir or company_name)
+    primary = agent_output_path(company_dir, "issue", f"{company_dir}_issue.json")
+    packet_path = agent_output_path(company_dir, "issue", f"{company_dir}_issue_agent_packet.json")
+    md_path = agent_output_path(company_dir, "issue", f"{company_dir}_issue_report.md")
+    write_json(primary, packet)
+    write_json(packet_path, packet)
+    markdown = ((packet.get("raw_payload") or {}).get("markdown_report") or "").strip()
+    if markdown:
+        write_text(md_path, markdown)
+    return {
+        "issue_json": rel_project_path(primary),
+        "issue_agent_packet_json": rel_project_path(packet_path),
+        "issue_report_md": rel_project_path(md_path) if markdown else "",
+    }
 
 def run_all_companies() -> list[dict]:
     df_keywords, _ = load_issue_data()
@@ -364,10 +417,55 @@ def run_all_companies() -> list[dict]:
 #     return output_path
 
 
-def run_issue_agent() -> int:
-    company_name = SETTINGS.default_company
-    result = run_company(company_name)
+def run_issue_agent(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Issue Agent - 뉴스/RSS/이슈 키워드 분석")
+    parser.add_argument(
+        "--company-dir",
+        type=str,
+        required=False,
+        help="회사 slug/폴더명 (예: nepes, hanmi, hansol, duksan, ltc)",
+    )
+    parser.add_argument(
+        "--company",
+        type=str,
+        required=False,
+        help="표시용 회사명 (예: 네패스). --company-dir 없이 쓰면 회사명으로 경로도 추론",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Issue_Integration.xlsx의 기업 전체 실행",
+    )
+    args = parser.parse_args(argv)
+
+    if args.all:
+        results = run_all_companies()
+        print(json.dumps(results, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.company_dir or args.company:
+        company_dir = company_dir_from_name(args.company_dir or args.company)
+        company_name = _display_name_from_company_dir(company_dir, args.company)
+    else:
+        company_name = SETTINGS.default_company
+        company_dir = company_dir_from_name(company_name)
+
+    result = run_company(company_name, company_dir=company_dir)
+    try:
+        saved = result.get("output_files", {})
+        if saved.get("issue_json"):
+            print(f"[issue] 저장 완료: {saved.get('issue_json')}")
+    except Exception:
+        pass
 
     print("\n[분석 결과]")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    return run_issue_agent(argv)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

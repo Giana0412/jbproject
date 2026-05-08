@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from common.data_paths import field_common_dir, field_data_file
 
 load_dotenv()
 
@@ -10,7 +11,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parents[3]
 
 DATA_DIR = BASE_DIR / "data"
-OUTPUT_DIR = DATA_DIR / "반도체" / "common" / "data"
+OUTPUT_DIR = DATA_DIR / "market_data"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -30,7 +31,7 @@ MARKET_WORKBOOK_URL = os.getenv(
     "https://raw.githubusercontent.com/gyuhyeongkim412-creator/agent_fina/main/Market_통합.xlsx",
 )
 
-MARKET_WORKBOOK_PATH = DATA_DIR / "Market_통합.xlsx"
+MARKET_WORKBOOK_PATH = field_data_file("Market_통합.xlsx")
 
 # -----------------------------
 # 기업 설정

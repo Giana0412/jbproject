@@ -8,7 +8,10 @@ import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 from typing import Any
+
+from common.output_paths import output_candidates, read_json_first, read_text_first, shared_output_dir
 
 try:
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -22,7 +25,7 @@ except Exception:
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "workspace" / "outputs"
+OUT_DIR = shared_output_dir("tech", root=ROOT)
 
 TECH_STOPWORDS = {
     "상기", "관한", "관련", "포함", "포함하는", "구비", "구비하는", "이용", "이용한", "이를", "통해",
@@ -172,7 +175,7 @@ def first_value(row: dict[str, str], keys: list[str]) -> str:
 
 
 def discover_patent_csv(company_dir: str, root: Path = ROOT) -> Path | None:
-    source_dir = root / "workspace" / "data" / "tech_sources" / company_dir
+    source_dir = tech_source_dir(company_dir)
     candidates = [
         source_dir / f"kipris_{company_dir}_patents.csv",
         source_dir / f"{company_dir}_kipris_patents.csv",
@@ -233,7 +236,7 @@ def build_company_document_from_csv(company_dir: str, root: Path = ROOT) -> tupl
 def build_company_document_fallback(company_dir: str, root: Path = ROOT) -> tuple[str, dict[str, Any]]:
     pieces: list[str] = []
 
-    signal = read_json(root / "workspace" / "outputs" / f"{company_dir}_tech_ml_signal.json")
+    signal = read_json_first(output_candidates(company_dir, "tech", f"{company_dir}_tech_ml_signal.json", root=root))
     if signal:
         for cluster in signal.get("clustering", {}).get("clusters", []) or []:
             if isinstance(cluster, dict):
@@ -250,7 +253,7 @@ def build_company_document_fallback(company_dir: str, root: Path = ROOT) -> tupl
         f"{company_dir}_tech_patent_evidence.md",
         f"{company_dir}_tech_to_value_bridge.md",
     ]:
-        text = read_text_file(root / "workspace" / "outputs" / filename)
+        text = read_text_first(output_candidates(company_dir, "tech", filename, root=root))
         if text:
             pieces.append(text[:20000])
 
@@ -444,7 +447,7 @@ def build_similarity(companies: dict[str, str], root: Path = ROOT, save: bool = 
         write_text(OUT_DIR / "tech_peer_similarity.md", build_markdown(result))
         for item in nearest:
             company_dir = item["company_dir"]
-            write_json(ROOT / "workspace" / "packets" / company_dir / "tech_peer_similarity.json", {
+            write_json(company_agent_dir(company_dir, "tech") / "tech_peer_similarity.json", {
                 "created_at": result["created_at"],
                 "method": method,
                 "company": item,

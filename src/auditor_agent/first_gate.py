@@ -5,6 +5,7 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from common.data_paths import first_auditor_dir
 from typing import Any, Callable
 
 from langchain_openai import ChatOpenAI
@@ -80,7 +81,7 @@ _NUM_RE = re.compile(
 
 
 def _audit_dir(company_dir: str) -> Path:
-    path = ROOT / "workspace" / "audit" / company_dir / "first_auditor"
+    path = first_auditor_dir(company_dir)
     path.mkdir(parents=True, exist_ok=True)
     return path
 

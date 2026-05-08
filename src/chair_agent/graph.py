@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 try:
-    from chair_agent.tech_section import inject_high_quality_tech_section
+    from tech_agent.chair_section import inject_compact_tech_section
 except Exception:
-    inject_high_quality_tech_section = None
+    inject_compact_tech_section = None
 
 import json
 import os
@@ -20,6 +20,8 @@ except Exception:
     pass
 
 from langgraph.graph import END, START, StateGraph
+
+from common.output_paths import agent_output_path, write_json, rel_project_path
 
 from .adapters import (
     run_finance_for_chair,
@@ -721,12 +723,48 @@ def _invoke_llm(llm: Any, prompt: str) -> str:
     return str(content).strip()
 
 
+def _extract_final_recommendation(report: str) -> str:
+    """Best-effort extraction of Chair final opinion from the markdown report."""
+    text = str(report or "")
+    head = text[:2000]
+    # Prefer explicit Korean opinion labels near the top of the report.
+    for label in ("매수", "보유", "매도"):
+        if re.search(rf"(최종\s*추천|최종\s*의견|추천|의견)[^\n]{{0,80}}{label}", head):
+            return label
+    for label in ("매수", "보유", "매도"):
+        if label in head:
+            return label
+    return "보유"
+
+
 def _write_report(company_dir: str, report: str) -> Path:
-    out_dir = Path("workspace") / "outputs"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{company_dir}_chair_report.md"
+    path = agent_output_path(company_dir, "chair", f"{company_dir}_chair_report.md")
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(report, encoding="utf-8")
     return path
+
+
+def _write_chair_json(company_dir: str, payload: dict[str, Any]) -> dict[str, str]:
+    """Save Chair result JSON under data/<field>/<company>/chair/.
+
+    This is the canonical JSON artifact used by downstream checks.  The same
+    payload is saved in two names for compatibility:
+      - <slug>_chair.json
+      - <slug>_chair_agent_packet.json
+    """
+    primary = agent_output_path(company_dir, "chair", f"{company_dir}_chair.json")
+    packet = agent_output_path(company_dir, "chair", f"{company_dir}_chair_agent_packet.json")
+    payload = dict(payload)
+    payload.setdefault("output_files", {}).update({
+        "chair_json": rel_project_path(primary),
+        "chair_agent_packet_json": rel_project_path(packet),
+    })
+    write_json(primary, payload)
+    write_json(packet, payload)
+    return {
+        "chair_json": rel_project_path(primary),
+        "chair_agent_packet_json": rel_project_path(packet),
+    }
 
 
 def finance_node(state: ChairState) -> dict[str, Any]:
@@ -744,7 +782,7 @@ def finance_node(state: ChairState) -> dict[str, Any]:
 def issue_node(state: ChairState) -> dict[str, Any]:
     print("[Chair] issue 에이전트 실행 중...")
     try:
-        opinion = run_issue_for_chair(state["company"])
+        opinion = run_issue_for_chair(state["company_dir"], state["company"])
     except Exception as exc:
         print(f"[Chair] issue 실패 → 보유 fallback: {exc}")
         opinion = {"opinion": "보유", "claims": [f"issue 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
@@ -756,7 +794,7 @@ def issue_node(state: ChairState) -> dict[str, Any]:
 def macro_node(state: ChairState) -> dict[str, Any]:
     print("[Chair] macro 에이전트 실행 중...")
     try:
-        opinion = run_macro_for_chair(state["company"])
+        opinion = run_macro_for_chair(state["company_dir"], state["company"])
     except Exception as exc:
         print(f"[Chair] macro 실패 → 보유 fallback: {exc}")
         opinion = {"opinion": "보유", "claims": [f"macro 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
@@ -768,7 +806,7 @@ def macro_node(state: ChairState) -> dict[str, Any]:
 def market_node(state: ChairState) -> dict[str, Any]:
     print("[Chair] market 에이전트 실행 중...")
     try:
-        opinion = run_market_for_chair(state["company"])
+        opinion = run_market_for_chair(state["company_dir"], state["company"])
     except Exception as exc:
         print(f"[Chair] market 실패 → 보유 fallback: {exc}")
         opinion = {"opinion": "보유", "claims": [f"market 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
@@ -905,26 +943,50 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
     except Exception as exc:
         print(f"[Chair] 재무 분석 섹션 보정 실패: {exc}")
 
-    if inject_high_quality_tech_section is not None:
+    if inject_compact_tech_section is not None:
         try:
-            report = inject_high_quality_tech_section(
+            report = inject_compact_tech_section(
                 report,
                 opinions=opinions,
                 company_dir=company_dir,
                 company=company,
             )
-            print("[Chair] 기술 분석 섹션 고도화 반영 완료")
+            print("[Chair] 기술 분석 compact summary 반영 완료")
         except Exception as exc:
-            print(f"[Chair] 기술 분석 섹션 고도화 실패: {exc}")
+            print(f"[Chair] 기술 분석 compact summary 반영 실패: {exc}")
     else:
-        print("[Chair] tech_section.py 로드 실패: 기본 기술 섹션 유지")
+        print("[Chair] tech_agent.chair_section 로드 실패: 기본 기술 섹션 유지")
+
+    # 중요: 긴 Tech ML 표는 Chair에 붙이지 않는다.
+    # - Tech Agent: workspace/outputs/<company_dir>/tech/<company_dir>_tech_full_appendix.md 생성
+    # - First Auditor: Tech Agent claim/evidence 검증
+    # - Chair: compact summary만 사용
+    print("[Chair] Tech 상세 ML/Excel-frame 부록은 Tech Agent 산출물로 분리 유지")
 
     path = _write_report(company_dir, report)
+    chair_json_files = _write_chair_json(
+        company_dir,
+        {
+            "agent": "chair",
+            "company": company,
+            "company_dir": company_dir,
+            "opinion": _extract_final_recommendation(report),
+            "chair_report": report,
+            "auditor_result": audit_result,
+            "auditor_summary": audit_summary,
+            "opinions": opinions,
+            "output_files": {
+                "chair_report_md": rel_project_path(path),
+            },
+        },
+    )
     print(f"[Chair] 보고서 생성 완료 ({len(report)} chars)")
+    print(f"[Chair] JSON 저장 완료: {chair_json_files.get('chair_json')}")
     print("\n" + "=" * 60)
     print(f" 최종 보고서 저장 완료: {path}")
     print("=" * 60 + "\n")
     print(report)
+
     return {"chair_report": report}
 
 

@@ -9,39 +9,13 @@ from typing import Any
 from .config import MODEL_NAME, NVIDIA_API_KEY
 from .schemas import Report
 
-
-# -----------------------------------------------------------------------------
-# Finance Agent LLM wrapper
-# -----------------------------------------------------------------------------
-# 문제 원인:
-#   langchain_nvidia_ai_endpoints.ChatNVIDIA가 일부 NVIDIA NIM 모델
-#   예: qwen/qwen3.5-122b-a10b 의 model type을 라이브러리 내부에서
-#   분류하지 못하면 아래 경고를 출력한다.
-#
-#   Found qwen/qwen3.5-122b-a10b in available_models,
-#   but type is unknown and inference may fail.
-#
-# 해결 원칙:
-#   1) NVIDIA NIM은 OpenAI-compatible endpoint를 제공하므로 ChatOpenAI를
-#      우선 사용한다.
-#   2) ChatOpenAI를 쓰면 ChatNVIDIA의 model type lookup 경고를 우회한다.
-#   3) langchain_openai가 없거나 실패할 경우에만 ChatNVIDIA fallback을 사용한다.
-#   4) fallback에서도 해당 UserWarning은 숨긴다.
-#
-# 이 파일만 교체하면 finance 실행 중 뜨던 경고가 사라진다.
-# finance_agent/runner.py의 CSV-grounded packet 로직은 건드리지 않는다.
-# -----------------------------------------------------------------------------
-
-
 warnings.filterwarnings(
     "ignore",
     message=r"Found .* in available_models, but type is unknown.*",
     category=UserWarning,
 )
 
-
 DEFAULT_NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
-
 
 def _env_first(*names: str, default: str = "") -> str:
     """환경변수를 우선순위대로 읽는다."""
@@ -241,18 +215,6 @@ def _extract_json(text: str) -> dict[str, Any]:
 
     return json.loads(cleaned[start : end + 1])
 
-
-
-
-# -----------------------------------------------------------------------------
-# prompts.py output normalizer
-# -----------------------------------------------------------------------------
-# 팀원 prompts.py는 JSON만 요구하지만, 구체 필드명은 비교적 열려 있다.
-# 실제 Qwen 응답은 investment_opinion, risk_assessment 등 자유 필드로 나올 수 있고,
-# evidence에도 category가 빠질 수 있다. 기존에는 이 경우 Pydantic Report 검증이
-# 실패해서 LLM 해석 결과가 통째로 버려졌다. 아래 정규화 계층은 prompts.py 결과를
-# 최대한 보존하면서 Report 스키마에 맞게 변환한다.
-# -----------------------------------------------------------------------------
 
 _FINANCIAL_METRIC_HINTS = (
     "매출", "영업", "roe", "fcf", "현금", "부채", "유동", "margin",
