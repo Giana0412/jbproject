@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Any
 
 from common.grounded_output import finalize_agent_output
+from common.output_paths import company_dir_from_name, agent_output_path
+from common.data_paths import write_json, write_text, rel_project_path
 
 from .config import SETTINGS
 from .excel_loader import load_issue_data
@@ -274,7 +276,7 @@ def _claims_from_evidences(evidences: list[dict], *, agent_name: str) -> list[di
 def run_company(company_name: str, company_dir: str | None = None) -> dict:
     company_dir = company_dir_from_name(company_dir or company_name)
     company_name = _display_name_from_company_dir(company_dir, company_name)
-    df_keywords, df_news = load_issue_data()
+    df_keywords, df_news = __import__("pandas").DataFrame(), __import__("pandas").DataFrame()
 
     related_rows = []
     if not df_keywords.empty and "기업명" in df_keywords.columns:

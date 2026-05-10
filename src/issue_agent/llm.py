@@ -92,4 +92,7 @@ def call_issue_llm(prompt: str) -> str:
     """
     llm = build_issue_llm()
     response = llm.invoke(prompt)
-    return response.content if hasattr(response, "content") else str(response)
+    content = response.content if hasattr(response, "content") else ""
+    if not str(content).strip():
+        content = (response.additional_kwargs or {}).get("reasoning_content", "")
+    return content if content else str(response)

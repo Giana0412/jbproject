@@ -296,7 +296,7 @@ def fetch_news_for_company(
     # 1순위: 네이버 뉴스 API
     news_items.extend(
         _naver_news_search(
-            company_name,
+            f"{company_name} 주가 실적 투자 이슈",
             display=page_size,
             sort="date",
         )
