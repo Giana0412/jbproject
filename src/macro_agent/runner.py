@@ -1,65 +1,138 @@
 from __future__ import annotations
-from .llm_analyzer import analyze_with_llm
-from pathlib import Path
-from datetime import datetime
 
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from common.data_paths import company_agent_dir, company_slug, macro_common_dir, rel_project_path
+from common.grounded_output import finalize_agent_output
+from common.output_paths import company_dir_from_name
+
+from .decision import make_decision
+from .feature_builder import build_macro_features
+from .llm_analyzer import analyze_with_llm
 from .loader import load_macro_data
 from .preprocessor import preprocess_macro_data
-from .feature_builder import build_macro_features
+from .reporter import save_csv_report, save_json_report, save_markdown_report
 from .scorer import calculate_macro_score
-from .decision import make_decision
-from .reporter import save_json_report, save_csv_report, save_markdown_report
 
 
-def run(date: str = "latest") -> dict:
+def _signal_to_opinion(signal: str) -> str:
+    signal = str(signal or "").upper()
+    if signal == "BUY":
+        return "매수"
+    if signal == "SELL":
+        return "매도"
+    return "보유"
+
+
+def _build_macro_evidences(score_result: dict[str, Any], run_date: str) -> list[dict[str, Any]]:
+    evidences: list[dict[str, Any]] = []
+    details = score_result.get("details") or {}
+    idx = 1
+    for section, values in details.items():
+        if not isinstance(values, dict):
+            continue
+        snippet = "; ".join(f"{k}={v}" for k, v in list(values.items())[:8])
+        if not snippet:
+            continue
+        evidences.append(
+            {
+                "evidence_id": f"macro_ev_{idx}",
+                "source_type": "macro_csv_feature",
+                "source_name": f"macro_{section}_{run_date}",
+                "title": f"{section} 최신 macro feature",
+                "snippet": snippet,
+                "url": "",
+                "as_of": run_date,
+            }
+        )
+        idx += 1
+    return evidences
+
+
+def _build_macro_claims(reasons: list[str], evidences: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    evidence_ids = [e.get("evidence_id") for e in evidences if e.get("evidence_id")]
+    if not evidence_ids:
+        return []
+    claims = []
+    for i, reason in enumerate(reasons[:6], start=1):
+        claims.append(
+            {
+                "claim_id": f"macro_claim_{i}",
+                "text": str(reason),
+                "evidence_ids": evidence_ids,
+            }
+        )
+    return claims
+
+
+def _save_standard_packet(company_dir: str, packet: dict[str, Any]) -> dict[str, str]:
+    out_dir = company_agent_dir(company_dir, "macro", create=True)
+    primary = out_dir / f"{company_dir}_macro.json"
+    packet_path = out_dir / f"{company_dir}_macro_agent_packet.json"
+    save_json_report(packet, primary)
+    save_json_report(packet, packet_path)
+    return {
+        "macro_json": rel_project_path(primary),
+        "macro_agent_packet_json": rel_project_path(packet_path),
+    }
+
+
+def run(date: str = "latest", company_dir: str | None = None, company: str | None = None, use_llm: bool = True) -> dict[str, Any]:
+    """Macro Agent 실행.
+
+    원천 CSV 입력은 data/_global_common/macro 하나만 사용한다.
+    결과는 company_dir이 있으면 data/<field>/<company>/macro에 저장한다.
     """
-    macro_data CSV를 읽어서
-    전처리 → feature 생성 → 점수 계산 → BUY/SELL/HOLD 판단 → 결과 저장
-    """
-
     print("=" * 60)
     print("📊 Macro Agent 실행 시작")
     print("=" * 60)
 
-    # 1. 경로 설정
-    project_root = Path(__file__).resolve().parents[2]
-
-    input_dir = project_root / "src" / "data" / "macro_data"
-    output_dir = project_root / "data" / "macro_data" / "analysis"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
+    slug = company_dir_from_name(company_dir or company or "macro")
+    input_dir = macro_common_dir(create=True)
     run_date = datetime.now().strftime("%Y%m%d") if date == "latest" else date
+
+    if company_dir or company:
+        output_dir = company_agent_dir(slug, "macro", create=True)
+    else:
+        output_dir = macro_common_dir(create=True) / "analysis"
+        output_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"📁 입력 데이터 위치: {input_dir}")
     print(f"📁 결과 저장 위치: {output_dir}")
     print(f"📅 분석 기준일: {run_date}")
 
-    # 2. 데이터 로드
     print("\n[1/6] 데이터 로드 중...")
     raw_data = load_macro_data(input_dir=input_dir, date=date)
 
-    # 3. 전처리
     print("[2/6] 데이터 전처리 중...")
     clean_data = preprocess_macro_data(raw_data)
 
-    # 4. Feature 생성
     print("[3/6] 매크로 Feature 생성 중...")
     feature_data = build_macro_features(clean_data)
 
-    # 5. 점수 계산
     print("[4/6] 매크로 점수 계산 중...")
     score_result = calculate_macro_score(feature_data)
 
-    llm_result = analyze_with_llm(score_result)
-    print("LLM RESULT:", llm_result)
-    score_result["llm_analysis"] = llm_result
-    # 6. 최종 판단
+    if use_llm:
+        try:
+            llm_result = analyze_with_llm(score_result)
+            print("LLM RESULT:", llm_result)
+            score_result["llm_analysis"] = llm_result
+        except Exception as exc:
+            print(f"⚠️ Macro LLM 보조 분석 실패 → rule-based 결과만 사용: {exc}")
+            score_result["llm_analysis"] = {
+                "llm_summary": "LLM 보조 분석 실패로 rule-based macro score만 사용했습니다.",
+                "macro_interpretation": "",
+                "key_risks": [],
+                "watch_points": [],
+            }
+
     print("[5/6] BUY / SELL / HOLD 판단 중...")
     decision_result = make_decision(score_result)
 
-    # 7. 결과 저장
     print("[6/6] 리포트 저장 중...")
-
     json_path = output_dir / f"macro_signal_{run_date}.json"
     csv_path = output_dir / f"macro_signal_{run_date}.csv"
     report_path = output_dir / f"macro_report_{run_date}.md"
@@ -68,14 +141,41 @@ def run(date: str = "latest") -> dict:
     save_csv_report(decision_result, csv_path)
     save_markdown_report(decision_result, report_path)
 
+    evidences = _build_macro_evidences(score_result, run_date)
+    claims = _build_macro_claims(decision_result.get("reasons", []) or [], evidences)
+    opinion = _signal_to_opinion(decision_result.get("signal"))
+
+    packet = {
+        "agent": "macro",
+        "company_name": company or slug,
+        "company": company or slug,
+        "opinion": opinion,
+        "confidence": decision_result.get("confidence", 0.5),
+        "summary": decision_result.get("summary", ""),
+        "key_points": [c.get("text", "") for c in claims[:3]],
+        "risks": (decision_result.get("details", {}).get("llm_analysis", {}) or {}).get("key_risks", []),
+        "claims": claims,
+        "evidences": evidences,
+        "evidence": evidences,
+        "raw_payload": decision_result,
+        "output_files": {
+            "macro_signal_json": rel_project_path(json_path),
+            "macro_signal_csv": rel_project_path(csv_path),
+            "macro_report_md": rel_project_path(report_path),
+        },
+    }
+
+    packet = finalize_agent_output(packet, agent_name="macro", company_name=company or slug)
+    if company_dir or company:
+        packet.setdefault("output_files", {}).update(_save_standard_packet(slug, packet))
+
     print("\n✅ Macro Agent 실행 완료")
-    print(f"판단 결과: {decision_result.get('signal')}")
+    print(f"판단 결과: {decision_result.get('signal')} / opinion={opinion}")
     print(f"점수: {decision_result.get('score')}")
     print(f"JSON: {json_path}")
     print(f"CSV: {csv_path}")
     print(f"REPORT: {report_path}")
-
-    return decision_result
+    return packet
 
 
 if __name__ == "__main__":

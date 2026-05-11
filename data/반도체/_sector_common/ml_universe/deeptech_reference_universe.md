@@ -1,7 +1,7 @@
 # Reference Universe from Valuation/Credit ML Overlay
 
 ## 1. 생성 요약
-- 원천 CSV: `C:\Agent_6.8\src\auditor_agent\resources\valuation_credit_ml_overlay_candidate.csv`
+- 원천 CSV: `C:\Agent_6.8\data\반도체\_sector_common\ml_universe\valuation_credit_ml_overlay_candidate.csv`
 - 원천 후보 수: **208개**
 - 선택 기업 수: **30개**
 - 현재 focal 기업 수: **5개**

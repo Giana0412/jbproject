@@ -126,6 +126,15 @@ def output_candidates(company_dir: str, agent_name: str, filename: str, *, root:
     agent = safe_name(agent_name.lower().replace("_agent", ""), "agent")
     base = outputs_root(root)
     prefixed = filename if filename.startswith(f"{company_slug_value}_") else f"{company_slug_value}_{filename}"
+    # Canonical output lookup is data-first. Legacy workspace lookup is disabled by default
+    # so that running agents does not encourage or recreate the old workspace layout.
+    # Set ALPHAPROVE_ENABLE_WORKSPACE_FALLBACK=1 only when migrating old local artifacts.
+    enable_workspace_fallback = False
+    try:
+        import os
+        enable_workspace_fallback = os.getenv("ALPHAPROVE_ENABLE_WORKSPACE_FALLBACK", "0") == "1"
+    except Exception:
+        enable_workspace_fallback = False
     legacy = (Path(root) if root else ROOT_DIR) / "workspace"
 
     paths = [
@@ -140,15 +149,19 @@ def output_candidates(company_dir: str, agent_name: str, filename: str, *, root:
         base / field / FIELD_COMMON_NAME / agent / prefixed,
         base / field / LEGACY_COMMON_NAME / agent / filename,
         base / field / LEGACY_COMMON_NAME / agent / prefixed,
-        legacy / "outputs" / field / company_folder / agent / filename,
-        legacy / "outputs" / field / company_folder / agent / prefixed,
-        legacy / "outputs" / company_slug_value / agent / filename,
-        legacy / "outputs" / company_slug_value / agent / prefixed,
-        legacy / "outputs" / filename,
-        legacy / "outputs" / prefixed,
-        legacy / "packets" / company_slug_value / filename,
-        legacy / "packets" / company_slug_value / prefixed,
     ]
+
+    if enable_workspace_fallback and legacy.exists():
+        paths.extend([
+            legacy / "outputs" / field / company_folder / agent / filename,
+            legacy / "outputs" / field / company_folder / agent / prefixed,
+            legacy / "outputs" / company_slug_value / agent / filename,
+            legacy / "outputs" / company_slug_value / agent / prefixed,
+            legacy / "outputs" / filename,
+            legacy / "outputs" / prefixed,
+            legacy / "packets" / company_slug_value / filename,
+            legacy / "packets" / company_slug_value / prefixed,
+        ])
 
     return _dedupe(paths)
 
@@ -255,7 +268,9 @@ def migrate_flat_outputs(
     category: str | None = None,
 ) -> list[dict[str, str]]:
     legacy_base = (Path(root) if root else ROOT_DIR) / "workspace" / "outputs"
-    legacy_base.mkdir(parents=True, exist_ok=True)
+    # Do not recreate workspace during data-first operation. This helper is now migration-only.
+    if not legacy_base.exists():
+        return []
 
     ensure_company_agent_tree(category=category)
 

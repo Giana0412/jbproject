@@ -55,7 +55,7 @@ KNOWN_COMPANY_NAME_TO_DIR = {
     "170920": "ltc",
 }
 
-AGENT_NAMES = {"finance", "market", "issue", "macro", "tech", "chair", "auditor"}
+AGENT_NAMES = {"finance", "market", "issue", "macro", "tech", "chair", "auditor", "valuation"}
 
 
 def decode_escaped_unicode(text: Any) -> str:
@@ -362,11 +362,15 @@ def field_data_file(filename: str, *, create_parent: bool = True) -> Path:
     name = decode_escaped_unicode(filename)
 
     candidates = [
+        # 현재 표준: data/<field>/_sector_common/source_data/<filename>
         field_common_dir(FIELD_SOURCE_DATA_NAME, create=create_parent) / name,
         field_dir(DEFAULT_FIELD, create=create_parent) / FIELD_SOURCE_DATA_NAME / name,
+        # 사용자가 이미 보유한 호환 구조: data/<field>/common/data/<filename>
         field_dir(DEFAULT_FIELD, create=False) / LEGACY_COMMON_NAME / "data" / name,
+        field_dir(DEFAULT_FIELD, create=False) / "common" / "data" / name,
         field_dir(DEFAULT_FIELD, create=False) / "data" / name,
         DATA_DIR / name,
+        # 읽기 전용 legacy fallback. 새 산출물은 workspace로 쓰지 않는다.
         LEGACY_WORKSPACE_DIR / "data" / name,
         LEGACY_WORKSPACE_DIR / name,
     ]
@@ -378,11 +382,21 @@ def field_data_file(filename: str, *, create_parent: bool = True) -> Path:
     return candidates[0]
 
 
-def templates_dir(*, create: bool = True) -> Path:
+def templates_dir(*, field: str | None = None, create: bool = True) -> Path:
+    """Return sector template directory.
+
+    Canonical:
+        data/<field>/_sector_common/templates
+
+    The old workspace fallback is intentionally removed from write paths.
+    A few read-only compatibility candidates are still checked inside data/.
+    """
+    use_field = field or DEFAULT_FIELD
     candidates = [
-        field_common_dir("templates", create=create),
-        field_dir(DEFAULT_FIELD, create=False) / LEGACY_COMMON_NAME / "templates",
-        LEGACY_WORKSPACE_DIR / "templates",
+        field_common_dir("templates", field=use_field, create=create),
+        field_dir(use_field, create=False) / LEGACY_COMMON_NAME / "templates",
+        field_dir(use_field, create=False) / "common" / "templates",
+        field_dir(use_field, create=False) / "templates",
     ]
 
     for path in candidates:
@@ -392,11 +406,14 @@ def templates_dir(*, create: bool = True) -> Path:
     return candidates[0]
 
 
-def ml_universe_dir(*, create: bool = True) -> Path:
+def ml_universe_dir(*, field: str | None = None, create: bool = True) -> Path:
+    """Return sector ML/reference-universe directory."""
+    use_field = field or DEFAULT_FIELD
     candidates = [
-        field_common_dir("ml_universe", create=create),
-        field_dir(DEFAULT_FIELD, create=False) / LEGACY_COMMON_NAME / "ml_universe",
-        LEGACY_WORKSPACE_DIR / "ml_universe",
+        field_common_dir("ml_universe", field=use_field, create=create),
+        field_dir(use_field, create=False) / LEGACY_COMMON_NAME / "ml_universe",
+        field_dir(use_field, create=False) / "common" / "ml_universe",
+        field_dir(use_field, create=False) / "ml_universe",
     ]
 
     for path in candidates:
@@ -407,17 +424,16 @@ def ml_universe_dir(*, create: bool = True) -> Path:
 
 
 def tech_source_dir(value: Any, *, create: bool = True) -> Path:
+    """Return canonical company tech source directory.
+
+    Canonical:
+        data/<field>/<company>/tech/source
+
+    Workspace fallback is intentionally removed in the no-workspace structure.
+    """
     path = company_agent_dir(value, "tech", create=create) / "source"
     if create:
         path.mkdir(parents=True, exist_ok=True)
-
-    if path.exists() and any(path.iterdir()):
-        return path
-
-    legacy = LEGACY_WORKSPACE_DIR / "data" / "tech_sources" / company_slug(value)
-    if legacy.exists():
-        return legacy
-
     return path
 
 
@@ -532,3 +548,23 @@ def ensure_standard_tree(
         made.append(company_agent_dir(company, "tech", create=True) / "source")
 
     return made
+
+# ---------------------------------------------------------------------------
+# Compatibility helpers used by Tech Intake and Issue Agent.
+# ---------------------------------------------------------------------------
+
+def canonical_company_name(value: Any) -> str:
+    """Return display/canonical company name for slug or company name."""
+    return company_name(value)
+
+
+def company_config_file(value: Any, *, create: bool = True) -> Path:
+    return company_config_path(value, create_parent=create)
+
+
+def tech_template_dir(*, field: str | None = None, create: bool = True) -> Path:
+    return templates_dir(field=field or DEFAULT_FIELD, create=create)
+
+
+def tech_ml_universe_dir(*, field: str | None = None, create: bool = True) -> Path:
+    return ml_universe_dir(field=field or DEFAULT_FIELD, create=create)

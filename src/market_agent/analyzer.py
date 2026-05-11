@@ -4,8 +4,9 @@ import json
 import os
 import time
 import warnings
+from typing import Any
 
-from langchain_nvidia_ai_endpoints import ChatNVIDIA
+from common.llm_clients import build_gemini_chat_client, is_gemini_provider
 
 from .config import NVIDIA_PARALLEL_API_KEY, NVIDIA_PARALLEL_BASE_URL, NVIDIA_PARALLEL_MODEL
 from .prompts import MARKET_PROMPT
@@ -27,31 +28,96 @@ def _env_first(*names: str, default: str = "") -> str:
     return default
 
 
-def _build_chat_nvidia(
+def _safe_int(value: str | None, default: int) -> int:
+    try:
+        if value is None or str(value).strip() == "":
+            return default
+        return int(str(value).strip())
+    except Exception:
+        return default
+
+
+def _normalize_base_url(base_url: str) -> str:
+    return (base_url or "https://integrate.api.nvidia.com/v1").strip().rstrip("/")
+
+
+def _build_chat_openai(
     *,
     api_key: str,
     model: str,
     base_url: str = "",
     temperature: float = 0,
-) -> ChatNVIDIA:
-    kwargs = {
+) -> Any:
+    """NVIDIA NIM OpenAI-compatible endpoint용 LLM 생성.
+
+    DeepSeek 계열 모델은 ChatNVIDIA에서 모델 타입 경고가 날 수 있어
+    기본적으로 ChatOpenAI 호환 호출을 우선 사용합니다.
+    """
+    from langchain_openai import ChatOpenAI
+
+    kwargs: dict[str, Any] = {
+        "model": model,
+        "temperature": temperature,
+        "api_key": api_key,
+        "base_url": _normalize_base_url(base_url),
+        "timeout": _safe_int(os.getenv("REQUEST_TIMEOUT"), 80),
+        "max_tokens": _safe_int(os.getenv("MARKET_MAX_TOKENS"), 4096),
+    }
+
+    try:
+        return ChatOpenAI(**kwargs)
+    except TypeError:
+        kwargs.pop("timeout", None)
+        try:
+            return ChatOpenAI(**kwargs)
+        except TypeError:
+            kwargs.pop("max_tokens", None)
+            return ChatOpenAI(**kwargs)
+
+
+def _build_chat_nvidia_fallback(
+    *,
+    api_key: str,
+    model: str,
+    base_url: str = "",
+    temperature: float = 0,
+) -> Any:
+    from langchain_nvidia_ai_endpoints import ChatNVIDIA
+
+    kwargs: dict[str, Any] = {
         "model": model,
         "temperature": temperature,
         "api_key": api_key,
     }
 
     if base_url:
-        kwargs["base_url"] = base_url
+        kwargs["base_url"] = _normalize_base_url(base_url)
 
     try:
         return ChatNVIDIA(**kwargs)
     except TypeError:
-        # 일부 버전에서는 base_url 인자를 직접 받지 못할 수 있어서 fallback 처리
         kwargs.pop("base_url", None)
         return ChatNVIDIA(**kwargs)
 
 
-def build_llm() -> ChatNVIDIA:
+def build_llm() -> Any:
+    """Market Agent LLM 생성.
+
+    기본은 NVIDIA/OpenAI-compatible endpoint다.
+    MARKET_LLM_PROVIDER 또는 PARALLEL_LLM_PROVIDER=gemini이면 Gemini 백업을 사용한다.
+    """
+    prefer = _env_first("MARKET_LLM_PROVIDER", "PARALLEL_LLM_PROVIDER", default="openai_compatible").lower()
+
+    if is_gemini_provider(prefer):
+        llm = build_gemini_chat_client(
+            agent_name="market",
+            model_env_names=("MARKET_GEMINI_MODEL",),
+            max_tokens_env_names=("MARKET_MAX_TOKENS",),
+            temperature=0,
+        )
+        print(f"[market] LLM provider=gemini model={llm.model} timeout={llm.timeout}")
+        return llm
+
     api_key = _env_first(
         "MARKET_NVIDIA_API_KEY",
         "NVIDIA_PARALLEL_API_KEY",
@@ -62,7 +128,8 @@ def build_llm() -> ChatNVIDIA:
     if not api_key:
         raise ValueError(
             "Market LLM API 키가 없습니다. "
-            "MARKET_NVIDIA_API_KEY 또는 NVIDIA_PARALLEL_API_KEY를 확인하세요."
+            "MARKET_NVIDIA_API_KEY 또는 NVIDIA_PARALLEL_API_KEY를 확인하세요. "
+            "Gemini를 쓰려면 PARALLEL_LLM_PROVIDER=gemini 와 GEMINI_API_KEY를 설정하세요."
         )
 
     model = _env_first(
@@ -79,13 +146,27 @@ def build_llm() -> ChatNVIDIA:
         default=NVIDIA_PARALLEL_BASE_URL,
     )
 
-    return _build_chat_nvidia(
-    api_key=api_key,
-    model=model,
-    base_url=base_url,
-    temperature=0,
-)
+    if prefer not in {"nvidia", "chatnvidia"}:
+        try:
+            llm = _build_chat_openai(
+                api_key=api_key,
+                model=model,
+                base_url=base_url,
+                temperature=0,
+            )
+            print(f"[market] LLM provider=openai_compatible base_url={_normalize_base_url(base_url)} model={model}")
+            return llm
+        except Exception as exc:
+            print(f"[market] ChatOpenAI 생성 실패 → ChatNVIDIA fallback 사용: {exc}")
 
+    llm = _build_chat_nvidia_fallback(
+        api_key=api_key,
+        model=model,
+        base_url=base_url,
+        temperature=0,
+    )
+    print(f"[market] LLM provider=chatnvidia_fallback model={model}")
+    return llm
 
 def clean_json(text: str) -> dict:
     cleaned = text.replace("```json", "").replace("```", "").strip()
@@ -128,7 +209,7 @@ def _fallback_analysis(company: str, error_message: str) -> dict:
     }
 
 
-def analyze_node(state: MarketState, llm: ChatNVIDIA) -> dict:
+def analyze_node(state: MarketState, llm: Any) -> dict:
     company = state["company"]
 
     payload = {

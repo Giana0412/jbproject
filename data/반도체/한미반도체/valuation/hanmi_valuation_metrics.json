@@ -1,0 +1,501 @@
+{
+  "agent": "valuation",
+  "company_dir": "hanmi",
+  "company": "한미반도체",
+  "created_at": "2026-05-12T04:23:50",
+  "data_principle": "valuation_agent independent intake only; finance_agent outputs are not read",
+  "wacc": {
+    "risk_free_rate": 0.035,
+    "market_risk_premium": 0.06,
+    "beta": 1.8,
+    "cost_of_equity": 0.14300000000000002,
+    "pre_tax_cost_of_debt": 0.055,
+    "tax_rate": 0.24,
+    "after_tax_cost_of_debt": 0.041800000000000004,
+    "debt_weight": 0.003215971535581736,
+    "equity_weight": 0.9967840284644183,
+    "book_equity": 690327519537.0,
+    "market_cap_used_for_equity_weight": 38124880000000.0,
+    "debt_proxy_liabilities": 123004106583.0,
+    "wacc": 0.14267454368059915,
+    "weighting_note": "Uses market cap when share-count intake is available; otherwise uses book equity."
+  },
+  "dcf": {
+    "status": "OK",
+    "base_year": 2025,
+    "base_revenue": 576684619527.0,
+    "historical_revenue_cagr": 0.11495691546230868,
+    "assumed_revenue_growth": 0.2,
+    "assumed_op_margin": 0.37009388589493525,
+    "assumed_fcf_margin": 0.25,
+    "wacc": 0.14267454368059915,
+    "terminal_growth_rate": 0.015,
+    "projection_years": 5,
+    "projection": [
+      {
+        "year": 2026,
+        "revenue_growth": 0.16300000000000003,
+        "revenue": 670684212509.901,
+        "op_margin": 0.37009388589493525,
+        "ebit": 248216126416.1738,
+        "nopat": 188644256076.29208,
+        "fcf_margin": 0.25,
+        "fcf": 167671053127.47525,
+        "discount_factor": 0.8751398248349536,
+        "pv_fcf": 146735616063.87088
+      },
+      {
+        "year": 2027,
+        "revenue_growth": 0.126,
+        "revenue": 755190423286.1484,
+        "op_margin": 0.37009388589493525,
+        "ebit": 279491358344.6117,
+        "nopat": 212413432341.90488,
+        "fcf_margin": 0.25,
+        "fcf": 188797605821.5371,
+        "discount_factor": 0.7658697130121531,
+        "pv_fcf": 144594368187.92224
+      },
+      {
+        "year": 2028,
+        "revenue_growth": 0.08900000000000001,
+        "revenue": 822402370958.6156,
+        "op_margin": 0.37009388589493525,
+        "ebit": 304366089237.2821,
+        "nopat": 231318227820.3344,
+        "fcf_margin": 0.25,
+        "fcf": 205600592739.6539,
+        "discount_factor": 0.6702430864918518,
+        "pv_fcf": 137802375862.37985
+      },
+      {
+        "year": 2029,
+        "revenue_growth": 0.05199999999999999,
+        "revenue": 865167294248.4636,
+        "op_margin": 0.37009388589493525,
+        "ebit": 320193125877.6208,
+        "nopat": 243346775666.9918,
+        "fcf_margin": 0.25,
+        "fcf": 216291823562.1159,
+        "discount_factor": 0.5865564173093178,
+        "pv_fcf": 126867357121.8938
+      },
+      {
+        "year": 2030,
+        "revenue_growth": 0.015,
+        "revenue": 878144803662.1906,
+        "op_margin": 0.37009388589493525,
+        "ebit": 324996022765.7851,
+        "nopat": 246996977301.99667,
+        "fcf_margin": 0.25,
+        "fcf": 219536200915.54764,
+        "discount_factor": 0.5133188802998943,
+        "pv_fcf": 112692076839.26154
+      }
+    ],
+    "pv_fcf": 668691794075.3284,
+    "terminal_value": 1745291093318.714,
+    "pv_terminal_value": 895890869819.7406,
+    "enterprise_value": 1564582663895.0688,
+    "cash": 276235377529.0,
+    "debt_proxy_liabilities": 123004106583.0,
+    "equity_value": 1717813934841.0688,
+    "shares_outstanding": 95312200.0,
+    "latest_close": 400000.0,
+    "current_market_cap": 38124880000000.0,
+    "implied_price": 18023.02260194465,
+    "upside_downside_pct": -0.9549424434951383,
+    "equity_value_note": "Equity value uses total liabilities as conservative debt proxy until detailed borrowings are available."
+  },
+  "sensitivity": [
+    {
+      "wacc": 0.12767454368059916,
+      "terminal_growth": 0.004999999999999999,
+      "enterprise_value": 1654968716872.7534
+    },
+    {
+      "wacc": 0.12767454368059916,
+      "terminal_growth": 0.009999999999999998,
+      "enterprise_value": 1701991038523.6877
+    },
+    {
+      "wacc": 0.12767454368059916,
+      "terminal_growth": 0.015,
+      "enterprise_value": 1753186647246.8315
+    },
+    {
+      "wacc": 0.12767454368059916,
+      "terminal_growth": 0.02,
+      "enterprise_value": 1809136918211.6853
+    },
+    {
+      "wacc": 0.12767454368059916,
+      "terminal_growth": 0.025,
+      "enterprise_value": 1870536472802.1765
+    },
+    {
+      "wacc": 0.13767454368059914,
+      "terminal_growth": 0.004999999999999999,
+      "enterprise_value": 1541249987508.0825
+    },
+    {
+      "wacc": 0.13767454368059914,
+      "terminal_growth": 0.009999999999999998,
+      "enterprise_value": 1579932267998.907
+    },
+    {
+      "wacc": 0.13767454368059914,
+      "terminal_growth": 0.015,
+      "enterprise_value": 1621767792783.962
+    },
+    {
+      "wacc": 0.13767454368059914,
+      "terminal_growth": 0.02,
+      "enterprise_value": 1667158506607.915
+    },
+    {
+      "wacc": 0.13767454368059914,
+      "terminal_growth": 0.025,
+      "enterprise_value": 1716577700365.421
+    },
+    {
+      "wacc": 0.14267454368059915,
+      "terminal_growth": 0.004999999999999999,
+      "enterprise_value": 1491324171824.1685
+    },
+    {
+      "wacc": 0.14267454368059915,
+      "terminal_growth": 0.009999999999999998,
+      "enterprise_value": 1526573000598.73
+    },
+    {
+      "wacc": 0.14267454368059915,
+      "terminal_growth": 0.015,
+      "enterprise_value": 1564582663895.0688
+    },
+    {
+      "wacc": 0.14267454368059915,
+      "terminal_growth": 0.02,
+      "enterprise_value": 1605690742083.0342
+    },
+    {
+      "wacc": 0.14267454368059915,
+      "terminal_growth": 0.025,
+      "enterprise_value": 1650292190791.266
+    },
+    {
+      "wacc": 0.14767454368059915,
+      "terminal_growth": 0.004999999999999999,
+      "enterprise_value": 1445353639224.7473
+    },
+    {
+      "wacc": 0.14767454368059915,
+      "terminal_growth": 0.009999999999999998,
+      "enterprise_value": 1477564402481.412
+    },
+    {
+      "wacc": 0.14767454368059915,
+      "terminal_growth": 0.015,
+      "enterprise_value": 1512202968567.6992
+    },
+    {
+      "wacc": 0.14767454368059915,
+      "terminal_growth": 0.02,
+      "enterprise_value": 1549554570869.9565
+    },
+    {
+      "wacc": 0.14767454368059915,
+      "terminal_growth": 0.025,
+      "enterprise_value": 1589950945231.8113
+    },
+    {
+      "wacc": 0.15767454368059913,
+      "terminal_growth": 0.004999999999999999,
+      "enterprise_value": 1363673155523.6694
+    },
+    {
+      "wacc": 0.15767454368059913,
+      "terminal_growth": 0.009999999999999998,
+      "enterprise_value": 1390778688182.2356
+    },
+    {
+      "wacc": 0.15767454368059913,
+      "terminal_growth": 0.015,
+      "enterprise_value": 1419784036460.275
+    },
+    {
+      "wacc": 0.15767454368059913,
+      "terminal_growth": 0.02,
+      "enterprise_value": 1450896190216.1177
+    },
+    {
+      "wacc": 0.15767454368059913,
+      "terminal_growth": 0.025,
+      "enterprise_value": 1484353341956.709
+    }
+  ],
+  "peer_comps": {
+    "peer_rows": [
+      {
+        "company_dir": "nepes",
+        "company": "네패스",
+        "stock_code": "033640",
+        "market": "KOSDAQ",
+        "is_target": "False",
+        "latest_year": "2025",
+        "latest_close": "33200.0",
+        "shares_outstanding": "23059202.0",
+        "market_cap": 765565506400.0,
+        "revenue": "521439287008.0",
+        "operating_profit": "23761125843.0",
+        "net_income": "20158821632.0",
+        "assets": "696198458357.0",
+        "liabilities": "450773427582.0",
+        "equity": "245425030775.0",
+        "fcf": "103117228706.0",
+        "fcf_margin": "0.19775500480158098",
+        "return_1y": "3.8609077598828696",
+        "volatility_annualized": "0.6213796284644544",
+        "mdd": "-0.7436559139784946",
+        "high_52w": "34800.0",
+        "low_52w": "6830.0",
+        "data_status": "OK",
+        "diagnostics": "yfinance price rows for 033640.KQ: 728 | price provider selected: yfinance, rows=728 | DART corp_code resolved from cache for 네패스/033640.",
+        "enterprise_value_proxy": 1216338933982.0,
+        "psr": 1.4681776488165814,
+        "per": 37.97669925233852,
+        "pbr": 3.1193456673205135,
+        "ev_sales": 2.332656867803938,
+        "ev_ebit": 51.19029047776926,
+        "p_fcf": 7.424224991370958,
+        "op_margin": 0.0455683459896942,
+        "roe": 0.0821384093070814,
+        "debt_ratio": 1.8367051891918011
+      },
+      {
+        "company_dir": "hanmi",
+        "company": "한미반도체",
+        "stock_code": "042700",
+        "market": "KOSPI",
+        "is_target": "True",
+        "latest_year": "2025",
+        "latest_close": "400000.0",
+        "shares_outstanding": "95312200.0",
+        "market_cap": 38124880000000.0,
+        "revenue": "576684619527.0",
+        "operating_profit": "251390142142.0",
+        "net_income": "214007548411.0",
+        "assets": "813331626120.0",
+        "liabilities": "123004106583.0",
+        "equity": "690327519537.0",
+        "fcf": "209512898063.0",
+        "fcf_margin": "0.36330585378684743",
+        "return_1y": "4.148005148005148",
+        "volatility_annualized": "0.759327386725064",
+        "mdd": "-0.6814814814814815",
+        "high_52w": "400000.0",
+        "low_52w": "75900.0",
+        "data_status": "OK",
+        "diagnostics": "yfinance price rows for 042700.KS: 728 | price provider selected: yfinance, rows=728 | DART corp_code resolved from cache for 한미반도체/042700.",
+        "enterprise_value_proxy": 38247884106583.0,
+        "psr": 66.11045051152958,
+        "per": 178.14736107710291,
+        "pbr": 55.22723478497599,
+        "ev_sales": 66.32374579012378,
+        "ev_ebit": 152.1455208254679,
+        "p_fcf": 181.96913102951754,
+        "op_margin": 0.4359230914606178,
+        "roe": 0.31000871666616164,
+        "debt_ratio": 0.17818224408248765
+      },
+      {
+        "company_dir": "hansol",
+        "company": "한솔케미칼",
+        "stock_code": "014680",
+        "market": "KOSPI",
+        "is_target": "False",
+        "latest_year": "2025",
+        "latest_close": "279000.0",
+        "shares_outstanding": "11335195.0",
+        "market_cap": 3162519405000.0,
+        "revenue": "883968714104.0",
+        "operating_profit": "156233146521.0",
+        "net_income": "148134823618.0",
+        "assets": "1600348080121.0",
+        "liabilities": "423081692446.0",
+        "equity": "1177266387675.0",
+        "fcf": "200066983741.0",
+        "fcf_margin": "0.226328127397348",
+        "return_1y": "1.4822064056939501",
+        "volatility_annualized": "0.4737545621903176",
+        "mdd": "-0.6348547717842323",
+        "high_52w": "338000.0",
+        "low_52w": "112100.0",
+        "data_status": "OK",
+        "diagnostics": "yfinance price rows for 014680.KS: 728 | price provider selected: yfinance, rows=728 | DART corp_code resolved from cache for 한솔케미칼/014680.",
+        "enterprise_value_proxy": 3585601097446.0,
+        "psr": 3.5776372563202794,
+        "per": 21.348926118515454,
+        "pbr": 2.6863243851255314,
+        "ev_sales": 4.05625339476002,
+        "ev_ebit": 22.950322497435224,
+        "p_fcf": 15.807302863595382,
+        "op_margin": 0.17674058372004667,
+        "roe": 0.1258294852964872,
+        "debt_ratio": 0.3593763458086576
+      },
+      {
+        "company_dir": "duksan",
+        "company": "덕산테코피아",
+        "stock_code": "317330",
+        "market": "KOSDAQ",
+        "is_target": "False",
+        "latest_year": "2025",
+        "latest_close": "30400.0",
+        "shares_outstanding": "20476584.0",
+        "market_cap": 622488153600.0,
+        "revenue": "112078954483.0",
+        "operating_profit": "-43026410473.0",
+        "net_income": "-105550462258.0",
+        "assets": "646705781509.0",
+        "liabilities": "540230144773.0",
+        "equity": "106475636736.0",
+        "fcf": "-21599848348.0",
+        "fcf_margin": "-0.19271993076341767",
+        "return_1y": "0.4041570438799076",
+        "volatility_annualized": "0.7310694143793491",
+        "mdd": "-0.7666123778501629",
+        "high_52w": "31250.0",
+        "low_52w": "14330.0",
+        "data_status": "OK",
+        "diagnostics": "yfinance price rows for 317330.KQ: 728 | price provider selected: yfinance, rows=728 | DART corp_code resolved from cache for 덕산테코피아/317330.",
+        "enterprise_value_proxy": 1162718298373.0,
+        "psr": 5.554014636123486,
+        "per": -5.897540761862648,
+        "pbr": 5.846296605329746,
+        "ev_sales": 10.374100148742551,
+        "ev_ebit": -27.023362757686485,
+        "p_fcf": -28.819098336754674,
+        "op_margin": -0.38389375303751777,
+        "roe": -0.9913109279609765,
+        "debt_ratio": 5.073744204155064
+      },
+      {
+        "company_dir": "ltc",
+        "company": "엘티씨",
+        "stock_code": "170920",
+        "market": "KOSDAQ",
+        "is_target": "False",
+        "latest_year": "2025",
+        "latest_close": "43900.0",
+        "shares_outstanding": "10564126.0",
+        "market_cap": 463765131400.0,
+        "revenue": "310384726014.0",
+        "operating_profit": "29629435023.0",
+        "net_income": "18189648458.0",
+        "assets": "383387868522.0",
+        "liabilities": "159648759353.0",
+        "equity": "223739109169.0",
+        "fcf": "24709885929.0",
+        "fcf_margin": "0.07961050869457234",
+        "return_1y": "3.4750254841997963",
+        "volatility_annualized": "0.6669043297901636",
+        "mdd": "-0.5848765432098766",
+        "high_52w": "49650.0",
+        "low_52w": "9260.0",
+        "data_status": "OK",
+        "diagnostics": "yfinance price rows for 170920.KQ: 727 | price provider selected: yfinance, rows=727 | DART corp_code resolved from cache for 엘티씨/170920.",
+        "enterprise_value_proxy": 623413890753.0,
+        "psr": 1.4941622204021783,
+        "per": 25.49610194341228,
+        "pbr": 2.072794216096113,
+        "ev_sales": 2.0085198738963745,
+        "ev_ebit": 21.04035700542625,
+        "p_fcf": 18.768404384081606,
+        "op_margin": 0.09546035142742029,
+        "roe": 0.08129847537857388,
+        "debt_ratio": 0.7135487396278595
+      }
+    ],
+    "median_psr": 3.5776372563202794,
+    "median_per": 25.49610194341228,
+    "median_pbr": 3.1193456673205135,
+    "median_ev_sales": 4.05625339476002,
+    "median_ev_ebit": 22.950322497435224,
+    "median_p_fcf": 15.807302863595382,
+    "median_op_margin": 0.09546035142742029,
+    "median_roe": 0.0821384093070814,
+    "peer_count": 5
+  },
+  "price_summary": {
+    "latest_close": 400000.0,
+    "first_close": 15550.0,
+    "return_total": 24.723472668810288,
+    "return_1y": 4.148005148005148,
+    "volatility_annualized": 0.6572362006286839,
+    "mdd": -0.6814814814814815,
+    "high_52w": 400000.0,
+    "low_52w": 75900.0,
+    "shares_outstanding": 95312200.0,
+    "market_cap": 38124880000000.0,
+    "latest_volume": 1138423.0,
+    "latest_trading_value": 455369200000.0,
+    "avg_trading_value_20d": 403367529600.0,
+    "avg_volume_20d": 1148279.3,
+    "turnover_latest": 0.01194414775862901,
+    "turnover_20d": 0.012047558444774122,
+    "price_rows": 1221,
+    "price_start": "2021-05-11",
+    "price_end": "2026-05-11"
+  },
+  "ml_overlay": {
+    "method": "peer_percentile_composite_with_optional_kmeans",
+    "method_kr": "피어 백분위 점수 + 선택적 KMeans 클러스터링",
+    "target_company_dir": "hanmi",
+    "composite_score": 88.0,
+    "label": "VALUATION_QUALITY_STRONG",
+    "label_kr": "가치평가 품질 강",
+    "factors": [
+      {
+        "factor": "영업이익률 peer percentile",
+        "factor_code": "operating_margin_percentile",
+        "score": 100.0,
+        "direction": "높을수록 우수"
+      },
+      {
+        "factor": "ROE peer percentile",
+        "factor_code": "roe_percentile",
+        "score": 100.0,
+        "direction": "높을수록 우수"
+      },
+      {
+        "factor": "FCF margin peer percentile",
+        "factor_code": "fcf_margin_percentile",
+        "score": 100.0,
+        "direction": "높을수록 우수"
+      },
+      {
+        "factor": "부채비율 peer percentile",
+        "factor_code": "debt_ratio_percentile",
+        "score": 80.0,
+        "direction": "낮을수록 우수"
+      },
+      {
+        "factor": "주가 변동성 peer percentile",
+        "factor_code": "volatility_percentile",
+        "score": 60.0,
+        "direction": "낮을수록 우수"
+      }
+    ],
+    "kmeans_peer_cluster": {
+      "nepes": 1,
+      "hanmi": 0,
+      "hansol": 2,
+      "duksan": 1,
+      "ltc": 1
+    },
+    "note": "This is a valuation-support ML overlay, not a return predictor. It uses only Valuation Agent intake data.",
+    "note_kr": "수익률 예측 모델이 아니라 가치평가 보조 품질 점검용 ML overlay입니다. Valuation Agent 전용 intake 데이터만 사용합니다."
+  },
+  "validation_status": "PASS"
+}

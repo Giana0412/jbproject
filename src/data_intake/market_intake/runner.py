@@ -41,3 +41,55 @@ def run_collection(companies=None):
 
 if __name__ == "__main__":
     run_collection()
+
+
+# ---------------------------------------------------------------------
+# AlphaProve unified data_intake wrapper
+# ---------------------------------------------------------------------
+def run_market_intake(company_dir: str, company: str | None = None, **_: object):
+    import json
+    from datetime import datetime
+    from common.data_paths import company_agent_dir, rel_project_path
+
+    company_name = company or company_dir
+    out_dir = company_agent_dir(company_dir, "market", create=True) / "intake"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    status = "OK"
+    error = None
+    try:
+        # Existing market intake expects display company names.
+        result = run_collection([company_name])
+    except Exception as exc:
+        result = None
+        status = "PARTIAL"
+        error = str(exc)
+
+    manifest = {
+        "agent": "market",
+        "status": status,
+        "created_at": datetime.now().isoformat(timespec="seconds"),
+        "company_dir": company_dir,
+        "company": company_name,
+        "result_type": type(result).__name__,
+        "error": error,
+        "principle": "market_intake 기존 수집 함수를 unified data_intake에서 호출",
+    }
+    path = out_dir / "market_intake_manifest.json"
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[Market Intake] manifest 저장: {path}")
+    return manifest
+
+
+def run_intake(company_dir: str, company: str | None = None, **kwargs: object):
+    return run_market_intake(company_dir=company_dir, company=company, **kwargs)
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description="Market Intake")
+    parser.add_argument("--company-dir", required=True)
+    parser.add_argument("--company", required=True)
+    args = parser.parse_args(argv)
+    run_market_intake(args.company_dir, args.company)
+    return 0

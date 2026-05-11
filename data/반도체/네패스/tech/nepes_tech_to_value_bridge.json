@@ -4,7 +4,7 @@
   "created_at": "2026-05-03T20:38:06",
   "tech_to_value_bridge_score": 94.0,
   "max_score": 100,
-  "grade": "VALUE_BRIDGE_READY",
+  "grade": "VALUE_CONVERSION_CONFIRMED",
   "layer_scores": {
     "patent_layer": {
       "score": 35.0,
@@ -110,5 +110,78 @@
     "판정: VALUE_BRIDGE_READY",
     "특허·기술·상업화·정량 근거가 비교적 잘 연결되어 기술 우위를 가치평가 보조 신호로 활용할 수 있다.",
     "KIPRIS 특허 지표는 기술 지속성·진입장벽의 정량 보조지표이며, 최종 투자판단은 재무·시장·이슈·거시 신호와 함께 보수적으로 해석한다."
-  ]
+  ],
+  "ip_evidence_composite_adjustment_status": "APPLIED",
+  "ip_evidence_composite_score": 51.43,
+  "ip_evidence_composite_data_coverage_rate": 1.0,
+  "ip_evidence_composite_bridge_signal": "IP_EVIDENCE_NEUTRAL",
+  "ip_evidence_composite_adjustment_points": 0.0,
+  "ip_evidence_composite_source_file": "data/반도체/네패스/tech/tech_ip_evidence_composite.json",
+  "ip_evidence_composite_components": {
+    "legal_stability": {
+      "component": "legal_stability",
+      "label_ko": "등록·존속 안정성",
+      "status": "OK",
+      "feature_status": "",
+      "source_file": "data\\반도체\\네패스\\tech\\tech_ip_legal_features.json",
+      "weight": 0.25,
+      "score_estimated": 72.94,
+      "weighted_contribution_points": 18.23,
+      "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
+      "bridge_adjustment_points": 1.0
+    },
+    "claim_defense": {
+      "component": "claim_defense",
+      "label_ko": "청구항 방어 범위",
+      "status": "OK",
+      "feature_status": "OK",
+      "source_file": "data\\반도체\\네패스\\tech\\tech_ip_claim_features.json",
+      "weight": 0.3,
+      "score_estimated": 67.37,
+      "weighted_contribution_points": 20.21,
+      "bridge_signal": "IP_CLAIM_SCOPE_POSITIVE",
+      "bridge_adjustment_points": 1.0
+    },
+    "citation_influence": {
+      "component": "citation_influence",
+      "label_ko": "인용 기반 기술 영향력",
+      "status": "OK",
+      "feature_status": "OK",
+      "source_file": "data\\반도체\\네패스\\tech\\tech_ip_citation_features.json",
+      "weight": 0.25,
+      "score_estimated": 25.0,
+      "weighted_contribution_points": 6.25,
+      "bridge_signal": "IP_CITATION_IMPACT_WEAK",
+      "bridge_adjustment_points": -1.0
+    },
+    "global_extension": {
+      "component": "global_extension",
+      "label_ko": "해외 패밀리 기반 글로벌 확장성",
+      "status": "OK",
+      "feature_status": "OK",
+      "source_file": "data\\반도체\\네패스\\tech\\tech_ip_family_features.json",
+      "weight": 0.2,
+      "score_estimated": 33.67,
+      "weighted_contribution_points": 6.73,
+      "bridge_signal": "IP_GLOBAL_EXTENSION_WEAK",
+      "bridge_adjustment_points": -1.0
+    }
+  },
+  "ip_evidence_composite_usage_rule": "Use this composite IP evidence score as the integrated IP-quality layer in Tech-to-Value Bridge. It summarizes legal stability, claim scope defense, citation influence, and global family expansion. It is not direct revenue evidence and should be combined with finance, market, and commercialization signals.",
+  "base_score_before_ip_evidence": 94.0,
+  "base_grade_before_ip_evidence": "VALUE_BRIDGE_READY",
+  "ip_evidence_adjusted_score": 94.0,
+  "ip_evidence_adjusted_grade": "VALUE_CONVERSION_CONFIRMED",
+  "ip_evidence_composite_adjustment_applied": true,
+  "ip_evidence_composite_adjusted_at": "2026-05-09T18:00:26",
+  "ip_evidence_composite_formula": "ip_evidence_adjusted_score = base_score_before_ip_evidence + ip_evidence_composite_adjustment_points",
+  "adjustments": {
+    "ip_evidence_composite": {
+      "score": 51.43,
+      "bridge_signal": "IP_EVIDENCE_NEUTRAL",
+      "bridge_adjustment_points": 0.0,
+      "source_file": "data/반도체/네패스/tech/tech_ip_evidence_composite.json",
+      "applied": true
+    }
+  }
 }

@@ -1,0 +1,386 @@
+from __future__ import annotations
+
+"""Extract Excel-template based technology evidence into per-company quantified_metrics.csv.
+
+The Tech Agent already uses the Excel templates as qualitative/evidence frames.
+This script makes that template evidence explicit and machine-readable so that
+Tech Intake, Tech Chair Summary, and the full appendix can reuse the same rows
+without manual copying.
+
+Outputs per company:
+- data/반도체/<회사>/tech/tech_excel_quantified_metrics.csv
+- data/반도체/<회사>/tech/quantified_metrics.csv
+- data/반도체/<회사>/tech/tech_excel_quantified_metrics.json
+- data/반도체/<회사>/tech/<slug>_tech_excel_quantified_metrics.md
+"""
+
+import argparse
+import csv
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+import sys
+
+# Allow direct execution from the repository root, e.g.
+#   python .\scripts\build_tech_excel_quantified_metrics.py --all
+# The project modules live under ./src, so scripts must add it explicitly.
+ROOT_DIR = Path(__file__).resolve().parents[1]
+SRC_DIR = ROOT_DIR / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from common.data_paths import (
+    KNOWN_COMPANY_DIRS,
+    company_agent_dir,
+    company_name,
+    company_slug,
+    templates_dir,
+)
+
+try:
+    import openpyxl  # type: ignore
+except Exception as exc:  # pragma: no cover
+    raise SystemExit("openpyxl이 필요합니다. pip install openpyxl 후 다시 실행하세요.") from exc
+
+
+CANONICAL_COLUMNS = [
+    "company_dir",
+    "company_name",
+    "source_workbook",
+    "source_sheet",
+    "source_row",
+    "major_category",
+    "middle_category",
+    "metric_name",
+    "evidence_text",
+    "quantitative_values",
+    "extracted_numbers_json",
+    "evidence_score",
+    "importance_grade",
+    "investor_relevance",
+    "data_origin",
+    "created_at",
+]
+
+COMPANY_ALIASES = {
+    "nepes": {"네패스", "nepes", "033640", "NEPES"},
+    "hanmi": {"한미반도체", "hanmi", "042700", "Hanmi"},
+    "hansol": {"한솔케미칼", "hansol", "014680", "Hansol"},
+    "duksan": {"덕산테코피아", "duksan", "317330", "Duksan"},
+    "ltc": {"엘티씨", "LTC", "ltc", "170920"},
+}
+
+HEADER_ALIASES = {
+    "company": {"기업", "기업명", "회사", "회사명", "company", "corp", "name"},
+    "major_category": {"대분류", "major", "category", "tech_category", "구분"},
+    "middle_category": {"중출처", "중분류", "세부항목", "항목", "middle", "sub_category", "item"},
+    "metric_name": {"정량화가능한 부분", "정량화 가능한 부분", "정량화", "지표", "metric", "quantified_metric"},
+    "evidence_text": {"대출처", "근거", "내용", "설명", "evidence", "source_text", "description", "text"},
+    "importance_grade": {"중요도", "강도", "등급", "grade", "importance"},
+}
+
+KEYWORD_SCORE_BOOSTS = {
+    "양산": 8,
+    "상용": 8,
+    "고객": 7,
+    "공급": 6,
+    "매출": 7,
+    "패키징": 5,
+    "HBM": 6,
+    "AI": 4,
+    "반도체": 4,
+    "특허": 5,
+    "등록": 4,
+    "청구항": 4,
+    "수율": 5,
+    "원가": 4,
+    "공정": 4,
+}
+
+
+def _norm(value: Any) -> str:
+    return re.sub(r"[\s_\-./()\[\]{}:]+", "", str(value or "").strip().lower())
+
+
+def _clean(value: Any, limit: int = 500) -> str:
+    text = re.sub(r"\s+", " ", str(value or "")).strip()
+    return text[:limit] + ("..." if len(text) > limit else "")
+
+
+def _is_empty(value: Any) -> bool:
+    if value is None:
+        return True
+    text = str(value).strip()
+    return not text or text.lower() in {"nan", "none", "null"}
+
+
+def _extract_numbers(text: str) -> list[dict[str, Any]]:
+    numbers: list[dict[str, Any]] = []
+    for m in re.finditer(r"(?P<num>-?\d+(?:,\d{3})*(?:\.\d+)?)(?P<unit>\s*(?:%|건|개|명|원|억원|조원|배|년|개월|회|nm|㎚|mm|㎜|μm|um|℃|달러|USD|KRW)?)", text):
+        raw = m.group("num")
+        unit = (m.group("unit") or "").strip()
+        try:
+            value = float(raw.replace(",", ""))
+        except Exception:
+            continue
+        numbers.append({"raw": raw + (unit or ""), "value": value, "unit": unit})
+    return numbers
+
+
+def _find_header(row_values: list[Any]) -> dict[str, int]:
+    mapping: dict[str, int] = {}
+    normalized = [_norm(v) for v in row_values]
+    for canonical, aliases in HEADER_ALIASES.items():
+        alias_norms = {_norm(a) for a in aliases}
+        for idx, cell in enumerate(normalized):
+            if cell and cell in alias_norms:
+                mapping[canonical] = idx
+                break
+    return mapping
+
+
+def _iter_sheet_rows(ws: Any) -> list[tuple[int, dict[str, Any]]]:
+    rows = list(ws.iter_rows(values_only=True))
+    if not rows:
+        return []
+
+    best_header_idx = 0
+    best_mapping: dict[str, int] = {}
+    for idx, values in enumerate(rows[:20]):
+        mapping = _find_header(list(values or []))
+        if len(mapping) > len(best_mapping):
+            best_header_idx = idx
+            best_mapping = mapping
+
+    # Fallback for templates that follow the expected visible order without clean headers.
+    if len(best_mapping) < 2:
+        best_mapping = {
+            "company": 0,
+            "major_category": 1,
+            "middle_category": 2,
+            "metric_name": 3,
+            "evidence_text": 4,
+            "importance_grade": 5,
+        }
+        best_header_idx = 0
+
+    parsed: list[tuple[int, dict[str, Any]]] = []
+    last_values: dict[str, Any] = {}
+    for excel_row_idx, values in enumerate(rows[best_header_idx + 1 :], start=best_header_idx + 2):
+        if values is None:
+            continue
+        row: dict[str, Any] = {}
+        for key, col_idx in best_mapping.items():
+            value = values[col_idx] if col_idx < len(values) else None
+            if _is_empty(value) and key in {"company", "major_category"}:
+                value = last_values.get(key)
+            if not _is_empty(value):
+                last_values[key] = value
+            row[key] = value
+        # Avoid empty/comment rows.
+        text_pool = " ".join(str(v or "") for v in row.values())
+        if len(text_pool.strip()) < 3:
+            continue
+        parsed.append((excel_row_idx, row))
+    return parsed
+
+
+def _matches_company(row: dict[str, Any], slug: str, sheet_title: str) -> bool:
+    aliases = {company_name(slug), slug, *COMPANY_ALIASES.get(slug, set())}
+    target_norms = {_norm(x) for x in aliases if x}
+    sheet_norm = _norm(sheet_title)
+    company_cell = _norm(row.get("company"))
+    text_pool = _norm(" ".join(str(v or "") for v in row.values()))
+
+    if sheet_norm in target_norms or any(t in sheet_norm for t in target_norms if len(t) >= 3):
+        return True
+    if company_cell and (company_cell in target_norms or any(t in company_cell for t in target_norms if len(t) >= 3)):
+        return True
+    # Some sheets are company-specific but have merged company cells.  If no company column exists, allow rows from matching sheet only.
+    return bool(company_cell and any(t in text_pool for t in target_norms if len(t) >= 3))
+
+
+def _evidence_score(text: str, numbers: list[dict[str, Any]], grade: str) -> tuple[float, str]:
+    score = 52.0
+    if numbers:
+        score += min(18.0, 4.0 * len(numbers))
+    grade_clean = str(grade or "").strip()
+    if grade_clean in {"강", "상", "high", "High"}:
+        score += 12
+    elif grade_clean in {"중", "medium", "Medium"}:
+        score += 6
+    elif grade_clean in {"약", "하", "보강", "low", "Low"}:
+        score -= 4
+    for kw, boost in KEYWORD_SCORE_BOOSTS.items():
+        if kw.lower() in text.lower():
+            score += boost
+    score = max(35.0, min(95.0, score))
+    if score >= 75:
+        imp = "강"
+    elif score >= 60:
+        imp = "중"
+    else:
+        imp = "보강"
+    return round(score, 2), imp
+
+
+def _record_from_row(slug: str, workbook: Path, sheet: str, row_idx: int, row: dict[str, Any]) -> dict[str, Any] | None:
+    metric = _clean(row.get("metric_name") or row.get("middle_category") or row.get("evidence_text"), 220)
+    evidence = _clean(row.get("evidence_text") or row.get("metric_name") or row.get("middle_category"), 700)
+    major = _clean(row.get("major_category") or "Excel-frame", 120)
+    middle = _clean(row.get("middle_category") or metric, 160)
+    if not metric and not evidence:
+        return None
+    text_pool = f"{major} {middle} {metric} {evidence}"
+    numbers = _extract_numbers(text_pool)
+    score, inferred_grade = _evidence_score(text_pool, numbers, str(row.get("importance_grade") or ""))
+    quantitative_values = ", ".join(n["raw"] for n in numbers[:8]) if numbers else "정성 근거 중심"
+    return {
+        "company_dir": slug,
+        "company_name": company_name(slug),
+        "source_workbook": str(workbook).replace("\\", "/"),
+        "source_sheet": sheet,
+        "source_row": row_idx,
+        "major_category": major,
+        "middle_category": middle,
+        "metric_name": metric,
+        "evidence_text": evidence,
+        "quantitative_values": quantitative_values,
+        "extracted_numbers_json": json.dumps(numbers, ensure_ascii=False),
+        "evidence_score": score,
+        "importance_grade": str(row.get("importance_grade") or inferred_grade).strip() or inferred_grade,
+        "investor_relevance": "개인투자자에게 점수의 근거로 설명 가능한 Excel-frame 기반 기술/사업화 근거",
+        "data_origin": "sector_template_excel",
+        "created_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    }
+
+
+def _find_template_workbooks(template_dir: Path | None = None) -> list[Path]:
+    """Find template workbooks even when zip extraction produced encoded Korean paths."""
+    dirs: list[Path] = []
+    if template_dir is not None:
+        dirs.append(template_dir)
+    try:
+        dirs.append(templates_dir(create=True))
+    except Exception:
+        pass
+    root = Path(__file__).resolve().parents[1]
+    dirs.extend(root.glob("data/**/templates"))
+
+    workbooks: list[Path] = []
+    seen: set[Path] = set()
+    for d in dirs:
+        if not d.exists() or not d.is_dir():
+            continue
+        for p in d.glob("*.xlsx"):
+            if p.name.startswith("~$"):
+                continue
+            rp = p.resolve()
+            if rp in seen:
+                continue
+            seen.add(rp)
+            workbooks.append(p)
+    return sorted(workbooks, key=lambda x: str(x))
+
+
+def extract_company_rows(slug: str, template_dir: Path | None = None) -> list[dict[str, Any]]:
+    slug = company_slug(slug)
+    tdir = template_dir or templates_dir(create=True)
+    workbooks = _find_template_workbooks(tdir)
+    records: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, str, str]] = set()
+
+    for workbook in workbooks:
+        try:
+            wb = openpyxl.load_workbook(workbook, read_only=True, data_only=True)
+        except Exception as exc:
+            print(f"[Tech Excel Metrics] workbook skip: {workbook} / {exc}")
+            continue
+        for ws in wb.worksheets:
+            for row_idx, row in _iter_sheet_rows(ws):
+                if not _matches_company(row, slug, ws.title):
+                    continue
+                rec = _record_from_row(slug, workbook, ws.title, row_idx, row)
+                if not rec:
+                    continue
+                key = (rec["major_category"], rec["middle_category"], rec["metric_name"], rec["evidence_text"][:80])
+                if key in seen:
+                    continue
+                seen.add(key)
+                records.append(rec)
+    return records
+
+
+def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=CANONICAL_COLUMNS)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({col: row.get(col, "") for col in CANONICAL_COLUMNS})
+
+
+def _write_outputs(slug: str, rows: list[dict[str, Any]]) -> dict[str, str]:
+    out_dir = company_agent_dir(slug, "tech", create=True)
+    csv_path = out_dir / "tech_excel_quantified_metrics.csv"
+    common_csv = out_dir / "quantified_metrics.csv"
+    json_path = out_dir / "tech_excel_quantified_metrics.json"
+    md_path = out_dir / f"{slug}_tech_excel_quantified_metrics.md"
+
+    _write_csv(csv_path, rows)
+    _write_csv(common_csv, rows)
+    payload = {
+        "company_dir": slug,
+        "company_name": company_name(slug),
+        "row_count": len(rows),
+        "numeric_row_count": sum(1 for r in rows if r.get("quantitative_values") and r.get("quantitative_values") != "정성 근거 중심"),
+        "rows": rows,
+        "created_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    }
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    lines = [
+        f"# {company_name(slug)} Excel-frame 정량 근거 추출",
+        "",
+        f"- row_count: {payload['row_count']}",
+        f"- numeric_row_count: {payload['numeric_row_count']}",
+        "",
+        "| 대분류 | 항목 | 지표 | 값/숫자 | 근거 | 점수 |",
+        "|---|---|---|---:|---|---:|",
+    ]
+    for row in rows[:40]:
+        lines.append(
+            f"| {row.get('major_category','')} | {row.get('middle_category','')} | {row.get('metric_name','')} | {row.get('quantitative_values','')} | {row.get('evidence_text','')} | {row.get('evidence_score','')} |"
+        )
+    md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return {"csv": str(csv_path), "common_csv": str(common_csv), "json": str(json_path), "md": str(md_path)}
+
+
+def run(company_dirs: list[str] | None = None, field: str = "반도체") -> dict[str, Any]:
+    targets = [company_slug(x) for x in (company_dirs or KNOWN_COMPANY_DIRS)]
+    results: dict[str, Any] = {}
+    tdir = templates_dir(field=field, create=True)
+    for slug in targets:
+        rows = extract_company_rows(slug, tdir)
+        files = _write_outputs(slug, rows)
+        results[slug] = {"company_name": company_name(slug), "row_count": len(rows), "files": files}
+        print(f"[Tech Excel Metrics] {company_name(slug)} / {slug}: {len(rows)} rows")
+    return results
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build Tech Excel-frame quantified metrics for one or more companies.")
+    parser.add_argument("--field", default="반도체")
+    parser.add_argument("--company-dir", action="append", default=[])
+    parser.add_argument("--all", action="store_true", help="Build all five semiconductor companies.")
+    args = parser.parse_args(argv)
+    targets = KNOWN_COMPANY_DIRS if args.all or not args.company_dir else args.company_dir
+    result = run(list(targets), field=args.field)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

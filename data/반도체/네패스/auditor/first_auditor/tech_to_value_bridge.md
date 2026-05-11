@@ -8,12 +8,12 @@
 
 | Component | Score |
 |---|---:|
-| technology_strength_score | 100 |
+| technology_strength_score | 81.0 |
 | commercialization_evidence_score | 90 |
 | financial_conversion_score | 44.6 |
 | valuation_alignment_score | 90.0 |
 | credit_support_score | 55.0 |
-| evidence_quality_score | 92.79 |
+| evidence_quality_score | 78.61 |
 
 ## Auditor Usage Rule
 

@@ -220,7 +220,7 @@ class TechMetricCalculator:
         results.append(self._ratio(
             items=items,
             numerator_metric="연구개발비",
-            denominator_metric="매출",
+            denominator_metric=["당기 매출", "당기 매출액", "매출액"],
             category="회사의 기술 투자 수준 - R&D 강도",
             metric="매출 대비 R&D 비율",
             unit="%",
@@ -262,8 +262,7 @@ class TechMetricCalculator:
             inverted=True,   # 감소가 긍정적인 지표
         ))
 
-        # None 결과 제거
-        return [r for r in results if r is not None]
+        return results
 
     # ------------------------------------------------------------------
     # 비율/증감 계산 내부 헬퍼
@@ -308,12 +307,18 @@ class TechMetricCalculator:
             return None
 
         # 4. 값 찾기
-        for item in src:
-            val = to_float(item.value)
-            if val is not None:
-                return val, [item]
+        # 단위 있는 것 우선, 없으면 값이 큰 것 우선
+        candidates = [item for item in src if item.unit]
+        if not candidates:
+            candidates = src
 
-        return None, src
+        candidates = [item for item in candidates if to_float(item.value) is not None]
+        if not candidates:
+            return None, src
+
+        # 단위 있으면 그 중 첫 번째, 없으면 가장 큰 값
+        best = max(candidates, key=lambda i: to_float(i.value) or 0)
+        return to_float(best.value), [best]
 
     def _ratio(
         self,
@@ -325,7 +330,7 @@ class TechMetricCalculator:
         unit: str,
         formula: str,
         scale: float = 100,
-    ) -> Optional[QuantifiedMetric]:
+    ) -> QuantifiedMetric:
         """분자 / 분모 × scale 계산"""
 
         numerator, n_src = self._get_value(items, numerator_metric)
@@ -364,7 +369,7 @@ class TechMetricCalculator:
         unit: str,
         formula: str,
         inverted: bool = False,
-    ) -> Optional[QuantifiedMetric]:
+    ) -> QuantifiedMetric:
 
         current, c_src = self._get_value(items, current_metric)
         prior, p_src = self._get_value(items, prior_metric)

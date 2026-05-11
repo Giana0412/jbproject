@@ -38,25 +38,43 @@ TECH_ROW_SCHEMA_PATH = ASSETS_DIR / "tech_row_schema.json"
 # =========================================================
 # API / ENV
 # =========================================================
-NVIDIA_PARALLEL_API_KEY = _env_first(
-    "TECH_NVIDIA_API_KEY",
-    "NVIDIA_PARALLEL_API_KEY",
-    "OPENAI_API_KEY",
-)
+PARALLEL_LLM_PROVIDER = _env_first("TECH_LLM_PROVIDER", "PARALLEL_LLM_PROVIDER", default="openai_compatible").lower()
 
-NVIDIA_PARALLEL_BASE_URL = _env_first(
-    "TECH_NVIDIA_BASE_URL",
-    "NVIDIA_PARALLEL_BASE_URL",
-    "OPENAI_BASE_URL",
-    default="https://integrate.api.nvidia.com/v1",
-)
-
-NVIDIA_PARALLEL_MODEL = _env_first(
-    "TECH_NVIDIA_MODEL",
-    "NVIDIA_PARALLEL_MODEL",
-    "OPENAI_MODEL",
-    default="qwen/qwen3.5-122b-a10b",
-)
+if PARALLEL_LLM_PROVIDER in {"gemini", "google", "google_gemini", "google-gemini"}:
+    NVIDIA_PARALLEL_API_KEY = _env_first(
+        "TECH_GEMINI_API_KEY",
+        "GEMINI_PARALLEL_API_KEY",
+        "GEMINI_API_KEY",
+    )
+    NVIDIA_PARALLEL_BASE_URL = _env_first(
+        "TECH_GEMINI_BASE_URL",
+        "GEMINI_BASE_URL",
+        default="https://generativelanguage.googleapis.com/v1beta",
+    )
+    NVIDIA_PARALLEL_MODEL = _env_first(
+        "TECH_GEMINI_MODEL",
+        "GEMINI_PARALLEL_MODEL",
+        "GEMINI_MODEL",
+        default="gemini-2.5-flash-lite",
+    )
+else:
+    NVIDIA_PARALLEL_API_KEY = _env_first(
+        "TECH_NVIDIA_API_KEY",
+        "NVIDIA_PARALLEL_API_KEY",
+        "OPENAI_API_KEY",
+    )
+    NVIDIA_PARALLEL_BASE_URL = _env_first(
+        "TECH_NVIDIA_BASE_URL",
+        "NVIDIA_PARALLEL_BASE_URL",
+        "OPENAI_BASE_URL",
+        default="https://integrate.api.nvidia.com/v1",
+    )
+    NVIDIA_PARALLEL_MODEL = _env_first(
+        "TECH_NVIDIA_MODEL",
+        "NVIDIA_PARALLEL_MODEL",
+        "OPENAI_MODEL",
+        default="qwen/qwen3.5-122b-a10b",
+    )
 
 OPENAI_API_KEY = NVIDIA_PARALLEL_API_KEY
 OPENAI_BASE_URL = NVIDIA_PARALLEL_BASE_URL
