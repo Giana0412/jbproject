@@ -354,6 +354,60 @@ def _opinion_from_metrics(latest_fin: dict[str, Any], latest_stock: dict[str, An
     return "보유", 0.55, positives + negatives
 
 
+_SUMMARY_OPINION_RE = re.compile(
+    r"(?:투자\s*)?의견\s*(?:은|는|:)?\s*(?:매수|매도|보유|중립|buy|sell|hold)"
+    r"|(?:매수|매도|보유|중립|buy|sell|hold)\s*(?:의견|추천|판단|전략|결론|스탠스|접근|관점)",
+    re.IGNORECASE,
+)
+_SUMMARY_REASON_RE = re.compile(r"^(?:그\s*)?(?:근거|이유|배경|이는|이것은|따라서|다만)|(?:근거|이유|때문)")
+
+
+def _summary_sentences(text: str) -> list[str]:
+    sentences = [part.strip() for part in re.findall(r"[^.!?]+[.!?]?", text) if part.strip()]
+    return sentences or ([text.strip()] if text.strip() else [])
+
+
+def _opinion_reason_text(signal_reasons: list[str]) -> str:
+    reasons: list[str] = []
+    for reason in signal_reasons:
+        clean = _clean_text(reason, 80)
+        if clean and clean not in reasons:
+            reasons.append(clean)
+    if reasons:
+        return ", ".join(reasons[:4])
+    return "확인 가능한 재무·주가 지표만으로 강한 방향성이 제한적이라는 점"
+
+
+def _aligned_opinion_summary_sentence(opinion: str, signal_reasons: list[str]) -> str:
+    return f"투자의견은 {opinion}입니다. 근거는 {_opinion_reason_text(signal_reasons)}입니다."
+
+
+def _align_summary_to_opinion(summary: str, opinion: str, signal_reasons: list[str]) -> str:
+    """LLM summary 안의 투자의견 문장과 그 근거를 top-level opinion에 맞춘다."""
+    summary = _clean_text(summary, 700)
+    aligned_sentence = _aligned_opinion_summary_sentence(opinion, signal_reasons)
+    if not summary:
+        return aligned_sentence
+
+    output: list[str] = []
+    replaced = False
+    skip_next_reason = False
+    for sentence in _summary_sentences(summary):
+        if _SUMMARY_OPINION_RE.search(sentence):
+            if not replaced:
+                output.append(aligned_sentence)
+                replaced = True
+            skip_next_reason = True
+            continue
+        if skip_next_reason and _SUMMARY_REASON_RE.search(sentence):
+            skip_next_reason = False
+            continue
+        skip_next_reason = False
+        output.append(sentence)
+
+    return _clean_text(" ".join(output), 350)
+
+
 def build_auditor_safe_finance_packet(
     *,
     company_dir: str,
@@ -524,18 +578,11 @@ def build_auditor_safe_finance_packet(
         key_risks.append(f"연간 MDD {_fmt_metric_value(latest_stock.get('annual_mdd_%'), '%')}로 주가 낙폭 리스크를 확인해야 합니다.")
     key_risks = list(dict.fromkeys([k for k in key_risks if k]))[:8]
 
-    llm_summary = _clean_text(llm_data.get("summary"), 350)
-    metric_line_parts = []
-    for metric in ["sales_growth_%", "operating_margin_%", "ROE_%", "fcf", "debt_ratio_%", "annual_return_%", "annual_mdd_%"]:
-        ev = evidence_by_metric.get(metric)
-        if ev:
-            metric_line_parts.append(f"{METRIC_LABELS.get(metric, metric)} {ev.get('period')} 기준 {_fmt_metric_value(ev.get('value'), ev.get('unit'))}")
-    summary = (
-        f"{company_name} 재무 분석은 재무 Agent 필수 지표 체계에 따라 성장성, 수익성, 현금흐름, 레버리지, 주가 변동성을 함께 점검했습니다. "
-        + "; ".join(metric_line_parts)
-    ).strip()
+    llm_summary = _clean_text(llm_data.get("summary"), 700)
     if llm_summary and "LLM 분석 실패" not in llm_summary and "validation errors" not in llm_summary:
-        summary += f" 해석 요약: {llm_summary}"
+        summary = _align_summary_to_opinion(llm_summary, opinion, signal_reasons)
+    else:
+        summary = _aligned_opinion_summary_sentence(opinion, signal_reasons)
 
     source_contexts = [
         f"financial_csv={finance_source}",

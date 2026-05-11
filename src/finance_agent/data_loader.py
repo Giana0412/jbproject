@@ -108,14 +108,14 @@ def load_stock_data(path: str) -> Dict[str, Any]:
 
     # 최근 n개월 원 데이터
     latest_date = df_clean["Date"].max()
-    month_ago = latest_date - timedelta(days=90)
+    month_ago = latest_date - timedelta(days=30)
     recent_df = df_clean[df_clean["Date"] >= month_ago].copy()
     recent_df["Date"] = recent_df["Date"].dt.strftime("%Y-%m-%d")
-    recent_3m = recent_df.to_dict(orient="records")
+    recent_1m = recent_df.to_dict(orient="records")
 
     return {
         "meta": meta,
-        "recent_3m": recent_3m,
+        "recent_1m": recent_1m  ,
         "yearly_summary": yearly_summary,
         "annual_metrics": annual_metrics,
     }

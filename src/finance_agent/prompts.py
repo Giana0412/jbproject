@@ -16,8 +16,8 @@ def build_prompt(company_name: str, finance_result: List[Dict[str, Any]], stock_
   [재무 데이터: 2023~2025]
   {json.dumps(finance_result, ensure_ascii=False, indent=2)}
 
-  [주가 데이터: 최근 3개월 일별 원 데이터]
-  {json.dumps(stock_result.get("recent_3m", []), ensure_ascii=False, indent=2)}
+  [주가 데이터: 최근 1개월 일별 원 데이터]
+  {json.dumps(stock_result.get("recent_1m", []), ensure_ascii=False, indent=2)}
 
   [주가 데이터: 연도별 요약 통계 (2023~)]
   {json.dumps(stock_result.get("yearly_summary", []), ensure_ascii=False, indent=2)}
@@ -31,12 +31,18 @@ def build_prompt(company_name: str, finance_result: List[Dict[str, Any]], stock_
   [작성 규칙]
   1. 최종 출력은 json만 출력한다.
   2. warning_info.warning이 true이면 warning_note에 주의문을 반드시 반영한다.
-  3. evidence에는 찬성/반대 근거를 모두 포함한다.
-  4. 데이터에 없는 사실은 추정하지 말고, 불확실하면 그 점을 명시한다.
-  5. evidence의 rationale에는 근거에 대한 의견 문장을 작성한다.
-  6. evidence의 value에는 rationale에 언급된 핵심 수치만 숫자로 변환해 넣는다.
-  7. value에는 단위나 문자열을 넣지 않는다.
-  8. rationale에 명확한 수치가 없으면 value는 null로 둔다.
+  3. 데이터에 없는 사실은 추정하지 말고, 불확실하면 그 점을 명시한다.
+  4. evidence의 rationale에는 근거에 대한 의견 문장을 작성한다.
+  5. evidence의 value에는 rationale에 언급된 핵심 수치만 숫자로 변환해 넣는다.
+  6. value에는 단위나 문자열을 넣지 않는다.
+  7. rationale에 명확한 수치가 없으면 value는 null로 둔다.
+  8. summary는 기관 리포트 스타일의 중립적 문체로 작성한다.
+  9. summary는 4문장 이하로 제한한다.
+  10. 문장이 너무 길어지면 두 문장으로 나누지 말고 간결하게 유지한다.
+  11. "흑자전환 직행", "선반영", "확실", "반드시", "급등", "폭발", "강력 추천", "매수 추천" 등 단정적이거나 과장된 표현은 사용하지 않는다.
+  12. 인과관계 추론을 최소화하고, 반드시 제공된 데이터에서 직접 확인 가능한 관계만 언급한다.
+  13. 결론이 약하거나 데이터가 명확하지 않을 때는 "현재 데이터로는 ... 보인다", "추가 확인이 필요하다", "확정하기 어렵다" 등 보수적 표현을 사용한다.
+  14. 투자 유튜버식 문체, 감탄사, 구어체, 흥미 유도형 표현을 사용하지 않는다.
 
   [필수 분석 지표 및 컬럼 매핑]
   아래 지표는 반드시 evidence에 포함한다.
