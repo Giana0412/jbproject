@@ -311,6 +311,97 @@ def load_components() -> dict[str, Any]:
 COMP = load_components()
 
 
+def configure_korean_matplotlib_font(plt: Any) -> dict[str, Any]:
+    """Configure a Korean-capable font for matplotlib PNG outputs.
+
+    This prevents glyph-missing warnings and broken Korean labels in UMAP/PCA
+    peer-map images. The function is intentionally local to peer_map.py so that
+    other agents are not affected.
+    """
+    info: dict[str, Any] = {"configured": False, "font_name": "", "font_path": "", "reason": ""}
+    try:
+        import os
+        import platform
+        from matplotlib import font_manager, rcParams
+
+        env_candidates = [
+            os.environ.get("TECH_KOREAN_FONT_PATH", ""),
+            os.environ.get("KOREAN_FONT_PATH", ""),
+        ]
+        system = platform.system().lower()
+        path_candidates: list[str] = []
+        path_candidates.extend([x for x in env_candidates if x])
+
+        if "windows" in system:
+            path_candidates.extend([
+                r"C:\Windows\Fonts\malgun.ttf",
+                r"C:\Windows\Fonts\malgunbd.ttf",
+                r"C:\Windows\Fonts\NanumGothic.ttf",
+                r"C:\Windows\Fonts\NanumGothicBold.ttf",
+            ])
+        elif "darwin" in system:
+            path_candidates.extend([
+                "/System/Library/Fonts/AppleGothic.ttf",
+                "/Library/Fonts/AppleGothic.ttf",
+                "/Library/Fonts/NanumGothic.ttf",
+            ])
+        else:
+            path_candidates.extend([
+                "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+                "/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf",
+                "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            ])
+
+        selected_path = ""
+        for candidate in path_candidates:
+            if candidate and Path(candidate).exists():
+                selected_path = candidate
+                break
+
+        # Fallback: scan installed fonts for common Korean-capable families.
+        selected_name = ""
+        if selected_path:
+            font_manager.fontManager.addfont(selected_path)
+            selected_name = font_manager.FontProperties(fname=selected_path).get_name()
+        else:
+            preferred_names = [
+                "Malgun Gothic",
+                "맑은 고딕",
+                "NanumGothic",
+                "Nanum Gothic",
+                "Noto Sans CJK KR",
+                "Noto Sans KR",
+                "AppleGothic",
+            ]
+            installed = {f.name: f.fname for f in font_manager.fontManager.ttflist}
+            for name in preferred_names:
+                if name in installed:
+                    selected_name = name
+                    selected_path = installed[name]
+                    break
+
+        if selected_name:
+            rcParams["font.family"] = [selected_name, "DejaVu Sans"]
+            rcParams["axes.unicode_minus"] = False
+            try:
+                plt.rcParams["font.family"] = [selected_name, "DejaVu Sans"]
+                plt.rcParams["axes.unicode_minus"] = False
+            except Exception:
+                pass
+            info.update({"configured": True, "font_name": selected_name, "font_path": selected_path})
+            return info
+
+        rcParams["axes.unicode_minus"] = False
+        info["reason"] = "Korean-capable font not found. Set TECH_KOREAN_FONT_PATH to a .ttf/.ttc font file."
+        return info
+    except Exception as exc:
+        info["reason"] = f"font configuration failed: {exc}"
+        return info
+
+
+
 def tokenize_simple(text: str) -> list[str]:
     text = text.lower()
     tokens = re.findall(r"[a-zA-Z0-9가-힣][a-zA-Z0-9가-힣\-\+/\.]{1,}", text)
@@ -466,6 +557,7 @@ def save_plot(points: list[dict[str, Any]], path: Path, use_umap_label: bool) ->
     if not COMP.get("matplotlib_available"):
         return False
     plt = COMP["plt"]
+    font_info = configure_korean_matplotlib_font(plt)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(12, 8))
     cluster_ids = sorted({str(p.get("cluster_id")) for p in points})

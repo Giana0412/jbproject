@@ -1,11 +1,20 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 from common.output_paths import agent_output_path
 
 from .graph import build_chair_graph
+
+
+def _chair_env_bool(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
+
 
 
 def _save_report(company_dir: str, report: str) -> Path:
@@ -18,10 +27,17 @@ def _save_report(company_dir: str, report: str) -> Path:
     return output_path
 
 
-def run_chair(company_dir: str, company: str) -> int:
+def run_chair(company_dir: str, company: str, *, run_intake: bool | None = None) -> int:
+    # Chair cycle default: Data Intake -> Agents -> Auditor -> Report
+    if run_intake is None:
+        run_intake = _chair_env_bool("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", True)
+    if _chair_env_bool("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", False):
+        run_intake = False
+
     """Chair 그래프를 실행합니다."""
     print(f"{'='*60}")
     print(f" Chair Agent 실행: {company} ({company_dir})")
+    print(f" Data Intake 선행 실행: {'ON' if run_intake else 'OFF'}")
     print(f"{'='*60}")
 
     graph = build_chair_graph()
@@ -29,6 +45,7 @@ def run_chair(company_dir: str, company: str) -> int:
     initial_state = {
         "company_dir": company_dir,
         "company": company,
+        "run_data_intake": run_intake,
         "opinions": [],
     }
 
@@ -61,5 +78,16 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
         help="회사명 (예: 한미반도체)",
     )
+    parser.add_argument(
+        "--run-intake",
+        action="store_true",
+        help="Chair 전에 Data Intake를 먼저 실행합니다. 시간이 오래 걸릴 수 있습니다.",
+    )
+    parser.add_argument(
+        "--no-intake",
+        action="store_true",
+        help="이번 Chair 실행에서만 Data Intake 선행 실행을 끕니다.",
+    )
     args = parser.parse_args(argv)
-    return run_chair(args.company_dir, args.company)
+    run_intake = False if getattr(args, "no_intake", False) else (True if args.run_intake else None)
+    return run_chair(args.company_dir, args.company, run_intake=run_intake)

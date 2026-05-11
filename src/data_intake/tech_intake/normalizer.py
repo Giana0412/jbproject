@@ -232,14 +232,6 @@ class TechDataNormalizer:
 
         return None
 
-    def normalize_unit(self, unit: Optional[str]) -> Optional[str]:
-        """단위 표기 통일"""
-
-        if unit is None:
-            return None
-
-        return _UNIT_MAP.get(unit.strip(), unit.strip())
-
     # ------------------------------------------------------------------
     # 금액 단위 통일
     # ------------------------------------------------------------------

@@ -5,16 +5,24 @@ from datetime import datetime
 from typing import List, Optional
 
 from .dart_client import DartClient
+from .patent_client import PatentClient
+from .web_client import WebClient
 from .schemas import RawTechData, SourceInfo
+from .config import KIPRIS_API_KEY
 
 logger = logging.getLogger(__name__)
 
 
 class TechDataCollector:
-    """DART 기반 사업보고서 수집기"""
+    """DART 기반 사업보고서 / 특허 / 홈페이지 수집기"""
 
     def __init__(self):
         self.dart = DartClient()
+        self.web = WebClient()
+        self.patent = PatentClient() if KIPRIS_API_KEY else None
+
+        if not self.patent:
+            logger.warning("KIPRIS_API_KEY 없음 — 특허 수집 비활성화")
 
     def collect(
         self,
@@ -23,9 +31,10 @@ class TechDataCollector:
         bgn_de: str = "20200101",
         end_de: Optional[str] = None,
         latest_only: bool = True,
+        homepage_url: Optional[str] = None,
     ) -> List[RawTechData]:
         """
-        기업 사업보고서 XML 수집
+        기업 사업보고서 XML / 특허 / 홈페이지 수집
 
         Parameters
         ----------
@@ -39,6 +48,8 @@ class TechDataCollector:
             조회 종료일 (YYYYMMDD), None이면 오늘까지
         latest_only : bool
             True면 최신 1개만, False면 전체
+        homepage_url : str, optional
+            기업 홈페이지 URL — 없으면 웹 수집 스킵
 
         Returns
         -------
@@ -116,5 +127,126 @@ class TechDataCollector:
                 )
             )
 
-        logger.info("수집 완료: %d건 — company=%s", len(results), company_label)
+        logger.info("DART 수집 완료: %d건 — company=%s", len(results), company_label)
+
+        # 4. 특허 수집
+        if self.patent:
+            results.extend(self._collect_patents(company_label=company_label))
+
+        # 5. 홈페이지 수집
+        if homepage_url:
+            results.extend(self._collect_web(company_label=company_label, homepage_url=homepage_url))
+
+        logger.info("전체 수집 완료: %d건 — company=%s", len(results), company_label)
+        return results
+
+    # ------------------------------------------------------------------
+    # 특허 수집
+    # ------------------------------------------------------------------
+
+    def _collect_patents(self, company_label: str) -> List[RawTechData]:
+        """KIPRIS에서 등록 특허 초록+청구항 수집"""
+
+        results: List[RawTechData] = []
+
+        try:
+            patents = self.patent.collect_patent_texts(applicant=company_label)
+        except Exception as e:
+            logger.error("특허 수집 실패 — company=%s | %s", company_label, e)
+            return results
+
+        for patent in patents:
+            text_parts = []
+
+            if patent.get("abstract"):
+                text_parts.append(f"[초록] {patent['abstract']}")
+
+            for i, claim in enumerate(patent.get("claims", []), start=1):
+                text_parts.append(f"[청구항{i}] {claim}")
+
+            if not text_parts:
+                continue
+
+            results.append(
+                RawTechData(
+                    company=company_label,
+                    source=SourceInfo(
+                        major_source="특허",
+                        middle_source=patent.get("title", ""),
+                        source_url=None,
+                    ),
+                    raw_text="\n".join(text_parts),
+                    collected_at=datetime.now(),
+                    metadata={
+                        "application_number": patent.get("application_number"),
+                        "registration_number": patent.get("registration_number"),
+                        "registration_date": patent.get("registration_date"),
+                        "ipc_codes": patent.get("ipc_codes", []),
+                    },
+                )
+            )
+
+        logger.info("특허 수집 완료: %d건 — company=%s", len(results), company_label)
+        return results
+
+    # ------------------------------------------------------------------
+    # 홈페이지 수집
+    # ------------------------------------------------------------------
+
+    def _collect_web(self, company_label: str, homepage_url: str) -> List[RawTechData]:
+        """홈페이지 및 하위 IR/제품 페이지 수집"""
+
+        results: List[RawTechData] = []
+
+        # 메인 페이지
+        try:
+            main_text = self.web.fetch_text(homepage_url)
+            results.append(
+                RawTechData(
+                    company=company_label,
+                    source=SourceInfo(
+                        major_source="홈페이지",
+                        middle_source="메인",
+                        source_url=homepage_url,
+                    ),
+                    raw_text=main_text,
+                    collected_at=datetime.now(),
+                    metadata={"url": homepage_url},
+                )
+            )
+        except Exception as e:
+            logger.error("홈페이지 메인 수집 실패 — %s | %s", homepage_url, e)
+            return results
+
+        # 하위 후보 페이지 (IR, 제품, 기술 등)
+        try:
+            candidate_urls = self.web.discover_candidate_pages(homepage_url)
+        except Exception as e:
+            logger.warning("후보 페이지 탐색 실패 — %s | %s", homepage_url, e)
+            return results
+
+        if not candidate_urls:
+            return results
+
+        fetched = self.web.fetch_multiple(candidate_urls[:10])
+
+        for item in fetched:
+            if not item.get("text"):
+                continue
+
+            results.append(
+                RawTechData(
+                    company=company_label,
+                    source=SourceInfo(
+                        major_source="홈페이지",
+                        middle_source="서브페이지",
+                        source_url=item["url"],
+                    ),
+                    raw_text=item["text"],
+                    collected_at=datetime.now(),
+                    metadata={"url": item["url"]},
+                )
+            )
+
+        logger.info("홈페이지 수집 완료: %d건 — company=%s", len(results), company_label)
         return results

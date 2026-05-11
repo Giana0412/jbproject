@@ -5,11 +5,11 @@
 
 | 기업 | Cluster | Base Bridge | Peer Percentile | 보정점 | Peer-adjusted Bridge | 판정 | 해석 |
 |---|---|---:|---:|---:|---:|---|---|
-| 한솔케미칼 | 반도체 후공정/패키징 cluster | 89.59 | 80.62 | +4.90 | 84.00 | COMMERCIALIZATION_WATCH | peer 상위권 |
-| 엘티씨 | 반도체 후공정/패키징 cluster | 89.39 | 76.22 | +4.20 | 84.00 | COMMERCIALIZATION_WATCH | peer 중상위권 |
-| 네패스 | 반도체 후공정/패키징 cluster | 77.00 | 72.05 | +3.53 | 80.53 | COMMERCIALIZATION_WATCH | peer 중상위권 |
-| 한미반도체 | 반도체 후공정/패키징 cluster | 77.52 | 70.79 | +3.33 | 80.85 | COMMERCIALIZATION_WATCH | peer 중상위권 |
-| 덕산테코피아 | 반도체 후공정/패키징 cluster | 49.23 | 59.29 | +1.49 | 50.72 | TECH_EVIDENCE_WEAK | peer 중위권 |
+| 한솔케미칼 | 반도체 후공정/패키징 cluster | 73.00 | 80.58 | +4.89 | 77.89 | COMMERCIALIZATION_WATCH | peer 상위권 |
+| 엘티씨 | 반도체 후공정/패키징 cluster | 64.00 | 76.17 | +4.19 | 68.19 | TECH_FINANCE_GAP | peer 중상위권 |
+| 네패스 | 반도체 후공정/패키징 cluster | 77.00 | 72.08 | +3.53 | 80.53 | COMMERCIALIZATION_WATCH | peer 중상위권 |
+| 한미반도체 | 반도체 후공정/패키징 cluster | 84.00 | 70.81 | +3.33 | 87.33 | VALUE_CONVERSION_CONFIRMED | peer 중상위권 |
+| 덕산테코피아 | 반도체 후공정/패키징 cluster | 80.00 | 59.23 | +1.48 | 81.48 | COMMERCIALIZATION_WATCH | peer 중위권 |
 
 ## 보정 방식
 

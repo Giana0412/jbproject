@@ -3,6 +3,8 @@
 import os
 import time
 import random
+import re
+from datetime import datetime
 from io import StringIO
 
 import requests
@@ -245,49 +247,144 @@ def fetch_fred(series_id, label, start, end):
 # OECD CLI
 # ============================================================
 
-def fetch_oecd_cli(country_code, label, start, end):
+FRED_CLI_FALLBACK_SERIES = {
+    # OECD/FRED: Leading Indicators OECD: CLI, Amplitude adjusted
+    "KOR": "LOLITOAAKRM659S",
+    "USA": "LOLITOAAUSM659S",
+}
+
+
+def _to_oecd_month_period(value):
+    """Return YYYY-MM for OECD SDMX startPeriod/endPeriod.
+
+    The previous code sliced strings like 20210501[:7] -> 2021050,
+    which caused OECD 422 errors. This helper accepts YYYYMM, YYYYMMDD,
+    YYYY-MM, YYYY-MM-DD, datetime-like values and normalizes them to YYYY-MM.
     """
-    OECD 경기선행지수 CLI 수집
-    """
-    start_m = start[:7]
-    end_m = end[:7]
+    if value is None:
+        return ""
+    raw = str(value).strip()
+    if not raw:
+        return ""
 
-    query = f"{country_code}.M.LI...AA...H"
+    digits = re.sub(r"\D", "", raw)
+    if len(digits) >= 6:
+        return f"{digits[:4]}-{digits[4:6]}"
 
-    url = (
-        "https://sdmx.oecd.org/public/rest/data/"
-        f"OECD.SDD.STES,DSD_STES@DF_CLI/{query}"
-        f"?startPeriod={start_m}"
-        f"&endPeriod={end_m}"
-        f"&dimensionAtObservation=AllDimensions"
-        f"&format=csvfilewithlabels"
-    )
+    parsed = pd.to_datetime(raw, errors="coerce")
+    if pd.notna(parsed):
+        return parsed.strftime("%Y-%m")
 
-    try:
-        response = session.get(url, timeout=40)
-        response.raise_for_status()
+    # Fallback: current month. Should rarely be used, but avoids malformed URLs.
+    return datetime.today().strftime("%Y-%m")
 
-        df = pd.read_csv(StringIO(response.text))
 
-        date_col = "TIME_PERIOD" if "TIME_PERIOD" in df.columns else "TIME_PERIOD:Time period"
-        value_col = "OBS_VALUE" if "OBS_VALUE" in df.columns else "OBS_VALUE:Observation value"
-
-        df = df[[date_col, value_col]].copy()
-        df.columns = ["date", label]
-
-        df["date"] = pd.to_datetime(df["date"] + "-01", errors="coerce")
-        df[label] = pd.to_numeric(df[label], errors="coerce")
-
-        df = df.dropna(subset=["date"])
-        df = df.groupby("date", as_index=False)[label].mean()
-        df = df.sort_values("date").reset_index(drop=True)
-
-        print(f"  ✅ [{label}] {len(df)}행 수집")
-        return df
-
-    except Exception as e:
-        print(f"❌ [{label}] OECD 오류: {e}")
+def _parse_oecd_cli_csv(text, label):
+    if not text or not text.strip():
         return pd.DataFrame()
+
+    df = pd.read_csv(StringIO(text))
+    if df.empty:
+        return pd.DataFrame()
+
+    date_candidates = [
+        "TIME_PERIOD",
+        "TIME_PERIOD:Time period",
+        "Time period",
+        "TIME",
+    ]
+    value_candidates = [
+        "OBS_VALUE",
+        "OBS_VALUE:Observation value",
+        "Observation value",
+        "Value",
+    ]
+
+    date_col = next((c for c in date_candidates if c in df.columns), None)
+    value_col = next((c for c in value_candidates if c in df.columns), None)
+
+    if date_col is None or value_col is None:
+        # Some OECD CSV variants have colon-suffixed labels; detect by contains.
+        date_col = next((c for c in df.columns if "TIME_PERIOD" in c or "Time period" in c), None)
+        value_col = next((c for c in df.columns if "OBS_VALUE" in c or "Observation value" in c), None)
+
+    if date_col is None or value_col is None:
+        return pd.DataFrame()
+
+    out = df[[date_col, value_col]].copy()
+    out.columns = ["date", label]
+    out["date"] = pd.to_datetime(out["date"].astype(str).str[:7] + "-01", errors="coerce")
+    out[label] = pd.to_numeric(out[label], errors="coerce")
+    out = out.dropna(subset=["date"])
+    out = out.groupby("date", as_index=False)[label].mean()
+    return out.sort_values("date").reset_index(drop=True)
+
+
+def _fetch_fred_cli_fallback(country_code, label, start_m, end_m):
+    series_id = FRED_CLI_FALLBACK_SERIES.get(str(country_code).upper())
+    if not series_id:
+        print(f"  ⚠️ [{label}] OECD 실패 후 FRED fallback 없음 → skip")
+        return pd.DataFrame()
+
+    start_date = f"{start_m}-01"
+    end_date = f"{end_m}-01"
+    try:
+        raw = fred.get_series(
+            series_id,
+            observation_start=start_date,
+            observation_end=end_date,
+        ).dropna()
+        df = to_monthly_df(raw, label)
+        if not df.empty:
+            print(f"  ✅ [{label}] FRED fallback {series_id} 사용")
+        return df
+    except Exception as e:
+        print(f"  ⚠️ [{label}] FRED fallback 오류: {e}")
+        return pd.DataFrame()
+
+
+def fetch_oecd_cli(country_code, label, start, end):
+    """OECD 경기선행지수 CLI 수집.
+
+    Primary: OECD SDMX REST CSV.
+    Fallback: FRED OECD CLI series for KOR/USA.
+    """
+    country_code = str(country_code).upper().strip()
+    start_m = _to_oecd_month_period(start)
+    end_m = _to_oecd_month_period(end)
+
+    query_variants = [
+        f"{country_code}.M.LI...AA...H",
+        f"{country_code}.M.LI...AA...",
+    ]
+
+    for query in query_variants:
+        url = (
+            "https://sdmx.oecd.org/public/rest/data/"
+            f"OECD.SDD.STES,DSD_STES@DF_CLI/{query}"
+            f"?startPeriod={start_m}"
+            f"&endPeriod={end_m}"
+            f"&dimensionAtObservation=AllDimensions"
+            f"&format=csvfilewithlabels"
+        )
+
+        try:
+            response = session.get(url, timeout=40)
+            if response.status_code == 422:
+                print(f"  ⚠️ [{label}] OECD 422: query={query}, start={start_m}, end={end_m}")
+                continue
+            response.raise_for_status()
+
+            df = _parse_oecd_cli_csv(response.text, label)
+            if not df.empty:
+                print(f"  ✅ [{label}] OECD {len(df)}행 수집")
+                return df
+            print(f"  ⚠️ [{label}] OECD 응답 파싱 실패: query={query}")
+
+        except Exception as e:
+            print(f"  ⚠️ [{label}] OECD 오류: {e}")
+
+    return _fetch_fred_cli_fallback(country_code, label, start_m, end_m)
 
 
 # ============================================================

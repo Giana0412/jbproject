@@ -1,0 +1,55 @@
+{
+  "company_slug": "hanmi",
+  "company_name": "한미반도체",
+  "field": "반도체",
+  "source_csv": "data\\반도체\\한미반도체\\tech\\hanmi_kipris_bibliographic_normalized.csv",
+  "enriched_csv": "data\\반도체\\한미반도체\\tech\\hanmi_kipris_tech_ml_enriched.csv",
+  "generated_at": "2026-05-11T21:20:41",
+  "core_counts": {
+    "total_patents": 500,
+    "registered_patents_estimated": 348,
+    "alive_patents_estimated": 0,
+    "negative_disposal_patents_estimated": 0,
+    "recent_5y_application_patents": 87,
+    "h01l_core_patents": 0,
+    "semiconductor_related_ipc_patents": 0,
+    "ipc_subclass_count": 0,
+    "ipc_main_group_count": 0,
+    "tech_keyword_match_total": 0,
+    "tech_keyword_match_avg": 0.0
+  },
+  "core_rates": {
+    "registration_rate_estimated": 0.696,
+    "alive_rate_total_estimated": 0.0,
+    "alive_rate_among_registered_estimated": 0.0,
+    "negative_disposal_rate_estimated": 0.0,
+    "recent_5y_application_rate": 0.174,
+    "h01l_core_rate": 0.0,
+    "semiconductor_related_ipc_rate": 0.0
+  },
+  "year_features": {
+    "application_year_min": 1985,
+    "application_year_max": 2025,
+    "application_year_span": 41,
+    "recent_5y_threshold": 2021
+  },
+  "scores": {
+    "legal_stability_score_estimated": 41.32,
+    "portfolio_momentum_score": 65.24,
+    "ip_technology_fit_score": 0.0,
+    "kipris_tech_ml_score": 36.1
+  },
+  "tech_to_value_bridge_adjustment": {
+    "bridge_adjustment_points": -2.0,
+    "bridge_signal": "IP_QUALITY_WEAK",
+    "usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence."
+  },
+  "top_ipc_subclass": {},
+  "top_ipc_main_group": {},
+  "top_applicants": {},
+  "cautions": [
+    "final_disposal is not present in the source CSV, so legal status is estimated from register_status/register_number/register_date.",
+    "register_date appears unavailable or unparsable in the current source, so registration year range should not be overclaimed.",
+    "KIPRIS/IP score supports technology defensibility, but customer adoption, mass production, sales conversion, and FCF conversion must be verified separately."
+  ]
+}

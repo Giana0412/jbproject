@@ -1,26 +1,8 @@
-# src/data_intake/tech_intake/__init__.py
+"""Tech Data Intake package for AlphaProve.
 
+The package prepares technology/patent data before the Tech Agent runs.
+It is designed for the no-workspace data layout:
+
+    data/반도체/<회사명>/tech
+    data/반도체/_sector_common/templates
 """
-tech_intake package
-
-기업의 기술 경쟁력 분석을 위한
-데이터 수집, 전처리, 정량화 파이프라인 모듈입니다.
-"""
-
-__version__ = "0.1.0"
-
-from .collector import TechDataCollector
-from .extractor import TechDataExtractor
-from .normalizer import TechDataNormalizer
-from .calculator import TechMetricCalculator
-from .validator import TechDataValidator
-from .writer import TechDataWriter
-
-__all__ = [
-    "TechDataCollector",
-    "TechDataExtractor",
-    "TechDataNormalizer",
-    "TechMetricCalculator",
-    "TechDataValidator",
-    "TechDataWriter",
-]

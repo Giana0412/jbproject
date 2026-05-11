@@ -222,6 +222,63 @@ def _resource_dir() -> Path:
     return Path(__file__).resolve().parent / "resources"
 
 
+def _existing_ml_artifact_dirs() -> list[Path]:
+    """Return candidate directories for Auditor ML artifact files.
+
+    Canonical team-a data layout keeps field-level ML assets under:
+        data/<field>/_sector_common/ml_universe/
+
+    Older builds stored the same files under src/auditor_agent/resources/.
+    We search the canonical data location first and keep resources/ as a
+    compatibility fallback so existing teammates' runs do not break.
+    """
+    candidates = [
+        field_common_dir("ml_universe", create=False),
+        field_common_dir("data", create=False),
+        _resource_dir(),
+        ROOT / "src" / "auditor_agent" / "resources",
+        ROOT / "workspace" / "ml_universe",
+        ROOT / "workspace" / "outputs",
+        ROOT / "workspace" / "data",
+        ROOT,
+    ]
+
+    out: list[Path] = []
+    seen: set[str] = set()
+    for path in candidates:
+        try:
+            resolved = path.resolve()
+        except Exception:
+            resolved = path
+        key = str(resolved).lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        if path.exists():
+            out.append(path)
+    return out
+
+
+def _find_ml_artifact(filename: str) -> Path | None:
+    for directory in _existing_ml_artifact_dirs():
+        path = directory / filename
+        if path.exists():
+            return path
+
+    # Last-resort recursive search is intentionally narrow to avoid scanning
+    # virtual environments or unrelated cache folders.
+    for root in (field_common_dir("ml_universe", create=False).parent, _resource_dir().parent, ROOT / "data"):
+        if not root.exists():
+            continue
+        try:
+            hits = sorted(p for p in root.rglob(filename) if ".venv" not in p.parts and "__pycache__" not in p.parts)
+        except Exception:
+            hits = []
+        if hits:
+            return hits[0]
+    return None
+
+
 def _read_json_file(path: Path) -> dict[str, Any]:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -271,28 +328,43 @@ def _quality_rows_to_dict(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def _load_trained_ml_artifacts() -> dict[str, Any]:
     """Load Auditor-only trained proxy ML artifacts.
 
-    No network, no environment file, and no Chair/agent dependency is required.
+    The canonical location is now:
+        data/<field>/_sector_common/ml_universe/
+
+    For backward compatibility this loader also accepts:
+        src/auditor_agent/resources/
+        workspace/ml_universe/
+        workspace/outputs/
+
     Missing files simply disable the trained ML layer while preserving the older
     deterministic overlay.
     """
-    base = _resource_dir()
-    overlay_path = base / _ML_RESOURCE_FILES["overlay_json"]
-    candidate_path = base / _ML_RESOURCE_FILES["overlay_candidate_csv"]
-    quality_path = base / _ML_RESOURCE_FILES["quality_summary_csv"]
+    overlay_path = _find_ml_artifact(_ML_RESOURCE_FILES["overlay_json"])
+    candidate_path = _find_ml_artifact(_ML_RESOURCE_FILES["overlay_candidate_csv"])
+    quality_path = _find_ml_artifact(_ML_RESOURCE_FILES["quality_summary_csv"])
 
-    overlay = _read_json_file(overlay_path) if overlay_path.exists() else {}
+    overlay = _read_json_file(overlay_path) if overlay_path and overlay_path.exists() else {}
     records = overlay.get("records") if isinstance(overlay, dict) else None
     if not isinstance(records, list):
         records = []
 
-    quality_rows = _read_csv_rows(quality_path) if quality_path.exists() else []
-    candidate_rows = _read_csv_rows(candidate_path) if candidate_path.exists() else []
+    quality_rows = _read_csv_rows(quality_path) if quality_path and quality_path.exists() else []
+    candidate_rows = _read_csv_rows(candidate_path) if candidate_path and candidate_path.exists() else []
+
+    missing = []
+    if overlay_path is None:
+        missing.append(_ML_RESOURCE_FILES["overlay_json"])
+    if candidate_path is None:
+        missing.append(_ML_RESOURCE_FILES["overlay_candidate_csv"])
+    if quality_path is None:
+        missing.append(_ML_RESOURCE_FILES["quality_summary_csv"])
 
     return {
         "available": bool(records),
-        "overlay_path": str(overlay_path) if overlay_path.exists() else None,
-        "candidate_path": str(candidate_path) if candidate_path.exists() else None,
-        "quality_path": str(quality_path) if quality_path.exists() else None,
+        "overlay_path": str(overlay_path) if overlay_path and overlay_path.exists() else None,
+        "candidate_path": str(candidate_path) if candidate_path and candidate_path.exists() else None,
+        "quality_path": str(quality_path) if quality_path and quality_path.exists() else None,
+        "missing_files": missing,
         "project": overlay.get("project") if isinstance(overlay, dict) else None,
         "version": overlay.get("version") if isinstance(overlay, dict) else None,
         "row_count": overlay.get("row_count") if isinstance(overlay, dict) else None,

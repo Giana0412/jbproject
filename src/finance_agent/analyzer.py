@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import ast
 import json
 import os
 import re
 import warnings
 from typing import Any
+
+from common.llm_clients import build_gemini_chat_client, is_gemini_provider
 
 from .config import MODEL_NAME, NVIDIA_API_KEY
 from .schemas import Report
@@ -102,9 +105,23 @@ def _build_chat_nvidia_fallback(*, api_key: str, model: str, base_url: str, temp
 def build_llm() -> Any:
     """Finance Agent LLM 생성.
 
-    기본은 ChatOpenAI + NVIDIA OpenAI-compatible endpoint다.
-    이 방식은 ChatNVIDIA의 qwen model type 경고를 발생시키지 않는다.
+    기본은 NVIDIA/OpenAI-compatible endpoint다.
+    단, FINANCE_LLM_PROVIDER 또는 PARALLEL_LLM_PROVIDER가 gemini이면
+    Gemini 백업 모델을 사용한다. 이 분기는 5개 하위 에이전트용이며
+    Chair/Auditor 모델 라우팅에는 영향을 주지 않는다.
     """
+    prefer = _env_first("FINANCE_LLM_PROVIDER", "PARALLEL_LLM_PROVIDER", default="openai_compatible").lower()
+
+    if is_gemini_provider(prefer):
+        llm = build_gemini_chat_client(
+            agent_name="finance",
+            model_env_names=("FINANCE_GEMINI_MODEL",),
+            max_tokens_env_names=("FINANCE_MAX_TOKENS",),
+            temperature=0,
+        )
+        print(f"[finance] LLM provider=gemini model={llm.model} timeout={llm.timeout}")
+        return llm
+
     api_key = _env_first(
         "FINANCE_NVIDIA_API_KEY",
         "NVIDIA_PARALLEL_API_KEY",
@@ -115,7 +132,8 @@ def build_llm() -> Any:
     if not api_key:
         raise ValueError(
             "Finance LLM API 키가 없습니다. "
-            "FINANCE_NVIDIA_API_KEY, NVIDIA_PARALLEL_API_KEY, NVIDIA_API_KEY, OPENAI_API_KEY 중 하나를 확인하세요."
+            "FINANCE_NVIDIA_API_KEY, NVIDIA_PARALLEL_API_KEY, NVIDIA_API_KEY, OPENAI_API_KEY 중 하나를 확인하세요. "
+            "Gemini를 쓰려면 PARALLEL_LLM_PROVIDER=gemini 와 GEMINI_API_KEY를 설정하세요."
         )
 
     model = _env_first(
@@ -133,8 +151,6 @@ def build_llm() -> Any:
         "OPENAI_BASE_URL",
         default=DEFAULT_NVIDIA_BASE_URL,
     )
-
-    prefer = _env_first("FINANCE_LLM_PROVIDER", default="openai_compatible").lower()
 
     if prefer not in {"nvidia", "chatnvidia"}:
         try:
@@ -247,6 +263,153 @@ def _clean_short_text(value: Any, limit: int = 500) -> str:
     return text
 
 
+
+
+def _coerce_mapping(value: Any) -> dict[str, Any]:
+    """dict 또는 dict처럼 보이는 문자열을 안전하게 dict로 변환한다.
+
+    Gemini/일부 LLM이 다음처럼 summary 필드 안에 다시 dict를 넣는 경우가 있다.
+    {
+      "summary": {"summary": "...", "evidence": [...]}
+    }
+
+    이 상태를 그대로 str() 처리하면 terminal/Chair View에서
+    "{'summary': ... '영…"처럼 잘린 dict 문자열이 summary에 들어간다.
+    """
+    if isinstance(value, dict):
+        return dict(value)
+    if not isinstance(value, str):
+        return {}
+
+    text = value.strip()
+    if not (text.startswith("{") and text.endswith("}")):
+        return {}
+
+    # 1) 정상 JSON 우선
+    try:
+        obj = json.loads(text)
+        return dict(obj) if isinstance(obj, dict) else {}
+    except Exception:
+        pass
+
+    # 2) Python dict 문자열 fallback: {'summary': '...', 'evidence': [...]}
+    try:
+        obj = ast.literal_eval(text)
+        return dict(obj) if isinstance(obj, dict) else {}
+    except Exception:
+        return {}
+
+
+def _flatten_finance_payload(data: dict[str, Any]) -> dict[str, Any]:
+    """LLM 응답의 중첩 구조를 Report 스키마에 맞게 평탄화한다.
+
+    특히 Gemini가 summary 필드에 다시 summary/evidence/opinion/key_risks를
+    넣어 반환하는 경우를 처리한다. 기존 NVIDIA/OpenAI-compatible 응답에는
+    영향을 주지 않는다.
+    """
+    if not isinstance(data, dict):
+        return {}
+
+    out = dict(data)
+
+    # summary/result/analysis 계열 안에 실제 payload가 들어간 경우를 모두 흡수
+    nested_keys = (
+        "summary",
+        "result",
+        "analysis",
+        "finance_analysis",
+        "financial_analysis",
+        "재무분석",
+        "분석결과",
+    )
+
+    for key in nested_keys:
+        nested = _coerce_mapping(out.get(key))
+        if not nested:
+            continue
+
+        # nested.summary는 top-level summary 문자열로 승격
+        nested_summary = (
+            nested.get("summary")
+            or nested.get("analysis_summary")
+            or nested.get("investment_opinion")
+            or nested.get("종합의견")
+        )
+        if nested_summary and not isinstance(nested_summary, (dict, list)):
+            out["summary"] = nested_summary
+
+        # evidence/key_thesis/key_risks 등은 비어 있을 때만 보강
+        for nested_name, top_name in (
+            ("evidence", "evidence"),
+            ("evidences", "evidence"),
+            ("근거", "evidence"),
+            ("key_thesis", "key_thesis"),
+            ("strengths", "key_thesis"),
+            ("핵심근거", "key_thesis"),
+            ("key_risks", "key_risks"),
+            ("risks", "key_risks"),
+            ("리스크", "key_risks"),
+            ("opinion", "opinion"),
+            ("recommendation", "recommendation"),
+            ("warning_note", "warning_note"),
+        ):
+            value = nested.get(nested_name)
+            if value is not None and not out.get(top_name):
+                out[top_name] = value
+
+    return out
+
+
+def _summary_text(value: Any, limit: int = 700) -> str:
+    """summary 후보를 사람이 읽을 수 있는 한 문장/문단 문자열로 정리한다."""
+    nested = _coerce_mapping(value)
+    if nested:
+        for key in ("summary", "analysis_summary", "investment_opinion", "종합의견", "opinion", "recommendation"):
+            text = nested.get(key)
+            if text and not isinstance(text, (dict, list)):
+                return _clean_short_text(text, limit)
+
+        # 그래도 문자열 summary가 없으면 핵심 필드만 짧게 조합
+        pieces: list[str] = []
+        for key in ("company_name", "opinion", "recommendation", "risk_assessment"):
+            text = nested.get(key)
+            if text and not isinstance(text, (dict, list)):
+                pieces.append(str(text))
+        if pieces:
+            return _clean_short_text(" / ".join(pieces), limit)
+        return ""
+
+    if isinstance(value, list):
+        parts = [_summary_text(v, limit=limit) for v in value]
+        return _clean_short_text(" ".join([p for p in parts if p]), limit)
+
+    return _clean_short_text(value, limit)
+
+
+def _coerce_numeric_value(value: Any) -> float | int | None:
+    """Report evidence value는 단일 숫자만 허용하므로 list/string도 안전하게 숫자로 축약한다."""
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, (int, float)):
+        return value
+    if isinstance(value, (list, tuple)):
+        # 시계열/연도별 값 배열이면 마지막 숫자를 최신값으로 사용
+        for item in reversed(value):
+            num = _coerce_numeric_value(item)
+            if num is not None:
+                return num
+        return None
+    raw = str(value).strip().replace(",", "")
+    if raw in {"", "-", "N/A", "NA", "null", "None", "확인 제한"}:
+        return None
+    try:
+        return float(raw)
+    except Exception:
+        return None
+
+
 def _extract_company_name_from_prompt(prompt: str) -> str:
     # prompts.py 본문 안의 [기업명] 다음 줄에서 회사명을 가져온다.
     m = re.search(r"\[기업명\]\s*\n\s*([^\n\r]+)", prompt)
@@ -277,7 +440,7 @@ def _normalize_evidence_item(item: Any) -> dict[str, Any] | None:
     if str(category).strip() not in {"financial", "stock"}:
         category = _infer_evidence_category(metric)
 
-    value = item.get("value", None)
+    value = _coerce_numeric_value(item.get("value", None))
     rationale = (
         item.get("rationale")
         or item.get("reason")
@@ -288,21 +451,10 @@ def _normalize_evidence_item(item: Any) -> dict[str, Any] | None:
         or "제공된 데이터 기준으로 확인한 지표입니다."
     )
 
-    # value에 단위 문자열이 들어와도 Pydantic에서 숫자 변환이 되도록 정리한다.
-    if isinstance(value, str):
-        raw = value.strip().replace(",", "").replace("%", "")
-        if raw.lower() in {"", "null", "none", "nan", "n/a", "산출 불가", "확인 불가"}:
-            value = None
-        else:
-            try:
-                value = float(raw)
-            except Exception:
-                value = None
-
     return {
         "category": category,
         "metric": str(metric),
-        "value": value if isinstance(value, (int, float)) or value is None else None,
+        "value": value,
         "rationale": _clean_short_text(rationale, 400),
     }
 
@@ -345,6 +497,8 @@ def _derive_key_lists(data: dict[str, Any], evidence: list[dict[str, Any]]) -> t
 
 
 def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, Any]:
+    data = _flatten_finance_payload(data)
+
     company_name = (
         data.get("company_name")
         or data.get("company")
@@ -376,7 +530,7 @@ def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, An
         data.get("analysis_summary"),
         data.get("종합의견"),
     ]
-    summary = next((_clean_short_text(v, 700) for v in summary_candidates if _clean_short_text(v, 700)), "제공된 데이터 기준으로 재무·주가 지표를 분석했습니다.")
+    summary = next((_summary_text(v, 700) for v in summary_candidates if _summary_text(v, 700)), "제공된 데이터 기준으로 재무·주가 지표를 분석했습니다.")
 
     # risk_assessment 같은 자유 필드도 summary 뒤에 자연스럽게 보존한다.
     risk_assessment = _clean_short_text(data.get("risk_assessment") or data.get("risk_summary"), 350)

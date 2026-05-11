@@ -12,18 +12,219 @@ from .config import COMPANIES_DIR, WORKSPACE_DIR
 from .data_loader import check_warning_stock, load_finance_data, load_stock_data, get_stock_data_range
 from .prompts import build_prompt, build_extended_prompt
 
+try:
+    from common.data_paths import (
+        company_name as _canonical_company_name,
+        company_slug as _company_slug,
+        decode_escaped_unicode as _decode_escaped_unicode,
+        finance_csv_path as _canonical_finance_csv_path,
+        stock_csv_path as _canonical_stock_csv_path,
+        warning_csv_path as _canonical_warning_csv_path,
+    )
+except Exception:  # pragma: no cover - standalone fallback
+    _canonical_company_name = None  # type: ignore[assignment]
+    _company_slug = None  # type: ignore[assignment]
+    _canonical_finance_csv_path = None  # type: ignore[assignment]
+    _canonical_stock_csv_path = None  # type: ignore[assignment]
+    _canonical_warning_csv_path = None  # type: ignore[assignment]
 
-def resolve_company_files(company_name: str) -> tuple[Path, Path, str]:
-    company_name = company_name.strip()
-    company_path = COMPANIES_DIR / company_name / "finance"
+    def _decode_escaped_unicode(value: Any) -> str:  # type: ignore[no-redef]
+        return str(value or "")
 
-    finance_file = f"{company_name}_재무.csv"
-    stock_file = f"{company_name}_주식.csv"
 
-    finance_path = company_path / finance_file
-    stock_path = company_path / stock_file
+def _dedupe_values(values: list[Any]) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for value in values:
+        text = _decode_escaped_unicode(str(value or "")).strip()
+        if not text:
+            continue
+        if text not in seen:
+            out.append(text)
+            seen.add(text)
+    return out
 
-    return finance_path, stock_path, company_name
+
+def _existing_child_by_decoded(parent: Path, child_name: str) -> Path | None:
+    """Find a child even when a zip extraction produced literal #Uxxxx names."""
+    if not parent.exists() or not parent.is_dir():
+        return None
+    target = _decode_escaped_unicode(child_name).strip()
+    for child in parent.iterdir():
+        if _decode_escaped_unicode(child.name).strip() == target:
+            return child
+    return None
+
+
+def _existing_path_by_decoded(path: Path) -> Path | None:
+    """Resolve a path component-by-component with #Uxxxx decoded matching."""
+    if path.exists():
+        return path
+
+    try:
+        parts = path.parts
+        if path.is_absolute():
+            current = Path(parts[0])
+            remaining = parts[1:]
+        else:
+            current = Path(parts[0]) if parts else Path(".")
+            remaining = parts[1:]
+
+        if not current.exists():
+            return _existing_child_by_decoded(path.parent, path.name)
+
+        for part in remaining:
+            direct = current / part
+            if direct.exists():
+                current = direct
+                continue
+            decoded = _existing_child_by_decoded(current, part)
+            if decoded is None:
+                return _existing_child_by_decoded(path.parent, path.name)
+            current = decoded
+        return current if current.exists() else None
+    except Exception:
+        return _existing_child_by_decoded(path.parent, path.name)
+
+
+def _first_existing_path(paths: list[Path]) -> Path | None:
+    seen: set[str] = set()
+    for path in paths:
+        key = str(path).replace("\\", "/")
+        if key in seen:
+            continue
+        seen.add(key)
+        found = _existing_path_by_decoded(path)
+        if found is not None and found.exists():
+            return found
+    return None
+
+
+def _safe_company_slug(value: str, default: str | None = None) -> str:
+    if callable(_company_slug):
+        try:
+            return str(_company_slug(value, default=default)).strip()
+        except Exception:
+            pass
+    return (default or value or "").strip()
+
+
+def _safe_company_display(value: str, fallback: str | None = None) -> str:
+    if callable(_canonical_company_name):
+        try:
+            return str(_canonical_company_name(value)).strip()
+        except Exception:
+            pass
+    return (fallback or value or "").strip()
+
+
+def _canonical_data_path(kind: str, slug: str) -> Path | None:
+    try:
+        if kind == "finance" and callable(_canonical_finance_csv_path):
+            return _canonical_finance_csv_path(slug)
+        if kind == "stock" and callable(_canonical_stock_csv_path):
+            return _canonical_stock_csv_path(slug)
+    except Exception:
+        return None
+    return None
+
+
+
+def _field_root_candidates() -> list[Path]:
+    roots: list[Path] = []
+    for candidate in (COMPANIES_DIR, _existing_path_by_decoded(COMPANIES_DIR)):
+        if isinstance(candidate, Path) and candidate not in roots:
+            roots.append(candidate)
+
+    try:
+        parent = COMPANIES_DIR.parent
+        target = _decode_escaped_unicode(COMPANIES_DIR.name)
+        if parent.exists():
+            for child in parent.iterdir():
+                if child.is_dir() and _decode_escaped_unicode(child.name) == target and child not in roots:
+                    roots.append(child)
+    except Exception:
+        pass
+
+    return roots
+
+
+def resolve_company_files(company_name: str, display_name: str | None = None) -> tuple[Path, Path, str]:
+    """Resolve finance/stock CSVs across slug-based and Korean-name data layouts.
+
+    Chair calls this runner as `run_finance_agent(company_dir, company)`, for example
+    `run_finance_agent("nepes", "네패스")`.  Older code only looked for
+    `data/반도체/nepes/finance/nepes_재무.csv`, while the current standardized data
+    tree stores files under `data/반도체/네패스/finance/네패스_재무.csv`.
+    This resolver supports both layouts and also tolerates zip-extracted literal
+    `#Uxxxx` folder/file names.
+    """
+    raw = _decode_escaped_unicode(str(company_name or "")).strip()
+    display = _decode_escaped_unicode(str(display_name or "")).strip()
+    slug = _safe_company_slug(raw or display, default=raw or display)
+    canonical_display = _safe_company_display(slug, fallback=display or raw or slug)
+
+    name_candidates = _dedupe_values([
+        display,
+        canonical_display,
+        raw,
+        slug,
+    ])
+
+    field_roots = _field_root_candidates()
+    field_root = field_roots[0] if field_roots else COMPANIES_DIR
+    dir_candidates: list[Path] = []
+    for root in field_roots or [COMPANIES_DIR]:
+        for name in name_candidates:
+            dir_candidates.append(root / name / "finance")
+
+    # Canonical helpers already understand company.yaml and slug/name mapping.
+    canonical_finance = _canonical_data_path("finance", slug)
+    canonical_stock = _canonical_data_path("stock", slug)
+
+    finance_candidates: list[Path] = []
+    stock_candidates: list[Path] = []
+    if canonical_finance is not None:
+        finance_candidates.append(canonical_finance)
+    if canonical_stock is not None:
+        stock_candidates.append(canonical_stock)
+
+    for base in dir_candidates:
+        for name in name_candidates:
+            finance_candidates.append(base / f"{name}_재무.csv")
+            stock_candidates.append(base / f"{name}_주식.csv")
+
+    # Last-resort scan in current field finance folders, including literal #Uxxxx zip names.
+    for base in field_roots or [field_root, COMPANIES_DIR]:
+        existing_base = _existing_path_by_decoded(base)
+        if existing_base is None or not existing_base.exists():
+            continue
+        try:
+            for finance_dir in existing_base.glob("*/finance"):
+                decoded_parent = _decode_escaped_unicode(finance_dir.parent.name)
+                if decoded_parent in name_candidates:
+                    for name in name_candidates:
+                        finance_candidates.append(finance_dir / f"{name}_재무.csv")
+                        stock_candidates.append(finance_dir / f"{name}_주식.csv")
+                    finance_candidates.extend(finance_dir.glob("*재무.csv"))
+                    finance_candidates.extend(finance_dir.glob("*#Uc7ac#Ubb34.csv"))
+                    stock_candidates.extend(finance_dir.glob("*주식.csv"))
+                    stock_candidates.extend(finance_dir.glob("*#Uc8fc#Uc2dd.csv"))
+        except Exception:
+            pass
+
+    finance_path = _first_existing_path(finance_candidates)
+    stock_path = _first_existing_path(stock_candidates)
+
+    # Return the most likely canonical target path even if a file is missing, so
+    # FileNotFoundError remains clear and actionable.
+    default_dir = _existing_path_by_decoded(field_root / canonical_display / "finance") or (field_root / canonical_display / "finance")
+    if finance_path is None:
+        finance_path = canonical_finance or (default_dir / f"{canonical_display}_재무.csv")
+    if stock_path is None:
+        stock_path = canonical_stock or (default_dir / f"{canonical_display}_주식.csv")
+
+    return finance_path, stock_path, slug
 
 
 def finance_output_paths(finance_path: Path, company_name: str) -> tuple[Path, Path]:
@@ -658,12 +859,16 @@ def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_finance_agent(company_name: str, display_name: str | None = None) -> dict:
-    finance_path, stock_path, resolved_name = resolve_company_files(company_name)
-    display_name = (display_name or resolved_name).strip()
+    finance_path, stock_path, resolved_name = resolve_company_files(company_name, display_name)
+    display_name = (display_name or _safe_company_display(resolved_name, fallback=resolved_name)).strip()
 
     print(f"[{company_name}] 재무 분석을 시작합니다...")
 
-    warning_path = WORKSPACE_DIR / "투자경고종목.csv"
+    try:
+        warning_path = _canonical_warning_csv_path() if callable(_canonical_warning_csv_path) else WORKSPACE_DIR / "투자경고종목.csv"
+    except Exception:
+        warning_path = WORKSPACE_DIR / "투자경고종목.csv"
+    warning_path = _existing_path_by_decoded(warning_path) or warning_path
 
     if not finance_path.exists():
         raise FileNotFoundError(f"재무 데이터 파일을 찾을 수 없습니다: {finance_path}")

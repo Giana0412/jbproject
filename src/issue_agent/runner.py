@@ -2,12 +2,22 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 from typing import Any
+
+try:
+    import yaml  # type: ignore
+except Exception:  # pragma: no cover
+    yaml = None  # type: ignore
 
 from common.grounded_output import finalize_agent_output
 from common.output_paths import company_dir_from_name, agent_output_path
-from common.data_paths import write_json, write_text, rel_project_path
+from common.data_paths import (
+    canonical_company_name,
+    company_config_path,
+    rel_project_path,
+    write_json,
+    write_text,
+)
 
 from .config import SETTINGS
 from .excel_loader import load_issue_data
@@ -15,7 +25,7 @@ from .graph import build_issue_graph
 from .tools import fetch_news_for_company, filter_rss_for_company, fetch_rss_articles
 
 
-def _safe_list(value: Any) -> list:
+def _safe_list(value: Any) -> list[Any]:
     return value if isinstance(value, list) else []
 
 
@@ -273,12 +283,18 @@ def _claims_from_evidences(evidences: list[dict], *, agent_name: str) -> list[di
     return claims
 
 
-def run_company(company_name: str, company_dir: str | None = None) -> dict:
+def run_company(company_name: str, company_dir: str | None = None) -> dict[str, Any]:
     company_dir = company_dir_from_name(company_dir or company_name)
     company_name = _display_name_from_company_dir(company_dir, company_name)
-    df_keywords, df_news = __import__("pandas").DataFrame(), __import__("pandas").DataFrame()
 
-    related_rows = []
+    try:
+        df_keywords, df_news = load_issue_data()
+    except Exception as exc:
+        print(f"[issue] Issue workbook load failed; continue with empty data: {exc}")
+        pandas = __import__("pandas")
+        df_keywords, df_news = pandas.DataFrame(), pandas.DataFrame()
+
+    related_rows: list[dict[str, Any]] = []
     if not df_keywords.empty and "기업명" in df_keywords.columns:
         related_rows = (
             df_keywords[df_keywords["기업명"] == company_name]
@@ -378,7 +394,7 @@ def _save_issue_packet(company_name: str, packet: dict[str, Any], company_dir: s
         "issue_report_md": rel_project_path(md_path) if markdown else "",
     }
 
-def run_all_companies() -> list[dict]:
+def run_all_companies() -> list[dict[str, Any]]:
     df_keywords, _ = load_issue_data()
 
     if df_keywords.empty or "기업명" not in df_keywords.columns:

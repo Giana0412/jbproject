@@ -14,13 +14,13 @@
 ## Credit Assessment
 - signal: high_risk
 - watch_grade: D
-- risk_drivers: 부채비율 183.67%로 차입 부담 점검 필요; 유동비율 86.24%로 운전자본 점검 필요; 영업이익률 -4.56%로 사업 수익성 미흡; 순이익률 -3.87%로 손실 흡수력 점검 필요; ROE -8.21%로 자본효율성 부진; 기간 MDD -87.36%로 시장 신용/자본조달 리스크 확대
+- risk_drivers: 부채비율 183.67%로 차입 부담 점검 필요; 유동비율 86.24%로 운전자본 점검 필요; 영업이익률 -4.56%로 사업 수익성 미흡; 순이익률 -3.87%로 손실 흡수력 점검 필요; ROE -8.21%로 자본효율성 부진
 
 ## Valuation Assessment
 - valuation_signal: valuation_neutral
 - dcf_available: True
 - ev_proxy_to_sales: 1.6127
-- cautions: 영업이익률 -4.56%; 기간 MDD -87.36%로 시장 할인 요인 존재
+- cautions: 영업이익률 -4.56%
 
 ## ML / Model-Risk Overlay
 - trained_proxy_available: True
@@ -33,15 +33,15 @@
 - trained_quality: valuation_bal_acc=0.8991666666666666, credit_bal_acc=0.8104575163398692
 - fallback_model_family: dependency-free interpretable ensemble + peer z-score anomaly detection
 - fallback_ml_overlay_label: balanced_watch
-- downside_risk_score: 0.4985
-- upside_support_score: 0.5185
-- peer_anomaly: 일부 재무지표가 동종 샘플 대비 차이가 있으나 단독 결론 근거로 쓰기보다는 보조 위험 신호로 활용합니다: operating_margin_pct z=+1.17
+- downside_risk_score: 0.4516
+- upside_support_score: 0.5274
+- peer_anomaly: 동종 샘플이 부족해 peer anomaly는 제한적으로만 해석합니다.
 
 ## Sources
 - financial_csv=네패스_재무.csv
 - stock_csv=네패스_주식.csv
-- auditor_overlay_artifact=C:\Agent_6.8\workspace\audit\nepes\first_auditor\valuation_credit_overlay.json
-- trained_ml_overlay_json=C:\Agent_6.8\src\auditor_agent\resources\valuation_credit_ml_overlay.json
-- trained_ml_overlay_candidate_csv=C:\Agent_6.8\src\auditor_agent\resources\valuation_credit_ml_overlay_candidate.csv
-- trained_ml_quality_summary_csv=C:\Agent_6.8\src\auditor_agent\resources\ml_quality_summary.csv
+- auditor_overlay_artifact=C:\Agent_6.8\data\반도체\네패스\auditor\first_auditor\valuation_credit_overlay.json
+- trained_ml_overlay_json=C:\Agent_6.8\data\반도체\_sector_common\ml_universe\valuation_credit_ml_overlay.json
+- trained_ml_overlay_candidate_csv=C:\Agent_6.8\data\반도체\_sector_common\ml_universe\valuation_credit_ml_overlay_candidate.csv
+- trained_ml_quality_summary_csv=C:\Agent_6.8\data\반도체\_sector_common\ml_universe\ml_quality_summary.csv
 - trained_ml_quality=valuation_model=extra_trees, valuation_holdout_bal_acc=0.8991666666666666, credit_model=random_forest, credit_holdout_bal_acc=0.8104575163398692

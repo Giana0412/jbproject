@@ -1,218 +1,123 @@
-[AlphaProve 실행 전 먼저 열기]
+AlphaProve 실행 전 먼저 열어볼 파일
+====================================
 
-이 프로젝트는 src 구조는 유지하고, 데이터와 산출물은 data 중심 구조로 정리한 버전입니다.
-반드시 프로젝트 루트에서 실행하세요.
+이 프로젝트는 현재 6개 전문 에이전트 + First Auditor + Chair 구조입니다.
 
-예:
-  cd C:\Agent_6.8
-
-루트에 있어야 하는 항목:
-  main.py
-  requirements.txt
-  README.md
-  OPEN_FIRST.txt
-  src\
-  scripts\
-  data\
-
-============================================================
-1) 인코딩 설정
-============================================================
+1) 기본 실행 환경
+-----------------
 
 PowerShell:
+
   cd C:\Agent_6.8
   chcp 65001
   $env:PYTHONUTF8="1"
   $env:PYTHONIOENCODING="utf-8"
 
-============================================================
-2) 가상환경 및 패키지 설치
-============================================================
+가상환경:
 
-처음 설치:
-  python -m venv .venv
-  .\.venv\Scripts\Activate.ps1
-  python -m pip install --upgrade pip
-  python -m pip install -r requirements.txt
-
-이미 .venv가 있으면:
   .\.venv\Scripts\Activate.ps1
 
-PowerShell 실행 정책 오류가 나면 현재 창에서만 허용:
-  Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-  .\.venv\Scripts\Activate.ps1
+.env에는 키 이름만 유지하고 실제 값은 공유하지 마세요.
 
-참고:
-  Python 3.12에서는 scipy==1.10.1 같은 구버전 핀이 설치되지 않습니다.
-  requirements.txt는 Python 3.12 호환 버전으로 맞춰야 합니다.
-
-============================================================
-3) .env 주의
-============================================================
-
-.env는 절대 열람/공유/커밋하지 않습니다.
-키 값은 캡처, README, PR, 이슈에 노출하지 않습니다.
-
-필요한 키 이름만 확인하세요:
-  OPENAI_API_KEY
-  OPENAI_BASE_URL
-  OPENAI_MODEL
-  NVIDIA_PARALLEL_API_KEY
-  NVIDIA_PARALLEL_BASE_URL
-  NVIDIA_PARALLEL_MODEL
-  NVIDIA_API_KEY
-  NVIDIA_BASE_URL
-  NVIDIA_AUDITOR_MODEL
-  NVIDIA_WEB_VERIFY_KEY
-  NVIDIA_WEB_VERIFY_BASE_URL
-  NVIDIA_WEB_VERIFY_MODEL
   DART_API_KEY
-  NEWS_API_KEY
-  ECOS_API_KEY
-  FRED_API_KEY
-  SERPER_API_KEY
+  NVIDIA_PARALLEL_API_KEY
+  NVIDIA_API_KEY
   KIPRIS_PLUS_API_KEY
+  NEWS_API_KEY
+  FRED_API_KEY
 
-============================================================
-4) 표준 data 구조
-============================================================
+2) 가장 중요한 실행 명령
+------------------------
 
-새 기준 구조:
+전체 파이프라인:
 
-  data\반도체\common\data\Issue_Integration.xlsx
-  data\반도체\common\data\Market_통합.xlsx
-  data\반도체\common\templates\tech_template.xlsx
-  data\반도체\common\templates\tech_template_base.xlsx
+  python main.py pipeline --company-dir nepes --company "네패스"
 
-  data\반도체\네패스\common\company.yaml
-  data\반도체\네패스\finance\네패스_재무.csv
-  data\반도체\네패스\finance\네패스_주식.csv
-  data\반도체\네패스\market\
-  data\반도체\네패스\issue\
-  data\반도체\네패스\macro\
-  data\반도체\네패스\tech\source\
-  data\반도체\네패스\chair\
-  data\반도체\네패스\auditor\
+Auditor가 아직 조정 중이라도 Chair 결과를 보고 싶을 때:
 
-중요:
-  *_주식.csv는 market이 아니라 finance 폴더에 둡니다.
-  Market_통합.xlsx는 분야별 common/data에 둡니다.
-  Issue_Integration.xlsx는 분야별 common/data에 둡니다.
-  KIPRIS/특허 원천 CSV는 기업별 tech/source에 둡니다.
+  python main.py pipeline --company-dir nepes --company "네패스" --fail-open
 
-============================================================
-5) 필수 파일 빠른 확인
-============================================================
+Chair 단독:
 
-  dir .\data\반도체\common\data\Issue_Integration.xlsx
-  dir .\data\반도체\common\data\Market_통합.xlsx
-  dir .\data\반도체\common\templates\tech_template.xlsx
-  dir .\data\반도체\common\templates\tech_template_base.xlsx
-  dir .\data\반도체\네패스\common\company.yaml
-  dir .\data\반도체\네패스\finance\네패스_재무.csv
-  dir .\data\반도체\네패스\finance\네패스_주식.csv
+  python main.py chair --company-dir nepes --company "네패스"
 
-============================================================
-6) 컴파일 점검
-============================================================
+3) 단계별 실행
+--------------
 
-  python -m py_compile .\main.py
-  python -m py_compile .\src\common\data_paths.py
-  python -m py_compile .\src\common\output_paths.py
-  python -m py_compile .\src\common\grounded_output.py
-  python -m py_compile .\src\finance_agent\runner.py
-  python -m py_compile .\src\market_agent\runner.py
-  python -m py_compile .\src\issue_agent\runner.py
-  python -m py_compile .\src\macro_agent\cli.py
-  python -m py_compile .\src\chair_agent\adapters.py
-  python -m py_compile .\src\chair_agent\graph.py
-  python -m py_compile .\src\tech_agent\runner.py
+Data Intake 전체:
 
-============================================================
-7) 공통 실행 명령
-============================================================
+  python main.py data-intake --company-dir nepes --company "네패스"
 
-모든 에이전트는 아래처럼 실행하는 것을 권장합니다.
+Data Intake 특정 에이전트:
 
-  python main.py <agent> --company-dir <slug> --company "<기업명>"
+  python main.py data-intake --company-dir nepes --company "네패스" --agents "valuation"
 
-예:
-  python main.py finance --company-dir nepes --company "네패스"
-  python main.py market  --company-dir nepes --company "네패스"
-  python main.py issue   --company-dir nepes --company "네패스"
-  python main.py macro   --company-dir nepes --company "네패스"
-  python main.py tech    --company-dir nepes --company-name "네패스"
-  python main.py chair   --company-dir nepes --company "네패스"
+6개 Agent 개별 실행:
 
-slug 목록:
-  nepes  = 네패스
-  hanmi  = 한미반도체
-  hansol = 한솔케미칼
-  duksan = 덕산테코피아
-  ltc    = 엘티씨
-
-============================================================
-8) 문제 발생 시 우선 확인
-============================================================
-
-company.yaml 오류:
-  data\반도체\<기업명>\common\company.yaml 위치 확인
-
-finance CSV 오류:
-  data\반도체\<기업명>\finance\*_재무.csv
-  data\반도체\<기업명>\finance\*_주식.csv
-
-market 인자 오류:
-  최신 패치에서는 market도 --company-dir를 받습니다.
+  python main.py finance --company "네패스"
   python main.py market --company-dir nepes --company "네패스"
-
-issue가 삼성전자로 실행되는 문제:
-  최신 패치에서는 issue도 --company-dir/--company를 받습니다.
+  python main.py tech --company-dir nepes --company-name "네패스"
+  python main.py valuation --company-dir nepes --company "네패스"
   python main.py issue --company-dir nepes --company "네패스"
-
-macro --task 필수 오류:
-  최신 패치에서는 --task 없이 전체 macro packet을 실행합니다.
   python main.py macro --company-dir nepes --company "네패스"
 
-[Finance Agent 기준]
-- Finance Agent는 Agent_6.8(4)(5)의 산출물 구조를 유지합니다.
-- 단, 데이터 위치는 최신 구조를 따릅니다.
-- 주식 CSV는 market 폴더가 아니라 finance 폴더에 둡니다.
-  예: data/반도체/네패스/finance/네패스_주식.csv
+Auditor 단독:
 
----
-## AlphaProve data layout
+  python main.py auditor --company-dir nepes --company "네패스"
 
-표준 구조는 `data/common`, `data/<분야>/common`, `data/<분야>/<기업명>/common` 입니다.
+4) 최신 파이프라인 순서
+-----------------------
 
-새 분야 생성 예시:
+  data_intake
+    -> finance / market / tech / valuation / issue / macro
+    -> first auditor
+    -> chair
 
-```powershell
-python scripts\create_field_structure.py --field 이차전지
-python scripts\create_field_structure.py --field 바이오 --company samsungbio:삼성바이오로직스:207940:KOSPI
-```
+Valuation Agent는 신규 6번째 전문 에이전트입니다.
+finance_agent 산출물을 읽지 않고 자체 DART/주가/발행주식 수/피어/모델링 intake를 사용합니다.
 
----
-## Current Data Layout Standard
+5) 5개 기업 실행 이름
+---------------------
 
-```text
-data/
-  common/                         # 전체 분야 공통
-    macro/
-    투자경고종목.csv
-  반도체/
-    common/                       # 반도체 5개 기업 공통
-      data/
-      templates/
-      ml_universe/
-    네패스/
-      common/                     # 네패스의 모든 에이전트 공통
-        company.yaml
-      finance/
-      market/
-      issue/
-      macro/
-      tech/
-      chair/
-      auditor/
-```
+  nepes  / 네패스
+  hanmi  / 한미반도체
+  hansol / 한솔케미칼
+  duksan / 덕산테코피아
+  ltc    / 엘티씨
+
+6) Valuation PASS 확인
+----------------------
+
+  python main.py valuation-intake --company-dir nepes --company "네패스"
+  python main.py valuation --company-dir nepes --company "네패스"
+  python .\scripts\check_valuation_outputs.py --company-dir nepes
+
+5개 기업 Valuation 요약:
+
+  python .\scripts\check_valuation_5companies.py
+
+7) 산출물 위치
+--------------
+
+  data\반도체\<회사명>\finance\
+  data\반도체\<회사명>\market\
+  data\반도체\<회사명>\tech\
+  data\반도체\<회사명>\valuation\
+  data\반도체\<회사명>\issue\
+  data\반도체\<회사명>\macro\
+  data\반도체\<회사명>\auditor\
+  data\반도체\<회사명>\chair\
+
+8) 정리 명령
+------------
+
+Dry-run:
+
+  python .\scripts\clean_runtime_artifacts.py
+
+실제 삭제:
+
+  python .\scripts\clean_runtime_artifacts.py --apply
+
+삭제 대상은 __pycache__, *.pyc 같은 런타임 부산물입니다.
+data, src, main.py, README.md, OPEN_FIRST.txt, .env는 함부로 삭제하지 마세요.

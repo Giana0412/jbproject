@@ -95,6 +95,7 @@ class TechDataExtractor:
         items.extend(self.extract_required_certifications(raw_data, business_text))
         items.extend(self.extract_validation_steps(raw_data, business_text))
         items.extend(self.extract_financial_numbers(raw_data, business_text))
+        items.extend(self.extract_performance_comparison(raw_data, business_text))
 
         logger.info("추출 완료 — company=%s, 항목=%d건", raw_data.company, len(items))
         return items, variables
@@ -132,9 +133,9 @@ class TechDataExtractor:
 
         return text[start_idx: start_idx + end_idx]
 
-    def clean_xml_text(self, xml_text: str) -> str:
-        """XML 태그 및 HTML 엔티티 제거, 공백 정리"""
+    # extractor.py - clean_xml_text()
 
+    def clean_xml_text(self, xml_text: str) -> str:
         if not xml_text:
             return ""
 
@@ -153,9 +154,11 @@ class TechDataExtractor:
         for entity, char in html_entities.items():
             text = text.replace(entity, char)
 
+        # 줄바꿈을 공백으로 통일
+        text = text.replace('\r\n', ' ').replace('\r', ' ').replace('\n', ' ')
+
         text = re.sub(r"\s+", " ", text)
         return text.strip()
-
     # ------------------------------------------------------------------
     # 키워드 추출
     # ------------------------------------------------------------------
@@ -619,77 +622,223 @@ class TechDataExtractor:
         raw_data: RawTechData,
         text: str,
     ) -> List[ExtractedTechItem]:
+        """
+        재무 수치 추출.
+
+        사업보고서는 표 형태로 키워드와 숫자 사이가 멀거나
+        줄바꿈이 공백으로 치환된 구조이므로 두 가지 전략을 병행:
+
+        1) 같은 문장 내 키워드+숫자 매칭 (거리 제한 없음)
+        2) 키워드가 포함된 문장에서 숫자 직접 탐색
+        """
 
         items: List[ExtractedTechItem] = []
+        seen: set[tuple] = set()
 
         financial_specs = [
             ("연구개발비", "연구개발비"),
-            ("R&D", "연구개발비"),
-
-            ("당기 매출", "당기 매출"),
+            ("R&D 비용", "연구개발비"),
+            ("R&D비용", "연구개발비"),
             ("당기 매출액", "당기 매출"),
-            ("전기 매출", "전기 매출"),
+            ("당기매출액", "당기 매출"),
             ("전기 매출액", "전기 매출"),
-            ("전년 매출", "전기 매출"),
+            ("전기매출액", "전기 매출"),
             ("전년 매출액", "전기 매출"),
-
-            # fallback
+            ("전년매출액", "전기 매출"),
             ("매출액", "매출"),
         ]
 
+        # 숫자+단위 패턴 (쉼표 포함 숫자 + 선택적 단위)
+        number_pattern = re.compile(
+            r"(\d{1,3}(?:,\d{3})*|\d+)\s*(억원|백만원|천원|조원|원)?"
+        )
+
         for keyword, metric in financial_specs:
+            # 키워드가 포함된 문장들 수집
+            sentences = [
+                s for s in self._split_sentences(text)
+                if keyword in s
+            ]
 
-            pattern = (
-                rf"{re.escape(keyword)}"
-                rf".{{0,40}}?"
-                rf"(\d{{1,3}}(?:,\d{{3}})*|\d+)"
-                rf"\s*(억원|백만원|천원|원)?"
-            )
+            # 문장 단위 매칭 안 되면 window 방식으로 재시도
+            # (표에서 키워드와 숫자가 다른 토큰으로 분리된 경우)
+            if not sentences:
+                idx = text.find(keyword)
+                while idx != -1:
+                    window = text[idx: idx + 200]
+                    sentences.append(window)
+                    idx = text.find(keyword, idx + 1)
 
-            matches = re.findall(pattern, text)
+            for sentence in sentences[:5]:
+                matches = number_pattern.findall(sentence)
 
-            for value_str, unit in matches[:3]:
+                unit_matches = [(v, u) for v, u in matches if u]          # 단위 있는 것 우선
+                fallback_matches = [
+                    (v, u) for v, u in matches
+                    if not u and self._parse_number(v) is not None
+                    and self._parse_number(v) >= 10_000                    # 단위 없으면 1만 이상만
+                ]
+                candidates = unit_matches or fallback_matches
 
-                value = self._parse_number(value_str)
-                
-                if value is None:
-                    continue
+                for value_str, unit in candidates[:3]:
+                    value = self._parse_number(value_str)
+                    if value is None:
+                        continue
+                    if 1900 <= value <= 2100 and not unit:                 # 연도 필터 유지
+                        continue
 
-                value = self._normalize_unit(value, unit)
-                # 🔥 핵심: metric 보정
-                final_metric = metric
+                    # metric 보정 (매출 fallback)
+                    final_metric = metric
+                    if metric == "매출":
+                        if "전기" in sentence or "전년" in sentence:
+                            final_metric = "전기 매출"
+                        else:
+                            final_metric = "당기 매출"
 
-                if metric == "매출":
-                    sentence = self._find_evidence_sentence(text, keyword) or ""
+                    key = (final_metric, value_str, unit)
+                    if key in seen:
+                        continue
+                    seen.add(key)
 
-                    if "전기" in sentence or "전년" in sentence:
-                        final_metric = "전기 매출"
-                    elif "당기" in sentence or "금년" in sentence:
-                        final_metric = "당기 매출"
-                    else:
-                        final_metric = "당기 매출"
-
-                items.append(
-                    ExtractedTechItem(
-                        company=raw_data.company,
-                        category="재무 수치",
-                        item_name=final_metric,
-                        content=final_metric,
-                        metric=final_metric,
-                        raw_value=f"{value_str}{unit or ''}",
-                        value=value,
-                        unit=unit or None,
-                        formula=None,
-                        source=self._make_source(
-                            raw_data,
-                            evidence=self._find_evidence_sentence(text, keyword),
-                        ),
-                        confidence="low",
-                        status="extracted",
+                    items.append(
+                        ExtractedTechItem(
+                            company=raw_data.company,
+                            category="재무 수치",
+                            item_name=final_metric,
+                            content=final_metric,
+                            metric=final_metric,
+                            raw_value=f"{value_str}{unit or ''}",
+                            value=value,
+                            unit=unit or None,
+                            formula=None,
+                            source=self._make_source(
+                                raw_data,
+                                evidence=sentence[:300],
+                            ),
+                            confidence="medium" if unit else "low",
+                            status="extracted",
+                        )
                     )
-                )
 
         logger.info("재무 수치 추출 — %d건", len(items))
+        return items
+
+    def extract_performance_comparison(
+        self,
+        raw_data: RawTechData,
+        text: str,
+    ) -> List[ExtractedTechItem]:
+        """
+        성능 개선율 / 원가 절감율 계산에 필요한 수치 추출.
+
+        '기존 XX → 개선 후 YY' 또는 '원가 ZZ% 절감' 형태의 문장에서
+        before/after 수치를 추출해 calculator가 사용하는 metric명으로 저장.
+        """
+
+        items: List[ExtractedTechItem] = []
+
+        # ── 성능 개선 패턴 ──────────────────────────────────────────────
+        # 예: "기존 85% → 99%", "순도 85%에서 99.9%로", "수율 70% → 85%"
+        performance_patterns = [
+            # "기존 <수치> → <수치>" 또는 "에서 <수치>로"
+            (
+                r"기존\s*(\d+(?:\.\d+)?)\s*(%|배|℃|도)?\s*(?:→|에서|→|->)\s*(?:개선\s*후\s*)?(\d+(?:\.\d+)?)\s*(%|배|℃|도)?",
+                "성능",
+            ),
+            (
+                r"(\d+(?:\.\d+)?)\s*(%|배|℃|도)?\s*에서\s*(\d+(?:\.\d+)?)\s*(%|배|℃|도)?\s*(?:로|로의|향상|개선)",
+                "성능",
+            ),
+        ]
+
+        for pattern, kind in performance_patterns:
+            for m in re.finditer(pattern, text):
+                groups = m.groups()
+                before_val = self._parse_number(groups[0])
+                after_val = self._parse_number(groups[2]) if len(groups) > 2 else None
+                unit = groups[1] or groups[3] if len(groups) > 3 else groups[1]
+                evidence = text[max(0, m.start() - 50): m.end() + 50]
+
+                if before_val is not None:
+                    items.append(ExtractedTechItem(
+                        company=raw_data.company,
+                        category="고객 구매 이유",
+                        item_name="성능 비교",
+                        content="기존 성능",
+                        metric="기존 성능",
+                        raw_value=str(groups[0]),
+                        value=before_val,
+                        unit=unit or None,
+                        formula=None,
+                        source=self._make_source(raw_data, evidence=evidence),
+                        confidence="medium",
+                        status="extracted",
+                    ))
+
+                if after_val is not None:
+                    items.append(ExtractedTechItem(
+                        company=raw_data.company,
+                        category="고객 구매 이유",
+                        item_name="성능 비교",
+                        content="개선 후 성능",
+                        metric="개선 후 성능",
+                        raw_value=str(groups[2]),
+                        value=after_val,
+                        unit=unit or None,
+                        formula=None,
+                        source=self._make_source(raw_data, evidence=evidence),
+                        confidence="medium",
+                        status="extracted",
+                    ))
+
+        # ── 원가 절감 패턴 ──────────────────────────────────────────────
+        # 예: "기존 원가 1,000억 → 800억", "원가 200억원에서 150억원으로"
+        cost_patterns = [
+            r"원가\s*(\d{1,3}(?:,\d{3})*)\s*(억원|백만원|원)?\s*(?:→|에서|->)\s*(\d{1,3}(?:,\d{3})*)\s*(억원|백만원|원)?",
+            r"기존\s*원가\D{0,10}?(\d{1,3}(?:,\d{3})*)\s*(억원|백만원|원)?.{0,30}?(\d{1,3}(?:,\d{3})*)\s*(억원|백만원|원)?",
+        ]
+
+        for pattern in cost_patterns:
+            for m in re.finditer(pattern, text):
+                groups = m.groups()
+                before_val = self._parse_number(groups[0])
+                after_val = self._parse_number(groups[2]) if len(groups) > 2 else None
+                unit = groups[1] or groups[3] if len(groups) > 3 else groups[1]
+                evidence = text[max(0, m.start() - 50): m.end() + 50]
+
+                if before_val is not None:
+                    items.append(ExtractedTechItem(
+                        company=raw_data.company,
+                        category="고객 구매 이유",
+                        item_name="원가 비교",
+                        content="기존 원가",
+                        metric="기존 원가",
+                        raw_value=str(groups[0]),
+                        value=before_val,
+                        unit=unit or None,
+                        formula=None,
+                        source=self._make_source(raw_data, evidence=evidence),
+                        confidence="medium",
+                        status="extracted",
+                    ))
+
+                if after_val is not None:
+                    items.append(ExtractedTechItem(
+                        company=raw_data.company,
+                        category="고객 구매 이유",
+                        item_name="원가 비교",
+                        content="적용 후 원가",
+                        metric="적용 후 원가",
+                        raw_value=str(groups[2]),
+                        value=after_val,
+                        unit=unit or None,
+                        formula=None,
+                        source=self._make_source(raw_data, evidence=evidence),
+                        confidence="medium",
+                        status="extracted",
+                    ))
+
+        logger.info("성능/원가 비교 수치 추출 — %d건", len(items))
         return items
 
     # ------------------------------------------------------------------
@@ -821,18 +970,7 @@ class TechDataExtractor:
             return float(value.replace(",", ""))
         except ValueError:
             return None
-    def _normalize_unit(self, value, unit):
-        if value is None:
-            return None
 
-        if unit == "억원":
-            return value * 1e8
-        elif unit == "백만원":
-            return value * 1e6
-        elif unit == "천원":
-            return value * 1e3
-        else:
-            return value
     def _make_source(
         self,
         raw_data: RawTechData,
@@ -845,7 +983,7 @@ class TechDataExtractor:
             middle_source=raw_data.source.middle_source,
             source_url=raw_data.source.source_url,
             page=raw_data.source.page,
-            evidence=evidence,
+            evidence=evidence.replace('\n', ' ').replace('\r', ' ') if evidence else None,
         )
 
     def _find_first_index(self, text: str, patterns: List[str]) -> int:

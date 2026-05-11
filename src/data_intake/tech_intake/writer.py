@@ -107,11 +107,19 @@ class TechDataWriter:
             raise RuntimeError(f"JSON 저장 실패: {path}") from e
 
     def _save_csv(self, data: List[Dict], path: Path) -> None:
-        """CSV 저장 (공통)"""
-
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
             df = pd.json_normalize(data)
+
+            # ── 추가: 문자열 컬럼 내 줄바꿈 제거 ──────────────────
+            for col in df.columns:
+                if df[col].dtype == object:
+                    df[col] = df[col].apply(
+                        lambda x: str(x).replace('\n', ' ').replace('\r', ' ')
+                        if x is not None else x
+                    )
+            # ────────────────────────────────────────────────────
+
             df.to_csv(path, index=False, encoding="utf-8-sig")
             logger.info("CSV 저장 완료 — %s (%d행)", path, len(df))
 

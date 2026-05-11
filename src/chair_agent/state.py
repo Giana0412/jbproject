@@ -10,6 +10,8 @@ class ChairState(TypedDict, total=False):
     # ── 입력 ──
     company_dir: str
     company: str
+    run_data_intake: bool
+    data_intake_result: dict[str, Any]
 
     # ── 병렬 노드가 누적하는 의견서 목록 ──
     # 각 노드는 {"opinions": [dict]} 를 반환하고, reducer가 list를 합친다.

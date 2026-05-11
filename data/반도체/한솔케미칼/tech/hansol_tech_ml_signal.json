@@ -1,16 +1,16 @@
 {
   "company_dir": "hansol",
   "company": "한솔케미칼",
-  "created_at": "2026-05-04T01:48:39",
-  "input_patent_csv": "C:\\Agent_6.8\\workspace\\data\\tech_sources\\hansol\\kipris_hansol_patents.csv",
+  "created_at": "2026-05-11T21:21:20",
+  "input_patent_csv": "C:\\Agent_6.8\\data\\반도체\\한솔케미칼\\tech\\source\\kipris_hansol_patents.csv",
   "model_info": {
     "module": "Tech ML Signal Builder",
     "algorithm": "TF-IDF + KMeans",
     "sklearn_available": true,
     "purpose": "KIPRIS patent portfolio clustering, patent momentum scoring, commercialization watch signal generation"
   },
-  "tech_ml_label": "TECH_FINANCE_GAP",
-  "tech_ml_label_description": "특허·기술 축은 강하지만 매출·현금흐름 전환 근거가 부족하여 기술-재무 괴리형으로 해석합니다.",
+  "tech_ml_label": "COMMERCIALIZATION_WATCH",
+  "tech_ml_label_description": "기술 포트폴리오는 확인되지만 사업화 연결 근거는 추가 확인이 필요한 사업화 추적형입니다.",
   "patent_ml_score": 89.59,
   "bridge_score": 0.0,
   "bridge_label": "",
@@ -55,17 +55,17 @@
     "cluster_count": 8,
     "clusters": [
       {
-        "cluster_id": 4,
-        "size": 175,
+        "cluster_id": 7,
+        "size": 161,
         "top_terms": [
-          "관한",
-          "주식회사",
-          "것이다",
-          "관한 것이다",
-          "수지",
           "발명은",
-          "b41m",
-          "조성물"
+          "방법",
+          "이용한",
+          "관한",
+          "제조",
+          "것이다",
+          "방법에",
+          "또는"
         ],
         "sample_titles": [
           "코어-쉘 구조를 갖는 고체전해질 및 이의 제조방법",
@@ -98,48 +98,69 @@
       },
       {
         "cluster_id": 2,
-        "size": 109,
-        "top_terms": [
-          "있도록",
-          "만두",
-          "발명은",
-          "a01n",
-          "시스템",
-          "학습",
-          "관한",
-          "것으로"
-        ],
-        "sample_titles": [
-          "천연 첨가제를 포함하는 과산화수소 살균 소독제",
-          "과산화수소 및 디카르복실산을 포함하는 녹조 제거제",
-          "과산화수소 및 아스코르빈산을 포함하는 녹조 제거제",
-          "나노입자의 대량 정제 시스템 및 이를 이용한 나노입자의 대량 정제방법",
-          "과산화수소를 포함하는 녹조 제거제"
-        ]
-      },
-      {
-        "cluster_id": 7,
-        "size": 90,
+        "size": 112,
         "top_terms": [
           "상기",
-          "기판",
           "하는",
+          "a01n",
+          "만두",
           "포함하는",
-          "제1",
-          "단계",
-          "기판의",
-          "위한"
+          "특징으로",
+          "것을",
+          "기판"
         ],
         "sample_titles": [
           "보호용 수지를 가지는 액정 표시 장치의 제조 방법",
-          "반도체층 및 그 제조방법, 그리고 이를 포함하는 트랜지스터.",
-          "질소를 함유하는 실리콘 박막의 플라즈마 원자층 증착 방법 및 반도체 소자의 더블 패터닝 방법",
-          "역삼투 방식을 이용한 과산화수소 정제 시스템 및 그에 의해 제조되는 과산화수소",
-          "양자점의 제조방법, 및 이에 의해 제조된 양자점"
+          "천연 첨가제를 포함하는 과산화수소 살균 소독제",
+          "고굴절 화합물 및 이의 제조방법",
+          "과산화수소 및 디카르복실산을 포함하는 녹조 제거제",
+          "과산화수소 및 아스코르빈산을 포함하는 녹조 제거제"
         ]
       },
       {
-        "cluster_id": 3,
+        "cluster_id": 4,
+        "size": 73,
+        "top_terms": [
+          "b41m",
+          "관한",
+          "한솔홀딩스",
+          "한솔홀딩스 주식회사",
+          "것으로서 더욱",
+          "관한 것으로서",
+          "c07c",
+          "것으로서"
+        ],
+        "sample_titles": [
+          "에피클로로히드린의 비대칭 고리열림 반응에 의한 키랄화합물 제조방법",
+          "안정적인 돔 형성 및 유지가 가능한 경화성 실리콘 조성물 및 그 경화물",
+          "고분자량의 수분산성 음이온 고분자 분산액 및 그 제조방법",
+          "이중 경화형 수지 조성물 및 이를 이용한 디스플레이용 접착제",
+          "저굴절 고분자 화합물 및 이의 제조방법"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 60,
+        "top_terms": [
+          "양자점",
+          "c09k",
+          "반도체",
+          "조성물",
+          "c09d",
+          "내플라즈마성",
+          "디스플레이",
+          "제조방법"
+        ],
+        "sample_titles": [
+          "양자점 분산액, 이를 포함하는 양자점 잉크 조성물, 경화막, 컬러필터 및 디스플레이 장치",
+          "양자점 잉크 조성물, 이의 제조방법, 이를 포함하는 경화막, 컬러필터 및 디스플레이 장치",
+          "무용매형 양자점 조성물, 그 제조방법, 및 이를 포함하는 경화막, 컬러필터 및 디스플레이 장치",
+          "양자점 분산액, 이를 포함하는 양자점 잉크 조성물, 경화막, 컬러필터 및 디스플레이 장치",
+          "재생 양자점 잉크 조성물의 제조방법, 이에 의해 제조된 재생 양자점 잉크 조성물, 이를 포함하는 컬러필터 및 디스플레이 장치"
+        ]
+      },
+      {
+        "cluster_id": 6,
         "size": 51,
         "top_terms": [
           "c08f",
@@ -160,28 +181,7 @@
         ]
       },
       {
-        "cluster_id": 5,
-        "size": 32,
-        "top_terms": [
-          "양자점",
-          "c09k",
-          "c09d",
-          "디스플레이",
-          "조성물",
-          "광학",
-          "포함하는",
-          "이를 포함하는"
-        ],
-        "sample_titles": [
-          "양자점 분산액, 이를 포함하는 양자점 잉크 조성물, 경화막, 컬러필터 및 디스플레이 장치",
-          "양자점 잉크 조성물, 이의 제조방법, 이를 포함하는 경화막, 컬러필터 및 디스플레이 장치",
-          "무용매형 양자점 조성물, 그 제조방법, 및 이를 포함하는 경화막, 컬러필터 및 디스플레이 장치",
-          "양자점 분산액, 이를 포함하는 양자점 잉크 조성물, 경화막, 컬러필터 및 디스플레이 장치",
-          "재생 양자점 잉크 조성물의 제조방법, 이에 의해 제조된 재생 양자점 잉크 조성물, 이를 포함하는 컬러필터 및 디스플레이 장치"
-        ]
-      },
-      {
-        "cluster_id": 6,
+        "cluster_id": 3,
         "size": 32,
         "top_terms": [
           "h01m",
@@ -189,8 +189,8 @@
           "음극",
           "활물질",
           "음극 활물질",
-          "이차",
           "리튬 이차",
+          "이차",
           "포함하는"
         ],
         "sample_titles": [
@@ -223,7 +223,7 @@
         ]
       }
     ],
-    "technology_concentration_index": 0.1736,
+    "technology_concentration_index": 0.1636,
     "feature_count": 1500
   },
   "representative_patents": [
@@ -268,16 +268,26 @@
       "applicant": "한솔코에버 주식회사"
     }
   ],
-  "commercialization_score": 20.0,
-  "commercialization_level": "INSUFFICIENT",
-  "commercialization_keyword_hits": 0,
-  "commercialization_keywords": {},
+  "commercialization_score": 80.0,
+  "commercialization_level": "STRONG",
+  "commercialization_keyword_hits": 323,
+  "commercialization_keywords": {
+    "고객": 30,
+    "채택": 6,
+    "양산": 13,
+    "공급": 1,
+    "매출": 20,
+    "실적": 1,
+    "FCF": 3,
+    "현금흐름": 1,
+    "revenue": 1
+  },
   "chair_reflection_points": [
-    "Tech ML 판정은 TECH_FINANCE_GAP이며, 기존 Tech-to-Value Bridge 판정과 함께 기술 섹션의 보조 신호로 사용합니다.",
+    "Tech ML 판정은 COMMERCIALIZATION_WATCH이며, 기존 Tech-to-Value Bridge 판정과 함께 기술 섹션의 보조 신호로 사용합니다.",
     "특허 클러스터링 결과는 핵심 기술 축과 기술 포트폴리오 집중도를 설명하는 근거로 반영합니다.",
     "최근 5년 특허와 등록·존속 가능 특허는 기술 지속성 및 진입장벽의 보조 지표로 활용합니다.",
     "고객 채택, 양산, 매출 전환, FCF 개선 근거가 약하면 기술 점수만으로 매수 의견을 강화하지 않습니다.",
-    "기술 신호가 존재하더라도 재무·현금흐름 전환 근거가 약하면 Chair는 보수적으로 반영해야 합니다."
+    "기술성은 확인되지만 사업화 연결 근거를 계속 확인해야 하므로 Chair는 관찰형 보조 신호로 반영해야 합니다."
   ],
   "notes": [
     "Tech ML은 특허 텍스트, 초록, IPC/CPC, 등록상태, 최근 출원 흐름을 기반으로 기술 포트폴리오를 구조화합니다.",

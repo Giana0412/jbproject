@@ -1,44 +1,53 @@
 {
   "method": "Tech/IP Strength Index + TF-IDF NMF Topic Modeling",
-  "created_at": "2026-05-06T01:34:44",
+  "created_at": "2026-05-12T05:25:16",
   "companies": {
     "nepes": {
       "company_dir": "nepes",
       "company_name": "네패스",
-      "tech_ip_strength_index": 52.0,
+      "tech_ip_strength_index": 61.16,
       "tech_ip_strength_percentile": 50.0,
       "tech_ip_grade": "MID_IP_POSITION",
       "feature_scores": {
-        "patent_scale": 50.0,
-        "registered_ratio": 50.0,
-        "alive_ratio": 50.0,
-        "recent_ratio": 50.0,
-        "ipc_diversity": 30.0,
-        "keyword_density": 70.0,
-        "core_ipc_ratio": 90.0,
-        "patent_momentum": 50.0
+        "patent_scale": 100.0,
+        "registered_ratio": 59.33,
+        "alive_ratio": 64.41,
+        "recent_ratio": 4.94,
+        "ipc_diversity": 100.0,
+        "keyword_density": 100.0,
+        "core_ipc_ratio": 0.47,
+        "patent_momentum": 28.7
       },
       "raw_metrics": {
         "company_dir": "nepes",
         "company_name": "네패스",
         "source_files": [
-          "workspace\\data\\tech_sources\\nepes\\kipris_nepes_patents.csv",
-          "workspace\\outputs\\duksan_tech_patent_normalized.csv",
-          "workspace\\outputs\\hanmi_tech_patent_normalized.csv",
-          "workspace\\outputs\\hansol_tech_patent_normalized.csv",
-          "workspace\\outputs\\ltc_tech_patent_normalized.csv",
-          "workspace\\outputs\\nepes_tech_patent_normalized.csv",
-          "workspace\\outputs\\nepes_tech_patent_evidence.json"
+          "data\\반도체\\네패스\\tech\\source\\kipris_nepes_patents.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_patents_normalized.csv",
+          "data\\반도체\\네패스\\tech\\nepes_tech_patent_normalized.csv",
+          "data\\반도체\\네패스\\tech\\tech_patent_similarity_top_pairs.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_bibliographic_normalized.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_citations_normalized.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_claims_normalized.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_family_normalized.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_plus_claim_request_targets.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_plus_family_request_targets.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_tech_ml_enriched.csv",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_patents_normalized_summary.json",
+          "data\\반도체\\네패스\\tech\\nepes_tech_patent_evidence.json",
+          "data\\반도체\\네패스\\tech\\nepes_tech_patent_semantic_features.json",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_bibliographic_normalized_summary.json",
+          "data\\반도체\\네패스\\tech\\nepes_kipris_tech_ml_features.json"
         ],
-        "normalized_patent_records": 2378,
-        "company_matched_patents": 828,
-        "registered_patents": 477,
-        "alive_patents": 517,
-        "recent_5y_patents": 122,
-        "ipc_cpc_classes": 102,
-        "core_ipc_h01l_patents": 12,
-        "patent_keyword_matches": 1652,
-        "patent_year_min": 2000,
+        "normalized_patent_records": 8182,
+        "company_matched_patents": 7733,
+        "registered_patents": 4588,
+        "alive_patents": 4981,
+        "recent_5y_patents": 382,
+        "ipc_cpc_classes": 126,
+        "core_ipc_h01l_patents": 36,
+        "patent_keyword_matches": 14979,
+        "patent_year_min": 1998,
         "patent_year_max": 2026,
         "representative_patents": [
           "EMI 차폐필름",
@@ -49,382 +58,15 @@
         ],
         "limitations": []
       },
-      "dominant_topics": [
-        {
-          "topic_id": 4,
-          "topic_label": "패키지 / 재배선 / 전기적으로 / 도전성",
-          "weight": 0.9311
-        },
-        {
-          "topic_id": 1,
-          "topic_label": "패키지 / 자재 / 패키지를 / 패키지의",
-          "weight": 0.0383
-        },
-        {
-          "topic_id": 2,
-          "topic_label": "조성물 / 솔더 / 도전성 / 박리액",
-          "weight": 0.014
-        }
-      ],
-      "patent_momentum_score": 36.05,
-      "interpretation": "네패스의 Tech/IP Strength Index는 52.0/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '패키지 / 재배선 / 전기적으로 / 도전성'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.",
-      "limitations": []
-    },
-    "hanmi": {
-      "company_dir": "hanmi",
-      "company_name": "한미반도체",
-      "tech_ip_strength_index": 39.6,
-      "tech_ip_strength_percentile": 30.0,
-      "tech_ip_grade": "WEAK_OR_INSUFFICIENT_IP_EVIDENCE",
-      "feature_scores": {
-        "patent_scale": 90.0,
-        "registered_ratio": 10.0,
-        "alive_ratio": 10.0,
-        "recent_ratio": 10.0,
-        "ipc_diversity": 50.0,
-        "keyword_density": 90.0,
-        "core_ipc_ratio": 50.0,
-        "patent_momentum": 10.0
-      },
-      "raw_metrics": {
-        "company_dir": "hanmi",
-        "company_name": "한미반도체",
-        "source_files": [
-          "workspace\\data\\tech_sources\\hanmi\\kipris_hanmi_patents.csv",
-          "workspace\\outputs\\duksan_tech_patent_normalized.csv",
-          "workspace\\outputs\\hanmi_tech_patent_normalized.csv",
-          "workspace\\outputs\\hansol_tech_patent_normalized.csv",
-          "workspace\\outputs\\ltc_tech_patent_normalized.csv",
-          "workspace\\outputs\\nepes_tech_patent_normalized.csv",
-          "workspace\\outputs\\hanmi_tech_patent_evidence.json"
-        ],
-        "normalized_patent_records": 2854,
-        "company_matched_patents": 1359,
-        "registered_patents": 473,
-        "alive_patents": 608,
-        "recent_5y_patents": 190,
-        "ipc_cpc_classes": 133,
-        "core_ipc_h01l_patents": 1,
-        "patent_keyword_matches": 2940,
-        "patent_year_min": 1988,
-        "patent_year_max": 2026,
-        "representative_patents": [
-          "반도체 패키지 정렬장치 및 반도체 패키지 정렬방법",
-          "반도체 패키지 방향전환장치",
-          "반도체 패키지 이송장치",
-          "반도체칩 본딩장치",
-          "반도체 패키지 이송장치용 흡착패드"
-        ],
-        "limitations": []
-      },
-      "dominant_topics": [
-        {
-          "topic_id": 1,
-          "topic_label": "패키지 / 자재 / 패키지를 / 패키지의",
-          "weight": 0.966
-        },
-        {
-          "topic_id": 4,
-          "topic_label": "패키지 / 재배선 / 전기적으로 / 도전성",
-          "weight": 0.0261
-        },
-        {
-          "topic_id": 0,
-          "topic_label": "윤활유 / dc / 전력을 / 보호창",
-          "weight": 0.008
-        }
-      ],
-      "patent_momentum_score": 35.49,
-      "interpretation": "한미반도체의 Tech/IP Strength Index는 39.6/100, percentile 30.0로 산출되어 근거 보강 필요 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '패키지 / 자재 / 패키지를 / 패키지의'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.",
-      "limitations": []
-    },
-    "hansol": {
-      "company_dir": "hansol",
-      "company_name": "한솔케미칼",
-      "tech_ip_strength_index": 66.0,
-      "tech_ip_strength_percentile": 90.0,
-      "tech_ip_grade": "ABOVE_AVERAGE_IP_POSITION",
-      "feature_scores": {
-        "patent_scale": 70.0,
-        "registered_ratio": 70.0,
-        "alive_ratio": 90.0,
-        "recent_ratio": 90.0,
-        "ipc_diversity": 70.0,
-        "keyword_density": 10.0,
-        "core_ipc_ratio": 20.0,
-        "patent_momentum": 90.0
-      },
-      "raw_metrics": {
-        "company_dir": "hansol",
-        "company_name": "한솔케미칼",
-        "source_files": [
-          "workspace\\data\\tech_sources\\hansol\\kipris_hansol_patents.csv",
-          "workspace\\outputs\\duksan_tech_patent_normalized.csv",
-          "workspace\\outputs\\hanmi_tech_patent_normalized.csv",
-          "workspace\\outputs\\hansol_tech_patent_normalized.csv",
-          "workspace\\outputs\\ltc_tech_patent_normalized.csv",
-          "workspace\\outputs\\nepes_tech_patent_normalized.csv",
-          "workspace\\outputs\\hansol_tech_patent_evidence.json"
-        ],
-        "normalized_patent_records": 2609,
-        "company_matched_patents": 866,
-        "registered_patents": 505,
-        "alive_patents": 691,
-        "recent_5y_patents": 357,
-        "ipc_cpc_classes": 217,
-        "core_ipc_h01l_patents": 0,
-        "patent_keyword_matches": 329,
-        "patent_year_min": 1987,
-        "patent_year_max": 2026,
-        "representative_patents": [
-          "음극 활물질, 이를 포함하는 음극 및 리튬 이온 전지",
-          "폴리아미드 중합체를 포함하는 바인더, 이 바인더를 포함하는 이차전지용 양극 및 이 양극을 포함하는 이차전지",
-          "코어-쉘 구조를 갖는 고체전해질 및 이의 제조방법",
-          "(메타)아크릴 변성 우레탄 수지, 이를 포함하는 광경화성 변색 수지 조성물, 및 이 수지 조성물을 이용해 절연처리된 전자부품",
-          "광경화성 변색 수지 조성물, 이를 이용해 절연처리된 전자부품 및 그의 제조방법"
-        ],
-        "limitations": []
-      },
-      "dominant_topics": [
-        {
-          "topic_id": 3,
-          "topic_label": "있게 / 자동차용 / 조성물 / 양자점",
-          "weight": 0.9602
-        },
-        {
-          "topic_id": 0,
-          "topic_label": "윤활유 / dc / 전력을 / 보호창",
-          "weight": 0.0163
-        },
-        {
-          "topic_id": 2,
-          "topic_label": "조성물 / 솔더 / 도전성 / 박리액",
-          "weight": 0.015
-        }
-      ],
-      "patent_momentum_score": 55.92,
-      "interpretation": "한솔케미칼의 Tech/IP Strength Index는 66.0/100, percentile 90.0로 산출되어 평균 이상 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '있게 / 자동차용 / 조성물 / 양자점'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.",
-      "limitations": []
-    },
-    "duksan": {
-      "company_dir": "duksan",
-      "company_name": "덕산테코피아",
-      "tech_ip_strength_index": 36.4,
-      "tech_ip_strength_percentile": 10.0,
-      "tech_ip_grade": "WEAK_OR_INSUFFICIENT_IP_EVIDENCE",
-      "feature_scores": {
-        "patent_scale": 10.0,
-        "registered_ratio": 90.0,
-        "alive_ratio": 70.0,
-        "recent_ratio": 30.0,
-        "ipc_diversity": 10.0,
-        "keyword_density": 30.0,
-        "core_ipc_ratio": 20.0,
-        "patent_momentum": 30.0
-      },
-      "raw_metrics": {
-        "company_dir": "duksan",
-        "company_name": "덕산테코피아",
-        "source_files": [
-          "workspace\\data\\tech_sources\\duksan\\kipris_duksan_patents.csv",
-          "workspace\\outputs\\duksan_tech_patent_normalized.csv",
-          "workspace\\outputs\\hanmi_tech_patent_normalized.csv",
-          "workspace\\outputs\\hansol_tech_patent_normalized.csv",
-          "workspace\\outputs\\ltc_tech_patent_normalized.csv",
-          "workspace\\outputs\\nepes_tech_patent_normalized.csv",
-          "workspace\\outputs\\duksan_tech_patent_evidence.json"
-        ],
-        "normalized_patent_records": 1996,
-        "company_matched_patents": 76,
-        "registered_patents": 58,
-        "alive_patents": 60,
-        "recent_5y_patents": 11,
-        "ipc_cpc_classes": 27,
-        "core_ipc_h01l_patents": 0,
-        "patent_keyword_matches": 45,
-        "patent_year_min": 2007,
-        "patent_year_max": 2026,
-        "representative_patents": [
-          "네거티브 감광성 수지 조성물, 필름 및 전자장치",
-          "네거티브 감광성 수지 조성물, 이를 사용한 유기절연막을 갖는 전자장치",
-          "무연솔더크림용 금속분말 제조방법과 장치 및 그 금속분말",
-          "4차 암모늄-시클로덱스트린 또는 그 유도체를 포함하는 포토레지스트 박리액 조성물",
-          "포토레지스트 박리액 조성물"
-        ],
-        "limitations": []
-      },
-      "dominant_topics": [
-        {
-          "topic_id": 2,
-          "topic_label": "조성물 / 솔더 / 도전성 / 박리액",
-          "weight": 0.983
-        },
-        {
-          "topic_id": 3,
-          "topic_label": "있게 / 자동차용 / 조성물 / 양자점",
-          "weight": 0.0072
-        },
-        {
-          "topic_id": 4,
-          "topic_label": "패키지 / 재배선 / 전기적으로 / 도전성",
-          "weight": 0.0066
-        }
-      ],
-      "patent_momentum_score": 35.86,
-      "interpretation": "덕산테코피아의 Tech/IP Strength Index는 36.4/100, percentile 10.0로 산출되어 근거 보강 필요 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '조성물 / 솔더 / 도전성 / 박리액'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.",
-      "limitations": []
-    },
-    "ltc": {
-      "company_dir": "ltc",
-      "company_name": "엘티씨",
-      "tech_ip_strength_index": 56.0,
-      "tech_ip_strength_percentile": 70.0,
-      "tech_ip_grade": "MID_IP_POSITION",
-      "feature_scores": {
-        "patent_scale": 30.0,
-        "registered_ratio": 30.0,
-        "alive_ratio": 30.0,
-        "recent_ratio": 70.0,
-        "ipc_diversity": 90.0,
-        "keyword_density": 50.0,
-        "core_ipc_ratio": 70.0,
-        "patent_momentum": 70.0
-      },
-      "raw_metrics": {
-        "company_dir": "ltc",
-        "company_name": "엘티씨",
-        "source_files": [
-          "workspace\\data\\tech_sources\\ltc\\kipris_ltc_patents.csv",
-          "workspace\\outputs\\duksan_tech_patent_normalized.csv",
-          "workspace\\outputs\\hanmi_tech_patent_normalized.csv",
-          "workspace\\outputs\\hansol_tech_patent_normalized.csv",
-          "workspace\\outputs\\ltc_tech_patent_normalized.csv",
-          "workspace\\outputs\\nepes_tech_patent_normalized.csv",
-          "workspace\\outputs\\ltc_tech_patent_evidence.json"
-        ],
-        "normalized_patent_records": 2464,
-        "company_matched_patents": 598,
-        "registered_patents": 284,
-        "alive_patents": 338,
-        "recent_5y_patents": 150,
-        "ipc_cpc_classes": 248,
-        "core_ipc_h01l_patents": 2,
-        "patent_keyword_matches": 407,
-        "patent_year_min": 1996,
-        "patent_year_max": 2026,
-        "representative_patents": [
-          "멀티-팩터 임계 비밀 공유를 위한 지분 강화 방법",
-          "신규 디아민, 이를 포함하는 폴리아믹산 및 폴리이미드 중합체",
-          "고내열성 폴리실세스퀴녹산계 감광성 수지 조성물",
-          "근적외선 분광법을 이용한 혈당측정장치 및 이를 이용한 혈당측정방법",
-          "비침습적 생체정보 측정 장치"
-        ],
-        "limitations": []
-      },
-      "dominant_topics": [
-        {
-          "topic_id": 0,
-          "topic_label": "윤활유 / dc / 전력을 / 보호창",
-          "weight": 0.9421
-        },
-        {
-          "topic_id": 2,
-          "topic_label": "조성물 / 솔더 / 도전성 / 박리액",
-          "weight": 0.0253
-        },
-        {
-          "topic_id": 3,
-          "topic_label": "있게 / 자동차용 / 조성물 / 양자점",
-          "weight": 0.0221
-        }
-      ],
-      "patent_momentum_score": 43.81,
-      "interpretation": "엘티씨의 Tech/IP Strength Index는 56.0/100, percentile 70.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '윤활유 / dc / 전력을 / 보호창'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.",
-      "limitations": []
+      "dominant_topics": [],
+      "patent_momentum_score": 28.7,
+      "interpretation": "네패스의 Tech/IP Strength Index는 61.16/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.",
+      "limitations": [
+        "NMF에는 최소 2개 회사 텍스트가 필요합니다."
+      ]
     }
   },
-  "topics": [
-    {
-      "topic_id": 0,
-      "label": "윤활유 / dc / 전력을 / 보호창",
-      "top_terms": [
-        "윤활유",
-        "dc",
-        "전력을",
-        "보호창",
-        "수용",
-        "디지털",
-        "조성물",
-        "레이저",
-        "데이터를",
-        "dc dc"
-      ]
-    },
-    {
-      "topic_id": 1,
-      "label": "패키지 / 자재 / 패키지를 / 패키지의",
-      "top_terms": [
-        "패키지",
-        "자재",
-        "패키지를",
-        "패키지의",
-        "웨이퍼",
-        "자재의",
-        "픽커",
-        "스트립",
-        "패키지가",
-        "절단"
-      ]
-    },
-    {
-      "topic_id": 2,
-      "label": "조성물 / 솔더 / 도전성 / 박리액",
-      "top_terms": [
-        "조성물",
-        "솔더",
-        "도전성",
-        "박리액",
-        "액체",
-        "박막",
-        "플럭스",
-        "솔더볼",
-        "화학",
-        "포토레지스트 박리액"
-      ]
-    },
-    {
-      "topic_id": 3,
-      "label": "있게 / 자동차용 / 조성물 / 양자점",
-      "top_terms": [
-        "있게",
-        "자동차용",
-        "조성물",
-        "양자점",
-        "단량체",
-        "음극",
-        "구성함으로써",
-        "단량체 단위",
-        "리튬",
-        "자동차"
-      ]
-    },
-    {
-      "topic_id": 4,
-      "label": "패키지 / 재배선 / 전기적으로 / 도전성",
-      "top_terms": [
-        "패키지",
-        "재배선",
-        "전기적으로",
-        "도전성",
-        "칩의",
-        "절연층",
-        "패키지를 제공한다",
-        "패키지 재배선",
-        "리드",
-        "제1 재배선"
-      ]
-    }
-  ],
+  "topics": [],
   "notes": [
     "미래 수익률 예측이 아니라 특허/IP 포트폴리오 기반 설명가능 기술 ML 신호입니다.",
     "Tech/IP Strength Index는 reference universe 내부 상대 점수입니다."

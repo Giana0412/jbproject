@@ -5,6 +5,11 @@ try:
 except Exception:
     inject_compact_tech_section = None
 
+try:
+    from valuation_agent.chair_section import inject_valuation_section
+except Exception:
+    inject_valuation_section = None
+
 import json
 import os
 import re
@@ -29,6 +34,7 @@ from .adapters import (
     run_macro_for_chair,
     run_market_for_chair,
     run_tech_for_chair,
+    run_valuation_for_chair,
 )
 from .prompts import END_MARKER, build_chair_prompt
 from .state import ChairState
@@ -47,18 +53,49 @@ def _env_bool(name: str, default: bool = False) -> bool:
         return default
     return value.strip().lower() in {"1", "true", "yes", "y", "on"}
 
+
+def _env_first(*names: str, default: str = "") -> str:
+    """환경변수를 우선순위대로 읽습니다.
+
+    Chair는 하위 5개 에이전트와 다른 모델을 쓸 수 있어야 하므로
+    CHAIR_LLM_* 값을 NVIDIA_PARALLEL_*보다 먼저 확인합니다.
+    """
+    for name in names:
+        value = os.getenv(name)
+        if value is not None and str(value).strip():
+            return str(value).strip()
+    return default
+
+
+def _safe_int(value: str | None, default: int) -> int:
+    try:
+        if value is None or str(value).strip() == "":
+            return default
+        return int(str(value).strip())
+    except Exception:
+        return default
+
+
+def _normalize_openai_base_url(base_url: str) -> str:
+    return (base_url or "https://integrate.api.nvidia.com/v1").strip().rstrip("/")
+
 OPINION_SCORE = {"매수": 1, "보유": 0, "매도": -1}
 AGENT_WEIGHTS = {
-    "finance": 0.30,
-    "market": 0.25,
+    # 6-agent Chair weighting. Valuation Agent is now a normal specialist signal,
+    # not a post-hoc attachment. Finance remains the largest single factor, while
+    # valuation adds DCF/WACC/peer/sensitivity evidence from its own intake.
+    "finance": 0.25,
+    "market": 0.20,
     "tech": 0.20,
-    "issue": 0.15,
+    "valuation": 0.15,
+    "issue": 0.10,
     "macro": 0.10,
 }
 AGENT_KO = {
     "finance": "재무 분석",
     "market": "시장 분석",
     "tech": "기술 분석",
+    "valuation": "가치평가 분석",
     "issue": "이슈 분석",
     "macro": "거시경제",
 }
@@ -70,6 +107,7 @@ REQUIRED_REPORT_HEADINGS = [
     "### 재무 분석",
     "### 시장 분석",
     "### 기술 분석",
+    "### 가치평가 분석",
     "### 이슈 분석",
     "### 거시경제",
     "## 5. 충돌 지점 및 해석",
@@ -616,7 +654,7 @@ def _build_deterministic_report(company: str, opinions: list[dict[str, Any]], au
     )
 
     all_claims: list[str] = []
-    for agent in ("finance", "market", "tech", "issue", "macro"):
+    for agent in ("finance", "market", "tech", "valuation", "issue", "macro"):
         for claim in _extract_claims(latest.get(agent, {}), 3):
             if claim not in all_claims:
                 all_claims.append(f"**{AGENT_KO.get(agent, agent)}:** {claim}")
@@ -678,35 +716,79 @@ def _build_deterministic_report(company: str, opinions: list[dict[str, Any]], au
 
 
 def _make_llm():
+    """Chair 전용 LLM을 생성합니다.
+
+    모델 라우팅 원칙:
+    - Finance/Market/Macro/Issue/Tech 5개 하위 에이전트는 기존처럼
+      NVIDIA_PARALLEL_MODEL을 사용합니다.
+    - Chair 최종 보고서 생성만 CHAIR_LLM_MODEL을 우선 사용합니다.
+    - CHAIR_LLM_* 값이 없으면 기존 NVIDIA_PARALLEL_* 값으로 자동 fallback합니다.
+
+    따라서 실행 그래프와 병렬 구조는 그대로 유지되고, Chair 단계의 모델만
+    DeepSeek V4 Pro 같은 고품질 모델로 분리할 수 있습니다.
+    """
     try:
         from langchain_openai import ChatOpenAI
     except Exception as exc:
         print(f"[Chair] langchain_openai 로드 실패 → fallback 보고서 사용: {exc}")
         return None
 
-    api_key = os.getenv("NVIDIA_PARALLEL_API_KEY") or os.getenv("NVIDIA_API_KEY")
-    base_url = os.getenv("NVIDIA_PARALLEL_BASE_URL") or os.getenv("NVIDIA_BASE_URL") or "https://integrate.api.nvidia.com/v1"
-    model = os.getenv("NVIDIA_PARALLEL_MODEL") or "qwen/qwen3.5-122b-a10b"
-    if not api_key:
-        print("[Chair] NVIDIA API 키가 없어 fallback 보고서를 생성합니다.")
+    provider = _env_first("CHAIR_LLM_PROVIDER", default="nvidia").lower()
+    if provider not in {"nvidia", "openai_compatible", "openai-compatible", "openai"}:
+        print(f"[Chair] 지원하지 않는 CHAIR_LLM_PROVIDER={provider!r} → fallback 보고서 사용")
         return None
+
+    api_key = _env_first(
+        "CHAIR_LLM_API_KEY",
+        "NVIDIA_PARALLEL_API_KEY",
+        "NVIDIA_API_KEY",
+        "OPENAI_API_KEY",
+    )
+    base_url = _env_first(
+        "CHAIR_LLM_BASE_URL",
+        "NVIDIA_PARALLEL_BASE_URL",
+        "NVIDIA_BASE_URL",
+        "OPENAI_BASE_URL",
+        default="https://integrate.api.nvidia.com/v1",
+    )
+    model = _env_first(
+        "CHAIR_LLM_MODEL",
+        "NVIDIA_PARALLEL_MODEL",
+        "OPENAI_MODEL",
+        default="qwen/qwen3.5-122b-a10b",
+    )
+
+    if not api_key:
+        print("[Chair] Chair/NVIDIA API 키가 없어 fallback 보고서를 생성합니다.")
+        return None
+
+    normalized_base_url = _normalize_openai_base_url(base_url)
+    timeout = _safe_int(os.getenv("CHAIR_LLM_TIMEOUT") or os.getenv("REQUEST_TIMEOUT"), 60)
+
+    print(
+        "[Chair] LLM provider=openai_compatible "
+        f"base_url={normalized_base_url} model={model} "
+        f"max_tokens={REPORT_MAX_TOKENS} timeout={timeout}"
+    )
+
+    kwargs: dict[str, Any] = {
+        "model": model,
+        "api_key": api_key,
+        "base_url": normalized_base_url,
+        "temperature": 0,
+        "max_tokens": REPORT_MAX_TOKENS,
+        "timeout": timeout,
+    }
+
     try:
-        return ChatOpenAI(
-            model=model,
-            api_key=api_key,
-            base_url=base_url,
-            temperature=0,
-            max_tokens=REPORT_MAX_TOKENS,
-            timeout=int(os.getenv("REQUEST_TIMEOUT", "60")),
-        )
+        return ChatOpenAI(**kwargs)
     except TypeError:
-        return ChatOpenAI(
-            model=model,
-            api_key=api_key,
-            base_url=base_url,
-            temperature=0,
-            max_tokens=REPORT_MAX_TOKENS,
-        )
+        kwargs.pop("timeout", None)
+        try:
+            return ChatOpenAI(**kwargs)
+        except TypeError:
+            kwargs.pop("max_tokens", None)
+            return ChatOpenAI(**kwargs)
 
 
 def _invoke_llm(llm: Any, prompt: str) -> str:
@@ -767,6 +849,104 @@ def _write_chair_json(company_dir: str, payload: dict[str, Any]) -> dict[str, st
     }
 
 
+
+def _chair_csv_env(name: str, default: str) -> list[str]:
+    raw = os.getenv(name, default)
+    items: list[str] = []
+    for chunk in str(raw).replace(";", ",").split(","):
+        item = chunk.strip()
+        if item:
+            items.append(item)
+    return items
+
+
+def data_intake_node(state: ChairState) -> dict[str, Any]:
+    # Chair full-cycle gate:
+    # Data Intake -> finance/issue/macro/market/tech -> Auditor -> Chair report
+    #
+    # Default is ON because intake is the automation layer that refreshes or
+    # reuses latest data before each specialist agent runs.
+    #
+    # Controls:
+    #   CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS=0 : default OFF unless --run-intake is passed
+    #   CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS=1 : force skip
+    #   CHAIR_DATA_INTAKE_AGENTS=macro,market,issue,finance,tech,valuation
+    #   CHAIR_TECH_INTAKE_SKIP_AGENT=1 : collect/update Tech data only, then Chair tech node runs Tech Agent
+
+    env_default = _env_bool("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", True)
+    run_flag = bool(state.get("run_data_intake")) or env_default
+
+    if _env_bool("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", False):
+        run_flag = False
+
+    if not run_flag:
+        return {
+            "data_intake_result": {
+                "status": "SKIPPED",
+                "reason": "chair data intake disabled",
+            }
+        }
+
+    agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "macro,market,issue,finance,tech,valuation")
+    field = os.getenv("CHAIR_DATA_INTAKE_FIELD", "반도체")
+
+    # Tech Intake can itself run main.py tech. During Chair cycle we do NOT
+    # want to run Tech Agent twice. Intake should prepare templates/KIPRIS/IP
+    # artifacts, and the Chair graph's tech node should run the actual Tech Agent.
+    tech_skip_agent = _env_bool("CHAIR_TECH_INTAKE_SKIP_AGENT", True)
+    tech_skip_network = _env_bool(
+        "CHAIR_TECH_INTAKE_SKIP_NETWORK",
+        _env_bool("TECH_INTAKE_SKIP_NETWORK", False),
+    )
+    tech_force_fetch = _env_bool(
+        "CHAIR_TECH_INTAKE_FORCE_FETCH",
+        _env_bool("TECH_INTAKE_FORCE_FETCH", False),
+    )
+
+    print("[Chair] Data Intake 선행 실행 중...")
+    print(f"[Chair] Data Intake agents={agents}")
+    print(
+        "[Chair] Tech Intake options: "
+        f"skip_agent={tech_skip_agent}, "
+        f"skip_network={tech_skip_network}, "
+        f"force_fetch={tech_force_fetch}"
+    )
+
+    try:
+        from data_intake.runner import run_data_intake
+
+        try:
+            result = run_data_intake(
+                company_dir=state["company_dir"],
+                company=state["company"],
+                field=field,
+                agents=agents,
+                continue_on_error=True,
+                tech_skip_agent=tech_skip_agent,
+                tech_skip_network=tech_skip_network,
+                tech_force_fetch=tech_force_fetch,
+            )
+        except TypeError as exc:
+            # Compatibility fallback for older data_intake.runner signatures.
+            print(f"[Chair] Data Intake 신형 인자 미지원 → 구형 호출로 재시도: {exc}")
+            result = run_data_intake(
+                company_dir=state["company_dir"],
+                company=state["company"],
+                agents=agents,
+                continue_on_error=True,
+            )
+
+        status = result.get("status") if isinstance(result, dict) else type(result).__name__
+        print(f"[Chair] Data Intake 완료 → status={status}")
+        return {"data_intake_result": result}
+
+    except Exception as exc:
+        # Chair should not die only because intake partially failed.
+        # Individual agents can still use existing data/fallbacks.
+        print(f"[Chair] Data Intake 실패 → 에이전트 실행은 계속 진행: {exc}")
+        return {"data_intake_result": {"status": "FAILED", "error": str(exc)}}
+
+
 def finance_node(state: ChairState) -> dict[str, Any]:
     print("[Chair] finance 에이전트 실행 중...")
     try:
@@ -824,6 +1004,18 @@ def tech_node(state: ChairState) -> dict[str, Any]:
         opinion = {"opinion": "보유", "claims": [f"tech 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
     tagged = _tag_opinion("tech", opinion)
     print(f"[Chair] tech 완료 → opinion: {tagged.get('opinion')}")
+    return {"opinions": [tagged]}
+
+
+def valuation_node(state: ChairState) -> dict[str, Any]:
+    print("[Chair] valuation 에이전트 실행 중...")
+    try:
+        opinion = run_valuation_for_chair(state["company_dir"], state["company"])
+    except Exception as exc:
+        print(f"[Chair] valuation 실패 → 보유 fallback: {exc}")
+        opinion = {"opinion": "보유", "claims": [f"valuation 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
+    tagged = _tag_opinion("valuation", opinion)
+    print(f"[Chair] valuation 완료 → opinion: {tagged.get('opinion')}")
     return {"opinions": [tagged]}
 
 
@@ -963,6 +1155,15 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
     # - Chair: compact summary만 사용
     print("[Chair] Tech 상세 ML/Excel-frame 부록은 Tech Agent 산출물로 분리 유지")
 
+    if inject_valuation_section is not None:
+        try:
+            report = inject_valuation_section(report, company_dir=company_dir, company=company)
+            print("[Chair] Valuation Agent 보조 가치평가 섹션 반영 완료")
+        except Exception as exc:
+            print(f"[Chair] Valuation Agent 섹션 반영 실패: {exc}")
+    else:
+        print("[Chair] valuation_agent.chair_section 로드 실패: Valuation 섹션 생략")
+
     path = _write_report(company_dir, report)
     chair_json_files = _write_chair_json(
         company_dir,
@@ -993,16 +1194,20 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
 def build_chair_graph():
     graph = StateGraph(ChairState)
 
+    graph.add_node("data_intake", data_intake_node)
     graph.add_node("finance", finance_node)
     graph.add_node("issue", issue_node)
     graph.add_node("macro", macro_node)
     graph.add_node("market", market_node)
     graph.add_node("tech", tech_node)
+    graph.add_node("valuation", valuation_node)
     graph.add_node("auditor_hook", auditor_hook_node)
     graph.add_node("final_report", final_report_node)
 
-    for node in ("finance", "issue", "macro", "market", "tech"):
-        graph.add_edge(START, node)
+    graph.add_edge(START, "data_intake")
+
+    for node in ("finance", "issue", "macro", "market", "tech", "valuation"):
+        graph.add_edge("data_intake", node)
         graph.add_edge(node, "auditor_hook")
 
     graph.add_edge("auditor_hook", "final_report")

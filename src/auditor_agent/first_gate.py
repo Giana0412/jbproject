@@ -31,6 +31,15 @@ def _env_bool(name: str, default: bool = False) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on", "y"}
 
 
+def _env_first(*names: str, default: str = "") -> str:
+    """환경변수를 우선순위대로 읽고, 공백 값은 무시합니다."""
+    for name in names:
+        value = os.getenv(name)
+        if value and str(value).strip():
+            return str(value).strip()
+    return default
+
+
 # 기본값은 원상복구/정밀 검증 모드입니다.
 # AUDITOR_FAST_MODE=1 로 둘 때만 빠른 검증 모드가 됩니다.
 # ALLOW_SLOW_OPTIONS_IN_FAST_MODE 변수는 제거했습니다.
@@ -626,36 +635,118 @@ def _try_score_claim_evidence_packet(packet: dict[str, Any], source_context: str
         return {"checked": False, "score": None, "reason": str(exc)}
 
 
+def _get_auditor_provider() -> str:
+    """First Auditor LLM provider를 반환합니다.
+
+    - nvidia/openai_compatible: NVIDIA NIM 또는 OpenAI 호환 endpoint
+    - anthropic/claude: Anthropic Claude API
+    """
+    return _env_first("AUDITOR_PROVIDER", default="nvidia").lower()
+
+
 def _get_auditor_model_name() -> str:
-    return (
-        os.getenv("NVIDIA_AUDITOR_MODEL")
-        or os.getenv("AUDITOR_MODEL")
-        or os.getenv("AUDITOR_LLM_MODEL")
-        or "nvidia/llama-3.3-nemotron-super-49b-v1.5"
-    ).strip()
+    provider = _get_auditor_provider()
+    if provider in {"anthropic", "claude"}:
+        return _env_first(
+            "ANTHROPIC_AUDITOR_MODEL",
+            "ANTHROPIC_MODEL",
+            "AUDITOR_MODEL",
+            "AUDITOR_LLM_MODEL",
+            default="claude-sonnet-4-6",
+        )
+
+    return _env_first(
+        "NVIDIA_AUDITOR_MODEL",
+        "AUDITOR_MODEL",
+        "AUDITOR_LLM_MODEL",
+        default="nvidia/llama-3.3-nemotron-super-49b-v1.5",
+    )
 
 
 def _get_auditor_base_url() -> str:
-    return (
-        os.getenv("NVIDIA_BASE_URL")
-        or os.getenv("AUDITOR_OPENAI_BASE_URL")
-        or os.getenv("OPENAI_BASE_URL")
-        or "https://integrate.api.nvidia.com/v1"
-    ).strip()
+    provider = _get_auditor_provider()
+    if provider in {"anthropic", "claude"}:
+        return _env_first("ANTHROPIC_BASE_URL", default="https://api.anthropic.com")
+
+    return _env_first(
+        "NVIDIA_BASE_URL",
+        "AUDITOR_OPENAI_BASE_URL",
+        "OPENAI_BASE_URL",
+        default="https://integrate.api.nvidia.com/v1",
+    )
 
 
-def _build_auditor_llm() -> ChatOpenAI | None:
-    """First Auditor 전용 LLM 생성 함수.
+def _safe_int_env(name: str, default: int) -> int:
+    try:
+        raw = os.getenv(name)
+        if raw is None or str(raw).strip() == "":
+            return default
+        return int(str(raw).strip())
+    except Exception:
+        return default
 
-    NVIDIA_AUDITOR_MODEL을 우선 사용합니다.
-    DeepSeek을 Auditor에 쓰고 싶으면 AUDITOR_MODEL/AUDITOR_OPENAI_BASE_URL/AUDITOR_OPENAI_API_KEY를 설정하면 됩니다.
+
+def _safe_float_env(name: str, default: float) -> float:
+    try:
+        raw = os.getenv(name)
+        if raw is None or str(raw).strip() == "":
+            return default
+        return float(str(raw).strip())
+    except Exception:
+        return default
+
+
+def _build_anthropic_auditor_llm() -> Any | None:
+    """Anthropic Claude 기반 First Auditor LLM 생성.
+
+    .env 예시:
+      AUDITOR_PROVIDER=anthropic
+      ANTHROPIC_API_KEY=sk-ant-...
+      ANTHROPIC_AUDITOR_MODEL=claude-sonnet-4-6
     """
-    api_key = (
-        os.getenv("NVIDIA_API_KEY")
-        or os.getenv("AUDITOR_OPENAI_API_KEY")
-        or os.getenv("OPENAI_API_KEY")
-        or ""
-    ).strip()
+    api_key = _env_first("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")
+    if not api_key:
+        print("[First Auditor] ANTHROPIC_API_KEY가 없어 LLM Judge를 비활성화합니다.")
+        return None
+
+    model = _get_auditor_model_name()
+    print(f"[First Auditor] Auditor LLM provider=anthropic model={model}")
+
+    try:
+        from langchain_anthropic import ChatAnthropic
+    except Exception as exc:
+        print(f"[First Auditor] langchain_anthropic 로드 실패: {exc}")
+        print("[First Auditor] 설치 명령: pip install langchain-anthropic anthropic")
+        return None
+
+    kwargs: dict[str, Any] = {
+        "model": model,
+        "api_key": api_key,
+        "temperature": _safe_float_env("ANTHROPIC_TEMPERATURE", 0.0),
+        "max_tokens": _safe_int_env("ANTHROPIC_MAX_TOKENS", 2048),
+        "timeout": _safe_int_env("REQUEST_TIMEOUT", 80),
+        "max_retries": 1,
+    }
+
+    # langchain-anthropic 버전에 따라 일부 인자명이 다를 수 있어 단계적으로 fallback합니다.
+    try:
+        return ChatAnthropic(**kwargs)
+    except TypeError:
+        kwargs.pop("timeout", None)
+        try:
+            return ChatAnthropic(**kwargs)
+        except TypeError:
+            kwargs.pop("max_retries", None)
+            return ChatAnthropic(**kwargs)
+
+
+def _build_openai_compatible_auditor_llm() -> ChatOpenAI | None:
+    """NVIDIA NIM / OpenAI 호환 endpoint 기반 First Auditor LLM 생성."""
+    api_key = _env_first(
+        "NVIDIA_API_KEY",
+        "AUDITOR_OPENAI_API_KEY",
+        "OPENAI_API_KEY",
+    )
 
     if not api_key:
         return None
@@ -663,19 +754,32 @@ def _build_auditor_llm() -> ChatOpenAI | None:
     model = _get_auditor_model_name()
     base_url = _get_auditor_base_url()
 
-    print(f"[First Auditor] Auditor LLM 사용 모델: {model}")
+    print(f"[First Auditor] Auditor LLM provider=openai_compatible model={model}")
 
     kwargs: dict[str, Any] = {
         "model": model,
         "temperature": 0,
         "api_key": api_key,
-        "timeout": int(os.getenv("REQUEST_TIMEOUT", "25")),
+        "timeout": _safe_int_env("REQUEST_TIMEOUT", 80),
         "max_retries": 1,
     }
     if base_url:
-        kwargs["base_url"] = base_url
+        kwargs["base_url"] = base_url.rstrip("/")
 
     return ChatOpenAI(**kwargs)
+
+
+def _build_auditor_llm() -> Any | None:
+    """First Auditor 전용 LLM 생성 함수.
+
+    AUDITOR_PROVIDER=anthropic 이면 Claude API를 사용하고,
+    그 외에는 기존 NVIDIA/OpenAI 호환 endpoint를 사용합니다.
+    """
+    provider = _get_auditor_provider()
+    if provider in {"anthropic", "claude"}:
+        return _build_anthropic_auditor_llm()
+
+    return _build_openai_compatible_auditor_llm()
 
 
 def _parse_json_from_text(text: str) -> dict[str, Any]:
@@ -1226,7 +1330,7 @@ def run_first_auditor(
     """First-stage Auditor Agent.
 
     역할:
-    1. 5개 에이전트 JSON 수집
+    1. 6개 에이전트 JSON 수집
     2. 각 JSON의 claims/evidences/evidence_id 연결성 검증
     3. Auditor 전용 LLM으로 사실 정합성 검토
     4. Web Verify LLM으로 공개정보 교차검증
