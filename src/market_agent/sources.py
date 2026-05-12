@@ -63,7 +63,14 @@ def _get_oecd_fallback(workbook: WorkbookData) -> dict:
 
 
 def _extract_latest_oecd_value(data: dict) -> float:
-    datasets = data.get("dataSets") or []
+    # 신규 구조: data.dataSets 또는 data.data
+    datasets = data.get("dataSets") or data.get("data", {}).get("dataSets") or []
+
+    # 그래도 없으면 data 키 직접 탐색
+    if not datasets:
+        data_block = data.get("data") or {}
+        datasets = data_block.get("dataSets") or []
+
     if not datasets:
         raise KeyError("dataSets")
 
@@ -84,7 +91,6 @@ def _extract_latest_oecd_value(data: dict) -> float:
     latest_row = observations[latest_key]
     if not latest_row:
         raise ValueError("empty observation row")
-
     return round(float(latest_row[0]), 2)
 
 

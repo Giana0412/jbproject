@@ -24,9 +24,13 @@ def to_markdown(analysis: dict) -> str:
     lines.append(f"- **경쟁 구도**: {summary.get('competitive_position', '')}")
 
     lines.append("\n## 리스크")
+    # 교체
     for risk in analysis.get("risks", []):
-        sev = {"상": "🔴", "중": "🟡", "하": "🟢"}.get(risk.get("severity", ""), "⚪")
-        lines.append(f"- {sev} [{risk.get('severity', '')}] {risk.get('risk', '')}")
+        if isinstance(risk, dict):
+            sev = {"상": "🔴", "중": "🟡", "하": "🟢"}.get(risk.get("severity", ""), "⚪")
+            lines.append(f"- {sev} [{risk.get('severity', '')}] {risk.get('risk', '')}")
+        else:
+            lines.append(f"- ⚪ {risk}")
 
     lines.append("\n## 기회요인")
     for opp in analysis.get("opportunities", []):
