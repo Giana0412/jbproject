@@ -303,7 +303,7 @@ def _coerce_mapping(value: Any) -> dict[str, Any]:
 def _flatten_finance_payload(data: dict[str, Any]) -> dict[str, Any]:
     """LLM 응답의 중첩 구조를 Report 스키마에 맞게 평탄화한다.
 
-    특히 Gemini가 summary 필드에 다시 summary/evidence/opinion/key_risks를
+    특히 Gemini가 summary 필드에 다시 summary/evidence/key_risks를
     넣어 반환하는 경우를 처리한다. 기존 NVIDIA/OpenAI-compatible 응답에는
     영향을 주지 않는다.
     """
@@ -332,7 +332,6 @@ def _flatten_finance_payload(data: dict[str, Any]) -> dict[str, Any]:
         nested_summary = (
             nested.get("summary")
             or nested.get("analysis_summary")
-            or nested.get("investment_opinion")
             or nested.get("종합의견")
         )
         if nested_summary and not isinstance(nested_summary, (dict, list)):
@@ -349,8 +348,6 @@ def _flatten_finance_payload(data: dict[str, Any]) -> dict[str, Any]:
             ("key_risks", "key_risks"),
             ("risks", "key_risks"),
             ("리스크", "key_risks"),
-            ("opinion", "opinion"),
-            ("recommendation", "recommendation"),
             ("warning_note", "warning_note"),
         ):
             value = nested.get(nested_name)
@@ -364,14 +361,14 @@ def _summary_text(value: Any, limit: int = 700) -> str:
     """summary 후보를 사람이 읽을 수 있는 한 문장/문단 문자열로 정리한다."""
     nested = _coerce_mapping(value)
     if nested:
-        for key in ("summary", "analysis_summary", "investment_opinion", "종합의견", "opinion", "recommendation"):
+        for key in ("summary", "analysis_summary", "종합의견"):
             text = nested.get(key)
             if text and not isinstance(text, (dict, list)):
                 return _clean_short_text(text, limit)
 
         # 그래도 문자열 summary가 없으면 핵심 필드만 짧게 조합
         pieces: list[str] = []
-        for key in ("company_name", "opinion", "recommendation", "risk_assessment"):
+        for key in ("company_name", "risk_assessment"):
             text = nested.get(key)
             if text and not isinstance(text, (dict, list)):
                 pieces.append(str(text))
@@ -523,10 +520,6 @@ def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, An
 
     summary_candidates = [
         data.get("summary"),
-        data.get("investment_opinion"),
-        data.get("opinion"),
-        data.get("final_opinion"),
-        data.get("recommendation"),
         data.get("analysis_summary"),
         data.get("종합의견"),
     ]

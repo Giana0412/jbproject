@@ -518,97 +518,6 @@ def _build_report_points_from_prompt(
     return report_points, prompt_report_items, missing_metrics
 
 
-def _opinion_from_metrics(latest_fin: dict[str, Any], latest_stock: dict[str, Any]) -> tuple[str, float, list[str]]:
-    sales_growth = _num(latest_fin.get("sales_growth_%"))
-    op_margin = _num(latest_fin.get("operating_margin_%"))
-    fcf = _num(latest_fin.get("fcf"))
-    debt_ratio = _num(latest_fin.get("debt_ratio_%"))
-    current_ratio = _num(latest_fin.get("current_ratio_%"))
-    annual_mdd = _num(latest_stock.get("annual_mdd_%"))
-    annual_return = _num(latest_stock.get("annual_return_%"))
-
-    positives: list[str] = []
-    negatives: list[str] = []
-
-    if sales_growth is not None and sales_growth > 0:
-        positives.append("매출 성장률 양수")
-    if fcf is not None and fcf > 0:
-        positives.append("FCF 양수")
-    if annual_return is not None and annual_return > 0:
-        positives.append("연간 수익률 양수")
-
-    if op_margin is not None and op_margin < 0:
-        negatives.append("영업이익률 음수")
-    if debt_ratio is not None and debt_ratio >= 180:
-        negatives.append("부채비율 부담")
-    if current_ratio is not None and current_ratio < 100:
-        negatives.append("유동비율 100% 미만")
-    if annual_mdd is not None and annual_mdd <= -30:
-        negatives.append("MDD 30% 초과")
-
-    if len(negatives) >= 4:
-        return "매도", 0.62, positives + negatives
-    if len(positives) >= 3 and len(negatives) <= 1:
-        return "매수", 0.58, positives + negatives
-    if len(negatives) >= 3 and len(positives) <= 1:
-        return "매도", 0.58, positives + negatives
-    return "보유", 0.55, positives + negatives
-
-
-_SUMMARY_OPINION_RE = re.compile(
-    r"(?:투자\s*)?의견\s*(?:은|는|:)?\s*(?:매수|매도|보유|중립|buy|sell|hold)"
-    r"|(?:매수|매도|보유|중립|buy|sell|hold)\s*(?:의견|추천|판단|전략|결론|스탠스|접근|관점)",
-    re.IGNORECASE,
-)
-_SUMMARY_REASON_RE = re.compile(r"^(?:그\s*)?(?:근거|이유|배경|이는|이것은|따라서|다만)|(?:근거|이유|때문)")
-
-
-def _summary_sentences(text: str) -> list[str]:
-    sentences = [part.strip() for part in re.findall(r"[^.!?]+[.!?]?", text) if part.strip()]
-    return sentences or ([text.strip()] if text.strip() else [])
-
-
-def _opinion_reason_text(signal_reasons: list[str]) -> str:
-    reasons: list[str] = []
-    for reason in signal_reasons:
-        clean = _clean_text(reason, 80)
-        if clean and clean not in reasons:
-            reasons.append(clean)
-    if reasons:
-        return ", ".join(reasons[:4])
-    return "확인 가능한 재무·주가 지표만으로 강한 방향성이 제한적이라는 점"
-
-
-def _aligned_opinion_summary_sentence(opinion: str, signal_reasons: list[str]) -> str:
-    return f"투자의견은 {opinion}입니다. 근거는 {_opinion_reason_text(signal_reasons)}입니다."
-
-
-def _align_summary_to_opinion(summary: str, opinion: str, signal_reasons: list[str]) -> str:
-    """LLM summary 안의 투자의견 문장과 그 근거를 top-level opinion에 맞춘다."""
-    summary = _clean_text(summary, 700)
-    aligned_sentence = _aligned_opinion_summary_sentence(opinion, signal_reasons)
-    if not summary:
-        return aligned_sentence
-
-    output: list[str] = []
-    replaced = False
-    skip_next_reason = False
-    for sentence in _summary_sentences(summary):
-        if _SUMMARY_OPINION_RE.search(sentence):
-            if not replaced:
-                output.append(aligned_sentence)
-                replaced = True
-            skip_next_reason = True
-            continue
-        if skip_next_reason and _SUMMARY_REASON_RE.search(sentence):
-            skip_next_reason = False
-            continue
-        skip_next_reason = False
-        output.append(sentence)
-
-    return _clean_text(" ".join(output), 350)
-
-
 def build_auditor_safe_finance_packet(
     *,
     company_dir: str,
@@ -752,8 +661,6 @@ def build_auditor_safe_finance_packet(
         evidence_by_metric=evidence_by_metric,
     )
 
-    opinion, confidence, signal_reasons = _opinion_from_metrics(latest_fin, latest_stock)
-
     key_thesis: list[str] = []
     for value in llm_data.get("key_thesis") or []:
         text = _clean_text(value, 220)
@@ -781,9 +688,9 @@ def build_auditor_safe_finance_packet(
 
     llm_summary = _clean_text(llm_data.get("summary"), 700)
     if llm_summary and "LLM 분석 실패" not in llm_summary and "validation errors" not in llm_summary:
-        summary = _align_summary_to_opinion(llm_summary, opinion, signal_reasons)
+        summary = llm_summary
     else:
-        summary = _aligned_opinion_summary_sentence(opinion, signal_reasons)
+        summary = "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다."
 
     source_contexts = [
         f"financial_csv={finance_source}",
@@ -800,8 +707,6 @@ def build_auditor_safe_finance_packet(
         "company_name": company_name,
         "company_dir": company_dir,
         "industry_type": llm_data.get("industry_type") or "deeptech_semiconductor",
-        "opinion": opinion,
-        "confidence": confidence,
         "summary": summary,
         "key_thesis": key_thesis[:8],
         "key_risks": key_risks[:8],
@@ -816,7 +721,6 @@ def build_auditor_safe_finance_packet(
             "latest_stock_metric": latest_stock,
             "latest_yearly_summary": latest_yearly,
             "latest_recent_stock_row": latest_recent,
-            "signal_reasons": signal_reasons,
             "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv",
         },
         "packet_version": "finance_prompts_grounded_v4_compact",
@@ -848,8 +752,6 @@ def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
         "agent": "finance",
         "company_name": packet.get("company_name") or packet.get("company") or "",
         "industry_type": packet.get("industry_type") or "deeptech_semiconductor",
-        "opinion": packet.get("opinion") or "보유",
-        "confidence": packet.get("confidence") or 0.55,
         "summary": packet.get("summary") or "",
         "key_thesis": (packet.get("key_thesis") or [])[:8],
         "key_risks": (packet.get("key_risks") or [])[:8],

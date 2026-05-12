@@ -4,13 +4,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[3]
-DATA_DIR = BASE_DIR / "data" / "finance_data"
 
-WARNING_DIR = DATA_DIR / "warning_data"
-STOCK_DIR = DATA_DIR / "stock_data"
-FINANCIAL_DIR = DATA_DIR / "financial statements_data"
-VKOSPI_DIR    = DATA_DIR / "vkospi_data"
-VKOSPI_CSV    = VKOSPI_DIR / "vkospi.csv"
+WARNING_DIR  = BASE_DIR / "data" / "_global_common"
+STOCK_DIR    = BASE_DIR / "data"   # runner.py에서 기업명 폴더를 붙임
+FINANCIAL_DIR = BASE_DIR / "data"  # 동일
+DATA_DIR = BASE_DIR / "data" / "finance_data"
+VKOSPI_CSV = BASE_DIR / "data" / "_global_common" / "vkospi.csv"
 
 CORP_CODES_PATH = Path(__file__).resolve().parent / "corp_codes.csv"
 RND_PATH = Path(__file__).resolve().parent / "rnd.csv"

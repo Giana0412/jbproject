@@ -35,20 +35,7 @@ def get_krx_session() -> requests.Session:
         return session
 
 
-def fetch_vkospi(session: requests.Session, months: int = 3) -> pd.DataFrame:
-    """
-    KRX에서 VKOSPI 데이터를 수집합니다.
-    months: 조회 기간 (기본 3개월)
-    """
-    from datetime import datetime, timedelta
-
-    end_dt   = datetime.today()
-    start_dt = end_dt - timedelta(days=30 * months)
-    start_str = start_dt.strftime("%Y%m%d")
-    end_str   = end_dt.strftime("%Y%m%d")
-
-    print(f"[vkospi] 조회 기간: {start_str} ~ {end_str}")
-
+def fetch_vkospi(session: requests.Session) -> pd.DataFrame:
     headers = {
         "accept": "application/json, text/javascript, */*; q=0.01",
         "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
@@ -68,8 +55,6 @@ def fetch_vkospi(session: requests.Session, months: int = 3) -> pd.DataFrame:
         "idxCd2": "300",
         "codeNmidxCd_finder_drvetcidx0_0": "코스피 200 변동성지수",
         "param1idxCd_finder_drvetcidx0_0": "",
-        "strtDd": start_str,
-        "endDd": end_str,
         "csvxls_isNo": "false",
     }
 
