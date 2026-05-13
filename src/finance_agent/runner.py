@@ -246,15 +246,15 @@ def write_json(path: Path, payload: dict[str, Any]) -> Path:
 # -----------------------------------------------------------------------------
 # 목적
 # - 팀원이 만든 prompts.py는 그대로 사용한다.
-# - LLM이 prompts.py 규칙에 따라 만든 summary/key_thesis/key_risks/evidence/rationale을
+# - LLM이 prompts.py 규칙에 따라 만든 summary/key_thesis/key_risks를
 #   최종 Chair 보고서에 최대한 반영한다.
 # - 다만 First Auditor는 claim 단위로 숫자·기간·단위·evidence_id를 검증하므로,
 #   pass/fail 대상 claims[]는 로컬 CSV에서 직접 확인 가능한 수치로 정규화한다.
 #
 # 구조
 # 1) prompts.py → analyze_finance() → llm_data 생성
-# 2) llm_data.evidence의 metric/rationale을 로컬 CSV metric과 매칭
-# 3) 매칭된 항목은 보고서용 report_core_points에 반영
+# 2) 로컬 CSV metric을 보고서용 report_core_points에 반영
+# 3) LLM의 key_thesis/key_risks는 Chair View에 반영
 # 4) Auditor용 claims[]는 evidence_id와 1:1 연결된 안전 claim만 생성
 # 5) 검증 packet은 중복 alias 없이 evidence/claims와 최소 raw_payload만 보존
 # -----------------------------------------------------------------------------
@@ -409,85 +409,12 @@ METRIC_DESCRIPTIONS: dict[str, str] = {
 }
 
 
-PROMPT_METRIC_ALIASES: list[tuple[str, tuple[str, ...]]] = [
-    ("sales_growth_%", ("sales_growth", "매출성장", "매출 성장")),
-    ("operating_margin_%", ("operating_margin", "영업이익률", "영업 이익률")),
-    ("ROE_%", ("roe", "자기자본")),
-    ("fcf", ("fcf", "free cash", "현금흐름", "현금 흐름")),
-    ("debt_ratio_%", ("debt_ratio", "부채비율", "부채 비율")),
-    ("current_ratio_%", ("current_ratio", "유동비율", "유동 비율")),
-    ("annual_return_%", ("annual_return", "연수익률", "연 수익률", "수익률")),
-    ("annual_mdd_%", ("annual_mdd", "mdd", "최대낙폭", "최대 낙폭")),
-    ("volume_mean", ("volume", "거래량")),
-    ("volume_ma_ratio_mean", ("이동평균", "이동 평균", "ma_ratio", "moving average")),
-    ("vkospi_mean", ("vkospi", "변동성지수", "변동성 지수")),
-]
-
-
-def _canonical_metric(metric: Any) -> str | None:
-    text = str(metric or "").strip().lower()
-    if not text:
-        return None
-    normalized = text.replace(" ", "_")
-    for key in METRIC_LABELS:
-        if normalized == key.lower() or text == METRIC_LABELS[key].lower():
-            return key
-    for key, aliases in PROMPT_METRIC_ALIASES:
-        for alias in aliases:
-            if alias.lower() in text:
-                if key == "annual_return_%" and "mdd" in text:
-                    continue
-                if key == "volume_mean" and ("이동" in text or "ma_ratio" in text):
-                    continue
-                return key
-    return None
-
-
-def _prompt_evidence_items(llm_data: dict[str, Any]) -> list[dict[str, Any]]:
-    values = llm_data.get("evidence") if isinstance(llm_data, dict) else []
-    return [v for v in values if isinstance(v, dict)] if isinstance(values, list) else []
-
-
-def _build_report_points_from_prompt(
+def _build_report_points_from_metrics(
     *,
     company_name: str,
-    prompt_items: list[dict[str, Any]],
     evidence_by_metric: dict[str, dict[str, Any]],
-) -> tuple[list[str], list[dict[str, Any]], list[str]]:
+) -> tuple[list[str], list[str]]:
     report_points: list[str] = []
-    prompt_report_items: list[dict[str, Any]] = []
-    used_metrics: set[str] = set()
-
-    for item in prompt_items:
-        metric = _canonical_metric(item.get("metric"))
-        rationale = _clean_text(item.get("rationale"), 260)
-        if not metric or metric not in evidence_by_metric:
-            continue
-        ev = evidence_by_metric[metric]
-        label = METRIC_LABELS.get(metric, metric)
-        value_text = _fmt_metric_value(ev.get("value"), ev.get("unit"))
-        period = ev.get("period") or "최근"
-        if rationale and "산출 불가" not in rationale:
-            point = f"{label}: {rationale} (검증값: {period} 기준 {value_text})"
-        else:
-            point = f"{label}: {company_name} {period} 기준 {label} 값은 {value_text}이며, {METRIC_DESCRIPTIONS.get(metric, '재무·주가 판단에 필요한 지표입니다')}"
-        if point not in report_points:
-            report_points.append(point)
-        prompt_report_items.append(
-            {
-                "metric": metric,
-                "label": label,
-                "prompt_value": item.get("value"),
-                "prompt_rationale": rationale,
-                "matched_evidence_id": ev.get("evidence_id"),
-                "verified_value": ev.get("value"),
-                "unit": ev.get("unit"),
-                "period": ev.get("period"),
-                "report_sentence": point,
-            }
-        )
-        used_metrics.add(metric)
-
     missing_metrics: list[str] = []
     mandatory_order = [
         "sales_growth_%",
@@ -503,8 +430,6 @@ def _build_report_points_from_prompt(
     ]
     for metric in mandatory_order:
         label = METRIC_LABELS.get(metric, metric)
-        if metric in used_metrics:
-            continue
         if metric in evidence_by_metric:
             ev = evidence_by_metric[metric]
             value_text = _fmt_metric_value(ev.get("value"), ev.get("unit"))
@@ -515,7 +440,7 @@ def _build_report_points_from_prompt(
         else:
             missing_metrics.append(label)
 
-    return report_points, prompt_report_items, missing_metrics
+    return report_points, missing_metrics
 
 
 def build_auditor_safe_finance_packet(
@@ -654,10 +579,8 @@ def build_auditor_safe_finance_packet(
             )
         )
 
-    prompt_items = _prompt_evidence_items(llm_data)
-    report_core_points, _prompt_report_items, missing_metrics = _build_report_points_from_prompt(
+    report_core_points, missing_metrics = _build_report_points_from_metrics(
         company_name=company_name,
-        prompt_items=prompt_items,
         evidence_by_metric=evidence_by_metric,
     )
 
@@ -696,7 +619,7 @@ def build_auditor_safe_finance_packet(
         f"financial_csv={finance_source}",
         f"stock_csv={stock_source}",
         f"warning_stock_csv={warning_source}",
-        "prompts.py evidence/rationale is preserved in report_core_points.",
+        "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
         "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
     ]
     if missing_metrics:
@@ -732,22 +655,9 @@ def build_auditor_safe_finance_packet(
 def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
     """Full audit packet에서 Chair Agent/terminal용 경량 뷰만 추출한다.
 
-    claims, evidence, raw_payload, source_contexts 등
+    claims, raw_payload, source_contexts 등
     auditor 전용 필드는 포함하지 않는다.
     """
-    # evidence 필드: snippet/summary 수준의 요약 목록만 전달
-    evidence_items: list[dict[str, Any]] = []
-    for ev in (packet.get("evidence") or packet.get("evidences") or []):
-        if not isinstance(ev, dict):
-            continue
-        evidence_items.append({
-            "metric": ev.get("label") or ev.get("metric"),
-            "value": ev.get("value"),
-            "unit": ev.get("unit"),
-            "period": ev.get("period"),
-            "snippet": ev.get("snippet") or ev.get("summary"),
-        })
-
     return {
         "agent": "finance",
         "company_name": packet.get("company_name") or packet.get("company") or "",
@@ -755,7 +665,6 @@ def to_chair_view(packet: dict[str, Any]) -> dict[str, Any]:
         "summary": packet.get("summary") or "",
         "key_thesis": (packet.get("key_thesis") or [])[:8],
         "key_risks": (packet.get("key_risks") or [])[:8],
-        "evidence": evidence_items[:12],
         "warning_note": packet.get("warning_note"),
     }
 
@@ -814,7 +723,6 @@ def run_finance_agent(company_name: str, display_name: str | None = None) -> dic
             "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
             "key_thesis": [],
             "key_risks": [],
-            "evidence": [],
             "warning_note": None,
             "llm_error": str(exc),
         }
