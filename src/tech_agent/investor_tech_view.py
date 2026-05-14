@@ -62,9 +62,120 @@ except Exception:  # pragma: no cover - script fallback
         return path
 
 
+try:  # prompt/rubric policy is the single source of truth for deterministic outputs too.
+    from .prompts import (
+        CAPITAL_AND_DILUTION_POLICY,
+        DATA_QUALITY_POLICY,
+        EVIDENCE_DEDUP_POLICY,
+        EVIDENCE_SOURCE_PRIORITY,
+        FINAL_TECH_SCORE_POLICY,
+        INVESTOR_OUTPUT_POLICY,
+        LITERATURE_APPLICATION_POLICY,
+        TECH_EVALUATION_CRITERIA_MAP,
+        TECH_TO_VALUE_BRIDGE_PROMPT,
+    )
+except Exception:  # pragma: no cover - script fallback
+    try:
+        from tech_agent.prompts import (
+            CAPITAL_AND_DILUTION_POLICY,
+            DATA_QUALITY_POLICY,
+            EVIDENCE_DEDUP_POLICY,
+            EVIDENCE_SOURCE_PRIORITY,
+            FINAL_TECH_SCORE_POLICY,
+            INVESTOR_OUTPUT_POLICY,
+            LITERATURE_APPLICATION_POLICY,
+            TECH_EVALUATION_CRITERIA_MAP,
+            TECH_TO_VALUE_BRIDGE_PROMPT,
+        )
+    except Exception:
+        CAPITAL_AND_DILUTION_POLICY = ""
+        DATA_QUALITY_POLICY = ""
+        EVIDENCE_DEDUP_POLICY = ""
+        EVIDENCE_SOURCE_PRIORITY = []
+        FINAL_TECH_SCORE_POLICY = {
+            "description": "개인투자자용 최종 Tech 점수 정책을 불러오지 못해 기본 가중치를 사용합니다.",
+            "weights": {
+                "tech_to_value_bridge": 0.45,
+                "ip_evidence_composite": 0.20,
+                "excel_quantified_evidence": 0.20,
+                "evidence_confidence": 0.15,
+            },
+            "grade_thresholds": {
+                "INVESTOR_TECH_CONVICTION": 82,
+                "TECH_TO_VALUE_READY": 68,
+                "COMMERCIALIZATION_WATCH": 52,
+                "EVIDENCE_WEAK_OR_EARLY": 0,
+            },
+        }
+        INVESTOR_OUTPUT_POLICY = ""
+        LITERATURE_APPLICATION_POLICY = ""
+        TECH_EVALUATION_CRITERIA_MAP = {}
+        TECH_TO_VALUE_BRIDGE_PROMPT = ""
+
+
+def _policy_weights() -> dict[str, float]:
+    raw = FINAL_TECH_SCORE_POLICY.get("weights") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else {}
+    if not isinstance(raw, dict) or not raw:
+        raw = {
+            "tech_to_value_bridge": 0.45,
+            "ip_evidence_composite": 0.20,
+            "excel_quantified_evidence": 0.20,
+            "evidence_confidence": 0.15,
+        }
+    weights: dict[str, float] = {}
+    for key, value in raw.items():
+        try:
+            weights[str(key)] = float(value)
+        except Exception:
+            continue
+    total = sum(weights.values())
+    if total > 0 and abs(total - 1.0) > 0.0001:
+        weights = {k: round(v / total, 6) for k, v in weights.items()}
+    return weights
+
+
+def _policy_grade_labels() -> list[tuple[float, str, str]]:
+    thresholds = FINAL_TECH_SCORE_POLICY.get("grade_thresholds") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else {}
+    if not isinstance(thresholds, dict) or not thresholds:
+        thresholds = {
+            "INVESTOR_TECH_CONVICTION": 82,
+            "TECH_TO_VALUE_READY": 68,
+            "COMMERCIALIZATION_WATCH": 52,
+            "EVIDENCE_WEAK_OR_EARLY": 0,
+        }
+    descriptions = (FINAL_TECH_SCORE_POLICY.get("interpretation") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else {}) or {}
+    default_labels = {
+        "INVESTOR_TECH_CONVICTION": "기술-사업화 근거가 강한 확신형",
+        "TECH_TO_VALUE_READY": "사업화 연결성이 확인되는 준비형",
+        "COMMERCIALIZATION_WATCH": "사업화 전환을 추적할 관찰형",
+        "EVIDENCE_WEAK_OR_EARLY": "근거 보강이 필요한 초기/제한형",
+    }
+    rows: list[tuple[float, str, str]] = []
+    for code, threshold in thresholds.items():
+        try:
+            rows.append((float(threshold), str(code), str(descriptions.get(code) or default_labels.get(code) or code)))
+        except Exception:
+            continue
+    return sorted(rows, key=lambda x: x[0], reverse=True)
+
+
+def _prompt_policy_snapshot() -> dict[str, Any]:
+    return {
+        "final_score_policy": FINAL_TECH_SCORE_POLICY,
+        "criteria_map": TECH_EVALUATION_CRITERIA_MAP,
+        "tech_to_value_bridge_prompt": TECH_TO_VALUE_BRIDGE_PROMPT,
+        "investor_output_policy": INVESTOR_OUTPUT_POLICY,
+        "literature_application_policy": LITERATURE_APPLICATION_POLICY,
+        "data_quality_policy": DATA_QUALITY_POLICY,
+        "capital_and_dilution_policy": CAPITAL_AND_DILUTION_POLICY,
+        "evidence_dedup_policy": EVIDENCE_DEDUP_POLICY,
+        "evidence_source_priority": EVIDENCE_SOURCE_PRIORITY,
+    }
+
+
 INVESTOR_VIEW_VERSION = "tech-investor-scorecard-v2"
 
-CRITERIA_KR = {
+CRITERIA_KR = dict(TECH_EVALUATION_CRITERIA_MAP) or {
     "technical_differentiation": "기술 차별성",
     "manufacturability": "양산성",
     "customer_adoption": "고객 채택도",
@@ -74,19 +185,10 @@ CRITERIA_KR = {
     "investment_continuity": "투자 지속성",
 }
 
-FINAL_SCORE_WEIGHTS = {
-    "tech_to_value_bridge": 0.45,
-    "ip_evidence_composite": 0.20,
-    "excel_quantified_evidence": 0.20,
-    "evidence_confidence": 0.15,
-}
 
-GRADE_LABELS = [
-    (82.0, "INVESTOR_TECH_CONVICTION", "기술-사업화 근거가 강한 확신형"),
-    (68.0, "TECH_TO_VALUE_READY", "사업화 연결성이 확인되는 준비형"),
-    (52.0, "COMMERCIALIZATION_WATCH", "사업화 전환을 추적할 관찰형"),
-    (0.0, "EVIDENCE_WEAK_OR_EARLY", "근거 보강이 필요한 초기/제한형"),
-]
+FINAL_SCORE_WEIGHTS = _policy_weights()
+
+GRADE_LABELS = _policy_grade_labels()
 
 MARKER_START = "<!-- TECH_INVESTOR_SCORECARD_START -->"
 MARKER_END = "<!-- TECH_INVESTOR_SCORECARD_END -->"
@@ -392,6 +494,106 @@ def _extract_evidence_confidence(summary: dict[str, Any], agent_packet: dict[str
     return score, meta
 
 
+
+def _score_commercialization_and_funding_signal(
+    summary: dict[str, Any],
+    metric_rows: list[dict[str, Any]],
+    feature_docs: dict[str, dict[str, Any]],
+    patent_doc: dict[str, Any] | None,
+    bridge_meta: dict[str, Any],
+) -> tuple[float, dict[str, Any]]:
+    """Score the prompt-policy layer for commercialization/funding continuity.
+
+    This is deliberately conservative: it rewards explicit company data about R&D,
+    patents, production/customer/commercialization, government projects, technology
+    transfer, or growth-purpose CAPEX/funding, and it does not infer those events
+    from generic market narratives.
+    """
+    signals: list[str] = []
+    warnings: list[str] = []
+    score = 45.0
+
+    text_pool: list[str] = []
+    for row in metric_rows[:300]:
+        if not isinstance(row, dict):
+            continue
+        text_pool.append(
+            " ".join(
+                _clean(row.get(k), 220, none="")
+                for k in ("category", "item_name", "metric_name", "content", "quantifiable_plan", "metric_value_source", "source_text")
+            )
+        )
+    for value in summary.get("key_takeaways") or summary.get("takeaways") or []:
+        text_pool.append(_clean(value, 260, none=""))
+
+    joined = " ".join(x for x in text_pool if x)
+    keyword_groups = {
+        "rd": ["R&D", "연구개발", "연구 개발", "개발비", "r&d"],
+        "commercial": ["양산", "고객", "납품", "매출", "수주", "인증", "공급", "라인"],
+        "government": ["정부과제", "국책과제", "과제 수주", "정부 R&D", "지원사업"],
+        "transfer": ["기술이전", "라이선스", "license", "licensing"],
+        "funding": ["CAPEX", "설비투자", "시설투자", "CB", "BW", "유상증자", "메자닌", "전환사채"],
+    }
+    detected: dict[str, bool] = {}
+    for group, keys in keyword_groups.items():
+        hit = any(k.lower() in joined.lower() for k in keys)
+        detected[group] = hit
+        if hit:
+            signals.append(group)
+
+    if detected.get("rd"):
+        score += 8.0
+    if detected.get("commercial"):
+        score += 14.0
+    if detected.get("government"):
+        score += 5.0
+    if detected.get("transfer"):
+        score += 4.0
+    if detected.get("funding"):
+        score += 3.0
+
+    patent_doc = patent_doc or {}
+    recent_patents = _to_float(_first_present(patent_doc.get("recent_5y_patents"), patent_doc.get("recent_patents"), patent_doc.get("recent_patent_count")))
+    if recent_patents is not None and recent_patents > 0:
+        score += min(10.0, recent_patents / 20.0)
+        signals.append("recent_patent_activity")
+
+    for feature_key, doc in feature_docs.items():
+        if not isinstance(doc, dict) or not doc:
+            warnings.append(f"{feature_key}_feature_missing_or_limited")
+            continue
+        coverage_values = [v for k, v in doc.items() if "coverage" in str(k).lower() or "rate" in str(k).lower()]
+        numeric = [_to_float(v) for v in coverage_values]
+        numeric = [v for v in numeric if v is not None]
+        if numeric and max(numeric) > 0:
+            score += 1.5
+
+    bridge_signal = _clean(bridge_meta.get("signal") or bridge_meta.get("grade"), 120, none="")
+    if bridge_signal:
+        if any(token in bridge_signal for token in ["WEAK", "GAP", "취약", "괴리"]):
+            score -= 8.0
+        elif any(token in bridge_signal for token in ["READY", "POSITIVE", "CONFIRMED", "확인", "긍정"]):
+            score += 6.0
+
+    if not detected.get("commercial"):
+        warnings.append("customer_mass_production_revenue_signal_limited")
+        score = min(score, 72.0)
+    if not detected.get("rd") and recent_patents is None:
+        warnings.append("rd_or_recent_patent_continuity_limited")
+    if not detected.get("funding"):
+        warnings.append("capital_raising_signal_not_explicitly_detected")
+
+    score = round(max(0.0, min(100.0, score)), 2)
+    return score, {
+        "score": score,
+        "detected_signal_groups": sorted(set(signals)),
+        "detected_flags": detected,
+        "recent_5y_patents": recent_patents,
+        "warnings": _dedupe_list(warnings, limit=12),
+        "policy_reference": "CAPITAL_AND_DILUTION_POLICY + TECH_TO_VALUE_BRIDGE_PROMPT",
+    }
+
+
 def _grade(score: float | None) -> dict[str, Any]:
     if score is None:
         return {"code": "UNKNOWN", "label": "확인 제한", "threshold": None}
@@ -577,42 +779,58 @@ def build_investor_tech_scorecard(company_dir: str, company_name: str | None = N
     ip_score, ip_meta = _extract_ip_composite(ip_comp, feature_docs)
     excel_score, excel_meta = _score_excel_quantified(excel_frame, metric_rows)
     evidence_score, evidence_meta = _extract_evidence_confidence(summary, agent_packet, patent_doc, excel_meta)
+    commercialization_score, commercialization_meta = _score_commercialization_and_funding_signal(
+        summary,
+        metric_rows,
+        feature_docs,
+        patent_doc,
+        bridge_meta,
+    )
 
     # 결측값이 있어도 전체 파이프라인이 멈추지 않도록 보수 기본값을 둔다.
     bridge_score = bridge_score if bridge_score is not None else 50.0
     ip_score = ip_score if ip_score is not None else 45.0
     evidence_score = evidence_score if evidence_score is not None else 45.0
+    commercialization_score = commercialization_score if commercialization_score is not None else 45.0
 
     components = {
         "tech_to_value_bridge": {
             "label": "Tech-to-Value Bridge",
             "score": round(float(bridge_score), 2),
-            "weight": FINAL_SCORE_WEIGHTS["tech_to_value_bridge"],
+            "weight": FINAL_SCORE_WEIGHTS.get("tech_to_value_bridge", 0.45),
             "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성",
             "meta": bridge_meta,
         },
         "ip_evidence_composite": {
             "label": "IP Evidence Composite",
             "score": round(float(ip_score), 2),
-            "weight": FINAL_SCORE_WEIGHTS["ip_evidence_composite"],
+            "weight": FINAL_SCORE_WEIGHTS.get("ip_evidence_composite", 0.20),
             "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질",
             "meta": ip_meta,
         },
         "excel_quantified_evidence": {
             "label": "Excel 기반 정량 근거",
             "score": round(float(excel_score), 2),
-            "weight": FINAL_SCORE_WEIGHTS["excel_quantified_evidence"],
+            "weight": FINAL_SCORE_WEIGHTS.get("excel_quantified_evidence", 0.20),
             "meaning": "템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지",
             "meta": excel_meta,
         },
         "evidence_confidence": {
             "label": "근거 직접성·충분성",
             "score": round(float(evidence_score), 2),
-            "weight": FINAL_SCORE_WEIGHTS["evidence_confidence"],
+            "weight": FINAL_SCORE_WEIGHTS.get("evidence_confidence", 0.15),
             "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성",
             "meta": evidence_meta,
         },
     }
+    if "commercialization_and_funding_signal" in FINAL_SCORE_WEIGHTS:
+        components["commercialization_and_funding_signal"] = {
+            "label": "사업화·성장자금 지속성",
+            "score": round(float(commercialization_score), 2),
+            "weight": FINAL_SCORE_WEIGHTS.get("commercialization_and_funding_signal", 0.0),
+            "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도",
+            "meta": commercialization_meta,
+        }
 
     final_score = round(sum(item["score"] * item["weight"] for item in components.values()), 2)
     grade = _grade(final_score)
@@ -648,9 +866,12 @@ def build_investor_tech_scorecard(company_dir: str, company_name: str | None = N
         "final_tech_investor_score": final_score,
         "final_tech_investor_grade": grade,
         "score_policy": {
-            "description": "개인투자자 관점에서는 여러 점수를 나열하기보다 Tech-to-Value, IP Evidence, Excel 근거 충실도, 근거 직접성을 하나의 최종 점수로 합성한다.",
+            "description": FINAL_TECH_SCORE_POLICY.get("description") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else "개인투자자 관점에서는 여러 점수를 하나의 최종 Tech 점수로 합성한다.",
             "weights": FINAL_SCORE_WEIGHTS,
+            "grade_thresholds": FINAL_TECH_SCORE_POLICY.get("grade_thresholds") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else {},
+            "score_caps": FINAL_TECH_SCORE_POLICY.get("score_caps") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else {},
         },
+        "prompt_policy_alignment": _prompt_policy_snapshot(),
         "score_components": components,
         "score_component_rows": _component_rows(components),
         "key_takeaways": takeaways,
@@ -659,6 +880,8 @@ def build_investor_tech_scorecard(company_dir: str, company_name: str | None = N
             "이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.",
             "KIPRIS Plus 유료 endpoint 접근 권한 또는 호출 제한으로 일부 청구항·패밀리·인용 데이터가 부족하면 보수적으로 반영합니다.",
             "Excel 템플릿 값은 복사 근거가 아니라 정량화 프레임이며, 실제 기업별 자료가 채워진 항목만 점수화합니다.",
+            "CB/BW·유상증자·정부과제·기술이전 신호는 성장자금과 희석/오버행 리스크를 분리해 보조 레이어로만 해석합니다.",
+            "R&D 비용은 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진은 commercial outcome으로 구분합니다.",
         ],
         "source_paths": source_paths,
     }
@@ -720,6 +943,13 @@ def render_investor_tech_scorecard_md(scorecard: dict[str, Any]) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
+
+
+def render_investor_tech_view_markdown(scorecard: dict[str, Any]) -> str:
+    """Backward-compatible alias used by tech_full_report.py."""
+    return render_investor_tech_scorecard_md(scorecard)
+
+
 def _replace_or_append_marked_block(text: str, block: str) -> str:
     text = text or ""
     if MARKER_START in text and MARKER_END in text:
@@ -737,6 +967,7 @@ def merge_investor_scorecard_into_summary(summary: dict[str, Any], scorecard: di
     selected["investor_final_tech_grade"] = scorecard.get("final_tech_investor_grade")
     selected["investor_evidence_count"] = len(scorecard.get("investor_evidence") or [])
     selected["excel_quantified_evidence_score"] = ((scorecard.get("score_components") or {}).get("excel_quantified_evidence") or {}).get("score")
+    selected["commercialization_and_funding_signal_score"] = ((scorecard.get("score_components") or {}).get("commercialization_and_funding_signal") or {}).get("score")
 
     tv["investor_final_tech_score"] = scorecard.get("final_tech_investor_score")
     tv["investor_final_tech_grade"] = scorecard.get("final_tech_investor_grade")

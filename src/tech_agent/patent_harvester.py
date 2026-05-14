@@ -35,7 +35,27 @@ except Exception:
 
 
 PATENT_EXTS = {".csv", ".tsv", ".xlsx", ".xlsm", ".txt", ".md", ".json"}
-PATENT_FILE_KEYWORDS = ["kipris", "patent", "patents", "특허", "산업재산권", "ip_"]
+PATENT_FILE_KEYWORDS = ["kipris", "patent", "patents", "특허", "산업재산권", "bibliographic"]
+GENERATED_PATENT_SKIP_KEYWORDS = [
+    "claims_normalized",
+    "citations_normalized",
+    "family_normalized",
+    "tech_ip_evidence_composite",
+    "tech_ip_claim_features",
+    "tech_ip_citation_features",
+    "tech_ip_family_features",
+    "tech_ip_legal_features",
+    "tech_ip_ml",
+    "tech_peer",
+    "excel_quantified",
+    "template",
+    "inventory",
+    "summary",
+    "request_targets",
+    "similarity",
+    "top_pairs",
+    "peer",
+]
 
 SEMICONDUCTOR_IPC_PREFIXES = {
     "H01L", "H10B", "H10D", "H10F", "H10H", "H10K", "H10N", "H10P", "H10W",
@@ -340,35 +360,63 @@ def _read_text_rows(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def _is_usable_patent_source(path: Path) -> bool:
+    if not path.is_file() or path.suffix.lower() not in PATENT_EXTS:
+        return False
+    name = path.name.lower()
+    if path.name.startswith("~$"):
+        return False
+    if any(skip in name for skip in GENERATED_PATENT_SKIP_KEYWORDS):
+        return False
+    return any(key.lower() in name for key in PATENT_FILE_KEYWORDS)
+
+
 def _find_patent_files(company_dir: str) -> list[Path]:
-    search_dirs = [
+    company_tech_dir = company_agent_dir(company_dir, "tech", create=True)
+
+    source_dirs = [
+        company_tech_dir / "source",
         tech_source_dir(company_dir),
         field_common_dir("data") / "patents" / company_dir,
         field_common_dir("data") / "patent" / company_dir,
         field_common_dir("data") / "kipris" / company_dir,
     ]
 
-    files: list[Path] = []
+    source_explicit = [
+        company_tech_dir / "source" / f"kipris_{company_dir}_patents.csv",
+        company_tech_dir / "source" / f"{company_dir}_kipris_patents.csv",
+        company_tech_dir / "source" / f"{company_dir}_kipris_bibliographic.csv",
+    ]
+    files: list[Path] = [p for p in source_explicit if p.exists() and p.is_file()]
 
-    for base in search_dirs:
+    for base in source_dirs:
         if not base.exists():
             continue
-
         for path in base.rglob("*"):
-            if not path.is_file():
-                continue
-            if path.suffix.lower() not in PATENT_EXTS:
-                continue
-
-            name = path.name.lower()
-            if any(key.lower() in name for key in PATENT_FILE_KEYWORDS):
+            if _is_usable_patent_source(path):
                 files.append(path)
 
+    # If no manual/free source export exists, use generated normalized aliases.
+    # Do not mix both, because that inflates source counts and duplicate records.
     if not files:
-        for base in search_dirs:
+        generated_explicit = [
+            company_tech_dir / f"{company_dir}_kipris_bibliographic_normalized.csv",
+            company_tech_dir / f"{company_dir}_kipris_patents_normalized.csv",
+            company_tech_dir / f"{company_dir}_tech_patent_normalized.csv",
+        ]
+        files.extend([p for p in generated_explicit if p.exists() and p.is_file()])
+        for path in company_tech_dir.glob("*kipris*normalized*.csv"):
+            if _is_usable_patent_source(path):
+                files.append(path)
+        for path in company_tech_dir.glob("*patent*normalized*.csv"):
+            if _is_usable_patent_source(path):
+                files.append(path)
+
+    # Last-resort fallback: only scan source folders, not generated output root.
+    if not files:
+        for base in [company_tech_dir / "source", tech_source_dir(company_dir)]:
             if not base.exists():
                 continue
-
             for path in base.rglob("*"):
                 if path.is_file() and path.suffix.lower() in {".csv", ".xlsx", ".txt", ".json"}:
                     files.append(path)

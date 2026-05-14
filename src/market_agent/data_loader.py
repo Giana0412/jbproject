@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 import os
 import re
@@ -39,24 +40,19 @@ def _same_workbook_name(path: Path) -> bool:
 def _existing_file(path: Path | str | None) -> Path | None:
     if not path:
         return None
+
     p = Path(path)
     try:
         if p.exists() and p.is_file():
             return p
     except Exception:
         return None
+
     return None
 
 
 def _candidate_workbook_paths() -> list[Path]:
-    """Return market workbook candidates in compatibility-priority order.
-
-    The project recently moved from workspace/ to data/.  Some branches use
-    data/반도체/_sector_common/source_data/, while older/current local folders may
-    still have data/반도체/common/data/ or data/반도체/_sector_common/data/.
-    This resolver accepts all known layouts so Market Agent does not fail when
-    the Excel file exists in a compatible location.
-    """
+    
     env_path = os.getenv("MARKET_WORKBOOK_PATH", "").strip()
     candidates: list[Path] = []
 
@@ -86,6 +82,7 @@ def _candidate_workbook_paths() -> list[Path]:
         if key not in seen:
             seen.add(key)
             unique.append(p)
+
     return unique
 
 
@@ -94,17 +91,19 @@ def _recursive_find_workbook(search_roots: Iterable[Path]) -> Path | None:
     for root in search_roots:
         if not root.exists() or not root.is_dir():
             continue
+
         try:
             for path in root.rglob("*.xlsx"):
                 if _same_workbook_name(path):
                     return path
         except Exception:
             continue
+
     return None
 
 
 def resolve_workbook_path(destination: str | Path | None = None) -> Path:
-    """Resolve the Market workbook from all supported project layouts."""
+    
     explicit = _existing_file(destination)
     if explicit:
         return explicit
@@ -121,49 +120,81 @@ def resolve_workbook_path(destination: str | Path | None = None) -> Path:
     if recursive:
         return recursive
 
-    # Return the preferred canonical path for a clear error / optional download.
+    # Return preferred path only for compatibility/error messages.
     return Path(destination or MARKET_WORKBOOK_PATH)
 
 
 def download_workbook(destination: str | Path | None = None) -> Path:
-    """Return the local workbook path, downloading only when explicitly possible.
-
-    Historical function name kept for backward compatibility with runner.py.
-    """
+   
     path = resolve_workbook_path(destination)
-    if path.exists():
+
+    if path.exists() and path.is_file():
         return path
 
-    url = (MARKET_WORKBOOK_URL or "").strip()
-    if url:
-        try:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            response = requests.get(url, timeout=int(os.getenv("REQUEST_TIMEOUT", "30") or 30))
-            response.raise_for_status()
-            path.write_bytes(response.content)
-            if path.exists() and path.stat().st_size > 0:
-                return path
-        except Exception:
-            # Fall through to the detailed FileNotFoundError below.
-            pass
-
-    checked = "\n".join(f"- {p}" for p in _candidate_workbook_paths())
     raise FileNotFoundError(
-        "Market workbook not found.\n"
-        f"Expected filename: {WORKBOOK_FILENAME}\n"
-        "Checked candidate paths:\n"
-        f"{checked}\n\n"
-        "Recommended fix: keep one copy at either\n"
-        "- data/반도체/_sector_common/source_data/Market_통합.xlsx  (new canonical)\n"
-        "- data/반도체/_sector_common/data/Market_통합.xlsx         (existing sector common)\n"
-        "- data/반도체/common/data/Market_통합.xlsx                 (legacy common)\n"
+        "Local Market workbook not found. "
+        "If MARKET_WORKBOOK_URL is set, load_workbook() will read it in memory."
     )
 
 
+def _get_workbook_url() -> str:
+    
+    url = os.getenv("MARKET_WORKBOOK_URL", "") or MARKET_WORKBOOK_URL or ""
+    return url.strip().strip('"').strip("'")
+
+
+def _load_excel_from_url() -> pd.ExcelFile:
+    
+    url = _get_workbook_url()
+
+    if not url:
+        checked = "\n".join(f"- {p}" for p in _candidate_workbook_paths())
+        raise FileNotFoundError(
+            "Market workbook not found and MARKET_WORKBOOK_URL is empty.\n"
+            f"Expected filename: {WORKBOOK_FILENAME}\n"
+            "Checked candidate paths:\n"
+            f"{checked}\n\n"
+            "Set MARKET_WORKBOOK_URL in .env with a raw xlsx URL."
+        )
+
+    response = requests.get(
+        url,
+        timeout=int(os.getenv("REQUEST_TIMEOUT", "30") or 30),
+        headers={
+            "User-Agent": "AlphaProve-MarketAgent/1.0",
+            "Accept": (
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,"
+                "application/octet-stream,*/*"
+            ),
+        },
+    )
+    response.raise_for_status()
+
+    content = response.content or b""
+
+    # xlsx is a zip container, so it usually starts with PK.
+    if len(content) < 1024 or content[:2] != b"PK":
+        raise ValueError(
+            "MARKET_WORKBOOK_URL response is not a valid xlsx file. "
+            "Use GitHub raw URL, not blob URL."
+        )
+
+    print("[Market] local workbook 없음 → MARKET_WORKBOOK_URL 원천을 메모리에서 직접 로딩")
+    print("[Market] workbook source: remote_market_workbook_in_memory")
+
+    return pd.ExcelFile(BytesIO(content))
+
+
 def load_workbook() -> WorkbookData:
-    workbook_path = download_workbook()
-    print(f"[Market] workbook path: {workbook_path}")
-    xl = pd.ExcelFile(workbook_path)
+
+    workbook_path = resolve_workbook_path()
+
+    if workbook_path.exists() and workbook_path.is_file():
+        print(f"[Market] workbook path: {workbook_path}")
+        xl = pd.ExcelFile(workbook_path)
+    else:
+        xl = _load_excel_from_url()
+
     return WorkbookData(
         df_base=xl.parse("기본"),
         df_policy=xl.parse("산업정책"),
@@ -178,6 +209,7 @@ def get_static_data(company: str, workbook: WorkbookData) -> dict:
     # 밸류체인
     chain_row = workbook.df_chain[workbook.df_chain.iloc[:, 0] == company]
     chain: dict[str, str] = {}
+
     if not chain_row.empty:
         row = chain_row.iloc[0]
         chain = {
@@ -191,6 +223,7 @@ def get_static_data(company: str, workbook: WorkbookData) -> dict:
     for _, row in workbook.df_base.iterrows():
         label = str(row.iloc[0])
         val = str(row.get(company, ""))
+
         if val not in ["nan", ""]:
             base[label] = val
 
@@ -198,6 +231,7 @@ def get_static_data(company: str, workbook: WorkbookData) -> dict:
     comp_rows = workbook.df_comp[
         workbook.df_comp.iloc[:, 0].astype(str).str.contains(company, na=False)
     ]
+
     competitors: list[dict[str, str]] = []
     for _, row in comp_rows.iterrows():
         competitors.append({
@@ -215,6 +249,7 @@ def get_static_data(company: str, workbook: WorkbookData) -> dict:
     # 산업 성장 단계
     growth_rows = workbook.df_growth.dropna(how="all").iloc[1:]
     growth: dict[str, dict[str, str]] = {}
+
     for _, row in growth_rows.iterrows():
         if str(row.iloc[0]) not in ["nan", ""]:
             growth[str(row.iloc[0])] = {
@@ -235,6 +270,7 @@ def get_static_data(company: str, workbook: WorkbookData) -> dict:
 def fallback_oecd_from_excel(workbook: WorkbookData) -> dict[str, float]:
     df = workbook.df_oecd_raw.iloc[3:].dropna(how="all")
     last_row = df.iloc[-1]
+
     return {
         "G20": float(last_row.iloc[1]),
         "한국": float(last_row.iloc[2]),

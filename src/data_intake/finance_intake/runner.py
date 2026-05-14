@@ -11,7 +11,9 @@ collect → normalize → validate → save 순서로 실행합니다.
 """
 
 import argparse
+import json
 import os
+import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -376,7 +378,7 @@ def run_vkospi_update() -> None:
 # CLI 진입점
 # =========================
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="finance_intake runner")
     parser.add_argument(
         "--mode",
@@ -388,7 +390,7 @@ def main():
     parser.add_argument("--warning-mode", choices=["update", "overwrite"], default="update")
     parser.add_argument("--warning-days", type=int, default=1)
     parser.add_argument("--sector", type=str, default="", help="섹터 폴더명 (예: 반도체)")  # 추가
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.mode in ("warning", "all"):
         run_warning(WarningConfig(mode=args.warning_mode, days=args.warning_days))
@@ -418,3 +420,170 @@ if __name__ == "__main__":
 
 # # warning은 종목 무관
 # python -m src.data_intake.finance_intake.runner --mode warning
+
+# ---------------------------------------------------------------------
+# AlphaProve unified data_intake wrapper
+# ---------------------------------------------------------------------
+def run_finance_intake(
+    company_dir: str | None = None,
+    company: str | None = None,
+    field: str = "반도체",
+    stock_code: str | None = None,
+    mode: str = "all",
+    years: list[int] | None = None,
+    force_fetch: bool = False,
+    skip_network: bool = False,
+    continue_on_error: bool = True,
+    **_: object,
+):
+    """Wrapper used by src/data_intake/runner.py.
+
+    The original finance_intake CLI requires --mode and optionally --stock.
+    Unified data_intake only knows company-dir/company, so this function resolves
+    the stock code and calls the existing finance collection functions directly.
+    """
+    from common.data_paths import company_agent_dir, company_config_path, company_slug
+
+    STOCK_CODE_BY_SLUG = {
+        "nepes": "033640",
+        "hanmi": "042700",
+        "hansol": "014680",
+        "duksan": "317330",
+        "ltc": "170920",
+    }
+
+    def _resolve_stock() -> str | None:
+        if stock_code:
+            s = str(stock_code).strip()
+            return s.zfill(6) if s.isdigit() else s
+        raw = str(company_dir or company or "").strip()
+        if raw.isdigit() and len(raw) == 6:
+            return raw
+        try:
+            slug = company_slug(raw)
+        except Exception:
+            slug = raw.lower()
+        if slug in STOCK_CODE_BY_SLUG:
+            return STOCK_CODE_BY_SLUG[slug]
+        try:
+            cfg_path = company_config_path(slug, create_parent=False)
+            if cfg_path.exists():
+                try:
+                    import yaml  # type: ignore
+                    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
+                except UnicodeDecodeError:
+                    import yaml  # type: ignore
+                    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8-sig")) or {}
+                code = str(cfg.get("stock_code") or "").strip()
+                if code:
+                    return code.zfill(6) if code.isdigit() else code
+        except Exception:
+            pass
+        return None
+
+    started = datetime.now()
+    slug = company_dir or company or "unknown"
+    out_dir = company_agent_dir(slug, "finance", create=True) / "intake"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    resolved_stock = _resolve_stock()
+    years = years or [2023, 2024, 2025]
+    steps: list[dict[str, object]] = []
+
+    if skip_network:
+        manifest = {
+            "agent": "finance",
+            "status": "SKIPPED_NETWORK_DISABLED",
+            "created_at": datetime.now().isoformat(timespec="seconds"),
+            "company_dir": company_dir,
+            "company": company,
+            "field": field,
+            "stock_code": resolved_stock,
+            "mode": mode,
+            "reason": "--skip-network 지정으로 DART/주가/KIND 수집을 생략했습니다.",
+        }
+        path = out_dir / "finance_intake_manifest.json"
+        path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[Finance Intake] manifest 저장: {path}")
+        return manifest
+
+    if not resolved_stock and mode in {"financial", "stock", "all"}:
+        manifest = {
+            "agent": "finance",
+            "status": "FAILED_NO_STOCK_CODE",
+            "created_at": datetime.now().isoformat(timespec="seconds"),
+            "company_dir": company_dir,
+            "company": company,
+            "field": field,
+            "mode": mode,
+            "error": "stock_code를 확인하지 못했습니다.",
+        }
+        path = out_dir / "finance_intake_manifest.json"
+        path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        if not continue_on_error:
+            raise ValueError(manifest["error"])
+        return manifest
+
+    def _step(name: str, func):
+        step_started = datetime.now()
+        try:
+            func()
+            steps.append({
+                "name": name,
+                "status": "OK",
+                "started_at": step_started.isoformat(timespec="seconds"),
+                "ended_at": datetime.now().isoformat(timespec="seconds"),
+            })
+        except Exception as exc:
+            tb = traceback.format_exc()
+            print(f"[Finance Intake] {name} failed: {exc}")
+            if not continue_on_error:
+                raise
+            steps.append({
+                "name": name,
+                "status": "FAILED",
+                "started_at": step_started.isoformat(timespec="seconds"),
+                "ended_at": datetime.now().isoformat(timespec="seconds"),
+                "error": str(exc),
+                "traceback": tb,
+            })
+
+    if mode in ("warning", "all"):
+        _step("warning", lambda: run_warning(WarningConfig(mode="update", days=1)))
+
+    if mode in ("financial", "all"):
+        assert resolved_stock is not None
+        _step("financial", lambda: run_financial(FinancialConfig(stock_code=resolved_stock, years=years), sector=field))
+
+    if mode in ("stock", "all"):
+        assert resolved_stock is not None
+        _step("stock", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))
+
+    if mode in ("vkospi",):
+        _step("vkospi", run_vkospi_update)
+
+    status = "OK" if all(s.get("status") == "OK" for s in steps) else "PARTIAL"
+    manifest = {
+        "agent": "finance",
+        "status": status,
+        "created_at": datetime.now().isoformat(timespec="seconds"),
+        "started_at": started.isoformat(timespec="seconds"),
+        "ended_at": datetime.now().isoformat(timespec="seconds"),
+        "company_dir": company_dir,
+        "company": company,
+        "field": field,
+        "stock_code": resolved_stock,
+        "mode": mode,
+        "years": years,
+        "force_fetch": force_fetch,
+        "steps": steps,
+    }
+    path = out_dir / "finance_intake_manifest.json"
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[Finance Intake] manifest 저장: {path}")
+    print(f"[Finance Intake] status: {status}")
+    return manifest
+
+
+def run_intake(company_dir: str | None = None, company: str | None = None, **kwargs: object):
+    return run_finance_intake(company_dir=company_dir, company=company, **kwargs)
+

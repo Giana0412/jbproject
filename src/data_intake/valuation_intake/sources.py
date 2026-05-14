@@ -640,12 +640,7 @@ def fetch_naver_prices(company: ListedCompany, years: int, diagnostics: list[str
 
 
 def fetch_naver_day_table_prices(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
-    """Scrape Naver daily price table as a final no-key fallback.
-
-    This is slower than yfinance/siseJson, but highly useful in class/demo settings
-    where Yahoo is temporarily unavailable. It collects enough pages to cover the
-    requested lookback period and then de-duplicates by date.
-    """
+  
     if requests is None or not company.stock_code:
         diagnostics.append("Naver day-table fetch skipped: requests not installed or stock code missing.")
         return []
@@ -732,12 +727,7 @@ def fetch_price_history(company: ListedCompany, years: int, diagnostics: list[st
     return []
 
 def _rolling_average(values: list[float | None], window: int) -> list[float | None]:
-    """Rolling average with expanding-window fallback.
 
-    Excel users dislike long blank blocks at the top of moving-average columns.
-    For the first `window-1` rows, use the average of available observations so
-    the workbook/dashboard stays populated while remaining transparent.
-    """
     out: list[float | None] = []
     for i in range(len(values)):
         start = max(0, i + 1 - window)
@@ -747,12 +737,7 @@ def _rolling_average(values: list[float | None], window: int) -> list[float | No
 
 
 def _rolling_volatility(returns: list[float | None], window: int) -> list[float | None]:
-    """Annualized rolling volatility with safe early-period values.
-
-    Early rows use available daily returns.  If only one or zero returns exist,
-    the value is set to 0.0 instead of null because the dashboard should render
-    without gaps.
-    """
+  
     out: list[float | None] = []
     for i in range(len(returns)):
         start = max(0, i + 1 - window)
@@ -1007,3 +992,151 @@ def write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str] | No
         for r in rows:
             writer.writerow(r)
     return path
+
+
+def fetch_naver_market_snapshot(company: ListedCompany, diagnostics: list[str]) -> dict[str, Any]:
+
+    if requests is None or not company.stock_code:
+        diagnostics.append("Naver market snapshot skipped: requests not installed or stock code missing.")
+        return {}
+    url = f"https://finance.naver.com/item/main.naver?code={company.stock_code}"
+    try:
+        resp = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+        resp.raise_for_status()
+        html = resp.content.decode("euc-kr", errors="ignore")
+    except Exception as exc:
+        diagnostics.append(f"Naver market snapshot fetch failed for {company.stock_code}: {exc}")
+        return {}
+
+    def clean_num(text: Any) -> float | None:
+        return _to_float(str(text or "").replace("%", ""))
+
+    snapshot: dict[str, Any] = {
+        "source": "naver_finance_item_main",
+        "company": company.name,
+        "company_dir": company.slug,
+        "stock_code": company.stock_code,
+        "fetched_at_kst": _today_kst().isoformat(),
+    }
+    # Representative fields often appear as <em id="_per">, <em id="_pbr">, etc.
+    id_map = {
+        "per_naver": "_per",
+        "pbr_naver": "_pbr",
+        "eps_naver": "_eps",
+        "bps_naver": "_bps",
+        "dividend_yield_pct_naver": "_dvr",
+    }
+    for key, html_id in id_map.items():
+        m = re.search(rf'id=["\\\']{re.escape(html_id)}["\\\'][^>]*>(.*?)<', html, flags=re.I | re.S)
+        if m:
+            snapshot[key] = clean_num(re.sub(r"<.*?>", "", m.group(1)).strip())
+    # Fallback regex by Korean label nearby. This is deliberately conservative.
+    label_patterns = {
+        "per_naver": r"PER[^0-9\-]*([\-0-9,.]+)",
+        "pbr_naver": r"PBR[^0-9\-]*([\-0-9,.]+)",
+        "eps_naver": r"EPS[^0-9\-]*([\-0-9,.]+)",
+        "bps_naver": r"BPS[^0-9\-]*([\-0-9,.]+)",
+        "dividend_yield_pct_naver": r"배당수익률[^0-9\-]*([\-0-9,.]+)",
+    }
+    text = re.sub(r"<.*?>", " ", html)
+    text = re.sub(r"\s+", " ", text)
+    for key, pat in label_patterns.items():
+        if snapshot.get(key) is not None:
+            continue
+        m = re.search(pat, text, flags=re.I)
+        if m:
+            snapshot[key] = clean_num(m.group(1))
+    available = [k for k, v in snapshot.items() if k.endswith("_naver") and v is not None]
+    snapshot["available_metric_count"] = len(available)
+    snapshot["available_metrics"] = available
+    if available:
+        diagnostics.append(f"Naver market snapshot collected: {', '.join(available)}")
+    else:
+        diagnostics.append("Naver market snapshot collected no usable PER/PBR/EPS/BPS fields; continuing with DART-derived metrics.")
+    return snapshot
+
+
+def enrich_market_snapshot_with_derived_metrics(
+    company: ListedCompany,
+    latest_financial: dict[str, Any] | None,
+    price_summary: dict[str, Any] | None,
+    market_snapshot: dict[str, Any] | None,
+    diagnostics: list[str],
+) -> dict[str, Any]:
+  
+    latest = latest_financial or {}
+    price = price_summary or {}
+    snap = dict(market_snapshot or {})
+    snap.setdefault("source", "naver_finance_item_main + valuation_derived_fallback")
+    snap.setdefault("company", company.name)
+    snap.setdefault("company_dir", company.slug)
+    snap.setdefault("stock_code", company.stock_code)
+    snap.setdefault("fetched_at_kst", _today_kst().isoformat())
+
+    market_cap = _to_float(price.get("market_cap"))
+    close = _to_float(price.get("latest_close"))
+    shares = _to_float(price.get("shares_outstanding"))
+    revenue = _to_float(latest.get("revenue"))
+    equity = _to_float(latest.get("equity"))
+    net_income = _to_float(latest.get("net_income"))
+    operating_profit = _to_float(latest.get("operating_profit"))
+    fcf = _to_float(latest.get("fcf"))
+    cash = _to_float(latest.get("cash")) or 0.0
+    liabilities = _to_float(latest.get("liabilities")) or 0.0
+    enterprise_value = market_cap + liabilities - cash if market_cap is not None else None
+
+    def div(a: Any, b: Any) -> float | None:
+        x = _to_float(a)
+        y = _to_float(b)
+        if x is None or y in (None, 0):
+            return None
+        return x / y
+
+    derived = {
+        "latest_close_auto": close,
+        "shares_outstanding_auto": shares,
+        "market_cap_auto": market_cap,
+        "enterprise_value_auto": enterprise_value,
+        "eps_auto": div(net_income, shares),
+        "bps_auto": div(equity, shares),
+        "per_auto": div(market_cap, net_income) if net_income and net_income > 0 else None,
+        "pbr_auto": div(market_cap, equity),
+        "psr_auto": div(market_cap, revenue),
+        "p_fcf_auto": div(market_cap, fcf) if fcf and fcf > 0 else None,
+        "ev_sales_auto": div(enterprise_value, revenue),
+        "ev_ebit_auto": div(enterprise_value, operating_profit) if operating_profit and operating_profit > 0 else None,
+        "fcf_yield_auto": div(fcf, market_cap),
+        "sales_yield_auto": div(revenue, market_cap),
+    }
+    for k, v in derived.items():
+        if v is not None:
+            snap[k] = v
+
+    # Keep live Naver metrics when available, otherwise mirror the derived values
+    # into display-friendly aliases and explicitly state the provenance.
+    alias_pairs = {
+        "per_naver": "per_auto",
+        "pbr_naver": "pbr_auto",
+        "eps_naver": "eps_auto",
+        "bps_naver": "bps_auto",
+    }
+    for naver_key, auto_key in alias_pairs.items():
+        if snap.get(naver_key) is None and snap.get(auto_key) is not None:
+            snap[naver_key] = snap.get(auto_key)
+            snap[f"{naver_key}_source"] = "DART/price derived fallback"
+        elif snap.get(naver_key) is not None:
+            snap[f"{naver_key}_source"] = "Naver Finance live display"
+
+    available = [
+        k for k, v in snap.items()
+        if (k.endswith("_naver") or k.endswith("_auto")) and v is not None
+    ]
+    snap["available_metric_count"] = len(available)
+    snap["available_metrics"] = available
+    snap["snapshot_status_kr"] = "실시간/보조 산출 혼합 확보" if available else "보조 산출값 없음"
+    snap["derivation_note_kr"] = "Naver 원천값이 없으면 DART 재무제표와 Valuation 주가/발행주식 수로 PER/PBR/EPS/BPS/PSR 등을 자동 산출합니다."
+    if available:
+        diagnostics.append(f"Market snapshot enriched with live/derived metrics count={len(available)}.")
+    else:
+        diagnostics.append("Market snapshot enrichment produced no usable metrics; check DART/price/share-count intake.")
+    return snap

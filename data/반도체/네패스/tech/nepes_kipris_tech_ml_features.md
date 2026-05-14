@@ -3,12 +3,12 @@
 ## 1. Source
 - source_csv: `data\반도체\네패스\tech\nepes_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\네패스\tech\nepes_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-12T05:24:10
+- generated_at: 2026-05-14T15:29:37
 
 ## 2. Core Counts
 - total_patents: 420
 - registered_patents_estimated: 310
-- alive_patents_estimated: 291
+- alive_patents_estimated: 241
 - recent_5y_application_patents: 108
 - h01l_core_patents: 6
 - semiconductor_related_ipc_patents: 241
@@ -17,7 +17,7 @@
 
 ## 3. Core Rates
 - registration_rate_estimated: 0.7381
-- alive_rate_among_registered_estimated: 0.9387
+- alive_rate_among_registered_estimated: 0.7774
 - recent_5y_application_rate: 0.2571
 - h01l_core_rate: 0.0143
 - semiconductor_related_ipc_rate: 0.5738
@@ -27,10 +27,10 @@
 - application_year_span: 28
 
 ## 5. Scores
-- legal_stability_score_estimated: 81.67
+- legal_stability_score_estimated: 74.41
 - portfolio_momentum_score: 74.0
 - ip_technology_fit_score: 65.37
-- kipris_tech_ml_score: 74.48
+- kipris_tech_ml_score: 71.58
 
 ## 6. Tech-to-Value Bridge Adjustment
 - bridge_signal: IP_QUALITY_POSITIVE

@@ -54,13 +54,7 @@ def _read_csv_first_existing(paths: list[Path | None]) -> tuple[list[dict[str, A
 
 
 def _find_price_csv(i: Path, source_map: dict[str, Any]) -> tuple[list[dict[str, Any]], Path | None]:
-    """Robustly load valuation price history.
 
-    The Valuation Agent must not read finance/market agent outputs.  It should,
-    however, tolerate older patch versions where the price file path is stored in
-    source_map, or where the filename differs slightly.  This prevents false
-    NO_PRICE_HISTORY warnings even when valuation-intake collected prices.
-    """
     files = source_map.get("files") if isinstance(source_map, dict) else {}
     candidates: list[Path | None] = [
         i / PRICE_CANONICAL,
@@ -119,11 +113,7 @@ def _normalize_price_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def _synthetic_price_row_from_summary(price_summary: dict[str, Any]) -> list[dict[str, Any]]:
-    """Provide a single dashboard-safe row if the raw CSV is absent but summary exists.
-
-    This does not pretend to be full price history; it prevents empty workbook
-    blocks and clearly marks the source as summary-only.
-    """
+    
     if not isinstance(price_summary, dict):
         return []
     latest_close = to_float(price_summary.get("latest_close"))
@@ -162,6 +152,7 @@ def intake_quality(company_dir: str) -> dict[str, Any]:
     manifest = read_json(i / "valuation_intake_manifest.json", {}) or {}
     source_map = read_json(i / "valuation_source_map.json", {}) or {}
     price_summary = read_json(i / "valuation_price_summary.json", {}) or {}
+    market_snapshot = read_json(i / "valuation_market_snapshot.json", {}) or {}
     price_rows, price_path = _find_price_csv(i, source_map)
     financials = read_csv(i / "valuation_normalized_financials.csv")
     return {
@@ -178,6 +169,7 @@ def load_context(company_dir: str, company: str) -> ValuationContext:
     i = intake_dir(company_dir)
     source_map = read_json(i / "valuation_source_map.json", {}) or {}
     price_summary = read_json(i / "valuation_price_summary.json", {}) or {}
+    market_snapshot = read_json(i / "valuation_market_snapshot.json", {}) or {}
     price_rows, price_path = _find_price_csv(i, source_map)
     if not price_rows:
         price_rows = _synthetic_price_row_from_summary(price_summary)
@@ -195,8 +187,12 @@ def load_context(company_dir: str, company: str) -> ValuationContext:
         price_history=price_rows,
         share_count=read_csv(i / "valuation_share_count.csv"),
         peers=read_csv(i / "valuation_peer_input.csv"),
+        reference_universe=read_csv(i / "valuation_reference_universe_208.csv"),
+        reference_focus=read_csv(i / "valuation_reference_universe_focus.csv"),
+        reference_summary=read_json(i / "valuation_reference_universe_summary.json", {}) or {},
         assumptions=read_json(i / "valuation_assumptions.json", {}) or {},
         price_summary=price_summary,
+        market_snapshot=market_snapshot,
         template_catalog=read_json(i / "valuation_modeling_template_catalog.json", []) or [],
         source_map=source_map,
         intake_manifest=read_json(i / "valuation_intake_manifest.json", {}) or {},

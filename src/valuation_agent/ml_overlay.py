@@ -2,98 +2,177 @@ from __future__ import annotations
 
 from typing import Any
 
+from .normalizer import latest_row
 from .utils import safe_div, to_float
 
 
-def _percentile_rank(values: list[float], value: float | None) -> float | None:
+def _percentile(values: list[float | None], target: float | None, *, higher_is_better: bool = True) -> float | None:
+    clean = sorted(float(v) for v in values if v is not None)
+    if target is None or not clean:
+        return None
+    if higher_is_better:
+        return round(sum(1 for v in clean if v <= target) / len(clean) * 100.0, 2)
+    return round(sum(1 for v in clean if v >= target) / len(clean) * 100.0, 2)
+
+
+def _score(value: float | None, default: float = 50.0) -> float:
     if value is None:
-        return None
-    clean = sorted(v for v in values if v is not None)
-    if not clean:
-        return None
-    below = sum(1 for v in clean if v <= value)
-    return below / len(clean) * 100.0
+        return default
+    return max(0.0, min(100.0, float(value)))
 
 
-def _score_percentile(percentile: float | None, invert: bool = False) -> float | None:
-    if percentile is None:
-        return None
-    return 100.0 - percentile if invert else percentile
+def _latest_target_peer(peers: list[dict[str, Any]]) -> dict[str, Any]:
+    for row in peers:
+        v = row.get("is_target")
+        if v is True or str(v).lower() in {"true", "1", "yes"}:
+            return row
+    return peers[0] if peers else {}
 
 
-def build_ml_overlay(financials: list[dict[str, Any]], peers: list[dict[str, Any]], price_summary: dict[str, Any]) -> dict[str, Any]:
-    latest = financials[-1] if financials else {}
-    target_dir = None
-    for p in peers:
-        if str(p.get("is_target", "")).lower() in {"true", "1"}:
-            target_dir = p.get("company_dir")
-            break
-    peer_opm = [to_float(p.get("op_margin")) or safe_div(p.get("operating_profit"), p.get("revenue")) for p in peers]
-    peer_roe = [to_float(p.get("roe")) or safe_div(p.get("net_income"), p.get("equity")) for p in peers]
-    peer_debt = [to_float(p.get("debt_ratio")) or safe_div(p.get("liabilities"), p.get("equity")) for p in peers]
-    peer_vol = [to_float(p.get("volatility_annualized")) for p in peers]
-    peer_fcf_margin = [to_float(p.get("fcf_margin")) or safe_div(p.get("fcf"), p.get("revenue")) for p in peers]
-    opm = to_float(latest.get("op_margin"))
-    roe = to_float(latest.get("roe"))
-    debt = to_float(latest.get("debt_ratio"))
-    vol = to_float(price_summary.get("volatility_annualized"))
-    fcf_margin = to_float(latest.get("fcf_margin"))
-    factors = [
-        {"factor": "영업이익률 peer percentile", "factor_code": "operating_margin_percentile", "score": _score_percentile(_percentile_rank([x for x in peer_opm if x is not None], opm), False), "direction": "높을수록 우수"},
-        {"factor": "ROE peer percentile", "factor_code": "roe_percentile", "score": _score_percentile(_percentile_rank([x for x in peer_roe if x is not None], roe), False), "direction": "높을수록 우수"},
-        {"factor": "FCF margin peer percentile", "factor_code": "fcf_margin_percentile", "score": _score_percentile(_percentile_rank([x for x in peer_fcf_margin if x is not None], fcf_margin), False), "direction": "높을수록 우수"},
-        {"factor": "부채비율 peer percentile", "factor_code": "debt_ratio_percentile", "score": _score_percentile(_percentile_rank([x for x in peer_debt if x is not None], debt), True), "direction": "낮을수록 우수"},
-        {"factor": "주가 변동성 peer percentile", "factor_code": "volatility_percentile", "score": _score_percentile(_percentile_rank([x for x in peer_vol if x is not None], vol), True), "direction": "낮을수록 우수"},
-    ]
-    clean_scores = [float(f["score"]) for f in factors if f.get("score") is not None]
-    composite = sum(clean_scores) / len(clean_scores) if clean_scores else None
-    label = "DATA_INSUFFICIENT"
-    label_kr = "데이터 부족"
-    if composite is not None:
-        if composite >= 70:
-            label = "VALUATION_QUALITY_STRONG"
-            label_kr = "가치평가 품질 강"
-        elif composite >= 50:
-            label = "VALUATION_QUALITY_NEUTRAL"
-            label_kr = "가치평가 품질 중립"
-        else:
-            label = "VALUATION_QUALITY_WEAK"
-            label_kr = "가치평가 품질 약"
-    cluster = None
-    try:
-        from sklearn.cluster import KMeans  # type: ignore
-        import numpy as np  # type: ignore
-        matrix = []
-        names = []
-        for p in peers:
-            vals = [
-                to_float(p.get("operating_profit")) or 0,
-                to_float(p.get("net_income")) or 0,
-                to_float(p.get("equity")) or 0,
-                to_float(p.get("volatility_annualized")) or 0,
-                to_float(p.get("fcf")) or 0,
-            ]
-            matrix.append(vals)
-            names.append(p.get("company_dir"))
-        if len(matrix) >= 3:
-            arr = np.array(matrix, dtype=float)
-            std = arr.std(axis=0)
-            std[std == 0] = 1
-            arr = (arr - arr.mean(axis=0)) / std
-            if len({tuple(row) for row in arr.tolist()}) >= 2:
-                km = KMeans(n_clusters=min(3, len(matrix)), random_state=42, n_init=10).fit(arr)
-                cluster = {str(names[i]): int(km.labels_[i]) for i in range(len(names))}
-    except Exception:
-        cluster = None
+def _reference_target(reference_universe: list[dict[str, Any]], company_dir: str | None = None, company: str | None = None) -> dict[str, Any]:
+    for row in reference_universe or []:
+        if company_dir and str(row.get("company_dir") or "") == str(company_dir):
+            return row
+        if company and str(row.get("company_name") or row.get("company") or "") == str(company):
+            return row
+    return {}
+
+
+def _reference_cluster(reference_universe: list[dict[str, Any]], target: dict[str, Any]) -> dict[str, Any]:
+    if not reference_universe:
+        return {"status": "NO_REFERENCE_UNIVERSE"}
+    group = target.get("peer_group") if target else None
+    group_rows = [r for r in reference_universe if group and r.get("peer_group") == group]
+    def avg(rows: list[dict[str, Any]], key: str) -> float | None:
+        vals = [to_float(r.get(key)) for r in rows]
+        vals = [v for v in vals if v is not None]
+        return sum(vals) / len(vals) if vals else None
     return {
-        "method": "peer_percentile_composite_with_optional_kmeans",
-        "method_kr": "피어 백분위 점수 + 선택적 KMeans 클러스터링",
-        "target_company_dir": target_dir,
-        "composite_score": composite,
+        "status": "OK" if group else "WARN_TARGET_GROUP_UNKNOWN",
+        "target_peer_group": group or "해당 없음",
+        "peer_group_size": len(group_rows),
+        "peer_group_avg_valuation_proxy_score": avg(group_rows, "valuation_proxy_score"),
+        "peer_group_avg_credit_risk_score": avg(group_rows, "credit_risk_score"),
+        "universe_rows": len(reference_universe),
+    }
+
+
+def _label(score: float) -> tuple[str, str]:
+    if score >= 70:
+        return "VALUATION_SUPPORTIVE", "가치평가 보조근거 우호"
+    if score >= 50:
+        return "VALUATION_NEUTRAL", "가치평가 보조근거 중립"
+    return "VALUATION_CAUTION", "가치평가 보조근거 주의"
+
+
+def build_ml_overlay(
+    financials: list[dict[str, Any]],
+    peers: list[dict[str, Any]],
+    price_summary: dict[str, Any],
+    *,
+    peer_comps: dict[str, Any] | None = None,
+    reference_universe: list[dict[str, Any]] | None = None,
+    company_dir: str | None = None,
+    company: str | None = None,
+) -> dict[str, Any]:
+    """Build explainable ML-style overlay for valuation quality.
+
+    This is not a future-return predictor.  It is an explainable, dashboard-safe
+    overlay that combines live valuation inputs with a 208-company semiconductor
+    reference universe.  It is intentionally deterministic so the dashboard and
+    Chair report are reproducible.
+    """
+
+    latest = latest_row(financials)
+    peers = peers or []
+    peer_comps = peer_comps or {}
+    reference_universe = reference_universe or []
+    target_peer = _latest_target_peer(peers)
+    ref_target = _reference_target(reference_universe, company_dir=company_dir, company=company)
+
+    op_margin = to_float(latest.get("op_margin"))
+    roe = to_float(latest.get("roe"))
+    fcf_margin = to_float(latest.get("fcf_margin"))
+    debt_ratio = to_float(latest.get("debt_ratio"))
+    volatility = to_float(price_summary.get("volatility_annualized"))
+    mdd = to_float(price_summary.get("mdd"))
+    psr = to_float(peer_comps.get("target_psr") or target_peer.get("psr"))
+    peer_psr_values = [to_float(r.get("psr")) for r in peers]
+
+    factors: list[dict[str, Any]] = []
+    factors.append({"factor": "영업이익률 peer percentile", "factor_code": "operating_margin_percentile", "score": _percentile([to_float(r.get("op_margin")) for r in peers], op_margin), "direction": "높을수록 우수"})
+    factors.append({"factor": "ROE peer percentile", "factor_code": "roe_percentile", "score": _percentile([to_float(r.get("roe")) for r in peers], roe), "direction": "높을수록 우수"})
+    factors.append({"factor": "FCF margin peer percentile", "factor_code": "fcf_margin_percentile", "score": _percentile([to_float(r.get("fcf_margin")) for r in peers], fcf_margin), "direction": "높을수록 우수"})
+    factors.append({"factor": "부채비율 안정성", "factor_code": "debt_ratio_inverse_percentile", "score": _percentile([to_float(r.get("debt_ratio")) for r in peers], debt_ratio, higher_is_better=False), "direction": "낮을수록 우수"})
+    factors.append({"factor": "PSR 상대 매력도", "factor_code": "psr_inverse_percentile", "score": _percentile(peer_psr_values, psr, higher_is_better=False), "direction": "낮은 PSR일수록 상대가치 부담이 낮음"})
+    factors.append({"factor": "변동성 안정성", "factor_code": "volatility_inverse_score", "score": None if volatility is None else max(0.0, min(100.0, 100.0 - volatility * 160.0)), "direction": "낮을수록 우수"})
+    factors.append({"factor": "MDD 방어력", "factor_code": "mdd_resilience_score", "score": None if mdd is None else max(0.0, min(100.0, 100.0 + mdd * 140.0)), "direction": "낙폭이 작을수록 우수"})
+
+    ref_val_score = to_float(ref_target.get("valuation_proxy_score"))
+    ref_credit_risk = to_float(ref_target.get("credit_risk_score"))
+    ref_val_conf = to_float(ref_target.get("valuation_confidence"))
+    ref_credit_conf = to_float(ref_target.get("credit_confidence"))
+    if reference_universe:
+        factors.append({
+            "factor": "208개 반도체 valuation proxy percentile",
+            "factor_code": "reference_208_valuation_proxy_percentile",
+            "score": _percentile([to_float(r.get("valuation_proxy_score")) for r in reference_universe], ref_val_score),
+            "direction": "높을수록 universe 내 가치평가 proxy 우호",
+        })
+        factors.append({
+            "factor": "208개 반도체 credit risk inverse percentile",
+            "factor_code": "reference_208_credit_risk_inverse_percentile",
+            "score": _percentile([to_float(r.get("credit_risk_score")) for r in reference_universe], ref_credit_risk, higher_is_better=False),
+            "direction": "낮은 신용위험 proxy일수록 우수",
+        })
+        if ref_val_conf is not None or ref_credit_conf is not None:
+            conf = ((ref_val_conf or 0.0) + (ref_credit_conf or 0.0)) / (2 if ref_val_conf is not None and ref_credit_conf is not None else 1)
+            factors.append({"factor": "208개 universe confidence", "factor_code": "reference_208_confidence_score", "score": max(0.0, min(100.0, conf * 100.0)), "direction": "높을수록 보조판단 신뢰도 우수"})
+
+    weighted: list[tuple[float, float]] = []
+    weights = {
+        "operating_margin_percentile": 0.14,
+        "roe_percentile": 0.13,
+        "fcf_margin_percentile": 0.13,
+        "debt_ratio_inverse_percentile": 0.12,
+        "psr_inverse_percentile": 0.16,
+        "volatility_inverse_score": 0.08,
+        "mdd_resilience_score": 0.08,
+        "reference_208_valuation_proxy_percentile": 0.08,
+        "reference_208_credit_risk_inverse_percentile": 0.05,
+        "reference_208_confidence_score": 0.03,
+    }
+    for f in factors:
+        w = weights.get(str(f.get("factor_code")), 0.05)
+        weighted.append((_score(to_float(f.get("score"))), w))
+    total_w = sum(w for _, w in weighted) or 1.0
+    composite = sum(s * w for s, w in weighted) / total_w
+    label, label_kr = _label(composite)
+    cluster = _reference_cluster(reference_universe, ref_target)
+
+    psr_gap = peer_comps.get("psr_vs_peer_median_pct") if isinstance(peer_comps, dict) else None
+    return {
+        "method": "deterministic_live_peer_psr_plus_208_reference_universe_overlay",
+        "method_kr": "실시간 DART·주가 기반 PSR/Peer + 208개 반도체 reference universe 보조판단",
+        "composite_score": round(composite, 2),
         "label": label,
         "label_kr": label_kr,
         "factors": factors,
-        "kmeans_peer_cluster": cluster,
-        "note": "This is a valuation-support ML overlay, not a return predictor. It uses only Valuation Agent intake data.",
-        "note_kr": "수익률 예측 모델이 아니라 가치평가 보조 품질 점검용 ML overlay입니다. Valuation Agent 전용 intake 데이터만 사용합니다.",
+        "kmeans_peer_cluster": cluster.get("target_peer_group") or "해당 없음",
+        "reference_cluster": cluster,
+        "reference_universe_summary": {
+            "reference_universe_rows": len(reference_universe),
+            "target_reference_row": ref_target,
+            "target_peer_group": cluster.get("target_peer_group"),
+            "peer_group_size": cluster.get("peer_group_size"),
+        },
+        "psr_overlay": {
+            "target_psr": psr,
+            "peer_median_psr": peer_comps.get("median_psr") if isinstance(peer_comps, dict) else None,
+            "psr_vs_peer_median_pct": psr_gap,
+            "psr_peer_percentile_lower_better": peer_comps.get("psr_peer_percentile_lower_better") if isinstance(peer_comps, dict) else None,
+            "psr_signal_kr": peer_comps.get("psr_signal_kr") if isinstance(peer_comps, dict) else "해당 없음",
+        },
+        "note": "This overlay is a deterministic decision-quality helper, not a realized-return predictor.",
+        "note_kr": "미래수익률 예측모델이 아니라 대시보드/Chair용 설명가능 보조 가치평가 점수입니다.",
     }

@@ -1,6 +1,6 @@
 # 덕산테코피아 Tech Evidence Harvest v11
 
-- 문서: 29
+- 문서: 30
 - 통과 URL: 27
 - 제외 URL: 2
 - 정량 신호: 52

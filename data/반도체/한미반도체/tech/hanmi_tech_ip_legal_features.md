@@ -2,25 +2,25 @@
 
 ## 1. Summary
 - status: OK
-- total_patents: 500
-- registered_patents_estimated: 189
-- alive_patents_estimated: 189
-- negative_disposal_patents_estimated: 290
+- total_patents: 896
+- registered_patents_estimated: 511
+- alive_patents_estimated: 321
+- negative_disposal_patents_estimated: 461
 
 ## 2. Core Rates
-- registration_rate_estimated: 0.378
-- alive_rate_among_registered_estimated: 1.0
-- negative_disposal_rate_estimated: 0.58
+- registration_rate_estimated: 0.5703
+- alive_rate_among_registered_estimated: 0.6282
+- negative_disposal_rate_estimated: 0.5145
 
 ## 3. Coverage
 - right_holder_coverage: 1.0
 - right_transfer_history_coverage: 0.0
-- fee_payment_status_coverage: 1.0
-- abstract_coverage: 0.0
-- drawing_coverage: 0.0
+- fee_payment_status_coverage: 0.0
+- abstract_coverage: 1.0
+- drawing_coverage: 0.9152
 
 ## 4. Tech-to-Value Bridge
-- legal_stability_score_estimated: 66.63
+- legal_stability_score_estimated: 56.66
 - bridge_adjustment_points: 0.0
 - bridge_signal: IP_LEGAL_STABILITY_NEUTRAL
 - usage_rule: KIPRIS normalized bibliographic/legal fields 기반 권리 안정성 추정치입니다. 등록률·존속률·부정 처분 비중·권리자/연차료 커버리지를 Tech-to-Value Bridge의 보조 조정 신호로만 사용합니다.

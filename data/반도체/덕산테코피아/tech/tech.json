@@ -128,7 +128,7 @@
     ]
   },
   "tech_to_value_inputs": {
-    "score": 75.0,
+    "score": 77.0,
     "tech_agent_raw_score": 100.0,
     "base_signal_score": 77.0,
     "auditor_adjusted_score": 77.0,
@@ -241,35 +241,34 @@
         ]
       }
     ],
-    "score_before_kipris_tech_ml_adjustment": 77.0,
     "kipris_tech_ml_features": {
       "company_slug": "duksan",
       "company_name": "덕산테코피아",
       "field": "반도체",
-      "source_csv": "data\\반도체\\덕산테코피아\\tech\\duksan_kipris_bibliographic_normalized.csv",
+      "source_csv": "data\\반도체\\덕산테코피아\\tech\\duksan_kipris_patents_normalized.csv",
       "enriched_csv": "data\\반도체\\덕산테코피아\\tech\\duksan_kipris_tech_ml_enriched.csv",
-      "generated_at": "2026-05-11T17:44:03",
+      "generated_at": "2026-05-13T23:34:01",
       "core_counts": {
         "total_patents": 38,
         "registered_patents_estimated": 30,
-        "alive_patents_estimated": 0,
-        "negative_disposal_patents_estimated": 0,
+        "alive_patents_estimated": 29,
+        "negative_disposal_patents_estimated": 8,
         "recent_5y_application_patents": 5,
         "h01l_core_patents": 0,
-        "semiconductor_related_ipc_patents": 0,
-        "ipc_subclass_count": 0,
-        "ipc_main_group_count": 0,
-        "tech_keyword_match_total": 0,
-        "tech_keyword_match_avg": 0.0
+        "semiconductor_related_ipc_patents": 11,
+        "ipc_subclass_count": 16,
+        "ipc_main_group_count": 20,
+        "tech_keyword_match_total": 22,
+        "tech_keyword_match_avg": 0.5789
       },
       "core_rates": {
         "registration_rate_estimated": 0.7895,
-        "alive_rate_total_estimated": 0.0,
-        "alive_rate_among_registered_estimated": 0.0,
-        "negative_disposal_rate_estimated": 0.0,
+        "alive_rate_total_estimated": 0.7632,
+        "alive_rate_among_registered_estimated": 0.9667,
+        "negative_disposal_rate_estimated": 0.2105,
         "recent_5y_application_rate": 0.1316,
         "h01l_core_rate": 0.0,
-        "semiconductor_related_ipc_rate": 0.0
+        "semiconductor_related_ipc_rate": 0.2895
       },
       "year_features": {
         "application_year_min": 2005,
@@ -278,18 +277,50 @@
         "recent_5y_threshold": 2021
       },
       "scores": {
-        "legal_stability_score_estimated": 45.53,
+        "legal_stability_score_estimated": 86.92,
         "portfolio_momentum_score": 26.86,
-        "ip_technology_fit_score": 0.0,
-        "kipris_tech_ml_score": 26.27
+        "ip_technology_fit_score": 29.25,
+        "kipris_tech_ml_score": 51.6
       },
       "tech_to_value_bridge_adjustment": {
-        "bridge_adjustment_points": -2.0,
-        "bridge_signal": "IP_QUALITY_WEAK",
+        "bridge_adjustment_points": 0.0,
+        "bridge_signal": "IP_QUALITY_NEUTRAL",
         "usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence."
       },
-      "top_ipc_subclass": {},
-      "top_ipc_main_group": {},
+      "top_ipc_subclass": {
+        "G03F": 7,
+        "C07F": 7,
+        "H10W": 5,
+        "H10P": 3,
+        "C09J": 3,
+        "B22F": 2,
+        "C23C": 2,
+        "F26B": 1,
+        "C01B": 1,
+        "C08L": 1,
+        "B23K": 1,
+        "B01J": 1,
+        "C09D": 1,
+        "C01G": 1,
+        "C07D": 1
+      },
+      "top_ipc_main_group": {
+        "G03F 7": 7,
+        "C07F 7": 5,
+        "H10P 14": 3,
+        "H10W 72": 3,
+        "C23C 16": 2,
+        "H10W 70": 2,
+        "B22F 9": 2,
+        "C09J 9": 2,
+        "F26B 25": 1,
+        "C07F 5": 1,
+        "C01B 33": 1,
+        "C07F 1": 1,
+        "C08L 1": 1,
+        "B23K 35": 1,
+        "B01J 19": 1
+      },
       "top_applicants": {},
       "cautions": [
         "final_disposal is not present in the source CSV, so legal status is estimated from register_status/register_number/register_date.",
@@ -298,19 +329,19 @@
       ],
       "_source_file": "data/반도체/덕산테코피아/tech/duksan_kipris_tech_ml_features.json"
     },
-    "kipris_tech_ml_score": 26.27,
-    "legal_stability_score_estimated": 45.53,
+    "kipris_tech_ml_score": 51.6,
+    "legal_stability_score_estimated": 86.92,
     "portfolio_momentum_score": 26.86,
-    "ip_technology_fit_score": 0.0,
-    "bridge_adjustment_points": -2.0,
-    "bridge_signal": "IP_QUALITY_WEAK",
+    "ip_technology_fit_score": 29.25,
+    "bridge_adjustment_points": 0.0,
+    "bridge_signal": "IP_QUALITY_NEUTRAL",
     "kipris_bridge_usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence.",
     "kipris_bridge_applied": true
   },
   "claims": [
     {
       "claim_id": "tech.cl.000",
-      "text": "덕산테코피아의 Tech-to-Value Bridge Score는 75.0/100이며 판정은 COMMERCIALIZATION_WATCH이다.",
+      "text": "덕산테코피아의 Tech-to-Value Bridge Score는 77.0/100이며 판정은 COMMERCIALIZATION_WATCH이다.",
       "evidence_ids": [
         "tech.ev.000"
       ]
@@ -347,10 +378,10 @@
       "source_type": "tech_to_value_bridge",
       "source": "Tech Agent internal scoring with actual-source evidence and KIPRIS patent overlay",
       "metric": "Tech-to-Value Bridge Score",
-      "value": 75.0,
+      "value": 77.0,
       "unit": "/100",
       "period": null,
-      "snippet": "Tech-to-Value Bridge Score: 75.0 / 100; 판정: COMMERCIALIZATION_WATCH; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
+      "snippet": "Tech-to-Value Bridge Score: 77.0 / 100; 판정: COMMERCIALIZATION_WATCH; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
     },
     {
       "evidence_id": "tech.ev.001",
@@ -2312,7 +2343,7 @@
     "회사 식별어가 약하거나 타기업 중심인 URL은 제외합니다."
   ],
   "evidence_harvest_summary": {
-    "document_count": 29,
+    "document_count": 30,
     "accepted_url_count": 27,
     "rejected_url_count": 2,
     "quality_flags": [

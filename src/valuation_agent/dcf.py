@@ -35,7 +35,6 @@ def build_dcf(financials: list[dict[str, Any]], assumptions: dict[str, Any], wac
 
     hist_growth = historical_cagr(financials, "revenue")
     recent_growth = _avg([r.get("revenue_growth") for r in financials[-3:]], hist_growth if hist_growth is not None else 0.03)
-    # Use a conservative bounded historical growth as the explicit forecast driver.
     growth = _clamp(recent_growth, -0.10, 0.20)
     op_margin = _avg([r.get("op_margin") for r in financials[-3:]], 0.08)
     fcf_margin_hist = _avg([r.get("fcf_margin") for r in financials[-3:]], max(0.02, op_margin * 0.55))
@@ -46,7 +45,6 @@ def build_dcf(financials: list[dict[str, Any]], assumptions: dict[str, Any], wac
     revenue = base_revenue
     pv_fcf = 0.0
     for i in range(1, projection_years + 1):
-        # Fade growth toward terminal growth; this prevents a single high/low year from dominating.
         fade = i / max(1, projection_years)
         g = growth * (1 - fade) + terminal_growth * fade
         revenue = revenue * (1 + g)

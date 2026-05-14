@@ -11,6 +11,7 @@ from typing import Any, Sequence
 from common.data_paths import company_agent_dir, rel_project_path, write_json
 
 from .blueprints import CANONICAL_WORKBOOK_TABS, archetype_catalog_records
+from .reference_universe import export_reference_universe
 from .sources import (
     COMPANY_REGISTRY,
     compute_price_summary,
@@ -18,6 +19,8 @@ from .sources import (
     fetch_dart_financial_accounts,
     fetch_dart_share_counts,
     fetch_price_history,
+    fetch_naver_market_snapshot,
+    enrich_market_snapshot_with_derived_metrics,
     latest_share_count,
     normalize_dart_accounts,
     resolve_company,
@@ -189,7 +192,7 @@ def run_valuation_intake(
     force_fetch: bool = False,
     continue_on_error: bool = True,
 ) -> dict[str, Any]:
-    del field, force_fetch
+    del force_fetch
     target = resolve_company(company_dir, company)
     valuation_dir, intake_dir = _valuation_dirs(target.slug)
     diagnostics: list[str] = []
@@ -204,11 +207,22 @@ def run_valuation_intake(
     write_csv(template_csv, template_records)
     template_json = _json_dump(intake_dir / "valuation_modeling_template_catalog.json", template_records)
 
+    reference_pack = export_reference_universe(
+        intake_dir,
+        company=target.name,
+        company_dir=target.slug,
+        stock_code=target.stock_code,
+        field=field,
+        max_focus_rows=int(os.getenv("VALUATION_REFERENCE_FOCUS_ROWS", "40")),
+    )
+    reference_summary = reference_pack.get("summary") or {}
+
     raw_accounts: list[dict[str, Any]] = []
     normalized: list[dict[str, Any]] = []
     prices: list[dict[str, Any]] = []
     share_rows: list[dict[str, Any]] = []
     peer_rows: list[dict[str, Any]] = []
+    market_snapshot: dict[str, Any] = {}
 
     try:
         if not skip_network:
@@ -216,6 +230,7 @@ def run_valuation_intake(
             normalized = normalize_dart_accounts(raw_accounts)
             prices = enrich_price_history(fetch_price_history(target, years=years, diagnostics=diagnostics))
             share_rows = fetch_dart_share_counts(target, years=years, diagnostics=diagnostics)
+            market_snapshot = fetch_naver_market_snapshot(target, diagnostics=diagnostics)
             peer_rows = _build_peer_rows(target.slug, years=years, skip_network=False, diagnostics=diagnostics)
         else:
             diagnostics.append("skip_network=True: live DART/price collection skipped by user option.")
@@ -239,6 +254,14 @@ def run_valuation_intake(
     share_summary = latest_share_count(share_rows)
     prices = _augment_price_rows_with_share_metrics(prices, share_summary.get("shares_outstanding"))
     price_summary = compute_price_summary(prices, share_summary.get("shares_outstanding"))
+    latest_financial = sorted(normalized, key=lambda r: str(r.get("year") or ""))[-1] if normalized else {}
+    market_snapshot = enrich_market_snapshot_with_derived_metrics(
+        target,
+        latest_financial=latest_financial,
+        price_summary=price_summary,
+        market_snapshot=market_snapshot,
+        diagnostics=diagnostics,
+    )
     assumptions = _default_assumptions(target.slug, target.name, price_summary, share_summary)
 
     raw_path = write_csv(intake_dir / "valuation_raw_dart_accounts.csv", raw_accounts)
@@ -266,6 +289,8 @@ def run_valuation_intake(
     )
     shares_path = write_csv(intake_dir / "valuation_share_count.csv", share_rows)
     price_summary_path = _json_dump(intake_dir / "valuation_price_summary.json", price_summary)
+    market_snapshot_path = _json_dump(intake_dir / "valuation_market_snapshot.json", market_snapshot)
+    market_snapshot_csv = write_csv(intake_dir / "valuation_market_snapshot.csv", [market_snapshot] if market_snapshot else [{"status": "보조 투자지표 수집값 없음", "source": "naver_finance_item_main"}])
     peer_path = write_csv(intake_dir / "valuation_peer_input.csv", peer_rows)
     assumptions_path = _json_dump(intake_dir / "valuation_assumptions.json", assumptions)
     source_map = {
@@ -284,8 +309,13 @@ def run_valuation_intake(
             "price_history_csv": rel_project_path(price_path),
             "share_count_csv": rel_project_path(shares_path),
             "price_summary_json": rel_project_path(price_summary_path),
+            "market_snapshot_json": rel_project_path(market_snapshot_path),
+            "market_snapshot_csv": rel_project_path(market_snapshot_csv),
             "peer_input_csv": rel_project_path(peer_path),
             "assumptions_json": rel_project_path(assumptions_path),
+            "reference_universe_208_csv": rel_project_path(reference_pack.get("all_path")),
+            "reference_universe_focus_csv": rel_project_path(reference_pack.get("focus_path")),
+            "reference_universe_summary_json": rel_project_path(reference_pack.get("summary_path")),
         },
         "diagnostics": diagnostics,
     }
@@ -309,11 +339,15 @@ def run_valuation_intake(
             "normalized_financial_years": len(normalized),
             "price_rows": len(prices),
             "share_count_rows": len(share_rows),
+            "market_snapshot_metric_count": int(market_snapshot.get("available_metric_count") or 0) if isinstance(market_snapshot, dict) else 0,
             "peer_rows": len(peer_rows),
+            "reference_universe_rows": int(reference_summary.get("reference_universe_rows") or 0),
+            "reference_focus_rows": int(reference_summary.get("focus_rows") or 0),
             "template_archetypes": len(template_records),
         },
         "price_summary": price_summary,
         "share_summary": share_summary,
+        "reference_universe_summary": reference_summary,
         "diagnostics": diagnostics[-30:],
     }
     manifest_path = _json_dump(intake_dir / "valuation_intake_manifest.json", manifest)

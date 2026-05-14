@@ -2106,7 +2106,7 @@
     },
     {
       "metric_name": "KIPRIS 존속 가능 특허 수(추정)",
-      "value": 0.0,
+      "value": 29.0,
       "unit": "건",
       "detail": "등록 상태와 권리상태 추정 로직을 반영한 존속 가능 특허 수입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2122,7 +2122,7 @@
     },
     {
       "metric_name": "KIPRIS 존속률(전체 대비 추정)",
-      "value": 0.0,
+      "value": 76.32,
       "unit": "%",
       "detail": "존속 가능 특허 수를 전체 특허 수로 나눈 보수적 존속률 추정치입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2130,7 +2130,7 @@
     },
     {
       "metric_name": "KIPRIS 존속률(등록특허 중 추정)",
-      "value": 0.0,
+      "value": 96.67,
       "unit": "%",
       "detail": "존속 가능 특허 수를 등록 특허 수로 나눈 권리 안정성 지표입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2138,7 +2138,7 @@
     },
     {
       "metric_name": "KIPRIS 부정 처분 비중(추정)",
-      "value": 0.0,
+      "value": 21.05,
       "unit": "%",
       "detail": "미등록·소멸·거절·취하 등으로 추정되는 부정 처분성 상태 비중입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2154,7 +2154,7 @@
     },
     {
       "metric_name": "KIPRIS 반도체 관련 IPC 특허 수",
-      "value": 0.0,
+      "value": 11.0,
       "unit": "건",
       "detail": "반도체 관련 IPC/CPC 분류와 연결되는 특허 수입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2162,7 +2162,7 @@
     },
     {
       "metric_name": "KIPRIS 반도체 관련 IPC 비중",
-      "value": 0.0,
+      "value": 28.95,
       "unit": "%",
       "detail": "전체 특허 중 반도체 관련 IPC/CPC 분류 특허 비중입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2178,7 +2178,7 @@
     },
     {
       "metric_name": "KIPRIS 법적 안정성 점수",
-      "value": 45.53,
+      "value": 86.92,
       "unit": "점",
       "detail": "등록률·존속률·부정 처분 비중을 반영한 권리 안정성 점수입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2194,7 +2194,7 @@
     },
     {
       "metric_name": "KIPRIS 기술 적합도 점수",
-      "value": 0.0,
+      "value": 29.25,
       "unit": "점",
       "detail": "반도체 IPC 비중, H01L 특허, 기술 키워드 매칭을 반영한 점수입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2202,7 +2202,7 @@
     },
     {
       "metric_name": "KIPRIS Tech ML 종합 점수",
-      "value": 26.27,
+      "value": 51.6,
       "unit": "점",
       "detail": "권리 안정성, 포트폴리오 모멘텀, 기술 적합도를 종합한 KIPRIS 기반 Tech ML 점수입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2210,7 +2210,7 @@
     },
     {
       "metric_name": "KIPRIS Tech-to-Value Bridge 보정점",
-      "value": -2.0,
+      "value": 0.0,
       "unit": "점",
       "detail": "직접 사업화 근거가 아니라 IP 품질 보조 신호로만 사용하는 보수적 Bridge 보정점입니다.",
       "source_type": "kipris_tech_ml_features",
@@ -2221,30 +2221,30 @@
     "company_slug": "duksan",
     "company_name": "덕산테코피아",
     "field": "반도체",
-    "source_csv": "data\\반도체\\덕산테코피아\\tech\\duksan_kipris_bibliographic_normalized.csv",
+    "source_csv": "data\\반도체\\덕산테코피아\\tech\\duksan_kipris_patents_normalized.csv",
     "enriched_csv": "data\\반도체\\덕산테코피아\\tech\\duksan_kipris_tech_ml_enriched.csv",
-    "generated_at": "2026-05-11T17:44:03",
+    "generated_at": "2026-05-13T23:34:01",
     "core_counts": {
       "total_patents": 38,
       "registered_patents_estimated": 30,
-      "alive_patents_estimated": 0,
-      "negative_disposal_patents_estimated": 0,
+      "alive_patents_estimated": 29,
+      "negative_disposal_patents_estimated": 8,
       "recent_5y_application_patents": 5,
       "h01l_core_patents": 0,
-      "semiconductor_related_ipc_patents": 0,
-      "ipc_subclass_count": 0,
-      "ipc_main_group_count": 0,
-      "tech_keyword_match_total": 0,
-      "tech_keyword_match_avg": 0.0
+      "semiconductor_related_ipc_patents": 11,
+      "ipc_subclass_count": 16,
+      "ipc_main_group_count": 20,
+      "tech_keyword_match_total": 22,
+      "tech_keyword_match_avg": 0.5789
     },
     "core_rates": {
       "registration_rate_estimated": 0.7895,
-      "alive_rate_total_estimated": 0.0,
-      "alive_rate_among_registered_estimated": 0.0,
-      "negative_disposal_rate_estimated": 0.0,
+      "alive_rate_total_estimated": 0.7632,
+      "alive_rate_among_registered_estimated": 0.9667,
+      "negative_disposal_rate_estimated": 0.2105,
       "recent_5y_application_rate": 0.1316,
       "h01l_core_rate": 0.0,
-      "semiconductor_related_ipc_rate": 0.0
+      "semiconductor_related_ipc_rate": 0.2895
     },
     "year_features": {
       "application_year_min": 2005,
@@ -2253,18 +2253,50 @@
       "recent_5y_threshold": 2021
     },
     "scores": {
-      "legal_stability_score_estimated": 45.53,
+      "legal_stability_score_estimated": 86.92,
       "portfolio_momentum_score": 26.86,
-      "ip_technology_fit_score": 0.0,
-      "kipris_tech_ml_score": 26.27
+      "ip_technology_fit_score": 29.25,
+      "kipris_tech_ml_score": 51.6
     },
     "tech_to_value_bridge_adjustment": {
-      "bridge_adjustment_points": -2.0,
-      "bridge_signal": "IP_QUALITY_WEAK",
+      "bridge_adjustment_points": 0.0,
+      "bridge_signal": "IP_QUALITY_NEUTRAL",
       "usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence."
     },
-    "top_ipc_subclass": {},
-    "top_ipc_main_group": {},
+    "top_ipc_subclass": {
+      "G03F": 7,
+      "C07F": 7,
+      "H10W": 5,
+      "H10P": 3,
+      "C09J": 3,
+      "B22F": 2,
+      "C23C": 2,
+      "F26B": 1,
+      "C01B": 1,
+      "C08L": 1,
+      "B23K": 1,
+      "B01J": 1,
+      "C09D": 1,
+      "C01G": 1,
+      "C07D": 1
+    },
+    "top_ipc_main_group": {
+      "G03F 7": 7,
+      "C07F 7": 5,
+      "H10P 14": 3,
+      "H10W 72": 3,
+      "C23C 16": 2,
+      "H10W 70": 2,
+      "B22F 9": 2,
+      "C09J 9": 2,
+      "F26B 25": 1,
+      "C07F 5": 1,
+      "C01B 33": 1,
+      "C07F 1": 1,
+      "C08L 1": 1,
+      "B23K 35": 1,
+      "B01J 19": 1
+    },
     "top_applicants": {},
     "cautions": [
       "final_disposal is not present in the source CSV, so legal status is estimated from register_status/register_number/register_date.",
@@ -2280,7 +2312,7 @@
       "title": "덕산테코피아 KIPRIS/특허 정량화 요약",
       "path": "C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\tech\\source\\kipris_duksan_patents.csv",
       "url": "",
-      "text": "덕산테코피아 KIPRIS/특허 정량화 요약\n본 특허 근거는 KIPRIS API/CSV/엑셀/TXT 원천 파일을 정규화해 산출했다.\n\n[정량 지표]\n- 특허 원천 파일 수: 1개\n- 정규화 특허 레코드 수: 38건\n- 출원인/권리자 회사 매칭 특허 수: 38건\n- 등록 특허 수: 30건\n- 존속 가능 특허 수: 29건\n- 최근 5년 특허 수: 5건\n- IPC/CPC 기술분류 수: 27개\n- H01L 반도체 IPC 특허 수: 0건\n- 반도체 핵심 IPC 특허 수: 19건\n- 특허-기술 키워드 매칭 수: 39회\n- 특허 포트폴리오 연도 범위: 2005~2024\n- KIPRIS 총 특허 수: 38.0건\n- KIPRIS 등록 특허 수(추정): 30.0건\n- KIPRIS 존속 가능 특허 수(추정): 0.0건\n- KIPRIS 등록률(추정): 78.95%\n- KIPRIS 존속률(전체 대비 추정): 0.0%\n- KIPRIS 존속률(등록특허 중 추정): 0.0%\n- KIPRIS 부정 처분 비중(추정): 0.0%\n- KIPRIS 최근 5년 출원 비중: 13.16%\n- KIPRIS 반도체 관련 IPC 특허 수: 0.0건\n- KIPRIS 반도체 관련 IPC 비중: 0.0%\n- KIPRIS H01L 핵심 IPC 특허 수: 0.0건\n- KIPRIS 법적 안정성 점수: 45.53점\n- KIPRIS 포트폴리오 모멘텀 점수: 26.86점\n- KIPRIS 기술 적합도 점수: 0.0점\n- KIPRIS Tech ML 종합 점수: 26.27점\n- KIPRIS Tech-to-Value Bridge 보정점: -2.0점\n\n[대표 특허]\n1. 하이드리도 알루미늄 보로하이드라이드 트리알킬아민착물의 제조방법 | (주)덕산테코피아 | 등록 | 2007 | 출원번호 1020070043366; 등록번호 1009544480000 | IPC/CPC: C07F, C23C | 기술매칭: 전구체, 기판, 반도체, 소자 | 초록: 본 발명은 반도체 소자 등의 배선재료로 쓰이는 알루미늄 금속 박막을 화학증착법에 의해 실리콘 기판상에 증착시키는데 사용되는 유기금속 착물(이하 “전구체”와 혼용함) 인 하이드리도 알루미늄 보로하이드라이드 트리알킬아민 착물(Hydrido aluminum borohydride trialkylamine complexes)의 제조방법에 관한 것이다. 알루미늄 증착, 증착, 알루미늄, 전구체, 박막,\n2. 고순도의 몰리브덴옥시할라이드를 연속적으로 제조하는 방법 및 그 시스템 | (주)덕산테코피아 | 등록 | 2022 | 출원번호 1020220106037; 등록번호 1027231680000 | IPC/CPC: C01G, B01J | 기술매칭: 고순도 | 초록: 고순도의 몰리브덴옥시할라이드를 연속적으로 제조하는 방법 및 그 시스템이 개시된다. 본 발명에 따르면, 원료와 할로겐가스를 연속적으로 공급하여 몰리브덴옥시할라이드를 연속적으로 제조할 수 있고, 생성된 몰리브덴옥시할라이드를 연속적으로 컬럼에 통과시켜 불순물을 제거한 후 회수하거나 회수 후 승화정제함으로써 합성과 정제를 한번에 수행할 수 있어 대량생산에 적합한 고순도의 몰리브덴옥시할라이드의 제조할\n3. 네거티브 감광성 수지 조성물, 이를 사용한 유기절연막을 갖는 전자장치 | (주)덕산테코피아 | 등록 | 2017 | 출원번호 1020170160280; 등록번호 1024178340000 | IPC/CPC: G03F, C08L, C08G, G02F, H10K | 기술매칭: 공정 | 초록: 본 발명은 패턴 밀착성이 우수할 뿐만 아니라, 공정 특성 및 패턴 형성이 우수한 네거티브형 감광성 수지 조성물과 이를 사용한 유기절연막을 갖는 전자장치를 제공한다.\n4. 아미노실란 전구체 화합물 및 이를 사용하는 박막 형성 방법 | (주)덕산테코피아 | 등록 | 2017 | 출원번호 1020170138477; 등록번호 1022510400000 | IPC/CPC: C07F, C23C | 기술매칭: 전구체, 공정 | 초록: 본 발명은 실리콘 질화막 증착을 수행하기 위한 아미노실란 전구체 및 이를 사용하는 실리콘 질화막 형성 방법에 관한 것으로, 본 발명에 따른 실리콘-함유 박막의 형성 방법은 별도의 촉매를 요하지 않는 저온 공정 상에서 수행되며, 우수한 박막 증착 속도 및 공정의 효율을 가진다.\n5. 고순도 다이아이오도실란의 제조방법 | (주)덕산테코피아 | 등록 | 2024 | 출원번호 1020240036070; 등록번호 1029101140000 | IPC/CPC: C01B | 기술매칭: 고순도 | 초록: 다이아이오도실란의 제조방법은, 유기용매 중의 다이페닐실란에 트리플루오로메탄설폰산을 첨가하여 하기 반응식 1에 따라 반응시킴으로써 제1 혼합물을 얻는 단계: [반응식 1] (C 6 H 5 ) 2 SiH 2 + 2CF 3 SO 3 H → (CF 3 SO 3 ) 2 SiH 2 + 2(C 6 H 6 ); 및 상기 제1 혼합물에 리튬아이오다이드를 첨가하여 하기 반응식 2에 따라 반응시킴으로써 다이아이\n6. 반도체 제조장비용 캐니스터 | (주)덕산테코피아 | 등록 | 2021 | 출원번호 1020210142539; 등록번호 1027169210000 | IPC/CPC: C23C | 기술매칭: 반도체 | 초록: 본 발명은 캐리어 가스가 주입되는 딥튜브)의 말단에 소결필터를 구비하고, 캐니스터 용기의 내부에 열전달률이 우수한 다공성 용기를 더 구비함으로써 캐니스터 내부에 충전된 전구물질을 원활하게 후단의 박막증착 설비로 공급할 수 있는 반도체 제조장비용 캐니스터를 개시한다.\n7. 방열성 에폭시 솔더링 플럭스 및 이를 이용한 반도체 소자 실장 방법 | (주)덕산테코피아 | 등록 | 2010 | 출원번호 1020100128523; 등록번호 1011631720000 | IPC/CPC: H10W, B23K | 기술매칭: 반도체, 소자, 방열 | 초록: 방열성을 가지는 에폭시 솔더링 플럭스 및 이를 이용한 반도체 소자 실장 방법이 개시된다. 본 발명의 실시예에 따른 에폭시 솔더링 플럭스는 에폭시 수지, 방열제, 에폭시 경화제, 및 활성제를 포함하는 것을 특징으로 할 수 있다.\n8. 산화 반응을 이용한 고리형 설페이트 화합물을 제조하는 방법 | (주)덕산테코피아 | 등록 | 2021 | 출원번호 1020210093453; 등록번호 1025812370000 | IPC/CPC: C07D, H01M | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 고리형 설파이트 화합물을 설페이트 화합물로 산화시키는 제조 방법에 관한 것으로, 상기 방법은 고리형 설파이트 화합물을 촉매의 존재 하에 특정 pH 범위 내에서 반응시킴으로써 상업적 규모에서도 안정적으로 고리형 설페이트를 생산할 수 있는 것이다.\n9. 사용 후 잔류 TMIn 회수 및 정제 시스템 | 한국기초과학지원연구원|(주)덕산테코피아 | 등록 | 2013 | 출원번호 1020130060632; 등록번호 1015182150000 | IPC/CPC: C23C, H10H, H10P | 기술매칭: 공정, 반도체 | 초록: 본 발명은 TMIn(trimethyl indium)이 충진된 캐니스터를 사용 후 각각의 캐니스터 내에 잔존하는 TMIn을 회수 및 정제하여 다시 새로운 캐니스터로서 재활용할 수 있도록 하기 위한 사용 후 잔류 TMIn 회수 및 정제 시스템에 관한 것으로, 본 발명에 따르면, LED와 같은 반도체 제조공정시 많이 이용되는 기상증착법에서 원료로서 사용되는 TMIn이 모두 사용되지 못하고 사용 후\n10. 네거티브 감광성 수지 조성물, 필름 및 전자장치 | (주)덕산테코피아 | 등록 | 2016 | 출원번호 1020160160831; 등록번호 1026801260000 | IPC/CPC: G03F, H10K | 기술매칭: 공정 | 초록: 본 발명은 패턴 밀착성이 우수할 뿐만 아니라, 공정 특성 및 패턴 형성이 우수한 네거티브형 감광성 수지 조성물, 필름 및 전자장치를 제공한다.",
+      "text": "덕산테코피아 KIPRIS/특허 정량화 요약\n본 특허 근거는 KIPRIS API/CSV/엑셀/TXT 원천 파일을 정규화해 산출했다.\n\n[정량 지표]\n- 특허 원천 파일 수: 1개\n- 정규화 특허 레코드 수: 38건\n- 출원인/권리자 회사 매칭 특허 수: 38건\n- 등록 특허 수: 30건\n- 존속 가능 특허 수: 29건\n- 최근 5년 특허 수: 5건\n- IPC/CPC 기술분류 수: 27개\n- H01L 반도체 IPC 특허 수: 0건\n- 반도체 핵심 IPC 특허 수: 19건\n- 특허-기술 키워드 매칭 수: 39회\n- 특허 포트폴리오 연도 범위: 2005~2024\n- KIPRIS 총 특허 수: 38.0건\n- KIPRIS 등록 특허 수(추정): 30.0건\n- KIPRIS 존속 가능 특허 수(추정): 29.0건\n- KIPRIS 등록률(추정): 78.95%\n- KIPRIS 존속률(전체 대비 추정): 76.32%\n- KIPRIS 존속률(등록특허 중 추정): 96.67%\n- KIPRIS 부정 처분 비중(추정): 21.05%\n- KIPRIS 최근 5년 출원 비중: 13.16%\n- KIPRIS 반도체 관련 IPC 특허 수: 11.0건\n- KIPRIS 반도체 관련 IPC 비중: 28.95%\n- KIPRIS H01L 핵심 IPC 특허 수: 0.0건\n- KIPRIS 법적 안정성 점수: 86.92점\n- KIPRIS 포트폴리오 모멘텀 점수: 26.86점\n- KIPRIS 기술 적합도 점수: 29.25점\n- KIPRIS Tech ML 종합 점수: 51.6점\n- KIPRIS Tech-to-Value Bridge 보정점: 0.0점\n\n[대표 특허]\n1. 하이드리도 알루미늄 보로하이드라이드 트리알킬아민착물의 제조방법 | (주)덕산테코피아 | 등록 | 2007 | 출원번호 1020070043366; 등록번호 1009544480000 | IPC/CPC: C07F, C23C | 기술매칭: 전구체, 기판, 반도체, 소자 | 초록: 본 발명은 반도체 소자 등의 배선재료로 쓰이는 알루미늄 금속 박막을 화학증착법에 의해 실리콘 기판상에 증착시키는데 사용되는 유기금속 착물(이하 “전구체”와 혼용함) 인 하이드리도 알루미늄 보로하이드라이드 트리알킬아민 착물(Hydrido aluminum borohydride trialkylamine complexes)의 제조방법에 관한 것이다. 알루미늄 증착, 증착, 알루미늄, 전구체, 박막,\n2. 고순도의 몰리브덴옥시할라이드를 연속적으로 제조하는 방법 및 그 시스템 | (주)덕산테코피아 | 등록 | 2022 | 출원번호 1020220106037; 등록번호 1027231680000 | IPC/CPC: C01G, B01J | 기술매칭: 고순도 | 초록: 고순도의 몰리브덴옥시할라이드를 연속적으로 제조하는 방법 및 그 시스템이 개시된다. 본 발명에 따르면, 원료와 할로겐가스를 연속적으로 공급하여 몰리브덴옥시할라이드를 연속적으로 제조할 수 있고, 생성된 몰리브덴옥시할라이드를 연속적으로 컬럼에 통과시켜 불순물을 제거한 후 회수하거나 회수 후 승화정제함으로써 합성과 정제를 한번에 수행할 수 있어 대량생산에 적합한 고순도의 몰리브덴옥시할라이드의 제조할\n3. 네거티브 감광성 수지 조성물, 이를 사용한 유기절연막을 갖는 전자장치 | (주)덕산테코피아 | 등록 | 2017 | 출원번호 1020170160280; 등록번호 1024178340000 | IPC/CPC: G03F, C08L, C08G, G02F, H10K | 기술매칭: 공정 | 초록: 본 발명은 패턴 밀착성이 우수할 뿐만 아니라, 공정 특성 및 패턴 형성이 우수한 네거티브형 감광성 수지 조성물과 이를 사용한 유기절연막을 갖는 전자장치를 제공한다.\n4. 아미노실란 전구체 화합물 및 이를 사용하는 박막 형성 방법 | (주)덕산테코피아 | 등록 | 2017 | 출원번호 1020170138477; 등록번호 1022510400000 | IPC/CPC: C07F, C23C | 기술매칭: 전구체, 공정 | 초록: 본 발명은 실리콘 질화막 증착을 수행하기 위한 아미노실란 전구체 및 이를 사용하는 실리콘 질화막 형성 방법에 관한 것으로, 본 발명에 따른 실리콘-함유 박막의 형성 방법은 별도의 촉매를 요하지 않는 저온 공정 상에서 수행되며, 우수한 박막 증착 속도 및 공정의 효율을 가진다.\n5. 고순도 다이아이오도실란의 제조방법 | (주)덕산테코피아 | 등록 | 2024 | 출원번호 1020240036070; 등록번호 1029101140000 | IPC/CPC: C01B | 기술매칭: 고순도 | 초록: 다이아이오도실란의 제조방법은, 유기용매 중의 다이페닐실란에 트리플루오로메탄설폰산을 첨가하여 하기 반응식 1에 따라 반응시킴으로써 제1 혼합물을 얻는 단계: [반응식 1] (C 6 H 5 ) 2 SiH 2 + 2CF 3 SO 3 H → (CF 3 SO 3 ) 2 SiH 2 + 2(C 6 H 6 ); 및 상기 제1 혼합물에 리튬아이오다이드를 첨가하여 하기 반응식 2에 따라 반응시킴으로써 다이아이\n6. 반도체 제조장비용 캐니스터 | (주)덕산테코피아 | 등록 | 2021 | 출원번호 1020210142539; 등록번호 1027169210000 | IPC/CPC: C23C | 기술매칭: 반도체 | 초록: 본 발명은 캐리어 가스가 주입되는 딥튜브)의 말단에 소결필터를 구비하고, 캐니스터 용기의 내부에 열전달률이 우수한 다공성 용기를 더 구비함으로써 캐니스터 내부에 충전된 전구물질을 원활하게 후단의 박막증착 설비로 공급할 수 있는 반도체 제조장비용 캐니스터를 개시한다.\n7. 방열성 에폭시 솔더링 플럭스 및 이를 이용한 반도체 소자 실장 방법 | (주)덕산테코피아 | 등록 | 2010 | 출원번호 1020100128523; 등록번호 1011631720000 | IPC/CPC: H10W, B23K | 기술매칭: 반도체, 소자, 방열 | 초록: 방열성을 가지는 에폭시 솔더링 플럭스 및 이를 이용한 반도체 소자 실장 방법이 개시된다. 본 발명의 실시예에 따른 에폭시 솔더링 플럭스는 에폭시 수지, 방열제, 에폭시 경화제, 및 활성제를 포함하는 것을 특징으로 할 수 있다.\n8. 산화 반응을 이용한 고리형 설페이트 화합물을 제조하는 방법 | (주)덕산테코피아 | 등록 | 2021 | 출원번호 1020210093453; 등록번호 1025812370000 | IPC/CPC: C07D, H01M | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 고리형 설파이트 화합물을 설페이트 화합물로 산화시키는 제조 방법에 관한 것으로, 상기 방법은 고리형 설파이트 화합물을 촉매의 존재 하에 특정 pH 범위 내에서 반응시킴으로써 상업적 규모에서도 안정적으로 고리형 설페이트를 생산할 수 있는 것이다.\n9. 사용 후 잔류 TMIn 회수 및 정제 시스템 | 한국기초과학지원연구원|(주)덕산테코피아 | 등록 | 2013 | 출원번호 1020130060632; 등록번호 1015182150000 | IPC/CPC: C23C, H10H, H10P | 기술매칭: 공정, 반도체 | 초록: 본 발명은 TMIn(trimethyl indium)이 충진된 캐니스터를 사용 후 각각의 캐니스터 내에 잔존하는 TMIn을 회수 및 정제하여 다시 새로운 캐니스터로서 재활용할 수 있도록 하기 위한 사용 후 잔류 TMIn 회수 및 정제 시스템에 관한 것으로, 본 발명에 따르면, LED와 같은 반도체 제조공정시 많이 이용되는 기상증착법에서 원료로서 사용되는 TMIn이 모두 사용되지 못하고 사용 후\n10. 네거티브 감광성 수지 조성물, 필름 및 전자장치 | (주)덕산테코피아 | 등록 | 2016 | 출원번호 1020160160831; 등록번호 1026801260000 | IPC/CPC: G03F, H10K | 기술매칭: 공정 | 초록: 본 발명은 패턴 밀착성이 우수할 뿐만 아니라, 공정 특성 및 패턴 형성이 우수한 네거티브형 감광성 수지 조성물, 필름 및 전자장치를 제공한다.",
       "relevance_score": 30,
       "relevance_reasons": [
         "KIPRIS",

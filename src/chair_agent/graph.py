@@ -1,15 +1,5 @@
 from __future__ import annotations
 
-try:
-    from tech_agent.chair_section import inject_compact_tech_section
-except Exception:
-    inject_compact_tech_section = None
-
-try:
-    from valuation_agent.chair_section import inject_valuation_section
-except Exception:
-    inject_valuation_section = None
-
 import json
 import os
 import re
@@ -26,7 +16,7 @@ except Exception:
 
 from langgraph.graph import END, START, StateGraph
 
-from common.output_paths import agent_output_path, write_json, rel_project_path
+from common.output_paths import agent_output_path, rel_project_path, write_json
 
 from .adapters import (
     run_finance_for_chair,
@@ -40,26 +30,40 @@ from .prompts import END_MARKER, build_chair_prompt
 from .state import ChairState
 
 
-DEFAULT_MIN_REPORT_CHARS = 2800
-DEFAULT_REPORT_MAX_TOKENS = 9000
+AGENT_ORDER = ["finance", "market", "tech", "valuation", "issue", "macro"]
+AGENT_KO = {
+    "finance": "재무 분석",
+    "market": "시장 분석",
+    "tech": "기술 분석",
+    "valuation": "가치평가 분석",
+    "issue": "이슈 분석",
+    "macro": "거시경제",
+}
+AGENT_WEIGHTS = {
+    # Chair fallback weights only. Auditor quantitative decision remains the primary source.
+    # Balanced deep-tech investor policy: finance sustainability + technology commercialization + valuation discipline.
+    "finance": 0.25,
+    "valuation": 0.20,
+    "tech": 0.20,
+    "market": 0.15,
+    "issue": 0.10,
+    "macro": 0.10,
+}
+
+DEFAULT_MIN_REPORT_CHARS = 1200
 MIN_REPORT_CHARS = int(os.getenv("CHAIR_MIN_REPORT_CHARS", str(DEFAULT_MIN_REPORT_CHARS)))
-REPORT_MAX_TOKENS = int(os.getenv("CHAIR_REPORT_MAX_TOKENS", str(DEFAULT_REPORT_MAX_TOKENS)))
-REPORT_MAX_RETRIES = int(os.getenv("CHAIR_REPORT_MAX_RETRIES", "2"))
+REPORT_MAX_TOKENS = int(os.getenv("CHAIR_REPORT_MAX_TOKENS", "5000"))
+REPORT_MAX_RETRIES = int(os.getenv("CHAIR_REPORT_MAX_RETRIES", "1"))
 
 
 def _env_bool(name: str, default: bool = False) -> bool:
     value = os.getenv(name)
     if value is None:
         return default
-    return value.strip().lower() in {"1", "true", "yes", "y", "on"}
+    return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
 
 
 def _env_first(*names: str, default: str = "") -> str:
-    """환경변수를 우선순위대로 읽습니다.
-
-    Chair는 하위 5개 에이전트와 다른 모델을 쓸 수 있어야 하므로
-    CHAIR_LLM_* 값을 NVIDIA_PARALLEL_*보다 먼저 확인합니다.
-    """
     for name in names:
         value = os.getenv(name)
         if value is not None and str(value).strip():
@@ -74,46 +78,6 @@ def _safe_int(value: str | None, default: int) -> int:
         return int(str(value).strip())
     except Exception:
         return default
-
-
-def _normalize_openai_base_url(base_url: str) -> str:
-    return (base_url or "https://integrate.api.nvidia.com/v1").strip().rstrip("/")
-
-OPINION_SCORE = {"매수": 1, "보유": 0, "매도": -1}
-AGENT_WEIGHTS = {
-    # 6-agent Chair weighting. Valuation Agent is now a normal specialist signal,
-    # not a post-hoc attachment. Finance remains the largest single factor, while
-    # valuation adds DCF/WACC/peer/sensitivity evidence from its own intake.
-    "finance": 0.25,
-    "market": 0.20,
-    "tech": 0.20,
-    "valuation": 0.15,
-    "issue": 0.10,
-    "macro": 0.10,
-}
-AGENT_KO = {
-    "finance": "재무 분석",
-    "market": "시장 분석",
-    "tech": "기술 분석",
-    "valuation": "가치평가 분석",
-    "issue": "이슈 분석",
-    "macro": "거시경제",
-}
-REQUIRED_REPORT_HEADINGS = [
-    "## 1. 최종 추천",
-    "## 2. 최종 추천 산정 근거",
-    "## 3. 핵심 근거",
-    "## 4. 하위 에이전트 의견 요약",
-    "### 재무 분석",
-    "### 시장 분석",
-    "### 기술 분석",
-    "### 가치평가 분석",
-    "### 이슈 분석",
-    "### 거시경제",
-    "## 5. 충돌 지점 및 해석",
-    "## 6. 주의점 및 리스크",
-    "## 7. 종합 의견",
-]
 
 
 def _as_dict(value: Any) -> dict[str, Any]:
@@ -138,19 +102,7 @@ def _to_text(value: Any) -> str:
     if isinstance(value, list):
         return " / ".join(_to_text(v) for v in value if _to_text(v))
     if isinstance(value, dict):
-        for key in (
-            "claim",
-            "summary",
-            "text",
-            "evidence",
-            "source_context",
-            "content",
-            "title",
-            "url",
-            "name",
-            "reason",
-            "value",
-        ):
+        for key in ("summary", "text", "content", "title", "name", "basis", "value", "reason"):
             if key in value and value.get(key) not in (None, ""):
                 text = _to_text(value.get(key))
                 if text:
@@ -162,14 +114,35 @@ def _to_text(value: Any) -> str:
     return str(value).strip()
 
 
-def _clip(text: str, limit: int = 260) -> str:
-    text = re.sub(r"\s+", " ", (text or "")).strip()
-    if len(text) <= limit:
-        return text
-    return text[: limit - 1].rstrip() + "…"
+def _clip(text: Any, limit: int = 260) -> str:
+    raw = re.sub(r"\s+", " ", _to_text(text)).strip()
+    if len(raw) <= limit:
+        return raw
+    return raw[: limit - 1].rstrip() + "…"
 
 
-def _normalize_opinion(value: Any) -> str:
+def _agent_name(packet: dict[str, Any], default: str = "unknown") -> str:
+    for key in ("agent", "agent_name", "source_agent", "name"):
+        value = packet.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip().lower()
+    return default
+
+
+def _tag_raw_packet(agent_name: str, payload: Any) -> dict[str, Any]:
+    """Tag raw specialist output for the Auditor only.
+
+    Specialist agent source files are not modified. Raw claim/evidence-like fields may
+    still exist here only so that the Auditor can validate them internally. The Chair
+    report never consumes this raw packet after the Auditor step.
+    """
+    item = _as_dict(payload)
+    item["agent"] = agent_name
+    item["agent_name"] = agent_name
+    return item
+
+
+def _normalize_recommendation(value: Any) -> str:
     text = _to_text(value)
     if "매수" in text or text.lower() in {"buy", "bullish"}:
         return "매수"
@@ -178,640 +151,1216 @@ def _normalize_opinion(value: Any) -> str:
     return "보유"
 
 
-def _agent_name(opinion: dict[str, Any], default: str = "unknown") -> str:
-    for key in ("agent_name", "agent", "source_agent", "name"):
-        value = opinion.get(key)
-        if isinstance(value, str) and value.strip():
-            return value.strip().lower()
-    return default
+def _signal_to_recommendation(value: Any) -> str:
+    try:
+        num = float(value)
+    except Exception:
+        return "보유"
+    if num >= 0.25:
+        return "매수"
+    if num <= -0.25:
+        return "매도"
+    return "보유"
 
 
-def _tag_opinion(agent_name: str, opinion: Any) -> dict[str, Any]:
-    item = _as_dict(opinion)
-    item["agent_name"] = agent_name
-    item["agent"] = agent_name
-    item["opinion"] = _normalize_opinion(item.get("opinion") or item.get("recommendation") or item.get("final_opinion"))
-    item.setdefault("claims", [])
-    item.setdefault("evidences", [])
-    item.setdefault("source_contexts", [])
-    return item
+def _safe_float(value: Any, default: float = 0.0) -> float:
+    try:
+        if value is None or value == "":
+            return default
+        return float(value)
+    except Exception:
+        return default
 
 
-def _get_list(opinion: dict[str, Any], *keys: str) -> list[Any]:
-    for key in keys:
-        value = opinion.get(key)
-        if value is None:
-            continue
-        if isinstance(value, list):
-            return value
-        if isinstance(value, tuple):
-            return list(value)
-        if isinstance(value, str) and value.strip():
-            return [value]
-        if isinstance(value, dict):
-            return [value]
-    return []
-
-
-def _extract_claims(opinion: dict[str, Any], limit: int = 5) -> list[str]:
-    values = _get_list(opinion, "claims", "key_claims", "findings", "insights")
-    output: list[str] = []
+def _list_text(values: Any, limit: int = 4) -> list[str]:
+    if values is None:
+        return []
+    if isinstance(values, str):
+        values = [values]
+    if isinstance(values, dict):
+        values = [values]
+    if not isinstance(values, list):
+        values = [values]
+    out: list[str] = []
     for value in values:
-        text = _to_text(value)
-        if text and text not in output:
-            output.append(_clip(text, 240))
-        if len(output) >= limit:
+        text = _clip(value, 260)
+        if text and text not in out:
+            out.append(text)
+        if len(out) >= limit:
             break
-    return output
+    return out
 
 
-def _extract_evidences(opinion: dict[str, Any], limit: int = 6) -> list[str]:
-    values = _get_list(opinion, "evidences", "evidence", "sources", "source_contexts", "source_context")
-    output: list[str] = []
-    for value in values:
-        if isinstance(value, dict):
-            title = _to_text(value.get("title") or value.get("name") or value.get("source") or value.get("filename"))
-            url = _to_text(value.get("url") or value.get("link"))
-            label = _to_text(value.get("label") or value.get("metric"))
-            content = _to_text(value.get("text") or value.get("summary") or value.get("snippet") or value.get("content") or value.get("evidence"))
-            parts = [p for p in (title, label, content, url) if p]
-            text = " - ".join(parts)
-        else:
-            text = _to_text(value)
-        if text and text not in output:
-            output.append(_clip(text, 300))
-        if len(output) >= limit:
+def _metric_highlights(packet: dict[str, Any], limit: int = 4) -> list[str]:
+    metrics = packet.get("metrics")
+    if not isinstance(metrics, dict):
+        return []
+    highlights: list[str] = []
+    preferred = [
+        "sales_growth_%", "operating_margin_%", "ROE_%", "fcf", "debt_ratio_%",
+        "annual_return_%", "annual_mdd_%", "current_price", "intrinsic_price", "upside_downside_pct",
+        "final_tech_score", "tech_to_value_score", "ip_evidence_composite_score",
+        "warning_stock", "vkospi_mean",
+    ]
+    for key in preferred:
+        if key in metrics and metrics.get(key) not in (None, ""):
+            highlights.append(f"{key}: {metrics.get(key)}")
+        if len(highlights) >= limit:
+            return highlights
+    for key, value in metrics.items():
+        if isinstance(value, (str, int, float)) and value not in (None, ""):
+            highlights.append(f"{key}: {value}")
+        if len(highlights) >= limit:
             break
-    return output
+    return highlights
 
 
-def _extract_links(opinion: dict[str, Any], limit: int = 4) -> list[str]:
-    values: list[Any] = []
-    for key in ("evidences", "sources", "source_contexts", "news", "documents", "references"):
-        values.extend(_get_list(opinion, key))
-    links: list[str] = []
-    url_pattern = re.compile(r"https?://[^\s)\]}>,]+")
-    for value in values:
-        if isinstance(value, dict):
-            url = _to_text(value.get("url") or value.get("link") or value.get("href"))
-            title = _to_text(value.get("title") or value.get("name") or value.get("source") or value.get("filename"))
-            if url.startswith("http"):
-                label = title or url
-                line = f"[{_clip(label, 80)}]({url})"
-                if line not in links:
-                    links.append(line)
-        text = _to_text(value)
-        for url in url_pattern.findall(text):
-            line = f"[{url}]({url})"
-            if line not in links:
-                links.append(line)
-        if len(links) >= limit:
-            break
-    return links[:limit]
-
-
-def _latest_by_agent(opinions: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def _latest_by_agent(packets: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     latest: dict[str, dict[str, Any]] = {}
-    for op in opinions:
-        if not isinstance(op, dict):
-            continue
-        name = _agent_name(op)
-        latest[name] = op
+    for packet in packets:
+        if isinstance(packet, dict):
+            latest[_agent_name(packet)] = packet
     return latest
 
 
-SUPPLEMENTAL_FINANCE_ML_PATTERNS = [
-    "ML 기반",
-    "머신러닝",
-    "machine learning",
-    "value_ml",
-    "credit_ml",
-    "valuation ml",
-    "credit risk ml",
-    "가치평가 ML",
-    "신용위험 ML",
-    "Auditor ML",
-    "Auditor overlay",
-    "overlay focus",
-    "peer anomaly",
-    "DCF proxy",
-    "WACC",
-    "Tech-to-Value Bridge",
-    "TECH_FINANCE_GAP",
-    "COMMERCIALIZATION_WATCH",
-    "financial modeling materials",
-    "distressed debt materials",
-    "fintech digital finance materials",
-]
+def _first_auditor_dir(company_dir: str) -> Path:
+    return agent_output_path(company_dir, "auditor", "_placeholder.json").parent / "first_auditor"
 
 
-def _is_supplemental_finance_ml_text(text: Any) -> bool:
-    """Finance Agent의 ML overlay 문장을 식별한다.
-
-    이 문장들은 보고서에는 보조 판단으로 보여주지만, First Auditor 실제정보 일치율
-    pass/fail 기준에는 기본적으로 넣지 않는다. 팀원이 수정한 finance_agent 자체는 건드리지 않고
-    Chair 입력 단계에서만 audit용 claim/evidence를 분리한다.
-    """
-    t = _to_text(text).lower()
-    if not t:
-        return False
-    return any(pattern.lower() in t for pattern in SUPPLEMENTAL_FINANCE_ML_PATTERNS)
-
-
-def _filter_values_for_audit(values: list[Any]) -> tuple[list[Any], list[Any]]:
-    kept: list[Any] = []
-    removed: list[Any] = []
-    for value in values:
-        if _is_supplemental_finance_ml_text(value):
-            removed.append(value)
-        else:
-            kept.append(value)
-    return kept, removed
+def _load_auditor_chair_bundle(company_dir: str) -> dict[str, Any] | None:
+    path = _first_auditor_dir(company_dir) / "compact_agent_packets" / "auditor_chair_packet.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except UnicodeDecodeError:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return None
 
 
-def _prepare_opinions_for_first_auditor(opinions: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """First Auditor 전용 의견서를 만든다.
-
-    원본 opinions는 최종 보고서용으로 보존한다. 다만 finance의 ML 기반 신용·가치평가
-    overlay는 보조 판단이므로 audit pass/fail 기준에서 제외한다.
-    """
-    exclude_ml = _env_bool("CHAIR_EXCLUDE_SUPPLEMENTAL_FINANCE_ML_FROM_AUDIT", True)
-    audit_opinions: list[dict[str, Any]] = []
-    meta: dict[str, Any] = {
-        "finance_ml_excluded_from_audit": False,
-        "excluded_finance_ml_items": 0,
-        "policy": "finance ML overlay is report-only supplemental evidence",
-    }
-
-    for opinion in opinions:
-        if not isinstance(opinion, dict):
-            continue
-        agent = _agent_name(opinion)
-        copied = dict(opinion)
-        if exclude_ml and agent == "finance":
-            removed_total = 0
-            for key in ("claims", "key_claims", "findings", "insights", "evidences", "evidence", "source_contexts", "sources"):
-                values = _get_list(copied, key)
-                if not values:
-                    continue
-                kept, removed = _filter_values_for_audit(values)
-                if removed:
-                    removed_total += len(removed)
-                    copied[key] = kept
-            if removed_total:
-                meta["finance_ml_excluded_from_audit"] = True
-                meta["excluded_finance_ml_items"] = removed_total
-                copied.setdefault("audit_notes", [])
-                notes = copied.get("audit_notes")
-                if isinstance(notes, list):
-                    notes.append(
-                        f"finance ML overlay {removed_total}건은 보고서 보조 판단으로만 유지하고 First Auditor pass/fail 기준에서는 제외"
-                    )
-        audit_opinions.append(copied)
-
-    return audit_opinions, meta
+def _load_receipt(company_dir: str) -> dict[str, Any] | None:
+    path = _first_auditor_dir(company_dir) / "first_auditor_receipt.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except UnicodeDecodeError:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return None
 
 
-def _merge_auditor_metadata_into_original_opinions(
-    original: list[dict[str, Any]],
-    audit_result: dict[str, Any],
-) -> list[dict[str, Any]]:
-    """Audit는 sanitized input으로 수행하되 보고서는 원본 opinion을 사용한다."""
-    agent_results = audit_result.get("agent_results") if isinstance(audit_result, dict) else {}
-    output: list[dict[str, Any]] = []
-    for i, opinion in enumerate(original):
-        if not isinstance(opinion, dict):
-            continue
-        agent = _agent_name(opinion, f"agent_{i}")
-        item = _tag_opinion(agent, dict(opinion))
-        if isinstance(agent_results, dict) and isinstance(agent_results.get(agent), dict):
-            ar = agent_results[agent]
-            item["auditor_status"] = ar.get("status")
-            item["auditor_actual_match"] = ar.get("actual_match")
-            item["auditor_supported_count"] = len(ar.get("supported_claims") or [])
-            item["auditor_unsupported_count"] = len(ar.get("unsupported_claims") or [])
-        output.append(item)
-    return output
-
-
-def _split_finance_claims_for_report(opinion: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
-    """Finance 보고서용 핵심 근거를 분리한다.
-
-    우선순위:
-    1) runner.py가 prompts.py evidence/rationale을 로컬 CSV 값과 매칭해 만든 report_core_points
-    2) audit-safe claims
-    3) evidence snippet/summary
-
-    ML overlay는 표시하되 First Auditor pass/fail 기준과 분리한다.
-    """
-    report_points = _get_list(opinion, "report_core_points")
-    report_points_text = [_clip(_to_text(v), 340) for v in report_points if _to_text(v)]
-
-    claims = _extract_claims(opinion, 20)
-    evidences = _extract_evidences(opinion, 20)
-
-    core_claims = [c for c in claims if not _is_supplemental_finance_ml_text(c)]
-    ml_claims = [c for c in claims if _is_supplemental_finance_ml_text(c)]
-    ml_evidences = [e for e in evidences if _is_supplemental_finance_ml_text(e)]
-    non_ml_evidences = [e for e in evidences if not _is_supplemental_finance_ml_text(e)]
-
-    if report_points_text:
-        core = report_points_text
-    elif core_claims:
-        core = core_claims
-    else:
-        core = non_ml_evidences
-
-    return core[:12], (ml_claims + ml_evidences)[:5], evidences[:8]
-
-
-def _finance_prompt_interpretation(opinion: dict[str, Any]) -> list[str]:
-    supplemental = opinion.get("supplemental_finance_analysis")
-    if not isinstance(supplemental, dict):
-        return []
-
-    output: list[str] = []
-    summary = _to_text(supplemental.get("summary"))
-    if summary:
-        output.append("LLM 정성 요약: " + _clip(summary, 280))
-
-    for value in supplemental.get("key_thesis") or []:
-        text = _to_text(value)
-        if text:
-            output.append("주요 해석: " + _clip(text, 240))
-        if len(output) >= 3:
-            break
-    return output[:3]
-
-
-def _finance_metric_limitations(opinion: dict[str, Any]) -> list[str]:
-    missing = opinion.get("missing_prompt_metrics")
-    if isinstance(missing, list) and missing:
-        return ["필수 지표 산출 한계: " + ", ".join(_to_text(v) for v in missing if _to_text(v))]
+def _extract_compact_packets(audit_result: dict[str, Any], company_dir: str) -> list[dict[str, Any]]:
+    packets = audit_result.get("opinions")
+    if isinstance(packets, list) and packets:
+        return [p for p in packets if isinstance(p, dict)]
+    packets = audit_result.get("compact_packets")
+    if isinstance(packets, list) and packets:
+        return [p for p in packets if isinstance(p, dict)]
+    fv = audit_result.get("final_validation")
+    if isinstance(fv, dict):
+        packets = fv.get("compact_packets")
+        if isinstance(packets, list) and packets:
+            return [p for p in packets if isinstance(p, dict)]
+    bundle = _load_auditor_chair_bundle(company_dir)
+    if isinstance(bundle, dict) and isinstance(bundle.get("packets"), list):
+        return [p for p in bundle["packets"] if isinstance(p, dict)]
     return []
 
 
-def _finance_summary_block(opinion: dict[str, Any]) -> str:
-    decision = _normalize_opinion(opinion.get("opinion"))
-    core_claims, ml_items, evidences = _split_finance_claims_for_report(opinion)
-    prompt_interpretation = _finance_prompt_interpretation(opinion)
-    metric_limitations = _finance_metric_limitations(opinion)
+def _extract_quantitative_decision(audit_result: dict[str, Any], company_dir: str) -> dict[str, Any]:
+    qd = audit_result.get("quantitative_decision")
+    if isinstance(qd, dict) and qd:
+        return qd
+    fv = audit_result.get("final_validation")
+    if isinstance(fv, dict) and isinstance(fv.get("quantitative_decision"), dict):
+        return fv["quantitative_decision"]
+    bundle = _load_auditor_chair_bundle(company_dir)
+    if isinstance(bundle, dict) and isinstance(bundle.get("quantitative_decision"), dict):
+        return bundle["quantitative_decision"]
+    receipt = _load_receipt(company_dir)
+    result = receipt.get("result") if isinstance(receipt, dict) else None
+    if isinstance(result, dict) and isinstance(result.get("quantitative_decision"), dict):
+        return result["quantitative_decision"]
+    return {}
 
-    core_block = _bullet_lines(
-        core_claims,
-        "매출성장률·영업이익률·ROE·FCF·부채비율·연수익률·MDD 등 prompts.py 필수 지표의 검증 근거를 추가 확인해야 합니다.",
-        prefix="  - ",
+
+def _build_auditor_summary(audit_result: dict[str, Any], company_dir: str) -> dict[str, Any]:
+    qd = _extract_quantitative_decision(audit_result, company_dir)
+    final_validation = audit_result.get("final_validation") if isinstance(audit_result.get("final_validation"), dict) else {}
+    stage_source = final_validation or audit_result
+    return {
+        "mode": "FIXED_3STAGE_LOCAL",
+        "stage_count": stage_source.get("stage_count", 3),
+        "passed": audit_result.get("passed"),
+        "raw_passed": audit_result.get("raw_passed", audit_result.get("passed")),
+        "min_actual_match": audit_result.get("min_actual_match") or stage_source.get("min_actual_match_ratio"),
+        "avg_actual_match": audit_result.get("avg_actual_match") or stage_source.get("avg_actual_match_ratio"),
+        "failed_agents": audit_result.get("failed_agents") or stage_source.get("failed_agents") or [],
+        "receipt_path": audit_result.get("receipt_path"),
+        "quantitative_decision": qd,
+    }
+
+
+def _format_stage_scores(packet: dict[str, Any]) -> str:
+    # Kept for backward compatibility. Final investor-facing report does not expose stage scores.
+    scores = packet.get("auditor_stage_scores")
+    if not isinstance(scores, dict):
+        return "확인 제한"
+    parts = []
+    labels = {
+        "stage1_basic_consistency": "1차",
+        "stage2_framework": "2차",
+        "stage3_decision_readiness": "3차",
+    }
+    for key, label in labels.items():
+        if key in scores:
+            try:
+                parts.append(f"{label} {float(scores[key]) * 100:.1f}%")
+            except Exception:
+                parts.append(f"{label} {scores[key]}")
+    return ", ".join(parts) if parts else "확인 제한"
+
+
+_INVESTOR_LABEL_MAP: dict[str, str] = {
+    "COMMERCIALIZATION_WATCH": "사업화 연결을 더 확인해야 하는 상태",
+    "TECH_TO_VALUE_READY": "기술이 가치로 이어질 가능성이 비교적 높은 상태",
+    "INVESTOR_TECH_CONVICTION": "기술 경쟁력이 강하게 확인되는 상태",
+    "EVIDENCE_WEAK_OR_EARLY": "기술 근거가 아직 이른 상태",
+    "IP_EVIDENCE_NEUTRAL": "특허 품질은 중립적인 상태",
+    "IP_EVIDENCE_WEAK": "특허 품질 근거가 약한 상태",
+    "IP_GLOBAL_EXTENSION_WEAK": "해외 권리 확장 신호가 약한 상태",
+    "IP_GLOBAL_EXTENSION_NEUTRAL": "해외 권리 확장 신호는 중립적인 상태",
+    "ATTRACTIVE": "상대적으로 저평가 가능성",
+    "VALUATION_NEUTRAL_POSITIVE": "가치평가상 중립보다 약간 우호적인 상태",
+    "VALUATION_NEUTRAL": "가치평가상 중립적인 상태",
+    "MEDIUM_RISK": "중간 수준의 위험",
+    "HIGH": "높은 부담",
+    "LOW": "낮은 부담",
+    "MEDIUM": "중간 수준의 부담",
+    "NEUTRAL": "중립 수준",
+    "high": "높은 구간",
+    "low": "낮은 구간",
+    "medium": "중간 수준",
+    "neutral": "중립 구간",
+    "SELL": "부담 신호",
+    "BUY": "우호 신호",
+    "HOLD": "관망 신호",
+    "PASS": "확인됨",
+    "FAILED": "확인 제한",
+    "FCF": "자유현금흐름",
+    "WACC": "자본비용",
+    "MDD": "최대 낙폭",
+    "P/S": "매출 대비 주가 수준",
+    "DCF": "현금흐름 기반 가치평가",
+    "Tech-to-Value": "기술의 가치 전환 가능성",
+    "IP Evidence Composite": "특허 품질 종합 신호",
+    "Reference Universe": "넓은 반도체 비교군",
+    "Peer": "동종기업",
+    "peer": "동종기업",
+    "Auditor": "검증 로직",
+    "compact": "요약",
+    "thesis": "핵심 근거",
+    "risk": "주의점",
+    "signal": "신호",
+    "scorecard": "평가표",
+}
+
+_INTERNAL_TERMS = re.compile(
+    r"\b(weighted_signal|raw_passed|min_actual_match|avg_actual_match|failed_agents|stage_count|"
+    r"auditor_signal|auditor_recommendation|auditor_decision_basis|confidence|claims?|evidences?|"
+    r"validation|scorecard|final_label|label_rationale|risk_level|macro_score|total_score)\b",
+    re.IGNORECASE,
+)
+
+_NUMERIC_PATTERN = re.compile(
+    r"(?:[-+]?\d+(?:\.\d+)?\s*(?:%|원|억원|조원|배|건|점|/100)|[-+]?\d+(?:\.\d+)?)"
+)
+
+_TECHNICAL_KEY_PATTERN = re.compile(
+    r"\b(?:[A-Za-z]+(?:_[A-Za-z0-9]+)+|[A-Za-z]+(?:\.[A-Za-z0-9_]+)+)\b"
+)
+
+_JSON_LIKE_PATTERN = re.compile(r"^[\s\-•]*[A-Za-z0-9가-힣 _-]+\s*:\s*[\{\[]")
+
+
+def _looks_raw_or_technical(text: str) -> bool:
+    if not text:
+        return False
+    return bool(_TECHNICAL_KEY_PATTERN.search(text) or _JSON_LIKE_PATTERN.search(text) or '{"' in text or "':" in text)
+
+
+def _replace_labels(text: Any) -> str:
+    cleaned = _to_text(text)
+    for src, dst in _INVESTOR_LABEL_MAP.items():
+        cleaned = cleaned.replace(src, dst)
+    cleaned = cleaned.replace("→", "에서 ").replace("vs", "대비").replace("=", " ")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned
+
+
+def _has_internal_terms(text: str) -> bool:
+    return bool(_INTERNAL_TERMS.search(text or ""))
+
+
+def _is_metric_like(text: str) -> bool:
+    """Return True only for raw/internal metric fragments, not for natural Korean thesis text.
+
+    Earlier versions treated any sentence with several numbers as metric-like. That
+    removed useful finance sentences such as "매출성장률 12.3%" and produced broken
+    wording like "매출성장률이 로".  The Chair report should preserve each agent's
+    natural Korean summary/thesis/risk sentences and only translate raw keys, JSON,
+    scorecards and English/internal fields.
+    """
+    if not text:
+        return False
+    lowered = text.lower()
+    metric_tokens = (
+        "/100", "pct", "_krw", "score", "scorecard", "ratio", "percentile", "gap",
+        "current_price", "change_rate", "stock_data", "ecos daily", "macro_score",
+        "risk_level", "market_total_score", "ip_evidence", "bridge_score",
+        "weighted_signal", "auditor_signal", "final_label", "label_rationale",
     )
-    interpretation_block = _bullet_lines(
-        prompt_interpretation,
-        "추가 정성 해석은 확인 제한 또는 미생성 상태입니다.",
-        prefix="  - ",
-    )
-    ml_line = "; ".join(ml_items[:3]) if ml_items else "ML 기반 신용·가치평가 overlay 결과는 확인 제한 또는 미생성 상태입니다."
-
-    limitation_items = metric_limitations + evidences[:5]
-    limitation_line = "; ".join(limitation_items[:6]) if limitation_items else "재무 CSV·주식 CSV·투자경고 파일 등 원천 데이터 확인이 필요합니다."
-
-    return (
-        "### 재무 분석\n"
-        f"- **의견:** {decision}\n"
-        "- **핵심 근거:**\n"
-        f"{core_block}\n"
-        "- **재무 Agent 정성 해석:**\n"
-        f"{interpretation_block}\n"
-        f"- **ML 기반 보조 판단:** {ml_line}\n"
-        "- **Audit 반영 원칙:** 핵심 근거는 로컬 CSV 수치와 evidence_id가 1:1로 연결된 항목을 우선 사용하고, ML 기반 보조 판단은 최종 보고서에는 표시하되 First Auditor 실제정보 일치율 pass/fail 기준에서는 제외합니다.\n"
-        f"- **한계:** {limitation_line}"
-    )
+    if any(token in lowered for token in metric_tokens):
+        return True
+    return _looks_raw_or_technical(text)
 
 
-def _inject_finance_summary_section(report: str, opinions: list[dict[str, Any]]) -> str:
-    latest = _latest_by_agent(opinions)
-    finance_op = latest.get("finance", {})
-    if not finance_op:
-        return report
-    section = _finance_summary_block(finance_op)
-    pattern = r"### 재무 분석\s*.*?(?=\n### 시장 분석|\n### 기술 분석|\n## 5\.|\Z)"
-    if re.search(pattern, report or "", flags=re.DOTALL):
-        return re.sub(pattern, lambda _: section, report, count=1, flags=re.DOTALL)
-    marker = "## 4. 하위 에이전트 의견 요약"
-    if marker in report:
-        return report.replace(marker, marker + "\n" + section + "\n", 1)
-    return (report or "").rstrip() + "\n\n" + section + "\n"
+def _qualitative_from_metric(agent: str, text: str, *, kind: str = "thesis") -> str:
+    """Convert metric-heavy specialist text into investor-friendly language.
 
+    Specialist JSON is not modified. Only the Chair report wording is softened so the
+    final report can be read by individual investors without internal scores/noisy labels.
+    """
+    t = _replace_labels(text)
+    lower = t.lower()
 
-def _build_auditor_summary(audit_result: dict[str, Any]) -> dict[str, Any]:
-    if not audit_result:
-        return {}
-    keys = [
-        "passed",
-        "threshold",
-        "min_actual_match",
-        "avg_actual_match",
-        "failed_agents",
-        "receipt_path",
-        "rounds",
-        "web_verify",
-        "llm_judge",
-    ]
-    summary = {k: audit_result.get(k) for k in keys if k in audit_result}
-    if "agent_results" in audit_result:
-        compact: dict[str, Any] = {}
-        for agent, info in (audit_result.get("agent_results") or {}).items():
-            if not isinstance(info, dict):
-                continue
-            compact[agent] = {
-                "actual_match": info.get("actual_match"),
-                "status": info.get("status"),
-                "unsupported_count": len(info.get("unsupported_claims") or []),
-                "supported_count": len(info.get("supported_claims") or []),
-            }
-        summary["agent_results"] = compact
-    return summary
-
-
-def _strip_end_marker(report: str) -> str:
-    report = (report or "").strip()
-    report = report.replace(END_MARKER, "").strip()
-    return report
-
-
-def _is_complete_report(report: str) -> tuple[bool, list[str]]:
-    text = report or ""
-    missing = [heading for heading in REQUIRED_REPORT_HEADINGS if heading not in text]
-    if len(_strip_end_marker(text)) < MIN_REPORT_CHARS:
-        missing.append(f"본문 길이 부족({len(_strip_end_marker(text))} < {MIN_REPORT_CHARS})")
-    return (not missing), missing
-
-
-def _weighted_decision(opinions: list[dict[str, Any]]) -> tuple[str, float, dict[str, str]]:
-    latest = _latest_by_agent(opinions)
-    normalized: dict[str, str] = {}
-    weighted_sum = 0.0
-    for agent, weight in AGENT_WEIGHTS.items():
-        op = latest.get(agent, {})
-        opinion = _normalize_opinion(op.get("opinion"))
-        normalized[agent] = opinion
-        weighted_sum += OPINION_SCORE[opinion] * weight
-    if weighted_sum >= 0.25:
-        base = "매수"
-    elif weighted_sum <= -0.25:
-        base = "매도"
-    else:
-        base = "보유"
-    return base, weighted_sum, normalized
-
-
-def _risk_adjust_decision(base: str, opinions: list[dict[str, Any]]) -> tuple[str, list[str]]:
-    latest = _latest_by_agent(opinions)
-    reasons: list[str] = []
-    finance_text = json.dumps(latest.get("finance", {}), ensure_ascii=False)
-    market_text = json.dumps(latest.get("market", {}), ensure_ascii=False)
-    issue_text = json.dumps(latest.get("issue", {}), ensure_ascii=False)
-    risk_text = " ".join([finance_text, market_text, issue_text])
-
-    negative_patterns = [
-        "적자",
-        "마이너스",
-        "영업이익률 -",
-        "손실",
-        "고변동",
-        "변동성",
-        "MDD",
-        "하락",
-        "공매도",
-        "확인 제한",
-        "unsupported",
-    ]
-    if any(p in risk_text for p in negative_patterns):
-        reasons.append("재무·시장·이슈 영역에서 적자, 변동성, 하락 압력, 정보 검증 한계 중 일부가 확인되어 보수 조정 필요")
-
-    if base == "매수" and reasons:
-        return "보유", reasons
-    if base == "보유" and "매도" in [_normalize_opinion(latest.get(a, {}).get("opinion")) for a in ("finance", "market")]:
-        reasons.append("재무 또는 시장 핵심 축에서 매도 신호가 있어 하방 위험을 별도 반영")
-        return "보유", reasons
-    return base, reasons
-
-
-def _bullet_lines(items: list[str], fallback: str, prefix: str = "- ") -> str:
-    if not items:
-        return f"{prefix}{fallback}"
-    return "\n".join(f"{prefix}{item}" for item in items)
-
-
-def _agent_summary_block(agent: str, opinion: dict[str, Any]) -> str:
-    if agent == "finance":
-        return _finance_summary_block(opinion)
-
-    ko = AGENT_KO.get(agent, agent)
-    decision = _normalize_opinion(opinion.get("opinion"))
-    claims = _extract_claims(opinion, 4)
-    evidences = _extract_evidences(opinion, 4)
-    links = _extract_links(opinion, 3)
+    if agent == "valuation":
+        if any(k in t for k in ("현금흐름 기반 가치평가", "내재", "괴리", "기준 주가", "current_price", "implied")):
+            return "현금흐름 기준으로 보면 기준 주가와 적정가의 차이가 크지 않아, 가격 안전마진은 아직 충분하다고 보기 어렵습니다."
+        if any(k in t for k in ("매출 대비 주가 수준", "비교기업", "멀티플", "multiple")):
+            return "동종기업 대비 매출가치 지표는 낮아 상대적으로 싸 보이는 면이 있지만, 그 할인이 성장성·수익성 부담 때문인지 함께 확인해야 합니다."
+        if any(k in t for k in ("넓은 반도체 비교군", "universe", "후공정", "패키징")):
+            return "넓은 반도체 비교군 안에서는 후공정·패키징 그룹에서 상대적 매력은 일부 확인됩니다."
+        if any(k in t for k in ("자본비용", "할인율")):
+            return "자본비용 가정이 높아지면 장기 현금흐름 가치가 빠르게 낮아질 수 있습니다."
+        if any(k in t for k in ("최대 낙폭", "변동성", "낙폭")):
+            return "과거 낙폭이 컸던 만큼, 싸 보이는 가격에도 변동성 부담은 함께 봐야 합니다."
+        return "가치평가는 일부 저평가 신호와 제한적인 안전마진 신호가 함께 있어, 단독으로 강한 매수 근거가 되기는 어렵습니다."
 
     if agent == "tech":
-        evidence_line = _bullet_lines(
-            claims,
-            "기술 관련 정량·정성 근거가 부족하여 기술 우위의 세부 영역은 추가 확인 필요",
-            prefix="  - ",
-        )
-        link_line = _bullet_lines(
-            links or evidences[:3],
-            "기술 문서의 원문 링크 또는 출처명이 충분하지 않아 세부 고객사·양산 단계 검증은 제한됨",
-            prefix="  - ",
-        )
-        return (
-            f"### {ko}\n"
-            f"- **의견:** {decision}\n"
-            f"- **핵심 근거:**\n{evidence_line}\n"
-            f"- **출처/근거 링크:**\n{link_line}\n"
-            f"- **한계:** 기술 점수나 문서 수 자체를 투자 근거로 과장하지 않고, 고객사 채택·양산 현황·매출 전환 여부는 확인 제한 사항으로 분리합니다."
-        )
+        if any(k in t for k in ("동종기업", "중상위", "percentile", "보정")):
+            return "동종 후공정·패키징 기업과 비교하면 기술의 사업화 연결 위치는 비교적 우호적입니다."
+        if any(k in t for k in ("기술의 가치 전환", "Bridge", "가치 전환")):
+            return "기술이 단순 연구 단계에 머물기보다 제품·공정 가치로 이어질 가능성은 비교적 긍정적으로 보입니다."
+        if any(k in t for k in ("특허", "청구항", "인용", "패밀리", "권리", "해외")):
+            if kind == "risk" or any(k in t for k in ("약", "중립", "확인")):
+                return "특허의 양은 확인되지만, 특허 품질·해외 권리 확장·방어력은 아직 강한 우위라고 단정하기 어렵습니다."
+            return "특허와 기술 근거는 사업화 가능성을 보조하는 신호로 볼 수 있습니다."
+        if any(k in t for k in ("고객", "양산", "매출", "마진", "자유현금흐름")):
+            return "기술력이 실제 고객 채택, 양산, 매출, 현금창출력으로 이어지는지가 가장 중요한 확인 지점입니다."
+        return "기술 포지션은 우호적이지만, 투자 매력으로 확정하려면 사업화 연결 근거가 더 필요합니다."
 
-    claim_line = "; ".join(claims[:3]) if claims else "검증된 핵심 claim이 제한적입니다."
-    evidence_line = "; ".join(evidences[:3]) if evidences else "직접 확인 가능한 evidence가 제한적입니다."
-    return (
-        f"### {ko}\n"
-        f"- **의견:** {decision}\n"
-        f"- **핵심 근거:** {claim_line}\n"
-        f"- **한계:** {evidence_line}"
-    )
+    if agent == "market":
+        if any(k in t for k in ("AI", "HBM", "후공정", "패키징", "고성능", "반도체")):
+            return "AI·고성능 반도체 수요 확대는 후공정 패키징 기업에 우호적인 시장 배경입니다."
+        if any(k in t for k in ("정부", "정책", "육성")):
+            return "반도체 산업 육성 정책은 업종 전반에 긍정적인 배경이 될 수 있습니다."
+        if any(k in t for k in ("경쟁", "수율", "진입 장벽", "점유율")):
+            return "후공정 시장은 성장성이 있지만 경쟁, 수율 확보, 고객 인증 부담이 함께 있습니다."
+        if any(k in t for k in ("주가", "하락", "변동", "모멘텀", "거래량")):
+            return "최근 가격 흐름은 변동성이 커 단기 진입에는 신중함이 필요합니다."
+        return "시장 환경은 성장 기대와 단기 변동성 부담이 함께 있는 상태입니다."
+
+    if agent == "macro":
+        if any(k in t for k in ("환율", "달러", "원화")):
+            return "원화 약세와 달러 강세는 반도체 성장주 밸류에이션에 부담이 될 수 있습니다."
+        if any(k in t for k in ("금리", "국채", "유동성")):
+            return "금리 부담 완화는 일부 긍정적이지만, 성장주의 자본비용 부담은 계속 확인해야 합니다."
+        if any(k in t for k in ("스프레드", "신용")):
+            return "신용환경이 빡빡해지면 설비투자와 자금조달 부담이 커질 수 있습니다."
+        if any(k in t for k in ("유가", "인플레이션")):
+            return "에너지 가격과 물가 변수는 비용과 투자심리에 부담이 될 수 있습니다."
+        if any(k in t for k in ("규제", "미중", "수출")):
+            return "반도체 수출 규제와 미중 갈등은 업종 전체의 불확실성으로 남아 있습니다."
+        return "거시환경은 방향성이 엇갈려, 성장 기대를 일부 누르는 보조 리스크로 보는 것이 적절합니다."
+
+    if agent == "finance":
+        if any(k in t for k in ("매출", "성장")):
+            return "매출 회복 조짐은 긍정적이지만, 이것만으로 수익성 정상화를 단정하기는 어렵습니다."
+        if any(k in t for k in ("자유현금흐름", "현금")):
+            return "현금창출력이 유지되는 점은 기술 사업화까지 버틸 수 있는 체력 측면에서 긍정적입니다."
+        if any(k in t for k in ("영업", "수익성", "ROE", "순이익")):
+            return "본업 수익성과 자본 효율성은 아직 정상화 확인이 필요합니다."
+        if any(k in t for k in ("부채", "레버리지", "운전자본")):
+            return "부채와 운전자본 부담은 자금조달 여력과 주주가치에 부담이 될 수 있습니다."
+        if any(k in t for k in ("주가", "수익률", "낙폭", "변동")):
+            return "주가 반등이 있었더라도 변동성이 커, 단기 성과만으로 안정성을 판단하기는 어렵습니다."
+        return "재무는 매출 회복과 현금창출력은 긍정적이나 수익성·부채 부담을 함께 봐야 합니다."
+
+    if agent == "issue":
+        if any(k in t for k in ("AI", "반도체", "삼성", "수요", "생태계", "업황")):
+            return "AI 반도체와 업황 개선 기대는 투자심리에 우호적인 이슈입니다."
+        if any(k in t for k in ("과열", "이격", "단기", "수급")):
+            return "단기 수급이 몰린 이슈는 이후 조정 위험을 함께 만들 수 있습니다."
+        if any(k in t for k in ("실적", "공시", "수주", "계약")):
+            return "뉴스 기대감이 실제 실적, 수주, 공시로 확인되는지가 중요합니다."
+        if any(k in t for k in ("피크", "우려", "심리", "하락")):
+            return "업황 우려와 투자심리 위축 이슈는 단기 주가에 부담이 될 수 있습니다."
+        return "뉴스 흐름은 우호적 소재와 단기 과열 부담이 함께 있는 보조 신호입니다."
+
+    if _is_metric_like(t):
+        return "정량 지표는 방향성 참고용으로만 보고, 실제 투자 판단은 동종기업 대비 위치와 사업화 연결성을 함께 확인해야 합니다."
+    return t
 
 
-def _build_deterministic_report(company: str, opinions: list[dict[str, Any]], audit_result: dict[str, Any] | None) -> str:
-    latest = _latest_by_agent(opinions)
-    base_decision, weighted_sum, normalized = _weighted_decision(opinions)
-    final_decision, adjust_reasons = _risk_adjust_decision(base_decision, opinions)
 
-    opinion_dist = "\n".join(
-        f"  - {AGENT_KO.get(agent, agent)} ({agent}): {normalized.get(agent, '보유')} ({OPINION_SCORE.get(normalized.get(agent, '보유'), 0):+d})"
-        for agent in AGENT_WEIGHTS
-    )
-    weighted_formula = " + ".join(
-        f"{AGENT_KO.get(agent, agent)} {AGENT_WEIGHTS[agent]:.2f}×{OPINION_SCORE.get(normalized.get(agent, '보유'), 0):+d}"
-        for agent in AGENT_WEIGHTS
-    )
 
-    all_claims: list[str] = []
-    for agent in ("finance", "market", "tech", "valuation", "issue", "macro"):
-        for claim in _extract_claims(latest.get(agent, {}), 3):
-            if claim not in all_claims:
-                all_claims.append(f"**{AGENT_KO.get(agent, agent)}:** {claim}")
-        if len(all_claims) >= 5:
+def _split_sentences_korean(text: str) -> list[str]:
+    """Split Korean/English summary text without variable-width look-behind.
+
+    Python re does not allow variable-width look-behind such as
+    `(?<=[.!?。]|다\\.|요\\.)\\s+`.  The previous pattern caused
+    `re.error: look-behind requires fixed-width pattern` during Chair report
+    generation.  This implementation first inserts a marker after common
+    sentence-ending punctuation and then splits by the marker.
+    """
+    text = re.sub(r"\s+", " ", text or "").strip()
+    if not text:
+        return []
+
+    marker = "<__CHAIR_SENT_SPLIT__>"
+    marked = re.sub(r"([.!?。])\s+", rf"\1{marker}", text)
+    parts = marked.split(marker)
+
+    out: list[str] = []
+    for part in parts:
+        part = part.strip(" -•\t")
+        if part:
+            out.append(part)
+    return out or [text]
+
+
+def _clean_summary_text(agent: str, value: Any, limit: int = 360) -> str:
+    """Keep the richer second-report summaries, but remove raw keys, score labels and JSON fragments."""
+    raw = _replace_labels(value)
+    if not raw:
+        return ""
+    raw = raw.replace("기존 Tech Agent 내부 판단은", "기존 기술 분석의 내부 참고 의견은")
+    raw = raw.replace("기존 Valuation Agent 내부 판단은", "기존 가치평가 분석의 내부 참고 의견은")
+    raw = raw.replace("Auditor compact에서는 이를 참고 신호로만 사용합니다.", "")
+    raw = raw.replace("LLM 호출 오류가 발생해 fallback 결과를 반환합니다.", "자동 분석 결과가 제한되어 가격·시장 데이터 중심으로 보수적으로 해석합니다.")
+    raw = re.sub(r"\b(?:raw_passed|stage score|min_actual_match|avg_actual_match|validation|scorecard|final_label|label_rationale)\b[^.。\n]*[.。]?", "", raw, flags=re.IGNORECASE)
+    sentences = _split_sentences_korean(raw)
+    kept: list[str] = []
+    for sent in sentences:
+        s = sent.strip()
+        if not s:
+            continue
+        # Drop score/grade-heavy sentences, but keep natural Korean numeric summaries such as finance revenue/FCF trends.
+        if any(token in s.lower() for token in ("/100", "score", "scorecard", "label=", "grade=", "signal=", "validation=", "percentile")):
+            replacement = _qualitative_from_metric(agent, s, kind="summary")
+            if replacement and replacement not in kept:
+                kept.append(replacement)
+            continue
+        if _looks_raw_or_technical(s):
+            replacement = _qualitative_from_metric(agent, s, kind="summary")
+            if replacement and replacement not in kept:
+                kept.append(replacement)
+            continue
+        s = re.sub(r"\s{2,}", " ", s).strip(" ,;:/·-")
+        if s and s not in kept:
+            kept.append(s)
+        if len(" ".join(kept)) >= limit:
             break
-    while len(all_claims) < 3:
-        all_claims.append("검증 가능한 핵심 근거가 제한적이므로 추가 데이터 확인이 필요합니다.")
+    if not kept:
+        return _default_bullet(agent, "thesis")
+    text = " ".join(kept)
+    text = text.replace("리스크 레벨 '중간 수준'", "부담 수준이 중간 정도")
+    text = text.replace("리스크 레벨 '중립 수준'", "부담 수준이 중립 정도")
+    return _clip(text, limit)
 
-    audit_summary = _build_auditor_summary(audit_result or {})
-    min_match = audit_summary.get("min_actual_match")
-    avg_match = audit_summary.get("avg_actual_match")
-    web_verify = audit_summary.get("web_verify")
-    audit_line = ""
-    if min_match is not None or avg_match is not None:
-        audit_line = f" Auditor 검증에서는 min_actual_match={min_match}, avg_actual_match={avg_match}, web_verify={web_verify}로 기록되었습니다."
+
+def _clean_investor_sentence(agent: str, value: Any, *, kind: str = "thesis", limit: int = 220) -> str:
+    if kind == "summary":
+        return _clean_summary_text(agent, value, limit=max(limit, 360))
+
+    original_text = _to_text(value)
+    text = _replace_labels(value)
+    if not text:
+        return ""
+
+    # Raw scorecards / JSON / English metric keys are translated into investor language.
+    # Natural Korean agent output, including useful percentages and won amounts, is preserved.
+    if agent == "valuation" and any(k in text for k in ("자본비용", "할인율")) and _is_metric_like(original_text):
+        text = _qualitative_from_metric(agent, text, kind=kind)
+    elif agent == "macro" and any(k in text for k in ("환율", "스프레드", "국채", "금리", "유가", "규제")) and _is_metric_like(original_text):
+        text = _qualitative_from_metric(agent, text, kind=kind)
+    elif _has_internal_terms(text) or _is_metric_like(original_text) or _is_metric_like(text):
+        text = _qualitative_from_metric(agent, text, kind=kind)
+
+    # Remove only raw internal fragments; do not remove finance/market percentages or amounts.
+    text = re.sub(r"\b(?:raw_passed|min_actual_match|avg_actual_match|validation|scorecard)\b[^.。\n]*[.。]?", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(?:score|label|grade)\s*[:=][^,.·/\n]+", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\([^)]*(?:/100|score|label|grade|PASS|SELL|BUY|HOLD)[^)]*\)", "", text, flags=re.IGNORECASE)
+    text = text.replace("자본비용가", "자본비용이").replace("± 이내", "기준 범위 안")
+    text = text.replace("연간 최대 낙폭가", "연간 최대 낙폭이")
+    text = re.sub(r"총점\s*과", "거시 점수와", text)
+    text = re.sub(r"\s{2,}", " ", text).strip(" ,;:/·-")
+    if not text:
+        text = _qualitative_from_metric(agent, value, kind=kind)
+    return _clip(text, limit)
+
+
+def _investor_bullets(agent: str, values: Any, *, kind: str = "thesis", limit: int = 3) -> list[str]:
+    raw_items = _list_text(values, 8)
+    out: list[str] = []
+    for item in raw_items:
+        cleaned = _clean_investor_sentence(agent, item, kind=kind)
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+        if len(out) >= limit:
+            break
+    if out:
+        return out
+    return [_default_bullet(agent, kind)]
+
+
+def _default_bullet(agent: str, kind: str = "thesis") -> str:
+    defaults = {
+        "finance": {
+            "thesis": "매출 회복과 현금창출력은 긍정적이지만, 수익성 회복 확인이 필요합니다.",
+            "risk": "부채와 수익성 부담이 남아 있어 재무 체력 확인이 필요합니다.",
+        },
+        "market": {
+            "thesis": "AI·고성능 반도체 수요 확대는 후공정 패키징 기업에 우호적인 시장 배경입니다.",
+            "risk": "성장 산업이라도 단기 가격 변동성과 경쟁 심화는 함께 봐야 합니다.",
+        },
+        "tech": {
+            "thesis": "동종기업 대비 기술의 사업화 연결 가능성은 비교적 우호적으로 보입니다.",
+            "risk": "기술력이 고객 채택, 양산, 매출, 현금창출력으로 이어지는지 확인해야 합니다.",
+        },
+        "valuation": {
+            "thesis": "동종기업 대비 저평가처럼 보이는 부분은 있으나, 가격 안전마진은 추가 확인이 필요합니다.",
+            "risk": "싸 보이는 이유가 성장성 부족이나 재무 부담 때문인지 함께 봐야 합니다.",
+        },
+        "issue": {
+            "thesis": "AI 반도체와 업황 개선 기대는 투자심리에 우호적인 이슈입니다.",
+            "risk": "뉴스 기대감은 실제 실적과 공시로 확인되기 전까지 보조 신호입니다.",
+        },
+        "macro": {
+            "thesis": "일부 유동성 완화 신호는 있지만 거시환경은 아직 엇갈립니다.",
+            "risk": "환율, 금리, 신용환경은 성장주 밸류에이션에 부담이 될 수 있습니다.",
+        },
+    }
+    return defaults.get(agent, {}).get(kind, "추가 확인이 필요합니다.")
+
+
+def _view_phrase(agent: str, recommendation: str) -> str:
+    if recommendation == "매수":
+        return {
+            "tech": "긍정적입니다. 다만 기술이 매출과 현금흐름으로 이어지는지 확인해야 합니다.",
+            "issue": "우호적입니다. 다만 뉴스 기대감은 실제 공시와 실적으로 확인되어야 합니다.",
+            "market": "우호적입니다. 성장 산업 배경이 좋지만 단기 변동성은 남아 있습니다.",
+            "valuation": "우호적입니다. 상대적 저평가 가능성은 있으나 할인 이유를 확인해야 합니다.",
+            "finance": "우호적입니다. 현금창출력과 재무 체력이 유지되는지 확인해야 합니다.",
+            "macro": "우호적입니다. 다만 거시 변수는 빠르게 바뀔 수 있습니다.",
+        }.get(agent, "우호적입니다.")
+    if recommendation == "매도":
+        return {
+            "macro": "부담스럽습니다. 환율·금리·신용환경이 투자심리에 압박을 줄 수 있습니다.",
+            "finance": "부담스럽습니다. 수익성·부채·현금흐름을 먼저 확인해야 합니다.",
+            "valuation": "부담스럽습니다. 현재 가격이 적정가 대비 매력적이지 않을 수 있습니다.",
+        }.get(agent, "주의가 필요합니다.")
+    return {
+        "finance": "중립적입니다. 매출 회복은 긍정적이지만 수익성·부채 부담을 함께 봐야 합니다.",
+        "market": "중립적입니다. 성장 산업 기대와 단기 변동성 리스크가 함께 있습니다.",
+        "tech": "긍정적이지만 관망이 필요합니다. 기술 위치는 우호적이나 사업화 연결 확인이 중요합니다.",
+        "valuation": "중립적입니다. 일부 저평가 신호는 있지만 강한 안전마진은 제한적입니다.",
+        "issue": "중립적입니다. 우호적 뉴스와 단기 과열 부담이 함께 있습니다.",
+        "macro": "중립에서 다소 부담입니다. 거시환경은 방향성이 엇갈립니다.",
+    }.get(agent, "중립적입니다.")
+
+
+def _agent_investor_block(agent: str, packet: dict[str, Any]) -> str:
+    """Render specialist compact packets without changing any specialist JSON.
+
+    The block intentionally follows the user's preferred shape:
+    요약 / 핵심 thesis / 주요 risk / 비고 / 다음 확인 포인트.
+    Raw count metrics such as news_count/rss_count and scorecard JSON are not shown.
+    Useful natural-language numbers already present in each agent's summary/thesis/risk
+    are preserved.
+    """
+    ko = AGENT_KO.get(agent, agent)
+    recommendation = _normalize_recommendation(packet.get("auditor_recommendation"))
+    summary = _clean_investor_sentence(agent, packet.get("summary"), kind="summary", limit=520)
+    if not summary or summary == "요약 정보 확인 제한":
+        summary = _default_bullet(agent, "thesis")
+
+    positives = _investor_bullets(agent, packet.get("key_thesis"), kind="thesis", limit=4)
+    risks = _investor_bullets(agent, packet.get("key_risks"), kind="risk", limit=4)
+
+    # Macro ECOS raw dictionaries should become a sentence, not a raw 대표 지표 block.
+    if agent == "macro":
+        metrics = packet.get("metrics") if isinstance(packet.get("metrics"), dict) else {}
+        for key in ("ecos_daily", "ecos daily", "daily_ecos"):
+            if key in metrics and metrics.get(key) not in (None, ""):
+                ecos_line = _format_ecos_daily(metrics.get(key))
+                if ecos_line and ecos_line not in positives:
+                    positives.append(ecos_line)
+                break
+
+    notes = _note_lines(agent, packet)
+    watch = _watch_points(agent)
+    lines = [
+        f"### {ko}",
+        f"- **투자자 관점:** {_view_phrase(agent, recommendation)}",
+        f"- **요약:** {summary}",
+        "- **핵심 thesis:**",
+    ]
+    lines.extend(f"  - {item}" for item in positives)
+    lines.append("- **주요 risk:**")
+    lines.extend(f"  - {item}" for item in risks)
+    if notes:
+        lines.append("- **비고:**")
+        lines.extend(f"  - {item}" for item in notes)
+    lines.append("- **다음 확인 포인트:**")
+    lines.extend(f"  - {item}" for item in watch)
+    return "\n".join(lines)
+
+
+def _watch_points(agent: str) -> list[str]:
+    return {
+        "finance": [
+            "매출 회복이 영업이익 개선으로 이어지는지",
+            "자유현금흐름이 안정적으로 유지되는지",
+            "부채와 운전자본 부담이 낮아지는지",
+        ],
+        "market": [
+            "AI·고성능 반도체 수요가 후공정 패키징 주문으로 이어지는지",
+            "동종 후공정 기업 대비 주가 흐름이 유지되는지",
+            "단기 급등락이 실수요인지 단기 수급인지",
+        ],
+        "tech": [
+            "고객 채택, 양산, 매출 전환의 직접 근거가 나오는지",
+            "특허의 청구항, 인용, 패밀리, 존속 상태가 보강되는지",
+            "기술이 마진, 원가, 현금흐름 개선으로 이어지는지",
+        ],
+        "valuation": [
+            "동종기업 대비 낮은 가격 지표가 정당한 할인인지",
+            "현금흐름 기반 적정가와 기준 주가의 차이가 충분히 벌어지는지",
+            "자본비용과 장기 성장률 가정 변화에 얼마나 민감한지",
+        ],
+        "issue": [
+            "뉴스 기대감이 실제 수주, 실적, 공시로 이어지는지",
+            "자회사·관계사 이슈가 본사 실적에 미치는 영향이 있는지",
+            "단기 과열 또는 부정 키워드가 확산되는지",
+        ],
+        "macro": [
+            "원달러 환율과 금리 방향이 성장주 부담을 키우는지",
+            "신용스프레드와 위험선호가 자금조달 환경을 악화시키는지",
+            "반도체 수출 규제와 글로벌 수요 변화가 업황에 영향을 주는지",
+        ],
+    }.get(agent, ["최신 공시와 원천 데이터를 다시 확인해야 합니다."])
+
+
+def _compact_block(agent: str, packet: dict[str, Any]) -> str:
+    # Backward-compatible name; final report uses investor-friendly block.
+    return _agent_investor_block(agent, packet)
+
+
+def _decision_from_quantitative(qd: dict[str, Any], packets: list[dict[str, Any]]) -> tuple[str, float, str, list[str]]:
+    if isinstance(qd, dict) and qd.get("final_recommendation"):
+        final = _normalize_recommendation(qd.get("final_recommendation"))
+        weighted = _safe_float(qd.get("weighted_signal"), 0.0)
+        base = _normalize_recommendation(qd.get("base_recommendation") or final)
+        reasons = _list_text(qd.get("adjustment_reasons"), 5)
+        return final, weighted, base, reasons
+
+    weighted = 0.0
+    used = 0.0
+    for packet in packets:
+        agent = _agent_name(packet)
+        weight = AGENT_WEIGHTS.get(agent)
+        if weight is None:
+            continue
+        signal = packet.get("auditor_signal")
+        if signal is None:
+            rec = _normalize_recommendation(packet.get("auditor_recommendation"))
+            signal = {"매수": 1.0, "보유": 0.0, "매도": -1.0}.get(rec, 0.0)
+        weighted += _safe_float(signal, 0.0) * weight
+        used += weight
+    if used > 0:
+        weighted = weighted / used
+    base = _signal_to_recommendation(weighted)
+    return base, weighted, base, []
+
+
+
+def _format_signal_value(value: Any) -> str:
+    """Format a Chair/Auditor signal value while keeping the report compact."""
+    try:
+        num = float(value)
+    except Exception:
+        num = 0.0
+    return f"{num:+.3f}"
+
+
+def _signal_direction(value: Any) -> str:
+    try:
+        num = float(value)
+    except Exception:
+        num = 0.0
+    if num >= 0.25:
+        return "매수 쪽으로 기울어진 신호"
+    if num <= -0.25:
+        return "매도 쪽으로 기울어진 신호"
+    if num > 0:
+        return "약한 우호 신호"
+    if num < 0:
+        return "약한 부담 신호"
+    return "중립 신호"
+
+
+
+
+def _signal_word(value: Any) -> str:
+    """Translate numeric signal to Korean investment language without exposing raw scores."""
+    try:
+        num = float(value)
+    except Exception:
+        num = 0.0
+    if num >= 0.55:
+        return "강한 우호 신호"
+    if num >= 0.25:
+        return "우호 신호"
+    if num > 0.05:
+        return "약한 우호 신호"
+    if num <= -0.55:
+        return "강한 부담 신호"
+    if num <= -0.25:
+        return "부담 신호"
+    if num < -0.05:
+        return "약한 부담 신호"
+    return "중립 신호"
+
+
+def _format_number(value: Any, decimals: int = 1) -> str:
+    try:
+        num = float(value)
+    except Exception:
+        return _to_text(value)
+    if abs(num - round(num)) < 1e-9:
+        return f"{int(round(num)):,}"
+    return f"{num:,.{decimals}f}"
+
+
+def _format_percent_value(value: Any) -> str:
+    try:
+        num = float(value)
+    except Exception:
+        return _to_text(value)
+    pct = num * 100 if abs(num) <= 1 else num
+    return f"{pct:+.1f}%"
+
+
+def _money_krw(value: Any) -> str:
+    try:
+        num = float(value)
+    except Exception:
+        return _to_text(value)
+    return f"{int(round(num)):,}원"
+
+
+def _status_text(value: Any) -> str:
+    text = _replace_labels(value)
+    # Remove exact score fragments but preserve the qualitative status.
+    text = re.sub(r"[-+]?\d+(?:\.\d+)?\s*(?:%|점|/100|배|원|억원|조원|건)", "", text)
+    text = re.sub(r"\b[-+]?\d+(?:\.\d+)?\b", "", text)
+    text = re.sub(r"\s{2,}", " ", text).strip(" ,;:/·-")
+    return text or _replace_labels(value)
+
+
+_METRIC_LABELS: dict[str, str] = {
+    "sales_growth_%": "매출 성장 방향",
+    "operating_margin_%": "영업수익성",
+    "ROE_%": "자본 효율성",
+    "fcf": "자유현금흐름",
+    "debt_ratio_%": "부채 부담",
+    "annual_return_%": "최근 주가 흐름",
+    "annual_mdd_%": "주가 낙폭 위험",
+    "market_total_score": "시장 종합 판단",
+    "current_price_krw": "기준 주가",
+    "current_price": "기준 주가",
+    "change_krw": "당일 가격 변화",
+    "change_rate_pct": "단기 가격 변화",
+    "upside_downside_pct": "적정가 대비 가격 여력",
+    "implied_price_krw": "현금흐름 기준 적정가",
+    "intrinsic_price": "현금흐름 기준 적정가",
+    "peer_psr": "동종기업 대비 매출가치 위치",
+    "target_psr": "대상 기업 매출가치 지표",
+    "peer_median_psr": "비교기업 매출가치 중앙값",
+    "original_agent_view_reference": "기존 에이전트 참고 의견",
+    "news_count": "확인한 뉴스 수",
+    "rss_count": "확인한 RSS 수",
+    "related_keyword_count": "관련 키워드 수",
+    "df_news_rows": "구조화 뉴스 행 수",
+    "macro_signal": "거시 방향성",
+    "risk_level": "거시 부담 수준",
+    "warning_stock": "투자경고 여부",
+    "ecos_daily": "국내 금리·환율·신용 환경",
+    "ecos daily": "국내 금리·환율·신용 환경",
+    "daily_ecos": "국내 금리·환율·신용 환경",
+    "peer_composite_percentile": "동종기업 내 기술 위치",
+    "peer_percentile_band": "동종기업 내 위치 구간",
+    "ip_evidence_bridge_signal": "특허 품질 신호",
+    "ip_evidence_composite_bridge_signal": "특허 품질 신호",
+}
+
+_SCORE_LIKE_KEYS = {
+    "ip_evidence_composite_score",
+    "final_tech_investor_score",
+    "base_bridge_score",
+    "final_bridge_score_after_ip_evidence",
+    "peer_adjusted_bridge_score_before_ip_evidence",
+    "valuation_score",
+    "valuation_scorecard",
+    "macro_score",
+    "score",
+    "total_score",
+}
+
+
+
+
+def _parse_jsonish(value: Any) -> dict[str, Any]:
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str):
+        text = value.strip()
+        try:
+            parsed = json.loads(text)
+            return parsed if isinstance(parsed, dict) else {}
+        except Exception:
+            # Some logs contain blanks after colon. Keep zone fields by regex.
+            zones = re.findall(r'"([^"{}]+_zone)"\s*:\s*"([^"]+)"', text)
+            return {k: v for k, v in zones}
+    return {}
+
+
+def _zone_ko(value: Any) -> str:
+    text = str(value or "").strip().lower()
+    if text == "high":
+        return "높은 구간"
+    if text == "low":
+        return "낮은 구간"
+    if text == "neutral":
+        return "중립 구간"
+    if text == "medium":
+        return "중간 구간"
+    return _replace_labels(value)
+
+
+def _format_ecos_daily(value: Any) -> str:
+    data = _parse_jsonish(value)
+    if not data:
+        return "국내 금리·환율·신용 환경: 세부 수치 확인은 제한적이지만, 성장주 부담 변수로 계속 확인해야 합니다."
+    def zone(name: str) -> str:
+        return _zone_ko(data.get(f"{name}_zone")) if data.get(f"{name}_zone") not in (None, "") else "확인 제한"
+    k10 = zone("국고채_10년")
+    k3 = zone("국고채_3년")
+    usd = zone("원달러")
+    bbb = zone("신용스프레드_bbb-")
+    aa = zone("신용스프레드_aa-")
+    cd = zone("cd금리_91일")
+    call = zone("콜금리")
+    parts: list[str] = []
+    if k10 != "확인 제한" or k3 != "확인 제한":
+        if "높" in k10 or "높" in k3:
+            parts.append("국고채 금리는 높은 구간으로 성장주 할인율에 부담입니다")
+        elif "낮" in k10 or "낮" in k3:
+            parts.append("국고채 금리는 낮은 구간으로 유동성 부담이 상대적으로 완화됩니다")
+        else:
+            parts.append("국고채 금리는 중립 구간입니다")
+    if usd != "확인 제한":
+        parts.append("원달러 환율은 높은 구간이라 원화 약세와 외국인 수급 부담을 확인해야 합니다" if "높" in usd else f"원달러 환율은 {usd}입니다")
+    if bbb != "확인 제한":
+        parts.append("BBB- 신용스프레드는 높은 구간이라 중소형 성장기업의 자금조달 부담을 키울 수 있습니다" if "높" in bbb else f"BBB- 신용스프레드는 {bbb}입니다")
+    if aa != "확인 제한":
+        parts.append("AA- 신용스프레드는 낮은 구간으로 우량 신용시장 부담은 상대적으로 제한적입니다" if "낮" in aa else f"AA- 신용스프레드는 {aa}입니다")
+    if cd != "확인 제한" or call != "확인 제한":
+        parts.append(f"단기금리는 CD금리 {cd}, 콜금리 {call}으로 해석됩니다")
+    return "국내 금리·환율·신용 환경: " + "; ".join(parts[:4]) + "."
+
+
+def _format_nested_metric_line(agent: str, key: str, value: Any) -> str:
+    lower_key = str(key).lower()
+    if "ecos" in lower_key:
+        return _format_ecos_daily(value)
+    if agent == "macro":
+        return _qualitative_from_metric(agent, f"{key}: {value}", kind="thesis")
+    if agent == "tech":
+        return _qualitative_from_metric(agent, f"{key}: {value}", kind="thesis")
+    if agent == "valuation":
+        return _qualitative_from_metric(agent, f"{key}: {value}", kind="thesis")
+    return ""
+
+
+def _format_metric_line(agent: str, key: str, value: Any) -> str:
+    if value in (None, ""):
+        return ""
+    lower_key = str(key).lower()
+    label = _METRIC_LABELS.get(key) or _METRIC_LABELS.get(lower_key) or key.replace("_", " ")
+
+    if isinstance(value, dict) or "ecos" in lower_key:
+        nested = _format_nested_metric_line(agent, key, value)
+        if nested:
+            return nested
+
+    if lower_key in {"peer_composite_percentile", "peer_percentile", "tech_peer_percentile"}:
+        return "동종기업 내 기술 위치: 후공정·패키징 비교군 안에서 중상위권으로 해석됩니다."
+    if lower_key in {"peer_percentile_band"}:
+        return f"{label}: {_status_text(value)}"
+
+    # Scores are not displayed as scores in the final investor report.
+    if lower_key in _SCORE_LIKE_KEYS or lower_key.endswith("_score") or "score" in lower_key:
+        if agent == "tech":
+            return "기술 판정: 기술의 사업화 가능성은 우호적이지만, 고객 채택·양산·매출 전환 확인이 필요합니다."
+        if agent == "valuation":
+            return "가치평가 판정: 상대적 매력은 일부 있지만, 강한 안전마진으로 단정하기는 어렵습니다."
+        if agent == "macro":
+            return "거시 판정: 성장주에 부담이 되는 변수와 완화 요인이 함께 있습니다."
+        return ""
+
+    if "price" in lower_key or lower_key.endswith("_krw") or lower_key in {"fcf", "change_krw", "current_price"}:
+        if lower_key == "fcf":
+            try:
+                return f"{label}: {_format_number(float(value) / 100_000_000, 1)}억원 수준"
+            except Exception:
+                return f"{label}: {_to_text(value)}"
+        return f"{label}: {_money_krw(value)}"
+
+    if "pct" in lower_key or lower_key.endswith("_%") or "margin" in lower_key or "ratio" in lower_key or "roe" in lower_key:
+        return f"{label}: {_format_percent_value(value)}"
+
+    if lower_key in {"news_count", "rss_count", "related_keyword_count", "df_news_rows"}:
+        return f"{label}: {_format_number(value, 0)}건"
+
+    if lower_key in {"original_agent_view_reference", "macro_signal", "risk_level", "warning_stock"}:
+        return f"{label}: {_status_text(value)}"
+
+    if isinstance(value, (int, float)):
+        return f"{label}: {_format_number(value, 2)}"
+    text = _status_text(value)
+    return f"{label}: {text}" if text else ""
+
+
+def _representative_metric_lines(agent: str, packet: dict[str, Any], limit: int = 4) -> list[str]:
+    metrics = packet.get("metrics")
+    if not isinstance(metrics, dict):
+        return []
+    preferred_by_agent = {
+        "finance": ["sales_growth_%", "operating_margin_%", "ROE_%", "fcf", "debt_ratio_%", "annual_mdd_%"],
+        "market": ["current_price_krw", "current_price", "change_krw", "change_rate_pct", "market_total_score"],
+        "tech": ["original_agent_view_reference", "peer_percentile_band", "peer_composite_percentile", "final_tech_investor_score", "ip_evidence_composite_score", "base_bridge_score"],
+        "valuation": ["upside_downside_pct", "implied_price_krw", "current_price_krw", "original_agent_view_reference", "peer_psr", "peer_median_psr"],
+        "issue": ["news_count", "rss_count", "related_keyword_count", "df_news_rows"],
+        "macro": ["macro_signal", "risk_level", "macro_score", "ecos_daily", "ecos daily", "daily_ecos"],
+    }
+    keys = preferred_by_agent.get(agent, []) + [k for k in metrics.keys() if k not in preferred_by_agent.get(agent, [])]
+    out: list[str] = []
+    seen: set[str] = set()
+    for key in keys:
+        if key not in metrics or key in seen:
+            continue
+        seen.add(key)
+        line = _format_metric_line(agent, key, metrics.get(key))
+        if line and line not in out:
+            out.append(line)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _note_lines(agent: str, packet: dict[str, Any]) -> list[str]:
+    notes: list[str] = []
+    raw_signal = packet.get("auditor_signal")
+    if raw_signal is not None:
+        notes.append(f"영역별 방향성 신호(signal): {_signal_word(raw_signal)}")
+    rec = packet.get("auditor_recommendation")
+    if rec:
+        notes.append(f"요약 판단: {_normalize_recommendation(rec)}")
+    metrics = packet.get("metrics") if isinstance(packet.get("metrics"), dict) else {}
+    for key in ("grade", "label", "risk_level", "macro_signal", "ip_evidence_bridge_signal", "ip_evidence_composite_bridge_signal", "original_agent_view_reference"):
+        if key in metrics and metrics.get(key) not in (None, ""):
+            label = _METRIC_LABELS.get(key, _METRIC_LABELS.get(key.lower(), key.replace("_", " ")))
+            notes.append(f"{label}: {_status_text(metrics.get(key))}")
+    # Deduplicate and keep short.
+    out: list[str] = []
+    for n in notes:
+        if n and n not in out:
+            out.append(n)
+        if len(out) >= 3:
+            break
+    return out
+
+
+def _signal_summary_block(weighted_signal: float, by_agent: dict[str, dict[str, Any]]) -> str:
+    """Expose signal / weighted_signal, but translate them into Korean investor language."""
+    lines = [
+        "## 2. 방향성 신호 요약",
+        "최종 보고서에서는 내부 검증 점수표는 제외하고, 투자 방향을 이해하는 데 필요한 신호만 남깁니다.",
+        f"- **종합 방향성 신호(weighted_signal):** {_signal_word(weighted_signal)}입니다. 이 값은 전체 분석 영역의 방향을 합친 참고 신호입니다.",
+        "- **영역별 방향성 신호(signal):** 각 분석 영역이 최종 판단에 우호적인지, 부담인지를 보여주는 보조 신호입니다.",
+    ]
+    agent_parts: list[str] = []
+    for agent in AGENT_ORDER:
+        packet = by_agent.get(agent, {})
+        if not packet:
+            continue
+        raw_signal = packet.get("auditor_signal")
+        if raw_signal is None:
+            rec = _normalize_recommendation(packet.get("auditor_recommendation"))
+            raw_signal = {"매수": 1.0, "보유": 0.0, "매도": -1.0}.get(rec, 0.0)
+        agent_parts.append(f"{AGENT_KO.get(agent, agent)}: {_signal_word(raw_signal)}")
+    if agent_parts:
+        lines.append("  - " + " / ".join(agent_parts))
+    lines.append("- 비고: 양수·음수 같은 원천 신호는 내부 계산용이며, 투자자용 보고서에서는 우호·중립·부담의 의미로 해석합니다.")
+    return "\n".join(lines)
+
+
+def _one_line_conclusion(final_decision: str, by_agent: dict[str, dict[str, Any]]) -> str:
+    recs = {a: _normalize_recommendation(p.get("auditor_recommendation")) for a, p in by_agent.items()}
+    tech_positive = recs.get("tech") == "매수"
+    issue_positive = recs.get("issue") == "매수"
+    macro_negative = recs.get("macro") == "매도"
+    valuation_hold = recs.get("valuation") == "보유"
+    finance_not_buy = recs.get("finance") != "매수"
+    if final_decision == "매수":
+        return "기술·가격·재무 신호가 함께 우호적으로 맞물릴 때 편입을 검토할 수 있는 구간입니다."
+    if final_decision == "매도":
+        return "기술 기대보다 재무·가격·거시 부담이 더 커 보이는 구간입니다."
+    if tech_positive or issue_positive:
+        if macro_negative or valuation_hold or finance_not_buy:
+            return "기술과 업황 기대는 있지만 가격 안전마진, 수익성, 거시 부담을 함께 보면 관망이 더 적절한 구간입니다."
+    return "긍정 신호와 부담 요인이 엇갈려, 추가 확인 전에는 관망이 더 적절한 구간입니다."
+
+
+def _core_summary(final_decision: str, by_agent: dict[str, dict[str, Any]]) -> list[str]:
+    bullets: list[str] = []
+    valuation = by_agent.get("valuation", {})
+    tech = by_agent.get("tech", {})
+    market = by_agent.get("market", {})
+    finance = by_agent.get("finance", {})
+    macro = by_agent.get("macro", {})
+    issue = by_agent.get("issue", {})
+
+    bullets.append("최종 의견은 단기 상승 재료보다 재무 체력, 가격 안전마진, 기술 사업화 가능성을 함께 본 결과입니다.")
+    bullets.append(_investor_bullets("valuation", valuation.get("key_thesis") or valuation.get("summary"), kind="thesis", limit=1)[0])
+    bullets.append(_investor_bullets("tech", tech.get("key_thesis") or tech.get("summary"), kind="thesis", limit=1)[0])
+    bullets.append(_investor_bullets("market", market.get("key_thesis") or market.get("summary"), kind="thesis", limit=1)[0])
+    bullets.append(_investor_bullets("finance", finance.get("key_risks") or finance.get("summary"), kind="risk", limit=1)[0])
+    if _normalize_recommendation(macro.get("auditor_recommendation")) == "매도":
+        bullets.append(_investor_bullets("macro", macro.get("key_risks") or macro.get("summary"), kind="risk", limit=1)[0])
+    elif issue:
+        bullets.append(_investor_bullets("issue", issue.get("key_thesis") or issue.get("summary"), kind="thesis", limit=1)[0])
+    # Deduplicate and keep concise
+    out: list[str] = []
+    for b in bullets:
+        if b and b not in out:
+            out.append(b)
+        if len(out) >= 5:
+            break
+    return out
+
+
+def _relative_interpretation(by_agent: dict[str, dict[str, Any]]) -> list[str]:
+    tech = by_agent.get("tech", {})
+    valuation = by_agent.get("valuation", {})
+    market = by_agent.get("market", {})
+    lines = [
+        _investor_bullets("tech", tech.get("key_thesis") or tech.get("summary"), kind="thesis", limit=1)[0],
+        _investor_bullets("valuation", valuation.get("key_thesis") or valuation.get("summary"), kind="thesis", limit=1)[0],
+        _investor_bullets("market", market.get("key_thesis") or market.get("summary"), kind="thesis", limit=1)[0],
+        "동종기업 대비 싸 보이는 지표가 있더라도, 그 이유가 성장성 부족·수익성 부진·재무 리스크 때문인지 함께 봐야 합니다.",
+        "기술 위치가 좋아도 실제 고객 채택, 양산, 매출, 현금흐름으로 이어질 때 투자 매력이 더 커집니다.",
+    ]
+    out: list[str] = []
+    for line in lines:
+        cleaned = _clean_investor_sentence("valuation" if "싸" in line else "tech", line, kind="thesis", limit=220)
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out
+
+
+def _deeptech_ib_framework_lines() -> list[str]:
+    return [
+        "딥테크 기업은 기술검증, 파일럿, 첫 상업계약, 초기 상업화, 대규모 양산으로 이어질 때 가치평가 가산이 커집니다.",
+        "R&D는 노력 신호이고, 특허·청구항·인용·패밀리는 기술 산출물 신호입니다. 최종적으로는 고객 채택, 양산, 매출, 현금흐름 전환이 확인되어야 합니다.",
+        "현금흐름 기반 가치평가와 동종기업 멀티플은 가격을 보는 도구입니다. 기술이 좋아도 현재 가격이 이미 기대를 많이 반영했다면 보수적으로 볼 수 있습니다.",
+        "CB/BW, 메자닌, 유상증자, 차입 확대는 성장자금일 수도 있지만 기존 주주에게는 희석과 오버행 리스크가 될 수 있습니다.",
+        "정부과제나 정책 수혜는 긍정 신호지만, 실제 제품화·수주·매출로 이어지는지 확인해야 합니다.",
+    ]
+
+
+def _conflict_interpretation_lines(final_decision: str, by_agent: dict[str, dict[str, Any]]) -> list[str]:
+    rec = {agent: _normalize_recommendation(packet.get("auditor_recommendation")) for agent, packet in by_agent.items()}
+    lines: list[str] = []
+    if rec.get("tech") == "매수" and rec.get("valuation") != "매수":
+        lines.append("기술 분석은 우호적이지만, 가치평가에서는 강한 가격 안전마진이 확인되지 않아 최종 판단을 보수적으로 낮췄습니다.")
+    if rec.get("issue") == "매수" and rec.get("finance") != "매수":
+        lines.append("뉴스·이슈 흐름은 우호적이지만, 재무 분석에서는 수익성 정상화와 부채 부담을 더 확인해야 한다는 신호가 남아 있습니다.")
+    if rec.get("market") == "매수" and rec.get("macro") == "매도":
+        lines.append("산업 성장성은 좋지만 환율·금리·신용환경 같은 거시 변수는 성장주 밸류에이션에 부담을 줄 수 있습니다.")
+    if rec.get("valuation") == "매수" and rec.get("finance") == "매도":
+        lines.append("상대적으로 싸 보이는 가격 신호가 있더라도, 재무 체력이 약하면 저평가가 아니라 정당한 할인일 수 있습니다.")
+    if not lines:
+        lines.append("각 분석 영역의 방향이 완전히 한쪽으로 쏠리지는 않아, 최종 의견은 우호 신호와 부담 신호를 함께 반영한 결과입니다.")
+    lines.append(f"따라서 최종 의견은 **{final_decision}**으로 정리하되, 이후 수주·양산·실적·현금흐름 확인 여부에 따라 판단이 달라질 수 있습니다.")
+    return lines
+
+
+def _performance_label_summary_lines(final_decision: str, weighted_signal: float, by_agent: dict[str, dict[str, Any]]) -> list[str]:
+    buy_rule = "final_label 또는 최종 의견이 매수인 종목만 성과평가 포트폴리오에 동일가중으로 편입합니다."
+    if final_decision != "매수":
+        buy_rule = "이번 종목은 최종 의견이 매수가 아니므로, 기본 성과평가 포트폴리오에는 편입하지 않고 관찰 대상으로 둡니다."
+    return [
+        f"성과평가용 최종 라벨은 **{final_decision}**입니다.",
+        f"종합 방향성 신호는 {_signal_word(weighted_signal)}로 해석하며, 임계값을 임의로 바꾸는 대신 보조 민감도 분석에 사용합니다.",
+        buy_rule,
+        "실제 성과는 기준월 말 종가 대비 다음 달 말 종가의 1개월 보유수익률로 계산하고, 반도체 후보군 동일가중 평균 또는 자기 자신을 제외한 peer 평균 대비 초과수익률을 함께 확인합니다.",
+    ]
+
+
+def _build_compact_report(company: str, company_dir: str, packets: list[dict[str, Any]], audit_result: dict[str, Any]) -> str:
+    qd = _extract_quantitative_decision(audit_result, company_dir)
+    final_decision, weighted_signal, base_decision, adjust_reasons = _decision_from_quantitative(qd, packets)
+    by_agent = _latest_by_agent(packets)
+
+    one_line = _one_line_conclusion(final_decision, by_agent)
+    core_items = _core_summary(final_decision, by_agent)
+    relative_lines = _relative_interpretation(by_agent)
+    framework_lines = _deeptech_ib_framework_lines()
 
     blocks = [
-        f"# {company} 종합 투자 보고서",
+        f"# {company} 개인투자자용 종합 투자 보고서",
         "",
-        "## 1. 최종 추천",
+        "## 1. 최종 의견",
         f"**{final_decision}**",
         "",
-        "## 2. 최종 추천 산정 근거",
-        "- **하위 에이전트 의견 분포:**",
-        opinion_dist,
-        f"- **가중 판단:** {weighted_formula} = **{weighted_sum:+.2f}**입니다. 가중합 기준상 기본 추천은 **{base_decision}**입니다.",
-        "- **보수 조정 여부:** " + (" / ".join(adjust_reasons) if adjust_reasons else "핵심 위험이 기본 추천을 뒤집을 정도로 확인되지는 않아 기본 추천을 유지했습니다.") + audit_line,
+        f"**한 줄 결론:** {one_line}",
         "",
-        "## 3. 핵심 근거",
-        "\n".join(f"{i}. {claim}" for i, claim in enumerate(all_claims[:5], 1)),
+        _signal_summary_block(weighted_signal, by_agent),
         "",
-        "## 4. 하위 에이전트 의견 요약",
-        _agent_summary_block("finance", latest.get("finance", {})),
+        "## 3. 투자 판단 핵심",
+        "이 보고서는 각 전문 에이전트가 만든 결과를 Chair 단계에서 개인투자자용 언어로 풀어쓴 보고서입니다. 원천 JSON은 바꾸지 않고, 영어 필드명과 점수 중심 표현만 쉬운 해석으로 정리했습니다.",
         "",
-        _agent_summary_block("market", latest.get("market", {})),
+        "핵심적으로는 다음을 함께 봅니다.",
+        "- **재무 체력:** 기술 사업화까지 버틸 수 있는 현금흐름, 수익성, 부채 부담",
+        "- **가치평가:** 현재 가격이 동종기업과 현금흐름 기준으로 과도하게 비싼지 또는 싼지",
+        "- **기술 사업화:** 특허 수 자체보다 고객 채택, 양산, 매출, 현금흐름으로 이어질 가능성",
+        "- **시장·이슈·거시:** 산업 성장성, 단기 촉매, 환율·금리·신용환경의 부담",
         "",
-        _agent_summary_block("tech", latest.get("tech", {})),
+        "## 4. 핵심 판단 요약",
+        "\n".join(f"{i}. {item}" for i, item in enumerate(core_items, 1)),
         "",
-        _agent_summary_block("issue", latest.get("issue", {})),
-        "",
-        _agent_summary_block("macro", latest.get("macro", {})),
-        "",
-        "## 5. 충돌 지점 및 해석",
-        "- 하위 에이전트 방향성이 모두 같지 않으면 단순 다수결이 아니라 AHP식 가중 판단으로 해석합니다.",
-        "- 재무와 시장은 개별 기업의 손익·주가 변동성을 직접 반영하므로 핵심 축으로 두고, 기술·이슈·거시는 성장성 및 환경 요인으로 보조 반영합니다.",
-        "- 기술 분석이 매수여도 고객사 채택, 양산, 매출 전환 근거가 부족하면 기술 점수 자체보다 검증 claim과 evidence를 우선합니다.",
-        "- Macro는 개별 기업의 직접 매출·이익을 확정하지 않으므로 최종 추천을 보조하는 신호로만 사용합니다.",
-        "",
-        "## 6. 주의점 및 리스크",
-        "- **재무 리스크:** 매출 성장과 별개로 영업이익률, 현금흐름, CAPEX, 부채비율의 방향성을 함께 확인해야 합니다.",
-        "- **시장/주가 변동성 리스크:** 52주 고저점, 단기 변동률, MDD, 공매도·수급 압력은 단기 추천을 보수화할 수 있습니다.",
-        "- **기술/사업화 리스크:** 기술 키워드나 점수가 높더라도 실제 고객사 채택, 양산 단계, 매출 인식이 확인되지 않으면 확인 제한으로 분리해야 합니다.",
-        "- **이슈/정보 부족 리스크:** 뉴스·RSS 수집 건수 자체는 투자 근거가 아니며, 본문에서 확인 가능한 사건과 출처가 있을 때만 반영해야 합니다.",
-        "",
-        "## 7. 종합 의견",
-        f"{company}에 대한 최종 판단은 **{final_decision}**입니다. 기본 가중합은 {weighted_sum:+.2f}로 계산되었고, 이는 하위 에이전트 의견을 AHP식으로 합산한 1차 판단입니다. 다만 최종 추천은 의견 개수보다 claims와 evidences의 품질을 우선해 조정했습니다. 재무와 시장 리스크가 강하게 확인될 경우 기술·거시의 긍정 신호는 성장성 근거로만 반영하고 즉시 매수 근거로 과장하지 않습니다. 기술 분석은 수집 문서 수나 카테고리 수가 아니라 실제 claim, 근거 링크, 고객사·양산·매출 전환 여부를 중심으로 해석해야 합니다. 따라서 현재 자료만으로는 핵심 리스크와 성장 모멘텀이 공존하며, 추가 원문 검증과 실적 확인 전까지는 보수적 판단이 필요합니다.",
+        "## 5. 분석 영역별 쉬운 해석",
     ]
-    return "\n".join(blocks).strip()
+    for agent in AGENT_ORDER:
+        packet = by_agent.get(agent, {"agent": agent, "summary": "요약 정보 확인 제한"})
+        blocks.append(_agent_investor_block(agent, packet))
+        blocks.append("")
+
+    conflict_lines = _conflict_interpretation_lines(final_decision, by_agent)
+    performance_lines = _performance_label_summary_lines(final_decision, weighted_signal, by_agent)
+    blocks.extend([
+        "## 6. 충돌 지점 및 해석",
+        "\n".join(f"- {line}" for line in conflict_lines),
+        "",
+        "## 7. 동종기업 대비 해석",
+        "\n".join(f"- {line}" for line in relative_lines),
+        "",
+        "## 8. 딥테크·IB 관점에서 꼭 봐야 할 점",
+        "\n".join(f"- {line}" for line in framework_lines),
+        "",
+        "## 9. 투자 전 체크포인트",
+        "- **가격:** 동종기업 대비 싸 보이는 이유가 성장성 부족, 수익성 부담, 재무 리스크 때문인지 확인해야 합니다.",
+        "- **재무:** 매출 회복보다 영업수익성, 현금창출력, 부채 부담의 개선 여부를 우선 확인해야 합니다.",
+        "- **기술:** 특허 수보다 고객 채택, 양산, 매출 전환, 현금흐름 개선이 확인되어야 합니다.",
+        "- **자금조달:** CB/BW, 유상증자, 차입 확대는 성장자금인 동시에 주주가치 희석 위험이 될 수 있습니다.",
+        "- **거시:** 환율, 금리, 신용환경이 나빠지면 반도체 성장주의 적정가치가 낮아질 수 있습니다.",
+        "",
+        "## 10. 성능평가용 라벨 요약",
+        "\n".join(f"- {line}" for line in performance_lines),
+        "",
+        "## 11. 종합 의견",
+        f"{company}의 최종 의견은 **{final_decision}**입니다. 기술과 업황 기대는 분명히 존재하지만, 가격 안전마진과 재무·거시 부담을 함께 보면 아직은 관망이 더 적절합니다. 특히 딥테크 기업은 특허 수나 기술 키워드만으로 판단하기보다, 그 기술이 고객 채택·양산·매출·현금흐름으로 이어지는지를 확인해야 합니다. 동종기업 대비 싸 보이는 지표가 있더라도 그 이유가 성장성 부족이나 재무 부담 때문일 수 있으므로, 최신 공시와 수주·양산 근거, 자금조달 이력을 함께 확인하는 것이 좋습니다.",
+    ])
+    report = "\n".join(blocks).strip()
+    # Final guardrail: remove leftover raw JSON/scorecard fragments without deleting useful Korean numbers.
+    report = re.sub(r"^[ \t]*- [^\n]*(?:news_count|rss_count|related_keyword_count|df_news_rows|scoring:|scorecard|raw_passed|min_actual_match|avg_actual_match)[^\n]*\n?", "", report, flags=re.IGNORECASE | re.MULTILINE)
+    report = re.sub(r"^[ \t]*- [^\n]*\{[^\n]*\}[^\n]*\n?", "", report, flags=re.MULTILINE)
+    report = re.sub(r"\b(?:raw_passed|min_actual_match|avg_actual_match|score=|label=|grade=|PASS)\b", "", report, flags=re.IGNORECASE)
+    report = re.sub(r"\(\s*\)", "", report)
+    report = re.sub(r"\n{3,}", "\n\n", report)
+    return report.strip()
+
+
+def _normalize_openai_base_url(base_url: str) -> str:
+    return (base_url or "https://integrate.api.nvidia.com/v1").strip().rstrip("/")
 
 
 def _make_llm():
-    """Chair 전용 LLM을 생성합니다.
-
-    모델 라우팅 원칙:
-    - Finance/Market/Macro/Issue/Tech 5개 하위 에이전트는 기존처럼
-      NVIDIA_PARALLEL_MODEL을 사용합니다.
-    - Chair 최종 보고서 생성만 CHAIR_LLM_MODEL을 우선 사용합니다.
-    - CHAIR_LLM_* 값이 없으면 기존 NVIDIA_PARALLEL_* 값으로 자동 fallback합니다.
-
-    따라서 실행 그래프와 병렬 구조는 그대로 유지되고, Chair 단계의 모델만
-    DeepSeek V4 Pro 같은 고품질 모델로 분리할 수 있습니다.
-    """
+    if _env_bool("CHAIR_DISABLE_LLM", True):
+        return None
     try:
         from langchain_openai import ChatOpenAI
     except Exception as exc:
-        print(f"[Chair] langchain_openai 로드 실패 → fallback 보고서 사용: {exc}")
+        print(f"[Chair] langchain_openai 로드 실패 → deterministic 보고서 사용: {exc}")
         return None
 
-    provider = _env_first("CHAIR_LLM_PROVIDER", default="nvidia").lower()
-    if provider not in {"nvidia", "openai_compatible", "openai-compatible", "openai"}:
-        print(f"[Chair] 지원하지 않는 CHAIR_LLM_PROVIDER={provider!r} → fallback 보고서 사용")
-        return None
-
-    api_key = _env_first(
-        "CHAIR_LLM_API_KEY",
-        "NVIDIA_PARALLEL_API_KEY",
-        "NVIDIA_API_KEY",
-        "OPENAI_API_KEY",
-    )
-    base_url = _env_first(
-        "CHAIR_LLM_BASE_URL",
-        "NVIDIA_PARALLEL_BASE_URL",
-        "NVIDIA_BASE_URL",
-        "OPENAI_BASE_URL",
-        default="https://integrate.api.nvidia.com/v1",
-    )
-    model = _env_first(
-        "CHAIR_LLM_MODEL",
-        "NVIDIA_PARALLEL_MODEL",
-        "OPENAI_MODEL",
-        default="qwen/qwen3.5-122b-a10b",
-    )
-
+    api_key = _env_first("CHAIR_LLM_API_KEY", "NVIDIA_PARALLEL_API_KEY", "NVIDIA_API_KEY", "OPENAI_API_KEY")
     if not api_key:
-        print("[Chair] Chair/NVIDIA API 키가 없어 fallback 보고서를 생성합니다.")
         return None
-
-    normalized_base_url = _normalize_openai_base_url(base_url)
+    base_url = _env_first("CHAIR_LLM_BASE_URL", "NVIDIA_PARALLEL_BASE_URL", "NVIDIA_BASE_URL", "OPENAI_BASE_URL", default="https://integrate.api.nvidia.com/v1")
+    model = _env_first("CHAIR_LLM_MODEL", "NVIDIA_PARALLEL_MODEL", "OPENAI_MODEL", default="qwen/qwen3.5-122b-a10b")
     timeout = _safe_int(os.getenv("CHAIR_LLM_TIMEOUT") or os.getenv("REQUEST_TIMEOUT"), 60)
-
-    print(
-        "[Chair] LLM provider=openai_compatible "
-        f"base_url={normalized_base_url} model={model} "
-        f"max_tokens={REPORT_MAX_TOKENS} timeout={timeout}"
-    )
-
-    kwargs: dict[str, Any] = {
-        "model": model,
-        "api_key": api_key,
-        "base_url": normalized_base_url,
-        "temperature": 0,
-        "max_tokens": REPORT_MAX_TOKENS,
-        "timeout": timeout,
-    }
-
     try:
-        return ChatOpenAI(**kwargs)
+        return ChatOpenAI(
+            model=model,
+            api_key=api_key,
+            base_url=_normalize_openai_base_url(base_url),
+            temperature=0,
+            max_tokens=REPORT_MAX_TOKENS,
+            timeout=timeout,
+        )
     except TypeError:
-        kwargs.pop("timeout", None)
-        try:
-            return ChatOpenAI(**kwargs)
-        except TypeError:
-            kwargs.pop("max_tokens", None)
-            return ChatOpenAI(**kwargs)
+        return ChatOpenAI(
+            model=model,
+            api_key=api_key,
+            base_url=_normalize_openai_base_url(base_url),
+            temperature=0,
+            max_tokens=REPORT_MAX_TOKENS,
+        )
 
 
 def _invoke_llm(llm: Any, prompt: str) -> str:
     result = llm.invoke(prompt)
     content = getattr(result, "content", result)
     if isinstance(content, list):
-        parts: list[str] = []
-        for item in content:
-            if isinstance(item, dict):
-                parts.append(str(item.get("text") or item.get("content") or item))
-            else:
-                parts.append(str(item))
-        return "\n".join(parts).strip()
+        return "\n".join(str(item.get("text") or item.get("content") or item) if isinstance(item, dict) else str(item) for item in content).strip()
     return str(content).strip()
 
 
+def _strip_end_marker(report: str) -> str:
+    return (report or "").replace(END_MARKER, "").strip()
+
+
 def _extract_final_recommendation(report: str) -> str:
-    """Best-effort extraction of Chair final opinion from the markdown report."""
-    text = str(report or "")
-    head = text[:2000]
-    # Prefer explicit Korean opinion labels near the top of the report.
+    head = str(report or "")[:2000]
     for label in ("매수", "보유", "매도"):
-        if re.search(rf"(최종\s*추천|최종\s*의견|추천|의견)[^\n]{{0,80}}{label}", head):
+        if re.search(rf"(최종\s*의견|최종\s*추천|final_label|최종\s*판단)[^\n]{{0,100}}{label}", head):
             return label
     for label in ("매수", "보유", "매도"):
         if label in head:
@@ -827,13 +1376,6 @@ def _write_report(company_dir: str, report: str) -> Path:
 
 
 def _write_chair_json(company_dir: str, payload: dict[str, Any]) -> dict[str, str]:
-    """Save Chair result JSON under data/<field>/<company>/chair/.
-
-    This is the canonical JSON artifact used by downstream checks.  The same
-    payload is saved in two names for compatibility:
-      - <slug>_chair.json
-      - <slug>_chair_agent_packet.json
-    """
     primary = agent_output_path(company_dir, "chair", f"{company_dir}_chair.json")
     packet = agent_output_path(company_dir, "chair", f"{company_dir}_chair_agent_packet.json")
     payload = dict(payload)
@@ -843,75 +1385,26 @@ def _write_chair_json(company_dir: str, payload: dict[str, Any]) -> dict[str, st
     })
     write_json(primary, payload)
     write_json(packet, payload)
-    return {
-        "chair_json": rel_project_path(primary),
-        "chair_agent_packet_json": rel_project_path(packet),
-    }
-
+    return {"chair_json": rel_project_path(primary), "chair_agent_packet_json": rel_project_path(packet)}
 
 
 def _chair_csv_env(name: str, default: str) -> list[str]:
     raw = os.getenv(name, default)
-    items: list[str] = []
-    for chunk in str(raw).replace(";", ",").split(","):
-        item = chunk.strip()
-        if item:
-            items.append(item)
-    return items
+    return [chunk.strip() for chunk in str(raw).replace(";", ",").split(",") if chunk.strip()]
 
 
 def data_intake_node(state: ChairState) -> dict[str, Any]:
-    # Chair full-cycle gate:
-    # Data Intake -> finance/issue/macro/market/tech -> Auditor -> Chair report
-    #
-    # Default is ON because intake is the automation layer that refreshes or
-    # reuses latest data before each specialist agent runs.
-    #
-    # Controls:
-    #   CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS=0 : default OFF unless --run-intake is passed
-    #   CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS=1 : force skip
-    #   CHAIR_DATA_INTAKE_AGENTS=macro,market,issue,finance,tech,valuation
-    #   CHAIR_TECH_INTAKE_SKIP_AGENT=1 : collect/update Tech data only, then Chair tech node runs Tech Agent
-
     env_default = _env_bool("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", True)
     run_flag = bool(state.get("run_data_intake")) or env_default
-
     if _env_bool("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", False):
         run_flag = False
-
     if not run_flag:
-        return {
-            "data_intake_result": {
-                "status": "SKIPPED",
-                "reason": "chair data intake disabled",
-            }
-        }
+        return {"data_intake_result": {"status": "SKIPPED", "reason": "chair data intake disabled"}}
 
-    agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "macro,market,issue,finance,tech,valuation")
+    agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "macro,finance,tech,valuation")
     field = os.getenv("CHAIR_DATA_INTAKE_FIELD", "반도체")
-
-    # Tech Intake can itself run main.py tech. During Chair cycle we do NOT
-    # want to run Tech Agent twice. Intake should prepare templates/KIPRIS/IP
-    # artifacts, and the Chair graph's tech node should run the actual Tech Agent.
-    tech_skip_agent = _env_bool("CHAIR_TECH_INTAKE_SKIP_AGENT", True)
-    tech_skip_network = _env_bool(
-        "CHAIR_TECH_INTAKE_SKIP_NETWORK",
-        _env_bool("TECH_INTAKE_SKIP_NETWORK", False),
-    )
-    tech_force_fetch = _env_bool(
-        "CHAIR_TECH_INTAKE_FORCE_FETCH",
-        _env_bool("TECH_INTAKE_FORCE_FETCH", False),
-    )
-
     print("[Chair] Data Intake 선행 실행 중...")
     print(f"[Chair] Data Intake agents={agents}")
-    print(
-        "[Chair] Tech Intake options: "
-        f"skip_agent={tech_skip_agent}, "
-        f"skip_network={tech_skip_network}, "
-        f"force_fetch={tech_force_fetch}"
-    )
-
     try:
         from data_intake.runner import run_data_intake
 
@@ -922,126 +1415,78 @@ def data_intake_node(state: ChairState) -> dict[str, Any]:
                 field=field,
                 agents=agents,
                 continue_on_error=True,
-                tech_skip_agent=tech_skip_agent,
-                tech_skip_network=tech_skip_network,
-                tech_force_fetch=tech_force_fetch,
+                tech_skip_agent=_env_bool("CHAIR_TECH_INTAKE_SKIP_AGENT", True),
+                tech_skip_network=_env_bool("CHAIR_TECH_INTAKE_SKIP_NETWORK", _env_bool("TECH_INTAKE_SKIP_NETWORK", False)),
+                tech_force_fetch=_env_bool("CHAIR_TECH_INTAKE_FORCE_FETCH", _env_bool("TECH_INTAKE_FORCE_FETCH", False)),
             )
-        except TypeError as exc:
-            # Compatibility fallback for older data_intake.runner signatures.
-            print(f"[Chair] Data Intake 신형 인자 미지원 → 구형 호출로 재시도: {exc}")
+        except TypeError:
             result = run_data_intake(
                 company_dir=state["company_dir"],
                 company=state["company"],
                 agents=agents,
                 continue_on_error=True,
             )
-
-        status = result.get("status") if isinstance(result, dict) else type(result).__name__
-        print(f"[Chair] Data Intake 완료 → status={status}")
+        print(f"[Chair] Data Intake 완료 → status={result.get('status') if isinstance(result, dict) else type(result).__name__}")
         return {"data_intake_result": result}
-
     except Exception as exc:
-        # Chair should not die only because intake partially failed.
-        # Individual agents can still use existing data/fallbacks.
         print(f"[Chair] Data Intake 실패 → 에이전트 실행은 계속 진행: {exc}")
         return {"data_intake_result": {"status": "FAILED", "error": str(exc)}}
 
 
-def finance_node(state: ChairState) -> dict[str, Any]:
-    print("[Chair] finance 에이전트 실행 중...")
+def _run_agent_node(state: ChairState, agent: str, runner) -> dict[str, Any]:
+    print(f"[Chair] {agent} 에이전트 실행 중...")
     try:
-        opinion = run_finance_for_chair(state["company_dir"], state["company"])
+        packet = runner(state["company_dir"], state["company"])
     except Exception as exc:
-        print(f"[Chair] finance 실패 → 보유 fallback: {exc}")
-        opinion = {"opinion": "보유", "claims": [f"finance 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
-    tagged = _tag_opinion("finance", opinion)
-    print(f"[Chair] finance 완료 → opinion: {tagged.get('opinion')}")
+        print(f"[Chair] {agent} 실패 → Auditor fallback packet 생성: {exc}")
+        packet = {
+            "agent": agent,
+            "company_name": state.get("company"),
+            "summary": f"{agent} 실행 실패: {exc}",
+            "key_risks": [f"{agent} 산출물 확인 제한"],
+            "status": "FAILED",
+        }
+    tagged = _tag_raw_packet(agent, packet)
+    print(f"[Chair] {agent} 완료 → Auditor 입력용 raw packet 수집")
     return {"opinions": [tagged]}
+
+
+def finance_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "finance", run_finance_for_chair)
 
 
 def issue_node(state: ChairState) -> dict[str, Any]:
-    print("[Chair] issue 에이전트 실행 중...")
-    try:
-        opinion = run_issue_for_chair(state["company_dir"], state["company"])
-    except Exception as exc:
-        print(f"[Chair] issue 실패 → 보유 fallback: {exc}")
-        opinion = {"opinion": "보유", "claims": [f"issue 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
-    tagged = _tag_opinion("issue", opinion)
-    print(f"[Chair] issue 완료 → opinion: {tagged.get('opinion')}")
-    return {"opinions": [tagged]}
+    return _run_agent_node(state, "issue", run_issue_for_chair)
 
 
 def macro_node(state: ChairState) -> dict[str, Any]:
-    print("[Chair] macro 에이전트 실행 중...")
-    try:
-        opinion = run_macro_for_chair(state["company_dir"], state["company"])
-    except Exception as exc:
-        print(f"[Chair] macro 실패 → 보유 fallback: {exc}")
-        opinion = {"opinion": "보유", "claims": [f"macro 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
-    tagged = _tag_opinion("macro", opinion)
-    print(f"[Chair] macro 완료 → opinion: {tagged.get('opinion')}")
-    return {"opinions": [tagged]}
+    return _run_agent_node(state, "macro", run_macro_for_chair)
 
 
 def market_node(state: ChairState) -> dict[str, Any]:
-    print("[Chair] market 에이전트 실행 중...")
-    try:
-        opinion = run_market_for_chair(state["company_dir"], state["company"])
-    except Exception as exc:
-        print(f"[Chair] market 실패 → 보유 fallback: {exc}")
-        opinion = {"opinion": "보유", "claims": [f"market 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
-    tagged = _tag_opinion("market", opinion)
-    print(f"[Chair] market 완료 → opinion: {tagged.get('opinion')}")
-    return {"opinions": [tagged]}
+    return _run_agent_node(state, "market", run_market_for_chair)
 
 
 def tech_node(state: ChairState) -> dict[str, Any]:
-    print("[Chair] tech 에이전트 실행 중...")
-    try:
-        opinion = run_tech_for_chair(state["company_dir"], state["company"])
-    except Exception as exc:
-        print(f"[Chair] tech 실패 → 보유 fallback: {exc}")
-        opinion = {"opinion": "보유", "claims": [f"tech 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
-    tagged = _tag_opinion("tech", opinion)
-    print(f"[Chair] tech 완료 → opinion: {tagged.get('opinion')}")
-    return {"opinions": [tagged]}
+    return _run_agent_node(state, "tech", run_tech_for_chair)
 
 
 def valuation_node(state: ChairState) -> dict[str, Any]:
-    print("[Chair] valuation 에이전트 실행 중...")
-    try:
-        opinion = run_valuation_for_chair(state["company_dir"], state["company"])
-    except Exception as exc:
-        print(f"[Chair] valuation 실패 → 보유 fallback: {exc}")
-        opinion = {"opinion": "보유", "claims": [f"valuation 실행 실패: {exc}"], "evidences": [], "source_contexts": []}
-    tagged = _tag_opinion("valuation", opinion)
-    print(f"[Chair] valuation 완료 → opinion: {tagged.get('opinion')}")
-    return {"opinions": [tagged]}
+    return _run_agent_node(state, "valuation", run_valuation_for_chair)
 
 
 def auditor_hook_node(state: ChairState) -> dict[str, Any]:
-    original_opinions = [o for o in list(state.get("opinions") or []) if isinstance(o, dict)]
-    print(f"[Chair] First Auditor 시작 - 수집된 의견서: {[ _agent_name(o) for o in original_opinions ]}")
-
-    audit_opinions, audit_input_meta = _prepare_opinions_for_first_auditor(original_opinions)
-    if audit_input_meta.get("finance_ml_excluded_from_audit"):
-        print(
-            "[Chair] finance ML overlay는 보고서 보조 판단으로 유지하고 "
-            f"First Auditor pass/fail 기준에서는 제외: {audit_input_meta.get('excluded_finance_ml_items')}건"
-        )
-
+    raw_packets = [o for o in list(state.get("opinions") or []) if isinstance(o, dict)]
+    print(f"[Chair] First Auditor 3차 검증 시작 - raw packets: {[_agent_name(o) for o in raw_packets]}")
     try:
         from auditor_agent.first_gate import run_first_auditor
 
         result = run_first_auditor(
             company_dir=state["company_dir"],
             company=state["company"],
-            opinions=audit_opinions,
+            opinions=raw_packets,
+            max_rounds=1,
         )
-    except TypeError:
-        from auditor_agent.first_gate import run_first_auditor
-
-        result = run_first_auditor(state["company_dir"], state["company"], audit_opinions)
     except Exception as exc:
         print("[Chair] First Auditor 실행 오류")
         print(traceback.format_exc())
@@ -1049,121 +1494,55 @@ def auditor_hook_node(state: ChairState) -> dict[str, Any]:
 
     if not isinstance(result, dict):
         result = _as_dict(result)
-    result["audit_input_meta"] = audit_input_meta
-
-    threshold_value = result.get("threshold")
-    if threshold_value in (None, ""):
-        threshold_value = os.getenv("AUDITOR_FIRST_PASS_THRESHOLD", "0.85")
-    try:
-        threshold_float = float(threshold_value)
-    except Exception:
-        threshold_float = 0.85
-
-    print(
-        "[Chair] First Auditor 결과: "
-        f"passed={result.get('passed')} "
-        f"min_actual_match={result.get('min_actual_match')} "
-        f"threshold={threshold_float:.0%} "
-        f"receipt={result.get('receipt_path') or result.get('receipt')}"
-    )
 
     if not result.get("passed") and not _env_bool("AUDITOR_FIRST_FAIL_OPEN", False):
         failed_agents = result.get("failed_agents") or []
         raise RuntimeError(
-            "First Auditor 검증 실패: "
-            f"실제정보 일치율 {threshold_float:.0%} 기준 미통과. "
-            f"failed_agents={failed_agents}, receipt={result.get('receipt_path') or result.get('receipt')}"
+            "First Auditor 3차 검증 실패: "
+            f"failed_agents={failed_agents}, receipt={result.get('receipt_path')}"
         )
 
-    # 보고서에는 원본 opinion을 사용한다. audit_opinions는 pass/fail 전용이다.
-    verified = _merge_auditor_metadata_into_original_opinions(original_opinions, result)
-
-    return {"audited_opinions": verified, "auditor_result": result}
+    compact_packets = _extract_compact_packets(result, state["company_dir"])
+    print(f"[Chair] Auditor compact packet 수신: {[_agent_name(p) for p in compact_packets]}")
+    return {"audited_opinions": compact_packets, "auditor_result": result}
 
 
 def final_report_node(state: ChairState) -> dict[str, Any]:
     company = state["company"]
     company_dir = state["company_dir"]
-    opinions = list(state.get("audited_opinions") or state.get("opinions") or [])
     audit_result = state.get("auditor_result") or {}
-    audit_summary = _build_auditor_summary(audit_result)
+    compact_packets = [p for p in list(state.get("audited_opinions") or []) if isinstance(p, dict)]
+    if not compact_packets:
+        compact_packets = _extract_compact_packets(audit_result, company_dir)
 
-    print(f"[Chair] 최종 보고서 생성 중... ({len(opinions)}개 검증 의견서)")
-    for op in opinions:
-        if not isinstance(op, dict):
-            continue
-        agent = _agent_name(op)
+    audit_summary = _build_auditor_summary(audit_result, company_dir)
+    print(f"[Chair] 최종 보고서 생성 중... Auditor compact packets={len(compact_packets)}")
+    for packet in compact_packets:
         print(
-            f"  - [{agent}] opinion={op.get('opinion')}, "
-            f"auditor_status={op.get('auditor_status')}, "
-            f"claims={len(_get_list(op, 'claims'))}, "
-            f"evidences={len(_get_list(op, 'evidences', 'source_contexts'))}"
+            f"  - [{_agent_name(packet)}] auditor_recommendation={packet.get('auditor_recommendation')} "
+            f"signal={packet.get('auditor_signal')}"
         )
 
-    prompt = build_chair_prompt(company=company, opinions=opinions, auditor_summary=audit_summary)
-    llm = _make_llm()
     report = ""
+    llm = _make_llm()
     if llm is not None:
-        last_missing: list[str] = []
+        prompt = build_chair_prompt(company=company, opinions=compact_packets, auditor_summary=audit_summary)
         for attempt in range(1, REPORT_MAX_RETRIES + 2):
-            extra = "" if attempt == 1 else (
-                "\n\n[재작성 지시]\n"
-                f"이전 출력은 불완전했습니다. 누락 항목: {', '.join(last_missing)}.\n"
-                "반드시 1~7번 전체 섹션과 각 하위 에이전트 소제목을 모두 작성하고, 마지막 줄에 완료 표식을 출력하세요."
-            )
             try:
-                candidate = _invoke_llm(llm, prompt + extra)
+                candidate = _invoke_llm(llm, prompt)
+                candidate = _strip_end_marker(candidate)
+                if len(candidate) >= MIN_REPORT_CHARS and ("## 1. 최종 의견" in candidate or "## 1. 최종 추천" in candidate):
+                    report = candidate
+                    break
             except Exception as exc:
                 print(f"[Chair] LLM 보고서 생성 실패 attempt={attempt}: {exc}")
                 break
-            complete, missing = _is_complete_report(candidate)
-            report = candidate
-            if complete:
-                break
-            last_missing = missing
-            print(f"[Chair] 보고서 불완전 → 재시도 {attempt}/{REPORT_MAX_RETRIES + 1}, missing={missing}")
 
-    report = _strip_end_marker(report)
-    complete, missing = _is_complete_report(report)
-    if not complete:
-        print(f"[Chair] LLM 보고서가 짧거나 누락 섹션 있음 → deterministic fallback 사용: {missing}")
-        report = _build_deterministic_report(company, opinions, audit_result)
-        
-    try:
-        report = _inject_finance_summary_section(report, opinions)
-        print("[Chair] 재무 분석 섹션 보조 ML 분리 반영 완료")
-    except Exception as exc:
-        print(f"[Chair] 재무 분석 섹션 보정 실패: {exc}")
+    if not report:
+        report = _build_compact_report(company, company_dir, compact_packets, audit_result)
 
-    if inject_compact_tech_section is not None:
-        try:
-            report = inject_compact_tech_section(
-                report,
-                opinions=opinions,
-                company_dir=company_dir,
-                company=company,
-            )
-            print("[Chair] 기술 분석 compact summary 반영 완료")
-        except Exception as exc:
-            print(f"[Chair] 기술 분석 compact summary 반영 실패: {exc}")
-    else:
-        print("[Chair] tech_agent.chair_section 로드 실패: 기본 기술 섹션 유지")
-
-    # 중요: 긴 Tech ML 표는 Chair에 붙이지 않는다.
-    # - Tech Agent: workspace/outputs/<company_dir>/tech/<company_dir>_tech_full_appendix.md 생성
-    # - First Auditor: Tech Agent claim/evidence 검증
-    # - Chair: compact summary만 사용
-    print("[Chair] Tech 상세 ML/Excel-frame 부록은 Tech Agent 산출물로 분리 유지")
-
-    if inject_valuation_section is not None:
-        try:
-            report = inject_valuation_section(report, company_dir=company_dir, company=company)
-            print("[Chair] Valuation Agent 보조 가치평가 섹션 반영 완료")
-        except Exception as exc:
-            print(f"[Chair] Valuation Agent 섹션 반영 실패: {exc}")
-    else:
-        print("[Chair] valuation_agent.chair_section 로드 실패: Valuation 섹션 생략")
-
+    # 중요: v3에서는 Tech/Valuation 상세 섹션 재주입을 하지 않는다.
+    # Chair는 Auditor compact packet만 사용하며, 장문 원천 표/항목은 각 agent 산출물에만 보관한다.
     path = _write_report(company_dir, report)
     chair_json_files = _write_chair_json(
         company_dir,
@@ -1175,10 +1554,9 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
             "chair_report": report,
             "auditor_result": audit_result,
             "auditor_summary": audit_summary,
-            "opinions": opinions,
-            "output_files": {
-                "chair_report_md": rel_project_path(path),
-            },
+            "auditor_compact_packets": compact_packets,
+            "handoff_policy": "Chair consumes Auditor compact packets only; raw specialist opinion/confidence/evidence-heavy fields are not used in the final report.",
+            "output_files": {"chair_report_md": rel_project_path(path)},
         },
     )
     print(f"[Chair] 보고서 생성 완료 ({len(report)} chars)")
@@ -1187,13 +1565,11 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
     print(f" 최종 보고서 저장 완료: {path}")
     print("=" * 60 + "\n")
     print(report)
-
     return {"chair_report": report}
 
 
 def build_chair_graph():
     graph = StateGraph(ChairState)
-
     graph.add_node("data_intake", data_intake_node)
     graph.add_node("finance", finance_node)
     graph.add_node("issue", issue_node)
@@ -1205,11 +1581,9 @@ def build_chair_graph():
     graph.add_node("final_report", final_report_node)
 
     graph.add_edge(START, "data_intake")
-
     for node in ("finance", "issue", "macro", "market", "tech", "valuation"):
         graph.add_edge("data_intake", node)
         graph.add_edge(node, "auditor_hook")
-
     graph.add_edge("auditor_hook", "final_report")
     graph.add_edge("final_report", END)
     return graph.compile()

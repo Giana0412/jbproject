@@ -1,9 +1,12 @@
 # 네패스 Tech Agent Full Appendix
 
-- **생성 시각:** 2026-05-11T18:04:11
+- **생성 시각:** 2026-05-13T23:30:34
 - **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.
 - **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.
 
+## Final Investor Tech Scorecard
+
+- scorecard module: 확인 제한
 ## Step 1. Excel-frame based technology position
 - **산출물 상태:** 확인됨: `data/반도체/네패스/tech/nepes_tech_high_quality_report.md`
 - **의미:** 기존 Excel 틀(high_quality_report.py)의 대분류를 Tech Agent 소유 풀버전 부록으로 옮긴 영역입니다.
@@ -33,14 +36,14 @@
 - **산출물 상태:** 확인됨: `data/반도체/네패스/tech/nepes_tech_patent_evidence.json`
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 8,182건 |
-| 회사 출원인/권리자 매칭 | 7,733건 |
-| 등록 특허 | 4,588건 |
-| 존속 가능 특허 | 4,981건 |
-| 최근 5년 특허 | 382건 |
+| 정규화 특허 텍스트 레코드 | 8,602건 |
+| 회사 출원인/권리자 매칭 | 8,117건 |
+| 등록 특허 | 4,814건 |
+| 존속 가능 특허 | 5,227건 |
+| 최근 5년 특허 | 447건 |
 | IPC/CPC 다양성 | 126개 |
 | H01L 등 핵심 IPC 특허 | 36건 |
-| 핵심기술 키워드 매칭 | 14,979회 |
+| 핵심기술 키워드 매칭 | 16,728회 |
 
 | 대표 특허 예시 | 상태/연도 |
 |---|---|
@@ -114,21 +117,21 @@
 ### 9-1. Tech/IP Strength Index
 | 항목 | 값 | 해석 |
 |---|---:|---|
-| Tech/IP Strength Index | 61.16/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
+| Tech/IP Strength Index | 61.28/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
 | Reference Universe Percentile | 50.00% | reference universe 안에서의 상대적 기술/IP 위치입니다. |
-| Patent Momentum Score | 28.70/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
+| Patent Momentum Score | 29.13/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
 
 ### 9-2. 특허/IP 원천 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 8,182건 |
-| 회사 출원인/권리자 매칭 | 7,733건 |
-| 등록 특허 | 4,588건 |
-| 존속 가능 특허 | 4,981건 |
-| 최근 5년 특허 | 382건 |
+| 정규화 특허 텍스트 레코드 | 8,602건 |
+| 회사 출원인/권리자 매칭 | 8,117건 |
+| 등록 특허 | 4,814건 |
+| 존속 가능 특허 | 5,227건 |
+| 최근 5년 특허 | 447건 |
 | IPC/CPC 다양성 | 126개 |
 | H01L 등 핵심 IPC 특허 | 36건 |
-| 핵심기술 키워드 매칭 | 14,979회 |
+| 핵심기술 키워드 매칭 | 16,728회 |
 | 핵심기술 키워드 밀도 점수 | 100.00/100 |
 
 ### 9-3. NMF Topic Modeling
@@ -137,7 +140,7 @@
 | Topic | 산출물 원문 참조 | `dominant_topics`/`topics` 구조 확인 필요 |
 
 ### 9-4. 해석
-- 네패스의 Tech/IP Strength Index는 61.16/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
+- 네패스의 Tech/IP Strength Index는 61.28/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
 ## Step 10. Technology Differentiation Score
 - **산출물 상태:** 확인됨: `data/반도체/네패스/tech/tech_differentiation.json`
 ### 10-1. Technology Differentiation Score 요약
@@ -160,11 +163,11 @@
 ### 10-3. 차별화 근거 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 차별화 분석용 특허 텍스트 레코드 | 8,182건 |
-| 회사 출원인/권리자 매칭 | 7,733건 |
-| 등록 특허 | 4,588건 |
-| 존속 가능 특허 | 4,981건 |
-| 최근 5년 특허 | 382건 |
+| 차별화 분석용 특허 텍스트 레코드 | 8,602건 |
+| 회사 출원인/권리자 매칭 | 8,117건 |
+| 등록 특허 | 4,814건 |
+| 존속 가능 특허 | 5,227건 |
+| 최근 5년 특허 | 447건 |
 | IPC/CPC 다양성 | 126개 |
 | H01L 등 핵심 IPC 특허 | 36건 |
 
@@ -220,8 +223,8 @@
 
 ## KIPRIS Tech ML Feature 반영 요약
 
-- kipris_tech_ml_score: 74.48
-- legal_stability_score_estimated: 81.67
+- kipris_tech_ml_score: 71.58
+- legal_stability_score_estimated: 74.41
 - portfolio_momentum_score: 74.0
 - ip_technology_fit_score: 65.37
 - bridge_adjustment_points: 2.0
@@ -231,11 +234,11 @@
 
 - total_patents: 420
 - registered_patents_estimated: 310
-- alive_patents_estimated: 291
+- alive_patents_estimated: 241
 - recent_5y_application_patents: 108
 - semiconductor_related_ipc_patents: 241
 - registration_rate_estimated: 0.7381
-- alive_rate_among_registered_estimated: 0.9387
+- alive_rate_among_registered_estimated: 0.7774
 
 주의: 이 값은 기술/IP 포트폴리오 품질 보조 신호이며, 고객 채택·양산·매출 전환·FCF 개선의 직접 근거로 보지는 않는다.
 
