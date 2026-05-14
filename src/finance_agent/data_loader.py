@@ -1,6 +1,7 @@
-import pandas as pd
 from datetime import timedelta
-from typing import Dict, Any, List
+from typing import Any
+
+import pandas as pd
 
 
 def calculate_annual_stock_metrics(df: pd.DataFrame) -> list[dict]:
@@ -41,7 +42,7 @@ def _summarize_stock_by_year(df: pd.DataFrame) -> list[dict]:
 
     for year, grp in df.groupby("year"):
         grp = grp.sort_values("Date")
-        entry: Dict[str, Any] = {"year": int(year)}
+        entry: dict[str, Any] = {"year": int(year)}
 
         # 종가 통계
         entry["close_start"] = round(float(grp.iloc[0]["Close"]), 2)
@@ -67,7 +68,7 @@ def _summarize_stock_by_year(df: pd.DataFrame) -> list[dict]:
     return summaries
 
 
-def load_finance_data(path: str, year=2023) -> Dict[str, Any]:
+def load_finance_data(path: str, year=2023) -> dict[str, Any]:
     df = pd.read_csv(path)
 
     df = df.dropna(axis=1, how="all")
@@ -89,7 +90,8 @@ def load_finance_data(path: str, year=2023) -> Dict[str, Any]:
         "finance_data": finance_data
     }
 
-def load_stock_data(path: str) -> Dict[str, Any]:
+
+def load_stock_data(path: str) -> dict[str, Any]:
     df = pd.read_csv(path)
     df["Date"] = pd.to_datetime(df["Date"])
     df = df[df["Date"] >= "2023-01-01"].sort_values("Date")
@@ -115,13 +117,13 @@ def load_stock_data(path: str) -> Dict[str, Any]:
 
     return {
         "meta": meta,
-        "recent_1m": recent_1m  ,
+        "recent_1m": recent_1m,
         "yearly_summary": yearly_summary,
         "annual_metrics": annual_metrics,
     }
 
 
-def get_stock_data_range(path: str, start_date: str, end_date: str) -> List[Dict[str, Any]]:
+def get_stock_data_range(path: str, start_date: str, end_date: str) -> list[dict[str, Any]]:
     """에이전트가 추가 요청한 기간의 원 데이터를 반환합니다."""
     df = pd.read_csv(path)
     df["Date"] = pd.to_datetime(df["Date"])
@@ -132,7 +134,7 @@ def get_stock_data_range(path: str, start_date: str, end_date: str) -> List[Dict
     return df.to_dict(orient="records")
 
 
-def check_warning_stock(path: str, company_name: str) -> Dict[str, Any]:
+def check_warning_stock(path: str, company_name: str) -> dict[str, Any]:
     df = pd.read_csv(path)
     matched = df[df['종목명'].str.strip() == company_name.strip()]
 

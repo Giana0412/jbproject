@@ -7,7 +7,7 @@ import re
 import warnings
 from typing import Any
 
-from common.llm_clients import build_gemini_chat_client, is_gemini_provider
+from common.llm_clients import build_gemini_chat_client
 
 from .config import MODEL_NAME, NVIDIA_API_KEY
 from .schemas import Report
@@ -19,6 +19,7 @@ warnings.filterwarnings(
 )
 
 DEFAULT_NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+
 
 def _env_first(*names: str, default: str = "") -> str:
     """환경변수를 우선순위대로 읽는다."""
@@ -38,43 +39,14 @@ def _safe_int(value: str | None, default: int) -> int:
         return default
 
 
-def _normalize_openai_base_url(base_url: str) -> str:
-    """OpenAI-compatible endpoint URL을 정리한다."""
+def _normalize_nvidia_base_url(base_url: str) -> str:
+    """NVIDIA endpoint URL을 정리한다."""
     base_url = (base_url or DEFAULT_NVIDIA_BASE_URL).strip()
-    # langchain_openai는 base_url에 /v1이 포함되어도 정상 동작한다.
     return base_url.rstrip("/")
 
 
-def _build_chat_openai(*, api_key: str, model: str, base_url: str, temperature: float = 0) -> Any:
-    """NVIDIA NIM OpenAI-compatible endpoint용 ChatOpenAI 생성."""
-    from langchain_openai import ChatOpenAI
-
-    timeout = _safe_int(os.getenv("REQUEST_TIMEOUT"), 60)
-    max_tokens = _safe_int(os.getenv("FINANCE_MAX_TOKENS"), 4096)
-
-    kwargs: dict[str, Any] = {
-        "model": model,
-        "api_key": api_key,
-        "base_url": _normalize_openai_base_url(base_url),
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "timeout": timeout,
-    }
-
-    # 일부 버전에서는 timeout 또는 max_tokens 인자 처리 방식이 다를 수 있어 fallback 처리한다.
-    try:
-        return ChatOpenAI(**kwargs)
-    except TypeError:
-        kwargs.pop("timeout", None)
-        try:
-            return ChatOpenAI(**kwargs)
-        except TypeError:
-            kwargs.pop("max_tokens", None)
-            return ChatOpenAI(**kwargs)
-
-
-def _build_chat_nvidia_fallback(*, api_key: str, model: str, base_url: str, temperature: float = 0) -> Any:
-    """ChatOpenAI 사용이 불가능할 때만 사용하는 fallback."""
+def _build_chat_nvidia(*, api_key: str, model: str, base_url: str, temperature: float = 0) -> Any:
+    """Qwen 3.5 fallback용 ChatNVIDIA client 생성."""
     from langchain_nvidia_ai_endpoints import ChatNVIDIA
 
     kwargs: dict[str, Any] = {
@@ -86,7 +58,7 @@ def _build_chat_nvidia_fallback(*, api_key: str, model: str, base_url: str, temp
     }
 
     if base_url:
-        kwargs["base_url"] = _normalize_openai_base_url(base_url)
+        kwargs["base_url"] = _normalize_nvidia_base_url(base_url)
 
     with warnings.catch_warnings():
         warnings.filterwarnings(
@@ -102,45 +74,37 @@ def _build_chat_nvidia_fallback(*, api_key: str, model: str, base_url: str, temp
             return ChatNVIDIA(**kwargs)
 
 
-def build_llm() -> Any:
-    """Finance Agent LLM 생성.
+def _build_gemini_primary() -> Any:
+    """Build the primary Gemini 2.5 Flash Lite client."""
+    llm = build_gemini_chat_client(
+        agent_name="finance",
+        model_env_names=("FINANCE_GEMINI_MODEL",),
+        max_tokens_env_names=("FINANCE_MAX_TOKENS",),
+        temperature=0,
+    )
+    print(f"[finance] LLM provider=gemini model={llm.model} timeout={llm.timeout}")
+    return llm
 
-    기본은 NVIDIA/OpenAI-compatible endpoint다.
-    단, FINANCE_LLM_PROVIDER 또는 PARALLEL_LLM_PROVIDER가 gemini이면
-    Gemini 백업 모델을 사용한다. 이 분기는 5개 하위 에이전트용이며
-    Chair/Auditor 모델 라우팅에는 영향을 주지 않는다.
-    """
-    prefer = _env_first("FINANCE_LLM_PROVIDER", "PARALLEL_LLM_PROVIDER", default="openai_compatible").lower()
 
-    if is_gemini_provider(prefer):
-        llm = build_gemini_chat_client(
-            agent_name="finance",
-            model_env_names=("FINANCE_GEMINI_MODEL",),
-            max_tokens_env_names=("FINANCE_MAX_TOKENS",),
-            temperature=0,
-        )
-        print(f"[finance] LLM provider=gemini model={llm.model} timeout={llm.timeout}")
-        return llm
-
+def _build_qwen_fallback() -> Any:
+    """Build the Qwen 3.5 fallback through NVIDIA."""
     api_key = _env_first(
         "FINANCE_NVIDIA_API_KEY",
         "NVIDIA_PARALLEL_API_KEY",
         "NVIDIA_API_KEY",
-        "OPENAI_API_KEY",
         default=NVIDIA_API_KEY,
     )
     if not api_key:
         raise ValueError(
             "Finance LLM API 키가 없습니다. "
-            "FINANCE_NVIDIA_API_KEY, NVIDIA_PARALLEL_API_KEY, NVIDIA_API_KEY, OPENAI_API_KEY 중 하나를 확인하세요. "
-            "Gemini를 쓰려면 PARALLEL_LLM_PROVIDER=gemini 와 GEMINI_API_KEY를 설정하세요."
+            "FINANCE_NVIDIA_API_KEY, NVIDIA_PARALLEL_API_KEY, NVIDIA_API_KEY 중 하나를 확인하세요. "
+            "Gemini 기본 호출은 GEMINI_API_KEY 또는 FINANCE_GEMINI_API_KEY를 확인하세요."
         )
 
     model = _env_first(
         "FINANCE_NVIDIA_MODEL",
         "FINANCE_MODEL",
         "NVIDIA_PARALLEL_MODEL",
-        "OPENAI_MODEL",
         default=MODEL_NAME,
     ) or MODEL_NAME
 
@@ -148,31 +112,64 @@ def build_llm() -> Any:
         "FINANCE_NVIDIA_BASE_URL",
         "NVIDIA_PARALLEL_BASE_URL",
         "NVIDIA_BASE_URL",
-        "OPENAI_BASE_URL",
         default=DEFAULT_NVIDIA_BASE_URL,
     )
 
-    if prefer not in {"nvidia", "chatnvidia"}:
-        try:
-            llm = _build_chat_openai(
-                api_key=api_key,
-                model=model,
-                base_url=base_url,
-                temperature=0,
-            )
-            print(f"[finance] LLM provider=openai_compatible base_url={_normalize_openai_base_url(base_url)} model={model}")
-            return llm
-        except Exception as exc:
-            print(f"[finance] ChatOpenAI 생성 실패 → ChatNVIDIA fallback 사용: {exc}")
-
-    llm = _build_chat_nvidia_fallback(
+    llm = _build_chat_nvidia(
         api_key=api_key,
         model=model,
         base_url=base_url,
         temperature=0,
     )
-    print(f"[finance] LLM provider=chatnvidia_fallback model={model}")
+    print(f"[finance] LLM provider=chatnvidia base_url={_normalize_nvidia_base_url(base_url)} model={model}")
     return llm
+
+
+class _GeminiThenQwenLLM:
+    """LangChain-style wrapper: Gemini first, Qwen 3.5 after the first error.
+
+    FINANCE_LLM_PROVIDER/PARALLEL_LLM_PROVIDER are intentionally not used for
+    Finance now; this agent should try gemini-2.5-flash-lite first and only
+    move to qwen/qwen3.5-122b-a10b when Gemini construction or invocation fails.
+    """
+
+    def __init__(self) -> None:
+        self._primary: Any | None = None
+        self._fallback: Any | None = None
+        self._using_fallback = False
+
+    def _primary_llm(self) -> Any:
+        if self._primary is None:
+            self._primary = _build_gemini_primary()
+        return self._primary
+
+    def _fallback_llm(self) -> Any:
+        if self._fallback is None:
+            self._fallback = _build_qwen_fallback()
+        return self._fallback
+
+    def invoke(self, prompt: Any) -> Any:
+        if self._using_fallback:
+            return self._fallback_llm().invoke(prompt)
+
+        try:
+            return self._primary_llm().invoke(prompt)
+        except Exception as exc:
+            print(f"[finance] Gemini 호출 실패 → Qwen 3.5 fallback 사용: {exc}")
+            self._using_fallback = True
+            return self._fallback_llm().invoke(prompt)
+
+    def invoke_fallback(self, prompt: Any, reason: Exception) -> Any:
+        if self._using_fallback:
+            raise reason
+        print(f"[finance] Gemini 응답 처리 실패 → Qwen 3.5 fallback 사용: {reason}")
+        self._using_fallback = True
+        return self._fallback_llm().invoke(prompt)
+
+
+def build_llm() -> Any:
+    """Finance Agent LLM 생성: Gemini 2.5 Flash Lite 우선, 오류 시 Qwen 3.5 fallback."""
+    return _GeminiThenQwenLLM()
 
 
 def _strip_think_blocks(text: str) -> str:
@@ -188,7 +185,10 @@ def _extract_json(text: str) -> dict[str, Any]:
     # 1) ```json ... ``` 코드 펜스 안 JSON 우선 추출
     fence_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, re.DOTALL)
     if fence_match:
-        return json.loads(fence_match.group(1))
+        try:
+            return json.loads(fence_match.group(1))
+        except json.JSONDecodeError:
+            pass
 
     # 2) 가장 바깥 중괄호 JSON 객체 추출
     start = cleaned.find("{")
@@ -251,8 +251,6 @@ def _clean_short_text(value: Any, limit: int = 500) -> str:
     if len(text) > limit:
         return text[: limit - 1].rstrip() + "…"
     return text
-
-
 
 
 def _coerce_mapping(value: Any) -> dict[str, Any]:
@@ -521,9 +519,7 @@ def _normalize_content(content: Any) -> str:
     return str(content).strip()
 
 
-def _invoke_llm(llm: Any, prompt: str) -> dict[str, Any]:
-    """LLM을 호출하고 응답에서 JSON을 추출합니다."""
-    result = llm.invoke(_build_llm_prompt(prompt))
+def _parse_llm_result(result: Any) -> dict[str, Any]:
     content = getattr(result, "content", result)
     content_text = _normalize_content(content)
 
@@ -531,6 +527,18 @@ def _invoke_llm(llm: Any, prompt: str) -> dict[str, Any]:
         raise ValueError("LLM 응답이 비어 있습니다.")
 
     return _extract_json(content_text)
+
+
+def _invoke_llm(llm: Any, prompt: str) -> dict[str, Any]:
+    """LLM을 호출하고 응답에서 JSON을 추출합니다."""
+    llm_prompt = _build_llm_prompt(prompt)
+    try:
+        return _parse_llm_result(llm.invoke(llm_prompt))
+    except Exception as exc:
+        invoke_fallback = getattr(llm, "invoke_fallback", None)
+        if callable(invoke_fallback):
+            return _parse_llm_result(invoke_fallback(llm_prompt, exc))
+        raise
 
 
 def analyze_finance(prompt: str, get_extended_data=None) -> Report:

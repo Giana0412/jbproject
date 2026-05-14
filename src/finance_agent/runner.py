@@ -129,7 +129,6 @@ def _canonical_data_path(kind: str, slug: str) -> Path | None:
     return None
 
 
-
 def _field_root_candidates() -> list[Path]:
     roots: list[Path] = []
     for candidate in (COMPANIES_DIR, _existing_path_by_decoded(COMPANIES_DIR)):
@@ -279,13 +278,6 @@ def _num(value: Any) -> float | None:
     return value_f
 
 
-def _fmt_num(value: Any, digits: int = 2) -> str:
-    value_f = _num(value)
-    if value_f is None:
-        return "확인 제한"
-    return f"{value_f:.{digits}f}"
-
-
 def _fmt_metric_value(value: Any, unit: str | None = None, digits: int = 2) -> str:
     value_f = _num(value)
     if value_f is None:
@@ -298,20 +290,6 @@ def _fmt_metric_value(value: Any, unit: str | None = None, digits: int = 2) -> s
 
 
 def _latest_row(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    clean_rows = [r for r in rows if isinstance(r, dict) and _num(r.get("year")) is not None]
-    if not clean_rows:
-        return {}
-    return max(clean_rows, key=lambda r: int(_num(r.get("year")) or 0))
-
-
-def _latest_stock_metric(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    clean_rows = [r for r in rows if isinstance(r, dict) and _num(r.get("year")) is not None]
-    if not clean_rows:
-        return {}
-    return max(clean_rows, key=lambda r: int(_num(r.get("year")) or 0))
-
-
-def _latest_yearly_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     clean_rows = [r for r in rows if isinstance(r, dict) and _num(r.get("year")) is not None]
     if not clean_rows:
         return {}
@@ -354,13 +332,14 @@ def _evidence(
     label: str | None = None,
     prompt_rationale: str | None = None,
 ) -> dict[str, Any]:
+    numeric_value = _num(value)
     return {
         "evidence_id": evidence_id,
         "source_type": source_type,
         "source": source,
         "metric": metric,
         "label": label or metric,
-        "value": _num(value) if _num(value) is not None else value,
+        "value": numeric_value if numeric_value is not None else value,
         "unit": unit,
         "period": str(period) if period not in (None, "") else None,
         "snippet": snippet,
@@ -461,12 +440,12 @@ def build_auditor_safe_finance_packet(
     finance_rows = finance_result.get("finance_data") if isinstance(finance_result, dict) else []
     stock_metrics = stock_result.get("annual_metrics") if isinstance(stock_result, dict) else []
     yearly_summary = stock_result.get("yearly_summary") if isinstance(stock_result, dict) else []
-    recent_3m = stock_result.get("recent_3m") if isinstance(stock_result, dict) else []
+    recent_1m = stock_result.get("recent_1m") if isinstance(stock_result, dict) else []
 
     latest_fin = _latest_row(finance_rows if isinstance(finance_rows, list) else [])
-    latest_stock = _latest_stock_metric(stock_metrics if isinstance(stock_metrics, list) else [])
-    latest_yearly = _latest_yearly_summary(yearly_summary if isinstance(yearly_summary, list) else [])
-    latest_recent = _latest_recent_stock(recent_3m if isinstance(recent_3m, list) else [])
+    latest_stock = _latest_row(stock_metrics if isinstance(stock_metrics, list) else [])
+    latest_yearly = _latest_row(yearly_summary if isinstance(yearly_summary, list) else [])
+    latest_recent = _latest_recent_stock(recent_1m if isinstance(recent_1m, list) else [])
 
     year = int(_num(latest_fin.get("year")) or _num(latest_stock.get("year")) or 0) or None
     stock_year = int(_num(latest_stock.get("year")) or year or 0) or None
@@ -491,11 +470,11 @@ def build_auditor_safe_finance_packet(
         unit: str | None,
         period: str | int | None,
         digits: int = 2,
-    ) -> str | None:
+    ) -> None:
         value = row.get(metric)
         value_n = _num(value)
         if value_n is None or period in (None, ""):
-            return None
+            return
         label = METRIC_LABELS.get(metric, metric)
         value_text = _fmt_metric_value(value_n, unit, digits=digits)
         evidence_id = f"finance.ev.{idx:03d}"
@@ -519,7 +498,6 @@ def build_auditor_safe_finance_packet(
                 [evidence_id],
             )
         )
-        return evidence_id
 
     add_metric(idx=1, source_type="financial_csv", source=finance_source, row=latest_fin, metric="sales_growth_%", unit="%", period=year)
     add_metric(idx=2, source_type="financial_csv", source=finance_source, row=latest_fin, metric="operating_margin_%", unit="%", period=year)
