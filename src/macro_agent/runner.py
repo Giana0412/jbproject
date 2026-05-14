@@ -132,6 +132,19 @@ def run(date: str = "latest", company_dir: str | None = None, company: str | Non
     print("[5/6] BUY / SELL / HOLD 판단 중...")
     decision_result = make_decision(score_result)
 
+    # 기존 결과 삭제
+    for pattern in [
+        "macro_signal_*.json",
+        "macro_signal_*.csv",
+        "macro_report_*.md",
+    ]:
+        for old_file in output_dir.glob(pattern):
+            try:
+                old_file.unlink()
+                print(f"🗑️ 삭제: {old_file.name}")
+            except Exception as e:
+                print(f"⚠️ 삭제 실패: {e}")
+
     print("[6/6] 리포트 저장 중...")
     json_path = output_dir / f"macro_signal_{run_date}.json"
     csv_path = output_dir / f"macro_signal_{run_date}.csv"
@@ -145,6 +158,32 @@ def run(date: str = "latest", company_dir: str | None = None, company: str | Non
     claims = _build_macro_claims(decision_result.get("reasons", []) or [], evidences)
     opinion = _signal_to_opinion(decision_result.get("signal"))
 
+    llm_result = (decision_result.get("details", {}).get("llm_analysis") or {})
+    coverage_ratio = decision_result.get("coverage_ratio", 1.0)
+
+    # watch_points: 구조화 객체 또는 문자열 리스트 모두 지원
+    raw_watch = llm_result.get("watch_points") or []
+    if raw_watch and isinstance(raw_watch[0], dict):
+        watch_points_text = [
+            f"{wp.get('indicator', '')}: {wp.get('current', '')} (기준: {wp.get('threshold', '')})"
+            for wp in raw_watch
+        ]
+    else:
+        watch_points_text = [str(wp) for wp in raw_watch]
+
+    # macro_chair_summary: Chair가 바로 쓸 수 있는 구조화 요약
+    macro_chair_summary = {
+        "signal": decision_result.get("signal"),
+        "score": decision_result.get("score"),
+        "confidence": decision_result.get("confidence"),
+        "coverage_ratio": coverage_ratio,
+        "one_liner": decision_result.get("summary", ""),
+        "sector_impact": llm_result.get("sector_impact", ""),
+        "key_risks": llm_result.get("key_risks") or [],
+        "watch_points": watch_points_text,
+        "evidence_links": llm_result.get("evidence_links") or [],
+    }
+
     packet = {
         "agent": "macro",
         "company_name": company or slug,
@@ -153,10 +192,11 @@ def run(date: str = "latest", company_dir: str | None = None, company: str | Non
         "confidence": decision_result.get("confidence", 0.5),
         "summary": decision_result.get("summary", ""),
         "key_points": [c.get("text", "") for c in claims[:3]],
-        "risks": (decision_result.get("details", {}).get("llm_analysis", {}) or {}).get("key_risks", []),
+        "risks": llm_result.get("key_risks", []),
         "claims": claims,
         "evidences": evidences,
         "evidence": evidences,
+        "macro_chair_summary": macro_chair_summary,
         "raw_payload": decision_result,
         "output_files": {
             "macro_signal_json": rel_project_path(json_path),
