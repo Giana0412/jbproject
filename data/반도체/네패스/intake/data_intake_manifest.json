@@ -1,46 +1,63 @@
 {
   "pipeline": "data_intake",
   "status": "OK",
-  "created_at": "2026-05-12T05:29:29",
+  "created_at": "2026-05-14T15:30:18",
   "company_dir": "nepes",
   "company": "네패스",
+  "field": "반도체",
+  "default_agents": [
+    "macro",
+    "finance",
+    "tech",
+    "valuation"
+  ],
+  "direct_agent_only_agents": [
+    "issue",
+    "market"
+  ],
   "agents": [
     {
       "agent": "macro",
-      "status": "DONE",
-      "module": "data_intake.macro_intake.runner",
-      "function": "run_macro_intake",
-      "started_at": "2026-05-12T05:16:49",
-      "ended_at": "2026-05-12T05:23:41"
+      "status": "SKIPPED_NETWORK_DISABLED",
+      "started_at": "2026-05-14T15:29:27",
+      "ended_at": "2026-05-14T15:29:27",
+      "company_dir": "nepes",
+      "company": "네패스",
+      "field": "반도체",
+      "reason": "data_intake가 --skip-network로 실행되어 macro_intake 네트워크 수집을 생략했습니다."
     },
     {
       "agent": "market",
-      "status": "DONE",
-      "module": "data_intake.market_intake.runner",
-      "function": "run_market_intake",
-      "started_at": "2026-05-12T05:23:41",
-      "ended_at": "2026-05-12T05:23:41"
+      "status": "SKIPPED_DIRECT_AGENT_ONLY",
+      "started_at": "2026-05-14T15:29:27",
+      "ended_at": "2026-05-14T15:29:27",
+      "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
+      "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
-      "status": "DONE",
-      "module": "data_intake.issue_intake.runner",
-      "function": "run_issue_intake",
-      "started_at": "2026-05-12T05:23:41",
-      "ended_at": "2026-05-12T05:23:49"
+      "status": "SKIPPED_DIRECT_AGENT_ONLY",
+      "started_at": "2026-05-14T15:29:27",
+      "ended_at": "2026-05-14T15:29:27",
+      "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
+      "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
-      "status": "DONE",
-      "module": "data_intake.finance_intake.runner",
-      "function": "run_finance_intake",
-      "started_at": "2026-05-12T05:23:49",
-      "ended_at": "2026-05-12T05:23:51"
+      "status": "SKIPPED_NETWORK_DISABLED",
+      "started_at": "2026-05-14T15:29:27",
+      "ended_at": "2026-05-14T15:29:27",
+      "company_dir": "nepes",
+      "company": "네패스",
+      "field": "반도체",
+      "stock_code": "033640",
+      "reason": "data_intake가 --skip-network로 실행되어 DART/주가/KIND 기반 finance_intake를 호출하지 않았습니다. 기존 finance 산출물이 있으면 finance_agent가 직접 읽습니다.",
+      "direct_command_example": "python -m data_intake.finance_intake.runner --mode all --stock 033640 --sector 반도체"
     },
     {
       "pipeline": "tech_intake",
-      "status": "OK",
-      "created_at": "2026-05-12T05:27:14",
+      "status": "READY_WITHOUT_AGENT",
+      "created_at": "2026-05-14T15:30:18",
       "field": "반도체",
       "company_dir": "nepes",
       "company": "네패스",
@@ -49,116 +66,104 @@
       "template_inventory_status": "OK",
       "nepes_reference_files": [],
       "alias_files_created": [],
-      "kipris_plus_network_enabled": true,
+      "kipris_plus_network_enabled": false,
+      "kipris_plus_network_config": {
+        "has_key": true,
+        "has_claims_endpoint": true,
+        "has_citation_endpoint": true,
+        "has_family_endpoint": true,
+        "mode": "free_local_fallback"
+      },
       "max_patents": 0,
+      "kipris_plus_components_requested": [
+        "citation",
+        "claims",
+        "family"
+      ],
       "steps": [
         {
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:23:52",
-          "ended_at": "2026-05-12T05:24:01",
+          "started_at": "2026-05-14T15:29:28",
+          "ended_at": "2026-05-14T15:29:32",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir nepes"
+        },
+        {
+          "step": "prepare_kipris_bibliographic_normalized",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-14T15:29:32",
+          "ended_at": "2026-05-14T15:29:35",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:24:01",
-          "ended_at": "2026-05-12T05:24:10",
+          "started_at": "2026-05-14T15:29:35",
+          "ended_at": "2026-05-14T15:29:37",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:24:10",
-          "ended_at": "2026-05-12T05:24:22",
+          "started_at": "2026-05-14T15:29:37",
+          "ended_at": "2026-05-14T15:29:38",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 네패스 --company-slug nepes"
-        },
-        {
-          "step": "fetch_kipris_plus_claims",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-12T05:24:22",
-          "ended_at": "2026-05-12T05:24:28",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
-        },
-        {
-          "step": "fetch_kipris_plus_citations",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-12T05:24:28",
-          "ended_at": "2026-05-12T05:24:41",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60"
-        },
-        {
-          "step": "fetch_kipris_plus_family",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-12T05:24:41",
-          "ended_at": "2026-05-12T05:24:45",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --key-param ServiceKey --app-param applicationNumber"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:24:45",
-          "ended_at": "2026-05-12T05:24:46",
+          "started_at": "2026-05-14T15:29:38",
+          "ended_at": "2026-05-14T15:29:39",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:24:46",
-          "ended_at": "2026-05-12T05:24:46",
+          "started_at": "2026-05-14T15:29:39",
+          "ended_at": "2026-05-14T15:29:39",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:24:46",
-          "ended_at": "2026-05-12T05:24:59",
+          "started_at": "2026-05-14T15:29:39",
+          "ended_at": "2026-05-14T15:29:45",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir nepes --company 네패스"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:24:59",
-          "ended_at": "2026-05-12T05:25:23",
+          "started_at": "2026-05-14T15:29:45",
+          "ended_at": "2026-05-14T15:29:54",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir nepes"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:25:23",
-          "ended_at": "2026-05-12T05:25:53",
+          "started_at": "2026-05-14T15:29:54",
+          "ended_at": "2026-05-14T15:30:17",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir nepes --company 네패스"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-12T05:25:53",
-          "ended_at": "2026-05-12T05:25:53",
+          "started_at": "2026-05-14T15:30:17",
+          "ended_at": "2026-05-14T15:30:18",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\네패스\\tech --slug nepes --company-name 네패스"
-        },
-        {
-          "step": "main_py_tech_agent",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-12T05:25:53",
-          "ended_at": "2026-05-12T05:27:14",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir nepes --company 네패스"
         }
       ],
       "artifacts": {
-        "file_count": 104,
+        "file_count": 105,
         "required_missing": [],
         "optional_exists": {
           "source_csv": true,
@@ -191,6 +196,7 @@
           "nepes_kipris_patents_normalized_summary.md",
           "nepes_kipris_plus_claim_request_targets.csv",
           "nepes_kipris_plus_family_request_targets.csv",
+          "nepes_kipris_plus_request_targets.csv",
           "nepes_kipris_tech_ml_enriched.csv",
           "nepes_kipris_tech_ml_features.json",
           "nepes_kipris_tech_ml_features.md",
@@ -272,90 +278,13 @@
           "tech_patent_semantic_features.md",
           "tech_patent_similarity_top_pairs.csv",
           "tech_peer_cluster.json",
-          "tech_peer_map.json",
-          "tech_peer_percentile_bridge.json"
+          "tech_peer_map.json"
         ]
       },
       "reference_design": {
         "korean_patent_mcp": "Search/detail/citing functions are mirrored through local KIPRIS Plus scripts when API credentials are available.",
         "patent_sberta": "Offline TF-IDF cosine fallback is generated now; sentence-transformer PatentSBERTa can be added later without breaking intake."
       }
-    },
-    {
-      "pipeline": "valuation_intake",
-      "status": "OK",
-      "created_at": "2026-05-12T05:29:29",
-      "started_at": "2026-05-12T05:27:34",
-      "company": "네패스",
-      "company_dir": "nepes",
-      "skip_network": false,
-      "years": 5,
-      "outputs": {
-        "intake_dir": "data/반도체/네패스/valuation/intake",
-        "valuation_source_map": "data/반도체/네패스/valuation/intake/valuation_source_map.json",
-        "template_catalog_csv": "data/반도체/네패스/valuation/intake/valuation_modeling_template_catalog.csv",
-        "template_catalog_json": "data/반도체/네패스/valuation/intake/valuation_modeling_template_catalog.json",
-        "raw_dart_accounts_csv": "data/반도체/네패스/valuation/intake/valuation_raw_dart_accounts.csv",
-        "normalized_financials_csv": "data/반도체/네패스/valuation/intake/valuation_normalized_financials.csv",
-        "price_history_csv": "data/반도체/네패스/valuation/intake/valuation_price_history.csv",
-        "share_count_csv": "data/반도체/네패스/valuation/intake/valuation_share_count.csv",
-        "price_summary_json": "data/반도체/네패스/valuation/intake/valuation_price_summary.json",
-        "peer_input_csv": "data/반도체/네패스/valuation/intake/valuation_peer_input.csv",
-        "assumptions_json": "data/반도체/네패스/valuation/intake/valuation_assumptions.json"
-      },
-      "counts": {
-        "raw_dart_accounts": 1488,
-        "normalized_financial_years": 5,
-        "price_rows": 1220,
-        "share_count_rows": 20,
-        "peer_rows": 5,
-        "template_archetypes": 9
-      },
-      "price_summary": {
-        "latest_close": 33200.0,
-        "first_close": 37550.0,
-        "return_total": -0.11584553928095875,
-        "return_1y": 3.8609077598828696,
-        "volatility_annualized": 0.5645938507769732,
-        "mdd": -0.8636155606407323,
-        "high_52w": 34800.0,
-        "low_52w": 6830.0,
-        "shares_outstanding": 23059202.0,
-        "market_cap": 765565506400.0,
-        "latest_volume": 307326.0,
-        "latest_trading_value": 10203223200.0,
-        "avg_trading_value_20d": 15559250545.0,
-        "avg_volume_20d": 513099.5,
-        "turnover_latest": 0.01332769451432014,
-        "turnover_20d": 0.022251398812500104,
-        "price_rows": 1220,
-        "price_start": "2021-05-11",
-        "price_end": "2026-05-11"
-      },
-      "share_summary": {
-        "shares_outstanding": 23059202.0,
-        "share_count_year": 2025,
-        "share_count_class": "합계",
-        "share_count_source": "OpenDART_stockTotqySttus"
-      },
-      "diagnostics": [
-        "DART API key detected for valuation intake.",
-        "DART corp_code resolved from cache for 네패스/033640.",
-        "DART financial rows collected: 2021=283, 2022=316, 2023=303, 2024=275, 2025=311",
-        "yfinance price rows for 033640.KQ: 1220",
-        "price provider selected: yfinance, rows=1220",
-        "DART corp_code resolved from cache for 네패스/033640.",
-        "peer:nepes: price provider selected: yfinance, rows=728",
-        "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
-        "peer:hanmi: price provider selected: yfinance, rows=728",
-        "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
-        "peer:hansol: price provider selected: yfinance, rows=728",
-        "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
-        "peer:duksan: price provider selected: yfinance, rows=728",
-        "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
-        "peer:ltc: price provider selected: yfinance, rows=727",
-        "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920."
-      ]
     }
   ]
 }

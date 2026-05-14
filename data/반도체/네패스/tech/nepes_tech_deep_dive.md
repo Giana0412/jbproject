@@ -11,7 +11,9 @@
 - **Peer-adjusted:** 80.53/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **IP Evidence Composite:** 53.56/100 / IP 근거 중립형(IP_EVIDENCE_NEUTRAL)
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
-- **해석:** 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
+- **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
+- **루브릭 원천:** `src/tech_agent/prompts.py`
+- **최종 Tech 점수 정책:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
 
 ## 2. Excel-frame 핵심 요약
 | 대분류 | 항목 | 정량화 | 근거 | 등급 | 비고 |
@@ -41,11 +43,11 @@
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 8,182건 |
-| 회사 출원인/권리자 매칭 | 7,733건 |
-| 등록 특허 | 4,588건 |
-| 존속 가능 특허 | 4,981건 |
-| 최근 5년 특허 | 382건 |
+| 정규화 특허 텍스트 레코드 | 8,602건 |
+| 회사 출원인/권리자 매칭 | 8,117건 |
+| 등록 특허 | 4,814건 |
+| 존속 가능 특허 | 5,227건 |
+| 최근 5년 특허 | 447건 |
 | IPC/CPC 다양성 | 126개 |
 | H01L 등 핵심 IPC 특허 | 36건 |
 | KIPRIS 등록률(추정) | 73.81% |
@@ -82,6 +84,14 @@
 - 상세 Excel-frame/ML 표는 Tech Agent 산출물과 부록 파일에서 확인합니다.
 - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다.
 - IP Evidence Composite Score는 직접 매출 근거가 아니라 특허 포트폴리오의 질적 보조 신호로만 사용합니다.
+- prompts.py 기준에 따라 R&D 투입, 특허/IP 산출, 고객·양산·매출 결과를 분리해 해석합니다.
+- CB/BW·유상증자·정부과제·기술이전은 성장투자와 희석/오버행 리스크를 분리한 watch point로만 사용합니다.
+
+## 8. prompts.py 루브릭 연동
+- **최종 점수 설명:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
+- **가중치:** {'tech_to_value_bridge': 0.4, 'ip_evidence_composite': 0.2, 'excel_quantified_evidence': 0.15, 'evidence_confidence': 0.15, 'commercialization_and_funding_signal': 0.1}
+- **판정 임계값:** {'INVESTOR_TECH_CONVICTION': 82, 'TECH_TO_VALUE_READY': 68, 'COMMERCIALIZATION_WATCH': 52, 'EVIDENCE_WEAK_OR_EARLY': 0}
+- **적용 원칙:** 특허 수보다 기술-사업화-가치평가 연결성을 우선하고, API/파일 권한 제한은 데이터 품질로 분리합니다.
 
 
 ## 2. 원천 상세 파일 위치

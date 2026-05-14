@@ -54,7 +54,7 @@ def collect_agent_packets(company_dir: str, company: str, agents: list[str]) -> 
         if isinstance(packet, dict):
             packet.setdefault("agent", agent)
             packets.append(packet)
-            print(f"[Auditor CLI] {agent} 완료 → opinion={packet.get('opinion')}")
+            print(f"[Auditor CLI] {agent} 완료 → packet_keys={len(packet.keys())}")
     return packets
 
 
@@ -65,7 +65,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--company-dir", required=True)
     parser.add_argument("--company", required=True)
     parser.add_argument("--agents", default="finance,market,tech,valuation,issue,macro")
-    parser.add_argument("--max-rounds", type=int, default=int(os.getenv("AUDITOR_FIRST_MAX_ROUNDS", "2")))
+    parser.add_argument("--max-rounds", type=int, default=1, help="구버전 호환 인자입니다. 현재 Auditor는 재시도 라운드 없이 내부 3차 검증을 1회 수행합니다.")
     parser.add_argument("--fail-open", action="store_true", help="검증 미통과여도 프로세스 종료코드 0으로 반환")
     parser.add_argument("--json", action="store_true", help="Auditor 결과 JSON을 콘솔에 출력")
     args = parser.parse_args(argv)
@@ -81,9 +81,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print(
         "[Auditor CLI] 완료: "
+        f"mode=fixed_3stage "
         f"passed={result.get('passed')} "
         f"min_actual_match={result.get('min_actual_match')} "
         f"failed_agents={result.get('failed_agents')} "
+        f"final_recommendation={result.get('final_recommendation')} "
+        f"weighted_signal={result.get('weighted_signal')} "
         f"receipt={result.get('receipt_path') or result.get('receipt')}"
     )
     if args.json:

@@ -11,7 +11,6 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parents[2]
 MARKET_WORKBOOK_PATH = field_data_file("Market_통합.xlsx")
 
-
 def _env_first(*names: str, default: str = "") -> str:
     for name in names:
         value = os.getenv(name)
@@ -78,16 +77,13 @@ STOCK_PROVIDER_ORDER = [
     if item.strip()
 ]
 
-MARKET_WORKBOOK_URL = os.getenv(
-    "MARKET_WORKBOOK_URL",
-    "https://raw.githubusercontent.com/gyuhyeongkim412-creator/agent_fina/main/Market_통합.xlsx",
-)
+MARKET_WORKBOOK_URL = os.getenv("MARKET_WORKBOOK_URL", "") 
 
 TICKERS = {
     # 반도체
-    "한미반도체":  "042700.KQ",
+    "한미반도체":  "042700.KQ", 
     "덕산테코피아": "077560.KQ",
-    "네패스":      "033640.KQ",
+    "네패스":      "033640.KQ", 
     "한솔케미칼":  "014680.KS",
     "엘티씨":      "170920.KQ",
     # 바이오

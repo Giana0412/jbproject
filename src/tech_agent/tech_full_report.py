@@ -27,6 +27,37 @@ COMPANY_ALIASES: dict[str, set[str]] = {
     "ltc": {"ltc", "엘티씨", "LTC", "170920", "170920.KQ"},
 }
 
+try:  # Keep the full appendix aligned with src/tech_agent/prompts.py.
+    from .prompts import (
+        CAPITAL_AND_DILUTION_POLICY,
+        DATA_QUALITY_POLICY,
+        EVIDENCE_SOURCE_PRIORITY,
+        FINAL_TECH_SCORE_POLICY,
+        INVESTOR_OUTPUT_POLICY,
+        LITERATURE_APPLICATION_POLICY,
+        TECH_TO_VALUE_BRIDGE_PROMPT,
+    )
+except Exception:  # pragma: no cover - script fallback
+    try:
+        from tech_agent.prompts import (
+            CAPITAL_AND_DILUTION_POLICY,
+            DATA_QUALITY_POLICY,
+            EVIDENCE_SOURCE_PRIORITY,
+            FINAL_TECH_SCORE_POLICY,
+            INVESTOR_OUTPUT_POLICY,
+            LITERATURE_APPLICATION_POLICY,
+            TECH_TO_VALUE_BRIDGE_PROMPT,
+        )
+    except Exception:
+        CAPITAL_AND_DILUTION_POLICY = ""
+        DATA_QUALITY_POLICY = ""
+        EVIDENCE_SOURCE_PRIORITY = []
+        FINAL_TECH_SCORE_POLICY = {"weights": {}, "grade_thresholds": {}}
+        INVESTOR_OUTPUT_POLICY = ""
+        LITERATURE_APPLICATION_POLICY = ""
+        TECH_TO_VALUE_BRIDGE_PROMPT = ""
+
+
 MEANINGLESS_TERMS = {
     # 특허 청구항/명세서에 반복되는 기능어·형식어
     "상기", "이를", "관한", "발명은", "것이다", "있는", "있다", "위한", "이용한", "이용", "포함하는",
@@ -206,6 +237,43 @@ def _clean(value: Any, limit: int = 160, none: str = "원문 확인 필요") -> 
     if not text:
         return none
     return text[:limit] + ("..." if len(text) > limit else "")
+
+
+
+def _policy_excerpt(text: Any, limit: int = 240) -> str:
+    cleaned = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not cleaned:
+        return "원문 확인 필요"
+    return cleaned[:limit] + ("..." if len(cleaned) > limit else "")
+
+
+def render_prompt_policy_overview() -> str:
+    """Render the shared prompt/rubric policy used by deterministic Tech outputs."""
+    weights = FINAL_TECH_SCORE_POLICY.get("weights") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else {}
+    thresholds = FINAL_TECH_SCORE_POLICY.get("grade_thresholds") if isinstance(FINAL_TECH_SCORE_POLICY, dict) else {}
+    lines = [
+        "## Shared Tech Rubric Alignment",
+        "",
+        "- **원천 파일:** `src/tech_agent/prompts.py`",
+        f"- **최종 점수 정책:** {_policy_excerpt(FINAL_TECH_SCORE_POLICY.get('description') if isinstance(FINAL_TECH_SCORE_POLICY, dict) else '')}",
+        f"- **가중치:** {weights or '원문 확인 필요'}",
+        f"- **판정 임계값:** {thresholds or '원문 확인 필요'}",
+        f"- **Tech-to-Value 원칙:** {_policy_excerpt(TECH_TO_VALUE_BRIDGE_PROMPT)}",
+        f"- **논문/IB/사업타당성 반영:** {_policy_excerpt(LITERATURE_APPLICATION_POLICY)}",
+        f"- **데이터 품질 원칙:** {_policy_excerpt(DATA_QUALITY_POLICY)}",
+        f"- **자금조달·희석 리스크 원칙:** {_policy_excerpt(CAPITAL_AND_DILUTION_POLICY)}",
+        "",
+        "| 근거 우선순위 | 설명 |",
+        "|---:|---|",
+    ]
+    priorities = EVIDENCE_SOURCE_PRIORITY if isinstance(EVIDENCE_SOURCE_PRIORITY, list) else []
+    if priorities:
+        for idx, item in enumerate(priorities[:8], start=1):
+            lines.append(f"| {idx} | {_clean(item, 120)} |")
+    else:
+        lines.append("| - | 원문 확인 필요 |")
+    return "\n".join(lines) + "\n"
+
 
 
 def _rel(path: Path | str | None) -> str:
@@ -704,6 +772,7 @@ def render_step2(company: str, a: dict[str, Any]) -> str:
         f"| Base Bridge Score | {_score(base_score)} | 사업화 연결 전 기본 Tech-to-Value 점수입니다. |",
         f"| Peer-adjusted Bridge Score | {_score(peer_adjusted)} | Step 8의 peer percentile 보정 후 점수입니다. |",
         f"| Bridge Grade | {_clean(bridge_grade, 70)} | {GRADE_KR.get(str(bridge_grade), '최종 기술-가치 연결 판정입니다.')} |",
+        f"| Shared Rubric | prompts.py | {_policy_excerpt(TECH_TO_VALUE_BRIDGE_PROMPT, 140)} |",
         "",
         "- **COMMERCIALIZATION_WATCH:** 기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 추적해야 하는 사업화 추적형입니다.",
         "- **TECH_FINANCE_GAP:** 기술/IP 포트폴리오는 있으나 수익성·현금흐름·재무안정성 전환 근거가 약한 기술-재무 괴리형입니다.",
@@ -1200,9 +1269,12 @@ def render_inventory(a: dict[str, Any]) -> str:
 def render_investor_scorecard(company_dir: str) -> str:
     """Render the deterministic investor-facing final Tech score if available."""
     try:
-        from tech_agent.investor_tech_view import render_investor_tech_view_markdown
+        from .investor_tech_view import render_investor_tech_view_markdown
     except Exception:
-        return "## Final Investor Tech Scorecard\n\n- scorecard module: 확인 제한\n"
+        try:
+            from tech_agent.investor_tech_view import render_investor_tech_view_markdown
+        except Exception:
+            return "## Final Investor Tech Scorecard\n\n- scorecard module: 확인 제한\n"
 
     candidates = [
         _company_tech_dir(company_dir, DEFAULT_COMPANY_NAMES.get(company_dir, company_dir)) / "tech_investor_scorecard.json",
@@ -1213,7 +1285,7 @@ def render_investor_scorecard(company_dir: str) -> str:
         data = _read_json(path)
         if not isinstance(data, dict) or not data:
             continue
-        if "final_investor_tech_score" in data:
+        if "final_tech_investor_score" in data or "final_investor_tech_score" in data:
             view = data
             break
         if isinstance(data.get("investor_tech_view"), dict):
@@ -1244,6 +1316,7 @@ def build_tech_full_report(
         "- **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.",
         "- **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.",
         "",
+        render_prompt_policy_overview(),
         render_investor_scorecard(company_dir),
         render_step1(company_display, artifacts),
         render_step2(company_display, artifacts),
@@ -1270,6 +1343,7 @@ def build_tech_full_report(
         "opinion": opinion,
         "path": _rel(md_path),
         "included_sections": [
+            "Shared Tech Rubric Alignment",
             "Step 1 Excel-frame based technology position",
             "Step 2 Tech-to-Value Bridge",
             "Step 3 KIPRIS/IP quantitative signals",

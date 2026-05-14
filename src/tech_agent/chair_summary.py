@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import re
@@ -26,6 +26,53 @@ except Exception:
         append_ip_evidence_composite_to_markdown = None
         merge_ip_evidence_composite_into_summary = None
 
+
+
+try:  # deterministic Chair summary should follow the same rubric as prompts.py.
+    from .prompts import (
+        CAPITAL_AND_DILUTION_POLICY,
+        DATA_QUALITY_POLICY,
+        EVIDENCE_DEDUP_POLICY,
+        FINAL_TECH_SCORE_POLICY,
+        INVESTOR_OUTPUT_POLICY,
+        LITERATURE_APPLICATION_POLICY,
+        TECH_TO_VALUE_BRIDGE_PROMPT,
+    )
+except Exception:  # pragma: no cover - script fallback
+    try:
+        from tech_agent.prompts import (
+            CAPITAL_AND_DILUTION_POLICY,
+            DATA_QUALITY_POLICY,
+            EVIDENCE_DEDUP_POLICY,
+            FINAL_TECH_SCORE_POLICY,
+            INVESTOR_OUTPUT_POLICY,
+            LITERATURE_APPLICATION_POLICY,
+            TECH_TO_VALUE_BRIDGE_PROMPT,
+        )
+    except Exception:
+        CAPITAL_AND_DILUTION_POLICY = ""
+        DATA_QUALITY_POLICY = ""
+        EVIDENCE_DEDUP_POLICY = ""
+        FINAL_TECH_SCORE_POLICY = {"weights": {}, "grade_thresholds": {}}
+        INVESTOR_OUTPUT_POLICY = ""
+        LITERATURE_APPLICATION_POLICY = ""
+        TECH_TO_VALUE_BRIDGE_PROMPT = ""
+
+
+def _tech_prompt_policy_snapshot() -> Dict[str, Any]:
+    return {
+        "final_tech_score_policy": FINAL_TECH_SCORE_POLICY,
+        "tech_to_value_bridge_prompt": TECH_TO_VALUE_BRIDGE_PROMPT,
+        "investor_output_policy": INVESTOR_OUTPUT_POLICY,
+        "literature_application_policy": LITERATURE_APPLICATION_POLICY,
+        "data_quality_policy": DATA_QUALITY_POLICY,
+        "capital_and_dilution_policy": CAPITAL_AND_DILUTION_POLICY,
+        "evidence_dedup_policy": EVIDENCE_DEDUP_POLICY,
+    }
+
+
+def _policy_short(text: Any, limit: int = 180) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()[:limit]
 
 def _rel_project_path(value: Any) -> str:
     """Return a project-relative path string for repo portability."""
@@ -70,6 +117,9 @@ GRADE_LABELS = {
     "COMMERCIALIZATION_WATCH": "사업화 추적형",
     "TECH_FINANCE_GAP": "기술-재무 괴리형",
     "TECH_EVIDENCE_WEAK": "근거 보강 필요형",
+    "TECH_TO_VALUE_READY": "가치전환 준비형",
+    "INVESTOR_TECH_CONVICTION": "투자자용 기술 확신형",
+    "EVIDENCE_WEAK_OR_EARLY": "근거 보강 초기/제한형",
     "DISTINCTIVE_TECH_LEADER": "차별화 선도형",
     "DIFFERENTIATED_TECH_POSITION": "차별화 확인형",
     "MODERATE_DIFFERENTIATION": "보통 차별화형",
@@ -834,13 +884,15 @@ def _build_tech_chair_summary_original(
         "Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score"
     )
     primary_ml_reason = (
+        "prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, "
+        "고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. "
         "차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, "
         "IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다."
     )
 
     summary: Dict[str, Any] = {
         "agent": "tech",
-        "summary_version": "tech_compact_chair_v2_ip_evidence_composite",
+        "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "field": "반도체",
         "company": company_name,
@@ -868,6 +920,8 @@ def _build_tech_chair_summary_original(
             "ip_evidence_composite_score": ip_composite_summary.get("ip_evidence_composite_score"),
             "ip_evidence_bridge_adjustment_points": ip_composite_summary.get("bridge_adjustment_points"),
             "ip_evidence_bridge_signal": ip_composite_summary.get("bridge_signal"),
+            "rubric_source": "src/tech_agent/prompts.py",
+            "bridge_policy_summary": _policy_short(TECH_TO_VALUE_BRIDGE_PROMPT, 260),
         },
         "excel_frame_summary": excel_rows,
         "ip_quant_signals": ip_signals,
@@ -890,7 +944,11 @@ def _build_tech_chair_summary_original(
             "상세 Excel-frame/ML 표는 Tech Agent 산출물과 부록 파일에서 확인합니다.",
             "기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다.",
             "IP Evidence Composite Score는 직접 매출 근거가 아니라 특허 포트폴리오의 질적 보조 신호로만 사용합니다.",
+            "prompts.py 기준에 따라 R&D 투입, 특허/IP 산출, 고객·양산·매출 결과를 분리해 해석합니다.",
+            "CB/BW·유상증자·정부과제·기술이전은 성장투자와 희석/오버행 리스크를 분리한 watch point로만 사용합니다.",
         ],
+        "prompt_policy_alignment": _tech_prompt_policy_snapshot(),
+        "final_tech_score_policy": FINAL_TECH_SCORE_POLICY,
         "detail_files": _relativize_dict_paths(output_files),
     }
 
@@ -971,6 +1029,8 @@ def render_tech_chair_summary_md(summary: Dict[str, Any]) -> str:
         f"- **IP Evidence Composite:** {_fmt_score(ip_composite.get('ip_evidence_composite_score'))} / {_label_grade(ip_composite.get('bridge_signal'))}",
         f"- **ML 우선 반영:** {summary.get('primary_ml_choice')}",
         f"- **해석:** {summary.get('primary_ml_reason')}",
+        f"- **루브릭 원천:** `{(summary.get('tech_to_value') or {}).get('rubric_source') or 'src/tech_agent/prompts.py'}`",
+        f"- **최종 Tech 점수 정책:** {_policy_short(((summary.get('final_tech_score_policy') or {}).get('description') if isinstance(summary.get('final_tech_score_policy'), dict) else ''), 180)}",
         "",
         "## 2. Excel-frame 핵심 요약",
         "| 대분류 | 항목 | 정량화 | 근거 | 등급 | 비고 |",
@@ -1067,6 +1127,18 @@ def render_tech_chair_summary_md(summary: Dict[str, Any]) -> str:
 
     for policy in summary.get("chair_policy") or []:
         lines.append(f"- {policy}")
+
+    prompt_policy = summary.get("prompt_policy_alignment") or {}
+    score_policy = summary.get("final_tech_score_policy") or prompt_policy.get("final_tech_score_policy") or {}
+    if isinstance(score_policy, dict) and score_policy:
+        lines += [
+            "",
+            "## 8. prompts.py 루브릭 연동",
+            f"- **최종 점수 설명:** {_policy_short(score_policy.get('description'), 240)}",
+            f"- **가중치:** {score_policy.get('weights') or '확인 제한'}",
+            f"- **판정 임계값:** {score_policy.get('grade_thresholds') or '확인 제한'}",
+            "- **적용 원칙:** 특허 수보다 기술-사업화-가치평가 연결성을 우선하고, API/파일 권한 제한은 데이터 품질로 분리합니다.",
+        ]
 
     return "\n".join(lines).strip() + "\n"
 

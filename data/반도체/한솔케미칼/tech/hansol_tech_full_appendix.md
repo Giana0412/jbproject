@@ -1,9 +1,12 @@
 # 한솔케미칼 Tech Agent Full Appendix
 
-- **생성 시각:** 2026-05-11T17:43:55
+- **생성 시각:** 2026-05-13T23:33:51
 - **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.
 - **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.
 
+## Final Investor Tech Scorecard
+
+- scorecard module: 확인 제한
 ## Step 1. Excel-frame based technology position
 - **산출물 상태:** 확인됨: `data/반도체/한솔케미칼/tech/hansol_tech_high_quality_report.md`
 - **의미:** 기존 Excel 틀(high_quality_report.py)의 대분류를 Tech Agent 소유 풀버전 부록으로 옮긴 영역입니다.
@@ -12,8 +15,8 @@
 |---|---|---:|---|---|---|
 | 대표 기술 | 핵심 기술 키워드 | 5 / 5 (기술성) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 7건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
 | 핵심 제품/서비스 | 제품명/서비스명 | 5 / 5 (수익성 기여) | (5) Precursor (6) 전자재료 (7) 이차전지재료 (8) 기타 화공약품주요 종속회사인 테이팩스의 주요제품은 아래와 같습니다.; 직접근거 9건, 공식/D... | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
-| 고객 구매 이유 | 고객 효익 | 5 / 5 (고객 채택도) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 3건, 공식/DART/IR/특허 근거 3건, 정량화 지표 6건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
-| 경쟁 우위/대체가능성 | 등록 특허 | 5 / 5 (진입장벽) | 산업재산권 제도ᆞ출원 심사 등록 수수료 등; 직접근거 12건, 공식/DART/IR/특허 근거 12건, 정량화 지표 9건 | 강 | https://www.kipris.or.kr/khome/main.jsp |
+| 고객 구매 이유 | 고객 효익 | 5 / 5 (고객 채택도) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 3건, 정량화 지표 9건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
+| 경쟁 우위/대체가능성 | 등록 특허 | 5 / 5 (진입장벽) | 산업재산권 제도ᆞ출원 심사 등록 수수료 등; 직접근거 12건, 공식/DART/IR/특허 근거 10건, 정량화 지표 10건 | 강 | https://www.kipris.or.kr/khome/main.jsp |
 | 활용 및 확장 산업 | 활용 산업 | 5 / 5 (확장성) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 3건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
 | 진입 부담/장벽 | 인증/승인 | 5 / 5 (양산성) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 6건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
 | R&D 강도 | 연구개발비 | 4 / 5 (투자 지속성) | 국내외 특허ᆞ실용신안, 디자인, 상표, 심판, 논문 등; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 3건 | 강 | https://www.kipris.or.kr/khome/main.jsp |
@@ -33,14 +36,14 @@
 - **산출물 상태:** 확인됨: `data/반도체/한솔케미칼/tech/hansol_tech_patent_evidence.json`
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 2,186건 |
-| 회사 출원인/권리자 매칭 | 1,326건 |
-| 등록 특허 | 826건 |
-| 존속 가능 특허 | 1,133건 |
-| 최근 5년 특허 | 357건 |
+| 정규화 특허 텍스트 레코드 | 3,941건 |
+| 회사 출원인/권리자 매칭 | 2,352건 |
+| 등록 특허 | 1,331건 |
+| 존속 가능 특허 | 1,824건 |
+| 최근 5년 특허 | 873건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 483회 |
+| 핵심기술 키워드 매칭 | 910회 |
 
 | 대표 특허 예시 | 상태/연도 |
 |---|---|
@@ -114,22 +117,22 @@
 ### 9-1. Tech/IP Strength Index
 | 항목 | 값 | 해석 |
 |---|---:|---|
-| Tech/IP Strength Index | 61.27/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
+| Tech/IP Strength Index | 62.04/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
 | Reference Universe Percentile | 50.00% | reference universe 안에서의 상대적 기술/IP 위치입니다. |
-| Patent Momentum Score | 45.19/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
+| Patent Momentum Score | 52.84/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
 
 ### 9-2. 특허/IP 원천 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 2,186건 |
-| 회사 출원인/권리자 매칭 | 1,326건 |
-| 등록 특허 | 826건 |
-| 존속 가능 특허 | 1,133건 |
-| 최근 5년 특허 | 357건 |
+| 정규화 특허 텍스트 레코드 | 3,941건 |
+| 회사 출원인/권리자 매칭 | 2,352건 |
+| 등록 특허 | 1,331건 |
+| 존속 가능 특허 | 1,824건 |
+| 최근 5년 특허 | 873건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 483회 |
-| 핵심기술 키워드 밀도 점수 | 36.43/100 |
+| 핵심기술 키워드 매칭 | 910회 |
+| 핵심기술 키워드 밀도 점수 | 38.69/100 |
 
 ### 9-3. NMF Topic Modeling
 | Topic | 비중/점수 | 대표 키워드 |
@@ -137,7 +140,7 @@
 | Topic | 산출물 원문 참조 | `dominant_topics`/`topics` 구조 확인 필요 |
 
 ### 9-4. 해석
-- 한솔케미칼의 Tech/IP Strength Index는 61.27/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
+- 한솔케미칼의 Tech/IP Strength Index는 62.04/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
 ## Step 10. Technology Differentiation Score
 - **산출물 상태:** 확인됨: `data/반도체/한솔케미칼/tech/tech_differentiation.json`
 ### 10-1. Technology Differentiation Score 요약
@@ -160,11 +163,11 @@
 ### 10-3. 차별화 근거 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 차별화 분석용 특허 텍스트 레코드 | 2,186건 |
-| 회사 출원인/권리자 매칭 | 1,326건 |
-| 등록 특허 | 826건 |
-| 존속 가능 특허 | 1,133건 |
-| 최근 5년 특허 | 357건 |
+| 차별화 분석용 특허 텍스트 레코드 | 3,941건 |
+| 회사 출원인/권리자 매칭 | 2,352건 |
+| 등록 특허 | 1,331건 |
+| 존속 가능 특허 | 1,824건 |
+| 최근 5년 특허 | 873건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
 
@@ -220,22 +223,22 @@
 
 ## KIPRIS Tech ML Feature 반영 요약
 
-- kipris_tech_ml_score: 43.09
-- legal_stability_score_estimated: 43.48
-- portfolio_momentum_score: 85.65
-- ip_technology_fit_score: 0.0
-- bridge_adjustment_points: 0.0
-- bridge_signal: IP_QUALITY_NEUTRAL
+- kipris_tech_ml_score: 63.52
+- legal_stability_score_estimated: 73.9
+- portfolio_momentum_score: 83.98
+- ip_technology_fit_score: 29.22
+- bridge_adjustment_points: 1.0
+- bridge_signal: IP_QUALITY_MODERATE
 
 ### 핵심 KIPRIS 정량 신호
 
-- total_patents: 500
-- registered_patents_estimated: 372
-- alive_patents_estimated: 0
-- recent_5y_application_patents: 295
-- semiconductor_related_ipc_patents: 0
-- registration_rate_estimated: 0.744
-- alive_rate_among_registered_estimated: 0.0
+- total_patents: 651
+- registered_patents_estimated: 409
+- alive_patents_estimated: 347
+- recent_5y_application_patents: 353
+- semiconductor_related_ipc_patents: 40
+- registration_rate_estimated: 0.6283
+- alive_rate_among_registered_estimated: 0.8484
 
 주의: 이 값은 기술/IP 포트폴리오 품질 보조 신호이며, 고객 채택·양산·매출 전환·FCF 개선의 직접 근거로 보지는 않는다.
 

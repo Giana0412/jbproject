@@ -13,7 +13,7 @@
         "axis": "기술성",
         "score": 5,
         "reason": "직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 7건",
-        "result": "엘티씨은 식각, 세정, 박리 기반 기술/공정 기업으로, 관련 기술은 실제 원천에서 0회 확인됩니다. 해당 기술은 0개 제품·공정 영역과 연결되며, 양산·공정·기술 문맥을 통해 구현 방향을 판단합니다."
+        "result": "엘티씨은 세정, 박리, 식각 기반 기술/공정 기업으로, 관련 기술은 실제 원천에서 0회 확인됩니다. 해당 기술은 0개 제품·공정 영역과 연결되며, 양산·공정·기술 문맥을 통해 구현 방향을 판단합니다."
       },
       {
         "category": "핵심 제품/서비스",
@@ -64,7 +64,7 @@
         "axis": "기술성",
         "score": 5,
         "reason": "직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 7건",
-        "result": "엘티씨은 식각, 세정, 박리 기반 기술/공정 기업으로, 관련 기술은 실제 원천에서 0회 확인됩니다. 해당 기술은 0개 제품·공정 영역과 연결되며, 양산·공정·기술 문맥을 통해 구현 방향을 판단합니다."
+        "result": "엘티씨은 세정, 박리, 식각 기반 기술/공정 기업으로, 관련 기술은 실제 원천에서 0회 확인됩니다. 해당 기술은 0개 제품·공정 영역과 연결되며, 양산·공정·기술 문맥을 통해 구현 방향을 판단합니다."
       },
       {
         "category": "핵심 제품/서비스",
@@ -128,7 +128,7 @@
     ]
   },
   "tech_to_value_inputs": {
-    "score": 60.0,
+    "score": 63.0,
     "tech_agent_raw_score": 100.0,
     "base_signal_score": 62.0,
     "auditor_adjusted_score": 62.0,
@@ -250,30 +250,30 @@
       "company_slug": "ltc",
       "company_name": "엘티씨",
       "field": "반도체",
-      "source_csv": "data\\반도체\\엘티씨\\tech\\ltc_kipris_bibliographic_normalized.csv",
+      "source_csv": "data\\반도체\\엘티씨\\tech\\ltc_kipris_patents_normalized.csv",
       "enriched_csv": "data\\반도체\\엘티씨\\tech\\ltc_kipris_tech_ml_enriched.csv",
-      "generated_at": "2026-05-11T17:46:12",
+      "generated_at": "2026-05-13T23:35:29",
       "core_counts": {
-        "total_patents": 500,
+        "total_patents": 506,
         "registered_patents_estimated": 336,
-        "alive_patents_estimated": 0,
-        "negative_disposal_patents_estimated": 0,
+        "alive_patents_estimated": 238,
+        "negative_disposal_patents_estimated": 224,
         "recent_5y_application_patents": 145,
-        "h01l_core_patents": 0,
-        "semiconductor_related_ipc_patents": 0,
-        "ipc_subclass_count": 0,
-        "ipc_main_group_count": 0,
-        "tech_keyword_match_total": 0,
-        "tech_keyword_match_avg": 0.0
+        "h01l_core_patents": 1,
+        "semiconductor_related_ipc_patents": 49,
+        "ipc_subclass_count": 146,
+        "ipc_main_group_count": 264,
+        "tech_keyword_match_total": 146,
+        "tech_keyword_match_avg": 0.2885
       },
       "core_rates": {
-        "registration_rate_estimated": 0.672,
-        "alive_rate_total_estimated": 0.0,
-        "alive_rate_among_registered_estimated": 0.0,
-        "negative_disposal_rate_estimated": 0.0,
-        "recent_5y_application_rate": 0.29,
-        "h01l_core_rate": 0.0,
-        "semiconductor_related_ipc_rate": 0.0
+        "registration_rate_estimated": 0.664,
+        "alive_rate_total_estimated": 0.4704,
+        "alive_rate_among_registered_estimated": 0.7083,
+        "negative_disposal_rate_estimated": 0.4427,
+        "recent_5y_application_rate": 0.2866,
+        "h01l_core_rate": 0.002,
+        "semiconductor_related_ipc_rate": 0.0968
       },
       "year_features": {
         "application_year_min": 1996,
@@ -282,18 +282,50 @@
         "recent_5y_threshold": 2021
       },
       "scores": {
-        "legal_stability_score_estimated": 40.24,
-        "portfolio_momentum_score": 75.15,
-        "ip_technology_fit_score": 0.0,
-        "kipris_tech_ml_score": 38.64
+        "legal_stability_score_estimated": 67.33,
+        "portfolio_momentum_score": 75.03,
+        "ip_technology_fit_score": 31.31,
+        "kipris_tech_ml_score": 58.83
       },
       "tech_to_value_bridge_adjustment": {
-        "bridge_adjustment_points": -2.0,
-        "bridge_signal": "IP_QUALITY_WEAK",
+        "bridge_adjustment_points": 1.0,
+        "bridge_signal": "IP_QUALITY_MODERATE",
         "usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence."
       },
-      "top_ipc_subclass": {},
-      "top_ipc_main_group": {},
+      "top_ipc_subclass": {
+        "H02J": 22,
+        "G06Q": 19,
+        "A23L": 18,
+        "F16B": 17,
+        "F16N": 15,
+        "G01N": 15,
+        "H01M": 15,
+        "G16H": 14,
+        "C10M": 13,
+        "G03F": 13,
+        "H10P": 12,
+        "C30B": 12,
+        "C09K": 11,
+        "G01R": 9,
+        "F21V": 9
+      },
+      "top_ipc_main_group": {
+        "H02J 3": 15,
+        "G01N 21": 14,
+        "G06Q 50": 14,
+        "A23L 27": 13,
+        "G03F 7": 13,
+        "G16H 20": 8,
+        "F16B 39": 8,
+        "C09K 13": 8,
+        "G01R 31": 8,
+        "C30B 15": 7,
+        "B61L 23": 7,
+        "F16N 7": 6,
+        "H01M 10": 6,
+        "H10P 72": 6,
+        "H01M 8": 5
+      },
       "top_applicants": {},
       "cautions": [
         "final_disposal is not present in the source CSV, so legal status is estimated from register_status/register_number/register_date.",
@@ -302,19 +334,19 @@
       ],
       "_source_file": "data/반도체/엘티씨/tech/ltc_kipris_tech_ml_features.json"
     },
-    "kipris_tech_ml_score": 38.64,
-    "legal_stability_score_estimated": 40.24,
-    "portfolio_momentum_score": 75.15,
-    "ip_technology_fit_score": 0.0,
-    "bridge_adjustment_points": -2.0,
-    "bridge_signal": "IP_QUALITY_WEAK",
+    "kipris_tech_ml_score": 58.83,
+    "legal_stability_score_estimated": 67.33,
+    "portfolio_momentum_score": 75.03,
+    "ip_technology_fit_score": 31.31,
+    "bridge_adjustment_points": 1.0,
+    "bridge_signal": "IP_QUALITY_MODERATE",
     "kipris_bridge_usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence.",
     "kipris_bridge_applied": true
   },
   "claims": [
     {
       "claim_id": "tech.cl.000",
-      "text": "엘티씨의 Tech-to-Value Bridge Score는 60.0/100이며 판정은 COMMERCIALIZATION_WATCH이다.",
+      "text": "엘티씨의 Tech-to-Value Bridge Score는 63.0/100이며 판정은 COMMERCIALIZATION_WATCH이다.",
       "evidence_ids": [
         "tech.ev.000"
       ]
@@ -351,10 +383,10 @@
       "source_type": "tech_to_value_bridge",
       "source": "Tech Agent internal scoring with actual-source evidence and KIPRIS patent overlay",
       "metric": "Tech-to-Value Bridge Score",
-      "value": 60.0,
+      "value": 63.0,
       "unit": "/100",
       "period": null,
-      "snippet": "Tech-to-Value Bridge Score: 60.0 / 100; 판정: COMMERCIALIZATION_WATCH; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
+      "snippet": "Tech-to-Value Bridge Score: 63.0 / 100; 판정: COMMERCIALIZATION_WATCH; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
     },
     {
       "evidence_id": "tech.ev.001",
@@ -483,17 +515,17 @@
           "quant_metrics": [
             {
               "metric_name": "기술 키워드 등장 빈도",
-              "value": 20,
+              "value": 58,
               "unit": "회",
               "formula": "DART/IR/공식/특허/로컬 기술 원천에서 핵심 기술 키워드 출현 횟수 합산",
               "detail": {
-                "식각": 6,
-                "세정": 3,
-                "박리": 2,
+                "세정": 16,
+                "박리": 13,
+                "식각": 11,
+                "세정액": 5,
+                "박리액": 5,
+                "식각액": 2,
                 "반도체 공정 소재": 1,
-                "식각액": 1,
-                "세정액": 1,
-                "박리액": 1,
                 "공정 안정성": 1,
                 "소재 신뢰성": 1,
                 "반도체 식각 소재": 1,
@@ -507,13 +539,13 @@
               "unit": "개",
               "formula": "등장 빈도 1회 이상인 핵심 기술 후보 고유 개수",
               "detail": [
-                "식각",
                 "세정",
                 "박리",
-                "반도체 공정 소재",
-                "식각액",
+                "식각",
                 "세정액",
                 "박리액",
+                "식각액",
+                "반도체 공정 소재",
                 "공정 안정성",
                 "소재 신뢰성",
                 "반도체 식각 소재",
@@ -677,7 +709,7 @@
       "quant_metric_count": 7,
       "score": 5,
       "score_reason": "직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 7건",
-      "result": "엘티씨은 식각, 세정, 박리 기반 기술/공정 기업으로, 관련 기술은 실제 원천에서 0회 확인됩니다. 해당 기술은 0개 제품·공정 영역과 연결되며, 양산·공정·기술 문맥을 통해 구현 방향을 판단합니다."
+      "result": "엘티씨은 세정, 박리, 식각 기반 기술/공정 기업으로, 관련 기술은 실제 원천에서 0회 확인됩니다. 해당 기술은 0개 제품·공정 영역과 연결되며, 양산·공정·기술 문맥을 통해 구현 방향을 판단합니다."
     },
     {
       "category": "핵심 제품/서비스",
@@ -2247,7 +2279,7 @@
       "source_type": "official_homepage",
       "url": "https://finance.naver.com/item/main.naver?code=170920",
       "path": "",
-      "snippet": "company.yaml 등록 URL 공식/추가 URL 엘티씨 : Npay 증권 본문으로 바로가기 @market@ @full_txt@ @in_code@ @in_name@ @in_link@ @in_market@ 공모주와 해외 종목은 모바일 페이지로 이동합니다. 현재 자동완성 기능을 사용하고 계십니다. 자동완성 기능이 활성화되었습니다. 새로운 증권 보기 더 편리해진 증권을 만나보세요 종목 시세 정보 2026년 05월 10분 기준 장마감 종목코드 170920 코스닥 현재가 43,900 전일대비 하락 1,050 2.34 퍼센트 전일가 44,950 시가 45,100 고가 47,200 상한가 58,400 저가 41,550 하한가 31,500 거래량 109,761 거래대금 4,769백만 2026.05.11 기준(KRX 장마감) 동사는 2007년 설립되어 2013년 코스닥시장에 상장하고, 디스플레이 및 반도체용",
+      "snippet": "company.yaml 등록 URL 공식/추가 URL 엘티씨 : Npay 증권 본문으로 바로가기 @market@ @full_txt@ @in_code@ @in_name@ @in_link@ @in_market@ 공모주와 해외 종목은 모바일 페이지로 이동합니다. 현재 자동완성 기능을 사용하고 계십니다. 자동완성 기능이 활성화되었습니다. 새로운 증권 보기 더 편리해진 증권을 만나보세요 종목 시세 정보 2026년 05월 10분 기준 장마감 종목코드 170920 코스닥 현재가 44,000 전일대비 상승 3,200 7.84 퍼센트 전일가 40,800 시가 40,700 고가 44,000 상한가 53,000 저가 37,100 하한가 28,600 거래량 214,870 거래대금 8,651백만 2026.05.13 기준(KRX 장마감) 동사는 2007년 설립되어 2013년 코스닥시장에 상장하고, 디스플레이 및 반도체용",
       "relevance_score": 31.3
     },
     {
@@ -2291,11 +2323,19 @@
       "relevance_score": 18.0
     },
     {
+      "title": "ltc_tech_excel_frame_evidence.md",
+      "source_type": "local_data",
+      "url": "",
+      "path": "data\\반도체\\엘티씨\\tech\\source\\ltc_tech_excel_frame_evidence.md",
+      "snippet": "# 엘티씨 Tech Excel-frame Intake company_slug: ltc generated_at: 2026-05-11T21:22:35 template_path: C:\\Agent_6.8\\data\\반도체\\_sector_common\\templates\\tech_template.xlsx company_sheet: 엘티씨 base_item_count: 23 company_item_count: 22 content_filled_count: 22 numeric_signal_count: 43 formula_rule_count: 34 ## 베이스 시트 원본 구조 대표 기술 / 핵심 기술 키워드 / 정량화: 기술 키워드 등장 빈도, 적용 제품/공정 수, 수치화 가능한 성능(순도 %, 온도 °C, 수율 %, 처리속도, 수명 등 : 따로 추출?) / 출처: 사업 보고서, 기업 홈페이지, 특허 사이트 > 사업",
+      "relevance_score": 18.0
+    },
+    {
       "title": "엘티씨 KIPRIS/특허 정량화 요약",
       "source_type": "patent",
       "url": "",
       "path": "C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech\\source\\kipris_ltc_patents.csv",
-      "snippet": "엘티씨 KIPRIS/특허 정량화 요약 본 특허 근거는 KIPRIS API/CSV/엑셀/TXT 원천 파일을 정규화해 산출했다. [정량 지표] - 특허 원천 파일 수: 1개 - 정규화 특허 레코드 수: 92건 - 출원인/권리자 회사 매칭 특허 수: 92건 - 등록 특허 수: 54건 - 존속 가능 특허 수: 46건 - 최근 5년 특허 수: 21건 - IPC/CPC 기술분류 수: 58개 - H01L 반도체 IPC 특허 수: 1건 - 반도체 핵심 IPC 특허 수: 36건 - 특허-기술 키워드 매칭 수: 121회 - 특허 포트폴리오 연도 범위: 2000~2024 - KIPRIS 총 특허 수: 500.0건 - KIPRIS 등록 특허 수(추정): 336.0건 - KIPRIS 존속 가능 특허 수(추정): 0.0건 - KIPRIS 등록률(추정): 67.2% - KIPRIS 존속률(전체 대비 추정): 0.0% -",
+      "snippet": "엘티씨 KIPRIS/특허 정량화 요약 본 특허 근거는 KIPRIS API/CSV/엑셀/TXT 원천 파일을 정규화해 산출했다. [정량 지표] - 특허 원천 파일 수: 1개 - 정규화 특허 레코드 수: 92건 - 출원인/권리자 회사 매칭 특허 수: 92건 - 등록 특허 수: 54건 - 존속 가능 특허 수: 46건 - 최근 5년 특허 수: 21건 - IPC/CPC 기술분류 수: 58개 - H01L 반도체 IPC 특허 수: 1건 - 반도체 핵심 IPC 특허 수: 36건 - 특허-기술 키워드 매칭 수: 121회 - 특허 포트폴리오 연도 범위: 2000~2024 - KIPRIS 총 특허 수: 506.0건 - KIPRIS 등록 특허 수(추정): 336.0건 - KIPRIS 존속 가능 특허 수(추정): 238.0건 - KIPRIS 등록률(추정): 66.4% - KIPRIS 존속률(전체 대비 추정): 47.04",
       "relevance_score": 30
     },
     {
@@ -2345,14 +2385,6 @@
       "path": "C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech\\source\\kipris_ltc_patents.csv",
       "snippet": "포스트-에칭 포토레지스트 에칭 중합체 및 잔류물을 제거하기 위한 스트리퍼 조성물 | 엘티씨에이엠 주식회사 | 등록 | 2014 | 출원번호 1020140058040; 등록번호 1014597250000 | IPC/CPC: G03F, C11D | 기술매칭: 식각, EMI, 공정, 반도체, 웨이퍼 | 초록: 본 발명은 반도체(semiconductor) 제조 공정에 사용되는 포스트-에칭 포토레지스트 에칭 중합체 및 유기(organic) 또는 금속성 잔류물(metallic residue)을 제거하기 위한 스트리퍼 조성물에 관한 것으로 보다 상세하게는, 아민계 화합물(amine compound), 불소계 화합물(fluorine compound), 킬레이트화제(chelating agent), 불소계 계",
       "relevance_score": 76.0
-    },
-    {
-      "title": "포스트-에칭 포토레지스트 에칭 중합체 및 잔류물을 제거하기 위한 스트리퍼 조성물",
-      "source_type": "patent",
-      "url": "",
-      "path": "C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech\\source\\kipris_ltc_patents.csv",
-      "snippet": "포스트-에칭 포토레지스트 에칭 중합체 및 잔류물을 제거하기 위한 스트리퍼 조성물 | 엘티씨에이엠 주식회사 | 등록 | 2014 | 출원번호 1020140150717; 등록번호 1016702390000 | IPC/CPC: G03F, C11D | 기술매칭: 식각, EMI, 공정, 반도체, 웨이퍼 | 초록: 본 발명은 반도체(semiconductor) 제조 공정에 사용되는 포스트-에칭 포토레지스트 에칭 중합체 및 유기(organic) 또는 금속성 잔류물(metallic residue)을 제거하기 위한 스트리퍼 조성물에 관한 것으로 보다 상세하게는, 아민계 화합물(amine compound), 불소계 화합물(fluorine compound), 킬레이트화제(chelating agent), 불소계 계",
-      "relevance_score": 76.0
     }
   ],
   "limitations": [
@@ -2361,7 +2393,7 @@
     "회사 식별어가 약하거나 타기업 중심인 URL은 제외합니다."
   ],
   "evidence_harvest_summary": {
-    "document_count": 7,
+    "document_count": 8,
     "accepted_url_count": 4,
     "rejected_url_count": 1,
     "quality_flags": [

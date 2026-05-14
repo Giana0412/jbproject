@@ -2,9 +2,9 @@
 
 ## 1. Chair 반영용 핵심 판단
 - **의견:** 매수
-- **Tech-to-Value:** base 62.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
+- **Tech-to-Value:** base 67.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **Peer-adjusted:** 84.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
-- **IP Evidence Composite:** 39.06/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)
+- **IP Evidence Composite:** 35.14/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
 - **해석:** 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
 
@@ -25,29 +25,29 @@
 | Technology Differentiation Score | 56.16/100 / 10.00%ile | peer 대비 기술/IP 포트폴리오 차별성 |
 | Evidence Confidence | 88.00/100 | 고객 채택·양산·매출·FCF 근거의 직접성 |
 | Patent Momentum | 70.35/100 | 최근 특허 활동의 현재성·지속성 |
-| IP Legal Stability | 87.23/100 | 등록률·존속률·소멸/거절/취하 비중 기반 권리 안정성 |
+| IP Legal Stability | 71.58/100 | 등록률·존속률·소멸/거절/취하 비중 기반 권리 안정성 |
 | IP Claim Defense | 20.00/100 | 청구항 수·독립항 수·수집 커버리지 기반 특허 방어력 |
 | IP Citation Impact | 확인 제한 | 피인용·외부인용 기반 기술 영향력/시장 참조 가치 |
 | IP Global Extension | 25.00/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
-| IP Evidence Composite | 39.06/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
+| IP Evidence Composite | 35.14/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
 | IP Evidence Bridge Signal | IP_EVIDENCE_WEAK / -1.00점 | Tech-to-Value Bridge 보수적 보정 신호 |
 | Peer-adjusted Bridge | 84.00/100 | Reference Universe, KMeans, Cosine Similarity, UMAP, Peer Percentile 기반 보정 |
 
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 2,186건 |
-| 회사 출원인/권리자 매칭 | 1,326건 |
-| 등록 특허 | 826건 |
-| 존속 가능 특허 | 1,133건 |
-| 최근 5년 특허 | 357건 |
+| 정규화 특허 텍스트 레코드 | 3,941건 |
+| 회사 출원인/권리자 매칭 | 2,352건 |
+| 등록 특허 | 1,331건 |
+| 존속 가능 특허 | 1,824건 |
+| 최근 5년 특허 | 873건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
-| KIPRIS 등록률(추정) | 68.20% |
-| 등록특허 중 존속률(추정) | 100.00% |
-| 소멸·거절·취하 등 부정 처분 비중(추정) | 8.20% |
+| KIPRIS 등록률(추정) | 62.83% |
+| 등록특허 중 존속률(추정) | 84.84% |
+| 소멸·거절·취하 등 부정 처분 비중(추정) | 25.50% |
 | 권리자 정보 반영률 | 100.00% |
-| 초록/도면 반영률 | 0.00% / 0.00% |
+| 초록/도면 반영률 | 100.00% / 86.18% |
 | 청구항 수집 커버리지 | 0.00% |
 | 수집 청구항 / 독립항(추정) | 0항 / 0항 |
 | 특허당 평균 청구항 / 독립항 비중 | 확인 제한 / 확인 제한 |
@@ -59,7 +59,7 @@
 ## 5. IP Evidence Composite 세부 구성
 | 구성 요소 | Weight | Score | Contribution | Status |
 |---|---:|---:|---:|---|
-| 등록·존속 안정성 | 0.25 | 87.23/100 | 21.81점 | OK |
+| 등록·존속 안정성 | 0.25 | 71.58/100 | 17.89점 | OK |
 | 청구항 방어 범위 | 0.3 | 20.00/100 | 6.00점 | OK |
 | 인용 기반 기술 영향력 | 0.25 | 25.00/100 | 6.25점 | OK |
 | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 25.00/100 | 5.00점 | OK |
@@ -84,14 +84,14 @@
 
 KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근거를 평가했습니다. 이 점수는 특허 수량이 아니라 등록·존속 안정성, 청구항 방어 범위, 인용 기반 기술 영향력, 해외 패밀리 확장성을 종합한 Tech-to-Value Bridge 보조 지표입니다.
 
-- IP Evidence Composite Score: **39.06 / 100**
+- IP Evidence Composite Score: **35.14 / 100**
 - Data Coverage Rate: **1.0**
 - Bridge Signal: **IP_EVIDENCE_WEAK**
 - Bridge Adjustment Points: **-1.0**
 
 | Component | 의미 | Weight | Score | Contribution | Status |
 |---|---|---:|---:|---:|---|
-| legal_stability | 등록·존속 안정성 | 0.25 | 87.23 | 21.81 | OK |
+| legal_stability | 등록·존속 안정성 | 0.25 | 71.58 | 17.89 | OK |
 | claim_defense | 청구항 방어 범위 | 0.3 | 20.0 | 6.0 | OK |
 | citation_influence | 인용 기반 기술 영향력 | 0.25 | 25.0 | 6.25 | OK |
 | global_extension | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 25.0 | 5.0 | OK |
@@ -109,7 +109,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - 의미: KIPRIS 기반 IP Evidence Composite를 Tech-to-Value Bridge 최종 점수 산식에 정식 반영합니다.
 - 산식: final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points
 
-- IP Evidence Composite Score: 39.06
+- IP Evidence Composite Score: 35.14
 - IP Evidence Bridge Signal: IP_EVIDENCE_WEAK
 - IP Evidence Adjustment Points: -1.0
 - Peer-adjusted Score Before IP Evidence: 84.0
@@ -125,7 +125,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** 한솔케미칼
-- **최종 Tech 점수:** 74.46/100
+- **최종 Tech 점수:** 73.68/100
 - **최종 판정:** 사업화 연결성이 확인되는 준비형 `TECH_TO_VALUE_READY`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
@@ -133,24 +133,27 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
 |---|---:|---:|---:|---|
 | Tech-to-Value Bridge | 83.00 | 0.45 | 37.35 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
-| IP Evidence Composite | 39.06 | 0.20 | 7.81 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
+| IP Evidence Composite | 35.14 | 0.20 | 7.03 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
 | Excel 기반 정량 근거 | 85.00 | 0.20 | 17.00 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
 | 근거 직접성·충분성 | 82.00 | 0.15 | 12.30 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
 
 ### 2) 핵심 해석
-- 한솔케미칼의 개인투자자용 Tech 최종 점수는 74.46/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(83.0)와 IP Evidence(39.06) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.
-- 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
+- 한솔케미칼의 개인투자자용 Tech 최종 점수는 73.68/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(83.0)와 IP Evidence(35.14) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.
+- 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
 | ID | 출처 | 근거 | 값 | 강도 |
 |---|---|---|---:|---|
 | tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 한솔케미칼의 최종 기술-사업화 연결 점수는 83.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 83.0점 | 상 |
-| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 39.06입니다. | 39.06점 | 상 |
-| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.682, 존속률 1.0, 권리 안정성 점수 87.23를 확인했습니다. | 87.23점 | 중 |
+| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 35.14입니다. | 35.14점 | 상 |
+| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.6283, 존속률 0.8484, 권리 안정성 점수 71.58를 확인했습니다. | 71.58점 | 중 |
 | tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 0, 독립항 추정 0, claim defense score 20.0입니다. | 20.0점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
 | tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.0, 감지 지역 None, global extension score 25.0입니다. | 25.0점 | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 한솔케미칼의 개인투자자용 Tech 최종 점수는 73.68/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(83.0)와 IP Evidence(35.14) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
 ### 4) 한계와 보완 필요사항
 - 이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.

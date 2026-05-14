@@ -1,31 +1,26 @@
 from __future__ import annotations
 
-"""Extract Excel-template based technology evidence into per-company quantified_metrics.csv.
+"""Extract Excel-template technology evidence into per-company quantified metrics.
 
-The Tech Agent already uses the Excel templates as qualitative/evidence frames.
-This script makes that template evidence explicit and machine-readable so that
-Tech Intake, Tech Chair Summary, and the full appendix can reuse the same rows
-without manual copying.
+This version treats the template workbook as a schema/evidence map, not as a
+literal final answer.  The most important fix is the visible workbook layout:
 
-Outputs per company:
-- data/반도체/<회사>/tech/tech_excel_quantified_metrics.csv
-- data/반도체/<회사>/tech/quantified_metrics.csv
-- data/반도체/<회사>/tech/tech_excel_quantified_metrics.json
-- data/반도체/<회사>/tech/<slug>_tech_excel_quantified_metrics.md
+A 기업명 / B 대분류 / C 대 출처 / D 중 출처 / E 정량화가능한 부분 / F 항목명 / G 내용
+
+Older logic mapped C("대 출처") to evidence_text, so the output was too broad
+and missed row-level 항목명/내용.  This script now keeps source columns as source
+hints and uses F/G as the actual item/evidence body.
 """
 
 import argparse
 import csv
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-import sys
 
-# Allow direct execution from the repository root, e.g.
-#   python .\scripts\build_tech_excel_quantified_metrics.py --all
-# The project modules live under ./src, so scripts must add it explicitly.
 ROOT_DIR = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
@@ -52,8 +47,11 @@ CANONICAL_COLUMNS = [
     "source_sheet",
     "source_row",
     "major_category",
-    "middle_category",
+    "source_big",
+    "source_middle",
     "metric_name",
+    "item_name",
+    "middle_category",
     "evidence_text",
     "quantitative_values",
     "extracted_numbers_json",
@@ -75,9 +73,11 @@ COMPANY_ALIASES = {
 HEADER_ALIASES = {
     "company": {"기업", "기업명", "회사", "회사명", "company", "corp", "name"},
     "major_category": {"대분류", "major", "category", "tech_category", "구분"},
-    "middle_category": {"중출처", "중분류", "세부항목", "항목", "middle", "sub_category", "item"},
-    "metric_name": {"정량화가능한 부분", "정량화 가능한 부분", "정량화", "지표", "metric", "quantified_metric"},
-    "evidence_text": {"대출처", "근거", "내용", "설명", "evidence", "source_text", "description", "text"},
+    "source_big": {"대출처", "대 출처", "상위출처", "source_big", "primary_source"},
+    "source_middle": {"중출처", "중 출처", "중간출처", "source_middle", "secondary_source"},
+    "metric_name": {"정량화가능한부분", "정량화 가능한 부분", "정량화가능한 부분", "정량화", "지표", "metric", "quantified_metric"},
+    "item_name": {"항목명", "항목", "세부항목", "item", "item_name", "middle", "sub_category"},
+    "evidence_text": {"내용", "근거", "설명", "evidence", "source_text", "description", "text"},
     "importance_grade": {"중요도", "강도", "등급", "grade", "importance"},
 }
 
@@ -97,15 +97,19 @@ KEYWORD_SCORE_BOOSTS = {
     "수율": 5,
     "원가": 4,
     "공정": 4,
+    "FCF": 5,
+    "현금흐름": 5,
 }
 
 
 def _norm(value: Any) -> str:
-    return re.sub(r"[\s_\-./()\[\]{}:]+", "", str(value or "").strip().lower())
+    return re.sub(r"[\s_\-./()\[\]{}:：]+", "", str(value or "").strip().lower())
 
 
-def _clean(value: Any, limit: int = 500) -> str:
-    text = re.sub(r"\s+", " ", str(value or "")).strip()
+def _clean(value: Any, limit: int = 700) -> str:
+    text = re.sub(r"\s+", " ", str(value or "").replace("\u3000", " ")).strip()
+    if text.lower() in {"nan", "none", "null"}:
+        text = ""
     return text[:limit] + ("..." if len(text) > limit else "")
 
 
@@ -118,7 +122,8 @@ def _is_empty(value: Any) -> bool:
 
 def _extract_numbers(text: str) -> list[dict[str, Any]]:
     numbers: list[dict[str, Any]] = []
-    for m in re.finditer(r"(?P<num>-?\d+(?:,\d{3})*(?:\.\d+)?)(?P<unit>\s*(?:%|건|개|명|원|억원|조원|배|년|개월|회|nm|㎚|mm|㎜|μm|um|℃|달러|USD|KRW)?)", text):
+    pattern = r"(?P<num>-?\d+(?:,\d{3})*(?:\.\d+)?)(?P<unit>\s*(?:%|건|개|명|원|억원|조원|배|년|개월|회|nm|㎚|mm|㎜|μm|um|℃|달러|USD|KRW)?)"
+    for m in re.finditer(pattern, text):
         raw = m.group("num")
         unit = (m.group("unit") or "").strip()
         try:
@@ -138,6 +143,25 @@ def _find_header(row_values: list[Any]) -> dict[str, int]:
             if cell and cell in alias_norms:
                 mapping[canonical] = idx
                 break
+
+    # Explicitly recognize the known template layout.  This prevents C/D source
+    # columns from being mistaken for the final evidence body.
+    if all(k in mapping for k in ["company", "major_category", "source_big", "source_middle", "metric_name", "item_name", "evidence_text"]):
+        return mapping
+
+    if len(row_values) >= 7:
+        first_seven = [_norm(v) for v in row_values[:7]]
+        known_layout = ["기업명", "대분류", "대출처", "중출처", "정량화가능한부분", "항목명", "내용"]
+        if all(known_layout[i] in first_seven[i] or first_seven[i] in known_layout[i] for i in range(7)):
+            return {
+                "company": 0,
+                "major_category": 1,
+                "source_big": 2,
+                "source_middle": 3,
+                "metric_name": 4,
+                "item_name": 5,
+                "evidence_text": 6,
+            }
     return mapping
 
 
@@ -148,25 +172,26 @@ def _iter_sheet_rows(ws: Any) -> list[tuple[int, dict[str, Any]]]:
 
     best_header_idx = 0
     best_mapping: dict[str, int] = {}
-    for idx, values in enumerate(rows[:20]):
+    for idx, values in enumerate(rows[:25]):
         mapping = _find_header(list(values or []))
         if len(mapping) > len(best_mapping):
             best_header_idx = idx
             best_mapping = mapping
 
-    # Fallback for templates that follow the expected visible order without clean headers.
     if len(best_mapping) < 2:
         best_mapping = {
             "company": 0,
             "major_category": 1,
-            "middle_category": 2,
-            "metric_name": 3,
-            "evidence_text": 4,
-            "importance_grade": 5,
+            "source_big": 2,
+            "source_middle": 3,
+            "metric_name": 4,
+            "item_name": 5,
+            "evidence_text": 6,
         }
         best_header_idx = 0
 
     parsed: list[tuple[int, dict[str, Any]]] = []
+    fill_down_keys = {"company", "major_category", "source_big", "source_middle", "metric_name"}
     last_values: dict[str, Any] = {}
     for excel_row_idx, values in enumerate(rows[best_header_idx + 1 :], start=best_header_idx + 2):
         if values is None:
@@ -174,12 +199,11 @@ def _iter_sheet_rows(ws: Any) -> list[tuple[int, dict[str, Any]]]:
         row: dict[str, Any] = {}
         for key, col_idx in best_mapping.items():
             value = values[col_idx] if col_idx < len(values) else None
-            if _is_empty(value) and key in {"company", "major_category"}:
+            if _is_empty(value) and key in fill_down_keys:
                 value = last_values.get(key)
-            if not _is_empty(value):
+            if not _is_empty(value) and key in fill_down_keys:
                 last_values[key] = value
             row[key] = value
-        # Avoid empty/comment rows.
         text_pool = " ".join(str(v or "") for v in row.values())
         if len(text_pool.strip()) < 3:
             continue
@@ -198,14 +222,13 @@ def _matches_company(row: dict[str, Any], slug: str, sheet_title: str) -> bool:
         return True
     if company_cell and (company_cell in target_norms or any(t in company_cell for t in target_norms if len(t) >= 3)):
         return True
-    # Some sheets are company-specific but have merged company cells.  If no company column exists, allow rows from matching sheet only.
     return bool(company_cell and any(t in text_pool for t in target_norms if len(t) >= 3))
 
 
 def _evidence_score(text: str, numbers: list[dict[str, Any]], grade: str) -> tuple[float, str]:
     score = 52.0
     if numbers:
-        score += min(18.0, 4.0 * len(numbers))
+        score += min(20.0, 4.0 * len(numbers))
     grade_clean = str(grade or "").strip()
     if grade_clean in {"강", "상", "high", "High"}:
         score += 12
@@ -227,16 +250,25 @@ def _evidence_score(text: str, numbers: list[dict[str, Any]], grade: str) -> tup
 
 
 def _record_from_row(slug: str, workbook: Path, sheet: str, row_idx: int, row: dict[str, Any]) -> dict[str, Any] | None:
-    metric = _clean(row.get("metric_name") or row.get("middle_category") or row.get("evidence_text"), 220)
-    evidence = _clean(row.get("evidence_text") or row.get("metric_name") or row.get("middle_category"), 700)
     major = _clean(row.get("major_category") or "Excel-frame", 120)
-    middle = _clean(row.get("middle_category") or metric, 160)
-    if not metric and not evidence:
+    source_big = _clean(row.get("source_big"), 350)
+    source_middle = _clean(row.get("source_middle"), 350)
+    metric = _clean(row.get("metric_name"), 260)
+    item = _clean(row.get("item_name") or row.get("middle_category") or metric, 220)
+    evidence = _clean(row.get("evidence_text"), 900)
+
+    # The base/template sheet often contains source guidance but not company-level evidence.
+    # Keep only rows that have an actual item or evidence body.
+    if not any([item, evidence, metric]):
         return None
-    text_pool = f"{major} {middle} {metric} {evidence}"
+    if not evidence and sheet in {"베이스", "base", "Base"}:
+        return None
+
+    evidence_hint = " / ".join(x for x in [source_big, source_middle] if x)
+    text_pool = f"{major} {item} {metric} {evidence} {evidence_hint}"
     numbers = _extract_numbers(text_pool)
     score, inferred_grade = _evidence_score(text_pool, numbers, str(row.get("importance_grade") or ""))
-    quantitative_values = ", ".join(n["raw"] for n in numbers[:8]) if numbers else "정성 근거 중심"
+    quantitative_values = ", ".join(n["raw"] for n in numbers[:10]) if numbers else "정성 근거 중심"
     return {
         "company_dir": slug,
         "company_name": company_name(slug),
@@ -244,21 +276,23 @@ def _record_from_row(slug: str, workbook: Path, sheet: str, row_idx: int, row: d
         "source_sheet": sheet,
         "source_row": row_idx,
         "major_category": major,
-        "middle_category": middle,
+        "source_big": source_big,
+        "source_middle": source_middle,
         "metric_name": metric,
-        "evidence_text": evidence,
+        "item_name": item,
+        "middle_category": item,
+        "evidence_text": evidence or evidence_hint,
         "quantitative_values": quantitative_values,
         "extracted_numbers_json": json.dumps(numbers, ensure_ascii=False),
         "evidence_score": score,
         "importance_grade": str(row.get("importance_grade") or inferred_grade).strip() or inferred_grade,
-        "investor_relevance": "개인투자자에게 점수의 근거로 설명 가능한 Excel-frame 기반 기술/사업화 근거",
-        "data_origin": "sector_template_excel",
+        "investor_relevance": "Excel-frame 항목명·정량화 가능 지표·근거 본문을 연결한 개인투자자 설명 가능 Tech 근거",
+        "data_origin": "sector_template_excel_row_level",
         "created_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
     }
 
 
 def _find_template_workbooks(template_dir: Path | None = None) -> list[Path]:
-    """Find template workbooks even when zip extraction produced encoded Korean paths."""
     dirs: list[Path] = []
     if template_dir is not None:
         dirs.append(template_dir)
@@ -266,8 +300,7 @@ def _find_template_workbooks(template_dir: Path | None = None) -> list[Path]:
         dirs.append(templates_dir(create=True))
     except Exception:
         pass
-    root = Path(__file__).resolve().parents[1]
-    dirs.extend(root.glob("data/**/templates"))
+    dirs.extend(ROOT_DIR.glob("data/**/templates"))
 
     workbooks: list[Path] = []
     seen: set[Path] = set()
@@ -305,7 +338,12 @@ def extract_company_rows(slug: str, template_dir: Path | None = None) -> list[di
                 rec = _record_from_row(slug, workbook, ws.title, row_idx, row)
                 if not rec:
                     continue
-                key = (rec["major_category"], rec["middle_category"], rec["metric_name"], rec["evidence_text"][:80])
+                key = (
+                    rec["major_category"],
+                    rec["item_name"],
+                    rec["metric_name"],
+                    rec["evidence_text"][:120],
+                )
                 if key in seen:
                     continue
                 seen.add(key)
@@ -338,6 +376,7 @@ def _write_outputs(slug: str, rows: list[dict[str, Any]]) -> dict[str, str]:
         "numeric_row_count": sum(1 for r in rows if r.get("quantitative_values") and r.get("quantitative_values") != "정성 근거 중심"),
         "rows": rows,
         "created_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "layout_rule": "A 기업명 / B 대분류 / C 대 출처 / D 중 출처 / E 정량화가능한 부분 / F 항목명 / G 내용",
     }
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -346,13 +385,15 @@ def _write_outputs(slug: str, rows: list[dict[str, Any]]) -> dict[str, str]:
         "",
         f"- row_count: {payload['row_count']}",
         f"- numeric_row_count: {payload['numeric_row_count']}",
+        "- parsing: 항목명(F열)과 내용(G열)을 실제 근거로 사용하고, 대/중 출처(C/D열)는 source hint로 보존",
         "",
-        "| 대분류 | 항목 | 지표 | 값/숫자 | 근거 | 점수 |",
-        "|---|---|---|---:|---|---:|",
+        "| 대분류 | 항목명 | 정량화 가능 지표 | 값/숫자 | 근거 본문 | 출처 힌트 | 점수 |",
+        "|---|---|---|---:|---|---|---:|",
     ]
-    for row in rows[:40]:
+    for row in rows[:60]:
+        source_hint = " / ".join(x for x in [row.get("source_big", ""), row.get("source_middle", "")] if x)
         lines.append(
-            f"| {row.get('major_category','')} | {row.get('middle_category','')} | {row.get('metric_name','')} | {row.get('quantitative_values','')} | {row.get('evidence_text','')} | {row.get('evidence_score','')} |"
+            f"| {row.get('major_category','')} | {row.get('item_name','')} | {row.get('metric_name','')} | {row.get('quantitative_values','')} | {row.get('evidence_text','')} | {source_hint} | {row.get('evidence_score','')} |"
         )
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return {"csv": str(csv_path), "common_csv": str(common_csv), "json": str(json_path), "md": str(md_path)}
@@ -374,7 +415,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build Tech Excel-frame quantified metrics for one or more companies.")
     parser.add_argument("--field", default="반도체")
     parser.add_argument("--company-dir", action="append", default=[])
-    parser.add_argument("--all", action="store_true", help="Build all five semiconductor companies.")
+    parser.add_argument("--all", action="store_true", help="Build all known semiconductor companies.")
     args = parser.parse_args(argv)
     targets = KNOWN_COMPANY_DIRS if args.all or not args.company_dir else args.company_dir
     result = run(list(targets), field=args.field)

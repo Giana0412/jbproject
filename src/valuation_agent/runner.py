@@ -8,6 +8,7 @@ from typing import Any, Sequence
 from common.data_paths import company_agent_dir, rel_project_path
 from data_intake.valuation_intake.runner import run_valuation_intake
 
+from .advanced_valuation import build_advanced_valuation
 from .dashboard_payload import build_dashboard_payload
 from .data_loader import has_required_intake, intake_quality, load_context, valuation_dir
 from .dcf import build_dcf, build_sensitivity
@@ -15,6 +16,7 @@ from .ml_overlay import build_ml_overlay
 from .multiples import compute_peer_multiples
 from .normalizer import latest_row, normalize_financials
 from .reporter import build_report
+from .scorecard import build_valuation_scorecard
 from .schemas import ValuationResult
 from .utils import read_json, write_json
 from .validator import validate_valuation
@@ -45,14 +47,14 @@ def _safe_float(value: Any) -> float | None:
 def _fmt_pct(value: Any) -> str:
     num = _safe_float(value)
     if num is None:
-        return "확인 제한"
+        return "해당 없음"
     return f"{num * 100:.2f}%"
 
 
 def _fmt_money(value: Any) -> str:
     num = _safe_float(value)
     if num is None:
-        return "확인 제한"
+        return "해당 없음"
     return f"{num:,.0f}원"
 
 
@@ -111,7 +113,24 @@ def run_valuation(
         price_summary["shares_outstanding"] = context.assumptions.get("shares_outstanding")
     if context.assumptions.get("market_cap") is not None:
         price_summary["market_cap"] = context.assumptions.get("market_cap")
-    ml = build_ml_overlay(normalized, peer.get("peer_rows") or context.peers, price_summary)
+    ml = build_ml_overlay(
+        normalized,
+        peer.get("peer_rows") or context.peers,
+        price_summary,
+        peer_comps=peer,
+        reference_universe=getattr(context, "reference_universe", []) or [],
+        company_dir=company_dir,
+        company=company,
+    )
+    advanced = build_advanced_valuation(
+        normalized=normalized,
+        dcf=dcf,
+        peer=peer,
+        price_summary=price_summary,
+        wacc=wacc,
+        reference_summary=getattr(context, "reference_summary", {}) or {},
+        market_snapshot=getattr(context, "market_snapshot", {}) or {},
+    )
 
     out_dir = valuation_dir(company_dir)
     workbook_path = out_dir / f"{company_dir}_valuation_workbook.xlsx"
@@ -122,7 +141,25 @@ def run_valuation(
     source_map_path = out_dir / f"{company_dir}_source_map.json"
 
     validation_pre = validate_valuation(context, normalized, wacc, dcf)
-    dashboard = build_dashboard_payload(company_dir, company, normalized, wacc, dcf, peer, ml, validation_pre, price_history=context.price_history, price_summary=price_summary)
+    scorecard = build_valuation_scorecard(
+        dcf=dcf,
+        peer=peer,
+        ml=ml,
+        price_summary=price_summary,
+        reference_summary=getattr(context, "reference_summary", {}) or {},
+        validation=validation_pre,
+        advanced=advanced,
+    )
+    dashboard = build_dashboard_payload(
+        company_dir, company, normalized, wacc, dcf, peer, ml, validation_pre,
+        price_history=context.price_history,
+        price_summary=price_summary,
+        reference_universe=getattr(context, "reference_universe", []) or [],
+        reference_focus=getattr(context, "reference_focus", []) or [],
+        reference_summary=getattr(context, "reference_summary", {}) or {},
+        scorecard=scorecard,
+        advanced=advanced,
+    )
     workbook_path = create_workbook(
         workbook_path,
         company=company,
@@ -136,9 +173,30 @@ def run_valuation(
         sensitivity=sensitivity,
         validation=validation_pre,
         dashboard_payload=dashboard,
+        scorecard=scorecard,
+        advanced=advanced,
     )
     validation = validate_valuation(context, normalized, wacc, dcf, workbook_path=workbook_path)
-    dashboard = build_dashboard_payload(company_dir, company, normalized, wacc, dcf, peer, ml, validation, price_history=context.price_history, price_summary=price_summary)
+    scorecard = build_valuation_scorecard(
+        dcf=dcf,
+        peer=peer,
+        ml=ml,
+        price_summary=price_summary,
+        reference_summary=getattr(context, "reference_summary", {}) or {},
+        validation=validation,
+        advanced=advanced,
+    )
+    opinion = _valuation_opinion(str(validation.get("status") or validation_pre.get("status")), dcf)
+    dashboard = build_dashboard_payload(
+        company_dir, company, normalized, wacc, dcf, peer, ml, validation,
+        price_history=context.price_history,
+        price_summary=price_summary,
+        reference_universe=getattr(context, "reference_universe", []) or [],
+        reference_focus=getattr(context, "reference_focus", []) or [],
+        reference_summary=getattr(context, "reference_summary", {}) or {},
+        scorecard=scorecard,
+        advanced=advanced,
+    )
     metrics = {
         "agent": "valuation",
         "company_dir": company_dir,
@@ -151,10 +209,14 @@ def run_valuation(
         "peer_comps": peer,
         "price_summary": price_summary,
         "ml_overlay": ml,
+        "reference_universe_summary": getattr(context, "reference_summary", {}) or {},
+        "reference_universe_focus_rows": getattr(context, "reference_focus", []) or [],
         "validation_status": validation.get("status"),
+        "scorecard": scorecard,
+        "advanced_valuation": advanced,
+        "market_snapshot": getattr(context, "market_snapshot", {}) or {},
         "opinion": opinion,
     }
-    opinion = _valuation_opinion(str(validation.get("status") or metrics.get("validation_status")), dcf)
     price_summary_for_claim = price_summary or {}
     chair_json = {
         "agent": "valuation",
@@ -164,7 +226,10 @@ def run_valuation(
         "summary": (
             f"{company} Valuation Agent는 독립 DART·주가·발행주식 수 intake 기반으로 "
             f"WACC {_fmt_pct(wacc.get('wacc'))}, DCF 내재주가 {_fmt_money(dcf.get('implied_price'))}, "
-            f"현재가 대비 괴리율 {_fmt_pct(dcf.get('upside_downside_pct'))}를 산출했습니다."
+            f"현재가 대비 괴리율 {_fmt_pct(dcf.get('upside_downside_pct'))}, "
+            f"P/S {peer.get('target_psr', '해당 없음')}배, "
+            f"보조 가치평가 스코어 {scorecard.get('score', '해당 없음')}/100, "
+            f"가치범위 중앙값 {((advanced.get('football_field') or {}).get('base_price') or '해당 없음')}원을 산출했습니다."
         ),
         "claims": [
             {
@@ -178,10 +243,35 @@ def run_valuation(
             {
                 "claim_id": "VAL_RUNNER_PRICE",
                 "text": (
-                    f"{company}의 valuation 전용 주가 데이터는 {price_summary_for_claim.get('price_rows', '확인 제한')}행이며 "
+                    f"{company}의 valuation 전용 주가 데이터는 {price_summary_for_claim.get('price_rows', '해당 없음')}행이며 "
                     f"시가총액은 {_fmt_money(price_summary_for_claim.get('market_cap'))}입니다."
                 ),
                 "evidence_ids": ["VAL_RUNNER_PRICE"],
+            },
+            {
+                "claim_id": "VAL_RUNNER_PSR_UNIVERSE",
+                "text": (
+                    f"{company}의 P/S는 {peer.get('target_psr', '해당 없음')}배이고, "
+                    f"비교 피어 P/S 중앙값은 {peer.get('median_psr', '해당 없음')}배입니다. "
+                    f"208개 reference universe 행 수는 {(getattr(context, 'reference_summary', {}) or {}).get('reference_universe_rows', '해당 없음')}개입니다."
+                ),
+                "evidence_ids": ["VAL_RUNNER_PSR", "VAL_RUNNER_REFERENCE_UNIVERSE"],
+            },
+            {
+                "claim_id": "VAL_RUNNER_ADVANCED",
+                "text": (
+                    f"{company}의 다중 가치평가 교차검증은 가치범위표, 역산 DCF, 오너 이익/EPV를 포함하며 "
+                    f"종합 가치평가 점수는 {advanced.get('advanced_valuation_score', '해당 없음')}/100입니다."
+                ),
+                "evidence_ids": ["VAL_RUNNER_ADVANCED"],
+            },
+            {
+                "claim_id": "VAL_RUNNER_SCORECARD",
+                "text": (
+                    f"{company}의 Valuation 보조 스코어는 {scorecard.get('score', '해당 없음')}/100이며 "
+                    f"라벨은 {scorecard.get('label_kr', '해당 없음')}입니다."
+                ),
+                "evidence_ids": ["VAL_RUNNER_SCORECARD"],
             },
         ],
         "evidences": [
@@ -199,9 +289,47 @@ def run_valuation(
                 "source_type": "valuation_price_history",
                 "source_name": "valuation_price_history.csv / price_summary",
                 "snippet": (
-                    f"price_rows={price_summary_for_claim.get('price_rows', '확인 제한')}, "
+                    f"price_rows={price_summary_for_claim.get('price_rows', '해당 없음')}, "
                     f"market_cap={_fmt_money(price_summary_for_claim.get('market_cap'))}, "
-                    f"shares_outstanding={price_summary_for_claim.get('shares_outstanding', '확인 제한')}."
+                    f"shares_outstanding={price_summary_for_claim.get('shares_outstanding', '해당 없음')}."
+                ),
+            },
+            {
+                "evidence_id": "VAL_RUNNER_PSR",
+                "source_type": "valuation_peer_input",
+                "source_name": "valuation_peer_input.csv / peer_comps",
+                "snippet": (
+                    f"target_psr={peer.get('target_psr', '해당 없음')}, median_psr={peer.get('median_psr', '해당 없음')}, "
+                    f"psr_signal={peer.get('psr_signal_kr', '해당 없음')}."
+                ),
+            },
+            {
+                "evidence_id": "VAL_RUNNER_REFERENCE_UNIVERSE",
+                "source_type": "valuation_reference_universe",
+                "source_name": "valuation_reference_universe_208.csv / valuation_reference_universe_summary.json",
+                "snippet": (
+                    f"reference_universe_rows={(getattr(context, 'reference_summary', {}) or {}).get('reference_universe_rows', '해당 없음')}, "
+                    f"target_peer_group={(getattr(context, 'reference_summary', {}) or {}).get('target_peer_group', '해당 없음')}."
+                ),
+            },
+            {
+                "evidence_id": "VAL_RUNNER_ADVANCED",
+                "source_type": "advanced_valuation",
+                "source_name": f"{company_dir}_valuation_metrics.json / advanced_valuation",
+                "snippet": (
+                    f"advanced_score={advanced.get('advanced_valuation_score', '해당 없음')}, "
+                    f"valuation_range={(advanced.get('football_field') or {})}, "
+                    f"reverse_dcf={(advanced.get('reverse_dcf') or {})}"
+                ),
+            },
+            {
+                "evidence_id": "VAL_RUNNER_SCORECARD",
+                "source_type": "valuation_scorecard",
+                "source_name": f"{company_dir}_valuation_metrics.json / scorecard",
+                "snippet": (
+                    f"score={scorecard.get('score', '해당 없음')}, "
+                    f"label={scorecard.get('label_kr', '해당 없음')}, "
+                    f"method={scorecard.get('method_kr', 'DCF/PSR/품질/Universe/유동성/검증')}"
                 ),
             },
         ],

@@ -1,13 +1,5 @@
 from __future__ import annotations
 
-"""Financial-modeling template blueprints distilled from the uploaded packs.
-
-This module does NOT load the user's workbook files at runtime.  The uploaded
-financial modeling packs were used to define reusable workbook archetypes and
-sheet design patterns.  The Valuation Intake then collects fresh data required
-by those archetypes and the Valuation Agent renders the final workbook.
-"""
-
 from dataclasses import asdict, dataclass
 from typing import Any
 
@@ -28,7 +20,7 @@ def get_modeling_archetypes() -> list[WorkbookArchetype]:
     return [
         WorkbookArchetype(
             archetype="DCF_CORE",
-            description="Core investment-banking DCF workbook: assumptions, normalized FS, WACC, FCF projection, DCF and checks.",
+            description="DCF 핵심 모델: 가정, 정규화 재무제표, WACC, FCF 추정, DCF, 검증체크.",
             source_pattern="파이낸셜 모델링 플레이북 / DCF, Value, Valuation, FCF, WACC 실습형 파일",
             source_sheets_observed=("DCF", "Summary", "Sales", "COGS", "SG&A", "CAPEX Dep.", "WC", "Debt", "FCF", "WACC", "Value"),
             recommended_tabs=("01_ReadMe", "02_Assumptions", "03_Raw_Financials", "04_Normalized_FS", "05_Key_Ratios", "06_WACC", "07_FCF_Projection", "08_DCF", "09_Sensitivity", "10_Checks"),
@@ -139,4 +131,9 @@ CANONICAL_WORKBOOK_TABS = [
     "14_대시보드_JSON",
     "15_감사추적",
     "16_모델링_설계",
+    "17_투자자요약",
+    "18_밸류에이션_유니버스",
+    "19_가치평가_브릿지",
+    "20_시나리오_요약",
+    "21_품질_커버리지",
 ]

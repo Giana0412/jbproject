@@ -58,6 +58,7 @@ def validate_valuation(context: Any, normalized: list[dict[str, Any]], wacc: dic
         add("LOW", "NO_SHARE_COUNT", "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다.")
     else:
         audit_trail.append({"step": "share_count", "status": "OK", "shares_outstanding": shares})
+    audit_trail.append({"step": "reference_universe", "status": "OK" if getattr(context, "reference_universe", []) else "WARN", "rows": len(getattr(context, "reference_universe", []) or [])})
 
     market_cap = to_float(price_summary.get("market_cap"))
     if shares is not None and to_float(price_summary.get("latest_close")) is not None and market_cap is None:
