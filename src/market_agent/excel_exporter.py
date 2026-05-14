@@ -52,8 +52,12 @@ def export_final_excel(reports: dict) -> str:
     llm_rows = []
     for company, report in reports.items():
         if isinstance(report, dict):
-            analysis = report.get("raw_payload", {}).get("analysis", {})
-            scoring  = analysis.get("scoring", {})
+            analysis = (
+                report.get("raw_payload", {}).get("analysis", {})
+                or report.get("analysis", {})
+                or {}
+            )
+            scoring = analysis.get("scoring", {})
             llm_rows.append({
                 "기업명":     company,
                 "투자의견":   analysis.get("opinion", "보유"),

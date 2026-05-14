@@ -204,12 +204,22 @@ def run_market_report(company: str, company_dir: str | None = None) -> dict:
         },
     }
     packet = finalize_agent_output(packet, agent_name="market", company_name=company)
+    # 수정 후
     try:
         saved = _save_market_packet(company, packet, company_dir=company_dir)
         packet.setdefault("output_files", {}).update(saved)
     except Exception as exc:
         print(f"[market] output 저장 실패: {exc}")
+
+    # ← Excel 출력 추가
+    try:
+        from .excel_exporter import export_final_excel
+        export_final_excel({company: packet})
+    except Exception as exc:
+        print(f"[Excel] 저장 실패: {exc}")
+
     return packet
+
 
 
 def _save_market_packet(company, packet, company_dir=None):
@@ -280,12 +290,14 @@ def run_market_reports(companies: list[str] | None = None) -> dict:
         print(f"\n[{company}] 분석 완료: {result.get('summary', '')[:80]}")
 
     # 5. 파이널 Excel
+
     try:
-        export_final_excel(reports)
+        from .excel_exporter import export_final_excel
+        export_final_excel({company: packet})
     except Exception as exc:
         print(f"[Excel] 저장 실패: {exc}")
-
-    return reports
+    
+    return packet
 
 
 def main(argv: list[str] | None = None) -> int:
