@@ -5,24 +5,65 @@ import json
 import re
 import time
 import zipfile
+import os  # ← 추가
 
 import requests
 from openai import OpenAI
 
-# 변경 후
-from .config import DART_API_KEY, OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_MODEL, TICKERS
-import os
+# 변경
+from .config import DART_API_KEY, NVIDIA_PARALLEL_API_KEY, NVIDIA_PARALLEL_BASE_URL, NVIDIA_PARALLEL_MODEL, TICKERS
 
-# dart_parser는 OpenAI 직접 사용 (팀 NVIDIA 모델과 분리)
-_DART_API_KEY   = os.getenv("DART_LLM_API_KEY") or OPENAI_API_KEY
-_DART_BASE_URL  = os.getenv("DART_LLM_BASE_URL") or OPENAI_BASE_URL
-_DART_MODEL     = os.getenv("DART_LLM_MODEL")    or OPENAI_MODEL
+_DART_API_KEY   = os.getenv("DART_LLM_API_KEY") or NVIDIA_PARALLEL_API_KEY
+_DART_BASE_URL  = os.getenv("DART_LLM_BASE_URL") or NVIDIA_PARALLEL_BASE_URL
+_DART_MODEL     = os.getenv("DART_LLM_MODEL")    or NVIDIA_PARALLEL_MODEL
 
 client = OpenAI(api_key=_DART_API_KEY, base_url=_DART_BASE_URL)
 
 EXTRACT_PROMPT = """
+
+[기업별 vc_role 정답표 - 반드시 이 표를 최우선으로 사용하세요]
+아래 기업명이 사업보고서에 등장하면 반드시 지정된 vc_role을 선택하세요.
+
+네패스 → 후공정/패키징/테스트
+한미반도체 → 후공정/패키징/테스트
+한솔케미칼 → 소재
+덕산테코피아 → 소재
+엘티씨 → 소재
+DB하이텍 → IDM/제조/메모리
+미코 → IDM/제조/메모리
+LX세미콘 → 팹리스/설계
+제주반도체 → 팹리스/설계
+어보브반도체 → 팹리스/MCU
+텔레칩스 → 팹리스/설계
+코아시아 → 팹리스/설계
+가온칩스 → 팹리스/설계
+원익IPS → 장비
+유진테크 → 장비
+피에스케이 → 장비
+테스 → 장비
+GST → 장비
+에스티아이 → 장비
+넥스틴 → 장비
+솔브레인 → 소재
+동진쎄미켐 → 소재
+원익머트리얼즈 → 소재
+이엔에프테크놀로지 → 소재
+티씨케이 → 소재
+월덱스 → 소재
+ISC → 후공정/패키징/테스트
+SFA반도체 → 후공정/패키징/테스트
+두산테스나 → 후공정/패키징/테스트
+리노공업 → 후공정/패키징/테스트
+
 당신은 반도체 산업 분석가입니다.
 아래 사업보고서 텍스트에서 정보를 추출해 JSON만 반환하세요.
+
+[vc_role 분류 규칙 - 반드시 준수]
+1. 반드시 아래 보기 중 정확히 하나만 선택하세요. 보기 외 다른 값은 절대 사용 금지.
+2. 사업보고서 첫 문장, 사업 개요, 핵심 제품명에 나온 단어를 최우선 근거로 사용하세요.
+3. "설계"와 "제조" 둘 다 나오면 자체 공장(fab) 유무로 판단하세요. 자체 fab 있으면 "파운드리/제조", 없으면 팹리스 계열로 선택하세요.
+4. 사업보고서에 명시된 객관적 키워드만 근거로 사용하세요. 추측 금지.
+5. 첫 번째 판단을 최종으로 하세요. 한번 결정한 분류는 절대 바꾸지 마세요.
 
 [판단 기준]
 direct_flag:
@@ -51,6 +92,7 @@ vc_role 선택:
   "confidence": "high 또는 medium 또는 low",
   "evidence_summary": "판단 근거 1문장"
 }}
+
 
 텍스트에 없으면 null, 추측 금지.
 사업보고서: {text}

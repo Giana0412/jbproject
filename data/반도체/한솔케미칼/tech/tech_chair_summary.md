@@ -109,11 +109,11 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - 의미: KIPRIS 기반 IP Evidence Composite를 Tech-to-Value Bridge 최종 점수 산식에 정식 반영합니다.
 - 산식: final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points
 
-- IP Evidence Composite Score: 35.14
-- IP Evidence Bridge Signal: IP_EVIDENCE_WEAK
-- IP Evidence Adjustment Points: -1.0
+- IP Evidence Composite Score: 48.83
+- IP Evidence Bridge Signal: IP_EVIDENCE_NEUTRAL
+- IP Evidence Adjustment Points: 0.0
 - Peer-adjusted Score Before IP Evidence: 84.0
-- Final Bridge Score After IP Evidence: 83.0
+- Final Bridge Score After IP Evidence: 84.0
 - Source: `C:/Agent_6.8/data/반도체/한솔케미칼/tech/tech_ip_evidence_composite.json`
 
 해석:

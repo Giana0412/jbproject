@@ -395,22 +395,15 @@ def _save_issue_packet(company_name: str, packet: dict[str, Any], company_dir: s
     }
 
 def run_all_companies() -> list[dict[str, Any]]:
-    df_keywords, _ = load_issue_data()
-
-    if df_keywords.empty or "기업명" not in df_keywords.columns:
-        return []
-
-    companies = sorted(
-        {
-            str(name).strip()
-            for name in df_keywords["기업명"].dropna().tolist()
-            if str(name).strip()
-        }
-    )
-
+    from common.data_paths import KNOWN_COMPANY_DIRS, KNOWN_COMPANY_DIR_TO_NAME
     results = []
-    for company_name in companies:
-        results.append(run_company(company_name))
+    for company_dir in KNOWN_COMPANY_DIRS:
+        company_name = KNOWN_COMPANY_DIR_TO_NAME.get(company_dir, company_dir)
+        print(f"[issue] 분석 중: {company_name} ({company_dir})")
+        try:
+            results.append(run_company(company_name, company_dir=company_dir))
+        except Exception as exc:
+            print(f"[issue] {company_name} 실패: {exc}")
     return results
 
 

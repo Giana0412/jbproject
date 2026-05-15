@@ -1,12 +1,69 @@
 # 한솔케미칼 Tech Agent Full Appendix
 
-- **생성 시각:** 2026-05-13T23:33:51
+- **생성 시각:** 2026-05-15T16:08:24
 - **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.
 - **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.
 
-## Final Investor Tech Scorecard
+## Shared Tech Rubric Alignment
 
-- scorecard module: 확인 제한
+- **원천 파일:** `src/tech_agent/prompts.py`
+- **최종 점수 정책:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
+- **가중치:** {'tech_to_value_bridge': 0.4, 'ip_evidence_composite': 0.2, 'excel_quantified_evidence': 0.15, 'evidence_confidence': 0.15, 'commercialization_and_funding_signal': 0.1}
+- **판정 임계값:** {'INVESTOR_TECH_CONVICTION': 82, 'TECH_TO_VALUE_READY': 68, 'COMMERCIALIZATION_WATCH': 52, 'EVIDENCE_WEAK_OR_EARLY': 0}
+- **Tech-to-Value 원칙:** Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다. 판단 순서는 다음과 같다. 1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가? 2. 양산성과 확장성이 확인되는가? 3. 고객 채택 또는 매출 전환 가능성을 설명할 수 있는가? 4. 특허/IP가 방어력, 협상력, 라이선스 가능성, 공급망 지위로 작동할 수 있는가? 5. R&D와 특허가 단순 투입/산출에 머무르지 않고 상업화 결과...
+- **논문/IB/사업타당성 반영:** 논문·IB·사업타당성 자료 반영 원칙: - Financing Deep Tech / Deep Tech Revolution / Missing Middle 계열 자료의 핵심은 딥테크의 자금공백, 긴 개발주기, 높은 CAPEX, 정보비대칭이다. 따라서 기술이 “투자 가능한 기업가치”로 전환되려면 기술성뿐 아니라 양산·고객·자금조달·시장 수요가 함께 확인되어야 한다. - R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 ...
+- **데이터 품질 원칙:** 데이터 품질 판정 기준: - OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨 - FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨 - PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요 - MISSING: 필수 원천 파일 또는 필수 수치가 없음 - API_PER...
+- **자금조달·희석 리스크 원칙:** 딥테크 자금조달·희석 리스크 해석 원칙: - CB/BW, 유상증자, 정부과제, 기술이전은 Tech Agent의 핵심 기술점수에 직접 과대 반영하지 않고 투자 지속성·사업화 가능성의 보조 신호로 사용한다. - CB/BW 발행잔액/시가총액, 전환가액/현재주가, 최근 1년 메자닌 발행, 최근 2년 유상증자 횟수, 증자규모/기존주식수, 3자배정/주주배정 여부는 희석·오버행 watch point로 분리한다. - 희석성 자금조달이라도 시...
+
+| 근거 우선순위 | 설명 |
+|---:|---|
+| 1 | 기업별 공시/DART 사업보고서 원문 |
+| 2 | KIPRIS 원천 CSV·정규화 JSON·IP Evidence Composite |
+| 3 | 기업별 Excel 정량 근거 및 quantified_metrics |
+| 4 | IR 자료·공식 홈페이지·보도자료 |
+| 5 | 정부과제/기술이전/인증/수상/고객 채택 공식 근거 |
+| 6 | peer similarity·cluster·reference universe 등 Tech ML 산출물 |
+| 7 | 뉴스/RSS/외부 요약 자료 |
+| 8 | LLM 해석 또는 agent-generated 요약 |
+<!-- TECH_INVESTOR_SCORECARD_START -->
+## 개인투자자용 Tech 최종 점수판
+
+- **대상 기업:** 한솔케미칼
+- **최종 Tech 점수:** 75.72/100
+- **최종 판정:** 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요 `TECH_TO_VALUE_READY`
+- **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
+
+### 1) 최종 점수 구성
+| 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
+|---|---:|---:|---:|---|
+| Tech-to-Value Bridge | 84.00 | 0.40 | 33.60 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
+| IP Evidence Composite | 48.83 | 0.20 | 9.77 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
+| Excel 기반 정량 근거 | 85.00 | 0.15 | 12.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| 근거 직접성·충분성 | 82.00 | 0.15 | 12.30 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| 사업화·성장자금 지속성 | 73.00 | 0.10 | 7.30 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
+
+### 2) 핵심 해석
+- 한솔케미칼의 개인투자자용 Tech 최종 점수는 75.72/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(84.0)와 IP Evidence(48.83) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.
+- 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
+
+### 3) 개인투자자가 확인할 근거
+| ID | 출처 | 근거 | 값 | 강도 |
+|---|---|---|---:|---|
+| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 한솔케미칼의 최종 기술-사업화 연결 점수는 84.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 84.0점 | 상 |
+| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 48.83입니다. | 48.83점 | 상 |
+| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.6283, 존속률 0.8484, 권리 안정성 점수 71.58를 확인했습니다. | 71.58점 | 중 |
+| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 0, 독립항 추정 0, claim defense score 28.94입니다. | 28.94점 | 중 |
+| tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
+| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.8725, 감지 지역 None, global extension score 55.0입니다. | 55.0점 | 중 |
+
+### 4) 한계와 보완 필요사항
+- 이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.
+- KIPRIS Plus 유료 endpoint 접근 권한 또는 호출 제한으로 일부 청구항·패밀리·인용 데이터가 부족하면 보수적으로 반영합니다.
+- Excel 템플릿 값은 복사 근거가 아니라 정량화 프레임이며, 실제 기업별 자료가 채워진 항목만 점수화합니다.
+- CB/BW·유상증자·정부과제·기술이전 신호는 성장자금과 희석/오버행 리스크를 분리해 보조 레이어로만 해석합니다.
+- R&D 비용은 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진은 commercial outcome으로 구분합니다.
+<!-- TECH_INVESTOR_SCORECARD_END -->
 ## Step 1. Excel-frame based technology position
 - **산출물 상태:** 확인됨: `data/반도체/한솔케미칼/tech/hansol_tech_high_quality_report.md`
 - **의미:** 기존 Excel 틀(high_quality_report.py)의 대분류를 Tech Agent 소유 풀버전 부록으로 옮긴 영역입니다.
@@ -29,6 +86,7 @@
 | Base Bridge Score | 원문 확인 필요 | 사업화 연결 전 기본 Tech-to-Value 점수입니다. |
 | Peer-adjusted Bridge Score | 84.00/100 | Step 8의 peer percentile 보정 후 점수입니다. |
 | Bridge Grade | VALUE_BRIDGE_READY(점수 기반 보조 판정) | 최종 기술-가치 연결 판정입니다. |
+| Shared Rubric | prompts.py | Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다. 판단 순서는 다음과 같다. 1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가? 2. 양산성과 확장성이 확인되는가? 3. 고객 채택 또는 매출 전환 가... |
 
 - **COMMERCIALIZATION_WATCH:** 기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 추적해야 하는 사업화 추적형입니다.
 - **TECH_FINANCE_GAP:** 기술/IP 포트폴리오는 있으나 수익성·현금흐름·재무안정성 전환 근거가 약한 기술-재무 괴리형입니다.
@@ -36,14 +94,14 @@
 - **산출물 상태:** 확인됨: `data/반도체/한솔케미칼/tech/hansol_tech_patent_evidence.json`
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 3,941건 |
-| 회사 출원인/권리자 매칭 | 2,352건 |
-| 등록 특허 | 1,331건 |
-| 존속 가능 특허 | 1,824건 |
-| 최근 5년 특허 | 873건 |
+| 정규화 특허 텍스트 레코드 | 5,228건 |
+| 회사 출원인/권리자 매칭 | 3,248건 |
+| 등록 특허 | 1,831건 |
+| 존속 가능 특허 | 2,505건 |
+| 최근 5년 특허 | 1,002건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 910회 |
+| 핵심기술 키워드 매칭 | 1,107회 |
 
 | 대표 특허 예시 | 상태/연도 |
 |---|---|
@@ -117,22 +175,22 @@
 ### 9-1. Tech/IP Strength Index
 | 항목 | 값 | 해석 |
 |---|---:|---|
-| Tech/IP Strength Index | 62.04/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
+| Tech/IP Strength Index | 60.02/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
 | Reference Universe Percentile | 50.00% | reference universe 안에서의 상대적 기술/IP 위치입니다. |
-| Patent Momentum Score | 52.84/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
+| Patent Momentum Score | 48.14/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
 
 ### 9-2. 특허/IP 원천 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 3,941건 |
-| 회사 출원인/권리자 매칭 | 2,352건 |
-| 등록 특허 | 1,331건 |
-| 존속 가능 특허 | 1,824건 |
-| 최근 5년 특허 | 873건 |
+| 정규화 특허 텍스트 레코드 | 5,228건 |
+| 회사 출원인/권리자 매칭 | 3,248건 |
+| 등록 특허 | 1,831건 |
+| 존속 가능 특허 | 2,505건 |
+| 최근 5년 특허 | 1,002건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 910회 |
-| 핵심기술 키워드 밀도 점수 | 38.69/100 |
+| 핵심기술 키워드 매칭 | 1,107회 |
+| 핵심기술 키워드 밀도 점수 | 34.08/100 |
 
 ### 9-3. NMF Topic Modeling
 | Topic | 비중/점수 | 대표 키워드 |
@@ -140,7 +198,7 @@
 | Topic | 산출물 원문 참조 | `dominant_topics`/`topics` 구조 확인 필요 |
 
 ### 9-4. 해석
-- 한솔케미칼의 Tech/IP Strength Index는 62.04/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
+- 한솔케미칼의 Tech/IP Strength Index는 60.02/100, percentile 50.0로 산출되어 중간 수준 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
 ## Step 10. Technology Differentiation Score
 - **산출물 상태:** 확인됨: `data/반도체/한솔케미칼/tech/tech_differentiation.json`
 ### 10-1. Technology Differentiation Score 요약
@@ -163,11 +221,11 @@
 ### 10-3. 차별화 근거 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 차별화 분석용 특허 텍스트 레코드 | 3,941건 |
-| 회사 출원인/권리자 매칭 | 2,352건 |
-| 등록 특허 | 1,331건 |
-| 존속 가능 특허 | 1,824건 |
-| 최근 5년 특허 | 873건 |
+| 차별화 분석용 특허 텍스트 레코드 | 5,228건 |
+| 회사 출원인/권리자 매칭 | 3,248건 |
+| 등록 특허 | 1,831건 |
+| 존속 가능 특허 | 2,505건 |
+| 최근 5년 특허 | 1,002건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
 

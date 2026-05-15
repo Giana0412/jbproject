@@ -1,0 +1,204 @@
+{
+  "pipeline": "tech_intake",
+  "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
+  "created_at": "2026-05-15T13:16:02",
+  "field": "반도체",
+  "company_dir": "coasia",
+  "company": "코아시아",
+  "tech_dir": "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech",
+  "source_csv": "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_bibliographic_normalized.csv",
+  "template_inventory_status": "OK",
+  "nepes_reference_files": [
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\tech_chair_summary.md",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\nepes_tech_chair_summary.md",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\tech_full_appendix.json",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\nepes_tech_full_appendix.md",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\tech_ip_evidence_composite.json",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\_nepes_reference_schema\\tech_to_value_bridge_ip_evidence_adjusted.json"
+  ],
+  "alias_files_created": [
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\tech_chair_summary.md",
+    "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\tech_full_appendix.md"
+  ],
+  "kipris_plus_network_enabled": false,
+  "kipris_plus_network_config": {
+    "has_key": true,
+    "has_claims_endpoint": true,
+    "has_citation_endpoint": true,
+    "has_family_endpoint": true,
+    "mode": "free_local_fallback"
+  },
+  "max_patents": 0,
+  "kipris_plus_components_requested": [
+    "citation",
+    "claims",
+    "family"
+  ],
+  "steps": [
+    {
+      "step": "build_tech_excel_quantified_metrics",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-15T13:15:35",
+      "ended_at": "2026-05-15T13:15:39",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir coasia"
+    },
+    {
+      "step": "prepare_kipris_bibliographic_normalized",
+      "status": "FAILED",
+      "returncode": 1,
+      "started_at": "2026-05-15T13:15:39",
+      "ended_at": "2026-05-15T13:15:42",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 코아시아 --company-slug coasia"
+    },
+    {
+      "step": "build_kipris_tech_ml_features",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-15T13:15:42",
+      "ended_at": "2026-05-15T13:15:43",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 코아시아 --company-slug coasia"
+    },
+    {
+      "step": "build_tech_ip_legal_features",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-15T13:15:43",
+      "ended_at": "2026-05-15T13:15:45",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 코아시아 --company-slug coasia"
+    },
+    {
+      "step": "build_tech_ip_fallback_features",
+      "status": "FAILED",
+      "returncode": 1,
+      "started_at": "2026-05-15T13:15:45",
+      "ended_at": "2026-05-15T13:15:45",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 코아시아 --company-slug coasia"
+    },
+    {
+      "step": "build_tech_ip_evidence_composite",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-15T13:15:45",
+      "ended_at": "2026-05-15T13:15:45",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 코아시아 --company-slug coasia"
+    },
+    {
+      "step": "build_patent_semantic_fallback",
+      "status": "FAILED",
+      "returncode": 1,
+      "started_at": "2026-05-15T13:15:45",
+      "ended_at": "2026-05-15T13:15:51",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir coasia --company 코아시아"
+    },
+    {
+      "step": "run_tech_ip_ml",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-15T13:15:51",
+      "ended_at": "2026-05-15T13:15:56",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir coasia"
+    },
+    {
+      "step": "run_tech_ml_signal",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-15T13:15:56",
+      "ended_at": "2026-05-15T13:16:02",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir coasia --company 코아시아"
+    },
+    {
+      "step": "check_ip_evidence_bridge_one",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-15T13:16:02",
+      "ended_at": "2026-05-15T13:16:02",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\코아시아\\tech --slug coasia --company-name 코아시아"
+    }
+  ],
+  "artifacts": {
+    "file_count": 60,
+    "required_missing": [],
+    "optional_exists": {
+      "source_csv": true,
+      "template_inventory": true,
+      "kipris_tech_ml": true,
+      "legal": true,
+      "claim": false,
+      "citation": false,
+      "family": false,
+      "composite": true,
+      "semantic": true,
+      "chair_summary_json": true,
+      "chair_summary_md": true
+    },
+    "files_sample": [
+      "coasia_kipris_bibliographic_normalized.csv",
+      "coasia_kipris_bibliographic_normalized_summary.json",
+      "coasia_kipris_bibliographic_normalized_summary.md",
+      "coasia_kipris_patents_normalized.csv",
+      "coasia_kipris_plus_request_targets.csv",
+      "coasia_kipris_tech_ml_enriched.csv",
+      "coasia_kipris_tech_ml_features.json",
+      "coasia_kipris_tech_ml_features.md",
+      "coasia_tech.json",
+      "coasia_tech_agent_packet.json",
+      "coasia_tech_chair_summary.md",
+      "coasia_tech_deep_dive.md",
+      "coasia_tech_evidence_harvest.json",
+      "coasia_tech_evidence_harvest.md",
+      "coasia_tech_excel_quantified_metrics.md",
+      "coasia_tech_formula_rules.json",
+      "coasia_tech_formula_rules.md",
+      "coasia_tech_full_appendix.md",
+      "coasia_tech_high_quality_report.md",
+      "coasia_tech_investor_scorecard.md",
+      "coasia_tech_ip_evidence_composite.json",
+      "coasia_tech_ip_evidence_composite.md",
+      "coasia_tech_ip_legal_features.json",
+      "coasia_tech_ip_legal_features.md",
+      "coasia_tech_ip_ml.json",
+      "coasia_tech_ml_signal.json",
+      "coasia_tech_ml_signal.md",
+      "coasia_tech_patent_evidence.json",
+      "coasia_tech_patent_evidence.md",
+      "coasia_tech_patent_normalized.csv",
+      "coasia_tech_patent_semantic_features.json",
+      "coasia_tech_patent_semantic_features.md",
+      "coasia_tech_to_value_bridge_ip_evidence_adjusted.json",
+      "coasia_tech_to_value_inputs.json",
+      "quanified_metrix.csv",
+      "quantified_metrics.csv",
+      "tech.json",
+      "tech_chair_summary.json",
+      "tech_chair_summary.md",
+      "tech_excel_frame_full.json",
+      "tech_excel_frame_items.csv",
+      "tech_excel_frame_metrics.csv",
+      "tech_excel_frame_summary.md",
+      "tech_excel_quantified_metrics.csv",
+      "tech_excel_quantified_metrics.json",
+      "tech_full_appendix.json",
+      "tech_full_appendix.md",
+      "tech_intake_manifest.json",
+      "tech_intake_manifest.md",
+      "tech_investor_scorecard.json",
+      "tech_ip_evidence_composite.json",
+      "tech_ip_legal_features.json",
+      "tech_ip_ml.json",
+      "tech_ml_signal.json",
+      "tech_patent_semantic_features.json",
+      "tech_patent_semantic_features.md",
+      "tech_patent_similarity_top_pairs.csv",
+      "tech_template_inventory.json",
+      "tech_template_inventory.md",
+      "tech_to_value_bridge_ip_evidence_adjusted.json"
+    ]
+  },
+  "reference_design": {
+    "korean_patent_mcp": "Search/detail/citing functions are mirrored through local KIPRIS Plus scripts when API credentials are available.",
+    "patent_sberta": "Offline TF-IDF cosine fallback is generated now; sentence-transformer PatentSBERTa can be added later without breaking intake."
+  }
+}

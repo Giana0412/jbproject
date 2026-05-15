@@ -21,21 +21,24 @@ def export_market_excel(reports: dict) -> str:
         if isinstance(report, dict):
             analysis = report.get("raw_payload", {}).get("analysis", {})
             scoring  = analysis.get("scoring", {})
+            
             rows.append({
-                "기업명":     company,
-                "투자의견":   analysis.get("opinion", "보유"),
-                "총점":       analysis.get("total_score", 0),
-                "거시환경":   scoring.get("거시환경",  {}).get("score", 0),
-                "산업매력도": scoring.get("산업매력도", {}).get("score", 0),
-                "경쟁위치":   scoring.get("경쟁위치",  {}).get("score", 0),
-                "정책수혜":   scoring.get("정책수혜",  {}).get("score", 0),
-                "시장모멘텀": scoring.get("시장모멘텀", {}).get("score", 0),
-                "요약":       analysis.get("summary", ""),
+                "거시환경":       scoring.get("거시환경",  {}).get("score", 0),
+                "거시환경_근거":   scoring.get("거시환경",  {}).get("reason", ""),
+                "산업매력도":     scoring.get("산업매력도", {}).get("score", 0),
+                "산업매력도_근거": scoring.get("산업매력도", {}).get("reason", ""),
+                "경쟁위치":       scoring.get("경쟁위치",  {}).get("score", 0),
+                "경쟁위치_근거":   scoring.get("경쟁위치",  {}).get("reason", ""),
+                "정책수혜":       scoring.get("정책수혜",  {}).get("score", 0),
+                "정책수혜_근거":   scoring.get("정책수혜",  {}).get("reason", ""),
+                "시장모멘텀":     scoring.get("시장모멘텀", {}).get("score", 0),
+                "시장모멘텀_근거": scoring.get("시장모멘텀", {}).get("reason", ""),
             })
         else:
             rows.append({"기업명": company, "투자의견": "보유", "총점": 0})
 
-    fname = f"market_report_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx"
+    companies_str = "_".join(list(reports.keys())[:2])
+    fname = f"market_report_{companies_str}.xlsx"
     fpath = OUTPUT_DIR / fname
 
     pd.DataFrame(rows).to_excel(str(fpath), index=False)
@@ -116,7 +119,8 @@ def export_final_excel(reports: dict) -> str:
         df_pivot  = pd.DataFrame()
 
     # Excel 저장
-    fname = f"market_final_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx"
+    companies_str = "_".join(list(reports.keys())[:2])  # 최대 2개 기업명
+    fname = f"market_final_{companies_str}.xlsx"
     fpath = OUTPUT_DIR / fname
 
     with pd.ExcelWriter(str(fpath), engine="openpyxl") as writer:

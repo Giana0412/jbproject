@@ -504,3 +504,530 @@ requirements.txt
 ```
 
 `.env`는 절대 공유하거나 커밋하지 않습니다.
+
+---
+
+## 13. 25개 기업 실행 업데이트
+
+기존 5개 기업 실행 방식은 그대로 유지하고, 25개 기업으로 확장할 때는 **기업 목록을 먼저 한 곳에 고정한 뒤 동일한 명령을 반복 실행**합니다.
+
+권장 기업 목록 파일 형식은 다음과 같습니다.
+
+```text
+data\반도체\_sector_common\universe\selected_25_companies.csv
+```
+
+CSV 컬럼은 최소한 아래 2개를 포함합니다.
+
+```csv
+company_dir,company
+nepes,네패스
+hanmi,한미반도체
+hansol,한솔케미칼
+duksan,덕산테코피아
+ltc,엘티씨
+```
+
+25개 기업 전체를 돌릴 때는 위 CSV에 25개 기업을 모두 넣은 뒤 아래 스크립트를 사용합니다.  
+`company_dir`은 폴더명, `company`는 실제 기업명입니다.
+
+---
+
+### 13-1. 25개 기업 목록 불러오기
+
+PowerShell에서 실행합니다.
+
+```powershell
+cd C:\Agent_6.8
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+.\.venv\Scripts\Activate.ps1
+
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+```
+
+목록이 제대로 읽혔는지 확인합니다.
+
+```powershell
+$companies | Format-Table company_dir, company
+$companies.Count
+```
+
+정상이라면 `25`가 출력되어야 합니다.
+
+---
+
+### 13-2. 25개 기업 전체 파이프라인 실행
+
+가장 단순한 실행 방식입니다.
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[PIPELINE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py pipeline --company-dir $c.company_dir --company $c.company --fail-open
+}
+```
+
+`--fail-open`은 개발·점검 중 Auditor 실패로 전체 실행이 멈추는 것을 막기 위한 옵션입니다.  
+최종 제출용 실행에서는 가능하면 Auditor 기준을 통과시킨 뒤 fail-open 없이 실행합니다.
+
+```powershell
+foreach ($c in $companies) {
+  python main.py pipeline --company-dir $c.company_dir --company $c.company
+}
+```
+
+---
+
+### 13-3. 25개 기업 Data Intake만 일괄 실행
+
+전체 agent 실행 전에 원천 데이터만 먼저 모으고 싶을 때 사용합니다.
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[DATA INTAKE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py data-intake --company-dir $c.company_dir --company $c.company
+}
+```
+
+특정 intake만 실행할 수도 있습니다.
+
+```powershell
+foreach ($c in $companies) {
+  python main.py data-intake --company-dir $c.company_dir --company $c.company --agents "finance"
+}
+
+foreach ($c in $companies) {
+  python main.py data-intake --company-dir $c.company_dir --company $c.company --agents "tech"
+}
+
+foreach ($c in $companies) {
+  python main.py data-intake --company-dir $c.company_dir --company $c.company --agents "valuation"
+}
+
+foreach ($c in $companies) {
+  python main.py data-intake --company-dir $c.company_dir --company $c.company --agents "macro"
+}
+```
+
+---
+
+## 14. 25개 기업 에이전트별 실행 코드
+
+25개 기업을 한 번에 돌릴 때도, 문제가 생긴 에이전트만 다시 돌릴 수 있도록 에이전트별 명령을 분리해 둡니다.
+
+---
+
+### 14-1. Finance Agent 25개 기업 실행
+
+Finance는 현재 명령 구조상 `--company` 중심으로 실행합니다.
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[FINANCE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py finance --company $c.company
+}
+```
+
+산출물 확인 예시:
+
+```powershell
+foreach ($c in $companies) {
+  Get-ChildItem ".\data\반도체\$($c.company)\finance" -ErrorAction SilentlyContinue
+}
+```
+
+---
+
+### 14-2. Market Agent 25개 기업 실행
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[MARKET] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py market --company-dir $c.company_dir --company $c.company
+}
+```
+
+Market Agent는 `.env`의 `MARKET_WORKBOOK_URL` 또는 로컬 공통 파일을 참조할 수 있습니다.  
+URL은 코드에 하드코딩하지 않고 `.env`에서 관리합니다.
+
+---
+
+### 14-3. Tech Intake 25개 기업 실행
+
+KIPRIS Plus 호출 전, 기존 파일 기반으로 빠르게 점검할 때는 아래처럼 실행합니다.
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[TECH INTAKE - SKIP NETWORK] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py tech-intake --company-dir $c.company_dir --company $c.company --skip-network
+}
+```
+
+KIPRIS Plus 소량 테스트는 아래처럼 실행합니다.
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[TECH INTAKE - KIPRIS TEST] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py tech-intake --company-dir $c.company_dir --company $c.company --max-patents 5 --force-fetch --kipris-plus-components claims,citation,family
+}
+```
+
+Claims + Citation을 넓게 수집할 때는 아래처럼 실행합니다.
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[TECH INTAKE - CLAIMS/CITATION] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py tech-intake --company-dir $c.company_dir --company $c.company --max-patents 0 --force-fetch --kipris-plus-components claims,citation
+}
+```
+
+Family는 호출량이 많을 수 있으므로 먼저 일부만 실행합니다.
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[TECH INTAKE - FAMILY PARTIAL] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py tech-intake --company-dir $c.company_dir --company $c.company --max-patents 80 --force-fetch --kipris-plus-components family
+}
+```
+
+---
+
+### 14-4. Tech Agent 25개 기업 실행
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[TECH AGENT] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py tech --company-dir $c.company_dir --company-name $c.company
+}
+```
+
+대표 산출물 확인:
+
+```powershell
+foreach ($c in $companies) {
+  $summary = ".\data\반도체\$($c.company)\tech\tech_chair_summary.json"
+  $md = ".\data\반도체\$($c.company)\tech\$($c.company_dir)_tech_chair_summary.md"
+
+  Write-Host "$($c.company) summary json:" (Test-Path $summary)
+  Write-Host "$($c.company) summary md:" (Test-Path $md)
+}
+```
+
+---
+
+### 14-5. Valuation Intake 25개 기업 실행
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[VALUATION INTAKE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py valuation-intake --company-dir $c.company_dir --company $c.company
+}
+```
+
+---
+
+### 14-6. Valuation Agent 25개 기업 실행
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[VALUATION AGENT] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py valuation --company-dir $c.company_dir --company $c.company
+}
+```
+
+Valuation 산출물 확인:
+
+```powershell
+foreach ($c in $companies) {
+  $validation = ".\data\반도체\$($c.company)\valuation\$($c.company_dir)_valuation_validation.json"
+  $workbook = ".\data\반도체\$($c.company)\valuation\$($c.company_dir)_valuation_workbook.xlsx"
+
+  Write-Host "$($c.company) validation:" (Test-Path $validation)
+  Write-Host "$($c.company) workbook:" (Test-Path $workbook)
+}
+```
+
+---
+
+### 14-7. Issue Agent 25개 기업 실행
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[ISSUE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py issue --company-dir $c.company_dir --company $c.company
+}
+```
+
+주의: PowerShell에서는 긴 대시 `—`가 아니라 일반 하이픈 `--`를 사용합니다.
+
+---
+
+### 14-8. Macro Agent 25개 기업 실행
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[MACRO] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py macro --company-dir $c.company_dir --company $c.company
+}
+```
+
+FRED/OECD 등 외부 키가 없거나 제한되면 fallback 결과가 생성될 수 있습니다.
+
+---
+
+### 14-9. Auditor 25개 기업 실행
+
+```powershell
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[AUDITOR] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py auditor --company-dir $c.company_dir --company $c.company --json --fail-open
+}
+```
+
+최종 제출용에서는 가능하면 `--fail-open` 없이 실행합니다.
+
+```powershell
+foreach ($c in $companies) {
+  python main.py auditor --company-dir $c.company_dir --company $c.company --json
+}
+```
+
+---
+
+### 14-10. Chair 25개 기업 실행
+
+이미 Data Intake와 각 에이전트, Auditor 결과가 존재하면 Chair에서 다시 오래 걸리는 intake를 돌리지 않도록 아래 환경변수를 사용합니다.
+
+```powershell
+$env:CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS="1"
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[CHAIR] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+
+  python main.py chair --company-dir $c.company_dir --company $c.company
+}
+```
+
+Chair 보고서 확인:
+
+```powershell
+foreach ($c in $companies) {
+  $report = ".\data\반도체\$($c.company)\chair\$($c.company_dir)_chair_report.md"
+  Write-Host "$($c.company) chair report:" (Test-Path $report)
+}
+```
+
+---
+
+## 15. 25개 기업 권장 실행 순서
+
+25개 기업 전체를 안정적으로 돌릴 때는 아래 순서를 권장합니다.
+
+```text
+1. selected_25_companies.csv 준비
+2. data-intake 전체 또는 agent별 intake 실행
+3. finance / market / tech / valuation / issue / macro 실행
+4. auditor 실행
+5. chair 실행
+6. chair report와 auditor_chair_packet 확인
+```
+
+PowerShell 전체 실행 예시는 아래와 같습니다.
+
+```powershell
+cd C:\Agent_6.8
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+.\.venv\Scripts\Activate.ps1
+
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[1/8 DATA INTAKE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py data-intake --company-dir $c.company_dir --company $c.company
+}
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[2/8 FINANCE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py finance --company $c.company
+}
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[3/8 MARKET] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py market --company-dir $c.company_dir --company $c.company
+}
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[4/8 TECH] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py tech --company-dir $c.company_dir --company-name $c.company
+}
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[5/8 VALUATION] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py valuation-intake --company-dir $c.company_dir --company $c.company
+  python main.py valuation --company-dir $c.company_dir --company $c.company
+}
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[6/8 ISSUE] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py issue --company-dir $c.company_dir --company $c.company
+}
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[7/8 MACRO] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py macro --company-dir $c.company_dir --company $c.company
+}
+
+foreach ($c in $companies) {
+  Write-Host "============================================================"
+  Write-Host "[8/8 AUDITOR + CHAIR] $($c.company) / $($c.company_dir)"
+  Write-Host "============================================================"
+  python main.py auditor --company-dir $c.company_dir --company $c.company --json --fail-open
+  python main.py chair --company-dir $c.company_dir --company $c.company
+}
+```
+
+---
+
+## 16. 25개 기업 실행 결과 빠른 점검
+
+25개 기업 실행 후 누락된 Chair 보고서를 확인합니다.
+
+```powershell
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+
+foreach ($c in $companies) {
+  $report = ".\data\반도체\$($c.company)\chair\$($c.company_dir)_chair_report.md"
+
+  if (Test-Path $report) {
+    Write-Host "[OK] $($c.company) chair report exists"
+  } else {
+    Write-Host "[MISSING] $($c.company) chair report missing"
+  }
+}
+```
+
+Auditor compact packet 확인:
+
+```powershell
+foreach ($c in $companies) {
+  $packet = ".\data\반도체\$($c.company)\auditor\first_auditor\compact_agent_packets\auditor_chair_packet.json"
+
+  if (Test-Path $packet) {
+    Write-Host "[OK] $($c.company) auditor chair packet exists"
+  } else {
+    Write-Host "[MISSING] $($c.company) auditor chair packet missing"
+  }
+}
+```
+
+---
+
+## 17. 성과평가용 weighted_signal 추출 준비
+
+25개 기업 평가에서는 `final_recommendation`보다 `weighted_signal`을 성과평가 기준으로 사용합니다.  
+각 기업별 `auditor_chair_packet.json`에서 아래 값을 추출합니다.
+
+```text
+company
+company_dir
+final_recommendation
+weighted_signal
+finance_signal
+valuation_signal
+tech_signal
+market_signal
+issue_signal
+macro_signal
+core_positive_count
+core_negative_count
+```
+
+PowerShell에서 JSON 존재 여부만 먼저 확인합니다.
+
+```powershell
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+
+foreach ($c in $companies) {
+  $packet = ".\data\반도체\$($c.company)\auditor\first_auditor\compact_agent_packets\auditor_chair_packet.json"
+  Write-Host "$($c.company):" (Test-Path $packet)
+}
+```
+
+`created_at`과 실제 판단 기준일이 다를 수 있으므로, 과거 수익률 검증용 JSON에는 아래 메타데이터를 추가하는 것을 권장합니다.
+
+```json
+{
+  "created_at": "실제 JSON 생성일",
+  "evaluation_asof_date": "평가 기준일",
+  "data_cutoff": "평가 기준일",
+  "return_validation_start_date": "평가 기준일",
+  "return_validation_end_date": "검증 종료일",
+  "is_historical_snapshot": true
+}
+```
+
+`created_at`은 실제 파일 생성일이고, `evaluation_asof_date`는 판단 기준일입니다.  
+과거 데이터로 성과평가를 할 때는 `created_at`이 오늘이어도, 입력 데이터와 프롬프트가 `evaluation_asof_date` 기준으로 고정되어 있어야 합니다.
+

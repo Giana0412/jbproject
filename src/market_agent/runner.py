@@ -179,6 +179,54 @@ def _claims_from_evidences(evidences, *, agent_name):
 
 
 def run_market_report(company: str, company_dir: str | None = None) -> dict:
+    # DB 초기화를 가장 먼저
+    try:
+        from .db_manager import init_db
+        init_db()
+    except Exception as e:
+        print(f"[DB] 초기화 실패: {e}")
+
+    # DART 파싱
+    try:
+        from .dart_parser import get_corp_codes, run_dart_parser
+        from .db_manager import get_conn
+        import pandas as pd
+
+        corp_code_map = get_corp_codes()
+        features = run_dart_parser({company: TICKERS.get(company, "")}, corp_code_map)
+        if features:
+            conn = get_conn()
+            pd.DataFrame(features).to_sql("value_chain", conn, if_exists="replace", index=False)
+            conn.commit()
+            conn.close()
+    except Exception as e:
+        print(f"[DART] 파싱 실패: {e}")
+
+    # NTIS 정책 트렌드 수집
+    try:
+        from .ntis_fetcher import run_ntis_fetcher
+        from .db_manager import get_conn
+        all_trends = run_ntis_fetcher()
+        policy_rows = []
+        for t in all_trends:
+            for year in ["2022","2023","2024","2025","2026"]:
+                policy_rows.append({
+                    "segment":    t["segment"],
+                    "keyword":    t["keyword"],
+                    "year":       year,
+                    "proj_count": t["year_counts"].get(year, 0),
+                    "gov_fund":   t["year_funds"].get(year, 0),
+                    "updated_at": datetime.now().isoformat(),
+                })
+        if policy_rows:
+            conn = get_conn()
+            pd.DataFrame(policy_rows).to_sql("policy_trend", conn, if_exists="replace", index=False)
+            conn.commit()
+            conn.close()
+    except Exception as e:
+        print(f"[NTIS] 수집 실패: {e}")
+
+    company_dir = company_dir_from_name(company_dir or company)
     company_dir = company_dir_from_name(company_dir or company)
     company     = _display_name_from_company_dir(company_dir, company)
     workbook    = load_workbook()
@@ -203,6 +251,11 @@ def run_market_report(company: str, company_dir: str | None = None) -> dict:
             "original_risks": analysis.get("risks", []),
         },
     }
+    # finalize 전에 점수 직접 저장
+    packet["total_score"]  = analysis.get("total_score")
+    packet["opinion"]      = analysis.get("opinion", "보유")
+    packet["scoring"]      = analysis.get("scoring", {})
+    
     packet = finalize_agent_output(packet, agent_name="market", company_name=company)
     # 수정 후
     try:
@@ -219,6 +272,7 @@ def run_market_report(company: str, company_dir: str | None = None) -> dict:
         print(f"[Excel] 저장 실패: {exc}")
 
     return packet
+
 
 
 

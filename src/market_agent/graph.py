@@ -19,6 +19,20 @@ def build_market_graph(llm, workbook: WorkbookData):
         news   = fetch_market_news("반도체 업황")
         static = get_static_data(company, workbook)
 
+        # DB에서 DART 파싱 결과 읽기
+        try:
+            from .db_manager import get_conn
+            import pandas as pd
+            conn = get_conn()
+            vc_df = pd.read_sql(
+                "SELECT * FROM value_chain WHERE company_name=?", conn, params=(company,)
+            )
+            if not vc_df.empty:
+                dart.update(vc_df.iloc[0].to_dict())
+            conn.close()
+        except Exception:
+            pass
+
         if not oecd_cache:
             oecd_cache = fetch_oecd(workbook)
 

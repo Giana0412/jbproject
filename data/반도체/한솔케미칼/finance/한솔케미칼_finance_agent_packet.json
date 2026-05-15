@@ -1,0 +1,347 @@
+{
+  "agent_name": "finance",
+  "company_name": "한솔케미칼",
+  "company_dir": "hansol",
+  "industry_type": "deeptech_chemical",
+  "summary": "한솔케미칼은 2024년 매출이 소폭 성장했으나 영업이익과 순이익이 큰 폭으로 감소하며 적자 전환했고, 2025년에도 이러한 추세가 이어질 것으로 전망된다. 다만, 2025년에는 매출 성장률이 두 자릿수로 회복될 것으로 예상되며, 잉여현금흐름은 2024년 이후 양수(+)를 기록하며 개선되는 모습을 보이고 있다. 주가는 2024년 큰 폭의 하락 이후 2025년 반등했으나, 높은 변동성과 상당한 기간 MDD를 기록하며 투자 위험이 상존한다.",
+  "key_thesis": [
+    "2025년 매출 성장률이 13.86%로 예상되어 이전의 역성장에서 벗어나는 긍정적 신호가 보인다.",
+    "2024년과 2025년 연속으로 잉여현금흐름(FCF)이 양수(+)를 기록하며 현금 창출 능력이 유지되고 있다.",
+    "2025년 부채비율이 35.94%로 전년 대비 소폭 하락하며 재무 건전성이 일부 개선될 가능성이 있다.",
+    "2025년 연수익률이 142.02%로 크게 반등하며 주가 모멘텀이 회복되었음을 시사한다."
+  ],
+  "key_risks": [
+    "2024년과 2025년 영업이익률이 각각 -16.59%, -17.67%로 큰 폭의 적자를 기록하며 수익성 악화가 지속되고 있다.",
+    "2024년과 2025년 순이익률이 각각 -16.09%, -16.76%로 큰 폭의 적자를 기록하며 수익성 회복에 대한 불확실성이 높다.",
+    "2024년 ROE가 -11.66%로 음수이며, 2025년에도 -12.58%로 예상되어 자본 대비 수익성이 매우 낮은 상태다.",
+    "2025년 연간 MDD가 -33.82%로 높은 수준이며, 최근 1개월 주가 데이터에서도 상당한 변동성과 드로다운이 관찰되어 투자 위험이 크다.",
+    "2025년 거래량 이동평균 대비 비율이 1.0077로 평균 수준이나, 최근 1개월 데이터에서 변동성이 큰 거래량 패턴이 나타나고 있어 시장 관심도 변화에 따른 주가 민감도가 높을 수 있다.",
+    "영업이익률 -17.67%로 수익성 부담을 확인해야 합니다.",
+    "연간 MDD -33.82%로 주가 낙폭 리스크를 확인해야 합니다."
+  ],
+  "report_core_points": [
+    "매출성장률: 한솔케미칼 2025 기준 매출성장률 값은 13.86%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다.",
+    "영업이익률: 한솔케미칼 2025 기준 영업이익률 값은 -17.67%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
+    "ROE: 한솔케미칼 2025 기준 ROE 값은 -12.58%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다.",
+    "FCF: 한솔케미칼 2025 기준 FCF 값은 116,537,517,564원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "부채비율: 한솔케미칼 2025 기준 부채비율 값은 35.94%이며, 재무 레버리지와 안정성 부담을 확인하는 지표입니다.",
+    "연수익률: 한솔케미칼 2025 기준 연수익률 값은 142.02%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 한솔케미칼 2025 기준 연간 MDD 값은 -33.82%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 한솔케미칼 2025 기준 거래량 값은 67272.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 한솔케미칼 2025 기준 이동평균 대비 비율 값은 1.01배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다.",
+    "변동성지수: 한솔케미칼 2025 기준 변동성지수 값은 1620.10이며, 시장 변동성 환경을 함께 확인하기 위한 보조 지표입니다."
+  ],
+  "missing_prompt_metrics": [],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.001",
+      "source_type": "financial_csv",
+      "source": "한솔케미칼_재무.csv",
+      "metric": "sales_growth_%",
+      "label": "매출성장률",
+      "value": 13.86,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 매출성장률 값은 13.86%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.002",
+      "source_type": "financial_csv",
+      "source": "한솔케미칼_재무.csv",
+      "metric": "operating_margin_%",
+      "label": "영업이익률",
+      "value": -17.67,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 영업이익률 값은 -17.67%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.003",
+      "source_type": "financial_csv",
+      "source": "한솔케미칼_재무.csv",
+      "metric": "ROE_%",
+      "label": "ROE",
+      "value": -12.58,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 ROE 값은 -12.58%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "한솔케미칼_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": 116537517564.0,
+      "unit": "원",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 FCF 값은 116,537,517,564원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.005",
+      "source_type": "financial_csv",
+      "source": "한솔케미칼_재무.csv",
+      "metric": "debt_ratio_%",
+      "label": "부채비율",
+      "value": 35.94,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 부채비율 값은 35.94%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.006",
+      "source_type": "financial_csv",
+      "source": "한솔케미칼_재무.csv",
+      "metric": "current_ratio_%",
+      "label": "유동비율",
+      "value": 163.0,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 유동비율 값은 163.00%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "한솔케미칼_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 142.02,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 연수익률 값은 142.02%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "한솔케미칼_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -33.82,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 연간 MDD 값은 -33.82%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "한솔케미칼_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 67272.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 거래량 값은 67272주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "한솔케미칼_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 1.0077,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 이동평균 대비 비율 값은 1.0077배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.011",
+      "source_type": "stock_csv",
+      "source": "한솔케미칼_주식.csv",
+      "metric": "vkospi_mean",
+      "label": "변동성지수",
+      "value": 1620.1,
+      "unit": null,
+      "period": "2025",
+      "snippet": "한솔케미칼 2025 기준 변동성지수 값은 1620.10입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "한솔케미칼_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 227500.0,
+      "unit": "원",
+      "period": "2025-12-30",
+      "snippet": "한솔케미칼 2025-12-30 최근 종가 값은 227,500원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "한솔케미칼 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.001",
+      "text": "한솔케미칼 2025 기준 매출성장률 값은 13.86%입니다.",
+      "evidence_ids": [
+        "finance.ev.001"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.002",
+      "text": "한솔케미칼 2025 기준 영업이익률 값은 -17.67%입니다.",
+      "evidence_ids": [
+        "finance.ev.002"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.003",
+      "text": "한솔케미칼 2025 기준 ROE 값은 -12.58%입니다.",
+      "evidence_ids": [
+        "finance.ev.003"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "한솔케미칼 2025 기준 FCF 값은 116,537,517,564원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.005",
+      "text": "한솔케미칼 2025 기준 부채비율 값은 35.94%입니다.",
+      "evidence_ids": [
+        "finance.ev.005"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.006",
+      "text": "한솔케미칼 2025 기준 유동비율 값은 163.00%입니다.",
+      "evidence_ids": [
+        "finance.ev.006"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "한솔케미칼 2025 기준 연수익률 값은 142.02%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "한솔케미칼 2025 기준 연간 MDD 값은 -33.82%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "한솔케미칼 2025 기준 거래량 값은 67272주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "한솔케미칼 2025 기준 이동평균 대비 비율 값은 1.0077배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.011",
+      "text": "한솔케미칼 2025 기준 변동성지수 값은 1620.10입니다.",
+      "evidence_ids": [
+        "finance.ev.011"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=한솔케미칼_재무.csv",
+    "stock_csv=한솔케미칼_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification."
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2025,
+      "sales": 883968714104.0,
+      "operating_income": -156233146521.0,
+      "net_income": -148134823618.0,
+      "total_assets": 1600348080121.0,
+      "total_liabilities": 423081692446.0,
+      "total_equity": 1177266387675.0,
+      "current_assets": 447927418690.0,
+      "current_liabilities": 274800694301.0,
+      "ocf": 200397744222.0,
+      "capex": 83860226658.0,
+      "fcf": 116537517564.0,
+      "sales_growth_%": 13.86,
+      "operating_margin_%": -17.67,
+      "net_margin_%": -16.76,
+      "debt_ratio_%": 35.94,
+      "current_ratio_%": 163.0,
+      "ROE_%": -12.58
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 142.02,
+      "annual_mdd_%": -33.82
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 94000.0,
+      "close_end": 227500.0,
+      "close_high": 248000.0,
+      "close_low": 88000.0,
+      "volume_mean": 67272.0,
+      "volume_ma_ratio_mean": 1.0077,
+      "vkospi_mean": 1620.1
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-12-30",
+      "Open": 219500,
+      "High": 227500,
+      "Low": 218500,
+      "Close": 227500,
+      "Volume": 53523,
+      "Change": 0.020179372,
+      "VIX": 14.32999992,
+      "VKOSPI": 2432.16,
+      "일수익률_%": 2.01793722,
+      "누적최고가": 372500,
+      "드로다운_%": -38.9261745,
+      "거래량_20일평균": 40847.9,
+      "거래량_이동평균대비비율": 1.310299917,
+      "기간MDD_%": -76.37583893
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

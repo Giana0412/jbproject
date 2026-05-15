@@ -1,0 +1,262 @@
+{
+  "pipeline": "data_intake",
+  "status": "PARTIAL",
+  "created_at": "2026-05-15T14:31:08",
+  "company_dir": "sfa_semicon",
+  "company": "SFA반도체",
+  "field": "반도체",
+  "default_agents": [
+    "macro",
+    "finance",
+    "tech",
+    "valuation"
+  ],
+  "direct_agent_only_agents": [
+    "issue",
+    "market"
+  ],
+  "agents": [
+    {
+      "agent": "macro",
+      "status": "SKIPPED_NETWORK_DISABLED",
+      "started_at": "2026-05-15T14:29:58",
+      "ended_at": "2026-05-15T14:29:58",
+      "company_dir": "sfa_semicon",
+      "company": "SFA반도체",
+      "field": "반도체",
+      "reason": "data_intake가 --skip-network로 실행되어 macro_intake 네트워크 수집을 생략했습니다."
+    },
+    {
+      "agent": "market",
+      "status": "SKIPPED_DIRECT_AGENT_ONLY",
+      "started_at": "2026-05-15T14:29:58",
+      "ended_at": "2026-05-15T14:29:58",
+      "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
+      "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
+    },
+    {
+      "agent": "issue",
+      "status": "SKIPPED_DIRECT_AGENT_ONLY",
+      "started_at": "2026-05-15T14:29:58",
+      "ended_at": "2026-05-15T14:29:58",
+      "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
+      "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
+    },
+    {
+      "agent": "finance",
+      "status": "SKIPPED_NETWORK_DISABLED",
+      "started_at": "2026-05-15T14:29:58",
+      "ended_at": "2026-05-15T14:29:59",
+      "company_dir": "sfa_semicon",
+      "company": "SFA반도체",
+      "field": "반도체",
+      "stock_code": "036540",
+      "reason": "data_intake가 --skip-network로 실행되어 DART/주가/KIND 기반 finance_intake를 호출하지 않았습니다. 기존 finance 산출물이 있으면 finance_agent가 직접 읽습니다.",
+      "direct_command_example": "python -m data_intake.finance_intake.runner --mode all --stock 036540 --sector 반도체"
+    },
+    {
+      "pipeline": "tech_intake",
+      "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
+      "created_at": "2026-05-15T14:31:08",
+      "field": "반도체",
+      "company_dir": "sfa_semicon",
+      "company": "SFA반도체",
+      "tech_dir": "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech",
+      "source_csv": "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_kipris_bibliographic_normalized.csv",
+      "template_inventory_status": "OK",
+      "nepes_reference_files": [
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_chair_summary.md",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\nepes_tech_chair_summary.md",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_full_appendix.json",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\nepes_tech_full_appendix.md",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_ip_evidence_composite.json",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_to_value_bridge_ip_evidence_adjusted.json"
+      ],
+      "alias_files_created": [
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\tech_chair_summary.md",
+        "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\tech_full_appendix.md"
+      ],
+      "kipris_plus_network_enabled": false,
+      "kipris_plus_network_config": {
+        "has_key": true,
+        "has_claims_endpoint": true,
+        "has_citation_endpoint": true,
+        "has_family_endpoint": true,
+        "mode": "free_local_fallback"
+      },
+      "max_patents": 0,
+      "kipris_plus_components_requested": [
+        "citation",
+        "claims",
+        "family"
+      ],
+      "steps": [
+        {
+          "step": "build_tech_excel_quantified_metrics",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-15T14:30:00",
+          "ended_at": "2026-05-15T14:30:04",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir sfa_semicon"
+        },
+        {
+          "step": "prepare_kipris_bibliographic_normalized",
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-15T14:30:04",
+          "ended_at": "2026-05-15T14:30:06",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+        },
+        {
+          "step": "build_kipris_tech_ml_features",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-15T14:30:06",
+          "ended_at": "2026-05-15T14:30:09",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+        },
+        {
+          "step": "build_tech_ip_legal_features",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-15T14:30:09",
+          "ended_at": "2026-05-15T14:30:14",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+        },
+        {
+          "step": "build_tech_ip_fallback_features",
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-15T14:30:14",
+          "ended_at": "2026-05-15T14:30:16",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+        },
+        {
+          "step": "build_tech_ip_evidence_composite",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-15T14:30:16",
+          "ended_at": "2026-05-15T14:30:20",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+        },
+        {
+          "step": "build_patent_semantic_fallback",
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-15T14:30:20",
+          "ended_at": "2026-05-15T14:30:46",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir sfa_semicon --company SFA반도체"
+        },
+        {
+          "step": "run_tech_ip_ml",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-15T14:30:46",
+          "ended_at": "2026-05-15T14:30:56",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir sfa_semicon"
+        },
+        {
+          "step": "run_tech_ml_signal",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-15T14:30:56",
+          "ended_at": "2026-05-15T14:31:07",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir sfa_semicon --company SFA반도체"
+        },
+        {
+          "step": "check_ip_evidence_bridge_one",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-15T14:31:07",
+          "ended_at": "2026-05-15T14:31:07",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech --slug sfa_semicon --company-name SFA반도체"
+        }
+      ],
+      "artifacts": {
+        "file_count": 60,
+        "required_missing": [],
+        "optional_exists": {
+          "source_csv": true,
+          "template_inventory": true,
+          "kipris_tech_ml": true,
+          "legal": true,
+          "claim": false,
+          "citation": false,
+          "family": false,
+          "composite": true,
+          "semantic": true,
+          "chair_summary_json": true,
+          "chair_summary_md": true
+        },
+        "files_sample": [
+          "quanified_metrix.csv",
+          "quantified_metrics.csv",
+          "sfa_semicon_kipris_bibliographic_normalized.csv",
+          "sfa_semicon_kipris_bibliographic_normalized_summary.json",
+          "sfa_semicon_kipris_bibliographic_normalized_summary.md",
+          "sfa_semicon_kipris_patents_normalized.csv",
+          "sfa_semicon_kipris_plus_request_targets.csv",
+          "sfa_semicon_kipris_tech_ml_enriched.csv",
+          "sfa_semicon_kipris_tech_ml_features.json",
+          "sfa_semicon_kipris_tech_ml_features.md",
+          "sfa_semicon_tech.json",
+          "sfa_semicon_tech_agent_packet.json",
+          "sfa_semicon_tech_chair_summary.md",
+          "sfa_semicon_tech_deep_dive.md",
+          "sfa_semicon_tech_evidence_harvest.json",
+          "sfa_semicon_tech_evidence_harvest.md",
+          "sfa_semicon_tech_excel_quantified_metrics.md",
+          "sfa_semicon_tech_formula_rules.json",
+          "sfa_semicon_tech_formula_rules.md",
+          "sfa_semicon_tech_full_appendix.md",
+          "sfa_semicon_tech_high_quality_report.md",
+          "sfa_semicon_tech_investor_scorecard.md",
+          "sfa_semicon_tech_ip_evidence_composite.json",
+          "sfa_semicon_tech_ip_evidence_composite.md",
+          "sfa_semicon_tech_ip_legal_features.json",
+          "sfa_semicon_tech_ip_legal_features.md",
+          "sfa_semicon_tech_ip_ml.json",
+          "sfa_semicon_tech_ml_signal.json",
+          "sfa_semicon_tech_ml_signal.md",
+          "sfa_semicon_tech_patent_evidence.json",
+          "sfa_semicon_tech_patent_evidence.md",
+          "sfa_semicon_tech_patent_normalized.csv",
+          "sfa_semicon_tech_patent_semantic_features.json",
+          "sfa_semicon_tech_patent_semantic_features.md",
+          "sfa_semicon_tech_to_value_bridge_ip_evidence_adjusted.json",
+          "sfa_semicon_tech_to_value_inputs.json",
+          "tech.json",
+          "tech_chair_summary.json",
+          "tech_chair_summary.md",
+          "tech_excel_frame_full.json",
+          "tech_excel_frame_items.csv",
+          "tech_excel_frame_metrics.csv",
+          "tech_excel_frame_summary.md",
+          "tech_excel_quantified_metrics.csv",
+          "tech_excel_quantified_metrics.json",
+          "tech_full_appendix.json",
+          "tech_full_appendix.md",
+          "tech_intake_manifest.json",
+          "tech_intake_manifest.md",
+          "tech_investor_scorecard.json",
+          "tech_ip_evidence_composite.json",
+          "tech_ip_legal_features.json",
+          "tech_ip_ml.json",
+          "tech_ml_signal.json",
+          "tech_patent_semantic_features.json",
+          "tech_patent_semantic_features.md",
+          "tech_patent_similarity_top_pairs.csv",
+          "tech_template_inventory.json",
+          "tech_template_inventory.md",
+          "tech_to_value_bridge_ip_evidence_adjusted.json"
+        ]
+      },
+      "reference_design": {
+        "korean_patent_mcp": "Search/detail/citing functions are mirrored through local KIPRIS Plus scripts when API credentials are available.",
+        "patent_sberta": "Offline TF-IDF cosine fallback is generated now; sentence-transformer PatentSBERTa can be added later without breaking intake."
+      }
+    }
+  ]
+}

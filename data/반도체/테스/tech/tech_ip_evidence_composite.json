@@ -1,0 +1,86 @@
+{
+  "company_slug": "tes",
+  "company_name": "테스",
+  "field": "반도체",
+  "status": "PARTIAL_OK",
+  "created_at": "2026-05-15T13:39:46",
+  "weights": {
+    "legal_stability": 0.25,
+    "claim_defense": 0.3,
+    "citation_influence": 0.25,
+    "global_extension": 0.2
+  },
+  "components": {
+    "legal_stability": {
+      "component": "legal_stability",
+      "label_ko": "등록·존속 안정성",
+      "status": "OK",
+      "feature_status": "OK",
+      "source_file": "data\\반도체\\테스\\tech\\tech_ip_legal_features.json",
+      "weight": 0.25,
+      "score_estimated": 20.0,
+      "weighted_contribution_points": 5.0,
+      "bridge_signal": "IP_LEGAL_STABILITY_WEAK",
+      "bridge_adjustment_points": -1.0
+    },
+    "claim_defense": {
+      "component": "claim_defense",
+      "label_ko": "청구항 방어 범위",
+      "status": "MISSING_FILE",
+      "source_file": "",
+      "weight": 0.3,
+      "score_estimated": null,
+      "weighted_contribution_points": 0.0,
+      "bridge_signal": "",
+      "bridge_adjustment_points": null
+    },
+    "citation_influence": {
+      "component": "citation_influence",
+      "label_ko": "인용 기반 기술 영향력",
+      "status": "MISSING_FILE",
+      "source_file": "",
+      "weight": 0.25,
+      "score_estimated": null,
+      "weighted_contribution_points": 0.0,
+      "bridge_signal": "",
+      "bridge_adjustment_points": null
+    },
+    "global_extension": {
+      "component": "global_extension",
+      "label_ko": "해외 패밀리 기반 글로벌 확장성",
+      "status": "MISSING_FILE",
+      "source_file": "",
+      "weight": 0.2,
+      "score_estimated": null,
+      "weighted_contribution_points": 0.0,
+      "bridge_signal": "",
+      "bridge_adjustment_points": null
+    }
+  },
+  "score_calculation": {
+    "weighted_sum_on_full_100_scale": 5.0,
+    "available_weight": 0.25,
+    "data_coverage_rate": 0.25,
+    "composite_score_estimated": 20.0,
+    "formula": "IP Evidence Composite Score = legal_stability*0.25 + claim_defense*0.30 + citation_influence*0.25 + global_extension*0.20. If a component score is missing, the score is normalized by available weight."
+  },
+  "tech_to_value_bridge": {
+    "bridge_adjustment_points": 0.0,
+    "bridge_signal": "IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW",
+    "usage_rule": "Use this composite IP evidence score as the integrated IP-quality layer in Tech-to-Value Bridge. It summarizes legal stability, claim scope defense, citation influence, and global family expansion. It is not direct revenue evidence and should be combined with finance, market, and commercialization signals."
+  },
+  "bridge_adjustment_points": 0.0,
+  "bridge_signal": "IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW",
+  "ip_evidence_composite_score": 20.0,
+  "ip_evidence_data_coverage_rate": 0.25,
+  "strengths": [],
+  "cautions": [
+    "IP 증거 강도가 낮아 Tech-to-Value Bridge에서 보수적 해석이 필요합니다.",
+    "일부 컴포넌트가 누락되었거나 점수 필드가 없습니다: claim_defense, citation_influence, global_extension"
+  ],
+  "missing_components": [
+    "claim_defense",
+    "citation_influence",
+    "global_extension"
+  ]
+}
