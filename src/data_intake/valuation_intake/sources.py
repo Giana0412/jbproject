@@ -1140,3 +1140,28 @@ def enrich_market_snapshot_with_derived_metrics(
     else:
         diagnostics.append("Market snapshot enrichment produced no usable metrics; check DART/price/share-count intake.")
     return snap
+
+# === ALPHAPROVE_UNIVERSE30_DYNAMIC_METADATA_START ===
+# Added by scripts/patch_universe30_dynamic_metadata.py
+# Purpose: keep Valuation Agent code generic. New companies are resolved from
+# data/반도체/_sector_common/universe/*.csv or data/반도체/<회사>/_company_common/company.yaml.
+try:
+    from common.company_metadata import get_company_metadata
+
+    _alphaprove_static_resolve_company = resolve_company
+
+    def resolve_company(company_dir: str, company: str | None = None) -> ListedCompany:  # type: ignore[no-redef]
+        meta = get_company_metadata(company_dir or company or "", company)
+        if meta and meta.stock_code:
+            return ListedCompany(
+                slug=meta.slug,
+                name=meta.name,
+                stock_code=meta.stock_code,
+                market=meta.market or "KOSDAQ",
+                yf_ticker=meta.yf_ticker,
+            )
+        return _alphaprove_static_resolve_company(company_dir, company)
+
+except Exception:
+    pass
+# === ALPHAPROVE_UNIVERSE30_DYNAMIC_METADATA_END ===

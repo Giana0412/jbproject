@@ -1,0 +1,1646 @@
+{
+  "packet_version": "first_auditor_fixed_3stage_local_v2",
+  "created_at": "2026-05-15T05:16:20.605391+00:00",
+  "company_dir": "tck",
+  "company": "티씨케이",
+  "stage_count": 3,
+  "retry_rounds_enabled": false,
+  "legacy_max_rounds_arg": 1,
+  "pass_threshold": 0.8,
+  "web_check_enabled": false,
+  "auditor_llm_judge_enabled": false,
+  "three_stage_policy": {
+    "stage1": "numeric scale/unit, hallucination, company/source-scope, and internal consistency guardrail",
+    "stage2": "deep-tech/IB/literature framework coverage validation",
+    "stage3": "quantitative recommendation readiness and Chair handoff decision"
+  },
+  "result": {
+    "stage_count": 3,
+    "passed": false,
+    "pass_threshold": 0.8,
+    "min_actual_match_ratio": 0.68,
+    "avg_actual_match_ratio": 0.845,
+    "failed_agents": [
+      "market"
+    ],
+    "agent_results": {
+      "finance": {
+        "agent": "finance",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.8631,
+        "actual_match_ratio": 0.8631,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 0.8333,
+          "stage3_decision_readiness": 1.0
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.8425,
+            "numeric_guardrail": {
+              "score": 0.65,
+              "checked_numbers": 85,
+              "matched_numbers": 81,
+              "scale_mismatch_examples": [
+                "claim 21.65% ↔ source -0.2154648047878094",
+                "claim 21.65% ↔ source -0.2172023597308767",
+                "claim 21.65% ↔ source -0.2119895534530472",
+                "claim 21.65% ↔ source 21030",
+                "claim 13% ↔ source 129.3"
+              ],
+              "issues": [
+                "possible unit/scale mismatch: 105.45%",
+                "possible unit/scale mismatch: 312,000원",
+                "possible unit/scale mismatch: -8.35%",
+                "possible unit/scale mismatch: -8.35%"
+              ]
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "티씨케이",
+                "tck",
+                "티씨케이"
+              ],
+              "checked_decision_fields_count": 2,
+              "checked_metric_buckets": [
+                "annual_return",
+                "debt_ratio",
+                "fcf",
+                "mdd",
+                "operating_margin",
+                "roe",
+                "sales_growth"
+              ]
+            },
+            "issues": [
+              "possible unit/scale mismatch: 105.45%",
+              "possible unit/scale mismatch: 312,000원",
+              "possible unit/scale mismatch: -8.35%",
+              "possible unit/scale mismatch: -8.35%"
+            ],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 0.8333,
+            "framework_sources": [
+              "growth/profitability/cash-flow/leverage/liquidity/volatility coverage",
+              "IB financing risk: CB/BW overhang, paid-in capital increase, dilution, refinancing pressure",
+              "deep-tech finance: R&D must be interpreted with cash-flow and scale-up funding capacity"
+            ],
+            "coverage": {
+              "growth": true,
+              "profitability": true,
+              "cash_flow": true,
+              "leverage": true,
+              "volatility": true,
+              "capital_dilution": false
+            },
+            "issues": [
+              "framework criterion not visible: capital_dilution"
+            ]
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 1.0,
+            "decision": {
+              "agent": "finance",
+              "agent_ko": "재무",
+              "signal": 0.583,
+              "recommendation": "매수",
+              "basis": [
+                "매출성장률 9.29%",
+                "영업이익률 27.84%",
+                "ROE 13.46%",
+                "FCF 0",
+                "부채비율 9.30%",
+                "MDD -19.04%"
+              ],
+              "components": {
+                "sales_growth": 0.6809469768364029,
+                "operating_margin": 1.0,
+                "roe": 1.0,
+                "fcf": 0.0,
+                "debt_ratio": 1.0,
+                "current_ratio": 0.0,
+                "mdd": 0.27680000000000016,
+                "warning_stock": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "finance",
+          "agent_ko": "재무",
+          "signal": 0.583,
+          "recommendation": "매수",
+          "basis": [
+            "매출성장률 9.29%",
+            "영업이익률 27.84%",
+            "ROE 13.46%",
+            "FCF 0",
+            "부채비율 9.30%",
+            "MDD -19.04%"
+          ],
+          "components": {
+            "sales_growth": 0.6809469768364029,
+            "operating_margin": 1.0,
+            "roe": 1.0,
+            "fcf": 0.0,
+            "debt_ratio": 1.0,
+            "current_ratio": 0.0,
+            "mdd": 0.27680000000000016,
+            "warning_stock": 0.0
+          }
+        },
+        "issues": [
+          "possible unit/scale mismatch: 105.45%",
+          "possible unit/scale mismatch: 312,000원",
+          "possible unit/scale mismatch: -8.35%",
+          "possible unit/scale mismatch: -8.35%",
+          "framework criterion not visible: capital_dilution"
+        ],
+        "supported_claims": [
+          "티씨케이는 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 21.65% 성장하며 회복세를 보였다. 2025년에도 9.29%의 매출 성장이 예상된다. 영업이익률과 순이익률은 견조한 수준을 유지하고 있으며, ROE 또한 13%대를 기록하며 안정적인 수익성을 보여주고 있다. 다만, 2026년 주가 데이터에서 높은 변동성과 상당한 드로다운이 관찰되어 투자 시 주의가 필요하다.",
+          "2024년 매출 성장률이 21.65%로 전환되며 이전의 역성장에서 벗어나는 긍정적인 흐름을 보였다.",
+          "2023년 29.43%였던 영업이익률이 2024년 29.29%, 2025년 27.84%로 소폭 하락했으나 여전히 높은 수준을 유지하고 있다.",
+          "ROE는 2023년 13.36%에서 2024년 13.95%로 소폭 상승했으며, 2025년에도 13.46%로 안정적인 수준을 유지하고 있다.",
+          "부채비율은 2023년 8.12%에서 2024년 9.16%, 2025년 9.30%로 소폭 상승했으나 여전히 낮은 수준으로 재무 건전성이 양호하다.",
+          "2025년 연간 수익률 105.45%를 기록하며 높은 주가 상승 모멘텀을 보여주었다.",
+          "2026년 5월 13일 기준, 주가는 335,000원으로 연초 대비 129.3% 상승하며 강한 상승세를 나타내고 있다.",
+          "2023년 매출 성장률이 -29.07%로 큰 폭의 감소를 기록했던 점은 향후 매출 변동성에 대한 우려를 남긴다."
+        ],
+        "unsupported_claims": [
+          "possible unit/scale mismatch: 105.45%",
+          "possible unit/scale mismatch: 312,000원",
+          "possible unit/scale mismatch: -8.35%",
+          "possible unit/scale mismatch: -8.35%",
+          "framework criterion not visible: capital_dilution"
+        ]
+      },
+      "market": {
+        "agent": "market",
+        "status": "FAIL",
+        "passed": false,
+        "actual_match": 0.68,
+        "actual_match_ratio": 0.68,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.25,
+          "stage3_decision_readiness": 0.7
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 1.0,
+            "numeric_guardrail": {
+              "score": 1.0,
+              "checked_numbers": 14,
+              "matched_numbers": 14,
+              "scale_mismatch_examples": [],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "티씨케이",
+                "티씨케이",
+                "티씨케이"
+              ],
+              "checked_decision_fields_count": 5,
+              "checked_metric_buckets": []
+            },
+            "issues": [],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 0.25,
+            "framework_sources": [
+              "return-risk-liquidity-volatility decomposition",
+              "market signal must be separated from company fundamentals and news noise"
+            ],
+            "coverage": {
+              "return": false,
+              "drawdown": false,
+              "liquidity": false,
+              "volatility": true
+            },
+            "issues": [
+              "framework criterion not visible: return",
+              "framework criterion not visible: drawdown",
+              "framework criterion not visible: liquidity"
+            ]
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 0.7,
+            "decision": {
+              "agent": "market",
+              "agent_ko": "시장",
+              "signal": 0.18,
+              "recommendation": "보유",
+              "basis": [
+                "market_score 73.00/100"
+              ],
+              "components": {
+                "market_score": 0.5142857142857142,
+                "annual_return": 0.0,
+                "mdd": 0.0,
+                "liquidity": 0.0,
+                "volatility": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "market",
+          "agent_ko": "시장",
+          "signal": 0.18,
+          "recommendation": "보유",
+          "basis": [
+            "market_score 73.00/100"
+          ],
+          "components": {
+            "market_score": 0.5142857142857142,
+            "annual_return": 0.0,
+            "mdd": 0.0,
+            "liquidity": 0.0,
+            "volatility": 0.0
+          }
+        },
+        "issues": [
+          "framework criterion not visible: return",
+          "framework criterion not visible: drawdown",
+          "framework criterion not visible: liquidity"
+        ],
+        "supported_claims": [
+          "티씨케이에 대해 검증 가능한 핵심 근거는 다음과 같습니다. 티씨케이 마켓 분석 total_score 값은 73점입니다. 티씨케이 stock_data.current_price 값은 348500입니다. 티씨케이 stock_data.change 값은 13500입니다. 티씨케이 stock_data.change_rate 값은 4.03%입니다. 티씨케이 stock_data.raw.clpr 값은 348500입니다.",
+          "티씨케이 마켓 분석 total_score 값은 73점입니다.",
+          "티씨케이 stock_data.current_price 값은 348500입니다.",
+          "티씨케이 stock_data.change 값은 13500입니다.",
+          "티씨케이 stock_data.change_rate 값은 4.03%입니다.",
+          "티씨케이 stock_data.raw.clpr 값은 348500입니다.",
+          "티씨케이 stock_data.raw.vs 값은 13500입니다.",
+          "stock_data.raw.fltRt 값은 4.03%입니다."
+        ],
+        "unsupported_claims": [
+          "framework criterion not visible: return",
+          "framework criterion not visible: drawdown",
+          "framework criterion not visible: liquidity"
+        ]
+      },
+      "tech": {
+        "agent": "tech",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.9402,
+        "actual_match_ratio": 0.9402,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.885,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.885,
+            "numeric_guardrail": {
+              "score": 1.0,
+              "checked_numbers": 2,
+              "matched_numbers": 2,
+              "scale_mismatch_examples": [],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 0.54,
+              "issues": [
+                "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.37)"
+              ],
+              "warnings": [
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 41.0",
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 41.0",
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 3",
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 3"
+              ],
+              "checked_company_fields": [
+                "티씨케이",
+                "tck",
+                "티씨케이",
+                "tck",
+                "티씨케이",
+                "티씨케이",
+                "티씨케이",
+                "tck"
+              ],
+              "checked_decision_fields_count": 53,
+              "checked_metric_buckets": [
+                "patent_count",
+                "registered_patents",
+                "tech_score"
+              ]
+            },
+            "issues": [
+              "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.37)"
+            ],
+            "warnings": [
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 41.0",
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 41.0",
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 3",
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 3"
+            ]
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 1.0,
+            "framework_sources": [
+              "Financing Deep Tech: technology validation, first pilot, first commercial contract, early commercialization, scale-up",
+              "Missing Middle: commercialization and scale-up evidence are required before valuation uplift",
+              "patents as R&D output signal: registration, remaining life, claim/citation/family quality, technology-to-value bridge",
+              "patent-text similarity and peer map as market-value spillover signal"
+            ],
+            "coverage": {
+              "technology": true,
+              "commercialization": true,
+              "ip_quality": true,
+              "rnd": true,
+              "bridge": true
+            },
+            "issues": []
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 1.0,
+            "decision": {
+              "agent": "tech",
+              "agent_ko": "기술",
+              "signal": -0.4993,
+              "recommendation": "매도",
+              "basis": [
+                "Tech 최종/Bridge 점수 22.00/100",
+                "peer percentile 50.00",
+                "IP Evidence Composite 20.00/100",
+                "특허 레코드 0건",
+                "기존 Tech Agent 내부 판단 참고=보유"
+              ],
+              "components": {
+                "final_score": -1.0,
+                "peer_percentile": -0.14285714285714285,
+                "ip_composite": -0.8571428571428571,
+                "ip_quality": 0.0,
+                "commercialization": 0.35,
+                "original_agent_view_reference": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "tech",
+          "agent_ko": "기술",
+          "signal": -0.4993,
+          "recommendation": "매도",
+          "basis": [
+            "Tech 최종/Bridge 점수 22.00/100",
+            "peer percentile 50.00",
+            "IP Evidence Composite 20.00/100",
+            "특허 레코드 0건",
+            "기존 Tech Agent 내부 판단 참고=보유"
+          ],
+          "components": {
+            "final_score": -1.0,
+            "peer_percentile": -0.14285714285714285,
+            "ip_composite": -0.8571428571428571,
+            "ip_quality": 0.0,
+            "commercialization": 0.35,
+            "original_agent_view_reference": 0.0
+          }
+        },
+        "issues": [
+          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.37)"
+        ],
+        "supported_claims": [
+          "티씨케이의 Tech-to-Value Bridge Score는 22.0/100이며 판정은 TECH_FINANCE_GAP이다.",
+          "티씨케이는 원천 문서 기준 WLP/FOWLP·반도체 패키징·후공정 관련 기술 또는 제품 축을 보유한 기업으로 확인된다.",
+          "티씨케이의 기술성은 사업화 가능성을 보조하지만, 최종 가치평가 가산에는 고객 채택·양산·매출 전환·FCF 개선 근거와의 결합 검증이 필요하다."
+        ],
+        "unsupported_claims": [
+          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.37)"
+        ]
+      },
+      "valuation": {
+        "agent": "valuation",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.8609,
+        "actual_match_ratio": 0.8609,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.7325,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.7325,
+            "numeric_guardrail": {
+              "score": 0.65,
+              "checked_numbers": 10,
+              "matched_numbers": 10,
+              "scale_mismatch_examples": [
+                "claim 338,500원 ↔ source 34,506원"
+              ],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 0.56,
+              "issues": [
+                "same-metric scale inconsistency suspected for wacc: ratio≈300188676151579.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+                "same-metric scale inconsistency suspected for fcf: ratio≈13444202063095.3 (metrics.dcf.assumed_fcf_margin=0.1793124151906839; metrics.dcf.pv_fcf=189924594264.56488; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.122336324553164)"
+              ],
+              "warnings": [],
+              "checked_company_fields": [
+                "티씨케이",
+                "tck",
+                "tck",
+                "티씨케이",
+                "nepes",
+                "네패스",
+                "hanmi",
+                "한미반도체"
+              ],
+              "checked_decision_fields_count": 5,
+              "checked_metric_buckets": [
+                "debt_ratio",
+                "fcf",
+                "mdd",
+                "roe",
+                "upside",
+                "wacc"
+              ]
+            },
+            "issues": [
+              "same-metric scale inconsistency suspected for wacc: ratio≈300188676151579.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+              "same-metric scale inconsistency suspected for fcf: ratio≈13444202063095.3 (metrics.dcf.assumed_fcf_margin=0.1793124151906839; metrics.dcf.pv_fcf=189924594264.56488; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.122336324553164)"
+            ],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 1.0,
+            "framework_sources": [
+              "DCF/WACC/Peer Comps/Sensitivity model consistency",
+              "IB practice: IPO/ECM/DCM/PF/PEF scenario and dilution/overhang checks"
+            ],
+            "coverage": {
+              "dcf": true,
+              "wacc": true,
+              "peer": true,
+              "sensitivity": true
+            },
+            "issues": []
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 1.0,
+            "decision": {
+              "agent": "valuation",
+              "agent_ko": "가치평가",
+              "signal": -0.2542,
+              "recommendation": "매도",
+              "basis": [
+                "DCF 괴리율 -89.81%",
+                "Valuation scorecard 47.34/100",
+                "P/S 1.41배",
+                "peer median P/S 4.12배",
+                "peer P/S gap -65.78%",
+                "reference universe score 49.56/100",
+                "WACC 14.17%",
+                "validation_status=PASS",
+                "기존 Valuation Agent 내부 판단 참고=매도"
+              ],
+              "components": {
+                "dcf_upside": -1.0,
+                "scorecard": -0.3617142857142856,
+                "peer_psr": 1.0,
+                "reference_universe": -0.15531135531135556,
+                "original_agent_view_reference": -0.45,
+                "validation_penalty": 0.0,
+                "credit_risk_overlay": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "valuation",
+          "agent_ko": "가치평가",
+          "signal": -0.2542,
+          "recommendation": "매도",
+          "basis": [
+            "DCF 괴리율 -89.81%",
+            "Valuation scorecard 47.34/100",
+            "P/S 1.41배",
+            "peer median P/S 4.12배",
+            "peer P/S gap -65.78%",
+            "reference universe score 49.56/100",
+            "WACC 14.17%",
+            "validation_status=PASS",
+            "기존 Valuation Agent 내부 판단 참고=매도"
+          ],
+          "components": {
+            "dcf_upside": -1.0,
+            "scorecard": -0.3617142857142856,
+            "peer_psr": 1.0,
+            "reference_universe": -0.15531135531135556,
+            "original_agent_view_reference": -0.45,
+            "validation_penalty": 0.0,
+            "credit_risk_overlay": 0.0
+          }
+        },
+        "issues": [
+          "same-metric scale inconsistency suspected for wacc: ratio≈300188676151579.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+          "same-metric scale inconsistency suspected for fcf: ratio≈13444202063095.3 (metrics.dcf.assumed_fcf_margin=0.1793124151906839; metrics.dcf.pv_fcf=189924594264.56488; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.122336324553164)"
+        ],
+        "supported_claims": [
+          "티씨케이 Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 14.17%, DCF 내재주가 34,506원, 현재가 대비 괴리율 -89.81%를 산출했습니다. 검증 상태는 PASS이며 workbook과 dashboard payload가 생성되었습니다.",
+          "티씨케이의 Valuation Agent DCF 내재주가는 34,506원이고 현재가 338,500원 대비 괴리율은 -89.81%입니다.",
+          "티씨케이의 valuation 전용 주가 데이터는 1219행이며 시가총액은 3,784,232,316,000원, 20일 평균 거래대금은 24,046,688,700원입니다.",
+          "티씨케이 Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 PASS입니다."
+        ],
+        "unsupported_claims": [
+          "same-metric scale inconsistency suspected for wacc: ratio≈300188676151579.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+          "same-metric scale inconsistency suspected for fcf: ratio≈13444202063095.3 (metrics.dcf.assumed_fcf_margin=0.1793124151906839; metrics.dcf.pv_fcf=189924594264.56488; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.122336324553164)"
+        ]
+      },
+      "issue": {
+        "agent": "issue",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.8806,
+        "actual_match_ratio": 0.8806,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.75
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.8425,
+            "numeric_guardrail": {
+              "score": 0.65,
+              "checked_numbers": 6,
+              "matched_numbers": 6,
+              "scale_mismatch_examples": [
+                "claim 10 ↔ source 001",
+                "claim 10 ↔ source 001"
+              ],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "티씨케이",
+                "티씨케이",
+                "tck"
+              ],
+              "checked_decision_fields_count": 2,
+              "checked_metric_buckets": []
+            },
+            "issues": [],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 1.0,
+            "framework_sources": [
+              "company-relevant event classification: positive/neutral/negative, source URL, impact path, watch point",
+              "noise filtering: unrelated hobbies/celebrity/general sector chatter cannot be investment evidence"
+            ],
+            "coverage": {
+              "source": true,
+              "impact": true,
+              "watch": true
+            },
+            "issues": []
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 0.75,
+            "decision": {
+              "agent": "issue",
+              "agent_ko": "이슈",
+              "signal": 0.3793,
+              "recommendation": "매수",
+              "basis": [
+                "긍정 키워드 40회",
+                "부정/리스크 키워드 18회"
+              ],
+              "components": {
+                "positive_terms": 40,
+                "negative_terms": 18
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "issue",
+          "agent_ko": "이슈",
+          "signal": 0.3793,
+          "recommendation": "매수",
+          "basis": [
+            "긍정 키워드 40회",
+            "부정/리스크 키워드 18회"
+          ],
+          "components": {
+            "positive_terms": 40,
+            "negative_terms": 18
+          }
+        },
+        "issues": [],
+        "supported_claims": [
+          "티씨케이에 대해 검증 가능한 핵심 근거는 다음과 같습니다. news_count 값은 10count입니다. rss_count 값은 16count입니다. related_keyword_count 값은 0count입니다.",
+          "news_count 값은 10count입니다.",
+          "rss_count 값은 16count입니다.",
+          "related_keyword_count 값은 0count입니다."
+        ],
+        "unsupported_claims": []
+      },
+      "macro": {
+        "agent": "macro",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.845,
+        "actual_match_ratio": 0.845,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.6667,
+          "stage3_decision_readiness": 0.7
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 1.0,
+            "numeric_guardrail": {
+              "score": 1.0,
+              "checked_numbers": 0,
+              "matched_numbers": 0,
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "티씨케이",
+                "티씨케이"
+              ],
+              "checked_decision_fields_count": 6,
+              "checked_metric_buckets": []
+            },
+            "issues": [],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 0.6667,
+            "framework_sources": [
+              "semiconductor macro transmission: FX, rates, demand cycle, materials, supply-chain constraints",
+              "macro is supporting context, not direct company earnings evidence"
+            ],
+            "coverage": {
+              "rates_fx": true,
+              "cycle": true,
+              "supply_chain": false
+            },
+            "issues": [
+              "framework criterion not visible: supply_chain"
+            ]
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 0.7,
+            "decision": {
+              "agent": "macro",
+              "agent_ko": "거시",
+              "signal": 0.0,
+              "recommendation": "보유",
+              "basis": [
+                "macro_score -2.00/100",
+                "macro_signal=HOLD"
+              ],
+              "components": {
+                "macro_signal": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "macro",
+          "agent_ko": "거시",
+          "signal": 0.0,
+          "recommendation": "보유",
+          "basis": [
+            "macro_score -2.00/100",
+            "macro_signal=HOLD"
+          ],
+          "components": {
+            "macro_signal": 0.0
+          }
+        },
+        "issues": [
+          "framework criterion not visible: supply_chain"
+        ],
+        "supported_claims": [
+          "검증 가능한 핵심 근거가 부족하여 보수적 판단이 필요합니다.",
+          "검증 가능한 핵심 주장이 부족합니다."
+        ],
+        "unsupported_claims": [
+          "framework criterion not visible: supply_chain"
+        ]
+      }
+    },
+    "quantitative_decision": {
+      "method": "auditor_stage3_balanced_deeptech_investor_weighted_signal_v3",
+      "weight_policy": "finance 0.25, valuation 0.20, tech 0.20, market 0.15, issue 0.10, macro 0.10",
+      "weight_rationale": {
+        "finance": "현금창출력·부채·유동성·자금조달 질은 딥테크 기업의 생존성과 scale-up 가능성을 결정하는 핵심축",
+        "valuation": "DCF·동종기업 비교·안전마진은 가격 규율을 제공하되, 단독 anchor로 고정하지 않음",
+        "tech": "특허/IP·기술차별성·사업화 연결은 딥테크의 성장 옵션을 설명하는 핵심축",
+        "market": "주가 모멘텀·유동성·변동성은 투자자 체감 리스크와 가격 확인 신호",
+        "issue": "뉴스·공시·섹터 촉매는 단기 기대와 리스크를 조정하는 보조축",
+        "macro": "금리·환율·신용환경은 성장주 할인율과 위험선호를 조정하는 보조축"
+      },
+      "weights": {
+        "finance": 0.25,
+        "market": 0.15,
+        "tech": 0.2,
+        "valuation": 0.2,
+        "issue": 0.1,
+        "macro": 0.1
+      },
+      "agent_decisions": {
+        "finance": {
+          "agent": "finance",
+          "agent_ko": "재무",
+          "signal": 0.583,
+          "recommendation": "매수",
+          "basis": [
+            "매출성장률 9.29%",
+            "영업이익률 27.84%",
+            "ROE 13.46%",
+            "FCF 0",
+            "부채비율 9.30%",
+            "MDD -19.04%"
+          ],
+          "components": {
+            "sales_growth": 0.6809469768364029,
+            "operating_margin": 1.0,
+            "roe": 1.0,
+            "fcf": 0.0,
+            "debt_ratio": 1.0,
+            "current_ratio": 0.0,
+            "mdd": 0.27680000000000016,
+            "warning_stock": 0.0
+          },
+          "weight": 0.25,
+          "weighted_contribution": 0.1457
+        },
+        "market": {
+          "agent": "market",
+          "agent_ko": "시장",
+          "signal": 0.18,
+          "recommendation": "보유",
+          "basis": [
+            "market_score 73.00/100"
+          ],
+          "components": {
+            "market_score": 0.5142857142857142,
+            "annual_return": 0.0,
+            "mdd": 0.0,
+            "liquidity": 0.0,
+            "volatility": 0.0
+          },
+          "weight": 0.15,
+          "weighted_contribution": 0.027
+        },
+        "tech": {
+          "agent": "tech",
+          "agent_ko": "기술",
+          "signal": -0.4993,
+          "recommendation": "매도",
+          "basis": [
+            "Tech 최종/Bridge 점수 22.00/100",
+            "peer percentile 50.00",
+            "IP Evidence Composite 20.00/100",
+            "특허 레코드 0건",
+            "기존 Tech Agent 내부 판단 참고=보유"
+          ],
+          "components": {
+            "final_score": -1.0,
+            "peer_percentile": -0.14285714285714285,
+            "ip_composite": -0.8571428571428571,
+            "ip_quality": 0.0,
+            "commercialization": 0.35,
+            "original_agent_view_reference": 0.0
+          },
+          "weight": 0.2,
+          "weighted_contribution": -0.0999
+        },
+        "valuation": {
+          "agent": "valuation",
+          "agent_ko": "가치평가",
+          "signal": -0.2542,
+          "recommendation": "매도",
+          "basis": [
+            "DCF 괴리율 -89.81%",
+            "Valuation scorecard 47.34/100",
+            "P/S 1.41배",
+            "peer median P/S 4.12배",
+            "peer P/S gap -65.78%",
+            "reference universe score 49.56/100",
+            "WACC 14.17%",
+            "validation_status=PASS",
+            "기존 Valuation Agent 내부 판단 참고=매도"
+          ],
+          "components": {
+            "dcf_upside": -1.0,
+            "scorecard": -0.3617142857142856,
+            "peer_psr": 1.0,
+            "reference_universe": -0.15531135531135556,
+            "original_agent_view_reference": -0.45,
+            "validation_penalty": 0.0,
+            "credit_risk_overlay": 0.0
+          },
+          "weight": 0.2,
+          "weighted_contribution": -0.0508
+        },
+        "issue": {
+          "agent": "issue",
+          "agent_ko": "이슈",
+          "signal": 0.3793,
+          "recommendation": "매수",
+          "basis": [
+            "긍정 키워드 40회",
+            "부정/리스크 키워드 18회"
+          ],
+          "components": {
+            "positive_terms": 40,
+            "negative_terms": 18
+          },
+          "weight": 0.1,
+          "weighted_contribution": 0.0379
+        },
+        "macro": {
+          "agent": "macro",
+          "agent_ko": "거시",
+          "signal": 0.0,
+          "recommendation": "보유",
+          "basis": [
+            "macro_score -2.00/100",
+            "macro_signal=HOLD"
+          ],
+          "components": {
+            "macro_signal": 0.0
+          },
+          "weight": 0.1,
+          "weighted_contribution": 0.0
+        }
+      },
+      "weighted_signal": 0.06,
+      "base_recommendation": "보유",
+      "final_recommendation": "보유",
+      "adjustment_reasons": [],
+      "thresholds": {
+        "buy": ">= +0.25 and at least two positive core pillars among finance/valuation/tech",
+        "hold": "between sell and buy, or positive score with insufficient core confirmation",
+        "sell": "<= -0.25, or finance+valuation/core-pillar deterioration rule"
+      },
+      "core_pillar_summary": {
+        "finance_signal": 0.583,
+        "valuation_signal": -0.2542,
+        "tech_signal": -0.4993,
+        "core_positive_count": 1,
+        "core_negative_count": 2
+      }
+    },
+    "compact_packets": [
+      {
+        "agent": "finance",
+        "company_name": "티씨케이",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "티씨케이는 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 21.65% 성장하며 회복세를 보였다. 2025년에도 9.29%의 매출 성장이 예상된다. 영업이익률과 순이익률은 견조한 수준을 유지하고 있으며, ROE 또한 13%대를 기록하며 안정적인 수익성을 보여주고 있다. 다만, 2026년 주가 데이터에서 높은 변동성과 상당한 드로다운이 관찰되어 투자 시 주의가 필요하다.",
+        "key_thesis": [
+          "2024년 매출 성장률이 21.65%로 전환되며 이전의 역성장에서 벗어나는 긍정적인 흐름을 보였다.",
+          "2023년 29.43%였던 영업이익률이 2024년 29.29%, 2025년 27.84%로 소폭 하락했으나 여전히 높은 수준을 유지하고 있다.",
+          "ROE는 2023년 13.36%에서 2024년 13.95%로 소폭 상승했으며, 2025년에도 13.46%로 안정적인 수준을 유지하고 있다.",
+          "부채비율은 2023년 8.12%에서 2024년 9.16%, 2025년 9.30%로 소폭 상승했으나 여전히 낮은 수준으로 재무 건전성이 양호하다."
+        ],
+        "key_risks": [
+          "2023년 매출 성장률이 -29.07%로 큰 폭의 감소를 기록했던 점은 향후 매출 변동성에 대한 우려를 남긴다.",
+          "2025년 순이익률이 23.20%로 하락하며 2023년 27.02%, 2024년 26.11% 대비 수익성 지표가 둔화되는 모습을 보였다.",
+          "2026년 4월 16일 주가 데이터에서 11.97%의 높은 일일 수익률과 함께 312,000원의 고점을 기록했으나, 이후 2026년 4월 20일 -8.35%의 하락을 기록하는 등 높은 변동성을 보였다.",
+          "2026년 5월 13일 기준, 누적최고가 대비 드로다운은 0.0%이나, 2026년 4월 20일에는 -8.35%의 드로다운이 발생한 바 있어 향후 추가적인 하락 가능성을 배제할 수 없다."
+        ],
+        "audit_trace": {
+          "original_claim_count": 9,
+          "original_evidence_count": 30,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "opinion",
+            "raw_payload",
+            "source_contexts"
+          ],
+          "compact_source": "generic_packet_fields",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.8631,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 0.8333,
+          "stage3_decision_readiness": 1.0
+        },
+        "auditor_issues": [
+          "possible unit/scale mismatch: 105.45%",
+          "possible unit/scale mismatch: 312,000원",
+          "possible unit/scale mismatch: -8.35%",
+          "possible unit/scale mismatch: -8.35%",
+          "framework criterion not visible: capital_dilution"
+        ],
+        "auditor_recommendation": "매수",
+        "auditor_signal": 0.583,
+        "auditor_decision_basis": [
+          "매출성장률 9.29%",
+          "영업이익률 27.84%",
+          "ROE 13.46%",
+          "FCF 0",
+          "부채비율 9.30%",
+          "MDD -19.04%"
+        ],
+        "auditor_signal_components": {
+          "sales_growth": 0.6809469768364029,
+          "operating_margin": 1.0,
+          "roe": 1.0,
+          "fcf": 0.0,
+          "debt_ratio": 1.0,
+          "current_ratio": 0.0,
+          "mdd": 0.27680000000000016,
+          "warning_stock": 0.0
+        }
+      },
+      {
+        "agent": "market",
+        "company_name": "티씨케이",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "티씨케이는 AI·HBM 등 성장하는 반도체 세그먼트에서 핵심 부품 국산화를 통해 경쟁력을 확보하고 있으며, 정부 정책 지원 수혜가 기대됩니다. 다만, 거시 경제 둔화 가능성과 업황 변동성은 잠재적 리스크 요인으로 작용할 수 있어 보유 의견을 제시합니다.",
+        "key_thesis": [
+          "AI·HBM 시장 성장",
+          "정부 정책 지원 및 핵심 부품 국산화",
+          "티씨케이가 속한 반도체 산업은 AI·HBM 부문에서 성장기 초입에 있으나, 메모리 및 레거시 반도체는 성숙기 또는 쇠퇴기에 있어 세그먼트별 차별화가 필요합니다.",
+          "티씨케이는 반도체 및 LED 장비의 핵심 부품을 국산화하는 전공정 소재 분야에 위치하며, 기술 진입 장벽이 높은 편입니다."
+        ],
+        "key_risks": [
+          "반도체 업황 변동성 및 노사 갈등",
+          "경쟁 심화",
+          "최근 주가는 348,500원으로 상승세를 보이고 있으나, 거시 경제 지표의 불확실성과 산업 내 변동성을 고려할 때 추가 상승 여력은 제한적일 수 있습니다.",
+          "고순도 흑연제품 및 SiC 소재 분야에서 경쟁이 치열하며, 티씨케이는 핵심 부품 국산화를 통해 차별화를 시도하고 있습니다."
+        ],
+        "metrics": {
+          "market_total_score": 73,
+          "current_price_krw": 348500,
+          "change_krw": 13500,
+          "change_rate_pct": 4.03,
+          "scoring": {
+            "거시환경": {
+              "score": 12,
+              "max": 20,
+              "reason": "OECD 경기선행지수 하회는 부정적이나, AI 반도체 등 특정 세그먼트의 성장 모멘텀은 긍정적입니다."
+            },
+            "산업매력도": {
+              "score": 14,
+              "max": 20,
+              "reason": "AI·HBM 등 성장 세그먼트의 높은 성장 잠재력은 매력적이나, 산업 전반의 불확실성으로 인해 중간 평가합니다."
+            },
+            "경쟁위치": {
+              "score": 16,
+              "max": 20,
+              "reason": "높은 기술 진입 장벽과 핵심 부품 국산화는 강점이나, 경쟁 강도 및 글로벌 점유율 정보 부족으로 인해 중간 평가합니다."
+            },
+            "정책수혜": {
+              "score": 18,
+              "max": 20,
+              "reason": "정부의 R&D 지원 확대, 세액공제 등 정책적 수혜와 핵심 부품 국산화 공시가 뚜렷합니다."
+            },
+            "시장모멘텀": {
+              "score": 13,
+              "max": 20,
+              "reason": "최근 주가 상승세는 긍정적이나, 거시 경제 불확실성과 산업 변동성을 고려하여 추가 상승 여력은 제한적입니다."
+            }
+          },
+          "qualitative_rubric": {
+            "macro_cycle": {
+              "assessment": "중",
+              "reason": "OECD 경기선행지수가 기준선 하회하며 경기 둔화 가능성을 시사하나, AI 반도체 등 특정 세그먼트의 성장 모멘텀은 존재합니다."
+            },
+            "industry_attractiveness": {
+              "assessment": "중",
+              "reason": "AI·HBM 등 성장 세그먼트는 매력적이나, 레거시 반도체는 쇠퇴기에 있어 산업 전반의 매력도는 세그먼트별로 상이합니다."
+            },
+            "value_chain_position": {
+              "assessment": "상",
+              "reason": "반도체 핵심 부품 국산화에 기여하며, 높은 기술 진입 장벽을 가진 전공정 소재 분야에 위치합니다."
+            },
+            "competitive_position": {
+              "assessment": "중",
+              "reason": "경쟁 강도가 높으나, 핵심 부품 국산화를 통한 차별화 노력이 긍정적입니다. 다만, 글로벌 경쟁사 대비 구체적인 점유율 정보는 부족합니다."
+            },
+            "market_momentum": {
+              "assessment": "중",
+              "reason": "최근 주가 상승세를 보이나, 거시 경제 불확실성과 산업 내 변동성을 고려할 때 추세 지속 여부는 불확실합니다."
+            },
+            "policy_disclosure_signal": {
+              "assessment": "상",
+              "reason": "정부의 R&D 지원 확대, 세액공제 등 정책적 지원과 핵심 부품 국산화 공시가 긍정적 신호로 작용합니다."
+            },
+            "downside_risk": {
+              "assessment": "중",
+              "reason": "반도체 업황 변동성, 노사 갈등 이슈, 경쟁 심화 가능성이 잠재적 하방 리스크로 작용할 수 있습니다."
+            }
+          }
+        },
+        "audit_trace": {
+          "original_claim_count": 9,
+          "original_evidence_count": 42,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "grounding_check",
+            "opinion",
+            "post_atomic_grounding_check",
+            "pre_sanitize_grounding_check",
+            "raw_payload"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "정책적 지원과 핵심 부품 국산화 공시는 긍정적이나, 경기 둔화 가능성은 투자 심리를 위축시킬 수 있어 보수적인 접근이 필요합니다."
+        ],
+        "output_files": {
+          "market_json": "data/반도체/티씨케이/market/tck_market.json",
+          "market_agent_packet_json": "data/반도체/티씨케이/market/tck_market_agent_packet.json"
+        },
+        "auditor_status": "FAIL",
+        "auditor_actual_match": 0.68,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.25,
+          "stage3_decision_readiness": 0.7
+        },
+        "auditor_issues": [
+          "framework criterion not visible: return",
+          "framework criterion not visible: drawdown",
+          "framework criterion not visible: liquidity"
+        ],
+        "auditor_recommendation": "보유",
+        "auditor_signal": 0.18,
+        "auditor_decision_basis": [
+          "market_score 73.00/100"
+        ],
+        "auditor_signal_components": {
+          "market_score": 0.5142857142857142,
+          "annual_return": 0.0,
+          "mdd": 0.0,
+          "liquidity": 0.0,
+          "volatility": 0.0
+        }
+      },
+      {
+        "agent": "tech",
+        "company_name": "티씨케이",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "기존 Tech Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 22.00/100 수준이며 판정은 TECH_EVIDENCE_WEAK입니다. peer 기준으로는 동종 기술군 내 상대 위치 확인이며, base 22.00점에서 peer 보정 후 22.00점으로 조정되었습니다. IP Evidence Composite는 20.00/100(IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
+        "key_thesis": [
+          "Peer 대비 Tech-to-Value: 동종 기술군 기준 상대 위치 확인, peer percentile 확인 제한%, 보정 확인 제한점.",
+          "Bridge 점수 흐름: base 22.00/100 → peer-adjusted 22.00/100 → IP 반영 후 22.00/100.",
+          "개인투자자용 최종 Tech 점수: 55.37/100, grade=COMMERCIALIZATION_WATCH.",
+          "IP 품질: IP Evidence Composite 20.00/100, signal=IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW."
+        ],
+        "key_risks": [
+          "기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 이어지는 연결고리를 계속 추적해야 하는 상태",
+          "기술 점수는 peer 대비 우호적이어도 최종 가치평가 가산에는 고객 채택, 양산, 매출 전환, FCF 개선의 직접 근거가 필요합니다."
+        ],
+        "metrics": {
+          "original_agent_view_reference": "보유",
+          "final_tech_investor_score": 55.37,
+          "base_bridge_score": 22.0,
+          "peer_adjusted_bridge_score": 22.0,
+          "final_bridge_score_after_ip_evidence": 22.0,
+          "ip_evidence_composite_score": 20.0,
+          "ip_evidence_bridge_signal": "IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW",
+          "patent_count": 0
+        },
+        "audit_trace": {
+          "original_claim_count": 3,
+          "original_evidence_count": 11,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "opinion",
+            "source_contexts"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "고객 채택·양산·매출 전환·FCF 개선 직접 근거",
+          "IP Evidence 중 청구항·인용·패밀리 수집 상태",
+          "동종 peer 대비 기술 점수와 재무성과의 괴리 여부"
+        ],
+        "output_files": {
+          "report_md": "data/반도체/티씨케이/tech/tck_tech_high_quality_report.md",
+          "packet_json": "data/반도체/티씨케이/tech/tck_tech_agent_packet.json",
+          "chair_packet_json": "data/반도체/티씨케이/tech/tech.json",
+          "tech_to_value_json": "data/반도체/티씨케이/tech/tck_tech_to_value_inputs.json",
+          "formula_catalog_json": "data/반도체/티씨케이/tech/tck_tech_formula_rules.json",
+          "formula_catalog_md": "data/반도체/티씨케이/tech/tck_tech_formula_rules.md",
+          "evidence_harvest_json": "data/반도체/티씨케이/tech/tck_tech_evidence_harvest.json",
+          "evidence_harvest_md": "data/반도체/티씨케이/tech/tck_tech_evidence_harvest.md",
+          "patent_json": "data/반도체/티씨케이/tech/tck_tech_patent_evidence.json",
+          "patent_md": "data/반도체/티씨케이/tech/tck_tech_patent_evidence.md",
+          "patent_csv": "data/반도체/티씨케이/tech/tck_tech_patent_normalized.csv",
+          "chair_summary_json": "data/반도체/티씨케이/tech/tech_chair_summary.json",
+          "chair_summary_md": "data/반도체/티씨케이/tech/tck_tech_chair_summary.md",
+          "tech_deep_dive_md": "data/반도체/티씨케이/tech/tck_tech_deep_dive.md",
+          "tech_investor_scorecard_json": "data/반도체/티씨케이/tech/tech_investor_scorecard.json",
+          "tech_investor_scorecard_md": "data/반도체/티씨케이/tech/tck_tech_investor_scorecard.md",
+          "tech_full_appendix_md": "data/반도체/티씨케이/tech/tck_tech_full_appendix.md",
+          "tech_full_appendix_json": null,
+          "tech_chair_summary_json": "data/반도체/티씨케이/tech/tech_chair_summary.json",
+          "tech_chair_summary_md": "data/반도체/티씨케이/tech/tck_tech_chair_summary.md",
+          "tech_json": "data/반도체/티씨케이/tech/tck_tech.json",
+          "tech_agent_packet_json": "data/반도체/티씨케이/tech/tck_tech_agent_packet.json"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.9402,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.885,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "auditor_issues": [
+          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.37)"
+        ],
+        "auditor_recommendation": "매도",
+        "auditor_signal": -0.4993,
+        "auditor_decision_basis": [
+          "Tech 최종/Bridge 점수 22.00/100",
+          "peer percentile 50.00",
+          "IP Evidence Composite 20.00/100",
+          "특허 레코드 0건",
+          "기존 Tech Agent 내부 판단 참고=보유"
+        ],
+        "auditor_signal_components": {
+          "final_score": -1.0,
+          "peer_percentile": -0.14285714285714285,
+          "ip_composite": -0.8571428571428571,
+          "ip_quality": 0.0,
+          "commercialization": 0.35,
+          "original_agent_view_reference": 0.0
+        }
+      },
+      {
+        "agent": "valuation",
+        "company_name": "티씨케이",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 34,506원이고 현재가 338,500원 대비 괴리율은 -89.81%입니다. peer 대비 P/S는 1.41배로 비교기업 중앙값 4.12배 대비 -65.78% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 49.56/100, label=FAIR입니다.",
+        "key_thesis": [
+          "DCF: 내재주가 34,506원, 현재가 338,500원, 괴리율 -89.81%.",
+          "Peer P/S: 대상 1.41배 vs 비교기업 중앙값 4.12배, gap -65.78%.",
+          "Reference Universe: 208개 반도체 universe, 소재 peer group 26개, valuation proxy 49.56/100(FAIR).",
+          "Valuation scorecard: 47.34/100, label=VALUATION_NEUTRAL, validation=PASS.",
+          "할인율/가치: WACC 14.17%, DCF 기업가치 4,261.1억원, 지분가치 3,857.5억원."
+        ],
+        "key_risks": [
+          "WACC가 14.17%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+          "가격 리스크: MDD -67.09%로 변동성/낙폭 리스크 확인이 필요합니다.",
+          "변동성: 연환산 변동성 50.28% 수준입니다."
+        ],
+        "metrics": {
+          "original_agent_view_reference": "매도",
+          "implied_price_krw": 34505.66779324018,
+          "current_price_krw": 338500.0,
+          "upside_downside_pct": -0.8980630198131753,
+          "wacc": 0.1417242546411517,
+          "enterprise_value": 426109664225.43396,
+          "equity_value": 385753214618.43396,
+          "target_psr": 1.4084776540604855,
+          "peer_median_psr": 4.116206305658816,
+          "psr_gap": -0.6578214138285149,
+          "valuation_scorecard_score": 47.34,
+          "valuation_scorecard_label": "VALUATION_NEUTRAL",
+          "reference_universe_rows": 208,
+          "target_peer_group": "소재",
+          "target_peer_group_size": 26,
+          "valuation_proxy_score": 49.564102564102555,
+          "valuation_proxy_label": "FAIR",
+          "credit_proxy_label": "LOW_RISK",
+          "validation_status": "PASS"
+        },
+        "audit_trace": {
+          "original_claim_count": 3,
+          "original_evidence_count": 11,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "opinion",
+            "source_contexts"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "DCF 괴리율이 안전마진으로 충분한지",
+          "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
+          "Reference universe의 valuation proxy와 credit proxy 괴리"
+        ],
+        "output_files": {
+          "workbook_xlsx": "data/반도체/티씨케이/valuation/tck_valuation_workbook.xlsx",
+          "metrics_json": "data/반도체/티씨케이/valuation/tck_valuation_metrics.json",
+          "dashboard_payload_json": "data/반도체/티씨케이/valuation/tck_dashboard_payload.json",
+          "validation_json": "data/반도체/티씨케이/valuation/tck_valuation_validation.json",
+          "report_md": "data/반도체/티씨케이/valuation/tck_valuation_report.md",
+          "source_map_json": "data/반도체/티씨케이/valuation/tck_source_map.json"
+        },
+        "validation": {
+          "status": "PASS",
+          "issues": [
+            {
+              "severity": "INFO",
+              "code": "NO_MAJOR_WARNINGS",
+              "message": "주요 validation warning 없음"
+            }
+          ],
+          "audit_trail": [
+            {
+              "step": "normalized_financials",
+              "status": "OK",
+              "rows": 5
+            },
+            {
+              "step": "price_history",
+              "status": "OK",
+              "rows": 1219
+            },
+            {
+              "step": "share_count",
+              "status": "OK",
+              "shares_outstanding": 11179416.0
+            },
+            {
+              "step": "reference_universe",
+              "status": "OK",
+              "rows": 208
+            },
+            {
+              "step": "market_cap",
+              "status": "OK",
+              "market_cap": 3784232316000.0
+            },
+            {
+              "step": "liquidity_proxy",
+              "status": "OK",
+              "avg_trading_value_20d": 24046688700.0
+            },
+            {
+              "step": "workbook_created",
+              "status": "OK",
+              "path": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\valuation\\tck_valuation_workbook.xlsx"
+            }
+          ],
+          "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.8609,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.7325,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "auditor_issues": [
+          "same-metric scale inconsistency suspected for wacc: ratio≈300188676151579.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+          "same-metric scale inconsistency suspected for fcf: ratio≈13444202063095.3 (metrics.dcf.assumed_fcf_margin=0.1793124151906839; metrics.dcf.pv_fcf=189924594264.56488; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.122336324553164)"
+        ],
+        "auditor_recommendation": "매도",
+        "auditor_signal": -0.2542,
+        "auditor_decision_basis": [
+          "DCF 괴리율 -89.81%",
+          "Valuation scorecard 47.34/100",
+          "P/S 1.41배",
+          "peer median P/S 4.12배",
+          "peer P/S gap -65.78%",
+          "reference universe score 49.56/100",
+          "WACC 14.17%",
+          "validation_status=PASS",
+          "기존 Valuation Agent 내부 판단 참고=매도"
+        ],
+        "auditor_signal_components": {
+          "dcf_upside": -1.0,
+          "scorecard": -0.3617142857142856,
+          "peer_psr": 1.0,
+          "reference_universe": -0.15531135531135556,
+          "original_agent_view_reference": -0.45,
+          "validation_penalty": 0.0,
+          "credit_risk_overlay": 0.0
+        }
+      },
+      {
+        "agent": "issue",
+        "company_name": "티씨케이",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** 티씨케이(TCK)는 반도체 제조 공정에 사용되는 소모성 부품(실리콘 카바이드(SiC) 포커스링 등)을 공급하는 기업이다. 최근 증권사들의 실적 전망치 상향 조정과 목표 주가 상향이 다수 관찰되며, 반도체 업황 개선 및 SiC 소재로의 대체 수요 증가에 대한 기대감이 반영되고 있다. 특히 중국 YMTC 증설 및 삼성전자 NAND 가동률 상승이 실적 개선 요인으로 언급된다. 다만, 과거 일본 소재 수출 규제 이슈로 인한 주가 급락 이력이 있으며, 상호 관세 이슈가 재차 부각될 가능성도 언급되고 있다. 2. **기업에 미치는 영향** 긍정적으로는 반도체 업황 개선과 SiC 소재 채택 확대가 티씨케이의 실적 성장을 견인할 것으로 예상된다. 이는 주가 상승 모멘텀으로 작용할 수 있다. 부정적으로는 과거 경험상 지정학적 이슈(수출 규제, 관세)가 발생할 경우 주가 변동성이 커질 수 있으며, 이는 투자 심리에 부정적인 영향을 미칠 수 있다. 3. **긍정 시그널** * **실적 전망치 상향 및 목표 주가 인상:** 다수…",
+        "key_thesis": [
+          "news_count 값은 10count입니다.",
+          "rss_count 값은 16count입니다.",
+          "related_keyword_count 값은 0count입니다."
+        ],
+        "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
+        "metrics": {
+          "news_count": 10,
+          "rss_count": 16,
+          "related_keyword_count": 0,
+          "df_news_rows": 139
+        },
+        "audit_trace": {
+          "original_claim_count": 3,
+          "original_evidence_count": 28,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "grounding_check",
+            "opinion",
+            "post_atomic_grounding_check",
+            "pre_sanitize_grounding_check",
+            "raw_payload"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "output_files": {
+          "issue_json": "data/반도체/티씨케이/issue/tck_issue.json",
+          "issue_agent_packet_json": "data/반도체/티씨케이/issue/tck_issue_agent_packet.json",
+          "issue_report_md": "data/반도체/티씨케이/issue/tck_issue_report.md"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.8806,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.75
+        },
+        "auditor_recommendation": "매수",
+        "auditor_signal": 0.3793,
+        "auditor_decision_basis": [
+          "긍정 키워드 40회",
+          "부정/리스크 키워드 18회"
+        ],
+        "auditor_signal_components": {
+          "positive_terms": 40,
+          "negative_terms": 18
+        }
+      },
+      {
+        "agent": "macro",
+        "company_name": "티씨케이",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "현재 매크로 환경은 중립적인 수준으로 평가되며, 리스크 레벨은 'medium'으로 판단됩니다. 총점 -2점은 전반적으로 보수적인 접근이 필요한 상황을 시사합니다. 반도체 딥테크 섹터는 원달러 환율 변동성, 미중 규제 리스크, AI Capex 사이클, 고금리 환경, 원자재 가격 등 다양한 요인의 영향을 받을 수 있습니다.",
+        "key_thesis": [
+          "신용스프레드_bbb- 고수준에서 축소 → 신용 리스크 완화 신호",
+          "신용스프레드_aa- 축소 → 신용 리스크 완화",
+          "미국_국채_10년 하락 → 글로벌 유동성 부담 완화",
+          "미국_국채_13주 하락 → 글로벌 유동성 부담 완화"
+        ],
+        "key_risks": [
+          "원달러 환율 상승세 지속 (1495.1원)",
+          "부정적 뉴스 키워드 수 (6개)",
+          "규제 리스크 키워드 수 (3개)"
+        ],
+        "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
+        "metrics": {
+          "macro_score": -2,
+          "macro_signal": "HOLD",
+          "risk_level": "NEUTRAL",
+          "ecos_daily": {
+            "국고채_10년_level": 4.085,
+            "국고채_10년_diff": 0.041,
+            "국고채_10년_zone": "high",
+            "국고채_3년_level": 3.654,
+            "국고채_3년_diff": 0.019,
+            "국고채_3년_zone": "high",
+            "콜금리_level": 2.524,
+            "콜금리_diff": 0.0,
+            "콜금리_zone": "neutral",
+            "cd금리_91일_level": 2.81,
+            "cd금리_91일_diff": 0.0,
+            "cd금리_91일_zone": "neutral",
+            "원달러_level": 1495.1,
+            "원달러_diff": 10.8,
+            "원달러_zone": "high",
+            "신용스프레드_bbb-_level": 6.429,
+            "신용스프레드_bbb-_diff": -0.008,
+            "신용스프레드_bbb-_zone": "high",
+            "신용스프레드_aa-_level": 0.63,
+            "신용스프레드_aa-_diff": -0.008,
+            "신용스프레드_aa-_zone": "low"
+          },
+          "external_daily": {
+            "미국_국채_10년_level": 4.453,
+            "미국_국채_10년_diff": -0.028,
+            "미국_국채_10년_zone": "neutral",
+            "미국_국채_13주_level": 3.588,
+            "미국_국채_13주_diff": -0.012,
+            "미국_국채_13주_zone": "neutral",
+            "달러인덱스_dxy_level": 98.793,
+            "달러인덱스_dxy_diff": 0.313,
+            "달러인덱스_dxy_zone": "neutral",
+            "유가_wti_diff": -0.1,
+            "유가_brent_diff": -0.46,
+            "구리_diff": -0.021
+          },
+          "news_signal": {
+            "positive_keyword_count": 3,
+            "negative_keyword_count": 6
+          },
+          "regulation_signal": {
+            "regulation_risk_keyword_count": 3
+          }
+        },
+        "audit_trace": {
+          "original_claim_count": 1,
+          "original_evidence_count": 16,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "grounding_check",
+            "opinion",
+            "post_atomic_grounding_check",
+            "pre_sanitize_grounding_check",
+            "raw_payload"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "{\"indicator\": \"원달러 환율\", \"current\": \"1495.1원 수준으로 상승세를 보임\", \"threshold\": \"1500원 돌파 및 지속적인 상승은 수요 둔화 우려 증폭\", \"semiconductor_relevance\": \"수출 기업의 원화 이익 증대 효과 상쇄 및 가격 경쟁력 약화 가능성\"}",
+          "{\"indicator\": \"미국 국채 10년물 금리\", \"current\": \"4.453% 수준으로 소폭 하락\", \"threshold\": \"다시 상승하여 4.5% 이상으로 올라갈 경우 성장주 밸류에이션에 부담\", \"semiconductor_relevance\": \"고금리 환경 장기화 시 반도체 딥테크 기업의 투자 매력도 감소\"}",
+          "{\"indicator\": \"뉴스 심리 지표\", \"current\": \"부정 키워드 수가 긍정 키워드 수를 상회\", \"threshold\": \"부정적 뉴스 지속 시 투자 심리 위축 심화\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 심리 악화 및 주가 하락 압력으로 작용 가능성\"}"
+        ],
+        "output_files": {
+          "macro_signal_json": "data/반도체/티씨케이/macro/macro_signal_20260515.json",
+          "macro_signal_csv": "data/반도체/티씨케이/macro/macro_signal_20260515.csv",
+          "macro_report_md": "data/반도체/티씨케이/macro/macro_report_20260515.md",
+          "macro_json": "data/반도체/티씨케이/macro/tck_macro.json",
+          "macro_agent_packet_json": "data/반도체/티씨케이/macro/tck_macro_agent_packet.json"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.845,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.6667,
+          "stage3_decision_readiness": 0.7
+        },
+        "auditor_issues": [
+          "framework criterion not visible: supply_chain"
+        ],
+        "auditor_recommendation": "보유",
+        "auditor_signal": 0.0,
+        "auditor_decision_basis": [
+          "macro_score -2.00/100",
+          "macro_signal=HOLD"
+        ],
+        "auditor_signal_components": {
+          "macro_signal": 0.0
+        }
+      }
+    ],
+    "compact_packet_paths": {
+      "bundle_path": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\compact_agent_packets\\auditor_chair_packet.json",
+      "agent_packet_paths": {
+        "finance": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\compact_agent_packets\\finance_compact_packet.json",
+        "market": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\compact_agent_packets\\market_compact_packet.json",
+        "tech": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\compact_agent_packets\\tech_compact_packet.json",
+        "valuation": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\compact_agent_packets\\valuation_compact_packet.json",
+        "issue": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\compact_agent_packets\\issue_compact_packet.json",
+        "macro": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\compact_agent_packets\\macro_compact_packet.json"
+      }
+    },
+    "source_files": [
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\_company_common\\company.yaml",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\finance\\티씨케이_stock.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\finance\\티씨케이_재무.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\finance\\티씨케이_재무데이터.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\finance\\티씨케이_주식.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\quanified_metrix.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\quantified_metrics.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_bibliographic_normalized.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_patents_normalized.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_plus_request_targets.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_tech_ml_enriched.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_patent_normalized.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tech_excel_frame_items.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\macro\\macro_signal_20260515.csv",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\finance\\finance_standardize_manifest.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\finance\\티씨케이_finance.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\finance\\티씨케이_finance_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\market\\tck_market.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\market\\tck_market_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_bibliographic_normalized_summary.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_tech_ml_features.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_evidence_harvest.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_formula_rules.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_ip_evidence_composite.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_ip_legal_features.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\issue\\tck_issue.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\issue\\tck_issue_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\macro\\macro_signal_20260515.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\macro\\tck_macro.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\macro\\tck_macro_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_bibliographic_normalized_summary.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_kipris_tech_ml_features.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_chair_summary.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_deep_dive.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_evidence_harvest.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_excel_quantified_metrics.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_formula_rules.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech\\tck_tech_full_appendix.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\issue\\tck_issue_report.md",
+      "C:\\Agent_6.8\\data\\반도체\\티씨케이\\macro\\macro_report_20260515.md"
+    ],
+    "web_items": [],
+    "web_check_enabled": false,
+    "has_source_context": true
+  },
+  "repair_request_paths": {
+    "market": "C:\\Agent_6.8\\data\\반도체\\티씨케이\\auditor\\first_auditor\\agent_repair_inbox\\market_repair_request.json"
+  }
+}

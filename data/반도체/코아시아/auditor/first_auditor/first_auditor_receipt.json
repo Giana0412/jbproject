@@ -1,0 +1,1656 @@
+{
+  "packet_version": "first_auditor_fixed_3stage_local_v2",
+  "created_at": "2026-05-15T04:19:25.608998+00:00",
+  "company_dir": "coasia",
+  "company": "코아시아",
+  "stage_count": 3,
+  "retry_rounds_enabled": false,
+  "legacy_max_rounds_arg": 1,
+  "pass_threshold": 0.8,
+  "web_check_enabled": false,
+  "auditor_llm_judge_enabled": false,
+  "three_stage_policy": {
+    "stage1": "numeric scale/unit, hallucination, company/source-scope, and internal consistency guardrail",
+    "stage2": "deep-tech/IB/literature framework coverage validation",
+    "stage3": "quantitative recommendation readiness and Chair handoff decision"
+  },
+  "result": {
+    "stage_count": 3,
+    "passed": false,
+    "pass_threshold": 0.8,
+    "min_actual_match_ratio": 0.7081,
+    "avg_actual_match_ratio": 0.8633,
+    "failed_agents": [
+      "market"
+    ],
+    "agent_results": {
+      "finance": {
+        "agent": "finance",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.8631,
+        "actual_match_ratio": 0.8631,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 0.8333,
+          "stage3_decision_readiness": 1.0
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.8425,
+            "numeric_guardrail": {
+              "score": 0.65,
+              "checked_numbers": 55,
+              "matched_numbers": 50,
+              "scale_mismatch_examples": [
+                "claim 2년 ↔ source 2025",
+                "claim 2년 ↔ source 2025",
+                "claim -47.75% ↔ source 4.840287377645325",
+                "claim -47.75% ↔ source 4.84%",
+                "claim -47.75% ↔ source 4.840287377645325"
+              ],
+              "issues": [
+                "possible unit/scale mismatch: -47.75%",
+                "possible unit/scale mismatch: -69.84%",
+                "possible unit/scale mismatch: -722.97",
+                "possible unit/scale mismatch: 129.62",
+                "possible unit/scale mismatch: -64.63"
+              ]
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "코아시아",
+                "coasia",
+                "코아시아"
+              ],
+              "checked_decision_fields_count": 2,
+              "checked_metric_buckets": [
+                "annual_return",
+                "debt_ratio",
+                "fcf",
+                "mdd",
+                "operating_margin",
+                "roe",
+                "sales_growth"
+              ]
+            },
+            "issues": [
+              "possible unit/scale mismatch: -47.75%",
+              "possible unit/scale mismatch: -69.84%",
+              "possible unit/scale mismatch: -722.97",
+              "possible unit/scale mismatch: 129.62",
+              "possible unit/scale mismatch: -64.63"
+            ],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 0.8333,
+            "framework_sources": [
+              "growth/profitability/cash-flow/leverage/liquidity/volatility coverage",
+              "IB financing risk: CB/BW overhang, paid-in capital increase, dilution, refinancing pressure",
+              "deep-tech finance: R&D must be interpreted with cash-flow and scale-up funding capacity"
+            ],
+            "coverage": {
+              "growth": true,
+              "profitability": true,
+              "cash_flow": true,
+              "leverage": true,
+              "volatility": true,
+              "capital_dilution": false
+            },
+            "issues": [
+              "framework criterion not visible: capital_dilution"
+            ]
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 1.0,
+            "decision": {
+              "agent": "finance",
+              "agent_ko": "재무",
+              "signal": -0.6493,
+              "recommendation": "매도",
+              "basis": [
+                "매출성장률 4.84%",
+                "영업이익률 -59.66%",
+                "ROE -15.77%",
+                "FCF -6,462,985,878",
+                "부채비율 195.95%",
+                "MDD -34.79%"
+              ],
+              "components": {
+                "sales_growth": 0.15768086795827352,
+                "operating_margin": -1.0,
+                "roe": -1.0,
+                "fcf": -0.7,
+                "debt_ratio": -0.9189637406566891,
+                "current_ratio": 0.0,
+                "mdd": -0.9832,
+                "warning_stock": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "finance",
+          "agent_ko": "재무",
+          "signal": -0.6493,
+          "recommendation": "매도",
+          "basis": [
+            "매출성장률 4.84%",
+            "영업이익률 -59.66%",
+            "ROE -15.77%",
+            "FCF -6,462,985,878",
+            "부채비율 195.95%",
+            "MDD -34.79%"
+          ],
+          "components": {
+            "sales_growth": 0.15768086795827352,
+            "operating_margin": -1.0,
+            "roe": -1.0,
+            "fcf": -0.7,
+            "debt_ratio": -0.9189637406566891,
+            "current_ratio": 0.0,
+            "mdd": -0.9832,
+            "warning_stock": 0.0
+          }
+        },
+        "issues": [
+          "possible unit/scale mismatch: -47.75%",
+          "possible unit/scale mismatch: -69.84%",
+          "possible unit/scale mismatch: -722.97",
+          "possible unit/scale mismatch: 129.62",
+          "possible unit/scale mismatch: -64.63",
+          "framework criterion not visible: capital_dilution"
+        ],
+        "supported_claims": [
+          "코아시아는 2023년 이후 매출이 감소세를 보였으나 2025년에는 소폭 반등하며 역성장에서 벗어나는 흐름을 나타냈다. 그러나 영업이익률과 순이익률은 여전히 큰 폭의 마이너스를 기록하며 수익성 개선이 시급한 상황이다. 부채비율은 지속적으로 상승하여 재무 건전성에 대한 우려가 제기된다. 최근 1개월 주가 데이터는 상당한 변동성을 보이며, 연간 수익률 또한 큰 폭의 하락과 상승을 반복하는 등 높은 변동성을 시사한다.",
+          "2025년 매출성장률이 4.84%로 전환되며 2년 연속의 역성장에서 벗어나는 모습을 보였다.",
+          "2025년 영업이익률이 -0.60%로 개선되며 적자 폭이 축소되는 추세를 나타냈다.",
+          "2025년 연수익률은 -9.18%로 전년도(-47.75%) 대비 개선되었으나 여전히 마이너스다.",
+          "2025년 연간 MDD는 -34.79%로 전년도(-69.84%) 대비 완화되었다.",
+          "2023년부터 2025년까지 영업이익률이 지속적으로 -6.75%에서 -0.60% 사이의 큰 폭 마이너스를 기록하며 수익성 확보에 어려움을 겪고 있다.",
+          "2023년 -28.68%에서 2025년 -15.77%로 ROE가 개선되었으나 여전히 음수 값을 유지하며 자본 대비 수익성이 부진하다.",
+          "부채비율이 2023년 153.97%에서 2025년 195.95%로 지속적으로 상승하여 재무 레버리지 부담이 증가하고 있다."
+        ],
+        "unsupported_claims": [
+          "possible unit/scale mismatch: -47.75%",
+          "possible unit/scale mismatch: -69.84%",
+          "possible unit/scale mismatch: -722.97",
+          "possible unit/scale mismatch: 129.62",
+          "possible unit/scale mismatch: -64.63",
+          "framework criterion not visible: capital_dilution"
+        ]
+      },
+      "market": {
+        "agent": "market",
+        "status": "FAIL",
+        "passed": false,
+        "actual_match": 0.7081,
+        "actual_match_ratio": 0.7081,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 0.5,
+          "stage3_decision_readiness": 0.7
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.8425,
+            "numeric_guardrail": {
+              "score": 0.65,
+              "checked_numbers": 14,
+              "matched_numbers": 14,
+              "scale_mismatch_examples": [
+                "claim 20 ↔ source 002",
+                "claim 20 ↔ source 002",
+                "claim 20 ↔ source 002"
+              ],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "코아시아",
+                "코아시아",
+                "코아시아"
+              ],
+              "checked_decision_fields_count": 5,
+              "checked_metric_buckets": []
+            },
+            "issues": [],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 0.5,
+            "framework_sources": [
+              "return-risk-liquidity-volatility decomposition",
+              "market signal must be separated from company fundamentals and news noise"
+            ],
+            "coverage": {
+              "return": false,
+              "drawdown": true,
+              "liquidity": false,
+              "volatility": true
+            },
+            "issues": [
+              "framework criterion not visible: return",
+              "framework criterion not visible: liquidity"
+            ]
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 0.7,
+            "decision": {
+              "agent": "market",
+              "agent_ko": "시장",
+              "signal": 0.05,
+              "recommendation": "보유",
+              "basis": [
+                "market_score 70.00/100"
+              ],
+              "components": {
+                "market_score": 0.42857142857142855,
+                "annual_return": 0.0,
+                "mdd": 0.0,
+                "liquidity": 0.0,
+                "volatility": -1.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "market",
+          "agent_ko": "시장",
+          "signal": 0.05,
+          "recommendation": "보유",
+          "basis": [
+            "market_score 70.00/100"
+          ],
+          "components": {
+            "market_score": 0.42857142857142855,
+            "annual_return": 0.0,
+            "mdd": 0.0,
+            "liquidity": 0.0,
+            "volatility": -1.0
+          }
+        },
+        "issues": [
+          "framework criterion not visible: return",
+          "framework criterion not visible: liquidity"
+        ],
+        "supported_claims": [
+          "코아시아에 대해 검증 가능한 핵심 근거는 다음과 같습니다. 코아시아 마켓 분석 total_score 값은 70점입니다. 코아시아 stock_data.current_price 값은 5460입니다. 코아시아 stock_data.change 값은 20입니다. 코아시아 stock_data.change_rate 값은 0.37%입니다. 코아시아 stock_data.raw.clpr 값은 5460입니다.",
+          "코아시아 마켓 분석 total_score 값은 70점입니다.",
+          "코아시아 stock_data.current_price 값은 5460입니다.",
+          "코아시아 stock_data.change 값은 20입니다.",
+          "코아시아 stock_data.change_rate 값은 0.37%입니다.",
+          "코아시아 stock_data.raw.clpr 값은 5460입니다.",
+          "코아시아 stock_data.raw.vs 값은 20입니다.",
+          "stock_data.raw.fltRt 값은 0.37%입니다."
+        ],
+        "unsupported_claims": [
+          "framework criterion not visible: return",
+          "framework criterion not visible: liquidity"
+        ]
+      },
+      "tech": {
+        "agent": "tech",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.9402,
+        "actual_match_ratio": 0.9402,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.885,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.885,
+            "numeric_guardrail": {
+              "score": 1.0,
+              "checked_numbers": 2,
+              "matched_numbers": 2,
+              "scale_mismatch_examples": [],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 0.54,
+              "issues": [
+                "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.07)"
+              ],
+              "warnings": [
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 39.0",
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 39.0",
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 2",
+                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 2"
+              ],
+              "checked_company_fields": [
+                "코아시아",
+                "coasia",
+                "코아시아",
+                "coasia",
+                "코아시아",
+                "코아시아",
+                "코아시아",
+                "coasia"
+              ],
+              "checked_decision_fields_count": 53,
+              "checked_metric_buckets": [
+                "patent_count",
+                "registered_patents",
+                "tech_score"
+              ]
+            },
+            "issues": [
+              "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.07)"
+            ],
+            "warnings": [
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 39.0",
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 39.0",
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 2",
+              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 2"
+            ]
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 1.0,
+            "framework_sources": [
+              "Financing Deep Tech: technology validation, first pilot, first commercial contract, early commercialization, scale-up",
+              "Missing Middle: commercialization and scale-up evidence are required before valuation uplift",
+              "patents as R&D output signal: registration, remaining life, claim/citation/family quality, technology-to-value bridge",
+              "patent-text similarity and peer map as market-value spillover signal"
+            ],
+            "coverage": {
+              "technology": true,
+              "commercialization": true,
+              "ip_quality": true,
+              "rnd": true,
+              "bridge": true
+            },
+            "issues": []
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 1.0,
+            "decision": {
+              "agent": "tech",
+              "agent_ko": "기술",
+              "signal": -0.4993,
+              "recommendation": "매도",
+              "basis": [
+                "Tech 최종/Bridge 점수 22.00/100",
+                "peer percentile 50.00",
+                "IP Evidence Composite 20.00/100",
+                "특허 레코드 0건",
+                "기존 Tech Agent 내부 판단 참고=보유"
+              ],
+              "components": {
+                "final_score": -1.0,
+                "peer_percentile": -0.14285714285714285,
+                "ip_composite": -0.8571428571428571,
+                "ip_quality": 0.0,
+                "commercialization": 0.35,
+                "original_agent_view_reference": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "tech",
+          "agent_ko": "기술",
+          "signal": -0.4993,
+          "recommendation": "매도",
+          "basis": [
+            "Tech 최종/Bridge 점수 22.00/100",
+            "peer percentile 50.00",
+            "IP Evidence Composite 20.00/100",
+            "특허 레코드 0건",
+            "기존 Tech Agent 내부 판단 참고=보유"
+          ],
+          "components": {
+            "final_score": -1.0,
+            "peer_percentile": -0.14285714285714285,
+            "ip_composite": -0.8571428571428571,
+            "ip_quality": 0.0,
+            "commercialization": 0.35,
+            "original_agent_view_reference": 0.0
+          }
+        },
+        "issues": [
+          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.07)"
+        ],
+        "supported_claims": [
+          "코아시아의 Tech-to-Value Bridge Score는 22.0/100이며 판정은 TECH_FINANCE_GAP이다.",
+          "코아시아의 기술성은 사업화 가능성을 보조하지만, 최종 가치평가 가산에는 고객 채택·양산·매출 전환·FCF 개선 근거와의 결합 검증이 필요하다."
+        ],
+        "unsupported_claims": [
+          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.07)"
+        ]
+      },
+      "valuation": {
+        "agent": "valuation",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.9428,
+        "actual_match_ratio": 0.9428,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.89,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.89,
+            "numeric_guardrail": {
+              "score": 1.0,
+              "checked_numbers": 10,
+              "matched_numbers": 10,
+              "scale_mismatch_examples": [],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 0.56,
+              "issues": [
+                "same-metric scale inconsistency suspected for wacc: ratio≈6816361572742.9 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+                "same-metric scale inconsistency suspected for fcf: ratio≈4107818249638.9 (metrics.dcf.assumed_fcf_margin=-0.02510267554195364; metrics.dcf.pv_fcf=-34723559754.97698; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.357138620967004)"
+              ],
+              "warnings": [],
+              "checked_company_fields": [
+                "코아시아",
+                "coasia",
+                "coasia",
+                "코아시아",
+                "nepes",
+                "네패스",
+                "hanmi",
+                "한미반도체"
+              ],
+              "checked_decision_fields_count": 5,
+              "checked_metric_buckets": [
+                "debt_ratio",
+                "fcf",
+                "mdd",
+                "roe",
+                "upside",
+                "wacc"
+              ]
+            },
+            "issues": [
+              "same-metric scale inconsistency suspected for wacc: ratio≈6816361572742.9 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+              "same-metric scale inconsistency suspected for fcf: ratio≈4107818249638.9 (metrics.dcf.assumed_fcf_margin=-0.02510267554195364; metrics.dcf.pv_fcf=-34723559754.97698; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.357138620967004)"
+            ],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 1.0,
+            "framework_sources": [
+              "DCF/WACC/Peer Comps/Sensitivity model consistency",
+              "IB practice: IPO/ECM/DCM/PF/PEF scenario and dilution/overhang checks"
+            ],
+            "coverage": {
+              "dcf": true,
+              "wacc": true,
+              "peer": true,
+              "sensitivity": true
+            },
+            "issues": []
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 1.0,
+            "decision": {
+              "agent": "valuation",
+              "agent_ko": "가치평가",
+              "signal": 0.0767,
+              "recommendation": "보유",
+              "basis": [
+                "DCF 괴리율 -3.04%",
+                "Valuation scorecard 49.48/100",
+                "P/S 1.45배",
+                "peer median P/S 4.10배",
+                "peer P/S gap -64.54%",
+                "reference universe score 56.12/100",
+                "WACC 8.12%",
+                "validation_status=PASS_WITH_WARNINGS",
+                "기존 Valuation Agent 내부 판단 참고=보유"
+              ],
+              "components": {
+                "dcf_upside": -0.12167916630764464,
+                "scorecard": -0.30057142857142866,
+                "peer_psr": 1.0,
+                "reference_universe": 0.03203463203463193,
+                "original_agent_view_reference": 0.0,
+                "validation_penalty": 0.0,
+                "credit_risk_overlay": -0.15
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "valuation",
+          "agent_ko": "가치평가",
+          "signal": 0.0767,
+          "recommendation": "보유",
+          "basis": [
+            "DCF 괴리율 -3.04%",
+            "Valuation scorecard 49.48/100",
+            "P/S 1.45배",
+            "peer median P/S 4.10배",
+            "peer P/S gap -64.54%",
+            "reference universe score 56.12/100",
+            "WACC 8.12%",
+            "validation_status=PASS_WITH_WARNINGS",
+            "기존 Valuation Agent 내부 판단 참고=보유"
+          ],
+          "components": {
+            "dcf_upside": -0.12167916630764464,
+            "scorecard": -0.30057142857142866,
+            "peer_psr": 1.0,
+            "reference_universe": 0.03203463203463193,
+            "original_agent_view_reference": 0.0,
+            "validation_penalty": 0.0,
+            "credit_risk_overlay": -0.15
+          }
+        },
+        "issues": [
+          "same-metric scale inconsistency suspected for wacc: ratio≈6816361572742.9 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+          "same-metric scale inconsistency suspected for fcf: ratio≈4107818249638.9 (metrics.dcf.assumed_fcf_margin=-0.02510267554195364; metrics.dcf.pv_fcf=-34723559754.97698; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.357138620967004)"
+        ],
+        "supported_claims": [
+          "코아시아 Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 8.12%, DCF 내재주가 -11,782원, 현재가 대비 괴리율 -304.20%를 산출했습니다. 검증 상태는 PASS_WITH_WARNINGS이며 workbook과 dashboard payload가 생성되었습니다.",
+          "코아시아의 Valuation Agent DCF 내재주가는 -11,782원이고 현재가 5,770원 대비 괴리율은 -304.20%입니다.",
+          "코아시아의 valuation 전용 주가 데이터는 1220행이며 시가총액은 151,836,834,520원, 20일 평균 거래대금은 1,258,024,454원입니다.",
+          "코아시아 Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 PASS_WITH_WARNINGS입니다."
+        ],
+        "unsupported_claims": [
+          "same-metric scale inconsistency suspected for wacc: ratio≈6816361572742.9 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+          "same-metric scale inconsistency suspected for fcf: ratio≈4107818249638.9 (metrics.dcf.assumed_fcf_margin=-0.02510267554195364; metrics.dcf.pv_fcf=-34723559754.97698; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.357138620967004)"
+        ]
+      },
+      "issue": {
+        "agent": "issue",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.8806,
+        "actual_match_ratio": 0.8806,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.75
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 0.8425,
+            "numeric_guardrail": {
+              "score": 0.65,
+              "checked_numbers": 6,
+              "matched_numbers": 6,
+              "scale_mismatch_examples": [
+                "claim 10 ↔ source 001",
+                "claim 10 ↔ source 001"
+              ],
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "코아시아",
+                "코아시아",
+                "coasia"
+              ],
+              "checked_decision_fields_count": 2,
+              "checked_metric_buckets": []
+            },
+            "issues": [],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 1.0,
+            "framework_sources": [
+              "company-relevant event classification: positive/neutral/negative, source URL, impact path, watch point",
+              "noise filtering: unrelated hobbies/celebrity/general sector chatter cannot be investment evidence"
+            ],
+            "coverage": {
+              "source": true,
+              "impact": true,
+              "watch": true
+            },
+            "issues": []
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 0.75,
+            "decision": {
+              "agent": "issue",
+              "agent_ko": "이슈",
+              "signal": 0.5714,
+              "recommendation": "매수",
+              "basis": [
+                "긍정 키워드 22회",
+                "부정/리스크 키워드 6회"
+              ],
+              "components": {
+                "positive_terms": 22,
+                "negative_terms": 6
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "issue",
+          "agent_ko": "이슈",
+          "signal": 0.5714,
+          "recommendation": "매수",
+          "basis": [
+            "긍정 키워드 22회",
+            "부정/리스크 키워드 6회"
+          ],
+          "components": {
+            "positive_terms": 22,
+            "negative_terms": 6
+          }
+        },
+        "issues": [],
+        "supported_claims": [
+          "코아시아에 대해 검증 가능한 핵심 근거는 다음과 같습니다. news_count 값은 10count입니다. rss_count 값은 14count입니다. related_keyword_count 값은 0count입니다.",
+          "news_count 값은 10count입니다.",
+          "rss_count 값은 14count입니다.",
+          "related_keyword_count 값은 0count입니다."
+        ],
+        "unsupported_claims": []
+      },
+      "macro": {
+        "agent": "macro",
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.845,
+        "actual_match_ratio": 0.845,
+        "pass_threshold": 0.8,
+        "stage_scores": {
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.6667,
+          "stage3_decision_readiness": 0.7
+        },
+        "stages": {
+          "stage1": {
+            "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
+            "score": 1.0,
+            "numeric_guardrail": {
+              "score": 1.0,
+              "checked_numbers": 0,
+              "matched_numbers": 0,
+              "issues": []
+            },
+            "source_scope_guardrail": {
+              "score": 1.0,
+              "issues": []
+            },
+            "consistency_guardrail": {
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
+              "checked_company_fields": [
+                "코아시아",
+                "코아시아"
+              ],
+              "checked_decision_fields_count": 6,
+              "checked_metric_buckets": []
+            },
+            "issues": [],
+            "warnings": []
+          },
+          "stage2": {
+            "stage": "stage2_literature_ib_deeptech_framework_validation",
+            "score": 0.6667,
+            "framework_sources": [
+              "semiconductor macro transmission: FX, rates, demand cycle, materials, supply-chain constraints",
+              "macro is supporting context, not direct company earnings evidence"
+            ],
+            "coverage": {
+              "rates_fx": true,
+              "cycle": true,
+              "supply_chain": false
+            },
+            "issues": [
+              "framework criterion not visible: supply_chain"
+            ]
+          },
+          "stage3": {
+            "stage": "stage3_quantitative_recommendation_readiness",
+            "score": 0.7,
+            "decision": {
+              "agent": "macro",
+              "agent_ko": "거시",
+              "signal": 0.0,
+              "recommendation": "보유",
+              "basis": [
+                "macro_score -2.00/100",
+                "macro_signal=HOLD"
+              ],
+              "components": {
+                "macro_signal": 0.0
+              }
+            },
+            "issues": []
+          }
+        },
+        "decision": {
+          "agent": "macro",
+          "agent_ko": "거시",
+          "signal": 0.0,
+          "recommendation": "보유",
+          "basis": [
+            "macro_score -2.00/100",
+            "macro_signal=HOLD"
+          ],
+          "components": {
+            "macro_signal": 0.0
+          }
+        },
+        "issues": [
+          "framework criterion not visible: supply_chain"
+        ],
+        "supported_claims": [
+          "검증 가능한 핵심 근거가 부족하여 보수적 판단이 필요합니다.",
+          "검증 가능한 핵심 주장이 부족합니다."
+        ],
+        "unsupported_claims": [
+          "framework criterion not visible: supply_chain"
+        ]
+      }
+    },
+    "quantitative_decision": {
+      "method": "auditor_stage3_balanced_deeptech_investor_weighted_signal_v3",
+      "weight_policy": "finance 0.25, valuation 0.20, tech 0.20, market 0.15, issue 0.10, macro 0.10",
+      "weight_rationale": {
+        "finance": "현금창출력·부채·유동성·자금조달 질은 딥테크 기업의 생존성과 scale-up 가능성을 결정하는 핵심축",
+        "valuation": "DCF·동종기업 비교·안전마진은 가격 규율을 제공하되, 단독 anchor로 고정하지 않음",
+        "tech": "특허/IP·기술차별성·사업화 연결은 딥테크의 성장 옵션을 설명하는 핵심축",
+        "market": "주가 모멘텀·유동성·변동성은 투자자 체감 리스크와 가격 확인 신호",
+        "issue": "뉴스·공시·섹터 촉매는 단기 기대와 리스크를 조정하는 보조축",
+        "macro": "금리·환율·신용환경은 성장주 할인율과 위험선호를 조정하는 보조축"
+      },
+      "weights": {
+        "finance": 0.25,
+        "market": 0.15,
+        "tech": 0.2,
+        "valuation": 0.2,
+        "issue": 0.1,
+        "macro": 0.1
+      },
+      "agent_decisions": {
+        "finance": {
+          "agent": "finance",
+          "agent_ko": "재무",
+          "signal": -0.6493,
+          "recommendation": "매도",
+          "basis": [
+            "매출성장률 4.84%",
+            "영업이익률 -59.66%",
+            "ROE -15.77%",
+            "FCF -6,462,985,878",
+            "부채비율 195.95%",
+            "MDD -34.79%"
+          ],
+          "components": {
+            "sales_growth": 0.15768086795827352,
+            "operating_margin": -1.0,
+            "roe": -1.0,
+            "fcf": -0.7,
+            "debt_ratio": -0.9189637406566891,
+            "current_ratio": 0.0,
+            "mdd": -0.9832,
+            "warning_stock": 0.0
+          },
+          "weight": 0.25,
+          "weighted_contribution": -0.1623
+        },
+        "market": {
+          "agent": "market",
+          "agent_ko": "시장",
+          "signal": 0.05,
+          "recommendation": "보유",
+          "basis": [
+            "market_score 70.00/100"
+          ],
+          "components": {
+            "market_score": 0.42857142857142855,
+            "annual_return": 0.0,
+            "mdd": 0.0,
+            "liquidity": 0.0,
+            "volatility": -1.0
+          },
+          "weight": 0.15,
+          "weighted_contribution": 0.0075
+        },
+        "tech": {
+          "agent": "tech",
+          "agent_ko": "기술",
+          "signal": -0.4993,
+          "recommendation": "매도",
+          "basis": [
+            "Tech 최종/Bridge 점수 22.00/100",
+            "peer percentile 50.00",
+            "IP Evidence Composite 20.00/100",
+            "특허 레코드 0건",
+            "기존 Tech Agent 내부 판단 참고=보유"
+          ],
+          "components": {
+            "final_score": -1.0,
+            "peer_percentile": -0.14285714285714285,
+            "ip_composite": -0.8571428571428571,
+            "ip_quality": 0.0,
+            "commercialization": 0.35,
+            "original_agent_view_reference": 0.0
+          },
+          "weight": 0.2,
+          "weighted_contribution": -0.0999
+        },
+        "valuation": {
+          "agent": "valuation",
+          "agent_ko": "가치평가",
+          "signal": 0.0767,
+          "recommendation": "보유",
+          "basis": [
+            "DCF 괴리율 -3.04%",
+            "Valuation scorecard 49.48/100",
+            "P/S 1.45배",
+            "peer median P/S 4.10배",
+            "peer P/S gap -64.54%",
+            "reference universe score 56.12/100",
+            "WACC 8.12%",
+            "validation_status=PASS_WITH_WARNINGS",
+            "기존 Valuation Agent 내부 판단 참고=보유"
+          ],
+          "components": {
+            "dcf_upside": -0.12167916630764464,
+            "scorecard": -0.30057142857142866,
+            "peer_psr": 1.0,
+            "reference_universe": 0.03203463203463193,
+            "original_agent_view_reference": 0.0,
+            "validation_penalty": 0.0,
+            "credit_risk_overlay": -0.15
+          },
+          "weight": 0.2,
+          "weighted_contribution": 0.0153
+        },
+        "issue": {
+          "agent": "issue",
+          "agent_ko": "이슈",
+          "signal": 0.5714,
+          "recommendation": "매수",
+          "basis": [
+            "긍정 키워드 22회",
+            "부정/리스크 키워드 6회"
+          ],
+          "components": {
+            "positive_terms": 22,
+            "negative_terms": 6
+          },
+          "weight": 0.1,
+          "weighted_contribution": 0.0571
+        },
+        "macro": {
+          "agent": "macro",
+          "agent_ko": "거시",
+          "signal": 0.0,
+          "recommendation": "보유",
+          "basis": [
+            "macro_score -2.00/100",
+            "macro_signal=HOLD"
+          ],
+          "components": {
+            "macro_signal": 0.0
+          },
+          "weight": 0.1,
+          "weighted_contribution": 0.0
+        }
+      },
+      "weighted_signal": -0.1822,
+      "base_recommendation": "보유",
+      "final_recommendation": "매도",
+      "adjustment_reasons": [
+        "핵심 3축 중 2개 이상이 음수이고 종합 신호도 약해 매도 위험을 반영"
+      ],
+      "thresholds": {
+        "buy": ">= +0.25 and at least two positive core pillars among finance/valuation/tech",
+        "hold": "between sell and buy, or positive score with insufficient core confirmation",
+        "sell": "<= -0.25, or finance+valuation/core-pillar deterioration rule"
+      },
+      "core_pillar_summary": {
+        "finance_signal": -0.6493,
+        "valuation_signal": 0.0767,
+        "tech_signal": -0.4993,
+        "core_positive_count": 1,
+        "core_negative_count": 2
+      }
+    },
+    "compact_packets": [
+      {
+        "agent": "finance",
+        "company_name": "코아시아",
+        "industry_type": "deeptech_cf",
+        "summary": "코아시아는 2023년 이후 매출이 감소세를 보였으나 2025년에는 소폭 반등하며 역성장에서 벗어나는 흐름을 나타냈다. 그러나 영업이익률과 순이익률은 여전히 큰 폭의 마이너스를 기록하며 수익성 개선이 시급한 상황이다. 부채비율은 지속적으로 상승하여 재무 건전성에 대한 우려가 제기된다. 최근 1개월 주가 데이터는 상당한 변동성을 보이며, 연간 수익률 또한 큰 폭의 하락과 상승을 반복하는 등 높은 변동성을 시사한다.",
+        "key_thesis": [
+          "2025년 매출성장률이 4.84%로 전환되며 2년 연속의 역성장에서 벗어나는 모습을 보였다.",
+          "2025년 영업이익률이 -0.60%로 개선되며 적자 폭이 축소되는 추세를 나타냈다.",
+          "2025년 연수익률은 -9.18%로 전년도(-47.75%) 대비 개선되었으나 여전히 마이너스다.",
+          "2025년 연간 MDD는 -34.79%로 전년도(-69.84%) 대비 완화되었다."
+        ],
+        "key_risks": [
+          "2023년부터 2025년까지 영업이익률이 지속적으로 -6.75%에서 -0.60% 사이의 큰 폭 마이너스를 기록하며 수익성 확보에 어려움을 겪고 있다.",
+          "2023년 -28.68%에서 2025년 -15.77%로 ROE가 개선되었으나 여전히 음수 값을 유지하며 자본 대비 수익성이 부진하다.",
+          "부채비율이 2023년 153.97%에서 2025년 195.95%로 지속적으로 상승하여 재무 레버리지 부담이 증가하고 있다.",
+          "2025년 연간 MDD가 -34.79%로 여전히 높은 수준이며, 최근 1개월 주가 데이터에서도 상당한 변동성과 드로다운이 관찰되어 투자 위험이 크다."
+        ],
+        "audit_trace": {
+          "original_claim_count": 9,
+          "original_evidence_count": 30,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "opinion",
+            "raw_payload",
+            "source_contexts"
+          ],
+          "compact_source": "generic_packet_fields",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.8631,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 0.8333,
+          "stage3_decision_readiness": 1.0
+        },
+        "auditor_issues": [
+          "possible unit/scale mismatch: -47.75%",
+          "possible unit/scale mismatch: -69.84%",
+          "possible unit/scale mismatch: -722.97",
+          "possible unit/scale mismatch: 129.62",
+          "possible unit/scale mismatch: -64.63",
+          "framework criterion not visible: capital_dilution"
+        ],
+        "auditor_recommendation": "매도",
+        "auditor_signal": -0.6493,
+        "auditor_decision_basis": [
+          "매출성장률 4.84%",
+          "영업이익률 -59.66%",
+          "ROE -15.77%",
+          "FCF -6,462,985,878",
+          "부채비율 195.95%",
+          "MDD -34.79%"
+        ],
+        "auditor_signal_components": {
+          "sales_growth": 0.15768086795827352,
+          "operating_margin": -1.0,
+          "roe": -1.0,
+          "fcf": -0.7,
+          "debt_ratio": -0.9189637406566891,
+          "current_ratio": 0.0,
+          "mdd": -0.9832,
+          "warning_stock": 0.0
+        }
+      },
+      {
+        "agent": "market",
+        "company_name": "코아시아",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "코아시아는 AI·HBM 등 고성장 반도체 시장의 수혜가 기대되며, 삼성과의 파트너십은 강점입니다. 다만, 글로벌 경기 둔화 우려와 경쟁 심화는 잠재적 리스크로 작용할 수 있어 '보유' 의견을 제시합니다.",
+        "key_thesis": [
+          "AI·HBM 반도체 시장 성장 수혜",
+          "정부 정책 지원 및 삼성과의 파트너십 강화",
+          "코아시아가 속한 시스템 반도체 디자인 솔루션 산업은 성장기 중반에 있으며, AI 및 고성능 컴퓨팅 수요 증가로 인해 성장 잠재력이 높습니다.",
+          "코아시아는 삼성 파운드리 에코시스템 내에서 시스템 반도체 디자인 솔루션을 제공하는 팹리스로서, 파운드리 업체와의 긴밀한 협력이 강점입니다."
+        ],
+        "key_risks": [
+          "글로벌 경기 둔화 및 반도체 업황 변동성",
+          "치열한 경쟁 환경",
+          "최근 주가 데이터는 5,460원으로 소폭 상승했으나, 52주 신고가 및 고점 대비 낙폭에 대한 정보가 없어 시장 모멘텀을 명확히 판단하기 어렵습니다. 전반적인 시장 변동성이 높은 상황입니다.",
+          "시스템 반도체 디자인 솔루션 시장은 경쟁이 치열하며, 코아시아는 삼성과의 파트너십을 통해 차별성을 확보하고 있으나, 글로벌 경쟁사 대비 점유율이나 기술 리더십에 대한 구체적인 데이터는 부족합니다."
+        ],
+        "metrics": {
+          "market_total_score": 70,
+          "current_price_krw": 5460,
+          "change_krw": 20,
+          "change_rate_pct": 0.37,
+          "scoring": {
+            "거시환경": {
+              "score": 12,
+              "max": 20,
+              "reason": "OECD 경기선행지수 하락은 부정적이나, 반도체 업황 회복 기대감이 상쇄합니다."
+            },
+            "산업매력도": {
+              "score": 18,
+              "max": 20,
+              "reason": "AI·HBM 등 고성장 세그먼트와 시스템 반도체 수요 증가는 매우 매력적입니다."
+            },
+            "경쟁위치": {
+              "score": 14,
+              "max": 20,
+              "reason": "삼성과의 파트너십은 강점이나, 경쟁 강도 및 시장 점유율 데이터 부족으로 평가에 한계가 있습니다."
+            },
+            "정책수혜": {
+              "score": 16,
+              "max": 20,
+              "reason": "정부의 R&D 지원 및 세액공제 검토, 삼성 에코시스템 내 위치는 긍정적입니다."
+            },
+            "시장모멘텀": {
+              "score": 10,
+              "max": 20,
+              "reason": "최근 주가 상승은 있으나, 전반적인 시장 변동성과 정보 부족으로 모멘텀 판단이 어렵습니다."
+            }
+          },
+          "qualitative_rubric": {
+            "macro_cycle": {
+              "assessment": "중",
+              "reason": "OECD 경기선행지수가 100을 하회하며 경기 둔화 가능성이 있으나, 반도체 업황 회복 기대감도 공존합니다."
+            },
+            "industry_attractiveness": {
+              "assessment": "상",
+              "reason": "AI·HBM 반도체 시장의 폭발적인 성장과 시스템 반도체 수요 증가는 코아시아의 사업 영역에 긍정적입니다."
+            },
+            "value_chain_position": {
+              "assessment": "상",
+              "reason": "삼성 파운드리 에코시스템 내 공식 디자인 솔루션 제공업체로서, 삼성과의 파트너십은 강력한 경쟁 우위입니다."
+            },
+            "competitive_position": {
+              "assessment": "중",
+              "reason": "삼성과의 파트너십은 차별화 요소이나, 경쟁 강도 및 시장 점유율에 대한 구체적인 데이터가 부족하여 평가에 한계가 있습니다."
+            },
+            "market_momentum": {
+              "assessment": "중",
+              "reason": "최근 주가 상승은 긍정적이나, 전반적인 시장 변동성과 52주 고저가 정보 부족으로 명확한 추세 판단이 어렵습니다."
+            },
+            "policy_disclosure_signal": {
+              "assessment": "상",
+              "reason": "정부의 R&D 지원 확대, 세액공제 등 정책적 지원과 삼성 파운드리 에코시스템 내 공식 파트너라는 DART 공시는 긍정적 신호입니다."
+            },
+            "downside_risk": {
+              "assessment": "중",
+              "reason": "글로벌 경기 둔화 가능성, 반도체 업황 변동성, 치열한 경쟁 구도 등이 잠재적 하방 리스크로 작용할 수 있습니다."
+            }
+          }
+        },
+        "audit_trace": {
+          "original_claim_count": 9,
+          "original_evidence_count": 42,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "grounding_check",
+            "opinion",
+            "post_atomic_grounding_check",
+            "pre_sanitize_grounding_check",
+            "raw_payload"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "산업의 높은 성장성과 코아시아의 밸류체인 내 위치는 긍정적이나, 경쟁 구도에 대한 불확실성이 투자 의견을 '보유'로 결정하는 주요 요인입니다."
+        ],
+        "output_files": {
+          "market_json": "data/반도체/코아시아/market/coasia_market.json",
+          "market_agent_packet_json": "data/반도체/코아시아/market/coasia_market_agent_packet.json"
+        },
+        "auditor_status": "FAIL",
+        "auditor_actual_match": 0.7081,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 0.5,
+          "stage3_decision_readiness": 0.7
+        },
+        "auditor_issues": [
+          "framework criterion not visible: return",
+          "framework criterion not visible: liquidity"
+        ],
+        "auditor_recommendation": "보유",
+        "auditor_signal": 0.05,
+        "auditor_decision_basis": [
+          "market_score 70.00/100"
+        ],
+        "auditor_signal_components": {
+          "market_score": 0.42857142857142855,
+          "annual_return": 0.0,
+          "mdd": 0.0,
+          "liquidity": 0.0,
+          "volatility": -1.0
+        }
+      },
+      {
+        "agent": "tech",
+        "company_name": "코아시아",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "기존 Tech Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 22.00/100 수준이며 판정은 TECH_EVIDENCE_WEAK입니다. peer 기준으로는 동종 기술군 내 상대 위치 확인이며, base 22.00점에서 peer 보정 후 22.00점으로 조정되었습니다. IP Evidence Composite는 20.00/100(IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
+        "key_thesis": [
+          "Peer 대비 Tech-to-Value: 동종 기술군 기준 상대 위치 확인, peer percentile 확인 제한%, 보정 확인 제한점.",
+          "Bridge 점수 흐름: base 22.00/100 → peer-adjusted 22.00/100 → IP 반영 후 22.00/100.",
+          "개인투자자용 최종 Tech 점수: 55.07/100, grade=COMMERCIALIZATION_WATCH.",
+          "IP 품질: IP Evidence Composite 20.00/100, signal=IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW."
+        ],
+        "key_risks": [
+          "기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 이어지는 연결고리를 계속 추적해야 하는 상태",
+          "기술 점수는 peer 대비 우호적이어도 최종 가치평가 가산에는 고객 채택, 양산, 매출 전환, FCF 개선의 직접 근거가 필요합니다."
+        ],
+        "metrics": {
+          "original_agent_view_reference": "보유",
+          "final_tech_investor_score": 55.07,
+          "base_bridge_score": 22.0,
+          "peer_adjusted_bridge_score": 22.0,
+          "final_bridge_score_after_ip_evidence": 22.0,
+          "ip_evidence_composite_score": 20.0,
+          "ip_evidence_bridge_signal": "IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW",
+          "patent_count": 0
+        },
+        "audit_trace": {
+          "original_claim_count": 2,
+          "original_evidence_count": 9,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "opinion",
+            "source_contexts"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "고객 채택·양산·매출 전환·FCF 개선 직접 근거",
+          "IP Evidence 중 청구항·인용·패밀리 수집 상태",
+          "동종 peer 대비 기술 점수와 재무성과의 괴리 여부"
+        ],
+        "output_files": {
+          "report_md": "data/반도체/코아시아/tech/coasia_tech_high_quality_report.md",
+          "packet_json": "data/반도체/코아시아/tech/coasia_tech_agent_packet.json",
+          "chair_packet_json": "data/반도체/코아시아/tech/tech.json",
+          "tech_to_value_json": "data/반도체/코아시아/tech/coasia_tech_to_value_inputs.json",
+          "formula_catalog_json": "data/반도체/코아시아/tech/coasia_tech_formula_rules.json",
+          "formula_catalog_md": "data/반도체/코아시아/tech/coasia_tech_formula_rules.md",
+          "evidence_harvest_json": "data/반도체/코아시아/tech/coasia_tech_evidence_harvest.json",
+          "evidence_harvest_md": "data/반도체/코아시아/tech/coasia_tech_evidence_harvest.md",
+          "patent_json": "data/반도체/코아시아/tech/coasia_tech_patent_evidence.json",
+          "patent_md": "data/반도체/코아시아/tech/coasia_tech_patent_evidence.md",
+          "patent_csv": "data/반도체/코아시아/tech/coasia_tech_patent_normalized.csv",
+          "chair_summary_json": "data/반도체/코아시아/tech/tech_chair_summary.json",
+          "chair_summary_md": "data/반도체/코아시아/tech/coasia_tech_chair_summary.md",
+          "tech_deep_dive_md": "data/반도체/코아시아/tech/coasia_tech_deep_dive.md",
+          "tech_investor_scorecard_json": "data/반도체/코아시아/tech/tech_investor_scorecard.json",
+          "tech_investor_scorecard_md": "data/반도체/코아시아/tech/coasia_tech_investor_scorecard.md",
+          "tech_full_appendix_md": "data/반도체/코아시아/tech/coasia_tech_full_appendix.md",
+          "tech_full_appendix_json": null,
+          "tech_chair_summary_json": "data/반도체/코아시아/tech/tech_chair_summary.json",
+          "tech_chair_summary_md": "data/반도체/코아시아/tech/coasia_tech_chair_summary.md",
+          "tech_json": "data/반도체/코아시아/tech/coasia_tech.json",
+          "tech_agent_packet_json": "data/반도체/코아시아/tech/coasia_tech_agent_packet.json"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.9402,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.885,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "auditor_issues": [
+          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=22.0; tech_chair_summary.tech_to_value.investor_final_tech_score=55.07)"
+        ],
+        "auditor_recommendation": "매도",
+        "auditor_signal": -0.4993,
+        "auditor_decision_basis": [
+          "Tech 최종/Bridge 점수 22.00/100",
+          "peer percentile 50.00",
+          "IP Evidence Composite 20.00/100",
+          "특허 레코드 0건",
+          "기존 Tech Agent 내부 판단 참고=보유"
+        ],
+        "auditor_signal_components": {
+          "final_score": -1.0,
+          "peer_percentile": -0.14285714285714285,
+          "ip_composite": -0.8571428571428571,
+          "ip_quality": 0.0,
+          "commercialization": 0.35,
+          "original_agent_view_reference": 0.0
+        }
+      },
+      {
+        "agent": "valuation",
+        "company_name": "코아시아",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -11,782원이고 현재가 5,770원 대비 괴리율은 -3.04%입니다. peer 대비 P/S는 1.45배로 비교기업 중앙값 4.10배 대비 -64.54% 수준입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 56.12/100, label=FAIR입니다.",
+        "key_thesis": [
+          "DCF: 내재주가 -11,782원, 현재가 5,770원, 괴리율 -3.04%.",
+          "Peer P/S: 대상 1.45배 vs 비교기업 중앙값 4.10배, gap -64.54%.",
+          "Reference Universe: 208개 반도체 universe, 팹리스/설계 peer group 33개, valuation proxy 56.12/100(FAIR).",
+          "Valuation scorecard: 49.48/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
+          "할인율/가치: WACC 8.12%, DCF 기업가치 -1,251.4억원, 지분가치 -3,100.5억원."
+        ],
+        "key_risks": [
+          "DCF 괴리율이 ±10% 이내라 안전마진이 크지 않아 매수/매도보다 보유 판단에 가깝습니다.",
+          "Reference universe의 credit proxy가 HIGH_RISK로 나타나 가치 매력과 재무/신용 리스크를 함께 봐야 합니다.",
+          "가격 리스크: MDD -76.67%로 변동성/낙폭 리스크 확인이 필요합니다.",
+          "변동성: 연환산 변동성 61.21% 수준입니다."
+        ],
+        "metrics": {
+          "original_agent_view_reference": "보유",
+          "implied_price_krw": -11782.219739877737,
+          "current_price_krw": 5770.0,
+          "upside_downside_pct": -3.0419791576911157,
+          "wacc": 0.08115838667883186,
+          "enterprise_value": -125136743270.63486,
+          "equity_value": -310047651459.6349,
+          "target_psr": 1.4549109833152267,
+          "peer_median_psr": 4.103383233055518,
+          "psr_gap": -0.6454362411010168,
+          "valuation_scorecard_score": 49.48,
+          "valuation_scorecard_label": "VALUATION_NEUTRAL",
+          "reference_universe_rows": 208,
+          "target_peer_group": "팹리스/설계",
+          "target_peer_group_size": 33,
+          "valuation_proxy_score": 56.12121212121212,
+          "valuation_proxy_label": "FAIR",
+          "credit_proxy_label": "HIGH_RISK",
+          "validation_status": "PASS_WITH_WARNINGS"
+        },
+        "audit_trace": {
+          "original_claim_count": 3,
+          "original_evidence_count": 11,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "opinion",
+            "source_contexts"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "DCF 괴리율이 안전마진으로 충분한지",
+          "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
+          "Reference universe의 valuation proxy와 credit proxy 괴리"
+        ],
+        "output_files": {
+          "workbook_xlsx": "data/반도체/코아시아/valuation/coasia_valuation_workbook.xlsx",
+          "metrics_json": "data/반도체/코아시아/valuation/coasia_valuation_metrics.json",
+          "dashboard_payload_json": "data/반도체/코아시아/valuation/coasia_dashboard_payload.json",
+          "validation_json": "data/반도체/코아시아/valuation/coasia_valuation_validation.json",
+          "report_md": "data/반도체/코아시아/valuation/coasia_valuation_report.md",
+          "source_map_json": "data/반도체/코아시아/valuation/coasia_source_map.json"
+        },
+        "validation": {
+          "status": "PASS_WITH_WARNINGS",
+          "issues": [
+            {
+              "severity": "MEDIUM",
+              "code": "NEGATIVE_ENTERPRISE_VALUE",
+              "message": "DCF EV가 음수입니다. FCF margin/성장률/WACC 가정을 확인하세요."
+            },
+            {
+              "severity": "MEDIUM",
+              "code": "NEGATIVE_EQUITY_VALUE",
+              "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
+            }
+          ],
+          "audit_trail": [
+            {
+              "step": "normalized_financials",
+              "status": "OK",
+              "rows": 5
+            },
+            {
+              "step": "price_history",
+              "status": "OK",
+              "rows": 1220
+            },
+            {
+              "step": "share_count",
+              "status": "OK",
+              "shares_outstanding": 26314876.0
+            },
+            {
+              "step": "reference_universe",
+              "status": "OK",
+              "rows": 208
+            },
+            {
+              "step": "market_cap",
+              "status": "OK",
+              "market_cap": 151836834520.0
+            },
+            {
+              "step": "liquidity_proxy",
+              "status": "OK",
+              "avg_trading_value_20d": 1258024454.5
+            },
+            {
+              "step": "workbook_created",
+              "status": "OK",
+              "path": "C:\\Agent_6.8\\data\\반도체\\코아시아\\valuation\\coasia_valuation_workbook.xlsx"
+            }
+          ],
+          "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.9428,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.89,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 1.0
+        },
+        "auditor_issues": [
+          "same-metric scale inconsistency suspected for wacc: ratio≈6816361572742.9 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+          "same-metric scale inconsistency suspected for fcf: ratio≈4107818249638.9 (metrics.dcf.assumed_fcf_margin=-0.02510267554195364; metrics.dcf.pv_fcf=-34723559754.97698; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.357138620967004)"
+        ],
+        "auditor_recommendation": "보유",
+        "auditor_signal": 0.0767,
+        "auditor_decision_basis": [
+          "DCF 괴리율 -3.04%",
+          "Valuation scorecard 49.48/100",
+          "P/S 1.45배",
+          "peer median P/S 4.10배",
+          "peer P/S gap -64.54%",
+          "reference universe score 56.12/100",
+          "WACC 8.12%",
+          "validation_status=PASS_WITH_WARNINGS",
+          "기존 Valuation Agent 내부 판단 참고=보유"
+        ],
+        "auditor_signal_components": {
+          "dcf_upside": -0.12167916630764464,
+          "scorecard": -0.30057142857142866,
+          "peer_psr": 1.0,
+          "reference_universe": 0.03203463203463193,
+          "original_agent_view_reference": 0.0,
+          "validation_penalty": 0.0,
+          "credit_risk_overlay": -0.15
+        }
+      },
+      {
+        "agent": "issue",
+        "company_name": "코아시아",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** 코아시아는 시스템반도체 설계 전문 디자인하우스로서 시스템온칩(SoC) 설계, 관련 플랫폼 IP 개발, 패키징 사업을 영위하고 있다. 최근 HBM(고대역폭메모리) 관련주들의 상승세 속에서 코아시아 역시 언급되고 있으며, 일부 뉴스에서는 부품 및 소재군에서 동반 상승하는 종목으로 분류되기도 했다. 반면, 다른 뉴스에서는 나노신소재, 코아시아가 내림세를 기록 중이라는 언급도 있어 주가 흐름이 혼재된 양상을 보이고 있다. 2. **기업에 미치는 영향** 코아시아의 사업 영역은 시스템반도체 설계 및 관련 IP 개발로, AI 시장 확대 및 고성능 반도체 수요 증가와 직접적인 연관성을 가진다. 특히 HBM 관련주들의 상승세 속에서 언급되는 것은 시장의 관심이 해당 분야에 집중되고 있음을 시사한다. 그러나 동시에 일부 뉴스에서 하락세를 기록하는 것으로 나타나, 시장 전반의 흐름이나 개별적인 수급 요인에 따라 주가 변동성이 나타날 수 있다. 3. **긍정 시그널** * **AI 및 고성능 반도체 시장 성장 수혜 가능성:**…",
+        "key_thesis": [
+          "news_count 값은 10count입니다.",
+          "rss_count 값은 14count입니다.",
+          "related_keyword_count 값은 0count입니다."
+        ],
+        "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
+        "metrics": {
+          "news_count": 10,
+          "rss_count": 14,
+          "related_keyword_count": 0,
+          "df_news_rows": 139
+        },
+        "audit_trace": {
+          "original_claim_count": 3,
+          "original_evidence_count": 28,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "grounding_check",
+            "opinion",
+            "post_atomic_grounding_check",
+            "pre_sanitize_grounding_check",
+            "raw_payload"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "output_files": {
+          "issue_json": "data/반도체/코아시아/issue/coasia_issue.json",
+          "issue_agent_packet_json": "data/반도체/코아시아/issue/coasia_issue_agent_packet.json",
+          "issue_report_md": "data/반도체/코아시아/issue/coasia_issue_report.md"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.8806,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.75
+        },
+        "auditor_recommendation": "매수",
+        "auditor_signal": 0.5714,
+        "auditor_decision_basis": [
+          "긍정 키워드 22회",
+          "부정/리스크 키워드 6회"
+        ],
+        "auditor_signal_components": {
+          "positive_terms": 22,
+          "negative_terms": 6
+        }
+      },
+      {
+        "agent": "macro",
+        "company_name": "코아시아",
+        "industry_type": "deeptech_semiconductor",
+        "summary": "현재 매크로 환경은 중립적인 수준으로 평가되며, 리스크 레벨은 'medium'으로 판단됩니다. 총점 -2점은 전반적으로 보수적인 접근이 필요한 상황을 시사합니다. 반도체 딥테크 섹터는 원달러 환율 변동성, 미중 규제 리스크, AI Capex 사이클, 고금리 환경, 원자재 가격 등 다양한 요인의 영향을 받을 수 있습니다.",
+        "key_thesis": [
+          "신용스프레드_bbb- 고수준에서 축소 → 신용 리스크 완화 신호",
+          "신용스프레드_aa- 축소 → 신용 리스크 완화",
+          "미국_국채_10년 하락 → 글로벌 유동성 부담 완화",
+          "미국_국채_13주 하락 → 글로벌 유동성 부담 완화"
+        ],
+        "key_risks": [
+          "원달러 환율 상승세 지속 (1495.1원)",
+          "부정적 뉴스 키워드 수 (6개)",
+          "규제 리스크 키워드 수 (3개)"
+        ],
+        "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
+        "metrics": {
+          "macro_score": -2,
+          "macro_signal": "HOLD",
+          "risk_level": "NEUTRAL",
+          "ecos_daily": {
+            "국고채_10년_level": 4.085,
+            "국고채_10년_diff": 0.041,
+            "국고채_10년_zone": "high",
+            "국고채_3년_level": 3.654,
+            "국고채_3년_diff": 0.019,
+            "국고채_3년_zone": "high",
+            "콜금리_level": 2.524,
+            "콜금리_diff": 0.0,
+            "콜금리_zone": "neutral",
+            "cd금리_91일_level": 2.81,
+            "cd금리_91일_diff": 0.0,
+            "cd금리_91일_zone": "neutral",
+            "원달러_level": 1495.1,
+            "원달러_diff": 10.8,
+            "원달러_zone": "high",
+            "신용스프레드_bbb-_level": 6.429,
+            "신용스프레드_bbb-_diff": -0.008,
+            "신용스프레드_bbb-_zone": "high",
+            "신용스프레드_aa-_level": 0.63,
+            "신용스프레드_aa-_diff": -0.008,
+            "신용스프레드_aa-_zone": "low"
+          },
+          "external_daily": {
+            "미국_국채_10년_level": 4.453,
+            "미국_국채_10년_diff": -0.028,
+            "미국_국채_10년_zone": "neutral",
+            "미국_국채_13주_level": 3.588,
+            "미국_국채_13주_diff": -0.012,
+            "미국_국채_13주_zone": "neutral",
+            "달러인덱스_dxy_level": 98.793,
+            "달러인덱스_dxy_diff": 0.313,
+            "달러인덱스_dxy_zone": "neutral",
+            "유가_wti_diff": -0.1,
+            "유가_brent_diff": -0.46,
+            "구리_diff": -0.021
+          },
+          "news_signal": {
+            "positive_keyword_count": 3,
+            "negative_keyword_count": 6
+          },
+          "regulation_signal": {
+            "regulation_risk_keyword_count": 3
+          }
+        },
+        "audit_trace": {
+          "original_claim_count": 1,
+          "original_evidence_count": 16,
+          "removed_fields_for_chair": [
+            "claims",
+            "confidence",
+            "evidence",
+            "evidences",
+            "grounding_check",
+            "opinion",
+            "post_atomic_grounding_check",
+            "pre_sanitize_grounding_check",
+            "raw_payload"
+          ],
+          "compact_source": "agent_specific_peer_aware_compact",
+          "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+        },
+        "watch_points": [
+          "{\"indicator\": \"원달러 환율\", \"current\": \"1495.1원 수준으로 상승세를 보임\", \"threshold\": \"1500원 돌파 및 지속적인 상승은 수요 둔화 우려 증폭\", \"semiconductor_relevance\": \"수출 기업의 원화 이익 증대 효과 상쇄 및 가격 경쟁력 약화 가능성\"}",
+          "{\"indicator\": \"미국 국채 10년물 금리\", \"current\": \"4.453% 수준으로 소폭 하락\", \"threshold\": \"다시 상승하여 4.5% 이상으로 올라갈 경우 성장주 밸류에이션에 부담\", \"semiconductor_relevance\": \"고금리 환경 장기화 시 반도체 딥테크 기업의 투자 매력도 감소\"}",
+          "{\"indicator\": \"뉴스 심리 지표\", \"current\": \"부정 키워드 수가 긍정 키워드 수를 상회\", \"threshold\": \"부정적 뉴스 지속 시 투자 심리 위축 심화\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 심리 악화 및 주가 하락 압력으로 작용 가능성\"}"
+        ],
+        "output_files": {
+          "macro_signal_json": "data/반도체/코아시아/macro/macro_signal_20260515.json",
+          "macro_signal_csv": "data/반도체/코아시아/macro/macro_signal_20260515.csv",
+          "macro_report_md": "data/반도체/코아시아/macro/macro_report_20260515.md",
+          "macro_json": "data/반도체/코아시아/macro/coasia_macro.json",
+          "macro_agent_packet_json": "data/반도체/코아시아/macro/coasia_macro_agent_packet.json"
+        },
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.845,
+        "auditor_stage_scores": {
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.6667,
+          "stage3_decision_readiness": 0.7
+        },
+        "auditor_issues": [
+          "framework criterion not visible: supply_chain"
+        ],
+        "auditor_recommendation": "보유",
+        "auditor_signal": 0.0,
+        "auditor_decision_basis": [
+          "macro_score -2.00/100",
+          "macro_signal=HOLD"
+        ],
+        "auditor_signal_components": {
+          "macro_signal": 0.0
+        }
+      }
+    ],
+    "compact_packet_paths": {
+      "bundle_path": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\compact_agent_packets\\auditor_chair_packet.json",
+      "agent_packet_paths": {
+        "finance": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\compact_agent_packets\\finance_compact_packet.json",
+        "market": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\compact_agent_packets\\market_compact_packet.json",
+        "tech": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\compact_agent_packets\\tech_compact_packet.json",
+        "valuation": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\compact_agent_packets\\valuation_compact_packet.json",
+        "issue": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\compact_agent_packets\\issue_compact_packet.json",
+        "macro": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\compact_agent_packets\\macro_compact_packet.json"
+      }
+    },
+    "source_files": [
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\_company_common\\company.yaml",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\finance\\코아시아_stock.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\finance\\코아시아_재무.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\finance\\코아시아_재무데이터.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\finance\\코아시아_주식.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_bibliographic_normalized.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_patents_normalized.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_plus_request_targets.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_tech_ml_enriched.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_patent_normalized.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\quanified_metrix.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\quantified_metrics.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\tech_excel_frame_items.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\macro\\macro_signal_20260515.csv",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\finance\\finance_standardize_manifest.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\finance\\코아시아_finance.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\finance\\코아시아_finance_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\market\\coasia_market.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\market\\coasia_market_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_bibliographic_normalized_summary.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_tech_ml_features.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_evidence_harvest.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_formula_rules.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_ip_evidence_composite.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_ip_legal_features.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\issue\\coasia_issue.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\issue\\coasia_issue_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\macro\\coasia_macro.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\macro\\coasia_macro_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\macro\\macro_signal_20260515.json",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_bibliographic_normalized_summary.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_kipris_tech_ml_features.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_chair_summary.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_deep_dive.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_evidence_harvest.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_excel_quantified_metrics.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_formula_rules.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\tech\\coasia_tech_full_appendix.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\issue\\coasia_issue_report.md",
+      "C:\\Agent_6.8\\data\\반도체\\코아시아\\macro\\macro_report_20260515.md"
+    ],
+    "web_items": [],
+    "web_check_enabled": false,
+    "has_source_context": true
+  },
+  "repair_request_paths": {
+    "market": "C:\\Agent_6.8\\data\\반도체\\코아시아\\auditor\\first_auditor\\agent_repair_inbox\\market_repair_request.json"
+  }
+}

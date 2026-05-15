@@ -1,6 +1,6 @@
 # Tech Intake Manifest - 한미반도체 (hanmi)
 
-- status: OK
+- status: READY_WITHOUT_AGENT
 - source_csv: C:\Agent_6.8\data\반도체\한미반도체\tech\hanmi_kipris_bibliographic_normalized.csv
 - kipris_plus_network_enabled: False
 - kipris_mode: free_local_fallback
@@ -17,4 +17,3 @@
 - run_tech_ip_ml: DONE (0)
 - run_tech_ml_signal: DONE (0)
 - check_ip_evidence_bridge_one: DONE (0)
-- main_py_tech_agent: DONE (0)

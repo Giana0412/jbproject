@@ -1,0 +1,304 @@
+{
+  "agent_name": "finance",
+  "company_name": "코아시아",
+  "company_dir": "coasia",
+  "industry_type": "deeptech_cf",
+  "summary": "코아시아는 2023년 이후 매출이 감소세를 보였으나 2025년에는 소폭 반등하며 역성장에서 벗어나는 흐름을 나타냈다. 그러나 영업이익률과 순이익률은 여전히 큰 폭의 마이너스를 기록하며 수익성 개선이 시급한 상황이다. 부채비율은 지속적으로 상승하여 재무 건전성에 대한 우려가 제기된다. 최근 1개월 주가 데이터는 상당한 변동성을 보이며, 연간 수익률 또한 큰 폭의 하락과 상승을 반복하는 등 높은 변동성을 시사한다.",
+  "key_thesis": [
+    "2025년 매출성장률이 4.84%로 전환되며 2년 연속의 역성장에서 벗어나는 모습을 보였다.",
+    "2025년 영업이익률이 -0.60%로 개선되며 적자 폭이 축소되는 추세를 나타냈다.",
+    "2025년 연수익률은 -9.18%로 전년도(-47.75%) 대비 개선되었으나 여전히 마이너스다.",
+    "2025년 연간 MDD는 -34.79%로 전년도(-69.84%) 대비 완화되었다."
+  ],
+  "key_risks": [
+    "2023년부터 2025년까지 영업이익률이 지속적으로 -6.75%에서 -0.60% 사이의 큰 폭 마이너스를 기록하며 수익성 확보에 어려움을 겪고 있다.",
+    "2023년 -28.68%에서 2025년 -15.77%로 ROE가 개선되었으나 여전히 음수 값을 유지하며 자본 대비 수익성이 부진하다.",
+    "부채비율이 2023년 153.97%에서 2025년 195.95%로 지속적으로 상승하여 재무 레버리지 부담이 증가하고 있다.",
+    "2025년 연간 MDD가 -34.79%로 여전히 높은 수준이며, 최근 1개월 주가 데이터에서도 상당한 변동성과 드로다운이 관찰되어 투자 위험이 크다.",
+    "2024년 OCF가 -722.97억 원으로 큰 폭의 마이너스를 기록했으며, 2025년에도 129.62억 원으로 소폭 개선되었으나 CAPEX 지출로 인해 FCF는 -64.63억 원으로 마이너스를 유지하고 있어 현금 창출 능력에 대한 면밀한 검토가 필요하다.",
+    "영업이익률 -0.60%로 수익성 부담을 확인해야 합니다.",
+    "부채비율 195.95%로 재무 레버리지 부담을 확인해야 합니다.",
+    "연간 MDD -34.79%로 주가 낙폭 리스크를 확인해야 합니다."
+  ],
+  "report_core_points": [
+    "매출성장률: 코아시아 2025 기준 매출성장률 값은 4.84%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다.",
+    "영업이익률: 코아시아 2025 기준 영업이익률 값은 -0.60%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
+    "ROE: 코아시아 2025 기준 ROE 값은 -15.77%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다.",
+    "FCF: 코아시아 2025 기준 FCF 값은 -6,462,985,878원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "부채비율: 코아시아 2025 기준 부채비율 값은 195.95%이며, 재무 레버리지와 안정성 부담을 확인하는 지표입니다.",
+    "연수익률: 코아시아 2026 기준 연수익률 값은 -9.18%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 코아시아 2026 기준 연간 MDD 값은 -34.79%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 코아시아 2026 기준 거래량 값은 313055.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 코아시아 2026 기준 이동평균 대비 비율 값은 0.96배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "변동성지수"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.001",
+      "source_type": "financial_csv",
+      "source": "코아시아_재무.csv",
+      "metric": "sales_growth_%",
+      "label": "매출성장률",
+      "value": 4.840287377645325,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "코아시아 2025 기준 매출성장률 값은 4.84%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.002",
+      "source_type": "financial_csv",
+      "source": "코아시아_재무.csv",
+      "metric": "operating_margin_%",
+      "label": "영업이익률",
+      "value": -0.5965895173128866,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "코아시아 2025 기준 영업이익률 값은 -0.60%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.003",
+      "source_type": "financial_csv",
+      "source": "코아시아_재무.csv",
+      "metric": "ROE_%",
+      "label": "ROE",
+      "value": -15.77199515757502,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "코아시아 2025 기준 ROE 값은 -15.77%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "코아시아_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": -6462985878.0,
+      "unit": "원",
+      "period": "2025",
+      "snippet": "코아시아 2025 기준 FCF 값은 -6,462,985,878원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.005",
+      "source_type": "financial_csv",
+      "source": "코아시아_재무.csv",
+      "metric": "debt_ratio_%",
+      "label": "부채비율",
+      "value": 195.94818703283445,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "코아시아 2025 기준 부채비율 값은 195.95%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "코아시아_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": -9.18,
+      "unit": "%",
+      "period": "2026",
+      "snippet": "코아시아 2026 기준 연수익률 값은 -9.18%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "코아시아_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -34.79,
+      "unit": "%",
+      "period": "2026",
+      "snippet": "코아시아 2026 기준 연간 MDD 값은 -34.79%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "코아시아_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 313055.0,
+      "unit": "주",
+      "period": "2026",
+      "snippet": "코아시아 2026 기준 거래량 값은 313055주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "코아시아_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 0.9634,
+      "unit": "배",
+      "period": "2026",
+      "snippet": "코아시아 2026 기준 이동평균 대비 비율 값은 0.9634배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "코아시아_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 5440.0,
+      "unit": "원",
+      "period": "2026-05-13",
+      "snippet": "코아시아 2026-05-13 최근 종가 값은 5,440원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "코아시아 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.001",
+      "text": "코아시아 2025 기준 매출성장률 값은 4.84%입니다.",
+      "evidence_ids": [
+        "finance.ev.001"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.002",
+      "text": "코아시아 2025 기준 영업이익률 값은 -0.60%입니다.",
+      "evidence_ids": [
+        "finance.ev.002"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.003",
+      "text": "코아시아 2025 기준 ROE 값은 -15.77%입니다.",
+      "evidence_ids": [
+        "finance.ev.003"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "코아시아 2025 기준 FCF 값은 -6,462,985,878원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.005",
+      "text": "코아시아 2025 기준 부채비율 값은 195.95%입니다.",
+      "evidence_ids": [
+        "finance.ev.005"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "코아시아 2026 기준 연수익률 값은 -9.18%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "코아시아 2026 기준 연간 MDD 값은 -34.79%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "코아시아 2026 기준 거래량 값은 313055주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "코아시아 2026 기준 이동평균 대비 비율 값은 0.9634배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=코아시아_재무.csv",
+    "stock_csv=코아시아_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "필수 지표 산출 한계: 변동성지수"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2025,
+      "sales": 375129006470.0,
+      "operating_income": -2237980329.0,
+      "net_income": -19202865906.0,
+      "total_assets": 360325583031.0,
+      "total_liabilities": 238572655046.0,
+      "total_equity": 121752927985.0,
+      "ocf": 12961694124,
+      "capex": 19424680002,
+      "fcf": -6462985878,
+      "sales_growth_%": 4.840287377645325,
+      "operating_margin_%": -0.5965895173128866,
+      "net_margin_%": -5.119003216173768,
+      "debt_ratio_%": 195.94818703283445,
+      "ROE_%": -15.77199515757502
+    },
+    "latest_stock_metric": {
+      "year": 2026,
+      "annual_return_%": -9.18,
+      "annual_mdd_%": -34.79
+    },
+    "latest_yearly_summary": {
+      "year": 2026,
+      "close_start": 5990.0,
+      "close_end": 5440.0,
+      "close_high": 6540.0,
+      "close_low": 4265.0,
+      "volume_mean": 313055.0,
+      "volume_ma_ratio_mean": 0.9634
+    },
+    "latest_recent_stock_row": {
+      "Date": "2026-05-13",
+      "Open": 5230.0,
+      "High": 5580.0,
+      "Low": 5020.0,
+      "Close": 5440.0,
+      "Volume": 172397,
+      "Change": 0.0401529636711281,
+      "VKOSPI": NaN,
+      "일수익률_%": 4.01529636711281,
+      "누적최고가": 10180.0,
+      "드로다운_%": -46.56188605108055,
+      "거래량_20일평균": 226032.4,
+      "거래량_이동평균대비비율": 0.7627092399142777
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

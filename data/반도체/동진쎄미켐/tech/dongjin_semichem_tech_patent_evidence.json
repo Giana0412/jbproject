@@ -1,0 +1,235 @@
+{
+  "version": "v14_kipris_ipc_refined",
+  "company_dir": "dongjin_semichem",
+  "company_name": "동진쎄미켐",
+  "source_files": [
+    "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_bibliographic_normalized.csv",
+    "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_patents_normalized.csv",
+    "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_tech_patent_normalized.csv"
+  ],
+  "raw_record_count": 0,
+  "normalized_record_count": 0,
+  "company_matched_record_count": 0,
+  "effective_record_count": 0,
+  "records": [],
+  "representative_patents": [],
+  "metrics": [
+    {
+      "metric_name": "특허 원천 파일 수",
+      "value": 0,
+      "unit": "개",
+      "formula": "KIPRIS/특허 파일명으로 인식된 원천 파일 수",
+      "detail": null
+    },
+    {
+      "metric_name": "정규화 특허 레코드 수",
+      "value": 0,
+      "unit": "건",
+      "formula": "KIPRIS CSV/XLSX/TXT/JSON을 표준 특허 레코드로 변환 후 중복 제거한 수",
+      "detail": null
+    },
+    {
+      "metric_name": "출원인/권리자 회사 매칭 특허 수",
+      "value": 0,
+      "unit": "건",
+      "formula": "출원인·권리자·본문에서 회사명/별칭이 확인된 특허 수",
+      "detail": null
+    },
+    {
+      "metric_name": "등록 특허 수",
+      "value": 0,
+      "unit": "건",
+      "formula": "등록번호가 있거나 등록상태가 확인된 회사 매칭 특허 수",
+      "detail": null
+    },
+    {
+      "metric_name": "존속 가능 특허 수",
+      "value": 0,
+      "unit": "건",
+      "formula": "등록 특허 중 소멸·취하·거절·포기·무효로 분류되지 않은 특허 수",
+      "detail": null
+    },
+    {
+      "metric_name": "최근 5년 특허 수",
+      "value": 0,
+      "unit": "건",
+      "formula": "출원/등록 연도가 2021년 이후인 회사 매칭 특허 수",
+      "detail": null
+    },
+    {
+      "metric_name": "IPC/CPC 기술분류 수",
+      "value": 0,
+      "unit": "개",
+      "formula": "회사 매칭 특허의 IPC/CPC prefix 고유 개수",
+      "detail": []
+    },
+    {
+      "metric_name": "H01L 반도체 IPC 특허 수",
+      "value": 0,
+      "unit": "건",
+      "formula": "IPC/CPC prefix가 H01L인 반도체 장치·공정 관련 특허 수",
+      "detail": null
+    },
+    {
+      "metric_name": "반도체 핵심 IPC 특허 수",
+      "value": 0,
+      "unit": "건",
+      "formula": "H01L/H10B/H10W/G01R/G06F/C23C 등 반도체 관련 IPC/CPC prefix가 포함된 특허 수",
+      "detail": null
+    },
+    {
+      "metric_name": "특허-기술 키워드 매칭 수",
+      "value": 0,
+      "unit": "회",
+      "formula": "특허 제목·초록·청구항 내 기술 키워드 출현 횟수",
+      "detail": {}
+    },
+    {
+      "metric_name": "특허 포트폴리오 연도 범위",
+      "value": "연도 미확인",
+      "unit": "",
+      "formula": "회사 매칭 특허의 출원/등록 연도 범위",
+      "detail": null
+    },
+    {
+      "metric_name": "KIPRIS 총 특허 수",
+      "value": 0.0,
+      "unit": "건",
+      "detail": "정규화된 KIPRIS 원천 CSV 기준 전체 특허 레코드 수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS 등록 특허 수(추정)",
+      "value": 0.0,
+      "unit": "건",
+      "detail": "register_status/register_number/register_date 기반 등록 특허 수 추정치입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS 존속 가능 특허 수(추정)",
+      "value": 0.0,
+      "unit": "건",
+      "detail": "등록 상태와 권리상태 추정 로직을 반영한 존속 가능 특허 수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS 반도체 관련 IPC 특허 수",
+      "value": 0.0,
+      "unit": "건",
+      "detail": "반도체 관련 IPC/CPC 분류와 연결되는 특허 수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS H01L 핵심 IPC 특허 수",
+      "value": 0.0,
+      "unit": "건",
+      "detail": "H01L 반도체 소자·패키징 관련 핵심 IPC 특허 수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS 법적 안정성 점수",
+      "value": 10.0,
+      "unit": "점",
+      "detail": "등록률·존속률·부정 처분 비중을 반영한 권리 안정성 점수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS 포트폴리오 모멘텀 점수",
+      "value": 0.0,
+      "unit": "점",
+      "detail": "최근 출원 비중과 포트폴리오 최신성을 반영한 점수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS 기술 적합도 점수",
+      "value": 0.0,
+      "unit": "점",
+      "detail": "반도체 IPC 비중, H01L 특허, 기술 키워드 매칭을 반영한 점수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS Tech ML 종합 점수",
+      "value": 4.0,
+      "unit": "점",
+      "detail": "권리 안정성, 포트폴리오 모멘텀, 기술 적합도를 종합한 KIPRIS 기반 Tech ML 점수입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    },
+    {
+      "metric_name": "KIPRIS Tech-to-Value Bridge 보정점",
+      "value": -2.0,
+      "unit": "점",
+      "detail": "직접 사업화 근거가 아니라 IP 품질 보조 신호로만 사용하는 보수적 Bridge 보정점입니다.",
+      "source_type": "kipris_tech_ml_features",
+      "source": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+    }
+  ],
+  "kipris_tech_ml_features": {
+    "company_slug": "dongjin_semichem",
+    "company_name": "동진쎄미켐",
+    "field": "반도체",
+    "source_csv": "data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_patents_normalized.csv",
+    "enriched_csv": "data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_enriched.csv",
+    "generated_at": "2026-05-15T14:02:35",
+    "core_counts": {
+      "total_patents": 0,
+      "registered_patents_estimated": 0,
+      "alive_patents_estimated": 0,
+      "negative_disposal_patents_estimated": 0,
+      "recent_5y_application_patents": 0,
+      "h01l_core_patents": 0,
+      "semiconductor_related_ipc_patents": 0,
+      "ipc_subclass_count": 0,
+      "ipc_main_group_count": 0,
+      "tech_keyword_match_total": 0,
+      "tech_keyword_match_avg": 0.0
+    },
+    "core_rates": {
+      "registration_rate_estimated": null,
+      "alive_rate_total_estimated": null,
+      "alive_rate_among_registered_estimated": null,
+      "negative_disposal_rate_estimated": null,
+      "recent_5y_application_rate": null,
+      "h01l_core_rate": null,
+      "semiconductor_related_ipc_rate": null
+    },
+    "year_features": {
+      "application_year_min": null,
+      "application_year_max": null,
+      "application_year_span": null,
+      "recent_5y_threshold": 2021
+    },
+    "scores": {
+      "legal_stability_score_estimated": 10.0,
+      "portfolio_momentum_score": 0.0,
+      "ip_technology_fit_score": 0.0,
+      "kipris_tech_ml_score": 4.0
+    },
+    "tech_to_value_bridge_adjustment": {
+      "bridge_adjustment_points": -2.0,
+      "bridge_signal": "IP_QUALITY_WEAK",
+      "usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence."
+    },
+    "top_ipc_subclass": {},
+    "top_ipc_main_group": {},
+    "top_applicants": {},
+    "cautions": [
+      "final_disposal is not present in the source CSV, so legal status is estimated from register_status/register_number/register_date.",
+      "register_date appears unavailable or unparsable in the current source, so registration year range should not be overclaimed.",
+      "KIPRIS/IP score supports technology defensibility, but customer adoption, mass production, sales conversion, and FCF conversion must be verified separately."
+    ],
+    "_source_path": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech\\dongjin_semichem_kipris_tech_ml_features.json"
+  },
+  "docs": [],
+  "quality_flags": [
+    "특허 원천 파일은 있으나 정규화 가능한 레코드가 없습니다."
+  ]
+}

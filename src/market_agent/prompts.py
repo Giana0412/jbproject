@@ -68,6 +68,8 @@ MARKET_PROMPT = ChatPromptTemplate.from_template("""
 3. qualitative_rubric에는 7개 기준을 모두 포함하세요.
 4. bwm_assessment에는 best_criterion, worst_criterion, judgment_effect를 포함하세요.
 5. 수치가 있으면 value, unit, period, source, snippet을 포함하세요.
+6. 모든 reason, summary, interpretation 필드는 1~2문장(50자 이내)으로 간결하게 작성하세요.
+7. claims는 최대 3개, evidences는 최대 5개만 작성하세요.
 
 아래 JSON 형식으로만 반환하세요:
 {{

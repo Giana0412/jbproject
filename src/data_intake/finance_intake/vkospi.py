@@ -1,23 +1,50 @@
+from __future__ import annotations
+
+from importlib import import_module
+from pathlib import Path
+from typing import Any
+
 import pandas as pd
 import requests
-from playwright.sync_api import sync_playwright
 
 
 KRX_URL = "https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201010305"
 API_URL = "https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd"
 
 
-def get_krx_session() -> requests.Session:
+def _sync_playwright() -> Any:
+    """Load playwright only when the manual KRX session helper is used.
+
+    This removes the IDE/Pylance yellow warning on
+    `from playwright.sync_api import sync_playwright` in environments where
+    playwright is not installed. The finance pipeline can still run without
+    playwright; only the optional browser-login KRX helper needs it.
+    """
+    try:
+        module = import_module("playwright.sync_api")
+        return getattr(module, "sync_playwright")
+    except Exception as exc:
+        raise RuntimeError(
+            "playwright is optional and is only needed for manual KRX browser-session collection. "
+            "Install it only if you need this helper: "
+            "pip install playwright && python -m playwright install chromium"
+        ) from exc
+
+
+def get_krx_session(headless: bool = False) -> requests.Session:
+    sync_playwright = _sync_playwright()
+
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.chromium.launch(headless=headless)
 
         context = browser.new_context()
         page = context.new_page()
 
         page.goto(KRX_URL, wait_until="networkidle")
 
-        print("브라우저에서 KRX 로그인하세요.")
-        input("로그인 완료 후 Enter: ")
+        if not headless:
+            print("브라우저에서 KRX 로그인이 필요한 경우 로그인하세요.")
+            input("로그인 완료 후 Enter: ")
 
         cookies = context.cookies()
 
@@ -94,16 +121,13 @@ def fetch_vkospi(session: requests.Session) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    from pathlib import Path
-
-    # schemas.py와 동일한 경로 규칙 (finance_intake 기준 4단계 상위 = 프로젝트 루트)
     OUTPUT_PATH = (
         Path(__file__).resolve().parents[3]
         / "data" / "finance_data" / "vkospi_data" / "vkospi.csv"
     )
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    session = get_krx_session()
+    session = get_krx_session(headless=False)
     df = fetch_vkospi(session)
 
     print(df.head())
