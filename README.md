@@ -1,4 +1,4 @@
-# AlphaProve: 딥테크 상장기업 신용·가치평가 멀티에이전트 프레임워크
+﻿# AlphaProve: 딥테크 상장기업 신용·가치평가 멀티에이전트 프레임워크
 
 개인투자자가 접근하기 어려운 딥테크 상장기업의 **재무 체력, 시장성, 기술/IP, 독립 가치평가, 이슈, 거시환경**을 6개 전문 에이전트가 분석하고, **First Auditor**와 **Chair Agent**가 검증·통합해 설명 가능한 투자 보고서와 대시보드용 산출물을 생성하는 프로젝트입니다.
 
@@ -514,7 +514,7 @@ requirements.txt
 권장 기업 목록 파일 형식은 다음과 같습니다.
 
 ```text
-data\반도체\_sector_common\universe\selected_25_companies.csv
+data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv
 ```
 
 CSV 컬럼은 최소한 아래 2개를 포함합니다.
@@ -533,7 +533,7 @@ ltc,엘티씨
 
 ---
 
-### 13-1. 25개 기업 목록 불러오기
+### 13-1. 25개/30개 기업 목록 불러오기
 
 PowerShell에서 실행합니다.
 
@@ -544,7 +544,7 @@ $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
 .\.venv\Scripts\Activate.ps1
 
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 ```
 
 목록이 제대로 읽혔는지 확인합니다.
@@ -870,7 +870,7 @@ foreach ($c in $companies) {
 25개 기업 전체를 안정적으로 돌릴 때는 아래 순서를 권장합니다.
 
 ```text
-1. selected_25_companies.csv 준비
+1. universe_30_semiconductor_20260514.csv 준비
 2. data-intake 전체 또는 agent별 intake 실행
 3. finance / market / tech / valuation / issue / macro 실행
 4. auditor 실행
@@ -887,7 +887,7 @@ $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
 .\.venv\Scripts\Activate.ps1
 
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 
 foreach ($c in $companies) {
   Write-Host "============================================================"
@@ -955,7 +955,7 @@ foreach ($c in $companies) {
 25개 기업 실행 후 누락된 Chair 보고서를 확인합니다.
 
 ```powershell
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 
 foreach ($c in $companies) {
   $report = ".\data\반도체\$($c.company)\chair\$($c.company_dir)_chair_report.md"
@@ -1007,7 +1007,7 @@ core_negative_count
 PowerShell에서 JSON 존재 여부만 먼저 확인합니다.
 
 ```powershell
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 
 foreach ($c in $companies) {
   $packet = ".\data\반도체\$($c.company)\auditor\first_auditor\compact_agent_packets\auditor_chair_packet.json"
@@ -1030,4 +1030,5 @@ foreach ($c in $companies) {
 
 `created_at`은 실제 파일 생성일이고, `evaluation_asof_date`는 판단 기준일입니다.  
 과거 데이터로 성과평가를 할 때는 `created_at`이 오늘이어도, 입력 데이터와 프롬프트가 `evaluation_asof_date` 기준으로 고정되어 있어야 합니다.
+
 
