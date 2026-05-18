@@ -11,6 +11,10 @@ DATA_FOLDER      = "data/market_excel"
 
 
 def upload_to_github(file_path: str, commit_message: str | None = None) -> bool:
+    if not (Path(GITHUB_REPO_PATH) / ".git").exists():
+        print("  [GitHub] git repository 아님 → 업로드 건너뜀")
+        return True
+
     src      = Path(file_path)
     dest_dir = Path(GITHUB_REPO_PATH) / DATA_FOLDER
     dest_dir.mkdir(parents=True, exist_ok=True)

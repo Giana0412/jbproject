@@ -146,6 +146,7 @@ python main.py data-intake --company-dir nepes --company "네패스" --agents "m
 
 시장분석과 이슈분석은 별도 intake 없이 에이전트가 직접 실행될 수 있습니다.
 
+
 ```powershell
 python main.py market --company-dir nepes --company "네패스"
 python main.py issue --company-dir nepes --company "네패스"
@@ -1031,439 +1032,228 @@ foreach ($c in $companies) {
 `created_at`은 실제 파일 생성일이고, `evaluation_asof_date`는 판단 기준일입니다.  
 과거 데이터로 성과평가를 할 때는 `created_at`이 오늘이어도, 입력 데이터와 프롬프트가 `evaluation_asof_date` 기준으로 고정되어 있어야 합니다.
 
-# 18. AlphaProve Agent History DB-only 실행 패치
+# 18. Google Sheets History Backend
 
-## 핵심 변경
+이 패치는 기존 `data/agent_history.db` 방식 대신 Google Sheets를 history DB처럼 사용합니다.
+입력 agent snapshot JSON과 Chair/Auditor 결과 JSON은 로컬 파일로 새로 만들지 않고 Google Sheets에 저장합니다.
+로컬에는 특정 날짜의 auditor/chair 요약 CSV만 생성합니다.
 
-이번 패치는 `agent_history.db`를 단순 파일 경로 목록이 아니라 **입력 JSON 본문과 결과 JSON/MD 본문을 모두 저장하는 저장소**로 사용하게 합니다.
-
-### 기존 정식 JSON 위치
-
-정식 agent JSON은 그대로 아래 위치가 기준입니다.
-
-```text
-data/반도체/<기업명>/<agent>/<json 파일>
-```
-
-예:
-
-```text
-data/반도체/네패스/market/nepes_market_agent_packet.json
-data/반도체/네패스/chair/nepes_chair_agent_packet.json
-```
-
-## 1. DB 초기화/문법 확인
+## 1. 설치
 
 ```powershell
 cd C:\Agent_6.8
-$env:PYTHONPATH=(Resolve-Path .\src).Path
-$env:PYTHONUTF8="1"
-$env:PYTHONIOENCODING="utf-8"
-
-python -m py_compile .\src\common\agent_history.py
-python -m py_compile .\src\chair_agent\graph.py
-python -m py_compile .\scripts\archive_agent_outputs_to_history_db.py
-python -m py_compile .\scripts\run_chair_history_db_only_all.py
-python -m py_compile .\scripts\export_agent_history_results_to_csv.py
-python -m py_compile .\scripts\quarantine_sector_common_generated_json.py
+.\.venv\Scripts\Activate.ps1
+pip install google-api-python-client google-auth google-auth-httplib2
 ```
 
----
+## 2. Google Sheets 준비
 
-## 2. 현재 agent JSON을 history DB에 저장
+1. Google Cloud에서 Service Account를 만듭니다.
+2. Service Account JSON 키를 내려받습니다.
+3. Google Spreadsheet를 하나 만듭니다.
+4. 해당 Spreadsheet를 Service Account 이메일에 편집 권한으로 공유합니다.
+5. `.env` 또는 PowerShell에 아래 값을 설정합니다. 실제 키 파일은 절대 커밋하지 않습니다.
+
+```powershell
+$env:ALPHAPROVE_HISTORY_BACKEND="sheets"
+$env:ALPHAPROVE_HISTORY_SPREADSHEET_ID="구글스프레드시트_ID"
+$env:ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE="C:\\Agent_6.8\\secrets\\service_account.json"
+```
+
+## 3. 연결 확인
+
+```powershell
+python .\scripts\check_google_sheets_history_setup.py
+```
+
+성공하면 다음 4개 sheet가 자동 생성됩니다.
+
+- `agent_snapshots`
+- `agent_snapshot_chunks`
+- `agent_run_results`
+- `agent_run_result_chunks`
+
+JSON payload는 gzip+base64로 압축한 뒤 30,000자 단위 chunk로 나누어 저장합니다. Google Sheets의 셀 글자 수 제한을 피하기 위한 구조입니다.
+
+## 4. 2025-05-01 입력 snapshot 저장
 
 단일 기업:
 
 ```powershell
-python .\scripts\archive_agent_outputs_to_history_db.py `
+python .\scripts\archive_agent_outputs_to_google_sheets.py `
   --field "반도체" `
   --company-dir nepes `
   --company "네패스" `
   --as-of-date "2025-05-01"
 ```
 
-30개 기업 전체:
+30개 기업:
 
 ```powershell
-python .\scripts\archive_agent_outputs_to_history_db.py `
+python .\scripts\archive_agent_outputs_to_google_sheets.py `
   --field "반도체" `
   --as-of-date "2025-05-01" `
   --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 ```
 
-이때 DB에는 `source_file`만 저장되는 것이 아니라 `payload_json`에 실제 JSON 본문이 저장됩니다.
-
----
-
-## 3. DB snapshot을 입력으로 Chair 실행 + 결과도 DB에만 저장
-
-테스트 2개:
+## 5. Sheets snapshot을 입력으로 Chair 재실행 후 결과도 Sheets에 저장
 
 ```powershell
-python .\scripts\run_chair_history_db_only_all.py `
-  --field "반도체" `
-  --as-of-date "2025-05-01" `
-  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
-  --limit 2 `
-  --fail-open
-```
-
-30개 전체:
-
-```powershell
-python .\scripts\run_chair_history_db_only_all.py `
+python .\scripts\run_chair_google_sheets_only_all.py `
   --field "반도체" `
   --as-of-date "2025-05-01" `
   --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
   --fail-open
 ```
 
-이 스크립트는 내부적으로 아래 환경변수를 켭니다.
+이 모드에서는 `ALPHAPROVE_SHEETS_DB_ONLY=1`이 자동 설정됩니다. Chair/Auditor 결과 JSON/MD를 로컬에 쓰지 않고 Google Sheets에 저장합니다.
 
-```text
-ALPHAPROVE_USE_AGENT_HISTORY=1
-ALPHAPROVE_DB_ONLY_OUTPUT=1
-ALPHAPROVE_AS_OF_DATE=2025-05-01
-ALPHAPROVE_FIELD=반도체
-```
+## 6. 해당 날짜의 auditor/chair CSV만 로컬로 추출
 
-따라서 Chair는 각 agent를 새로 돌리지 않고 `agent_history.db`의 입력 JSON을 읽습니다. Chair 최종 JSON/MD도 로컬 chair 폴더에 쓰지 않고 `agent_run_results` 테이블에 저장합니다.
-
-단, Auditor 내부 receipt 등 기존 코드의 일부 중간 파일은 별도 모듈에서 생성될 수 있습니다. 이번 패치의 핵심은 **Chair 산출물 JSON/MD를 DB 중심으로 전환**하는 것입니다.
-
----
-
-## 4. CSV 저장 위치
-
-DB-only 실행 결과 CSV는 아래에만 저장됩니다.
-
-```text
-data/반도체/_sector_common/history_db_exports/
-```
-
-즉, 향후 1년치 일일 실행에서는 날짜별로 DB에 저장하고, 로컬에는 CSV만 남기는 구조로 운영할 수 있습니다.
-
----
-
-## 5. DB에 저장된 Chair 결과만 다시 CSV로 export
+실행 로그에 나온 run_id를 사용합니다.
 
 ```powershell
-python .\scripts\export_agent_history_results_to_csv.py `
+python .\scripts\export_google_sheets_history_date_to_csv.py `
   --field "반도체" `
   --as-of-date "2025-05-01" `
-  --run-id "위에서_출력된_run_id"
+  --run-id "chair_sheets_2025-05-01_실행시각"
 ```
 
----
-
-## 6. 기존 파일 중 없애도 되는 것
-
-삭제해도 되는 후보는 **정식 agent JSON이 아닌 배치 복사본/로그/백업 폴더**입니다.
-
-삭제/격리 가능:
+생성 위치:
 
 ```text
-data/반도체/_sector_common/chair_rerun_outputs
-data/반도체/_sector_common/chair_rerun_backups
-data/반도체/_sector_common/chair_rerun_logs
-data/반도체/_sector_common/chair_rerun_results
-data/반도체/_sector_common/chair_replay_logs
-data/반도체/_sector_common/chair_replay_results
+data\반도체\_sector_common\history_sheets_exports\2025-05-01_실행시각\
 ```
 
-삭제하면 안 되는 기준 파일:
+생성 파일:
 
-```text
-data/agent_history.db
-data/반도체/<기업명>/<agent>/*.json
-data/반도체/_sector_common/universe/*.csv
-src/common/agent_history.py
-src/chair_agent/graph.py
-scripts/archive_agent_outputs_to_history_db.py
-scripts/run_chair_history_db_only_all.py
-```
+- `auditor_chair_packets_2025-05-01.csv`
+- `chair_results_2025-05-01.csv`
+- `auditor_chair_dataset_2025-05-01.csv`
 
-정리 원칙:
+## 7. 기존 DB 방식에서 정리해도 되는 것
 
-```text
-정식 원본: data/반도체/<기업명>/<agent>/
-일괄 실행 복사본: data/반도체/_sector_common/chair_rerun_outputs 등
-DB 저장본: data/agent_history.db
-최종 비교/성과용 표: data/반도체/_sector_common/history_db_exports/*.csv
-```
+아래는 더 이상 커밋하지 않습니다.
 
-# 19. AlphaProve History DB-only v2: auditor_chair_packet 저장 포함
+- `data\agent_history.db`
+- `data\agent_history.db-*`
+- `data\반도체\_sector_common\history_db_exports\`
+- DB-only export 임시 CSV들
 
-## 목적
+기존 DB 관련 스크립트는 팀 히스토리 보존 목적이면 남겨도 되지만, 새 흐름에서는 사용하지 않습니다.
 
-이 패치는 1년치 과거 일자별 실행을 대비해 아래 3가지를 DB 중심으로 관리합니다.
+- `scripts\archive_agent_outputs_to_history_db.py`
+- `scripts\export_single_date_history_db_readonly.py`
+- `scripts\export_auditor_chair_packets_to_csv.py`
+- `scripts\run_chair_history_db_only_all.py`
 
-1. 각 일자별 입력 agent JSON snapshot 저장
-2. 각 일자별 First Auditor → Chair 전달 패킷(`auditor_chair_packet.json`) DB 저장
-3. Chair 최종 JSON/MD도 DB 저장 후, 로컬에는 CSV export만 생성
+`src\common\agent_history.py`는 삭제하지 마세요. 기존 import 호환을 유지하면서 Google Sheets backend로 라우팅하는 facade입니다.
 
-로컬에 계속 쌓이는 JSON/MD 파일을 줄이고, 성능검증용 CSV는 `data/반도체/_sector_common/history_db_exports/` 아래만 생성하는 구조입니다.
+# AlphaProve Exact Signal History Patch
 
----
+목표는 다음 순서입니다.
 
-## 핵심 테이블
+1. 현재 `data/반도체/<기업>/<agent>`에 이미 만들어진 agent JSON을 그대로 인식하는지 확인한다.
+2. 로컬 기존 `auditor_chair_packet.json`과 Chair JSON에서 각 agent signal 및 Chair 매수/보유/매도 값을 기존 CSV 형식으로 추출한다.
+3. Google Sheets history를 사용할 때 fallback packet으로 진행하지 않고, snapshot 로드 실패 시 즉시 중단한다.
+4. 2025-05-01~2025-05-20 같은 테스트 기간에 대해 일자별 Chair 결과를 Google Sheets에 저장하고, 로컬에는 CSV만 추출한다.
 
-### 1) agent_snapshots
+## 적용 파일
 
-입력 agent 결과를 저장합니다.
+- `src/chair_agent/graph.py`
+  - replay mode 로그를 `agent_history.db`가 아니라 실제 backend label로 표시합니다.
+  - `ALPHAPROVE_USE_AGENT_HISTORY=1`일 때 기본적으로 `ALPHAPROVE_HISTORY_STRICT=1`로 동작하여 agent snapshot 로드 실패 시 fallback packet을 만들지 않고 중단합니다.
+- `scripts/run_chair_google_sheets_only_all.py`
+  - Google Sheets replay 실행 시 strict mode를 강제합니다.
+- `scripts/check_local_agent_json_recognition.py`
+  - 현재 로컬 agent JSON 인식 여부를 CSV로 점검합니다.
+- `scripts/export_local_auditor_chair_signals_exact.py`
+  - 로컬 기존 auditor/chair JSON에서 각 agent signal과 Chair 최종 의견을 추출합니다.
+- `scripts/export_google_sheets_auditor_chair_signals_exact.py`
+  - Google Sheets에 저장된 auditor/chair 결과에서 기존 CSV에 맞는 컬럼으로 추출합니다.
+- `scripts/run_date_range_chair_to_google_sheets.py`
+  - 지정 기간을 일자별로 돌려 auditor/chair 결과를 Google Sheets에 저장합니다.
 
-- finance
-- market
-- tech
-- valuation
-- issue
-- macro
-
-각 row는 `as_of_date + field + company_dir + agent` 기준으로 1개입니다.
-
-### 2) agent_run_results
-
-실행 결과 산출물을 저장합니다.
-
-이번 v2에서 저장되는 output_kind는 아래와 같습니다.
-
-- `auditor_chair_packet_json` : First Auditor가 Chair에 넘기는 compact packet
-- `chair_json` : Chair 최종 JSON
-- `chair_agent_packet_json` : 기존 chair agent packet 역할
-- `chair_report_md` : Chair 최종 보고서 Markdown 본문
-
----
-
-## 적용 후 문법 확인
+## 먼저 실행할 것
 
 ```powershell
 cd C:\Agent_6.8
-$env:PYTHONPATH=(Resolve-Path .\src).Path
 $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
-
-python -m py_compile .\src\common\agent_history.py
-python -m py_compile .\src\chair_agent\graph.py
-python -m py_compile .\scripts\archive_agent_outputs_to_history_db.py
-python -m py_compile .\scripts\archive_auditor_chair_packets_to_history_db.py
-python -m py_compile .\scripts\run_chair_history_db_only_all.py
-python -m py_compile .\scripts\run_chair_history_db_only_date_range_all.py
-python -m py_compile .\scripts\export_agent_history_results_to_csv.py
-python -m py_compile .\scripts\export_auditor_chair_packets_to_csv.py
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+$env:ALPHAPROVE_HISTORY_BACKEND="sheets"
+$env:ALPHAPROVE_HISTORY_SPREADSHEET_ID="실제_스프레드시트_ID"
+$env:ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE="C:\Agent_6.8\secrets\service_account.json"
 ```
 
----
-
-## 1단계: 특정 일자 agent snapshot DB 저장
-
-현재 로컬 agent JSON을 2025-05-01 기준 snapshot으로 DB에 저장합니다.
+## 1단계: 현재 agent JSON 인식 확인
 
 ```powershell
-python .\scripts\archive_agent_outputs_to_history_db.py `
+python .\scripts\check_local_agent_json_recognition.py `
   --field "반도체" `
-  --as-of-date "2025-05-01" `
-  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
-```
-
-이 단계는 입력 agent JSON을 DB에 저장합니다.
-
----
-
-## 2단계: DB snapshot으로 Chair 실행 + auditor_chair_packet DB 저장
-
-2개 기업 테스트:
-
-```powershell
-python .\scripts\run_chair_history_db_only_all.py `
-  --field "반도체" `
-  --as-of-date "2025-05-01" `
   --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
-  --limit 2 `
-  --fail-open
+  --limit 1
 ```
 
 30개 전체:
 
 ```powershell
-python .\scripts\run_chair_history_db_only_all.py `
+python .\scripts\check_local_agent_json_recognition.py `
   --field "반도체" `
-  --as-of-date "2025-05-01" `
-  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
-  --fail-open
-```
-
-이 실행에서는 환경변수로 아래가 자동 설정됩니다.
-
-```text
-ALPHAPROVE_USE_AGENT_HISTORY=1
-ALPHAPROVE_DB_ONLY_OUTPUT=1
-ALPHAPROVE_SAVE_AUDITOR_CHAIR_PACKET_TO_DB=1
-```
-
-따라서 `auditor_chair_packet.json` 파일을 로컬에 복사 저장하지 않고, DB `agent_run_results`에 `agent='auditor'`, `output_kind='auditor_chair_packet_json'`으로 저장합니다.
-
----
-
-## 3단계: auditor_chair_packet만 CSV로 확인
-
-```powershell
-python .\scripts\export_auditor_chair_packets_to_csv.py `
-  --field "반도체" `
-  --as-of-date "2025-05-01" `
-  --run-id "실행시_출력된_run_id"
-```
-
-저장 위치:
-
-```text
-data\반도체\_sector_common\history_db_exports\auditor_chair_packets_*.csv
-```
-
----
-
-## 4단계: 기존 로컬 auditor_chair_packet.json도 DB에 넣고 싶을 때
-
-이미 로컬에 생성된 파일이 있다면 아래로 DB에 archive할 수 있습니다.
-
-```powershell
-python .\scripts\archive_auditor_chair_packets_to_history_db.py `
-  --field "반도체" `
-  --as-of-date "2025-05-01" `
   --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 ```
 
-단일 기업만 저장:
+## 2단계: 로컬 기존 auditor/chair JSON에서 signal CSV 추출
 
 ```powershell
-python .\scripts\archive_auditor_chair_packets_to_history_db.py `
+python .\scripts\export_local_auditor_chair_signals_exact.py `
   --field "반도체" `
   --as-of-date "2025-05-01" `
-  --company-dir nepes `
-  --company "네패스"
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --run-id "local_existing_2025-05-01"
 ```
 
----
-
-## 5단계: 1년치 일자 범위 실행
-
-1년 전체를 바로 돌리기 전에 5영업일 정도로 먼저 테스트하세요.
+## 3단계: Google Sheets snapshot 기반 Chair 재실행
 
 ```powershell
-python .\scripts\run_chair_history_db_only_date_range_all.py `
+python .\scripts\run_chair_google_sheets_only_all.py `
   --field "반도체" `
-  --start-date "2025-05-01" `
-  --end-date "2025-05-09" `
-  --business-days-only `
+  --as-of-date "2025-05-01" `
   --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
-  --limit 2 `
+  --limit 1 `
   --fail-open
 ```
 
-1년치 전체 예시:
+중요: 이제 Google Sheets snapshot을 못 읽으면 fallback packet을 만들지 않고 중단합니다. 이게 정상입니다.
+
+## 4단계: Google Sheets에서 signal CSV 추출
 
 ```powershell
-python .\scripts\run_chair_history_db_only_date_range_all.py `
+python .\scripts\export_google_sheets_auditor_chair_signals_exact.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --run-id "실행_로그에_찍힌_run_id"
+```
+
+전체 run_id 중 최신/전체를 보려면:
+
+```powershell
+python .\scripts\export_google_sheets_auditor_chair_signals_exact.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --include-all-runs
+```
+
+## 5단계: 2025-05-01~2025-05-20 테스트 기간 실행
+
+```powershell
+python .\scripts\run_date_range_chair_to_google_sheets.py `
   --field "반도체" `
   --start-date "2025-05-01" `
-  --end-date "2026-04-30" `
-  --business-days-only `
+  --end-date "2025-05-20" `
   --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --limit 1 `
   --fail-open
 ```
 
-주의: 이 명령은 각 날짜에 대해 `agent_snapshots`가 이미 있어야 합니다. 즉, 날짜별 finance/market/tech/valuation/issue/macro snapshot이 먼저 DB에 들어가 있어야 합니다.
-
----
-
-## 이제 파일 구분
-
-정식 입력 JSON:
-
-```text
-data\반도체\<기업명>\<agent명>\*.json
-```
-
-DB-only historical output:
-
-```text
-data\agent_history.db
-```
-
-CSV export만 유지:
-
-```text
-data\반도체\_sector_common\history_db_exports\*.csv
-```
-
-격리 또는 삭제 가능 후보:
-
-```text
-data\반도체\_sector_common\chair_rerun_outputs
-data\반도체\_sector_common\chair_rerun_backups
-data\반도체\_sector_common\chair_rerun_logs
-data\반도체\_sector_common\chair_rerun_results
-data\반도체\_sector_common\chair_replay_logs
-data\반도체\_sector_common\chair_replay_results
-```
-
-삭제하면 안 되는 것:
-
-```text
-data\agent_history.db
-data\반도체\<기업명>\<agent명>\*.json
-data\반도체\_sector_common\universe\*.csv
-```
-
-# run_id 확인 (터미널 입력)
-
-cd C:\Agent_6.8
-
-@'
-import sqlite3
-from pathlib import Path
-
-db_path = Path("data/agent_history.db")
-
-conn = sqlite3.connect(db_path)
-conn.row_factory = sqlite3.Row
-
-rows = conn.execute("""
-SELECT
-    run_id,
-    field,
-    as_of_date,
-    COUNT(*) AS saved_rows,
-    MIN(created_at) AS first_saved_at,
-    MAX(created_at) AS last_saved_at
-FROM agent_run_results
-WHERE field = ?
-  AND as_of_date = ?
-GROUP BY run_id, field, as_of_date
-ORDER BY MAX(created_at) DESC
-""", ("반도체", "2025-05-01")).fetchall()
-
-print("=" * 80)
-print("[최근 DB 저장 run_id 목록]")
-print("=" * 80)
-
-if not rows:
-    print("저장된 run_id가 없습니다.")
-else:
-    for r in rows:
-        print(
-            f"run_id={r['run_id']} | "
-            f"field={r['field']} | "
-            f"as_of_date={r['as_of_date']} | "
-            f"rows={r['saved_rows']} | "
-            f"last_saved_at={r['last_saved_at']}"
-        )
-
-conn.close()
-'@ | Set-Content .\scripts\list_history_run_ids.py -Encoding UTF8
-
-python .\scripts\list_history_run_ids.py
-
-ex. python .\scripts\export_auditor_chair_packets_to_csv.py `
-  --field "반도체" `
-  --as-of-date "2025-05-01" `
-  --run-id "chair_db_only_2025-05-01_20260518_085442"
+주의: 이 스크립트는 `FINANCE_AS_OF_DATE`, `MARKET_END_DATE`, `ISSUE_START_DATE`, `ISSUE_END_DATE`, `MACRO_AS_OF_DATE` 같은 공통 환경변수를 전달합니다. 각 agent 코드가 이 값을 실제로 읽도록 구현되어 있어야 완전한 과거 재계산입니다. 이 패치의 첫 목적은 기존 JSON 인식과 signal export를 먼저 안정화하는 것입니다.

@@ -1,6 +1,6 @@
 {
   "packet_version": "first_auditor_fixed_3stage_local_v2",
-  "created_at": "2026-05-17T23:55:26.434335+00:00",
+  "created_at": "2026-05-18T11:56:50.296912+00:00",
   "company_dir": "abov",
   "company": "어보브반도체",
   "stage_count": 3,
@@ -16,126 +16,108 @@
   },
   "result": {
     "stage_count": 3,
-    "passed": true,
+    "passed": false,
     "pass_threshold": 0.75,
-    "min_actual_match_ratio": 0.8609,
-    "avg_actual_match_ratio": 0.8898,
-    "failed_agents": [],
+    "min_actual_match_ratio": 0.68,
+    "avg_actual_match_ratio": 0.8595,
+    "failed_agents": [
+      "issue"
+    ],
     "agent_results": {
       "finance": {
         "agent": "finance",
         "status": "PASS",
         "passed": true,
-        "actual_match": 0.8631,
-        "actual_match_ratio": 0.8631,
+        "actual_match": 0.8464,
+        "actual_match_ratio": 0.8464,
         "pass_threshold": 0.75,
         "stage_scores": {
-          "stage1_basic_consistency": 0.8425,
-          "stage2_framework": 0.8333,
-          "stage3_decision_readiness": 1.0
+          "stage1_basic_consistency": 0.945,
+          "stage2_framework": 0.6667,
+          "stage3_decision_readiness": 0.9
         },
         "stages": {
           "stage1": {
             "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
-            "score": 0.8425,
+            "score": 0.945,
             "numeric_guardrail": {
-              "score": 0.65,
-              "checked_numbers": 54,
-              "matched_numbers": 49,
-              "scale_mismatch_examples": [
-                "claim 2,441 ↔ source -24",
-                "claim 2,441 ↔ source -25",
-                "claim 2,441 ↔ source -23.782040818932714",
-                "claim 2,441 ↔ source -24",
-                "claim 2,441 ↔ source -25"
-              ],
-              "issues": [
-                "possible unit/scale mismatch: 2,441",
-                "possible unit/scale mismatch: 324",
-                "possible unit/scale mismatch: 270",
-                "possible unit/scale mismatch: 24일",
-                "possible unit/scale mismatch: -71.26%"
-              ]
+              "score": 1.0,
+              "checked_numbers": 7,
+              "matched_numbers": 7,
+              "scale_mismatch_examples": [],
+              "issues": []
             },
             "source_scope_guardrail": {
               "score": 1.0,
               "issues": []
             },
             "consistency_guardrail": {
-              "score": 1.0,
-              "issues": [],
+              "score": 0.78,
+              "issues": [
+                "same-metric scale inconsistency suspected for fcf: ratio≈2324356601.6 (metrics.fcf=27442748653.0; metrics.fcf_margin_pct=11.8066)"
+              ],
               "warnings": [],
               "checked_company_fields": [
-                "abov",
                 "어보브반도체",
+                "abov",
                 "어보브반도체",
                 "abov",
                 "어보브반도체"
               ],
               "checked_decision_fields_count": 2,
               "checked_metric_buckets": [
-                "annual_return",
                 "debt_ratio",
                 "fcf",
-                "mdd",
-                "operating_margin",
-                "roe",
-                "sales_growth"
+                "operating_margin"
               ]
             },
             "issues": [
-              "possible unit/scale mismatch: 2,441",
-              "possible unit/scale mismatch: 324",
-              "possible unit/scale mismatch: 270",
-              "possible unit/scale mismatch: 24일",
-              "possible unit/scale mismatch: -71.26%"
+              "same-metric scale inconsistency suspected for fcf: ratio≈2324356601.6 (metrics.fcf=27442748653.0; metrics.fcf_margin_pct=11.8066)"
             ],
             "warnings": []
           },
           "stage2": {
             "stage": "stage2_literature_ib_deeptech_framework_validation",
-            "score": 0.8333,
+            "score": 0.6667,
             "framework_sources": [
               "growth/profitability/cash-flow/leverage/liquidity/volatility coverage",
               "IB financing risk: CB/BW overhang, paid-in capital increase, dilution, refinancing pressure",
               "deep-tech finance: R&D must be interpreted with cash-flow and scale-up funding capacity"
             ],
             "coverage": {
-              "growth": true,
+              "growth": false,
               "profitability": true,
               "cash_flow": true,
               "leverage": true,
-              "volatility": true,
-              "capital_dilution": false
+              "volatility": false,
+              "capital_dilution": true
             },
             "issues": [
-              "framework criterion not visible: capital_dilution"
+              "framework criterion not visible: growth",
+              "framework criterion not visible: volatility"
             ]
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 1.0,
+            "score": 0.9,
             "decision": {
               "agent": "finance",
               "agent_ko": "재무",
-              "signal": 0.2125,
+              "signal": 0.1439,
               "recommendation": "보유",
               "basis": [
-                "매출성장률 5.17%",
-                "영업이익률 4.16%",
-                "ROE 126.87%",
-                "FCF -522,696,435",
-                "부채비율 85.22%",
-                "MDD -25.41%"
+                "영업이익률 -6.30%",
+                "FCF 27,442,748,653",
+                "부채비율 105.02%"
               ],
               "components": {
-                "sales_growth": 0.19680530868732227,
-                "operating_margin": 0.3012701367281916,
-                "roe": 1.0,
-                "fcf": -0.7,
-                "debt_ratio": 1.0,
+                "sales_growth": 0.0,
+                "operating_margin": -1.0,
+                "roe": 0.0,
+                "fcf": 1.0,
+                "debt_ratio": 0.8995240000000002,
                 "current_ratio": 0.0,
-                "mdd": -0.2328,
+                "mdd": 0.0,
                 "warning_stock": 0.0
               }
             },
@@ -145,65 +127,50 @@
         "decision": {
           "agent": "finance",
           "agent_ko": "재무",
-          "signal": 0.2125,
+          "signal": 0.1439,
           "recommendation": "보유",
           "basis": [
-            "매출성장률 5.17%",
-            "영업이익률 4.16%",
-            "ROE 126.87%",
-            "FCF -522,696,435",
-            "부채비율 85.22%",
-            "MDD -25.41%"
+            "영업이익률 -6.30%",
+            "FCF 27,442,748,653",
+            "부채비율 105.02%"
           ],
           "components": {
-            "sales_growth": 0.19680530868732227,
-            "operating_margin": 0.3012701367281916,
-            "roe": 1.0,
-            "fcf": -0.7,
-            "debt_ratio": 1.0,
+            "sales_growth": 0.0,
+            "operating_margin": -1.0,
+            "roe": 0.0,
+            "fcf": 1.0,
+            "debt_ratio": 0.8995240000000002,
             "current_ratio": 0.0,
-            "mdd": -0.2328,
+            "mdd": 0.0,
             "warning_stock": 0.0
           }
         },
         "issues": [
-          "possible unit/scale mismatch: 2,441",
-          "possible unit/scale mismatch: 324",
-          "possible unit/scale mismatch: 270",
-          "possible unit/scale mismatch: 24일",
-          "possible unit/scale mismatch: -71.26%",
-          "framework criterion not visible: capital_dilution"
+          "same-metric scale inconsistency suspected for fcf: ratio≈2324356601.6 (metrics.fcf=27442748653.0; metrics.fcf_margin_pct=11.8066)",
+          "framework criterion not visible: growth",
+          "framework criterion not visible: volatility"
         ],
         "supported_claims": [
-          "어보브반도체는 2025년 매출이 전년 대비 5.17% 성장하며 회복세를 보였고, 영업이익률과 순이익률이 흑자 전환에 성공했습니다. 그러나 2025년 자유현금흐름(FCF)은 마이너스로 전환되었으며, 부채비율은 여전히 85% 이상으로 높은 수준을 유지하고 있습니다. 최근 1개월 주가 데이터에서는 변동성이 크게 나타나고 있으며, 연간 MDD 또한 높은 수준을 기록하고 있어 투자 시 주의가 필요합니다.",
-          "2025년 매출이 2,441억 원으로 전년 대비 5.17% 증가하며 성장세를 회복했습니다.",
-          "2025년 영업이익률이 4.16%로 흑자 전환되었으며, 순이익률 또한 0.80%로 흑자 전환에 성공했습니다.",
-          "2025년 ROE가 1.27%로 소폭이나마 양수로 전환되며 자본 효율성이 개선되기 시작했습니다.",
-          "2023년 324억 원, 2024년 270억 원의 영업활동현금흐름(OCF)을 기록하며 현금 창출 능력을 유지하고 있습니다.",
-          "2025년 자유현금흐름(FCF)이 -5.23억 원으로 마이너스 전환되어 투자 및 운전자본 부담이 증가했을 가능성이 있습니다.",
-          "2025년 부채비율이 85.22%로 여전히 높은 수준을 유지하고 있어 재무 건전성에 대한 우려가 지속됩니다.",
-          "최근 1개월 주가 데이터에서 2026년 4월 24일 9.14%의 높은 상승률 이후 2026년 5월 12일 -4.11%의 하락률을 기록하는 등 높은 변동성을 보이고 있습니다."
+          "어보브반도체 finance snapshot은 2025-01-31 기준 미래 재무제표를 제외하고 FY2023 로컬 재무행을 사용했습니다.",
+          "어보브반도체의 2025-01 finance replay는 FY2023까지의 로컬 재무 데이터만 사용했습니다."
         ],
         "unsupported_claims": [
-          "possible unit/scale mismatch: 2,441",
-          "possible unit/scale mismatch: 324",
-          "possible unit/scale mismatch: 270",
-          "possible unit/scale mismatch: 24일",
-          "possible unit/scale mismatch: -71.26%",
-          "framework criterion not visible: capital_dilution"
+          "same-metric scale inconsistency suspected for fcf: ratio≈2324356601.6 (metrics.fcf=27442748653.0; metrics.fcf_margin_pct=11.8066)",
+          "framework criterion not visible: growth",
+          "framework criterion not visible: volatility"
         ]
       },
       "market": {
         "agent": "market",
         "status": "PASS",
         "passed": true,
-        "actual_match": 0.9031,
-        "actual_match_ratio": 0.9031,
+        "actual_match": 0.8881,
+        "actual_match_ratio": 0.8881,
         "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 0.8425,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 0.9
+          "stage3_decision_readiness": 0.8
         },
         "stages": {
           "stage1": {
@@ -211,23 +178,15 @@
             "score": 0.8425,
             "numeric_guardrail": {
               "score": 0.65,
-              "checked_numbers": 18,
-              "matched_numbers": 12,
+              "checked_numbers": 10,
+              "matched_numbers": 10,
               "scale_mismatch_examples": [
-                "claim 98.01 ↔ source -01",
-                "claim 98.01 ↔ source 1",
-                "claim 98.01 ↔ source 10020.0",
-                "claim 98.01 ↔ source -01",
-                "claim 98.01 ↔ source -01"
+                "claim 18 ↔ source -0.017593352657915062",
+                "claim 20 ↔ source 2025",
+                "claim 20 ↔ source 2025",
+                "claim 20 ↔ source 2025"
               ],
-              "issues": [
-                "possible unit/scale mismatch: 98.01",
-                "possible unit/scale mismatch: 100",
-                "possible unit/scale mismatch: 13,270원",
-                "possible unit/scale mismatch: 52",
-                "possible unit/scale mismatch: 13,270원",
-                "possible unit/scale mismatch: 52"
-              ]
+              "issues": []
             },
             "source_scope_guardrail": {
               "score": 1.0,
@@ -250,14 +209,7 @@
                 "mdd"
               ]
             },
-            "issues": [
-              "possible unit/scale mismatch: 98.01",
-              "possible unit/scale mismatch: 100",
-              "possible unit/scale mismatch: 13,270원",
-              "possible unit/scale mismatch: 52",
-              "possible unit/scale mismatch: 13,270원",
-              "possible unit/scale mismatch: 52"
-            ],
+            "issues": [],
             "warnings": []
           },
           "stage2": {
@@ -277,19 +229,18 @@
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 0.9,
+            "score": 0.8,
             "decision": {
               "agent": "market",
               "agent_ko": "시장",
-              "signal": -0.34,
+              "signal": -0.35,
               "recommendation": "매도",
               "basis": [
-                "market_score 56.00/100",
-                "연수익률 -37.84%",
-                "MDD -64.73%"
+                "연수익률 -33.60%",
+                "MDD -71.26%"
               ],
               "components": {
-                "market_score": 0.02857142857142857,
+                "market_score": 0.0,
                 "annual_return": -1.0,
                 "mdd": -1.0,
                 "liquidity": 0.0,
@@ -302,47 +253,28 @@
         "decision": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": -0.34,
+          "signal": -0.35,
           "recommendation": "매도",
           "basis": [
-            "market_score 56.00/100",
-            "연수익률 -37.84%",
-            "MDD -64.73%"
+            "연수익률 -33.60%",
+            "MDD -71.26%"
           ],
           "components": {
-            "market_score": 0.02857142857142857,
+            "market_score": 0.0,
             "annual_return": -1.0,
             "mdd": -1.0,
             "liquidity": 0.0,
             "volatility": 1.0
           }
         },
-        "issues": [
-          "possible unit/scale mismatch: 98.01",
-          "possible unit/scale mismatch: 100",
-          "possible unit/scale mismatch: 13,270원",
-          "possible unit/scale mismatch: 52",
-          "possible unit/scale mismatch: 13,270원",
-          "possible unit/scale mismatch: 52"
-        ],
+        "issues": [],
         "supported_claims": [
-          "시장 측면에서는 어보브반도체가 속한 반도체 산업은 AI·HBM 분야는 성장기 초입이나, 메모리 반도체는 성숙기, 레거시 반도체는 쇠퇴기에 있어 세그먼트별 차이가 큽니다. 어보브반도체의 밸류체인 내 구체적인 위치 정보는 제공되지 않아 평가가 어렵습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
-          "AI·HBM 반도체 시장 성장 근거는 밸류체인 데이터에서 AI·HBM 반도체 시장이 성장기 초입이며, AI 서버 투자 확대 및 HBM 수요 증가 예상입니다.",
-          "산업 성장성: 어보브반도체가 속한 반도체 산업은 AI·HBM 분야는 성장기 초입이나, 메모리 반도체는 성숙기, 레거시 반도체는 쇠퇴기에 있어 세그먼트별 차이가 큽니다.",
-          "밸류체인 포지션: 어보브반도체의 밸류체인 내 구체적인 위치 정보는 제공되지 않아 평가가 어렵습니다.",
-          "거시·경기 신호: OECD 경기선행지수가 98.01로 기준선(100) 하회하며 전반적인 경기 둔화 가능성을 시사합니다.",
-          "특정 업종 쏠림 현상 및 변동성 확대 수준은 중이며, 근거는 뉴스에서 반도체에만 집중된 매수세로 인한 양극화 및 지수 전체의 변동성 확대 우려 언급입니다.",
-          "삼성전자 노사 갈등 및 파업 가능성 수준은 중이며, 근거는 뉴스에서 삼성전자 반도체 사업부의 노사 갈등 심화 및 파업 위기 언급입니다.",
-          "주가·시장 모멘텀 리스크: 어보브반도체의 주가는 13,270원으로 전일 대비 3.11% 상승했으나, 52주 고저가 및 거래량 등 상세 모멘텀 지표는 부족합니다."
+          "어보브반도체 market snapshot은 Market Agent Excel DB(data\\market_excel\\market_final_어보브반도체.xlsx)의 총점/투자의견/밸류체인/경쟁구조 원본값을 사용했습니다; valuation_price_history 기준 2025-01 월내 주가행 18개만 결합했습니다.",
+          "어보브반도체의 Market Agent는 return 지표로 annual_return=-0.3359872611464968, recent_1m_return=0.06242038216560508을 제공합니다.",
+          "어보브반도체의 Market Agent는 drawdown 지표로 mdd=-0.7125827814569536, volatility=0.7636771617017357를 제공합니다.",
+          "어보브반도체의 Market Agent는 liquidity 지표로 avg_trading_value_20d=3509598681.0, turnover_proxy=None, liquidity_status=MEDIUM를 제공합니다."
         ],
-        "unsupported_claims": [
-          "possible unit/scale mismatch: 98.01",
-          "possible unit/scale mismatch: 100",
-          "possible unit/scale mismatch: 13,270원",
-          "possible unit/scale mismatch: 52",
-          "possible unit/scale mismatch: 13,270원",
-          "possible unit/scale mismatch: 52"
-        ]
+        "unsupported_claims": []
       },
       "tech": {
         "agent": "tech",
@@ -461,7 +393,7 @@
           "framework criterion not visible: rnd"
         ],
         "supported_claims": [
-          "KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다.",
+          "어보브반도체 tech snapshot은 로컬 Tech Agent 결과와 Excel-frame 정량 지표를 사용합니다.",
           "어보브반도체의 Tech Agent는 기술-사업화 연결성 지표로 bridge_score=22.0, bridge_grade=보강 필요, total_score=7.7/35를 제공합니다.",
           "어보브반도체의 Tech Agent는 IP 정량 지표로 patent_records_count=None, registered_patents_count=None, tech_ip_strength_score=None를 제공합니다.",
           "어보브반도체의 Tech Agent는 기술 차별성·특허 모멘텀·근거 직접성 보조지표로 differentiation_score=None, patent_momentum_score=0.0, evidence_confidence_score=None를 제공합니다."
@@ -475,25 +407,23 @@
         "agent": "valuation",
         "status": "PASS",
         "passed": true,
-        "actual_match": 0.8609,
-        "actual_match_ratio": 0.8609,
+        "actual_match": 0.9414,
+        "actual_match_ratio": 0.9414,
         "pass_threshold": 0.75,
         "stage_scores": {
-          "stage1_basic_consistency": 0.7325,
+          "stage1_basic_consistency": 0.945,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 1.0
+          "stage3_decision_readiness": 0.8
         },
         "stages": {
           "stage1": {
             "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
-            "score": 0.7325,
+            "score": 0.945,
             "numeric_guardrail": {
-              "score": 0.65,
-              "checked_numbers": 10,
-              "matched_numbers": 10,
-              "scale_mismatch_examples": [
-                "claim 18,086,721,520원 ↔ source 17,780,753"
-              ],
+              "score": 1.0,
+              "checked_numbers": 1,
+              "matched_numbers": 1,
+              "scale_mismatch_examples": [],
               "issues": []
             },
             "source_scope_guardrail": {
@@ -501,35 +431,26 @@
               "issues": []
             },
             "consistency_guardrail": {
-              "score": 0.56,
+              "score": 0.78,
               "issues": [
-                "same-metric scale inconsistency suspected for fcf: ratio≈5471559818398.7 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.02757029049839431; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=36.270927216317865; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.02757029049839431; metrics.advanced_valuation.market_snapshot.p_fcf_auto=36.270927216317865; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.01884603881314739)",
-                "same-metric scale inconsistency suspected for wacc: ratio≈6995456251714.3 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1076192807726647; metrics.dcf.wacc=0.1076192807726647; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=154442539418.0)"
+                "same-metric scale inconsistency suspected for fcf: ratio≈5078510771.0 (metrics.financial_fcf=27442748653.0; metrics.p_fcf_asof=5.4037)"
               ],
               "warnings": [],
               "checked_company_fields": [
                 "어보브반도체",
                 "abov",
-                "어보브반도체",
                 "abov",
                 "어보브반도체",
-                "abov",
-                "어보브반도체",
-                "abov"
+                "어보브반도체"
               ],
-              "checked_decision_fields_count": 5,
+              "checked_decision_fields_count": 2,
               "checked_metric_buckets": [
-                "debt_ratio",
                 "fcf",
-                "mdd",
-                "roe",
-                "upside",
-                "wacc"
+                "mdd"
               ]
             },
             "issues": [
-              "same-metric scale inconsistency suspected for fcf: ratio≈5471559818398.7 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.02757029049839431; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=36.270927216317865; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.02757029049839431; metrics.advanced_valuation.market_snapshot.p_fcf_auto=36.270927216317865; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.01884603881314739)",
-              "same-metric scale inconsistency suspected for wacc: ratio≈6995456251714.3 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1076192807726647; metrics.dcf.wacc=0.1076192807726647; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=154442539418.0)"
+              "same-metric scale inconsistency suspected for fcf: ratio≈5078510771.0 (metrics.financial_fcf=27442748653.0; metrics.p_fcf_asof=5.4037)"
             ],
             "warnings": []
           },
@@ -550,29 +471,22 @@
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 1.0,
+            "score": 0.8,
             "decision": {
               "agent": "valuation",
               "agent_ko": "가치평가",
-              "signal": -0.1902,
+              "signal": 0.0,
               "recommendation": "보유",
               "basis": [
-                "DCF 괴리율 -61.26%",
-                "Valuation scorecard 46.74/100",
-                "P/S 1.46배",
-                "peer median P/S 4.11배",
-                "peer P/S gap -64.49%",
-                "reference universe score 69.33/100",
-                "WACC 10.76%",
-                "validation_status=PASS",
-                "기존 Valuation Agent 내부 판단 참고=매도"
+                "P/S 0.64배",
+                "기존 Valuation Agent 내부 판단 참고=보유"
               ],
               "components": {
-                "dcf_upside": -1.0,
-                "scorecard": -0.3788571428571428,
-                "peer_psr": 1.0,
-                "reference_universe": 0.4095238095238094,
-                "original_agent_view_reference": -0.45,
+                "dcf_upside": 0.0,
+                "scorecard": 0.0,
+                "peer_psr": 0.0,
+                "reference_universe": 0.0,
+                "original_agent_view_reference": 0.0,
                 "validation_penalty": 0.0,
                 "credit_risk_overlay": 0.0
               }
@@ -583,68 +497,56 @@
         "decision": {
           "agent": "valuation",
           "agent_ko": "가치평가",
-          "signal": -0.1902,
+          "signal": 0.0,
           "recommendation": "보유",
           "basis": [
-            "DCF 괴리율 -61.26%",
-            "Valuation scorecard 46.74/100",
-            "P/S 1.46배",
-            "peer median P/S 4.11배",
-            "peer P/S gap -64.49%",
-            "reference universe score 69.33/100",
-            "WACC 10.76%",
-            "validation_status=PASS",
-            "기존 Valuation Agent 내부 판단 참고=매도"
+            "P/S 0.64배",
+            "기존 Valuation Agent 내부 판단 참고=보유"
           ],
           "components": {
-            "dcf_upside": -1.0,
-            "scorecard": -0.3788571428571428,
-            "peer_psr": 1.0,
-            "reference_universe": 0.4095238095238094,
-            "original_agent_view_reference": -0.45,
+            "dcf_upside": 0.0,
+            "scorecard": 0.0,
+            "peer_psr": 0.0,
+            "reference_universe": 0.0,
+            "original_agent_view_reference": 0.0,
             "validation_penalty": 0.0,
             "credit_risk_overlay": 0.0
           }
         },
         "issues": [
-          "same-metric scale inconsistency suspected for fcf: ratio≈5471559818398.7 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.02757029049839431; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=36.270927216317865; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.02757029049839431; metrics.advanced_valuation.market_snapshot.p_fcf_auto=36.270927216317865; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.01884603881314739)",
-          "same-metric scale inconsistency suspected for wacc: ratio≈6995456251714.3 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1076192807726647; metrics.dcf.wacc=0.1076192807726647; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=154442539418.0)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈5078510771.0 (metrics.financial_fcf=27442748653.0; metrics.p_fcf_asof=5.4037)"
         ],
         "supported_claims": [
-          "어보브반도체 Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 10.76%, DCF 내재주가 5,334원, 현재가 대비 괴리율 -61.26%를 산출했습니다. 검증 상태는 PASS이며 workbook과 dashboard payload가 생성되었습니다.",
-          "어보브반도체의 Valuation Agent DCF 내재주가는 5,334원이고 현재가 13,770원 대비 괴리율은 -61.26%입니다.",
-          "어보브반도체의 valuation 전용 주가 데이터는 1220행이며 시가총액은 244,840,968,810원, 20일 평균 거래대금은 18,086,721,520원입니다.",
-          "어보브반도체 Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 PASS입니다."
+          "어보브반도체 Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 확인 제한, DCF 내재주가 확인 제한, 현재가 대비 괴리율 확인 제한를 산출했습니다. 검증 상태는 확인 제한이며 workbook과 dashboard payload가 생성되었습니다.",
+          "어보브반도체의 Valuation Agent DCF 내재주가는 확인 제한이고 현재가 확인 제한 대비 괴리율은 확인 제한입니다.",
+          "어보브반도체의 valuation 전용 주가 데이터는 None행이며 시가총액은 확인 제한, 20일 평균 거래대금은 확인 제한입니다.",
+          "어보브반도체 Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 확인 제한입니다."
         ],
         "unsupported_claims": [
-          "same-metric scale inconsistency suspected for fcf: ratio≈5471559818398.7 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.02757029049839431; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=36.270927216317865; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.02757029049839431; metrics.advanced_valuation.market_snapshot.p_fcf_auto=36.270927216317865; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.01884603881314739)",
-          "same-metric scale inconsistency suspected for wacc: ratio≈6995456251714.3 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1076192807726647; metrics.dcf.wacc=0.1076192807726647; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=154442539418.0)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈5078510771.0 (metrics.financial_fcf=27442748653.0; metrics.p_fcf_asof=5.4037)"
         ]
       },
       "issue": {
         "agent": "issue",
-        "status": "PASS",
-        "passed": true,
-        "actual_match": 0.8806,
-        "actual_match_ratio": 0.8806,
+        "status": "FAIL",
+        "passed": false,
+        "actual_match": 0.68,
+        "actual_match_ratio": 0.68,
         "pass_threshold": 0.75,
         "stage_scores": {
-          "stage1_basic_consistency": 0.8425,
-          "stage2_framework": 1.0,
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.3333,
           "stage3_decision_readiness": 0.75
         },
         "stages": {
           "stage1": {
             "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
-            "score": 0.8425,
+            "score": 1.0,
             "numeric_guardrail": {
-              "score": 0.65,
-              "checked_numbers": 6,
-              "matched_numbers": 6,
-              "scale_mismatch_examples": [
-                "claim 10 ↔ source 001",
-                "claim 10 ↔ source 001"
-              ],
+              "score": 1.0,
+              "checked_numbers": 3,
+              "matched_numbers": 3,
+              "scale_mismatch_examples": [],
               "issues": []
             },
             "source_scope_guardrail": {
@@ -670,17 +572,20 @@
           },
           "stage2": {
             "stage": "stage2_literature_ib_deeptech_framework_validation",
-            "score": 1.0,
+            "score": 0.3333,
             "framework_sources": [
               "company-relevant event classification: positive/neutral/negative, source URL, impact path, watch point",
               "noise filtering: unrelated hobbies/celebrity/general sector chatter cannot be investment evidence"
             ],
             "coverage": {
               "source": true,
-              "impact": true,
-              "watch": true
+              "impact": false,
+              "watch": false
             },
-            "issues": []
+            "issues": [
+              "framework criterion not visible: impact",
+              "framework criterion not visible: watch"
+            ]
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
@@ -688,15 +593,15 @@
             "decision": {
               "agent": "issue",
               "agent_ko": "이슈",
-              "signal": 0.2222,
+              "signal": 0.0,
               "recommendation": "보유",
               "basis": [
-                "긍정 키워드 22회",
-                "부정/리스크 키워드 14회"
+                "긍정 키워드 0회",
+                "부정/리스크 키워드 0회"
               ],
               "components": {
-                "positive_terms": 22,
-                "negative_terms": 14
+                "positive_terms": 0,
+                "negative_terms": 0
               }
             },
             "issues": []
@@ -705,37 +610,41 @@
         "decision": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.2222,
+          "signal": 0.0,
           "recommendation": "보유",
           "basis": [
-            "긍정 키워드 22회",
-            "부정/리스크 키워드 14회"
+            "긍정 키워드 0회",
+            "부정/리스크 키워드 0회"
           ],
           "components": {
-            "positive_terms": 22,
-            "negative_terms": 14
+            "positive_terms": 0,
+            "negative_terms": 0
           }
         },
-        "issues": [],
-        "supported_claims": [
-          "어보브반도체에 대해 검증 가능한 핵심 근거는 다음과 같습니다. news_count 값은 10count입니다. rss_count 값은 19count입니다. related_keyword_count 값은 0count입니다.",
-          "news_count 값은 10count입니다.",
-          "rss_count 값은 19count입니다.",
-          "related_keyword_count 값은 0count입니다."
+        "issues": [
+          "framework criterion not visible: impact",
+          "framework criterion not visible: watch"
         ],
-        "unsupported_claims": []
+        "supported_claims": [
+          "어보브반도체 issue snapshot은 2025-01에 날짜가 확인되는 기업 관련 이슈 0건만 포함합니다. 날짜가 없거나 월 밖인 뉴스는 제외했습니다.",
+          "검증 가능한 핵심 주장이 부족합니다."
+        ],
+        "unsupported_claims": [
+          "framework criterion not visible: impact",
+          "framework criterion not visible: watch"
+        ]
       },
       "macro": {
         "agent": "macro",
         "status": "PASS",
         "passed": true,
-        "actual_match": 0.955,
-        "actual_match_ratio": 0.955,
+        "actual_match": 0.925,
+        "actual_match_ratio": 0.925,
         "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 1.0,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 0.7
+          "stage3_decision_readiness": 0.5
         },
         "stages": {
           "stage1": {
@@ -743,8 +652,9 @@
             "score": 1.0,
             "numeric_guardrail": {
               "score": 1.0,
-              "checked_numbers": 0,
-              "matched_numbers": 0,
+              "checked_numbers": 7,
+              "matched_numbers": 7,
+              "scale_mismatch_examples": [],
               "issues": []
             },
             "source_scope_guardrail": {
@@ -757,12 +667,15 @@
               "warnings": [],
               "checked_company_fields": [
                 "어보브반도체",
+                "abov",
                 "어보브반도체",
-                "abov",
-                "abov",
-                "어보브반도체"
+                "2025-01-31",
+                "2025-01-31",
+                "2025-01-31",
+                "2025-01-31",
+                "2025-01-31"
               ],
-              "checked_decision_fields_count": 6,
+              "checked_decision_fields_count": 2,
               "checked_metric_buckets": []
             },
             "issues": [],
@@ -784,42 +697,42 @@
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 0.7,
+            "score": 0.5,
             "decision": {
               "agent": "macro",
               "agent_ko": "거시",
-              "signal": -0.45,
-              "recommendation": "매도",
-              "basis": [
-                "macro_score 0.00/100",
-                "macro_signal=SELL"
-              ],
+              "signal": 0.0,
+              "recommendation": "보유",
+              "basis": [],
               "components": {
-                "macro_signal": -0.45
+                "macro_signal": 0.0
               }
             },
-            "issues": []
+            "issues": [
+              "quantitative decision basis is weak"
+            ]
           }
         },
         "decision": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": -0.45,
-          "recommendation": "매도",
-          "basis": [
-            "macro_score 0.00/100",
-            "macro_signal=SELL"
-          ],
+          "signal": 0.0,
+          "recommendation": "보유",
+          "basis": [],
           "components": {
-            "macro_signal": -0.45
+            "macro_signal": 0.0
           }
         },
-        "issues": [],
-        "supported_claims": [
-          "검증 가능한 핵심 근거가 부족하여 보수적 판단이 필요합니다.",
-          "검증 가능한 핵심 주장이 부족합니다."
+        "issues": [
+          "quantitative decision basis is weak"
         ],
-        "unsupported_claims": []
+        "supported_claims": [
+          "어보브반도체 macro snapshot은 2025-01 월내 또는 2025-01-31 이전 최신 거시지표만 사용했습니다. 거시지표는 기업별 값이 아니라 섹터 공통 월별 환경값입니다.",
+          "어보브반도체 macro replay는 2025-01 월내 또는 월말 이전 최신 macro CSV 지표만 사용했습니다."
+        ],
+        "unsupported_claims": [
+          "quantitative decision basis is weak"
+        ]
       }
     },
     "quantitative_decision": {
@@ -845,48 +758,44 @@
         "finance": {
           "agent": "finance",
           "agent_ko": "재무",
-          "signal": 0.2125,
+          "signal": 0.1439,
           "recommendation": "보유",
           "basis": [
-            "매출성장률 5.17%",
-            "영업이익률 4.16%",
-            "ROE 126.87%",
-            "FCF -522,696,435",
-            "부채비율 85.22%",
-            "MDD -25.41%"
+            "영업이익률 -6.30%",
+            "FCF 27,442,748,653",
+            "부채비율 105.02%"
           ],
           "components": {
-            "sales_growth": 0.19680530868732227,
-            "operating_margin": 0.3012701367281916,
-            "roe": 1.0,
-            "fcf": -0.7,
-            "debt_ratio": 1.0,
+            "sales_growth": 0.0,
+            "operating_margin": -1.0,
+            "roe": 0.0,
+            "fcf": 1.0,
+            "debt_ratio": 0.8995240000000002,
             "current_ratio": 0.0,
-            "mdd": -0.2328,
+            "mdd": 0.0,
             "warning_stock": 0.0
           },
           "weight": 0.25,
-          "weighted_contribution": 0.0531
+          "weighted_contribution": 0.036
         },
         "market": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": -0.34,
+          "signal": -0.35,
           "recommendation": "매도",
           "basis": [
-            "market_score 56.00/100",
-            "연수익률 -37.84%",
-            "MDD -64.73%"
+            "연수익률 -33.60%",
+            "MDD -71.26%"
           ],
           "components": {
-            "market_score": 0.02857142857142857,
+            "market_score": 0.0,
             "annual_return": -1.0,
             "mdd": -1.0,
             "liquidity": 0.0,
             "volatility": 1.0
           },
           "weight": 0.15,
-          "weighted_contribution": -0.051
+          "weighted_contribution": -0.0525
         },
         "tech": {
           "agent": "tech",
@@ -911,64 +820,54 @@
         "valuation": {
           "agent": "valuation",
           "agent_ko": "가치평가",
-          "signal": -0.1902,
+          "signal": 0.0,
           "recommendation": "보유",
           "basis": [
-            "DCF 괴리율 -61.26%",
-            "Valuation scorecard 46.74/100",
-            "P/S 1.46배",
-            "peer median P/S 4.11배",
-            "peer P/S gap -64.49%",
-            "reference universe score 69.33/100",
-            "WACC 10.76%",
-            "validation_status=PASS",
-            "기존 Valuation Agent 내부 판단 참고=매도"
+            "P/S 0.64배",
+            "기존 Valuation Agent 내부 판단 참고=보유"
           ],
           "components": {
-            "dcf_upside": -1.0,
-            "scorecard": -0.3788571428571428,
-            "peer_psr": 1.0,
-            "reference_universe": 0.4095238095238094,
-            "original_agent_view_reference": -0.45,
+            "dcf_upside": 0.0,
+            "scorecard": 0.0,
+            "peer_psr": 0.0,
+            "reference_universe": 0.0,
+            "original_agent_view_reference": 0.0,
             "validation_penalty": 0.0,
             "credit_risk_overlay": 0.0
           },
           "weight": 0.2,
-          "weighted_contribution": -0.038
+          "weighted_contribution": 0.0
         },
         "issue": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.2222,
+          "signal": 0.0,
           "recommendation": "보유",
           "basis": [
-            "긍정 키워드 22회",
-            "부정/리스크 키워드 14회"
+            "긍정 키워드 0회",
+            "부정/리스크 키워드 0회"
           ],
           "components": {
-            "positive_terms": 22,
-            "negative_terms": 14
+            "positive_terms": 0,
+            "negative_terms": 0
           },
           "weight": 0.1,
-          "weighted_contribution": 0.0222
+          "weighted_contribution": 0.0
         },
         "macro": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": -0.45,
-          "recommendation": "매도",
-          "basis": [
-            "macro_score 0.00/100",
-            "macro_signal=SELL"
-          ],
+          "signal": 0.0,
+          "recommendation": "보유",
+          "basis": [],
           "components": {
-            "macro_signal": -0.45
+            "macro_signal": 0.0
           },
           "weight": 0.1,
-          "weighted_contribution": -0.045
+          "weighted_contribution": 0.0
         }
       },
-      "weighted_signal": -0.1367,
+      "weighted_signal": -0.0945,
       "base_recommendation": "보유",
       "final_recommendation": "보유",
       "adjustment_reasons": [],
@@ -978,8 +877,8 @@
         "sell": "<= -0.25, or finance+valuation/core-pillar deterioration rule"
       },
       "core_pillar_summary": {
-        "finance_signal": 0.2125,
-        "valuation_signal": -0.1902,
+        "finance_signal": 0.1439,
+        "valuation_signal": 0.0,
         "tech_signal": -0.39,
         "core_positive_count": 1,
         "core_negative_count": 1
@@ -990,67 +889,76 @@
         "agent": "finance",
         "company_name": "어보브반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "어보브반도체는 2025년 매출이 전년 대비 5.17% 성장하며 회복세를 보였고, 영업이익률과 순이익률이 흑자 전환에 성공했습니다. 그러나 2025년 자유현금흐름(FCF)은 마이너스로 전환되었으며, 부채비율은 여전히 85% 이상으로 높은 수준을 유지하고 있습니다. 최근 1개월 주가 데이터에서는 변동성이 크게 나타나고 있으며, 연간 MDD 또한 높은 수준을 기록하고 있어 투자 시 주의가 필요합니다.",
+        "summary": "어보브반도체 finance snapshot은 2025-01-31 기준 미래 재무제표를 제외하고 FY2023 로컬 재무행을 사용했습니다.",
         "key_thesis": [
-          "2025년 매출이 2,441억 원으로 전년 대비 5.17% 증가하며 성장세를 회복했습니다.",
-          "2025년 영업이익률이 4.16%로 흑자 전환되었으며, 순이익률 또한 0.80%로 흑자 전환에 성공했습니다.",
-          "2025년 ROE가 1.27%로 소폭이나마 양수로 전환되며 자본 효율성이 개선되기 시작했습니다.",
-          "2023년 324억 원, 2024년 270억 원의 영업활동현금흐름(OCF)을 기록하며 현금 창출 능력을 유지하고 있습니다."
+          "어보브반도체의 2025-01 finance replay는 FY2023까지의 로컬 재무 데이터만 사용했습니다."
         ],
-        "key_risks": [
-          "2025년 자유현금흐름(FCF)이 -5.23억 원으로 마이너스 전환되어 투자 및 운전자본 부담이 증가했을 가능성이 있습니다.",
-          "2025년 부채비율이 85.22%로 여전히 높은 수준을 유지하고 있어 재무 건전성에 대한 우려가 지속됩니다.",
-          "최근 1개월 주가 데이터에서 2026년 4월 24일 9.14%의 높은 상승률 이후 2026년 5월 12일 -4.11%의 하락률을 기록하는 등 높은 변동성을 보이고 있습니다.",
-          "2024년 연간 MDD가 -71.26%로 매우 큰 폭의 하락을 경험했으며, 2026년에도 -25.41%의 MDD를 기록하여 주가 하락 위험이 상존합니다."
-        ],
+        "metrics": {
+          "assets": 288316792095.0,
+          "capex": 4970597455.0,
+          "cfo": 32413346108.0,
+          "debt_ratio_pct": 105.0238,
+          "equity": 140625984177.0,
+          "equity_ratio_pct": 48.7748,
+          "fcf": 27442748653.0,
+          "fcf_margin_pct": 11.8066,
+          "fiscal_year_used": 2023,
+          "liabilities": 147690807918.0,
+          "max_allowed_fiscal_year": 2023,
+          "net_income": -33443728959.0,
+          "net_margin_pct": -14.3883,
+          "operating_margin_pct": -6.2998,
+          "operating_profit": -14643077325.0,
+          "revenue": 232436389092.0,
+          "revenue_growth_yoy_pct": -4.1803
+        },
         "audit_trace": {
-          "original_claim_count": 9,
-          "original_evidence_count": 30,
+          "original_claim_count": 1,
+          "original_evidence_count": 4,
           "removed_fields_for_chair": [
             "claims",
             "confidence",
             "evidence",
             "evidences",
             "opinion",
-            "raw_payload",
             "source_contexts"
           ],
           "compact_source": "generic_packet_fields",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
+        "data_quality": {
+          "rows_before_cutoff": 3,
+          "source_file": "data\\반도체\\어보브반도체\\valuation\\intake\\valuation_normalized_financials.csv",
+          "source_rows": 5,
+          "status": "OK"
+        },
         "auditor_status": "PASS",
-        "auditor_actual_match": 0.8631,
+        "auditor_actual_match": 0.8464,
         "auditor_stage_scores": {
-          "stage1_basic_consistency": 0.8425,
-          "stage2_framework": 0.8333,
-          "stage3_decision_readiness": 1.0
+          "stage1_basic_consistency": 0.945,
+          "stage2_framework": 0.6667,
+          "stage3_decision_readiness": 0.9
         },
         "auditor_issues": [
-          "possible unit/scale mismatch: 2,441",
-          "possible unit/scale mismatch: 324",
-          "possible unit/scale mismatch: 270",
-          "possible unit/scale mismatch: 24일",
-          "possible unit/scale mismatch: -71.26%",
-          "framework criterion not visible: capital_dilution"
+          "same-metric scale inconsistency suspected for fcf: ratio≈2324356601.6 (metrics.fcf=27442748653.0; metrics.fcf_margin_pct=11.8066)",
+          "framework criterion not visible: growth",
+          "framework criterion not visible: volatility"
         ],
         "auditor_recommendation": "보유",
-        "auditor_signal": 0.2125,
+        "auditor_signal": 0.1439,
         "auditor_decision_basis": [
-          "매출성장률 5.17%",
-          "영업이익률 4.16%",
-          "ROE 126.87%",
-          "FCF -522,696,435",
-          "부채비율 85.22%",
-          "MDD -25.41%"
+          "영업이익률 -6.30%",
+          "FCF 27,442,748,653",
+          "부채비율 105.02%"
         ],
         "auditor_signal_components": {
-          "sales_growth": 0.19680530868732227,
-          "operating_margin": 0.3012701367281916,
-          "roe": 1.0,
-          "fcf": -0.7,
-          "debt_ratio": 1.0,
+          "sales_growth": 0.0,
+          "operating_margin": -1.0,
+          "roe": 0.0,
+          "fcf": 1.0,
+          "debt_ratio": 0.8995240000000002,
           "current_ratio": 0.0,
-          "mdd": -0.2328,
+          "mdd": 0.0,
           "warning_stock": 0.0
         }
       },
@@ -1058,19 +966,7 @@
         "agent": "market",
         "company_name": "어보브반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "시장 측면에서는 어보브반도체가 속한 반도체 산업은 AI·HBM 분야는 성장기 초입이나, 메모리 반도체는 성숙기, 레거시 반도체는 쇠퇴기에 있어 세그먼트별 차이가 큽니다. 어보브반도체의 밸류체인 내 구체적인 위치 정보는 제공되지 않아 평가가 어렵습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
-        "key_thesis": [
-          "AI·HBM 반도체 시장 성장 근거는 밸류체인 데이터에서 AI·HBM 반도체 시장이 성장기 초입이며, AI 서버 투자 확대 및 HBM 수요 증가 예상입니다.",
-          "산업 성장성: 어보브반도체가 속한 반도체 산업은 AI·HBM 분야는 성장기 초입이나, 메모리 반도체는 성숙기, 레거시 반도체는 쇠퇴기에 있어 세그먼트별 차이가 큽니다.",
-          "밸류체인 포지션: 어보브반도체의 밸류체인 내 구체적인 위치 정보는 제공되지 않아 평가가 어렵습니다.",
-          "거시·경기 신호: OECD 경기선행지수가 98.01로 기준선(100) 하회하며 전반적인 경기 둔화 가능성을 시사합니다."
-        ],
-        "key_risks": [
-          "특정 업종 쏠림 현상 및 변동성 확대 수준은 중이며, 근거는 뉴스에서 반도체에만 집중된 매수세로 인한 양극화 및 지수 전체의 변동성 확대 우려 언급입니다.",
-          "삼성전자 노사 갈등 및 파업 가능성 수준은 중이며, 근거는 뉴스에서 삼성전자 반도체 사업부의 노사 갈등 심화 및 파업 위기 언급입니다.",
-          "주가·시장 모멘텀 리스크: 어보브반도체의 주가는 13,270원으로 전일 대비 3.11% 상승했으나, 52주 고저가 및 거래량 등 상세 모멘텀 지표는 부족합니다.",
-          "경쟁 구도 리스크: 반도체 산업은 TSMC, 삼성, 인텔의 3강 구도이며 중국이 추격 중이나, 어보브반도체의 경쟁 구체적 위치는 파악되지 않습니다."
-        ],
+        "summary": "어보브반도체 market snapshot은 Market Agent Excel DB(data\\market_excel\\market_final_어보브반도체.xlsx)의 총점/투자의견/밸류체인/경쟁구조 원본값을 사용했습니다; valuation_price_history 기준 2025-01 월내 주가행 18개만 결합했습니다.",
         "audit_trace": {
           "original_claim_count": 3,
           "original_evidence_count": 11,
@@ -1086,29 +982,20 @@
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
         "auditor_status": "PASS",
-        "auditor_actual_match": 0.9031,
+        "auditor_actual_match": 0.8881,
         "auditor_stage_scores": {
           "stage1_basic_consistency": 0.8425,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 0.9
+          "stage3_decision_readiness": 0.8
         },
-        "auditor_issues": [
-          "possible unit/scale mismatch: 98.01",
-          "possible unit/scale mismatch: 100",
-          "possible unit/scale mismatch: 13,270원",
-          "possible unit/scale mismatch: 52",
-          "possible unit/scale mismatch: 13,270원",
-          "possible unit/scale mismatch: 52"
-        ],
         "auditor_recommendation": "매도",
-        "auditor_signal": -0.34,
+        "auditor_signal": -0.35,
         "auditor_decision_basis": [
-          "market_score 56.00/100",
-          "연수익률 -37.84%",
-          "MDD -64.73%"
+          "연수익률 -33.60%",
+          "MDD -71.26%"
         ],
         "auditor_signal_components": {
-          "market_score": 0.02857142857142857,
+          "market_score": 0.0,
           "annual_return": -1.0,
           "mdd": -1.0,
           "liquidity": 0.0,
@@ -1189,7 +1076,7 @@
         "agent": "valuation",
         "company_name": "어보브반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 5,334원이고 현재가 13,770원 대비 괴리율은 -61.26%입니다. peer 대비 P/S는 1.46배로 비교기업 중앙값 4.11배 대비 -64.49% 수준입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 69.33/100, label=FAIR입니다.",
+        "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 5,334원이고 현재가 13,770원 대비 괴리율은 -61.26%입니다. peer 대비 P/S는 1.46배로 비교기업 중앙값 4.11배 대비 -64.49% 수준입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 69.33/100, label=FAIR입니다.",
         "key_thesis": [
           "DCF: 내재주가 5,334원, 현재가 13,770원, 괴리율 -61.26%.",
           "Peer P/S: 대상 1.46배 vs 비교기업 중앙값 4.11배, gap -64.49%.",
@@ -1203,7 +1090,7 @@
           "변동성: 연환산 변동성 58.96% 수준입니다."
         ],
         "metrics": {
-          "original_agent_view_reference": "매도",
+          "original_agent_view_reference": "보유",
           "implied_price_krw": 5334.245661400413,
           "current_price_krw": 13770.0,
           "upside_downside_pct": -0.6126183252432524,
@@ -1245,35 +1132,27 @@
         "output_files": {},
         "validation": {},
         "auditor_status": "PASS",
-        "auditor_actual_match": 0.8609,
+        "auditor_actual_match": 0.9414,
         "auditor_stage_scores": {
-          "stage1_basic_consistency": 0.7325,
+          "stage1_basic_consistency": 0.945,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 1.0
+          "stage3_decision_readiness": 0.8
         },
         "auditor_issues": [
-          "same-metric scale inconsistency suspected for fcf: ratio≈5471559818398.7 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.02757029049839431; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=36.270927216317865; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.02757029049839431; metrics.advanced_valuation.market_snapshot.p_fcf_auto=36.270927216317865; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.01884603881314739)",
-          "same-metric scale inconsistency suspected for wacc: ratio≈6995456251714.3 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1076192807726647; metrics.dcf.wacc=0.1076192807726647; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=154442539418.0)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈5078510771.0 (metrics.financial_fcf=27442748653.0; metrics.p_fcf_asof=5.4037)"
         ],
         "auditor_recommendation": "보유",
-        "auditor_signal": -0.1902,
+        "auditor_signal": 0.0,
         "auditor_decision_basis": [
-          "DCF 괴리율 -61.26%",
-          "Valuation scorecard 46.74/100",
-          "P/S 1.46배",
-          "peer median P/S 4.11배",
-          "peer P/S gap -64.49%",
-          "reference universe score 69.33/100",
-          "WACC 10.76%",
-          "validation_status=PASS",
-          "기존 Valuation Agent 내부 판단 참고=매도"
+          "P/S 0.64배",
+          "기존 Valuation Agent 내부 판단 참고=보유"
         ],
         "auditor_signal_components": {
-          "dcf_upside": -1.0,
-          "scorecard": -0.3788571428571428,
-          "peer_psr": 1.0,
-          "reference_universe": 0.4095238095238094,
-          "original_agent_view_reference": -0.45,
+          "dcf_upside": 0.0,
+          "scorecard": 0.0,
+          "peer_psr": 0.0,
+          "reference_universe": 0.0,
+          "original_agent_view_reference": 0.0,
           "validation_penalty": 0.0,
           "credit_risk_overlay": 0.0
         }
@@ -1282,161 +1161,200 @@
         "agent": "issue",
         "company_name": "어보브반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** 어보브반도체는 HBM(고대역폭메모리) 관련주로 분류되며, 엔비디아의 실적 발표와 함께 HBM 수요 급증 전망에 따른 수혜 기대감이 나타나고 있다. 그러나 동시에 후공정 업황 둔화 우려와 일부 종목의 실적 대비 과도한 주가 상승에 따른 변동성 확대 가능성도 제기되고 있다. 2. **기업에 미치는 영향** HBM 시장의 성장세는 어보브반도체의 반도체 설계 사업에 긍정적인 영향을 미칠 수 있다. 고성능·고집적 반도체 패키징 수요 증가는 관련 설계 기술을 보유한 기업에게 기회가 될 수 있다. 하지만 전반적인 후공정 업황 둔화 우려는 실적 변동성으로 이어질 수 있으며, 시장의 높은 기대감으로 인한 주가 변동성 확대 위험도 존재한다. 3. **긍정 시그널** * **HBM 시장 성장 수혜 기대:** 엔비디아의 호실적 발표와 함께 HBM 수요 급증 전망이 제기되면서, 어보브반도체가 HBM 관련주로 묶여 긍정적인 투자 심리가 반영되고 있다. 고성능·고집적 반도체 패키징 수요 증가는 반도체 설계 전문 기업인 어보브반도체에게…",
-        "key_thesis": [
-          "news_count 값은 10count입니다.",
-          "rss_count 값은 19count입니다.",
-          "related_keyword_count 값은 0count입니다."
-        ],
-        "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
+        "summary": "어보브반도체 issue snapshot은 2025-01에 날짜가 확인되는 기업 관련 이슈 0건만 포함합니다. 날짜가 없거나 월 밖인 뉴스는 제외했습니다.",
         "metrics": {
-          "news_count": 10,
-          "rss_count": 19,
-          "related_keyword_count": 0,
-          "df_news_rows": 139
+          "monthly_issue_count": 0,
+          "monthly_issue_records_sample": []
         },
         "audit_trace": {
-          "original_claim_count": 3,
-          "original_evidence_count": 28,
+          "original_claim_count": 1,
+          "original_evidence_count": 2,
           "removed_fields_for_chair": [
             "claims",
             "confidence",
             "evidence",
             "evidences",
-            "grounding_check",
             "opinion",
-            "post_atomic_grounding_check",
-            "pre_sanitize_grounding_check",
-            "raw_payload"
+            "source_contexts"
           ],
-          "compact_source": "agent_specific_peer_aware_compact",
+          "compact_source": "generic_packet_fields",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
-        "auditor_status": "PASS",
-        "auditor_actual_match": 0.8806,
+        "data_quality": {
+          "monthly_rows": 0,
+          "source_files": [],
+          "status": "NO_ISSUE_ROWS_IN_MONTH",
+          "strict_month_filter": "2025-01-01~2025-01-31"
+        },
+        "auditor_status": "FAIL",
+        "auditor_actual_match": 0.68,
         "auditor_stage_scores": {
-          "stage1_basic_consistency": 0.8425,
-          "stage2_framework": 1.0,
+          "stage1_basic_consistency": 1.0,
+          "stage2_framework": 0.3333,
           "stage3_decision_readiness": 0.75
         },
+        "auditor_issues": [
+          "framework criterion not visible: impact",
+          "framework criterion not visible: watch"
+        ],
         "auditor_recommendation": "보유",
-        "auditor_signal": 0.2222,
+        "auditor_signal": 0.0,
         "auditor_decision_basis": [
-          "긍정 키워드 22회",
-          "부정/리스크 키워드 14회"
+          "긍정 키워드 0회",
+          "부정/리스크 키워드 0회"
         ],
         "auditor_signal_components": {
-          "positive_terms": 22,
-          "negative_terms": 14
+          "positive_terms": 0,
+          "negative_terms": 0
         }
       },
       {
         "agent": "macro",
         "company_name": "어보브반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "현재 매크로 환경은 중립 비우호적이며, 총점 -6점과 높은 리스크 레벨을 기록하고 있습니다. 이는 고금리 지속, 원달러 환율 변동성, 부정적 뉴스 및 규제 리스크 등이 복합적으로 작용한 결과로, 반도체 딥테크 기업 투자에 신중한 접근이 요구됩니다.",
-        "key_thesis": [
-          "원달러 고수준(1400+) 구간 하락 → 환율 부담 완화",
-          "신용스프레드_bbb- 고수준에서 축소 → 신용 리스크 완화 신호",
-          "신용스프레드_aa- 축소 → 신용 리스크 완화"
-        ],
-        "key_risks": [
-          "고금리 장기화로 인한 성장주 밸류에이션 할인 압력",
-          "높은 원달러 환율 변동성으로 인한 수출 기업의 수익성 및 수요 예측 불확실성 증대",
-          "미중 반도체 수출 규제 등 지정학적 리스크의 사업 영향 가능성"
-        ],
-        "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
+        "summary": "어보브반도체 macro snapshot은 2025-01 월내 또는 2025-01-31 이전 최신 거시지표만 사용했습니다. 거시지표는 기업별 값이 아니라 섹터 공통 월별 환경값입니다.",
         "metrics": {
-          "macro_score": -6,
-          "macro_signal": "SELL",
-          "risk_level": "HIGH",
-          "ecos_daily": {
-            "cd금리_91일_diff": 0.0,
-            "cd금리_91일_level": 2.81,
-            "cd금리_91일_zone": "neutral",
-            "국고채_10년_diff": 0.132,
-            "국고채_10년_level": 4.217,
-            "국고채_10년_zone": "high",
-            "국고채_3년_diff": 0.112,
-            "국고채_3년_level": 3.766,
-            "국고채_3년_zone": "high",
-            "신용스프레드_aa-_diff": -0.005,
-            "신용스프레드_aa-_level": 0.625,
-            "신용스프레드_aa-_zone": "low",
-            "신용스프레드_bbb-_diff": -0.006,
-            "신용스프레드_bbb-_level": 6.423,
-            "신용스프레드_bbb-_zone": "high",
-            "원달러_diff": -3.3,
-            "원달러_level": 1491.8,
-            "원달러_zone": "high",
-            "콜금리_diff": 0.0,
-            "콜금리_level": 2.535,
-            "콜금리_zone": "neutral"
+          "indicator_asof_dates": {
+            "BSI_전산업_실적": "2025-01-01",
+            "BSI_전산업_전망": "2025-01-01",
+            "CD금리_91일": "2025-01-31",
+            "CPI_전년비": "2025-01-01",
+            "G20_CLI": "2025-01-01",
+            "OECD_CLI_미국": "2025-01-01",
+            "OECD_CLI_한국": "2025-01-01",
+            "affected_port_count": "2023-12-16",
+            "고용률_15세이상": "2025-01-01",
+            "구리": "2025-01-31",
+            "국고채_10년": "2025-01-31",
+            "국고채_3년": "2025-01-31",
+            "달러인덱스_DXY": "2025-01-31",
+            "미국_IG_스프레드": "2025-01-31",
+            "미국_SOFR": "2025-01-31",
+            "미국_고용률": "2025-01-01",
+            "미국_국채_10년": "2025-01-31",
+            "미국_국채_13주": "2025-01-31",
+            "미국_기준금리_FFR": "2025-01-01",
+            "미국_단기금리_3M": "2025-01-31",
+            "미국_실업률": "2025-01-01",
+            "미국_콜금리_EFFR": "2025-01-31",
+            "미국_하이일드_스프레드": "2025-01-31",
+            "미국_회사채_AAA": "2025-01-31",
+            "미국_회사채_BBB": "2025-01-31",
+            "신용스프레드_AA-": "2025-01-31",
+            "신용스프레드_BBB-": "2025-01-31",
+            "실업률": "2025-01-01",
+            "외환보유액_백만달러": "2025-01-01",
+            "원달러": "2025-01-31",
+            "원엔_100": "2025-01-31",
+            "원위안": "2025-01-31",
+            "원유로": "2025-01-31",
+            "유가_Brent": "2025-01-31",
+            "유가_WTI": "2025-01-31",
+            "천연가스": "2025-01-31",
+            "콜금리": "2025-01-31",
+            "한국_기준금리": "2025-01-01",
+            "헬륨_USGS_자료연도": "2025-01-01",
+            "헬륨_미국생산_백만m3": "2025-01-01",
+            "회사채_AA-": "2025-01-31",
+            "회사채_BBB-": "2025-01-31",
+            "희토류_USGS_자료연도": "2025-01-01",
+            "희토류_미국생산_REO_ton": "2025-01-01",
+            "희토류_미국생산가치_백만달러": "2025-01-01",
+            "희토류수입가격지수": "2025-01-01"
           },
-          "external_daily": {
-            "구리_diff": -0.316,
-            "달러인덱스_dxy_diff": 0.39,
-            "달러인덱스_dxy_level": 99.27,
-            "달러인덱스_dxy_zone": "neutral",
-            "미국_국채_10년_diff": 0.134,
-            "미국_국채_10년_level": 4.595,
-            "미국_국채_10년_zone": "high",
-            "미국_국채_13주_diff": 0.0,
-            "미국_국채_13주_level": 3.588,
-            "미국_국채_13주_zone": "neutral",
-            "유가_brent_diff": 3.54,
-            "유가_wti_diff": 4.25
-          },
-          "news_signal": {
-            "negative_keyword_count": 6,
-            "positive_keyword_count": 2
-          },
-          "regulation_signal": {
-            "regulation_risk_keyword_count": 3
+          "macro_indicators": {
+            "BSI_전산업_실적": 64.0,
+            "BSI_전산업_전망": 62.0,
+            "CD금리_91일": 3.03,
+            "CPI_전년비": 115.71,
+            "G20_CLI": 100.0314,
+            "OECD_CLI_미국": 99.93491,
+            "OECD_CLI_한국": 99.58501,
+            "affected_port_count": 3.0,
+            "고용률_15세이상": 61.0,
+            "구리": 4.262,
+            "국고채_10년": 2.859,
+            "국고채_3년": 2.573,
+            "달러인덱스_DXY": 108.370003,
+            "미국_IG_스프레드": 0.82,
+            "미국_SOFR": 4.38,
+            "미국_고용률": 60.1,
+            "미국_국채_10년": 4.569,
+            "미국_국채_13주": 4.188,
+            "미국_기준금리_FFR": 4.33,
+            "미국_단기금리_3M": 4.2,
+            "미국_실업률": 4.0,
+            "미국_콜금리_EFFR": 4.33,
+            "미국_하이일드_스프레드": 2.68,
+            "미국_회사채_AAA": 4.9,
+            "미국_회사채_BBB": 5.51,
+            "신용스프레드_AA-": 0.631,
+            "신용스프레드_BBB-": 6.39,
+            "실업률": 3.7,
+            "외환보유액_백만달러": 411014873.0,
+            "원달러": 1433.3,
+            "원엔_100": 927.88,
+            "원위안": 197.26,
+            "원유로": 1488.84,
+            "유가_Brent": 76.760002,
+            "유가_WTI": 72.529999,
+            "천연가스": 3.044,
+            "콜금리": 3.074,
+            "한국_기준금리": 3.0,
+            "헬륨_USGS_자료연도": 2026.0,
+            "헬륨_미국생산_백만m3": 8500.0,
+            "회사채_AA-": 3.204,
+            "회사채_BBB-": 8.963,
+            "희토류_USGS_자료연도": 2026.0,
+            "희토류_미국생산_REO_ton": 51000.0,
+            "희토류_미국생산가치_백만달러": 240.0,
+            "희토류수입가격지수": 100.2
           }
         },
         "audit_trace": {
           "original_claim_count": 1,
-          "original_evidence_count": 16,
+          "original_evidence_count": 4,
           "removed_fields_for_chair": [
             "claims",
             "confidence",
             "evidence",
             "evidences",
-            "grounding_check",
             "opinion",
-            "post_atomic_grounding_check",
-            "pre_sanitize_grounding_check",
-            "raw_payload"
+            "source_contexts"
           ],
-          "compact_source": "agent_specific_peer_aware_compact",
+          "compact_source": "generic_packet_fields",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
-        "watch_points": [
-          "{\"current\": \"4.217% 수준으로 높은 편\", \"indicator\": \"국고채 10년물 금리\", \"semiconductor_relevance\": \"성장주인 반도체 기업의 자금 조달 비용 증가 및 투자 매력도 하락\", \"threshold\": \"추가 상승 시 유동성 축소 및 성장주 밸류에이션 부담 가중\"}",
-          "{\"current\": \"1491.8원 수준으로 높은 편\", \"indicator\": \"원달러 환율\", \"semiconductor_relevance\": \"수출 비중 높은 반도체 기업의 실적 변동성 증대 및 수요 예측 어려움\", \"threshold\": \"추가적인 급등 또는 급락 시 수출 기업 실적 및 환차손/이익 변동성 확대\"}",
-          "{\"current\": \"6건으로 긍정적 키워드 대비 높은 수준\", \"indicator\": \"뉴스 내 부정적 키워드 수\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 심리 악화 및 신규 투자 유입 둔화 가능성\", \"threshold\": \"지속적인 부정적 뉴스 발생 시 투자 심리 위축 심화\"}"
-        ],
-        "output_files": {
-          "macro_report_md": "data/반도체/어보브반도체/macro/macro_report_20260517.md",
-          "macro_signal_csv": "data/반도체/어보브반도체/macro/macro_signal_20260517.csv",
-          "macro_signal_json": "data/반도체/어보브반도체/macro/macro_signal_20260517.json"
+        "data_quality": {
+          "monthly_rows_total": 69,
+          "note": "Macro indicators are common by sector/month; values differ by month, not necessarily by company.",
+          "source_files": [
+            "data\\_global_common\\macro\\ecos_월별_20260517.csv",
+            "data\\_global_common\\macro\\ext_월별_20260517.csv",
+            "data\\_global_common\\macro\\ecos_일별_20260517.csv",
+            "data\\_global_common\\macro\\ext_일별_20260517.csv",
+            "data\\_global_common\\macro\\반도체_공급망_리스크_20260517.csv",
+            "data\\_global_common\\macro\\희토류_20260517.csv",
+            "data\\_global_common\\macro\\헬륨_20260517.csv",
+            "data\\_global_common\\macro\\규제_20260517.csv"
+          ],
+          "source_rows_total": 3113,
+          "status": "OK"
         },
         "auditor_status": "PASS",
-        "auditor_actual_match": 0.955,
+        "auditor_actual_match": 0.925,
         "auditor_stage_scores": {
           "stage1_basic_consistency": 1.0,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 0.7
+          "stage3_decision_readiness": 0.5
         },
-        "auditor_recommendation": "매도",
-        "auditor_signal": -0.45,
-        "auditor_decision_basis": [
-          "macro_score 0.00/100",
-          "macro_signal=SELL"
+        "auditor_issues": [
+          "quantitative decision basis is weak"
         ],
+        "auditor_recommendation": "보유",
+        "auditor_signal": 0.0,
         "auditor_signal_components": {
-          "macro_signal": -0.45
+          "macro_signal": 0.0
         }
       }
     ],
@@ -1465,7 +1383,7 @@
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\quanified_metrix.csv",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\quantified_metrics.csv",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\tech_excel_frame_items.csv",
-      "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\macro_signal_20260517.csv",
+      "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\macro_signal_20260518.csv",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\finance\\finance_standardize_manifest.json",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\finance\\어보브반도체_finance.json",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\finance\\어보브반도체_finance_agent_packet.json",
@@ -1483,7 +1401,7 @@
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\issue\\abov_issue_agent_packet.json",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\abov_macro.json",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\abov_macro_agent_packet.json",
-      "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\macro_signal_20260517.json",
+      "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\macro_signal_20260518.json",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\abov_kipris_bibliographic_normalized_summary.md",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\abov_kipris_tech_ml_features.md",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\abov_tech_chair_summary.md",
@@ -1493,11 +1411,13 @@
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\abov_tech_formula_rules.md",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech\\abov_tech_full_appendix.md",
       "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\issue\\abov_issue_report.md",
-      "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\macro_report_20260517.md"
+      "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\macro\\macro_report_20260518.md"
     ],
     "web_items": [],
     "web_check_enabled": false,
     "has_source_context": true
   },
-  "repair_request_paths": {}
+  "repair_request_paths": {
+    "issue": "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\auditor\\first_auditor\\agent_repair_inbox\\issue_repair_request.json"
+  }
 }

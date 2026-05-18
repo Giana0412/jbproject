@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-17T19:23:55",
+  "created_at": "2026-05-18T18:26:51",
   "company_dir": "abov",
   "company": "어보브반도체",
   "field": "諛섎룄泥?",
@@ -19,8 +19,8 @@
     {
       "agent": "macro",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T19:23:32",
-      "ended_at": "2026-05-17T19:23:32",
+      "started_at": "2026-05-18T18:26:30",
+      "ended_at": "2026-05-18T18:26:30",
       "company_dir": "abov",
       "company": "어보브반도체",
       "field": "諛섎룄泥?",
@@ -29,24 +29,24 @@
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T19:23:32",
-      "ended_at": "2026-05-17T19:23:32",
+      "started_at": "2026-05-18T18:26:30",
+      "ended_at": "2026-05-18T18:26:30",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T19:23:32",
-      "ended_at": "2026-05-17T19:23:32",
+      "started_at": "2026-05-18T18:26:30",
+      "ended_at": "2026-05-18T18:26:30",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T19:23:32",
-      "ended_at": "2026-05-17T19:23:32",
+      "started_at": "2026-05-18T18:26:30",
+      "ended_at": "2026-05-18T18:26:30",
       "company_dir": "abov",
       "company": "어보브반도체",
       "field": "諛섎룄泥?",
@@ -57,7 +57,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-17T19:23:55",
+      "created_at": "2026-05-18T18:26:51",
       "field": "諛섎룄泥?",
       "company_dir": "abov",
       "company": "어보브반도체",
@@ -94,85 +94,85 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:23:32",
-          "ended_at": "2026-05-17T19:23:36",
+          "started_at": "2026-05-18T18:26:30",
+          "ended_at": "2026-05-18T18:26:34",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 諛섎룄泥? --company-dir abov"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:23:36",
-          "ended_at": "2026-05-17T19:23:37",
+          "started_at": "2026-05-18T18:26:34",
+          "ended_at": "2026-05-18T18:26:35",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 諛섎룄泥? --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:23:37",
-          "ended_at": "2026-05-17T19:23:38",
+          "started_at": "2026-05-18T18:26:35",
+          "ended_at": "2026-05-18T18:26:37",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 諛섎룄泥? --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:23:38",
-          "ended_at": "2026-05-17T19:23:40",
+          "started_at": "2026-05-18T18:26:37",
+          "ended_at": "2026-05-18T18:26:38",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 諛섎룄泥? --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:23:40",
-          "ended_at": "2026-05-17T19:23:40",
+          "started_at": "2026-05-18T18:26:38",
+          "ended_at": "2026-05-18T18:26:38",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 諛섎룄泥? --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:23:40",
-          "ended_at": "2026-05-17T19:23:40",
+          "started_at": "2026-05-18T18:26:38",
+          "ended_at": "2026-05-18T18:26:38",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 諛섎룄泥? --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:23:40",
-          "ended_at": "2026-05-17T19:23:46",
+          "started_at": "2026-05-18T18:26:38",
+          "ended_at": "2026-05-18T18:26:43",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir abov --company 어보브반도체"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:23:46",
-          "ended_at": "2026-05-17T19:23:49",
+          "started_at": "2026-05-18T18:26:43",
+          "ended_at": "2026-05-18T18:26:47",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir abov"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:23:49",
-          "ended_at": "2026-05-17T19:23:54",
+          "started_at": "2026-05-18T18:26:47",
+          "ended_at": "2026-05-18T18:26:50",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir abov --company 어보브반도체"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:23:54",
-          "ended_at": "2026-05-17T19:23:55",
+          "started_at": "2026-05-18T18:26:50",
+          "ended_at": "2026-05-18T18:26:51",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech --slug abov --company-name 어보브반도체"
         }
       ],
       "artifacts": {
-        "file_count": 64,
+        "file_count": 65,
         "required_missing": [],
         "optional_exists": {
           "source_csv": true,
@@ -198,6 +198,7 @@
           "abov_kipris_tech_ml_features.md",
           "abov_tech.json",
           "abov_tech_agent_packet.json",
+          "abov_tech_chair_summary.json",
           "abov_tech_chair_summary.md",
           "abov_tech_deep_dive.md",
           "abov_tech_evidence_harvest.json",

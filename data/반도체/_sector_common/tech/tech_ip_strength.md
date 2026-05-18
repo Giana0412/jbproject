@@ -1,6 +1,6 @@
 # Tech/IP Strength Index + NMF Topic Modeling
 
-- 생성 시각: 2026-05-17T20:32:29
+- 생성 시각: 2026-05-19T01:42:29
 - 방법론: Tech/IP Strength Index + TF-IDF NMF Topic Modeling
 - 해석 원칙: 미래 수익률 예측이 아니라 딥테크 특허/IP 포트폴리오의 상대 강도와 기술 주제 집중도를 설명하는 ML 신호입니다.
 
@@ -8,7 +8,7 @@
 
 | 기업 | Tech/IP Strength | Percentile | Grade | Patent Momentum | Dominant NMF Topic |
 |---|---:|---:|---|---:|---|
-| leeno | 0.0 | 50.0 | WEAK_OR_INSUFFICIENT_IP_EVIDENCE | 0.0 | 확인 제한 |
+| 네패스 | 61.29 | 50.0 | MID_IP_POSITION | 29.14 | 확인 제한 |
 
 ## 2. NMF Topic Dictionary
 

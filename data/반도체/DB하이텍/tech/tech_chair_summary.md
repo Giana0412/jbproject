@@ -175,10 +175,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # DB하이텍 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-17T19:08:22
+- 생성 시각: 2026-05-18T18:11:50
 - 종합 점수: 75.25/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 98개
+- 원천 문서 수: 99개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -206,18 +206,18 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/DB하이텍/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: DB하이텍은 2023년 매출이 큰 폭으로 감소했으나, 2024년 소폭 반등 후 2025년에는 두 자릿수 성장률을 기록하며 회복세를 보일 것으로 전망된다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2025년 매출성장률이 23.52%로 전망되어 이전의 역성장에서 벗어나 성장 궤도에 진입할 것으로 보인다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 매출성장률: DB하이텍 2025 기준 매출성장률 값은 23.52%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] report_core_points: 매출성장률: DB하이텍 2025 기준 매출성장률 값은 23.52%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] metric: sales_growth_% (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] label: 매출성장률 (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] snippet: DB하이텍 2025 기준 매출성장률 값은 23.52%입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] 영업이익률은 2023년 23%에서 2024년 17%로 하락 후 2025년 20% 수준으로 회복될 것으로 예상된다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 마이너스였던 잉여현금흐름(FCF)이 2025년 2,026억 원 수준으로 회복될 것으로 예상된다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2024년 영업이익률이 16.87%로 하락했으며, 2025년에도 19.85%로 회복되지만 2023년 수준(22.99%)에는 미치지 못할 것으로 전망된다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2023년 잉여현금흐름(FCF)이 -1,113억 원으로 마이너스를 기록했으며, 2024년 회복되었으나 투자 규모 확대 시 다시 부정적인 영향을 받을 수 있다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 영업이익률: DB하이텍 2025 기준 영업이익률 값은 19.85%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: ROE: DB하이텍 2025 기준 ROE 값은 11.26%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: FCF: DB하이텍 2025 기준 FCF 값은 202,673,281,799원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] report_core_points: 영업이익률: DB하이텍 2025 기준 영업이익률 값은 19.85%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] report_core_points: ROE: DB하이텍 2025 기준 ROE 값은 11.26%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/DB하이텍/tech/dbhitek_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -249,8 +249,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - **IR_HOMEPAGE**
   - detected: http://www.w3.org/2001/XMLSchema-instance
   - detected: http://www.nepes.co.kr
-  - detected: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR
-  - detected: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C
+  - detected: https://dart.fss.or.kr/
+  - detected: https://opendart.fss.or.kr/
   - detected: https://www.kipris.or.kr/khome/main.jsp
   - detected: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=DB%ED%95%98%EC%9D%B4%ED%85%8D+IR

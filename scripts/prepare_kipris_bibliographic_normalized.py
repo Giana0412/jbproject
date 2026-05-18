@@ -16,9 +16,10 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 try:
-    from common.data_paths import company_agent_dir
+    from common.data_paths import company_agent_dir, normalize_field_name
 except Exception:  # pragma: no cover
     company_agent_dir = None  # type: ignore
+    normalize_field_name = lambda value=None, default="반도체": str(value or default).strip() or default  # type: ignore
 
 
 PATENT_SOURCE_EXTS = {".csv", ".tsv", ".xlsx", ".xlsm"}
@@ -604,6 +605,7 @@ def _write_outputs(tech_dir: Path, slug: str, rows: list[dict[str, Any]], summar
 
 
 def prepare_one(field: str, company_name: str, company_slug: str, *, force: bool = False) -> dict[str, Any]:
+    field = normalize_field_name(field)
     tech_dir = _tech_dir(field, company_name, company_slug)
     tech_dir.mkdir(parents=True, exist_ok=True)
     (tech_dir / "source").mkdir(parents=True, exist_ok=True)
@@ -669,7 +671,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     result = prepare_one(
-        field=args.field,
+        field=normalize_field_name(args.field),
         company_name=args.company_name,
         company_slug=args.company_slug,
         force=args.force,

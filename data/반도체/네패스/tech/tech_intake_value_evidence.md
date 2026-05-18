@@ -1,7 +1,7 @@
 # 네패스 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-17T18:49:17
+- 생성 시각: 2026-05-19T01:00:45
 - 종합 점수: 80.28/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
 - 원천 문서 수: 143개

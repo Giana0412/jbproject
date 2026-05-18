@@ -15,7 +15,36 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT_DIR / "data"
 LEGACY_WORKSPACE_DIR = ROOT_DIR / "workspace"
 
-DEFAULT_FIELD = os.getenv("ALPHAPROVE_DATA_FIELD", "반도체").strip() or "반도체"
+def normalize_field_name(value: Any = None, default: str = "반도체") -> str:
+    """Return a canonical field folder name.
+
+    Some Windows/PowerShell entrypoints can pass UTF-8 Korean text after it has
+    been decoded as CP949, e.g. ``반도체`` becomes ``諛섎룄泥?``.  Keep the
+    repair close to path construction so CLI env glitches do not create a
+    parallel broken field directory.
+    """
+    text = str(value or "").strip()
+    fallback = str(default or "반도체").strip() or "반도체"
+    if not text:
+        return fallback
+
+    normalized = text.replace("\ufffd", "?")
+    if normalized in {"諛섎룄泥?", "諛섎룄泥�", "諛섎룄泥"}:
+        return "반도체"
+    if "諛섎룄" in normalized and "泥" in normalized:
+        return "반도체"
+
+    try:
+        repaired = text.encode("cp949").decode("utf-8").strip()
+    except Exception:
+        repaired = ""
+    if repaired and "\ufffd" not in repaired and "?" not in repaired:
+        return repaired
+
+    return text
+
+
+DEFAULT_FIELD = normalize_field_name(os.getenv("ALPHAPROVE_DATA_FIELD", "반도체"), "반도체")
 
 GLOBAL_COMMON_NAME = "_global_common"
 FIELD_COMMON_NAME = "_sector_common"
@@ -238,19 +267,19 @@ def company_field(value: Any = None, default: str | None = None) -> str:
         ):
             v = str(data.get(key) or "").strip()
             if v:
-                return safe_name(v, default or DEFAULT_FIELD)
+                return safe_name(normalize_field_name(v, default or DEFAULT_FIELD), default or DEFAULT_FIELD)
 
         if slug:
             break
 
     if slug in KNOWN_COMPANY_DIRS:
-        return safe_name(default or DEFAULT_FIELD, DEFAULT_FIELD)
+        return safe_name(normalize_field_name(default or DEFAULT_FIELD, DEFAULT_FIELD), DEFAULT_FIELD)
 
-    return safe_name(default or os.getenv("ALPHAPROVE_DATA_FIELD", DEFAULT_FIELD), DEFAULT_FIELD)
+    return safe_name(normalize_field_name(default or os.getenv("ALPHAPROVE_DATA_FIELD", DEFAULT_FIELD), DEFAULT_FIELD), DEFAULT_FIELD)
 
 
 def field_dir(field: str | None = None, *, create: bool = True) -> Path:
-    path = DATA_DIR / safe_name(field or DEFAULT_FIELD, DEFAULT_FIELD)
+    path = DATA_DIR / safe_name(normalize_field_name(field or DEFAULT_FIELD, DEFAULT_FIELD), DEFAULT_FIELD)
     if create:
         path.mkdir(parents=True, exist_ok=True)
     return path

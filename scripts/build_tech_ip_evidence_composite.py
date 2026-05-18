@@ -3,9 +3,17 @@
 import argparse
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from common.data_paths import normalize_field_name
 
 
 WEIGHTS = {
@@ -464,13 +472,14 @@ def main() -> int:
     parser.add_argument("--company-name", required=True, help="예: 네패스")
     parser.add_argument("--company-slug", required=True, help="예: nepes")
     args = parser.parse_args()
+    field = normalize_field_name(args.field)
 
-    tech_dir = Path("data") / args.field / args.company_name / "tech"
+    tech_dir = Path("data") / field / args.company_name / "tech"
     if not tech_dir.exists():
         raise FileNotFoundError(f"tech directory not found: {tech_dir}")
 
     feature = _build_composite(
-        field=args.field,
+        field=field,
         company_name=args.company_name,
         company_slug=args.company_slug,
     )

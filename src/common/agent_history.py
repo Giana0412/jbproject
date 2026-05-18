@@ -1,145 +1,61 @@
 from __future__ import annotations
 
-import hashlib
-import json
-import sqlite3
-from datetime import datetime
+"""
+AlphaProve historical storage facade.
+
+기본 방향은 Google Sheets를 history backend로 사용하는 것입니다.
+기존 SQLite agent_history.db는 GitHub 50MB 제한 문제 때문에 더 이상 권장하지 않습니다.
+다만 기존 import 호환을 위해 같은 함수명(save_agent_snapshot/load_agent_snapshot/list_agent_snapshots)을 유지합니다.
+
+권장 환경변수:
+    ALPHAPROVE_HISTORY_BACKEND=sheets
+    ALPHAPROVE_HISTORY_SPREADSHEET_ID=<spreadsheet id>
+    ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE=<service_account.json path>
+
+SQLite fallback은 명시적으로 ALPHAPROVE_HISTORY_BACKEND=sqlite일 때만 사용합니다.
+"""
+
+import os
 from pathlib import Path
 from typing import Any, Optional
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "agent_history.db"
+SHEETS_BACKEND_VALUES = {"sheets", "google_sheets", "gsheets", "google"}
+SQLITE_BACKEND_VALUES = {"sqlite", "db", "local_db"}
 
 
-CREATE_AGENT_SNAPSHOTS_TABLE_SQL = """
-CREATE TABLE IF NOT EXISTS agent_snapshots (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    as_of_date TEXT NOT NULL,
-    field TEXT NOT NULL,
-    company_dir TEXT NOT NULL,
-    company_name TEXT NOT NULL,
-    agent TEXT NOT NULL,
-    payload_json TEXT NOT NULL,
-    payload_hash TEXT,
-    source_file TEXT,
-    source_mode TEXT,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE(as_of_date, field, company_dir, agent)
-);
-"""
+def _backend() -> str:
+    raw = os.getenv("ALPHAPROVE_HISTORY_BACKEND", "").strip().lower()
+    if raw:
+        return raw
+    # 스프레드시트 ID가 있으면 명시 backend가 없어도 Google Sheets로 간주합니다.
+    if os.getenv("ALPHAPROVE_HISTORY_SPREADSHEET_ID") or os.getenv("GOOGLE_SHEETS_HISTORY_SPREADSHEET_ID"):
+        return "sheets"
+    # 과거 코드 호환용 fallback. 신규 작업에서는 sheets를 설정하세요.
+    return "sqlite"
 
 
-CREATE_AGENT_SNAPSHOTS_INDEX_SQL = """
-CREATE INDEX IF NOT EXISTS idx_agent_snapshots_lookup
-ON agent_snapshots (as_of_date, field, company_dir, agent);
-"""
+def using_google_sheets_history() -> bool:
+    return _backend() in SHEETS_BACKEND_VALUES
 
 
-CREATE_AGENT_RUN_RESULTS_TABLE_SQL = """
-CREATE TABLE IF NOT EXISTS agent_run_results (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    run_id TEXT NOT NULL,
-    as_of_date TEXT NOT NULL,
-    field TEXT NOT NULL,
-    company_dir TEXT NOT NULL,
-    company_name TEXT NOT NULL,
-    agent TEXT NOT NULL,
-    output_kind TEXT NOT NULL,
-    payload_json TEXT,
-    content_text TEXT,
-    payload_hash TEXT,
-    source_mode TEXT,
-    metadata_json TEXT,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE(run_id, as_of_date, field, company_dir, agent, output_kind)
-);
-"""
+def history_source_label() -> str:
+    if using_google_sheets_history():
+        return "Google Sheets"
+    return "data/agent_history.db"
 
 
-CREATE_AGENT_RUN_RESULTS_INDEX_SQL = """
-CREATE INDEX IF NOT EXISTS idx_agent_run_results_lookup
-ON agent_run_results (run_id, as_of_date, field, company_dir, agent, output_kind);
-"""
+def init_agent_history_db(*args: Any, **kwargs: Any) -> Any:
+    """호환용 이름입니다. Sheets backend에서는 워크시트와 헤더를 준비합니다."""
+    if using_google_sheets_history():
+        from common.google_sheets_history import ensure_history_sheets, get_spreadsheet_id
 
+        ensure_history_sheets(kwargs.get("spreadsheet_id"))
+        return get_spreadsheet_id(kwargs.get("spreadsheet_id"))
 
-CREATE_AGENT_RUN_RESULTS_DATE_INDEX_SQL = """
-CREATE INDEX IF NOT EXISTS idx_agent_run_results_date_lookup
-ON agent_run_results (as_of_date, field, company_dir, agent, output_kind);
-"""
+    from common.agent_history_sqlite import init_agent_history_db as _sqlite_init
 
-
-CREATE_AGENT_HISTORY_EVENTS_TABLE_SQL = """
-CREATE TABLE IF NOT EXISTS agent_history_events (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    event_time TEXT NOT NULL,
-    event_type TEXT NOT NULL,
-    run_id TEXT,
-    as_of_date TEXT,
-    field TEXT,
-    company_dir TEXT,
-    company_name TEXT,
-    agent TEXT,
-    message TEXT,
-    metadata_json TEXT
-);
-"""
-
-
-def get_connection(db_path: str | Path | None = None) -> sqlite3.Connection:
-    path = Path(db_path) if db_path else DEFAULT_DB_PATH
-    path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
-    conn.row_factory = sqlite3.Row
-    return conn
-
-
-def init_agent_history_db(db_path: str | Path | None = None) -> Path:
-    path = Path(db_path) if db_path else DEFAULT_DB_PATH
-
-    with get_connection(path) as conn:
-        conn.execute(CREATE_AGENT_SNAPSHOTS_TABLE_SQL)
-        conn.execute(CREATE_AGENT_SNAPSHOTS_INDEX_SQL)
-        conn.execute(CREATE_AGENT_RUN_RESULTS_TABLE_SQL)
-        conn.execute(CREATE_AGENT_RUN_RESULTS_INDEX_SQL)
-        conn.execute(CREATE_AGENT_RUN_RESULTS_DATE_INDEX_SQL)
-        conn.execute(CREATE_AGENT_HISTORY_EVENTS_TABLE_SQL)
-        conn.commit()
-
-    return path
-
-
-def _json_default(value: Any) -> str:
-    if isinstance(value, Path):
-        return str(value)
-    return str(value)
-
-
-def _stable_json_dumps(payload: Any) -> str:
-    return json.dumps(
-        payload,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-        default=_json_default,
-    )
-
-
-def _payload_hash(value: str) -> str:
-    return hashlib.sha256(value.encode("utf-8")).hexdigest()
-
-
-def _loads_json_or_none(value: str | None) -> Any:
-    if value in (None, ""):
-        return None
-    try:
-        return json.loads(value)
-    except Exception:
-        return None
-
-
-def _now() -> str:
-    return datetime.now().isoformat(timespec="seconds")
+    return _sqlite_init(*args, **kwargs)
 
 
 def save_agent_snapshot(
@@ -152,64 +68,40 @@ def save_agent_snapshot(
     payload: dict[str, Any],
     source_file: str | None = None,
     source_mode: str = "archived_from_json",
-    db_path: str | Path | None = None,
     overwrite: bool = True,
-) -> None:
-    """
-    특정 날짜 기준의 agent JSON 결과를 SQLite DB에 저장한다.
+    db_path: str | Path | None = None,
+    spreadsheet_id: str | None = None,
+) -> Any:
+    if using_google_sheets_history():
+        from common.google_sheets_history import save_agent_snapshot as _save_sheets
 
-    중요:
-    - source_file은 추적용 경로일 뿐이다.
-    - 실제 JSON 본문은 payload_json 컬럼에 함께 저장된다.
-    - 이후 history replay는 파일을 다시 읽지 않고 DB payload_json을 직접 사용한다.
-    """
-    init_agent_history_db(db_path)
-
-    payload_json = _stable_json_dumps(payload)
-    payload_hash = _payload_hash(payload_json)
-
-    if overwrite:
-        sql = """
-        INSERT INTO agent_snapshots (
-            as_of_date, field, company_dir, company_name, agent,
-            payload_json, payload_hash, source_file, source_mode, created_at
+        return _save_sheets(
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            company_name=company_name,
+            agent=agent,
+            payload=payload,
+            source_file=source_file,
+            source_mode=source_mode,
+            overwrite=overwrite,
+            spreadsheet_id=spreadsheet_id,
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(as_of_date, field, company_dir, agent)
-        DO UPDATE SET
-            company_name = excluded.company_name,
-            payload_json = excluded.payload_json,
-            payload_hash = excluded.payload_hash,
-            source_file = excluded.source_file,
-            source_mode = excluded.source_mode,
-            created_at = excluded.created_at;
-        """
-    else:
-        sql = """
-        INSERT OR IGNORE INTO agent_snapshots (
-            as_of_date, field, company_dir, company_name, agent,
-            payload_json, payload_hash, source_file, source_mode, created_at
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-        """
 
-    with get_connection(db_path) as conn:
-        conn.execute(
-            sql,
-            (
-                as_of_date,
-                field,
-                company_dir,
-                company_name,
-                agent,
-                payload_json,
-                payload_hash,
-                source_file,
-                source_mode,
-                _now(),
-            ),
-        )
-        conn.commit()
+    from common.agent_history_sqlite import save_agent_snapshot as _save_sqlite
+
+    return _save_sqlite(
+        as_of_date=as_of_date,
+        field=field,
+        company_dir=company_dir,
+        company_name=company_name,
+        agent=agent,
+        payload=payload,
+        source_file=source_file,
+        source_mode=source_mode,
+        overwrite=overwrite,
+        db_path=db_path,
+    )
 
 
 def load_agent_snapshot(
@@ -219,33 +111,28 @@ def load_agent_snapshot(
     company_dir: str,
     agent: str,
     db_path: str | Path | None = None,
+    spreadsheet_id: str | None = None,
 ) -> Optional[dict[str, Any]]:
-    """
-    특정 날짜/기업/agent의 JSON payload를 DB에서 불러온다.
-    없으면 None을 반환한다.
-    """
-    init_agent_history_db(db_path)
+    if using_google_sheets_history():
+        from common.google_sheets_history import load_agent_snapshot as _load_sheets
 
-    sql = """
-    SELECT payload_json
-    FROM agent_snapshots
-    WHERE as_of_date = ?
-      AND field = ?
-      AND company_dir = ?
-      AND agent = ?
-    LIMIT 1;
-    """
+        return _load_sheets(
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            agent=agent,
+            spreadsheet_id=spreadsheet_id,
+        )
 
-    with get_connection(db_path) as conn:
-        row = conn.execute(sql, (as_of_date, field, company_dir, agent)).fetchone()
+    from common.agent_history_sqlite import load_agent_snapshot as _load_sqlite
 
-    if row is None:
-        return None
-
-    payload = json.loads(row["payload_json"])
-    if isinstance(payload, dict):
-        return payload
-    return {"_wrapped_non_dict_payload": True, "payload": payload}
+    return _load_sqlite(
+        as_of_date=as_of_date,
+        field=field,
+        company_dir=company_dir,
+        agent=agent,
+        db_path=db_path,
+    )
 
 
 def list_agent_snapshots(
@@ -254,100 +141,32 @@ def list_agent_snapshots(
     field: str | None = None,
     company_dir: str | None = None,
     agent: str | None = None,
-    include_payload_size: bool = True,
     db_path: str | Path | None = None,
+    spreadsheet_id: str | None = None,
 ) -> list[dict[str, Any]]:
-    """
-    저장된 snapshot 목록을 확인한다.
-    payload_json 전체는 제외하고 메타데이터만 반환한다.
-    """
-    init_agent_history_db(db_path)
+    if using_google_sheets_history():
+        from common.google_sheets_history import list_agent_snapshots as _list_sheets
 
-    conditions = []
-    params: list[Any] = []
+        return _list_sheets(
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            agent=agent,
+            spreadsheet_id=spreadsheet_id,
+        )
 
-    if as_of_date:
-        conditions.append("as_of_date = ?")
-        params.append(as_of_date)
-    if field:
-        conditions.append("field = ?")
-        params.append(field)
-    if company_dir:
-        conditions.append("company_dir = ?")
-        params.append(company_dir)
-    if agent:
-        conditions.append("agent = ?")
-        params.append(agent)
+    from common.agent_history_sqlite import list_agent_snapshots as _list_sqlite
 
-    where_sql = ""
-    if conditions:
-        where_sql = "WHERE " + " AND ".join(conditions)
-
-    payload_expr = "LENGTH(payload_json) AS payload_bytes," if include_payload_size else ""
-
-    sql = f"""
-    SELECT
-        id,
-        as_of_date,
-        field,
-        company_dir,
-        company_name,
-        agent,
-        payload_hash,
-        {payload_expr}
-        source_file,
-        source_mode,
-        created_at
-    FROM agent_snapshots
-    {where_sql}
-    ORDER BY as_of_date, field, company_dir, agent;
-    """
-
-    with get_connection(db_path) as conn:
-        rows = conn.execute(sql, params).fetchall()
-
-    return [dict(row) for row in rows]
+    return _list_sqlite(
+        as_of_date=as_of_date,
+        field=field,
+        company_dir=company_dir,
+        agent=agent,
+        db_path=db_path,
+    )
 
 
-def get_snapshot_matrix(
-    *,
-    as_of_date: str,
-    field: str,
-    company_dirs: list[str] | None = None,
-    agents: list[str] | None = None,
-    db_path: str | Path | None = None,
-) -> list[dict[str, Any]]:
-    """기업×agent별 snapshot 존재 여부를 빠르게 점검한다."""
-    init_agent_history_db(db_path)
-
-    conditions = ["as_of_date = ?", "field = ?"]
-    params: list[Any] = [as_of_date, field]
-
-    if company_dirs:
-        placeholders = ",".join("?" for _ in company_dirs)
-        conditions.append(f"company_dir IN ({placeholders})")
-        params.extend(company_dirs)
-    if agents:
-        placeholders = ",".join("?" for _ in agents)
-        conditions.append(f"agent IN ({placeholders})")
-        params.extend(agents)
-
-    sql = f"""
-    SELECT as_of_date, field, company_dir, company_name, agent,
-           payload_hash, LENGTH(payload_json) AS payload_bytes,
-           source_file, source_mode, created_at
-    FROM agent_snapshots
-    WHERE {' AND '.join(conditions)}
-    ORDER BY company_dir, agent;
-    """
-
-    with get_connection(db_path) as conn:
-        rows = conn.execute(sql, params).fetchall()
-
-    return [dict(row) for row in rows]
-
-
-def save_agent_run_result(
+def save_run_result(
     *,
     run_id: str,
     as_of_date: str,
@@ -356,114 +175,37 @@ def save_agent_run_result(
     company_name: str,
     agent: str,
     output_kind: str,
-    payload: Any | None = None,
-    content_text: str | None = None,
-    source_mode: str = "db_only_output",
-    metadata: dict[str, Any] | None = None,
-    db_path: str | Path | None = None,
-    overwrite: bool = True,
-) -> None:
+    payload: Any,
+    spreadsheet_id: str | None = None,
+    **kwargs: Any,
+) -> Any:
+    """Chair/Auditor 결과 JSON·MD를 Google Sheets에 저장합니다.
+
+    SQLite fallback은 의도적으로 구현하지 않습니다. 방법 2에서는 결과를 로컬 DB가 아니라 Sheets에 저장합니다.
     """
-    agent 실행 결과 산출물을 DB에 저장한다.
+    if using_google_sheets_history():
+        from common.google_sheets_history import save_run_result as _save_sheets_result
 
-    예:
-    - output_kind='chair_json'      -> payload_json에 전체 Chair JSON 저장
-    - output_kind='chair_report_md' -> content_text에 Markdown 보고서 저장
-    """
-    init_agent_history_db(db_path)
-
-    payload_json = _stable_json_dumps(payload) if payload is not None else None
-    metadata_json = _stable_json_dumps(metadata or {})
-    hash_source = payload_json if payload_json is not None else (content_text or "")
-    payload_hash = _payload_hash(hash_source)
-
-    if overwrite:
-        sql = """
-        INSERT INTO agent_run_results (
-            run_id, as_of_date, field, company_dir, company_name, agent,
-            output_kind, payload_json, content_text, payload_hash,
-            source_mode, metadata_json, created_at
+        return _save_sheets_result(
+            run_id=run_id,
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            company_name=company_name,
+            agent=agent,
+            output_kind=output_kind,
+            payload=payload,
+            spreadsheet_id=spreadsheet_id,
+            **kwargs,
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(run_id, as_of_date, field, company_dir, agent, output_kind)
-        DO UPDATE SET
-            company_name = excluded.company_name,
-            payload_json = excluded.payload_json,
-            content_text = excluded.content_text,
-            payload_hash = excluded.payload_hash,
-            source_mode = excluded.source_mode,
-            metadata_json = excluded.metadata_json,
-            created_at = excluded.created_at;
-        """
-    else:
-        sql = """
-        INSERT OR IGNORE INTO agent_run_results (
-            run_id, as_of_date, field, company_dir, company_name, agent,
-            output_kind, payload_json, content_text, payload_hash,
-            source_mode, metadata_json, created_at
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-        """
 
-    with get_connection(db_path) as conn:
-        conn.execute(
-            sql,
-            (
-                run_id,
-                as_of_date,
-                field,
-                company_dir,
-                company_name,
-                agent,
-                output_kind,
-                payload_json,
-                content_text,
-                payload_hash,
-                source_mode,
-                metadata_json,
-                _now(),
-            ),
-        )
-        conn.commit()
+    raise RuntimeError(
+        "save_run_result는 Google Sheets backend에서만 지원합니다. "
+        "ALPHAPROVE_HISTORY_BACKEND=sheets 를 설정하세요."
+    )
 
 
-def load_agent_run_result(
-    *,
-    run_id: str,
-    as_of_date: str,
-    field: str,
-    company_dir: str,
-    agent: str,
-    output_kind: str,
-    db_path: str | Path | None = None,
-) -> dict[str, Any] | None:
-    init_agent_history_db(db_path)
-
-    sql = """
-    SELECT *
-    FROM agent_run_results
-    WHERE run_id = ?
-      AND as_of_date = ?
-      AND field = ?
-      AND company_dir = ?
-      AND agent = ?
-      AND output_kind = ?
-    LIMIT 1;
-    """
-
-    with get_connection(db_path) as conn:
-        row = conn.execute(sql, (run_id, as_of_date, field, company_dir, agent, output_kind)).fetchone()
-
-    if row is None:
-        return None
-
-    item = dict(row)
-    item["payload"] = _loads_json_or_none(item.get("payload_json"))
-    item["metadata"] = _loads_json_or_none(item.get("metadata_json")) or {}
-    return item
-
-
-def list_agent_run_results(
+def list_run_results(
     *,
     run_id: str | None = None,
     as_of_date: str | None = None,
@@ -471,294 +213,38 @@ def list_agent_run_results(
     company_dir: str | None = None,
     agent: str | None = None,
     output_kind: str | None = None,
-    db_path: str | Path | None = None,
+    spreadsheet_id: str | None = None,
+    include_payload: bool = False,
+    **kwargs: Any,
 ) -> list[dict[str, Any]]:
-    init_agent_history_db(db_path)
+    if using_google_sheets_history():
+        from common.google_sheets_history import list_run_results as _list_sheets_results
 
-    conditions = []
-    params: list[Any] = []
-
-    if run_id:
-        conditions.append("run_id = ?")
-        params.append(run_id)
-    if as_of_date:
-        conditions.append("as_of_date = ?")
-        params.append(as_of_date)
-    if field:
-        conditions.append("field = ?")
-        params.append(field)
-    if company_dir:
-        conditions.append("company_dir = ?")
-        params.append(company_dir)
-    if agent:
-        conditions.append("agent = ?")
-        params.append(agent)
-    if output_kind:
-        conditions.append("output_kind = ?")
-        params.append(output_kind)
-
-    where_sql = ""
-    if conditions:
-        where_sql = "WHERE " + " AND ".join(conditions)
-
-    sql = f"""
-    SELECT
-        id, run_id, as_of_date, field, company_dir, company_name,
-        agent, output_kind, payload_hash,
-        LENGTH(payload_json) AS payload_bytes,
-        LENGTH(content_text) AS content_chars,
-        source_mode, metadata_json, created_at
-    FROM agent_run_results
-    {where_sql}
-    ORDER BY created_at, field, company_dir, agent, output_kind;
-    """
-
-    with get_connection(db_path) as conn:
-        rows = conn.execute(sql, params).fetchall()
-
-    result = []
-    for row in rows:
-        item = dict(row)
-        item["metadata"] = _loads_json_or_none(item.pop("metadata_json", None)) or {}
-        result.append(item)
-    return result
-
-
-def log_agent_history_event(
-    *,
-    event_type: str,
-    message: str,
-    run_id: str | None = None,
-    as_of_date: str | None = None,
-    field: str | None = None,
-    company_dir: str | None = None,
-    company_name: str | None = None,
-    agent: str | None = None,
-    metadata: dict[str, Any] | None = None,
-    db_path: str | Path | None = None,
-) -> None:
-    init_agent_history_db(db_path)
-
-    with get_connection(db_path) as conn:
-        conn.execute(
-            """
-            INSERT INTO agent_history_events (
-                event_time, event_type, run_id, as_of_date, field,
-                company_dir, company_name, agent, message, metadata_json
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                _now(),
-                event_type,
-                run_id,
-                as_of_date,
-                field,
-                company_dir,
-                company_name,
-                agent,
-                message,
-                _stable_json_dumps(metadata or {}),
-            ),
+        return _list_sheets_results(
+            run_id=run_id,
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            agent=agent,
+            output_kind=output_kind,
+            spreadsheet_id=spreadsheet_id,
+            include_payload=include_payload,
+            **kwargs,
         )
-        conn.commit()
 
-
-def extract_chair_result_row(payload: dict[str, Any], *, fallback: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Chair JSON payload에서 CSV용 핵심값을 추출한다."""
-    fallback = fallback or {}
-
-    def deep_find(obj: Any, keys: set[str], depth: int = 8) -> Any:
-        if depth < 0:
-            return None
-        if isinstance(obj, dict):
-            for k, v in obj.items():
-                nk = str(k or "").strip().lower().replace("-", "_").replace(" ", "_")
-                if nk in keys and v not in (None, "", [], {}):
-                    return v
-            for v in obj.values():
-                found = deep_find(v, keys, depth - 1)
-                if found not in (None, "", [], {}):
-                    return found
-        elif isinstance(obj, list):
-            for item in obj[:80]:
-                found = deep_find(item, keys, depth - 1)
-                if found not in (None, "", [], {}):
-                    return found
-        return None
-
-    auditor_result = payload.get("auditor_result") if isinstance(payload, dict) else {}
-    if not isinstance(auditor_result, dict):
-        auditor_result = {}
-
-    failed_agents = auditor_result.get("failed_agents")
-    if isinstance(failed_agents, list):
-        failed_agents_text = ",".join(str(x) for x in failed_agents)
-    elif failed_agents is None:
-        failed_agents_text = ""
-    else:
-        failed_agents_text = str(failed_agents)
-
-    report = str(payload.get("chair_report") or "") if isinstance(payload, dict) else ""
-
-    return {
-        "company": payload.get("company") or fallback.get("company") or fallback.get("company_name") or "",
-        "company_dir": payload.get("company_dir") or fallback.get("company_dir") or "",
-        "final_recommendation": payload.get("opinion") or deep_find(payload, {"final_recommendation", "recommendation", "final_opinion"}) or "",
-        "weighted_signal": deep_find(payload, {"weighted_signal", "chair_weighted_signal", "final_weighted_signal"}) or "",
-        "auditor_passed": auditor_result.get("passed", ""),
-        "failed_agents": failed_agents_text,
-        "min_actual_match": auditor_result.get("min_actual_match", ""),
-        "avg_actual_match": auditor_result.get("avg_actual_match", ""),
-        "threshold": auditor_result.get("threshold", ""),
-        "chair_report_chars": len(report),
-    }
-
-
-# ---------------------------------------------------------------------------
-# Auditor -> Chair handoff packet helpers
-# ---------------------------------------------------------------------------
-AUDITOR_CHAIR_PACKET_OUTPUT_KIND = "auditor_chair_packet_json"
-
-
-def save_auditor_chair_packet_result(
-    *,
-    run_id: str,
-    as_of_date: str,
-    field: str,
-    company_dir: str,
-    company_name: str,
-    packet: dict[str, Any],
-    source_mode: str = "auditor_chair_packet_db_only_output",
-    metadata: dict[str, Any] | None = None,
-    db_path: str | Path | None = None,
-    overwrite: bool = True,
-) -> None:
-    """
-    First Auditor가 Chair에 넘기는 auditor_chair_packet.json 상당의 payload를 DB에 저장한다.
-
-    의도:
-    - 1년치 일자별 replay를 돌릴 때 각 일자/기업의 Chair 입력 패킷을 파일로 남기지 않는다.
-    - 대신 agent_run_results 테이블에 output_kind='auditor_chair_packet_json'으로 저장한다.
-    - 나중에는 DB에서 이 패킷을 직접 읽어 Chair/성과평가/CSV export에 재사용한다.
-    """
-    save_agent_run_result(
-        run_id=run_id,
-        as_of_date=as_of_date,
-        field=field,
-        company_dir=company_dir,
-        company_name=company_name,
-        agent="auditor",
-        output_kind=AUDITOR_CHAIR_PACKET_OUTPUT_KIND,
-        payload=packet,
-        content_text=None,
-        source_mode=source_mode,
-        metadata=metadata or {},
-        db_path=db_path,
-        overwrite=overwrite,
+    raise RuntimeError(
+        "list_run_results는 Google Sheets backend에서만 지원합니다. "
+        "ALPHAPROVE_HISTORY_BACKEND=sheets 를 설정하세요."
     )
 
 
-def load_auditor_chair_packet_result(
-    *,
-    run_id: str,
-    as_of_date: str,
-    field: str,
-    company_dir: str,
-    db_path: str | Path | None = None,
-) -> dict[str, Any] | None:
-    """저장된 auditor_chair_packet_json payload를 DB에서 불러온다."""
-    item = load_agent_run_result(
-        run_id=run_id,
-        as_of_date=as_of_date,
-        field=field,
-        company_dir=company_dir,
-        agent="auditor",
-        output_kind=AUDITOR_CHAIR_PACKET_OUTPUT_KIND,
-        db_path=db_path,
+def load_run_result_payload(*, record_key: str, spreadsheet_id: str | None = None) -> Any:
+    if using_google_sheets_history():
+        from common.google_sheets_history import load_run_result_payload as _load_sheets_result_payload
+
+        return _load_sheets_result_payload(record_key=record_key, spreadsheet_id=spreadsheet_id)
+
+    raise RuntimeError(
+        "load_run_result_payload는 Google Sheets backend에서만 지원합니다. "
+        "ALPHAPROVE_HISTORY_BACKEND=sheets 를 설정하세요."
     )
-    if not item:
-        return None
-    payload = item.get("payload")
-    return payload if isinstance(payload, dict) else None
-
-
-def list_auditor_chair_packet_results(
-    *,
-    run_id: str | None = None,
-    as_of_date: str | None = None,
-    field: str | None = None,
-    company_dir: str | None = None,
-    db_path: str | Path | None = None,
-) -> list[dict[str, Any]]:
-    """DB에 저장된 auditor_chair_packet_json 목록을 메타데이터 중심으로 확인한다."""
-    return list_agent_run_results(
-        run_id=run_id,
-        as_of_date=as_of_date,
-        field=field,
-        company_dir=company_dir,
-        agent="auditor",
-        output_kind=AUDITOR_CHAIR_PACKET_OUTPUT_KIND,
-        db_path=db_path,
-    )
-
-
-def extract_auditor_chair_packet_row(
-    packet: dict[str, Any],
-    *,
-    fallback: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    """auditor_chair_packet_json payload에서 CSV 요약용 값을 추출한다."""
-    fallback = fallback or {}
-    if not isinstance(packet, dict):
-        packet = {}
-
-    packets = packet.get("packets")
-    if not isinstance(packets, list):
-        packets = packet.get("compact_packets")
-    if not isinstance(packets, list):
-        packets = []
-
-    agents = []
-    signals = []
-    recommendations = []
-    for item in packets:
-        if not isinstance(item, dict):
-            continue
-        agent = item.get("agent") or item.get("agent_name") or item.get("source_agent")
-        if agent:
-            agents.append(str(agent))
-        sig = item.get("auditor_signal")
-        if sig not in (None, ""):
-            signals.append(str(sig))
-        rec = item.get("auditor_recommendation") or item.get("recommendation")
-        if rec not in (None, ""):
-            recommendations.append(str(rec))
-
-    qd = packet.get("quantitative_decision")
-    if not isinstance(qd, dict):
-        qd = {}
-
-    auditor_result = packet.get("auditor_result")
-    if not isinstance(auditor_result, dict):
-        auditor_result = {}
-
-    failed_agents = auditor_result.get("failed_agents") or packet.get("failed_agents") or []
-    if isinstance(failed_agents, list):
-        failed_agents_text = ",".join(str(x) for x in failed_agents)
-    else:
-        failed_agents_text = str(failed_agents or "")
-
-    return {
-        "company": packet.get("company") or fallback.get("company") or fallback.get("company_name") or "",
-        "company_dir": packet.get("company_dir") or fallback.get("company_dir") or "",
-        "packet_agent_count": len(packets),
-        "packet_agents": ",".join(agents),
-        "packet_signals": ",".join(signals),
-        "packet_recommendations": ",".join(recommendations),
-        "auditor_final_recommendation": qd.get("auditor_recommendation") or qd.get("recommendation") or "",
-        "auditor_weighted_signal": qd.get("weighted_signal") or qd.get("auditor_weighted_signal") or "",
-        "auditor_passed": auditor_result.get("passed", packet.get("passed", "")),
-        "failed_agents": failed_agents_text,
-        "packet_created_at": packet.get("created_at") or fallback.get("created_at") or "",
-    }

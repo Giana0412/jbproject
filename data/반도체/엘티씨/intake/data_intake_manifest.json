@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-17T19:03:29",
+  "created_at": "2026-05-18T18:07:16",
   "company_dir": "ltc",
   "company": "엘티씨",
   "field": "諛섎룄泥?",
@@ -19,8 +19,8 @@
     {
       "agent": "macro",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T19:02:27",
-      "ended_at": "2026-05-17T19:02:27",
+      "started_at": "2026-05-18T18:06:32",
+      "ended_at": "2026-05-18T18:06:32",
       "company_dir": "ltc",
       "company": "엘티씨",
       "field": "諛섎룄泥?",
@@ -29,24 +29,24 @@
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T19:02:27",
-      "ended_at": "2026-05-17T19:02:27",
+      "started_at": "2026-05-18T18:06:32",
+      "ended_at": "2026-05-18T18:06:32",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T19:02:27",
-      "ended_at": "2026-05-17T19:02:27",
+      "started_at": "2026-05-18T18:06:32",
+      "ended_at": "2026-05-18T18:06:32",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T19:02:27",
-      "ended_at": "2026-05-17T19:02:27",
+      "started_at": "2026-05-18T18:06:32",
+      "ended_at": "2026-05-18T18:06:32",
       "company_dir": "ltc",
       "company": "엘티씨",
       "field": "諛섎룄泥?",
@@ -57,7 +57,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-17T19:03:29",
+      "created_at": "2026-05-18T18:07:16",
       "field": "諛섎룄泥?",
       "company_dir": "ltc",
       "company": "엘티씨",
@@ -94,85 +94,85 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:02:27",
-          "ended_at": "2026-05-17T19:02:30",
+          "started_at": "2026-05-18T18:06:32",
+          "ended_at": "2026-05-18T18:06:36",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 諛섎룄泥? --company-dir ltc"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:02:30",
-          "ended_at": "2026-05-17T19:02:33",
+          "started_at": "2026-05-18T18:06:36",
+          "ended_at": "2026-05-18T18:06:39",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:02:33",
-          "ended_at": "2026-05-17T19:02:35",
+          "started_at": "2026-05-18T18:06:39",
+          "ended_at": "2026-05-18T18:06:40",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:02:35",
-          "ended_at": "2026-05-17T19:02:36",
+          "started_at": "2026-05-18T18:06:40",
+          "ended_at": "2026-05-18T18:06:41",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:02:36",
-          "ended_at": "2026-05-17T19:02:36",
+          "started_at": "2026-05-18T18:06:41",
+          "ended_at": "2026-05-18T18:06:42",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T19:02:36",
-          "ended_at": "2026-05-17T19:02:36",
+          "started_at": "2026-05-18T18:06:42",
+          "ended_at": "2026-05-18T18:06:42",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:02:36",
-          "ended_at": "2026-05-17T19:02:44",
+          "started_at": "2026-05-18T18:06:42",
+          "ended_at": "2026-05-18T18:06:48",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir ltc --company 엘티씨"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:02:44",
-          "ended_at": "2026-05-17T19:02:56",
+          "started_at": "2026-05-18T18:06:48",
+          "ended_at": "2026-05-18T18:06:57",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir ltc"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:02:56",
-          "ended_at": "2026-05-17T19:03:29",
+          "started_at": "2026-05-18T18:06:57",
+          "ended_at": "2026-05-18T18:07:15",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir ltc --company 엘티씨"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T19:03:29",
-          "ended_at": "2026-05-17T19:03:29",
+          "started_at": "2026-05-18T18:07:15",
+          "ended_at": "2026-05-18T18:07:16",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech --slug ltc --company-name 엘티씨"
         }
       ],
       "artifacts": {
-        "file_count": 89,
+        "file_count": 90,
         "required_missing": [],
         "optional_exists": {
           "source_csv": true,
@@ -204,6 +204,7 @@
           "ltc_kipris_tech_ml_features.md",
           "ltc_tech.json",
           "ltc_tech_agent_packet.json",
+          "ltc_tech_chair_summary.json",
           "ltc_tech_chair_summary.md",
           "ltc_tech_deep_dive.md",
           "ltc_tech_differentiation.json",

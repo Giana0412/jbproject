@@ -2,7 +2,7 @@
   "agent": "valuation",
   "company_name": "두산테스나",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 26,605원이고 현재가 189,600원 대비 괴리율은 -85.97%입니다. peer 대비 P/S는 1.43배로 비교기업 중앙값 4.13배 대비 -65.46% 수준입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 32.17/100, label=EXPENSIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 26,605원이고 현재가 189,600원 대비 괴리율은 -85.97%입니다. peer 대비 P/S는 1.43배로 비교기업 중앙값 4.13배 대비 -65.46% 수준입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 32.17/100, label=EXPENSIVE입니다.",
   "key_thesis": [
     "DCF: 내재주가 26,605원, 현재가 189,600원, 괴리율 -85.97%.",
     "Peer P/S: 대상 1.43배 vs 비교기업 중앙값 4.13배, gap -65.46%.",
@@ -16,7 +16,7 @@
     "변동성: 연환산 변동성 59.94% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "매도",
+    "original_agent_view_reference": "보유",
     "implied_price_krw": 26604.930270422832,
     "current_price_krw": 189600.0,
     "upside_downside_pct": -0.8596786378142256,
@@ -58,35 +58,27 @@
   "output_files": {},
   "validation": {},
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9428,
+  "auditor_actual_match": 0.9414,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.89,
+    "stage1_basic_consistency": 0.945,
     "stage2_framework": 1.0,
-    "stage3_decision_readiness": 1.0
+    "stage3_decision_readiness": 0.8
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for fcf: ratio≈7554117528257.6 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.039624487952324094; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=25.23691917995743; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.039624487952324094; metrics.advanced_valuation.market_snapshot.p_fcf_auto=25.23691917995743; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.037995048272584805)",
-    "same-metric scale inconsistency suspected for wacc: ratio≈104698409280000.0 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.13613433351068088; metrics.dcf.wacc=0.13613433351068088; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=437076674000.0)"
+    "same-metric scale inconsistency suspected for fcf: ratio≈75763187423.5 (metrics.financial_fcf=208363918052.0; metrics.p_fcf_asof=2.7502)"
   ],
-  "auditor_recommendation": "매도",
-  "auditor_signal": -0.3318,
+  "auditor_recommendation": "보유",
+  "auditor_signal": 0.0,
   "auditor_decision_basis": [
-    "DCF 괴리율 -85.97%",
-    "Valuation scorecard 44.49/100",
-    "P/S 1.43배",
-    "peer median P/S 4.13배",
-    "peer P/S gap -65.46%",
-    "reference universe score 32.17/100",
-    "WACC 13.61%",
-    "validation_status=PASS",
-    "기존 Valuation Agent 내부 판단 참고=매도"
+    "P/S 1.69배",
+    "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": -1.0,
-    "scorecard": -0.44314285714285706,
-    "peer_psr": 1.0,
-    "reference_universe": -0.6522751322751322,
-    "original_agent_view_reference": -0.45,
+    "dcf_upside": 0.0,
+    "scorecard": 0.0,
+    "peer_psr": 0.0,
+    "reference_universe": 0.0,
+    "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0
   }
