@@ -1,0 +1,636 @@
+{
+  "packet_version": "auditor_chair_compact_packets_v5_peer_aware",
+  "created_at": "2026-05-17T23:54:57.959692+00:00",
+  "company_dir": "duksan",
+  "company": "덕산테코피아",
+  "policy": "opinion/confidence/claims/evidence-heavy fields are removed from Chair-facing packets; Tech/Valuation include peer-aware summaries and original specialist view only as a reference signal, not as a Chair-facing opinion field.",
+  "quantitative_decision": {
+    "method": "auditor_stage3_balanced_deeptech_investor_weighted_signal_v3",
+    "weight_policy": "finance 0.25, valuation 0.20, tech 0.20, market 0.15, issue 0.10, macro 0.10",
+    "weight_rationale": {
+      "finance": "현금창출력·부채·유동성·자금조달 질은 딥테크 기업의 생존성과 scale-up 가능성을 결정하는 핵심축",
+      "valuation": "DCF·동종기업 비교·안전마진은 가격 규율을 제공하되, 단독 anchor로 고정하지 않음",
+      "tech": "특허/IP·기술차별성·사업화 연결은 딥테크의 성장 옵션을 설명하는 핵심축",
+      "market": "주가 모멘텀·유동성·변동성은 투자자 체감 리스크와 가격 확인 신호",
+      "issue": "뉴스·공시·섹터 촉매는 단기 기대와 리스크를 조정하는 보조축",
+      "macro": "금리·환율·신용환경은 성장주 할인율과 위험선호를 조정하는 보조축"
+    },
+    "weights": {
+      "finance": 0.25,
+      "market": 0.15,
+      "tech": 0.2,
+      "valuation": 0.2,
+      "issue": 0.1,
+      "macro": 0.1
+    },
+    "agent_decisions": {
+      "finance": {
+        "agent": "finance",
+        "agent_ko": "재무",
+        "signal": -0.646,
+        "recommendation": "매도",
+        "basis": [
+          "매출성장률 12.42%",
+          "영업이익률 -38.39%",
+          "ROE -99.13%",
+          "FCF -51,887,522,634",
+          "부채비율 507.37%",
+          "MDD -59.97%"
+        ],
+        "components": {
+          "sales_growth": 1.0,
+          "operating_margin": -1.0,
+          "roe": -1.0,
+          "fcf": -0.7,
+          "debt_ratio": -1.0,
+          "current_ratio": -1.0,
+          "mdd": -1.0,
+          "warning_stock": 0.0
+        },
+        "weight": 0.25,
+        "weighted_contribution": -0.1615
+      },
+      "market": {
+        "agent": "market",
+        "agent_ko": "시장",
+        "signal": -0.22,
+        "recommendation": "보유",
+        "basis": [
+          "market_score 68.00/100",
+          "연수익률 -44.58%",
+          "MDD -71.51%"
+        ],
+        "components": {
+          "market_score": 0.37142857142857144,
+          "annual_return": -1.0,
+          "mdd": -1.0,
+          "liquidity": 0.0,
+          "volatility": 1.0
+        },
+        "weight": 0.15,
+        "weighted_contribution": -0.033
+      },
+      "tech": {
+        "agent": "tech",
+        "agent_ko": "기술",
+        "signal": -0.0658,
+        "recommendation": "보유",
+        "basis": [
+          "Tech 최종/Bridge 점수 50.72/100",
+          "기존 Tech Agent 내부 판단 참고=보유"
+        ],
+        "components": {
+          "final_score": -0.2651428571428572,
+          "peer_percentile": 0.0,
+          "ip_composite": 0.0,
+          "ip_quality": 0.0,
+          "commercialization": 0.35,
+          "original_agent_view_reference": 0.0
+        },
+        "weight": 0.2,
+        "weighted_contribution": -0.0132
+      },
+      "valuation": {
+        "agent": "valuation",
+        "agent_ko": "가치평가",
+        "signal": -0.4255,
+        "recommendation": "매도",
+        "basis": [
+          "DCF 괴리율 -2.61%",
+          "Valuation scorecard 24.55/100",
+          "P/S 4.44배",
+          "peer median P/S 4.18배",
+          "peer P/S gap 6.20%",
+          "reference universe score 25.10/100",
+          "WACC 9.03%",
+          "validation_status=PASS_WITH_WARNINGS",
+          "기존 Valuation Agent 내부 판단 참고=보유"
+        ],
+        "components": {
+          "dcf_upside": -0.1042920734374363,
+          "scorecard": -1.0,
+          "peer_psr": -0.3733780984436218,
+          "reference_universe": -0.8542124542124542,
+          "original_agent_view_reference": 0.0,
+          "validation_penalty": 0.0,
+          "credit_risk_overlay": -0.15
+        },
+        "weight": 0.2,
+        "weighted_contribution": -0.0851
+      },
+      "issue": {
+        "agent": "issue",
+        "agent_ko": "이슈",
+        "signal": 0.661,
+        "recommendation": "매수",
+        "basis": [
+          "긍정 키워드 49회",
+          "부정/리스크 키워드 10회"
+        ],
+        "components": {
+          "positive_terms": 49,
+          "negative_terms": 10
+        },
+        "weight": 0.1,
+        "weighted_contribution": 0.0661
+      },
+      "macro": {
+        "agent": "macro",
+        "agent_ko": "거시",
+        "signal": -0.45,
+        "recommendation": "매도",
+        "basis": [
+          "macro_score 0.00/100",
+          "macro_signal=SELL"
+        ],
+        "components": {
+          "macro_signal": -0.45
+        },
+        "weight": 0.1,
+        "weighted_contribution": -0.045
+      }
+    },
+    "weighted_signal": -0.2717,
+    "base_recommendation": "매도",
+    "final_recommendation": "매도",
+    "adjustment_reasons": [],
+    "thresholds": {
+      "buy": ">= +0.25 and at least two positive core pillars among finance/valuation/tech",
+      "hold": "between sell and buy, or positive score with insufficient core confirmation",
+      "sell": "<= -0.25, or finance+valuation/core-pillar deterioration rule"
+    },
+    "core_pillar_summary": {
+      "finance_signal": -0.646,
+      "valuation_signal": -0.4255,
+      "tech_signal": -0.0658,
+      "core_positive_count": 0,
+      "core_negative_count": 2
+    }
+  },
+  "packets": [
+    {
+      "agent": "finance",
+      "company_name": "덕산테코피아",
+      "industry_type": "CFS",
+      "summary": "덕산테코피아는 2023년부터 2025년까지 매출이 성장세를 보였으나, 영업이익과 순이익은 지속적으로 큰 폭의 적자를 기록하며 수익성 악화가 심화되고 있습니다. 부채비율이 급증하고 유동비율이 낮아 재무 건전성에 대한 우려가 커지고 있습니다. 주가는 2025년 큰 폭의 하락세를 보였으며, 최근 1개월간 높은 변동성과 상당한 드로다운이 관찰되어 투자 시 주의가 필요합니다.",
+      "key_thesis": [
+        "2023년 -15.25%였던 매출 성장률이 2024년 5.97%, 2025년 12.42%로 점진적으로 개선되는 추세를 보이고 있습니다.",
+        "2025년 연간 수익률이 -44.07%로 큰 폭의 하락을 기록했으나, 2023년 41.06%, 2024년 56.13%의 높은 연수익률을 기록했던 과거 데이터가 존재합니다.",
+        "2025년 VKOSPI 평균값이 1620.1로, 2023년 1263.5, 2024년 1383.84 대비 상승하여 시장 전반의 변동성이 확대되었음을 시사합니다.",
+        "덕산테코피아 2025 기준 매출성장률 값은 12.42%입니다."
+      ],
+      "key_risks": [
+        "영업이익률이 2023년 -6.62%에서 2025년 -38.39%로 지속적으로 악화되며 본업에서의 수익 창출 능력이 크게 저하되었습니다.",
+        "순이익률이 2023년 -20.49%에서 2025년 -94.18%로 급격히 하락하며 수익성 악화가 심화되고 있습니다.",
+        "부채비율이 2023년 179.08%에서 2025년 507.37%로 급증하여 재무 건전성에 대한 심각한 우려를 야기합니다.",
+        "유동비율(Current Ratio)이 2023년 44.93%에서 2025년 35.58%로 하락하여 단기 지급 능력에 대한 부담이 증가하고 있습니다."
+      ],
+      "warning_note": "덕산테코피아: 투자경고종목 목록에 포함되어 있으므로 단기 과열 및 변동성 확대 가능성에 유의해야 합니다.",
+      "audit_trace": {
+        "original_claim_count": 11,
+        "original_evidence_count": 33,
+        "removed_fields_for_chair": [
+          "claims",
+          "confidence",
+          "evidence",
+          "evidences",
+          "opinion",
+          "raw_payload",
+          "source_contexts"
+        ],
+        "compact_source": "generic_packet_fields",
+        "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+      },
+      "auditor_status": "PASS",
+      "auditor_actual_match": 0.8631,
+      "auditor_stage_scores": {
+        "stage1_basic_consistency": 0.8425,
+        "stage2_framework": 0.8333,
+        "stage3_decision_readiness": 1.0
+      },
+      "auditor_issues": [
+        "possible unit/scale mismatch: 56.13%",
+        "possible unit/scale mismatch: 1263.5",
+        "possible unit/scale mismatch: 1383.84",
+        "possible unit/scale mismatch: 44.93%",
+        "possible unit/scale mismatch: -65.15%",
+        "possible unit/scale mismatch: -518",
+        "possible unit/scale mismatch: 8752",
+        "framework criterion not visible: capital_dilution"
+      ],
+      "auditor_recommendation": "매도",
+      "auditor_signal": -0.646,
+      "auditor_decision_basis": [
+        "매출성장률 12.42%",
+        "영업이익률 -38.39%",
+        "ROE -99.13%",
+        "FCF -51,887,522,634",
+        "부채비율 507.37%",
+        "MDD -59.97%"
+      ],
+      "auditor_signal_components": {
+        "sales_growth": 1.0,
+        "operating_margin": -1.0,
+        "roe": -1.0,
+        "fcf": -0.7,
+        "debt_ratio": -1.0,
+        "current_ratio": -1.0,
+        "mdd": -1.0,
+        "warning_stock": 0.0
+      }
+    },
+    {
+      "agent": "market",
+      "company_name": "덕산테코피아",
+      "industry_type": "deeptech_semiconductor",
+      "summary": "시장 측면에서는 덕산테코피아의 주요 사업 영역인 OLED 및 반도체 소재 산업은 기술 집약적이며, AI 및 고성능 컴퓨팅 수요 증가에 힘입어 성장 잠재력이 높습니다. 덕산테코피아는 OLED 및 반도체 공정의 핵심 소재를 공급하는 전공정 소재 기업으로서, 최종 제품의 성능과 직결되는 중요한 위치에 있습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
+      "key_thesis": [
+        "AI 및 고성능 컴퓨팅 수요 증가 근거는 AI·HBM 반도체 시장의 높은 성장률과 AI 서버 투자 확대가 긍정적입니다.입니다.",
+        "정부 정책 지원 근거는 R&D 지원 확대 및 세액공제 검토 등 정책적 수혜 가능성이 있습니다.입니다.",
+        "산업 성장성: 덕산테코피아의 주요 사업 영역인 OLED 및 반도체 소재 산업은 기술 집약적이며, AI 및 고성능 컴퓨팅 수요 증가에 힘입어 성장 잠재력이 높습니다. 다만, 경쟁 심화 및 기술 변화 속도가 빨라 지속적인 혁신이 요구되는 단계입니다.",
+        "밸류체인 포지션: 덕산테코피아는 OLED 및 반도체 공정의 핵심 소재를 공급하는 전공정 소재 기업으로서, 최종 제품의 성능과 직결되는 중요한 위치에 있습니다. 이는 수요 증가 시 직접적인 수혜를 받을 수 있는 강점입니다."
+      ],
+      "key_risks": [
+        "경쟁 심화 및 기술 변화 수준은 중이며, 근거는 경쟁 강도가 높음으로 명시되어 있으며, 기술 집약적인 산업 특성상 빠른 기술 변화가 요구됩니다.입니다.",
+        "거시 경제 불확실성 수준은 중이며, 근거는 OECD 경기선행지수가 기준선 하회하며 경기 확장 불확실성을 시사합니다.입니다.",
+        "주가·시장 모멘텀 리스크: 덕산테코피아의 주가는 26,350원으로 최근 변동성을 보이고 있으며, 52주 베타는 1.07로 시장 평균 수준의 변동성을 나타냅니다. 현재 주가 수준은 과거 고점 대비 하락 가능성 및 업황 변화에 따른 민감도를 고려해야 합니다.",
+        "경쟁 구도 리스크: 덕산테코피아는 OLED 유기재료 및 반도체 프리커서 분야에서 경쟁력을 보유하고 있으나, '높음' 수준의 경쟁 강도와 함께 솔루션 제공 능력, 기술 차별화가 중요하게 작용할 것으로 보입니다. DART 공시상 '높음'의 경쟁 강도가 명시되어 있습니다."
+      ],
+      "audit_trace": {
+        "original_claim_count": 3,
+        "original_evidence_count": 11,
+        "removed_fields_for_chair": [
+          "claims",
+          "confidence",
+          "evidence",
+          "evidences",
+          "opinion",
+          "source_contexts"
+        ],
+        "compact_source": "generic_packet_fields",
+        "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+      },
+      "auditor_status": "PASS",
+      "auditor_actual_match": 0.9031,
+      "auditor_stage_scores": {
+        "stage1_basic_consistency": 0.8425,
+        "stage2_framework": 1.0,
+        "stage3_decision_readiness": 0.9
+      },
+      "auditor_issues": [
+        "possible unit/scale mismatch: 100",
+        "possible unit/scale mismatch: 52",
+        "possible unit/scale mismatch: 52"
+      ],
+      "auditor_recommendation": "보유",
+      "auditor_signal": -0.22,
+      "auditor_decision_basis": [
+        "market_score 68.00/100",
+        "연수익률 -44.58%",
+        "MDD -71.51%"
+      ],
+      "auditor_signal_components": {
+        "market_score": 0.37142857142857144,
+        "annual_return": -1.0,
+        "mdd": -1.0,
+        "liquidity": 0.0,
+        "volatility": 1.0
+      }
+    },
+    {
+      "agent": "tech",
+      "company_name": "덕산테코피아",
+      "industry_type": "deeptech_semiconductor",
+      "summary": "기존 Tech Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 50.72/100 수준이며 판정은 TECH_EVIDENCE_WEAK입니다. peer 기준으로는 소재 내 peer 중위권이며, base 77.00점에서 peer 보정 후 50.72점으로 조정되었습니다. IP Evidence Composite는 45.90/100(IP_EVIDENCE_NEUTRAL)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
+      "key_thesis": [
+        "Peer 대비 Tech-to-Value: 소재 기준 peer 중위권, peer percentile 59.29%, 보정 1.49점.",
+        "Bridge 점수 흐름: base 77.00/100 → peer-adjusted 50.72/100 → IP 반영 후 50.72/100.",
+        "개인투자자용 최종 Tech 점수: 58.65/100, grade=COMMERCIALIZATION_WATCH.",
+        "IP 품질: IP Evidence Composite 45.90/100, signal=IP_EVIDENCE_NEUTRAL.",
+        "특허 정량 신호: 회사 매칭/정규화 특허 38건, 등록 30건, 최근 5년 26건."
+      ],
+      "key_risks": [
+        "기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 이어지는 연결고리를 계속 추적해야 하는 상태",
+        "기술 점수는 peer 대비 우호적이어도 최종 가치평가 가산에는 고객 채택, 양산, 매출 전환, FCF 개선의 직접 근거가 필요합니다."
+      ],
+      "metrics": {
+        "original_agent_view_reference": "보유",
+        "final_tech_investor_score": 58.65,
+        "base_bridge_score": 77.0,
+        "peer_adjusted_bridge_score": 50.72,
+        "final_bridge_score_after_ip_evidence": 50.72,
+        "peer_composite_percentile": 59.29,
+        "peer_percentile_band": "peer 중위권",
+        "peer_adjustment_points": 1.49,
+        "peer_group": "소재",
+        "cluster_name": "반도체 후공정/패키징 cluster",
+        "ip_evidence_composite_score": 45.9,
+        "ip_evidence_bridge_signal": "IP_EVIDENCE_NEUTRAL",
+        "patent_count": 38,
+        "registered_patent_count": 30,
+        "recent_5y_patent_count": 26,
+        "nearest_peers": "엘티씨, 한솔케미칼, 네패스, 한미반도체"
+      },
+      "audit_trace": {
+        "original_claim_count": 3,
+        "original_evidence_count": 11,
+        "removed_fields_for_chair": [
+          "claims",
+          "confidence",
+          "evidence",
+          "evidences",
+          "opinion",
+          "source_contexts"
+        ],
+        "compact_source": "agent_specific_peer_aware_compact",
+        "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+      },
+      "watch_points": [
+        "고객 채택·양산·매출 전환·FCF 개선 직접 근거",
+        "IP Evidence 중 청구항·인용·패밀리 수집 상태",
+        "동종 peer 대비 기술 점수와 재무성과의 괴리 여부"
+      ],
+      "auditor_status": "PASS",
+      "auditor_actual_match": 0.8759,
+      "auditor_stage_scores": {
+        "stage1_basic_consistency": 0.946,
+        "stage2_framework": 0.8,
+        "stage3_decision_readiness": 0.8
+      },
+      "auditor_issues": [
+        "template/request/missing-context phrase detected",
+        "framework criterion not visible: rnd"
+      ],
+      "auditor_recommendation": "보유",
+      "auditor_signal": -0.0658,
+      "auditor_decision_basis": [
+        "Tech 최종/Bridge 점수 50.72/100",
+        "기존 Tech Agent 내부 판단 참고=보유"
+      ],
+      "auditor_signal_components": {
+        "final_score": -0.2651428571428572,
+        "peer_percentile": 0.0,
+        "ip_composite": 0.0,
+        "ip_quality": 0.0,
+        "commercialization": 0.35,
+        "original_agent_view_reference": 0.0
+      }
+    },
+    {
+      "agent": "valuation",
+      "company_name": "덕산테코피아",
+      "industry_type": "deeptech_semiconductor",
+      "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -39,057원이고 현재가 24,300원 대비 괴리율은 -2.61%입니다. peer 대비 P/S는 4.44배로 비교기업 중앙값 4.18배 대비 6.20% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 25.10/100, label=EXPENSIVE입니다.",
+      "key_thesis": [
+        "DCF: 내재주가 -39,057원, 현재가 24,300원, 괴리율 -2.61%.",
+        "Peer P/S: 대상 4.44배 vs 비교기업 중앙값 4.18배, gap 6.20%.",
+        "Reference Universe: 208개 반도체 universe, 소재 peer group 26개, valuation proxy 25.10/100(EXPENSIVE).",
+        "Valuation scorecard: 24.55/100, label=VALUATION_RISK, validation=PASS_WITH_WARNINGS.",
+        "할인율/가치: WACC 9.03%, DCF 기업가치 -2,995.7억원, 지분가치 -7,997.6억원."
+      ],
+      "key_risks": [
+        "DCF 괴리율이 ±10% 이내라 안전마진이 크지 않아 매수/매도보다 보유 판단에 가깝습니다.",
+        "Reference universe의 credit proxy가 HIGH_RISK로 나타나 가치 매력과 재무/신용 리스크를 함께 봐야 합니다.",
+        "가격 리스크: MDD -76.66%로 변동성/낙폭 리스크 확인이 필요합니다.",
+        "변동성: 연환산 변동성 67.89% 수준입니다."
+      ],
+      "metrics": {
+        "original_agent_view_reference": "보유",
+        "implied_price_krw": -39057.43461324251,
+        "current_price_krw": 24300.0,
+        "upside_downside_pct": -2.607301835935906,
+        "wacc": 0.09032057813219502,
+        "enterprise_value": -299565313976.56775,
+        "equity_value": -799762840682.5677,
+        "target_psr": 4.439557751901339,
+        "peer_median_psr": 4.180321668675308,
+        "psr_gap": 0.06201342953308653,
+        "valuation_scorecard_score": 24.55,
+        "valuation_scorecard_label": "VALUATION_RISK",
+        "reference_universe_rows": 208,
+        "target_peer_group": "소재",
+        "target_peer_group_size": 26,
+        "valuation_proxy_score": 25.102564102564102,
+        "valuation_proxy_label": "EXPENSIVE",
+        "credit_proxy_label": "HIGH_RISK",
+        "validation_status": "PASS_WITH_WARNINGS"
+      },
+      "audit_trace": {
+        "original_claim_count": 3,
+        "original_evidence_count": 11,
+        "removed_fields_for_chair": [
+          "claims",
+          "confidence",
+          "evidence",
+          "evidences",
+          "opinion",
+          "source_contexts"
+        ],
+        "compact_source": "agent_specific_peer_aware_compact",
+        "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+      },
+      "watch_points": [
+        "DCF 괴리율이 안전마진으로 충분한지",
+        "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
+        "Reference universe의 valuation proxy와 credit proxy 괴리"
+      ],
+      "output_files": {},
+      "validation": {},
+      "auditor_status": "PASS",
+      "auditor_actual_match": 0.9142,
+      "auditor_stage_scores": {
+        "stage1_basic_consistency": 0.835,
+        "stage2_framework": 1.0,
+        "stage3_decision_readiness": 1.0
+      },
+      "auditor_issues": [
+        "same-metric scale inconsistency suspected for fcf: ratio≈4169191839264.8 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=-0.04340971365467226; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=-0.04340971365467226; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=-0.021647938856541815; metrics.dcf.assumed_fcf_margin=-0.2; metrics.dcf.pv_fcf=-90254410017.59834)",
+        "same-metric scale inconsistency suspected for wacc: ratio≈15435146993514.3 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.09032057813219502; metrics.dcf.wacc=0.09032057813219502; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=106475636736.0)",
+        "same-metric scale inconsistency suspected for roe: ratio≈12.1 (metrics.peer_comps.median_roe=0.0821384093070814; metrics.peer_comps.target_row.roe=-0.9913109279609765)"
+      ],
+      "auditor_recommendation": "매도",
+      "auditor_signal": -0.4255,
+      "auditor_decision_basis": [
+        "DCF 괴리율 -2.61%",
+        "Valuation scorecard 24.55/100",
+        "P/S 4.44배",
+        "peer median P/S 4.18배",
+        "peer P/S gap 6.20%",
+        "reference universe score 25.10/100",
+        "WACC 9.03%",
+        "validation_status=PASS_WITH_WARNINGS",
+        "기존 Valuation Agent 내부 판단 참고=보유"
+      ],
+      "auditor_signal_components": {
+        "dcf_upside": -0.1042920734374363,
+        "scorecard": -1.0,
+        "peer_psr": -0.3733780984436218,
+        "reference_universe": -0.8542124542124542,
+        "original_agent_view_reference": 0.0,
+        "validation_penalty": 0.0,
+        "credit_risk_overlay": -0.15
+      }
+    },
+    {
+      "agent": "issue",
+      "company_name": "덕산테코피아",
+      "industry_type": "deeptech_semiconductor",
+      "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** 덕산테코피아는 최근 주가 상승세를 보이며 소재 다변화를 통한 글로벌 경쟁력 강화 및 성장 엔진 가동에 대한 기대감을 나타내고 있습니다. 특히 2차전지 및 디스플레이 소재 분야에서 긍정적인 흐름을 보이고 있으며, 빅테크 투자 확대에 따른 소재·부품 기업들의 실적 가시성 개선 수혜가 예상됩니다. 다만, 전고체 배터리 관련 부담, 실적 가시성 이슈, 디스플레이 장비 의존도, 프로브카드 및 전구체 시장 수요 둔화 등 일부 부정적인 요인도 함께 언급되고 있습니다. 2. **기업에 미치는 영향** 소재 다변화 전략은 장기적인 성장 동력 확보에 긍정적인 영향을 미칠 수 있습니다. 2차전지 및 디스플레이 산업의 성장과 빅테크 투자 확대는 덕산테코피아의 실적 개선 및 시장 점유율 확대에 기여할 가능성이 있습니다. 그러나 특정 사업 부문의 의존도 및 시장 수요 변동성은 수익성에 부정적인 영향을 줄 수 있습니다. 3. **긍정 시그널** * **소재 다변화 및 글로벌 경쟁력 강화:** '소재 다변화'를 통해 글로벌 경쟁력을 강…",
+      "key_thesis": [
+        "news_count 값은 10count입니다.",
+        "rss_count 값은 18count입니다.",
+        "related_keyword_count 값은 1count입니다."
+      ],
+      "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
+      "metrics": {
+        "news_count": 10,
+        "rss_count": 18,
+        "related_keyword_count": 1,
+        "df_news_rows": 139
+      },
+      "audit_trace": {
+        "original_claim_count": 3,
+        "original_evidence_count": 30,
+        "removed_fields_for_chair": [
+          "claims",
+          "confidence",
+          "evidence",
+          "evidences",
+          "grounding_check",
+          "opinion",
+          "post_atomic_grounding_check",
+          "pre_sanitize_grounding_check",
+          "raw_payload"
+        ],
+        "compact_source": "agent_specific_peer_aware_compact",
+        "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+      },
+      "auditor_status": "PASS",
+      "auditor_actual_match": 0.8806,
+      "auditor_stage_scores": {
+        "stage1_basic_consistency": 0.8425,
+        "stage2_framework": 1.0,
+        "stage3_decision_readiness": 0.75
+      },
+      "auditor_recommendation": "매수",
+      "auditor_signal": 0.661,
+      "auditor_decision_basis": [
+        "긍정 키워드 49회",
+        "부정/리스크 키워드 10회"
+      ],
+      "auditor_signal_components": {
+        "positive_terms": 49,
+        "negative_terms": 10
+      }
+    },
+    {
+      "agent": "macro",
+      "company_name": "덕산테코피아",
+      "industry_type": "deeptech_semiconductor",
+      "summary": "현재 매크로 환경은 중립 비우호적이며, 총점 -6점과 높은 리스크 레벨을 기록하고 있습니다. 이는 고금리 지속, 원달러 환율 변동성, 부정적 뉴스 및 규제 리스크 등이 복합적으로 작용한 결과로, 반도체 딥테크 기업 투자에 신중한 접근이 요구됩니다.",
+      "key_thesis": [
+        "원달러 고수준(1400+) 구간 하락 → 환율 부담 완화",
+        "신용스프레드_bbb- 고수준에서 축소 → 신용 리스크 완화 신호",
+        "신용스프레드_aa- 축소 → 신용 리스크 완화"
+      ],
+      "key_risks": [
+        "고금리 장기화로 인한 성장주 밸류에이션 할인 압력",
+        "높은 원달러 환율 변동성으로 인한 수출 기업의 수익성 및 수요 예측 불확실성 증대",
+        "미중 반도체 수출 규제 등 지정학적 리스크의 사업 영향 가능성"
+      ],
+      "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
+      "metrics": {
+        "macro_score": -6,
+        "macro_signal": "SELL",
+        "risk_level": "HIGH",
+        "ecos_daily": {
+          "cd금리_91일_diff": 0.0,
+          "cd금리_91일_level": 2.81,
+          "cd금리_91일_zone": "neutral",
+          "국고채_10년_diff": 0.132,
+          "국고채_10년_level": 4.217,
+          "국고채_10년_zone": "high",
+          "국고채_3년_diff": 0.112,
+          "국고채_3년_level": 3.766,
+          "국고채_3년_zone": "high",
+          "신용스프레드_aa-_diff": -0.005,
+          "신용스프레드_aa-_level": 0.625,
+          "신용스프레드_aa-_zone": "low",
+          "신용스프레드_bbb-_diff": -0.006,
+          "신용스프레드_bbb-_level": 6.423,
+          "신용스프레드_bbb-_zone": "high",
+          "원달러_diff": -3.3,
+          "원달러_level": 1491.8,
+          "원달러_zone": "high",
+          "콜금리_diff": 0.0,
+          "콜금리_level": 2.535,
+          "콜금리_zone": "neutral"
+        },
+        "external_daily": {
+          "구리_diff": -0.316,
+          "달러인덱스_dxy_diff": 0.39,
+          "달러인덱스_dxy_level": 99.27,
+          "달러인덱스_dxy_zone": "neutral",
+          "미국_국채_10년_diff": 0.134,
+          "미국_국채_10년_level": 4.595,
+          "미국_국채_10년_zone": "high",
+          "미국_국채_13주_diff": 0.0,
+          "미국_국채_13주_level": 3.588,
+          "미국_국채_13주_zone": "neutral",
+          "유가_brent_diff": 3.54,
+          "유가_wti_diff": 4.25
+        },
+        "news_signal": {
+          "negative_keyword_count": 6,
+          "positive_keyword_count": 2
+        },
+        "regulation_signal": {
+          "regulation_risk_keyword_count": 3
+        }
+      },
+      "audit_trace": {
+        "original_claim_count": 1,
+        "original_evidence_count": 16,
+        "removed_fields_for_chair": [
+          "claims",
+          "confidence",
+          "evidence",
+          "evidences",
+          "grounding_check",
+          "opinion",
+          "post_atomic_grounding_check",
+          "pre_sanitize_grounding_check",
+          "raw_payload"
+        ],
+        "compact_source": "agent_specific_peer_aware_compact",
+        "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
+      },
+      "watch_points": [
+        "{\"current\": \"4.217% 수준으로 높은 편\", \"indicator\": \"국고채 10년물 금리\", \"semiconductor_relevance\": \"성장주인 반도체 기업의 자금 조달 비용 증가 및 투자 매력도 하락\", \"threshold\": \"추가 상승 시 유동성 축소 및 성장주 밸류에이션 부담 가중\"}",
+        "{\"current\": \"1491.8원 수준으로 높은 편\", \"indicator\": \"원달러 환율\", \"semiconductor_relevance\": \"수출 비중 높은 반도체 기업의 실적 변동성 증대 및 수요 예측 어려움\", \"threshold\": \"추가적인 급등 또는 급락 시 수출 기업 실적 및 환차손/이익 변동성 확대\"}",
+        "{\"current\": \"6건으로 긍정적 키워드 대비 높은 수준\", \"indicator\": \"뉴스 내 부정적 키워드 수\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 심리 악화 및 신규 투자 유입 둔화 가능성\", \"threshold\": \"지속적인 부정적 뉴스 발생 시 투자 심리 위축 심화\"}"
+      ],
+      "output_files": {
+        "macro_report_md": "data/반도체/덕산테코피아/macro/macro_report_20260517.md",
+        "macro_signal_csv": "data/반도체/덕산테코피아/macro/macro_signal_20260517.csv",
+        "macro_signal_json": "data/반도체/덕산테코피아/macro/macro_signal_20260517.json"
+      },
+      "auditor_status": "PASS",
+      "auditor_actual_match": 0.955,
+      "auditor_stage_scores": {
+        "stage1_basic_consistency": 1.0,
+        "stage2_framework": 1.0,
+        "stage3_decision_readiness": 0.7
+      },
+      "auditor_recommendation": "매도",
+      "auditor_signal": -0.45,
+      "auditor_decision_basis": [
+        "macro_score 0.00/100",
+        "macro_signal=SELL"
+      ],
+      "auditor_signal_components": {
+        "macro_signal": -0.45
+      }
+    }
+  ]
+}

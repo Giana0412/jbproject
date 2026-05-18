@@ -1,0 +1,259 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+
+TARGET = Path("src") / "tech_agent" / "chair_summary.py"
+
+
+HELPER_BLOCK = r'''
+
+def _load_kipris_tech_ml_features(company_dir: str, company_name: str | None = None) -> Optional[Dict[str, Any]]:
+    """Load KIPRIS Tech ML feature output and normalize it for Chair summary.
+
+    KIPRIS/IP detailed feature generation remains Tech Agent-owned.
+    This function only reads the already-created feature JSON and merges a compact
+    copy into tech_chair_summary.json / .md when the file exists.
+    """
+    slug = str(company_dir or "").strip()
+    name = str(company_name or "").strip()
+
+    filenames: List[str] = []
+    for prefix in [slug, name]:
+        if prefix:
+            filenames.append(f"{prefix}_kipris_tech_ml_features.json")
+    filenames.append("kipris_tech_ml_features.json")
+
+    paths: List[Path] = []
+    seen: set[str] = set()
+
+    for filename in filenames:
+        if filename in seen:
+            continue
+        seen.add(filename)
+
+        # 최신 data/반도체/<회사명>/tech 구조와 legacy workspace 구조를 모두 탐색한다.
+        try:
+            paths.extend(output_candidates(slug, "tech", filename, root=ROOT))
+        except Exception:
+            pass
+
+        paths.extend(
+            [
+                ROOT / "data" / "반도체" / name / "tech" / filename if name else ROOT / "__missing__",
+                ROOT / "data" / "반도체" / slug / "tech" / filename if slug else ROOT / "__missing__",
+                ROOT / "workspace" / "outputs" / filename,
+                ROOT / "workspace" / "packets" / slug / filename if slug else ROOT / "__missing__",
+            ]
+        )
+
+    raw: Optional[Dict[str, Any]] = None
+    source_path: Optional[Path] = None
+
+    for candidate in paths:
+        try:
+            if candidate.exists() and candidate.is_file():
+                loaded = json.loads(candidate.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    raw = loaded
+                    source_path = candidate
+                    break
+        except Exception:
+            continue
+
+    if not isinstance(raw, dict):
+        return None
+
+    # Standalone feature JSON usually has core_counts/core_rates/scores at top level.
+    # Some runtime packets may wrap that block under kipris_tech_ml_features.
+    feature = raw.get("kipris_tech_ml_features") if isinstance(raw.get("kipris_tech_ml_features"), dict) else raw
+    if not isinstance(feature, dict):
+        return None
+
+    feature = _relativize_dict_paths(feature)
+
+    if source_path is not None:
+        feature["_source_file"] = _rel_project_path(source_path)
+
+    return feature
+
+
+def _float_or_none(value: Any) -> Optional[float]:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+
+    text = str(value).strip().replace(",", "").replace("%", "")
+    if not text:
+        return None
+
+    try:
+        return float(text)
+    except Exception:
+        return None
+
+
+def _merge_kipris_features_into_summary(summary: Dict[str, Any], features: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Merge compact KIPRIS Tech ML signals into the Chair-facing summary."""
+    if not isinstance(features, dict) or not features:
+        return summary
+
+    counts = features.get("core_counts") if isinstance(features.get("core_counts"), dict) else {}
+    rates = features.get("core_rates") if isinstance(features.get("core_rates"), dict) else {}
+    scores = features.get("scores") if isinstance(features.get("scores"), dict) else {}
+    bridge = features.get("tech_to_value_bridge_adjustment") if isinstance(features.get("tech_to_value_bridge_adjustment"), dict) else {}
+
+    kipris_score = _float_or_none(scores.get("kipris_tech_ml_score"))
+    legal_score = _float_or_none(scores.get("legal_stability_score_estimated"))
+    momentum_score = _float_or_none(scores.get("portfolio_momentum_score"))
+    fit_score = _float_or_none(scores.get("ip_technology_fit_score"))
+    adjustment = _float_or_none(bridge.get("bridge_adjustment_points"))
+    bridge_signal = bridge.get("bridge_signal")
+
+    summary["kipris_tech_ml_features"] = features
+
+    if kipris_score is not None:
+        summary["kipris_tech_ml_score"] = kipris_score
+    if legal_score is not None:
+        summary["legal_stability_score_estimated"] = legal_score
+    if momentum_score is not None:
+        summary["portfolio_momentum_score"] = momentum_score
+    if fit_score is not None:
+        summary["ip_technology_fit_score"] = fit_score
+    if adjustment is not None:
+        summary["bridge_adjustment_points"] = adjustment
+    if bridge_signal:
+        summary["bridge_signal"] = bridge_signal
+
+    selected_ml = summary.setdefault("selected_ml", {})
+    if isinstance(selected_ml, dict):
+        selected_ml["kipris_tech_ml"] = {
+            "kipris_tech_ml_score": kipris_score,
+            "legal_stability_score_estimated": legal_score,
+            "portfolio_momentum_score": momentum_score,
+            "ip_technology_fit_score": fit_score,
+            "bridge_adjustment_points": adjustment,
+            "bridge_signal": bridge_signal,
+            "registration_rate_estimated": rates.get("registration_rate_estimated"),
+            "alive_rate_among_registered_estimated": rates.get("alive_rate_among_registered_estimated"),
+            "recent_5y_application_patents": counts.get("recent_5y_application_patents"),
+            "semiconductor_related_ipc_patents": counts.get("semiconductor_related_ipc_patents"),
+            "usage_rule": bridge.get("usage_rule")
+            or "KIPRIS/IP feature is used as a conservative Tech-to-Value Bridge adjustment, not as direct commercialization evidence.",
+            "_source_file": features.get("_source_file"),
+        }
+
+    return summary
+'''
+
+
+MARKDOWN_BLOCK = r'''
+    kipris = summary.get("kipris_tech_ml_features") or {}
+    if isinstance(kipris, dict) and kipris:
+        scores = kipris.get("scores") if isinstance(kipris.get("scores"), dict) else {}
+        counts = kipris.get("core_counts") if isinstance(kipris.get("core_counts"), dict) else {}
+        rates = kipris.get("core_rates") if isinstance(kipris.get("core_rates"), dict) else {}
+        bridge_adj = kipris.get("tech_to_value_bridge_adjustment") if isinstance(kipris.get("tech_to_value_bridge_adjustment"), dict) else {}
+
+        lines += [
+            f"| KIPRIS Tech ML Score | {_fmt_score(scores.get('kipris_tech_ml_score'))} |",
+            f"| 권리 안정성 점수 | {_fmt_score(scores.get('legal_stability_score_estimated'))} |",
+            f"| 포트폴리오 모멘텀 점수 | {_fmt_score(scores.get('portfolio_momentum_score'))} |",
+            f"| 기술 적합도 점수 | {_fmt_score(scores.get('ip_technology_fit_score'))} |",
+            f"| 등록률 추정 | {_fmt_num(rates.get('registration_rate_estimated'), 4)} |",
+            f"| 등록특허 중 존속률 추정 | {_fmt_num(rates.get('alive_rate_among_registered_estimated'), 4)} |",
+            f"| 최근 5년 출원 특허 수 | {_fmt_num(counts.get('recent_5y_application_patents'), 0, '건')} |",
+            f"| 반도체 관련 IPC 특허 수 | {_fmt_num(counts.get('semiconductor_related_ipc_patents'), 0, '건')} |",
+            f"| Bridge 보정 | {_fmt_num(bridge_adj.get('bridge_adjustment_points'), 1, '점')} / {bridge_adj.get('bridge_signal') or '확인 제한'} |",
+        ]
+
+        if bridge_adj.get("usage_rule"):
+            lines.append(f"| 반영 원칙 | {bridge_adj.get('usage_rule')} |")
+
+        if kipris.get("_source_file"):
+            lines.append(f"| KIPRIS feature source | `{kipris.get('_source_file')}` |")
+'''
+
+
+def main() -> int:
+    if not TARGET.exists():
+        raise FileNotFoundError(f"파일을 찾지 못했습니다: {TARGET}")
+
+    text = TARGET.read_text(encoding="utf-8")
+    backup = TARGET.with_suffix(".py.bak_kipris_chair_summary_auto_merge")
+    backup.write_text(text, encoding="utf-8")
+    print(f"[BACKUP] {backup}")
+
+    changed = False
+
+    # 1. helper functions 추가
+    if "def _load_kipris_tech_ml_features(" not in text:
+        marker = "\ndef _write_json("
+        if marker not in text:
+            raise RuntimeError("삽입 위치를 찾지 못했습니다: def _write_json(")
+        text = text.replace(marker, HELPER_BLOCK + marker, 1)
+        changed = True
+        print("[PATCH] KIPRIS helper functions added")
+    else:
+        print("[SKIP] KIPRIS helper functions already exist")
+
+    # 2. build_tech_chair_summary 내부에 feature load 추가
+    old = "    business_gate = _extract_business_gate(momentum)\n"
+    new = "    kipris_tech_ml_features = _load_kipris_tech_ml_features(company_dir, company_name)\n    business_gate = _extract_business_gate(momentum)\n"
+    if "kipris_tech_ml_features = _load_kipris_tech_ml_features(company_dir, company_name)" not in text:
+        if old not in text:
+            raise RuntimeError("삽입 위치를 찾지 못했습니다: business_gate = _extract_business_gate(momentum)")
+        text = text.replace(old, new, 1)
+        changed = True
+        print("[PATCH] feature loading added in build_tech_chair_summary")
+    else:
+        print("[SKIP] feature loading already exists")
+
+    # 3. summary dict에 kipris_tech_ml_features 필드 추가
+    old = '        "selected_ml": selected_ml,\n'
+    new = '        "selected_ml": selected_ml,\n        "kipris_tech_ml_features": kipris_tech_ml_features,\n'
+    if '"kipris_tech_ml_features": kipris_tech_ml_features' not in text:
+        if old not in text:
+            raise RuntimeError("삽입 위치를 찾지 못했습니다: selected_ml field")
+        text = text.replace(old, new, 1)
+        changed = True
+        print("[PATCH] summary dict includes kipris_tech_ml_features")
+    else:
+        print("[SKIP] summary dict already includes kipris_tech_ml_features")
+
+    # 4. JSON/MD 쓰기 직전에 summary 병합
+    old = "    _write_json(summary_json, summary)\n"
+    new = "    summary = _merge_kipris_features_into_summary(summary, kipris_tech_ml_features)\n\n    _write_json(summary_json, summary)\n"
+    if "summary = _merge_kipris_features_into_summary(summary, kipris_tech_ml_features)" not in text:
+        if old not in text:
+            raise RuntimeError("삽입 위치를 찾지 못했습니다: _write_json(summary_json, summary)")
+        text = text.replace(old, new, 1)
+        changed = True
+        print("[PATCH] KIPRIS features merged before write")
+    else:
+        print("[SKIP] merge call already exists")
+
+    # 5. render_tech_chair_summary_md에 markdown 출력 추가
+    if "KIPRIS Tech ML Score" not in text:
+        marker = '        f"| H01L 등 핵심 IPC 특허 | {_fmt_num(ip.get(\'core_ipc_h01l_patents\'), 0, \'건\')} |",\n    ]\n'
+        replacement = '        f"| H01L 등 핵심 IPC 특허 | {_fmt_num(ip.get(\'core_ipc_h01l_patents\'), 0, \'건\')} |",\n    ]\n' + MARKDOWN_BLOCK + "\n"
+        if marker not in text:
+            raise RuntimeError("삽입 위치를 찾지 못했습니다: IP 정량 신호 markdown block")
+        text = text.replace(marker, replacement, 1)
+        changed = True
+        print("[PATCH] KIPRIS markdown rows added")
+    else:
+        print("[SKIP] KIPRIS markdown rows already exist")
+
+    if changed:
+        TARGET.write_text(text, encoding="utf-8")
+        print(f"[DONE] patched: {TARGET}")
+    else:
+        print("[DONE] no changes needed")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

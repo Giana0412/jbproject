@@ -6,7 +6,9 @@
 - **Peer-adjusted:** 80.53/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **IP Evidence Composite:** 53.56/100 / IP 근거 중립형(IP_EVIDENCE_NEUTRAL)
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
-- **해석:** 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
+- **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
+- **루브릭 원천:** `src/tech_agent/prompts.py`
+- **최종 Tech 점수 정책:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
 
 ## 2. Excel-frame 핵심 요약
 | 대분류 | 항목 | 정량화 | 근거 | 등급 | 비고 |
@@ -37,9 +39,9 @@
 | 원천 신호 | 값 |
 |---|---:|
 | 정규화 특허 텍스트 레코드 | 8,602건 |
-| 회사 출원인/권리자 매칭 | 8,117건 |
-| 등록 특허 | 4,814건 |
-| 존속 가능 특허 | 5,227건 |
+| 회사 출원인/권리자 매칭 | 8,105건 |
+| 등록 특허 | 4,809건 |
+| 존속 가능 특허 | 5,222건 |
 | 최근 5년 특허 | 447건 |
 | IPC/CPC 다양성 | 126개 |
 | H01L 등 핵심 IPC 특허 | 36건 |
@@ -77,6 +79,14 @@
 - 상세 Excel-frame/ML 표는 Tech Agent 산출물과 부록 파일에서 확인합니다.
 - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다.
 - IP Evidence Composite Score는 직접 매출 근거가 아니라 특허 포트폴리오의 질적 보조 신호로만 사용합니다.
+- prompts.py 기준에 따라 R&D 투입, 특허/IP 산출, 고객·양산·매출 결과를 분리해 해석합니다.
+- CB/BW·유상증자·정부과제·기술이전은 성장투자와 희석/오버행 리스크를 분리한 watch point로만 사용합니다.
+
+## 8. prompts.py 루브릭 연동
+- **최종 점수 설명:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
+- **가중치:** {'tech_to_value_bridge': 0.4, 'ip_evidence_composite': 0.2, 'excel_quantified_evidence': 0.15, 'evidence_confidence': 0.15, 'commercialization_and_funding_signal': 0.1}
+- **판정 임계값:** {'INVESTOR_TECH_CONVICTION': 82, 'TECH_TO_VALUE_READY': 68, 'COMMERCIALIZATION_WATCH': 52, 'EVIDENCE_WEAK_OR_EARLY': 0}
+- **적용 원칙:** 특허 수보다 기술-사업화-가치평가 연결성을 우선하고, API/파일 권한 제한은 데이터 품질로 분리합니다.
 
 <!-- IP_EVIDENCE_COMPOSITE_START -->
 
@@ -125,20 +135,21 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** 네패스
-- **최종 Tech 점수:** 76.25/100
-- **최종 판정:** 사업화 연결성이 확인되는 준비형 `TECH_TO_VALUE_READY`
+- **최종 Tech 점수:** 75.42/100
+- **최종 판정:** 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요 `TECH_TO_VALUE_READY`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
 | 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
 |---|---:|---:|---:|---|
-| Tech-to-Value Bridge | 80.53 | 0.45 | 36.24 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
+| Tech-to-Value Bridge | 80.53 | 0.40 | 32.21 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
 | IP Evidence Composite | 53.56 | 0.20 | 10.71 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
-| Excel 기반 정량 근거 | 85.00 | 0.20 | 17.00 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| Excel 기반 정량 근거 | 85.00 | 0.15 | 12.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
 | 근거 직접성·충분성 | 82.00 | 0.15 | 12.30 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| 사업화·성장자금 지속성 | 74.50 | 0.10 | 7.45 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- 네패스의 개인투자자용 Tech 최종 점수는 76.25/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다.
+- 네패스의 개인투자자용 Tech 최종 점수는 75.42/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.
 - 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(80.53)와 IP Evidence(53.56) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
@@ -151,7 +162,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 4785, 독립항 추정 884, claim defense score 67.96입니다. | 67.96점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
 | tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.1714, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 33.67입니다. | 33.67점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 네패스의 개인투자자용 Tech 최종 점수는 76.25/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다. | - | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 네패스의 개인투자자용 Tech 최종 점수는 75.42/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다. | - | 중 |
 | tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(80.53)와 IP Evidence(53.56) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다. | - | 중 |
 | tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
@@ -159,4 +170,117 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - 이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.
 - KIPRIS Plus 유료 endpoint 접근 권한 또는 호출 제한으로 일부 청구항·패밀리·인용 데이터가 부족하면 보수적으로 반영합니다.
 - Excel 템플릿 값은 복사 근거가 아니라 정량화 프레임이며, 실제 기업별 자료가 채워진 항목만 점수화합니다.
+- CB/BW·유상증자·정부과제·기술이전 신호는 성장자금과 희석/오버행 리스크를 분리해 보조 레이어로만 해석합니다.
+- R&D 비용은 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진은 commercial outcome으로 구분합니다.
 <!-- TECH_INVESTOR_SCORECARD_END -->
+
+<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_START -->
+# 네패스 Tech Intake Value Evidence Bridge
+
+## 1. 요약
+- 생성 시각: 2026-05-17T18:49:17
+- 종합 점수: 80.28/100
+- 종합 라벨: VALUE_EVIDENCE_STRONG
+- 원천 문서 수: 143개
+
+## 2. 기술 → 사업화 → 재무 연결 근거
+| 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
+|---|---|---:|---:|---:|---:|---|
+| 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+| 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+| 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+| IP 품질 | 직접 근거 확인 | 53.56 | 3 | 0 | 1 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+
+## 3. 대표 근거
+
+### 고객 채택
+- [DIRECT_EVIDENCE] 매출 및 수주상황</TD> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=수주, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <P>특히 전자재료 사업부문은 높은 국내 시장 점유율과 그간 집약한 기술 노하우를 바탕으로 수입에 의존하던 Chemical을 국산화하였으며 내재화를 통한 신뢰성 검증으로 주요 고객 대상 신규 매출을 기대하고 있습니다.</P> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=주요 고객, 고객, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] 매출 및 수주상황</TITLE> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=수주, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <TD ALIGN="CENTER" WIDTH="320" HEIGHT="23">당사→고객사</TD> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=고객사, 고객, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] 수주상황</P> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=수주, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+
+### 양산
+- [DIRECT_EVIDENCE] 따라서, 우수한 품질의 제품을 개발하기 위하여 1) 우수 연구 인력의 확보, 2) 부품소재 개발을 위한 핵심기술 확보, 3) 제품 양산을 위한 생산기술 그리고 4) 고객에게 첨단제품 소개 및 신속한 기술지원 등이 종합적으로 갖추어져야 합니다.</P> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] 기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 이어지는 연결고리를 계속 추적해야 하는 상태입니다. (source=data/반도체/네패스/tech/nepes_chair_compact_tech_test.md, keywords=양산, urls=https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR, https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C)
+- [DIRECT_EVIDENCE] | 양산 | 직접 근거 | 88.00/100 | 직접 16건 / 간접 63건 / 확인 제한 0건 | (source=data/반도체/네패스/tech/nepes_chair_compact_tech_test.md, keywords=양산, urls=https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR, https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C)
+- [DIRECT_EVIDENCE] | Tech-to-Value Evidence Confidence | 78.80/100 | 고객 채택·양산·매출·FCF 근거의 직접성을 보수적으로 평가합니다. (source=data/반도체/네패스/tech/nepes_chair_compact_tech_test.md, keywords=양산, urls=https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR, https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C)
+- [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/네패스/tech/nepes_chair_compact_tech_test.md, keywords=양산, urls=https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR, https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C)
+
+### 매출 전환
+- [DIRECT_EVIDENCE] 매출 및 수주상황</TD> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=매출, 수주, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] 관련 교육사업 참여기업 조건으로 '정보통신업' 등 신규 업종을 요구 하고 있어 입찰 제한 요건을 개선하고 교육사업 매출을 증가 될 것으로 예상됩니다. (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=매출, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <P>4.사업 추진현황(조직 및 인력구성 현황, 연구개발활동 내역, 제품 및 서비스 개발 진척도 및 상용화 여부, 매출 발생여부 등) - 교육사업 입찰 제한 개선을 위한 신규업종 추가로 기존 교육사업과 동일한 사업으로 별도의 사업 추진현황은 없습니다.</P> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=매출, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <P> - 입찰 제한 개선으로 매출 극대화에 기여할 예정입니다.</P> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=매출, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <P>(전자재료 부문) 전자재료는 케미컬 시장의 특수성에 기인하여 변동성이 낮으며, 제품인 기능성 Chemical이 매출에 기여하기 시작하였습니다.</P> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=매출, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+
+### 마진·원가·현금흐름 연결
+- [DIRECT_EVIDENCE] <P>연결회사는 중장기 경영계획 및 단기 경영전략을 통해 현금흐름을 모니터링하고 있으며, 일반적인 예상 운영비용을 충당할 수 있는 현금을 보유하고 있습니다. (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=현금흐름, 비용, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <TH WIDTH="566" ACOPYCOL="Y" ADELETECOL="Y" AMOVECOL="N" VALIGN="MIDDLE" COLSPAN="5" HEIGHT="23">계약상 현금흐름</TH> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] 연결 현금흐름표</TITLE> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <TE ENG="Consolidated Statement Of CashFlows" ALIGN="CENTER" VALIGN="MIDDLE" WIDTH="591" HEIGHT="23" AUPDATECONT="N">연결 현금흐름표</TE> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] <TE ENG="Cash flows from (used in) operating activities" VALIGN="MIDDLE" WIDTH="381" HEIGHT="23" AUPDATECONT="N">영업활동현금흐름</TE> (source=data/반도체/네패스/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+
+### IP 품질
+- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.7381, signal=None (source=data/반도체/네패스/tech/nepes_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] claims: status=COLLECTED, count=4785.0, score=None, signal=None (source=data/반도체/네패스/tech/nepes_tech_ip_claim_features.json, keywords=claims, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/네패스/tech/nepes_tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] family: status=COLLECTED, count=31.0, score=None, signal=None (source=data/반도체/네패스/tech/nepes_tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=53.56, signal=IP_EVIDENCE_NEUTRAL (source=data/반도체/네패스/tech/nepes_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+
+## 4. 다음 확인 포인트
+- 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
+- 양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인
+- 매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인
+- IP 품질: citations 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화
+- 마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인
+
+## 5. URL 인식 결과 및 대체 조회 URL
+- **KIPRIS**
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf7f841a23097cddc5dd5f75c7c93e304b3c263e370fd3d3f82c9f09379d8ee0f8cec707268ecb325dcb2a9bd894bb8a7153f44ad260e286a3
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf2cfb5fe4032a1745241963d8978becc2d36b4e0dc4243cbf70417df81721702c81c7d1f4e011733a01054d0e99c5a1dc95d697cc3ec7d36b
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf92466591d547ce315ab8556a63a53e1625c9451479832b561acd3ea2b6aafc03c6c7f287d74402ae0d6209c0edbb6e5552ebeddf107c1de2
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf856ed44ec11d85ddeb9c90f469f5500cf107d8f0d9976b9be2bc620374d6fba0424a49ee730c9a44c8a30790854c444b28de5378e0b79678
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf7f50d5ddbf848cc7fb0dc846df3b9a3906d9d0be3b2beb36acb13c22f9c147c4986474005283cbea776f00f671d9c0ce9e4e533bce14a3ef
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e2d625a3dcb0746fe46c22163f668395d4943256a6c714b7e4049f654eef41f400211ac964649f230c
+  - fallback: https://www.kipris.or.kr/khome/main.jsp
+  - fallback: https://plus.kipris.or.kr/
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+KIPRIS+%ED%8A%B9%ED%97%88
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC
+- **IR_HOMEPAGE**
+  - detected: https://www.nepes.co.kr
+  - detected: http://www.nepesrua.co.kr
+  - detected: http://www.nepes.co.kr
+  - detected: https://www.nepes.co.kr/kr/business/semiconductor/overview.php
+  - detected: https://www.nepes.co.kr/kr/business/semiconductor/plp.php
+  - detected: https://www.nepes.co.kr/kr/business/it/em.php
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EC%96%91%EC%82%B0+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EB%82%A9%ED%92%88
+- **TECH_OUTPUT**
+  - detected: https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1124
+  - detected: https://www.nepes.co.kr
+  - detected: http://www.nepes.co.kr
+  - detected: https://www.nepes.co.kr/kr/business/semiconductor/overview.php
+  - detected: https://www.nepes.co.kr/kr/business/semiconductor/plp.php
+  - detected: https://www.nepes.co.kr/kr/business/it/em.php
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98
+- **DART**
+  - detected: http://www.w3.org/2001/XMLSchema-instance
+  - detected: http://www.nepes.co.kr
+- **VALUATION**
+  - detected: URL 확인 제한
+  - fallback: https://dart.fss.or.kr/
+  - fallback: https://finance.naver.com/
+  - fallback: https://comp.fnguide.com/
+  - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
+- **FINANCE**
+  - detected: URL 확인 제한
+  - fallback: https://dart.fss.or.kr/
+  - fallback: https://opendart.fss.or.kr/
+  - fallback: https://finance.naver.com/
+  - fallback: https://comp.fnguide.com/
+<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->

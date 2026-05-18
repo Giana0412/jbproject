@@ -1,7 +1,7 @@
 {
   "agent": "tech",
   "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
-  "created_at": "2026-05-15T16:08:22",
+  "created_at": "2026-05-17T18:56:18",
   "field": "반도체",
   "company": "한솔케미칼",
   "company_name": "한솔케미칼",
@@ -44,7 +44,9 @@
       "code": "TECH_TO_VALUE_READY",
       "label": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
       "threshold": 68.0
-    }
+    },
+    "value_evidence_score": 79.57,
+    "value_evidence_label": "VALUE_EVIDENCE_STRONG"
   },
   "excel_frame_summary": [
     {
@@ -475,7 +477,8 @@
     "기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다.",
     "IP Evidence Composite Score는 직접 매출 근거가 아니라 특허 포트폴리오의 질적 보조 신호로만 사용합니다.",
     "prompts.py 기준에 따라 R&D 투입, 특허/IP 산출, 고객·양산·매출 결과를 분리해 해석합니다.",
-    "CB/BW·유상증자·정부과제·기술이전은 성장투자와 희석/오버행 리스크를 분리한 watch point로만 사용합니다."
+    "CB/BW·유상증자·정부과제·기술이전은 성장투자와 희석/오버행 리스크를 분리한 watch point로만 사용합니다.",
+    "Value Evidence Bridge는 고객 채택·양산·매출 전환·IP 품질·마진/FCF 연결 근거를 분리해 Chair 다음 확인 포인트에 우선 반영합니다."
   ],
   "prompt_policy_alignment": {
     "final_tech_score_policy": {
@@ -664,10 +667,10 @@
     "tech_full_appendix_json": ""
   },
   "ip_evidence_bridge_adjustment_status": "APPLIED",
-  "ip_evidence_bridge_adjustment_applied_at": "2026-05-15T16:08:23",
+  "ip_evidence_bridge_adjustment_applied_at": "2026-05-17T18:56:19",
   "tech_investor_view": {
     "version": "tech-investor-scorecard-v2",
-    "generated_at": "2026-05-15T16:08:30",
+    "generated_at": "2026-05-17T18:56:56",
     "company_slug": "hansol",
     "company_name": "한솔케미칼",
     "final_tech_investor_score": 75.72,
@@ -1053,5 +1056,1709 @@
     "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(84.0)와 IP Evidence(48.83) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
     "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.",
     "투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
+  ],
+  "value_evidence_bridge": {
+    "agent": "tech_intake",
+    "artifact": "tech_intake_value_evidence_bridge",
+    "version": "value_evidence_bridge_v2_url_fallback_batch_ready",
+    "created_at": "2026-05-17T18:56:47",
+    "field": "반도체",
+    "company": "한솔케미칼",
+    "company_dir": "hansol",
+    "company_slug": "hansol",
+    "source_document_count": 131,
+    "source_documents": [
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_bibliographic_normalized.csv",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_bibliographic_normalized_summary.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_bibliographic_normalized_summary.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_patents_normalized.csv",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_plus_claim_request_targets.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_plus_family_request_targets.csv",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_plus_request_targets.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_tech_ml_enriched.csv",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_tech_ml_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_tech_ml_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech.json",
+        "detected_url_count": 10,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_agent_packet.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_chair_summary.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_deep_dive.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_differentiation.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_evidence_harvest.json",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_evidence_harvest.md",
+        "detected_url_count": 1,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_excel_quantified_metrics.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_formula_rules.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_formula_rules.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_full_appendix.md",
+        "detected_url_count": 1,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_high_quality_report.md",
+        "detected_url_count": 1,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_intake_value_evidence.json",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_intake_value_evidence.md",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_investor_scorecard.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_citation_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_citation_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_claim_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_claim_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_evidence_composite.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_evidence_composite.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_family_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_family_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_legal_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_legal_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_ml.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ml_signal.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ml_signal.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_momentum_confidence.json",
+        "detected_url_count": 10,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_patent_evidence.json",
+        "detected_url_count": 14,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_patent_evidence.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_patent_normalized.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_patent_semantic_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_patent_semantic_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_peer_map.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_peer_percentile_bridge.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_to_value_bridge_ip_evidence_adjusted.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_to_value_inputs.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/quanified_metrix.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/quantified_metrics.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_chair_summary.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_chair_summary.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_differentiation.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_excel_frame_full.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_excel_frame_items.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_excel_frame_metrics.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_excel_frame_summary.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_excel_quantified_metrics.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_excel_quantified_metrics.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_full_appendix.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_full_appendix.md",
+        "detected_url_count": 1,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_intake_manifest.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_intake_manifest.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_intake_value_evidence.json",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_intake_value_evidence.md",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_investor_scorecard.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_ip_citation_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_ip_claim_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_ip_evidence_composite.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_ip_family_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_ip_legal_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_ip_ml.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_ml_signal.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_momentum_confidence.json",
+        "detected_url_count": 10,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_patent_semantic_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_patent_semantic_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_patent_similarity_top_pairs.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_peer_cluster.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_peer_map.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_peer_percentile_bridge.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_peer_similarity.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_template_inventory.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_template_inventory.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/tech_to_value_bridge_ip_evidence_adjusted.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "DART",
+        "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+        "detected_url_count": 3,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/source/hansol_kipris_plus_citations_raw.jsonl",
+        "detected_url_count": 5,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/source/hansol_kipris_plus_claims_raw.jsonl",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/source/hansol_kipris_plus_family_raw.jsonl",
+        "detected_url_count": 5,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/source/hansol_tech_excel_frame_evidence.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/source/hansol_tech_excel_frame_evidence.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/source/kipris_hansol_patents.csv",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/nepes_tech_chair_summary.md",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/nepes_tech_full_appendix.md",
+        "detected_url_count": 2,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "IR_HOMEPAGE",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/tech_chair_summary.md",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/tech_full_appendix.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/tech_ip_evidence_composite.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/tech_template_inventory.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/tech_template_inventory.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/tech_to_value_bridge_ip_evidence_adjusted.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/_template_refs/tech_template.xlsx",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한솔케미칼/tech/_template_refs/tech_template_base.xlsx",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/hansol_dashboard_payload.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/hansol_source_map.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/hansol_valuation_metrics.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/hansol_valuation_report.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/hansol_valuation_validation.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/hansol_valuation_workbook.xlsx",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_assumptions.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_intake_manifest.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_market_snapshot.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_market_snapshot.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_modeling_template_catalog.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_modeling_template_catalog.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_normalized_financials.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_peer_input.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_price_history.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_price_summary.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_raw_dart_accounts.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_reference_universe_208.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_reference_universe_focus.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_reference_universe_summary.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_share_count.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/한솔케미칼/valuation/intake/valuation_source_map.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/한솔케미칼_finance.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/한솔케미칼_finance_agent_packet.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/한솔케미칼_stock.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/한솔케미칼_재무.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/한솔케미칼_재무데이터.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/한솔케미칼_주식.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/intake/finance_intake_manifest.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      }
+    ],
+    "source_url_map": {
+      "KIPRIS": {
+        "detected_urls": [
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf70c18b34e498a1fc9e62a3c9f68eb59b682bc642f5f5191edd872e1238122119f200a2ed7410700587806ad50798a5f66388bb21438e3426",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bfac3372bda6b2e70178c089bffc729bcd450abaec20af8b30d0e683c17bb963155cf614a19262838ee2",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfe04ebefba53f35edbac00a0a291121402da6412ec2e33d2a46168f9e8723fc1927544acb5f790eb3584d01a9218f30aba97a542c9b1522d9",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfcb7e719508a7bbaf0ff4a8daed9b34cbe10781034a44c67be206d097f4f9563ff91748f807a0217d55af93365989cb3f24cb4a126f883d95",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bface53c02dde095b533acd47e1efd6104107252c838d5ae87a6f8169af41feac83f5beed2abed881a5c",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf6d11f9c78b1fe41a8dbe1b821a4f47f72106eb50df856d9ba38e814438c34ccc2f0a6b3bb8f33701088eacb687364db6ca6429e92712f583",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f5fa0005b611475e0184280daca5f490ae63074b402a4624856c50b816f6e5b5ff1daac62ccca32798ded7f988f33d545",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f316e410fc78eedd44521a8a3fa61367b28fae7370d1740fea1c181c22733c979dfc75a580209993fc2753c425e91fa56",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5fc2952209e5e84fad9ef4d7724ca6e3923235015c07c2bc4129451d5f493f72be9567a41000176061dfd2402469340e02",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa42bf03c92a6573b20a4361dc6739362b6df305d619c54aad6f296dd25e4612186acefad142e7941c10d5a44fd130b7bce6e346ca45c2d0d",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfdfc7ca85b2676c399988f0295622f67d3b897f3a50c736823df7567b4b223030a7fa840a7b3dcc159b8173b9b3bbb5f35e2d91e5b1f6ce1c",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf908c1cdbed7cf646bca9153754287cf9c515976cfc34da6681fcaec9a717162bbbedecfe8b1beaccddf95b1193a486cfa2b975ec38d848cd",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfb64526f5b1ad5d348dac7a596a503765102a846bab39c7d26cb5bf49b1a704b889d4ea14eae267306c71f63c379319efc5c1859d5bf19a6d",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf4f9bcdc9262a82c6b0b546e27af64b172898ff85347b29c167b74fbb7b3e942f49d2807ef2a47e26688caa35fd7859eab7f1bf74094c86b3",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf49e640728359644ecf3ee90478307068a6603ec841b4ea5266f9ab09266f9bdcf5e97249b502713afac925f722ef273e4d99d690c0261bdc",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf1de8065d03824b653f189d171bf7272cb31c84a90f9bdf7dd425e503b5cc294e99ee305b6f3cd2ee08bf8fc9c528ea677133edab21fd93c3",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cff0b851ef961ec9a7043fbec0edde559515f6c74b0867ebfb7fd0b35b6725f4adc4cf7532543b9b8fb0bc26e777836bc2506649f0df4bb717",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf3e946f524c211bf8c0a18bdd972e5701f7954c070010e86904daff9dfdd8083c533504a0f50d86ea325c7dfc4a98eb68cbb42b26b9410fe5",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa95f89e00b50a9bbde344c713960a452d94367fcbe1429b58a5d573f2e96163bf39b6001d079483f6c642ff847fe407e35c28ebb35950494",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf881899b93e5ec2c33a1844e629d9348bb63877412128a7f002bd89e2b1cc6d8665580adeec52cfd0eb970cd132bb128663aa84c3c83a6b28",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93a14cbc72e9fa6209c941a11475168ab2ce1dcce8d7650c64b6a78693eab7a127857908a027ce7152f6e1545bf8049dd1b4d62436a9d8b5fa",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c938826990045ec5c6d9adf90d2e82fe50f329631994d60b981a2e7792c25b067201b1cf696293b9b2d7c78468a0a44b9122b125d0b59d494ff",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e0040656bc5dd74a467f345e71d0fc7bf4c32e784481d5ffc1abd568f843e34e06abb2d4d93d50a15b223878d024f022b569bdb4b91d87f82ab",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e00f866be588924361ba0eb72f5e34e4f50a0cab87cc8b6e7ea842800c5ead4ca69fede2d0bfdabd2e78de7701027d8a94c096f6439f0f49984",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c932b2cbf3ba221ae6c748611d6d2dcfb7c16b9873776ec3c7522d7df3ff87dc8da3dcf89f9f29e97168a0191257279f8d1555710a92bdbb8ff",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e0099e5ba2fce0a6a31929f0602e8b591ccec6970d535f4c74c558c17420ae0d34fb166bc479c7ee1388ffbe10c531d259468467719cc442bcf",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c938ebc634dac5eb456d2dad6b0ab04fcfc772294023d08f849a34e50997cb66b0d53c9cbc466e29a2b51fef5dcd895eef31dce385cd57d4cb6",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e0039894105b237e7463e8da1f1f7bfa5186ebc9cee88887f54cfbdcf0ff6900930b4b66d58d6e758eb9218412aabb89ee882b56c3834e5de52",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93a90cc6b6c887ebf5daa0d2a5f82a89ffbf6f353fdfd653252abc07fdad6e147759020d4b7b522bc75b39e6c21f30aee2a298fae8c4298d97",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e00afaa20a23a125d7c411b91f126ff5c6a0fe28205eaa0eaf3c389df14ed82b88e3e387633e4ebf56facd3e89fbc2ed78c820e647f900db8e7",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93447c36859efd00508f6f0d24d1df6778b9059ddd0577146abba5aaf7d039d7b404d34c76fcf2d0d85dc24668fada381229a03813cd576a69",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93d5e7e1f4f77ebfff2a563cf2590758351492d240154137561352d0cc17e729865d930644da57839f2f273a7167e49202cab6ac12217332d6",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93d5e7e1f4f77ebfff2a563cf259075835c0076577b678654ca8a19e06db2e9ca31385e48c26c7b825997d19297aceb76db5b70d409364e5ab",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c938f08177cd09eb52af803f8a109e5f67f2f8593e467b8224dc2a4acacf8bca4600b763a56479f1d91f447b31fc539e4cabbe0b361fcd2fe76",
+          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019880014997&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
+          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019930023227&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
+          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019960010211&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
+          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019960039696&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
+          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019960072380&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
+          "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020230109807",
+          "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020210131555",
+          "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020230009473",
+          "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020150018207",
+          "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020170123967",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93134dde06f571014f6d1c16544865b5d7b70c2eca20c81d65526e2cf955017a36a29b2fb7eaf3fbb2f6bc597aecdbc0d79f91f55f4cb30fd9",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93b1bd11bec33dcd6cac554707b1b96cffa2365904ed14fb226eb97fe3af06ee0fde6adcc400f155e41e01c9516f2ef26c4362448bb548f8c5",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9377144f25b22699cd20275db820b84272d658082836979261ffc5b60fcd8f89ad7c79f7b9bb4f82d642db0110018388568b565f291d4a25ad",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c934cb379fa631e1307a54f870eb7c8d700802d8ee3902e14fdfa546f2c761c86e18e802a370e591c0ada4d5844788769bc937f59171e548b82",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93b1bd11bec33dcd6cac554707b1b96cffca8d38c1965a1406a1b948337f736c64ec23ecb22d82f5b91d61173d77ebc1d370ebc893a76ff385",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9372ec71bbcfe5c14b4ed6ce6d902c8c07506ed5a1adf0e6422af7b56a52954d2102e4bc6f28a969cf0644e54270e6323da142deea4747c22b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9398743ff941ee7d9e5c87a04d0ce74904b61fd188f8ea8b9b168191717fd02d21ca1f7c5f0a9d37bfa45ec466841827fb2c1c949afef9e702",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9398743ff941ee7d9eec8a17b05d1117cda4579115a6bd4c80eefd8fae04e748c756ed3428da10230a857361a6d957a4ca73ad9cf2c32d0b26",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9398743ff941ee7d9e10cb8bbb9c9df09fdf4d8e704962a9a5bbe2b5b2f503ba641c04ac896976cd51053a451b9d00bbd5c7dbf6135f2638d0",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93113102e6bbcd0f98555fd26a10bde68656b4689d19907d46733a8f04e22403d94ede0bed1175277b2fe565e3405751ddf497990ba5c343bf"
+        ],
+        "fallback_urls": [
+          "https://www.kipris.or.kr/khome/main.jsp",
+          "https://plus.kipris.or.kr/",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC"
+        ]
+      },
+      "TECH_OUTPUT": {
+        "detected_urls": [
+          "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpCik=014680",
+          "https://hansolchemical.com/en/thinf-mat/",
+          "https://hansolchemical.com/en/business-intro",
+          "https://hansolchemical.com/disclosure-info/",
+          "https://www.hansolchemical.com",
+          "http://www.hansolchemical.com",
+          "https://www.kipris.or.kr/khome/main.jsp",
+          "https://search.naver.com/search.naver?where=news&query=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EB%B0%98%EB%8F%84%EC%B2%B4",
+          "https://ssl.pstatic.net/sstatic/fe/sfe/searchOption/Controller_230920.js",
+          "https://search.naver.com/search.naver?where=news&query=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B3%BC%EC%82%B0%ED%99%94%EC%88%98%EC%86%8C",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf70c18b34e498a1fc9e62a3c9f68eb59b682bc642f5f5191edd872e1238122119f200a2ed7410700587806ad50798a5f66388bb21438e3426",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bfac3372bda6b2e70178c089bffc729bcd450abaec20af8b30d0e683c17bb963155cf614a19262838ee2",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfe04ebefba53f35edbac00a0a291121402da6412ec2e33d2a46168f9e8723fc1927544acb5f790eb3584d01a9218f30aba97a542c9b1522d9",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfcb7e719508a7bbaf0ff4a8daed9b34cbe10781034a44c67be206d097f4f9563ff91748f807a0217d55af93365989cb3f24cb4a126f883d95",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bface53c02dde095b533acd47e1efd6104107252c838d5ae87a6f8169af41feac83f5beed2abed881a5c",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf6d11f9c78b1fe41a8dbe1b821a4f47f72106eb50df856d9ba38e814438c34ccc2f0a6b3bb8f33701088eacb687364db6ca6429e92712f583",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f5fa0005b611475e0184280daca5f490ae63074b402a4624856c50b816f6e5b5ff1daac62ccca32798ded7f988f33d545",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f316e410fc78eedd44521a8a3fa61367b28fae7370d1740fea1c181c22733c979dfc75a580209993fc2753c425e91fa56",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5fc2952209e5e84fad9ef4d7724ca6e3923235015c07c2bc4129451d5f493f72be9567a41000176061dfd2402469340e02",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa42bf03c92a6573b20a4361dc6739362b6df305d619c54aad6f296dd25e4612186acefad142e7941c10d5a44fd130b7bce6e346ca45c2d0d",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfdfc7ca85b2676c399988f0295622f67d3b897f3a50c736823df7567b4b223030a7fa840a7b3dcc159b8173b9b3bbb5f35e2d91e5b1f6ce1c",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf908c1cdbed7cf646bca9153754287cf9c515976cfc34da6681fcaec9a717162bbbedecfe8b1beaccddf95b1193a486cfa2b975ec38d848cd",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfb64526f5b1ad5d348dac7a596a503765102a846bab39c7d26cb5bf49b1a704b889d4ea14eae267306c71f63c379319efc5c1859d5bf19a6d",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf4f9bcdc9262a82c6b0b546e27af64b172898ff85347b29c167b74fbb7b3e942f49d2807ef2a47e26688caa35fd7859eab7f1bf74094c86b3",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf49e640728359644ecf3ee90478307068a6603ec841b4ea5266f9ab09266f9bdcf5e97249b502713afac925f722ef273e4d99d690c0261bdc",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf1de8065d03824b653f189d171bf7272cb31c84a90f9bdf7dd425e503b5cc294e99ee305b6f3cd2ee08bf8fc9c528ea677133edab21fd93c3",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cff0b851ef961ec9a7043fbec0edde559515f6c74b0867ebfb7fd0b35b6725f4adc4cf7532543b9b8fb0bc26e777836bc2506649f0df4bb717",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf3e946f524c211bf8c0a18bdd972e5701f7954c070010e86904daff9dfdd8083c533504a0f50d86ea325c7dfc4a98eb68cbb42b26b9410fe5",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa95f89e00b50a9bbde344c713960a452d94367fcbe1429b58a5d573f2e96163bf39b6001d079483f6c642ff847fe407e35c28ebb35950494",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf881899b93e5ec2c33a1844e629d9348bb63877412128a7f002bd89e2b1cc6d8665580adeec52cfd0eb970cd132bb128663aa84c3c83a6b28",
+          "http://www.w3.org/2001/XMLSchema-instance",
+          "https://plus.kipris.or.kr/",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98",
+          "http://www.hansolchemical.com\\n작",
+          "https://m.blog.naver.com/pc4uu/220675701966",
+          "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260318002036&docno=&viewerhost=&",
+          "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240312001451&docno=&viewerhost=&",
+          "https://m.thinkpool.com/stockDiscuss/014680/cont/11866125",
+          "https://hansol.com/ir/pnspaper/2023_HansolGroup_SR_Kor_web.pdf",
+          "https://m.blog.naver.com/son__star/224167913774?recommendTrackingCode=2",
+          "https://www.ibtomato.com/mobile/mExternalView.aspx?no=17133&type=1",
+          "https://dartpoint.ai/company_report/00140955",
+          "https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1124",
+          "https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1126"
+        ],
+        "fallback_urls": [
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98"
+        ]
+      },
+      "IR_HOMEPAGE": {
+        "detected_urls": [
+          "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpCik=014680",
+          "https://hansolchemical.com/en/thinf-mat/",
+          "https://hansolchemical.com/en/business-intro",
+          "https://hansolchemical.com/disclosure-info/",
+          "https://www.hansolchemical.com",
+          "http://www.hansolchemical.com\\n작",
+          "http://www.hansolchemical.com\\n사",
+          "https://www.kipris.or.kr/khome/main.jsp",
+          "https://forms.gle/UBPZggcoHsBsnkuj8모두가",
+          "https://search.naver.com/search.naver?where=news&query=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EB%B0%98%EB%8F%84%EC%B2%B4",
+          "https://ssl.pstatic.net/sstatic/fe/sfe/searchOption/Controller_230920.js\\",
+          "https://search.naver.com/search.naver?where=news&query=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B3%BC%EC%82%B0%ED%99%94%EC%88%98%EC%86%8C",
+          "https://www.hansolchemical.com\\",
+          "https://hansolchemical.com/disclosure-info/\\",
+          "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpCik=014680\\",
+          "https://hansolchemical.com/en/thinf-mat/\\",
+          "https://hansolchemical.com/en/precursors/\\",
+          "https://www.kipris.or.kr/khome/main.jsp\\",
+          "https://www.kipris.or.kr/khome/search/patent/searchGeneral.do\\",
+          "https://search.naver.com/search.naver?where=news&query=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EB%B0%98%EB%8F%84%EC%B2%B4\\",
+          "http://www.w3.org/2001/XMLSchema-instance",
+          "http://www.nepes.co.kr",
+          "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR",
+          "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C",
+          "https://plus.kipris.or.kr/",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf7f841a23097cddc5dd5f75c7c93e304b3c263e370fd3d3f82c9f09379d8ee0f8cec707268ecb325dcb2a9bd894bb8a7153f44ad260e286a3",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf2cfb5fe4032a1745241963d8978becc2d36b4e0dc4243cbf70417df81721702c81c7d1f4e011733a01054d0e99c5a1dc95d697cc3ec7d36b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf92466591d547ce315ab8556a63a53e1625c9451479832b561acd3ea2b6aafc03c6c7f287d74402ae0d6209c0edbb6e5552ebeddf107c1de2",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf856ed44ec11d85ddeb9c90f469f5500cf107d8f0d9976b9be2bc620374d6fba0424a49ee730c9a44c8a30790854c444b28de5378e0b79678",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf7f50d5ddbf848cc7fb0dc846df3b9a3906d9d0be3b2beb36acb13c22f9c147c4986474005283cbea776f00f671d9c0ce9e4e533bce14a3ef",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e2d625a3dcb0746fe46c22163f668395d4943256a6c714b7e4049f654eef41f400211ac964649f230c",
+          "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+KIPRIS+%ED%8A%B9%ED%97%88",
+          "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC",
+          "https://www.nepes.co.kr",
+          "http://www.nepesrua.co.kr",
+          "https://www.nepes.co.kr/kr/business/semiconductor/overview.php",
+          "https://www.nepes.co.kr/kr/business/semiconductor/plp.php",
+          "https://www.nepes.co.kr/kr/business/it/em.php",
+          "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88"
+        ],
+        "fallback_urls": [
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+IR",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EC%96%91%EC%82%B0+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EB%82%A9%ED%92%88"
+        ]
+      },
+      "DART": {
+        "detected_urls": [
+          "http://www.w3.org/2001/XMLSchema-instance",
+          "http://www.hansolchemical.com",
+          "http://dart.fss.or.kr"
+        ],
+        "fallback_urls": []
+      },
+      "VALUATION": {
+        "detected_urls": [],
+        "fallback_urls": [
+          "https://dart.fss.or.kr/",
+          "https://finance.naver.com/",
+          "https://comp.fnguide.com/",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EC%9B%90%EA%B0%80%EC%9C%A8+%EC%98%81%EC%97%85%EC%9D%B4%EC%9D%B5%EB%A5%A0+CAPEX"
+        ]
+      },
+      "FINANCE": {
+        "detected_urls": [],
+        "fallback_urls": [
+          "https://dart.fss.or.kr/",
+          "https://opendart.fss.or.kr/",
+          "https://finance.naver.com/",
+          "https://comp.fnguide.com/",
+          "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
+        ]
+      }
+    },
+    "dimensions": {
+      "customer_adoption": {
+        "dimension": "customer_adoption",
+        "label": "고객 채택",
+        "status": "DIRECT_EVIDENCE",
+        "status_kr": "직접 근거 확인",
+        "score": 85.0,
+        "direct_evidence_count": 8,
+        "indirect_evidence_count": 0,
+        "partial_or_cross_check_count": 0,
+        "limited_evidence_count": 0,
+        "evidence": [
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "삼성전자"
+            ],
+            "snippet": "<TD WIDTH=\"572\" HEIGHT=\"23\">삼성전자 (반도체사업부) 1차 Vender 선정</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "수주"
+            ],
+            "snippet": "매출 및 수주상황</TITLE>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "고객사",
+              "고객"
+            ],
+            "snippet": "또한 장기적인 공급안정이 가능한 거래선 개발이 가능하도록 기술 중심적인 영업활동을 전개하고, 고객감동 실천으로 평생고객을 확보하고자 하고 있습니다.- 정밀화학, 제지/환경: 지속적인 품질개선을 통하여 반도체세정용, LCD에천트용, 환경처리용 등 다양한 수요에 대응하고 시장지배력을 강화, 잉여물량은 수출시장을 개척하고, 다양한 GRADE 개발로 수요처의 요구 품질 수준에 적극 부응하여 판매 극대화 및 수익성 확보, 환경에 대한 중요성 홍보를 통한 시장규모 확대 노력- 전자 및 이차전지소재: 다양한 고객사의 Needs를 충족시킬 수 있도록 고객별 커스터마이즈된 제품 공급 및 신규제품 공동개발</P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "고객사",
+              "고객"
+            ],
+            "snippet": "<P>- 전자재료 :차별화된 기술우위를 바탕으로 급격한 시장의 변화 및 고객의 요구에 신속히 대응하여 고객사 제품 승인을 지속적으로 추진 중이며, 제품 포트폴리오 다각화 및 성장 가능성이 높은 해외시장 개척을 통해 중,장기 매출 확대의 기반을 구축하고 있습니다.</P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "고객사",
+              "고객"
+            ],
+            "snippet": "특히 고객사의 반도체라인 증설에 따라, 초고순도 과산화수소의 수요량이 꾸준히 증가하고 있습니다.",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "고객사",
+              "고객"
+            ],
+            "snippet": "또한 고객사의 지종변화 및 제품의 품질향상을 위하여 중공입자 및 Bio-SBL 등 신규 제품을 개발하여 판매를 확대하고 있습니다.또한, 최근 위생의식 개선, 의료/보건 규제 강화의 트렌드에 따른 NB라텍스의 수요 증가에 맞춰 NB라텍스를 자체 기술로 개발/상업화하였습니다.(3) 고분자응집제 (PAM) </P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "고객사",
+              "고객"
+            ],
+            "snippet": "<P>반도체의 초미세화 및 3차원 구조의 증가, 고객사의 반도체라인 증설에 따라 Precursor 수요가 증가하고 있습니다.",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "삼성전자",
+              "SK하이닉스"
+            ],
+            "snippet": "삼성전자, SK하이닉스, TSMC 등 글로벌 주요 반도체 업체들에 판매하고 있으며, 대만, 중국, 미국 등에 판매를 확대하고 있습니다.",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          }
+        ],
+        "summary": "고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다."
+      },
+      "mass_production": {
+        "dimension": "mass_production",
+        "label": "양산",
+        "status": "DIRECT_EVIDENCE",
+        "status_kr": "직접 근거 확인",
+        "score": 85.0,
+        "direct_evidence_count": 8,
+        "indirect_evidence_count": 0,
+        "partial_or_cross_check_count": 0,
+        "limited_evidence_count": 0,
+        "evidence": [
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "<TD WIDTH=\"257\" VALIGN=\"MIDDLE\" HEIGHT=\"23\">퀀텀닷 양산기술 개발</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "<TD ALIGN=\"CENTER\" WIDTH=\"229\" VALIGN=\"MIDDLE\" HEIGHT=\"23\">양산기술 확보 및 매출증대</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "<TD WIDTH=\"257\" VALIGN=\"MIDDLE\" HEIGHT=\"23\">2세대 퀀텀닷 양산 기술 개발</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "<TD ALIGN=\"CENTER\" WIDTH=\"229\" VALIGN=\"MIDDLE\" HEIGHT=\"23\">양산기술 확보 및 신규매출 창출</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "<TD ALIGN=\"CENTER\" WIDTH=\"229\" VALIGN=\"MIDDLE\" HEIGHT=\"23\">양산기술 개발 및 신규매출 창출</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "<TD ALIGN=\"CENTER\" WIDTH=\"229\" VALIGN=\"MIDDLE\" HEIGHT=\"23\" USERMARK=\"F-10 \">양산기술 개발 및 신규매출 창출</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "IR_HOMEPAGE",
+            "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/nepes_tech_chair_summary.md",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "- **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다.",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.nepes.co.kr",
+              "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR",
+              "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C",
+              "https://www.kipris.or.kr/khome/main.jsp"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "IR_HOMEPAGE",
+            "source_file": "data/반도체/한솔케미칼/tech/_nepes_reference_schema/nepes_tech_chair_summary.md",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "양산"
+            ],
+            "snippet": "차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.nepes.co.kr",
+              "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR",
+              "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C",
+              "https://www.kipris.or.kr/khome/main.jsp"
+            ],
+            "fallback_urls": []
+          }
+        ],
+        "summary": "양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다."
+      },
+      "revenue_conversion": {
+        "dimension": "revenue_conversion",
+        "label": "매출 전환",
+        "status": "DIRECT_EVIDENCE",
+        "status_kr": "직접 근거 확인",
+        "score": 85.0,
+        "direct_evidence_count": 8,
+        "indirect_evidence_count": 0,
+        "partial_or_cross_check_count": 0,
+        "limited_evidence_count": 0,
+        "evidence": [
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출",
+              "매출액"
+            ],
+            "snippet": "또한 제지/환경제품으로 제지산업에서 부재료로 사용되는 라텍스외 제지약품, 폐수처리 등에 사용되는 고분자응집제 등을 생산하고 있습니다.2025년 누적 정밀화학 제품의 매출액은 217,726백만원으로, 전년 대비 8.9% 증가하였으며, 제지/환경 제품의 매출액은 110,064백만원으로 전년 대비 1.8% 증가하였습니다.</P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출",
+              "매출액"
+            ],
+            "snippet": "<P>당사의 전자 및 이차전지소재 제품으로는 반도체 공정에서 반도체 박막을 형성하는 데에 사용하는 박막소재(Precursor), 디스플레이 제조에 사용되는 Resin 및 QD 등 전자소재 제품을 생산하고 있으며, 이차전지용 소재인 음극바인더, 분리막바인더, 실리콘음극재 등을 개발 및 생산하고 있습니다.2025년 누적 전자 및 이차전지소재 제품의 매출액은 324,714백만원으로, 전년 대비 37.1% 증가하였습니다.</P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출"
+            ],
+            "snippet": "<TH VALIGN=\"MIDDLE\" USERMARK=\"BC0XDCDCDC\" WIDTH=\"69\" ACOPYCOL=\"Y\" ADELETECOL=\"Y\" AMOVECOL=\"N\" HEIGHT=\"23\">매출유형</TH>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출",
+              "매출액"
+            ],
+            "snippet": "<TH VALIGN=\"MIDDLE\" USERMARK=\"BC0XDCDCDC\" WIDTH=\"118\" ACOPYCOL=\"Y\" ADELETECOL=\"Y\" AMOVECOL=\"N\" HEIGHT=\"23\">매출액(비율)</TH>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출"
+            ],
+            "snippet": "<TD ALIGN=\"CENTER\" WIDTH=\"69\" USERMARK=\"BC0XDCDCDC\" VALIGN=\"MIDDLE\" HEIGHT=\"23\">매출유형</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출",
+              "매출액"
+            ],
+            "snippet": "<TD ALIGN=\"CENTER\" WIDTH=\"130\" USERMARK=\"BC0XDCDCDC\" VALIGN=\"MIDDLE\" HEIGHT=\"23\">매출액(비율)</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출",
+              "매출액",
+              "판매"
+            ],
+            "snippet": "<P> 제품의 당기 중 총매출액 / 총판매량 = 단순평균 가격</P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "sales"
+            ],
+            "snippet": "Status of sales and orders\" ATOCID=\"52\">4.",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          }
+        ],
+        "summary": "매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다."
+      },
+      "margin_cashflow_linkage": {
+        "dimension": "margin_cashflow_linkage",
+        "label": "마진·원가·현금흐름 연결",
+        "status": "DIRECT_EVIDENCE",
+        "status_kr": "직접 근거 확인",
+        "score": 85.0,
+        "direct_evidence_count": 8,
+        "indirect_evidence_count": 0,
+        "partial_or_cross_check_count": 0,
+        "limited_evidence_count": 0,
+        "evidence": [
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "수익성"
+            ],
+            "snippet": "또한 장기적인 공급안정이 가능한 거래선 개발이 가능하도록 기술 중심적인 영업활동을 전개하고, 고객감동 실천으로 평생고객을 확보하고자 하고 있습니다.- 정밀화학, 제지/환경: 지속적인 품질개선을 통하여 반도체세정용, LCD에천트용, 환경처리용 등 다양한 수요에 대응하고 시장지배력을 강화, 잉여물량은 수출시장을 개척하고, 다양한 GRADE 개발로 수요처의 요구 품질 수준에 적극 부응하여 판매 극대화 및 수익성 확보, 환경에 대한 중요성 홍보를 통한 시장규모 확대 노력- 전자 및 이차전지소재: 다양한 고객사의 Needs를 충족시킬 수 있도록 고객별 커스터마이즈된 제품 공급 및 신규제품 공동개발</P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "현금흐름"
+            ],
+            "snippet": "연결 현금흐름표</TITLE>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "현금흐름"
+            ],
+            "snippet": "<TE ENG=\"Consolidated Statement Of CashFlows\" ALIGN=\"CENTER\" VALIGN=\"MIDDLE\" WIDTH=\"765\" HEIGHT=\"23\" AUPDATECONT=\"N\">연결 현금흐름표</TE>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "현금흐름"
+            ],
+            "snippet": "<TE ENG=\"Cash flows from (used in) operating activities\" VALIGN=\"MIDDLE\" WIDTH=\"343\" HEIGHT=\"23\" AUPDATECONT=\"N\">영업활동현금흐름</TE>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "현금흐름"
+            ],
+            "snippet": "<TE ENG=\"Cash flows from (used in) investing activities\" VALIGN=\"MIDDLE\" WIDTH=\"343\" HEIGHT=\"23\" AUPDATECONT=\"N\">투자활동현금흐름</TE>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "현금흐름"
+            ],
+            "snippet": "<TE ENG=\"Cash flows from (used in) financing activities\" VALIGN=\"MIDDLE\" WIDTH=\"343\" HEIGHT=\"23\" AUPDATECONT=\"N\">재무활동현금흐름</TE>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "현금흐름"
+            ],
+            "snippet": "<P>(4) 당기와 전기 중 각 종속회사의 요약 현금흐름의 내용은 아래와 같습니다.① 당기</P>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          },
+          {
+            "source_group": "DART",
+            "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "현금흐름"
+            ],
+            "snippet": "<TD VALIGN=\"MIDDLE\" WIDTH=\"307\" HEIGHT=\"23\">영업활동으로 인한 현금흐름</TD>",
+            "urls": [
+              "http://www.w3.org/2001/XMLSchema-instance",
+              "http://www.hansolchemical.com",
+              "http://dart.fss.or.kr"
+            ],
+            "fallback_urls": []
+          }
+        ],
+        "summary": "마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다."
+      },
+      "ip_quality": {
+        "dimension": "ip_quality",
+        "label": "IP 품질",
+        "status": "PARTIAL_EVIDENCE",
+        "status_kr": "부분 근거 확인",
+        "score": 48.83,
+        "direct_evidence_count": 2,
+        "indirect_evidence_count": 0,
+        "partial_or_cross_check_count": 2,
+        "limited_evidence_count": 0,
+        "components": {
+          "legal_status": {
+            "status": "COLLECTED",
+            "score_or_rate": 0.6283,
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_legal_features.json"
+          },
+          "claims": {
+            "status": "NO_CLAIMS_COLLECTED",
+            "count": 0,
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_claim_features.json"
+          },
+          "citations": {
+            "status": "NO_CITATION_COLLECTED",
+            "count": 0,
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_citation_features.json"
+          },
+          "family": {
+            "status": "COLLECTED",
+            "count": 651,
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_family_features.json"
+          },
+          "composite": {
+            "status": "COLLECTED",
+            "score": 48.83,
+            "bridge_signal": "IP_EVIDENCE_NEUTRAL",
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_evidence_composite.json"
+          }
+        },
+        "evidence": [
+          {
+            "source_group": "KIPRIS",
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_legal_features.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "legal_status",
+              "COLLECTED"
+            ],
+            "snippet": "legal_status: status=COLLECTED, count=None, score=0.6283, signal=None",
+            "urls": [],
+            "fallback_urls": [
+              "https://www.kipris.or.kr/khome/main.jsp",
+              "https://plus.kipris.or.kr/",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC"
+            ]
+          },
+          {
+            "source_group": "KIPRIS",
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_claim_features.json",
+            "evidence_level": "PARTIAL_EVIDENCE",
+            "matched_keywords": [
+              "claims",
+              "NO_CLAIMS_COLLECTED"
+            ],
+            "snippet": "claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None",
+            "urls": [],
+            "fallback_urls": [
+              "https://www.kipris.or.kr/khome/main.jsp",
+              "https://plus.kipris.or.kr/",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC"
+            ]
+          },
+          {
+            "source_group": "KIPRIS",
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_citation_features.json",
+            "evidence_level": "PARTIAL_EVIDENCE",
+            "matched_keywords": [
+              "citations",
+              "NO_CITATION_COLLECTED"
+            ],
+            "snippet": "citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None",
+            "urls": [],
+            "fallback_urls": [
+              "https://www.kipris.or.kr/khome/main.jsp",
+              "https://plus.kipris.or.kr/",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC"
+            ]
+          },
+          {
+            "source_group": "KIPRIS",
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_family_features.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "family",
+              "COLLECTED"
+            ],
+            "snippet": "family: status=COLLECTED, count=651, score=None, signal=None",
+            "urls": [],
+            "fallback_urls": [
+              "https://www.kipris.or.kr/khome/main.jsp",
+              "https://plus.kipris.or.kr/",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC"
+            ]
+          },
+          {
+            "source_group": "KIPRIS",
+            "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_evidence_composite.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "composite",
+              "COLLECTED"
+            ],
+            "snippet": "composite: status=COLLECTED, count=None, score=48.83, signal=IP_EVIDENCE_NEUTRAL",
+            "urls": [],
+            "fallback_urls": [
+              "https://www.kipris.or.kr/khome/main.jsp",
+              "https://plus.kipris.or.kr/",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
+              "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC"
+            ]
+          }
+        ],
+        "summary": "KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다."
+      }
+    },
+    "value_evidence_score": 79.57,
+    "value_evidence_label": "VALUE_EVIDENCE_STRONG",
+    "next_checkpoints_refined": [
+      "고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인",
+      "양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인",
+      "매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인",
+      "IP 품질: claims, citations 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화",
+      "마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인"
+    ],
+    "usage_rule": "This artifact does not claim that technology already generated revenue or FCF. It separates direct evidence, indirect evidence, partial evidence, and cross-check-required items for Chair reporting.",
+    "output_files": {
+      "json": "data/반도체/한솔케미칼/tech/tech_intake_value_evidence.json",
+      "md": "data/반도체/한솔케미칼/tech/tech_intake_value_evidence.md",
+      "prefixed_json": "data/반도체/한솔케미칼/tech/hansol_tech_intake_value_evidence.json",
+      "prefixed_md": "data/반도체/한솔케미칼/tech/hansol_tech_intake_value_evidence.md"
+    }
+  },
+  "value_evidence_bridge_merge_status": "MERGED",
+  "value_evidence_score": 79.57,
+  "value_evidence_label": "VALUE_EVIDENCE_STRONG",
+  "next_checkpoints_refined": [
+    "고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인",
+    "양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인",
+    "매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인",
+    "IP 품질: claims, citations 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화",
+    "마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인"
   ]
 }

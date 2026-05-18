@@ -335,6 +335,94 @@ def _render_investor_scorecard(summary: Dict[str, Any], tv: Dict[str, Any]) -> s
     return "\n".join(lines).strip()
 
 
+
+
+def _status_badge(status: Any) -> str:
+    s = _clean(status, 40)
+    mapping = {
+        "DIRECT_EVIDENCE": "직접 근거 확인",
+        "INDIRECT_EVIDENCE": "간접 근거 확인",
+        "PARTIAL_EVIDENCE": "부분 근거 확인",
+        "CROSS_CHECK_REQUIRED": "교차 검증 필요",
+        "NOT_FOUND": "확인 제한",
+    }
+    return mapping.get(s, s or "확인 제한")
+
+
+def _render_value_evidence_bridge(summary: Dict[str, Any]) -> str:
+    """Render Tech Intake Value Evidence Bridge for the Chair tech section."""
+    bridge = summary.get("value_evidence_bridge")
+    if not isinstance(bridge, dict) or not bridge:
+        # Backward compatibility: some runs may expose only refined checkpoints.
+        cps = summary.get("next_checkpoints_refined") or []
+        if not cps:
+            return ""
+        lines = [
+            "#### 7) Value Evidence Bridge 기반 다음 확인 포인트",
+            "",
+            "Tech Intake Value Evidence Bridge 파일은 아직 병합되지 않았지만, 정제된 확인 포인트가 존재합니다.",
+        ]
+        lines.extend([f"- {_clean(cp, 220)}" for cp in cps[:7]])
+        return "\n".join(lines).strip()
+
+    dims = bridge.get("dimensions") if isinstance(bridge.get("dimensions"), dict) else {}
+    lines: List[str] = [
+        "#### 7) Tech Intake Value Evidence Bridge",
+        "",
+        "- **목적:** 기술 우위가 실제 고객 채택, 양산, 매출 전환, IP 품질, 마진·현금흐름 개선으로 연결되는지 원천 산출물 기준으로 분리 점검합니다.",
+        f"- **종합 점수:** {_fmt_score(bridge.get('value_evidence_score'))}",
+        f"- **종합 라벨:** {_clean(bridge.get('value_evidence_label'), 80)}",
+        f"- **스캔한 원천 문서:** {_fmt_count(bridge.get('source_document_count'))}",
+        "",
+        "| 연결 항목 | 상태 | 점수 | 직접/간접/부분 | 핵심 해석 |",
+        "|---|---|---:|---|---|",
+    ]
+    for key in ["customer_adoption", "mass_production", "revenue_conversion", "ip_quality", "margin_cashflow_linkage"]:
+        d = dims.get(key) if isinstance(dims.get(key), dict) else {}
+        if not d:
+            continue
+        counts = (
+            f"직접 {_fmt_count(d.get('direct_evidence_count'))} / "
+            f"간접 {_fmt_count(d.get('indirect_evidence_count'))} / "
+            f"부분 {_fmt_count(d.get('partial_or_cross_check_count'))}"
+        )
+        lines.append(
+            f"| {_clean(d.get('label') or key, 50)} | {_status_badge(d.get('status'))} | {_fmt_score(d.get('score'))} | {counts} | {_clean(d.get('summary'), 130)} |"
+        )
+
+    # 대표 근거는 길게 붙이지 않고, 항목별 1개씩만 보여준다. 상세는 tech_intake_value_evidence.md에 보관한다.
+    evidence_lines: List[str] = []
+    for key in ["customer_adoption", "mass_production", "revenue_conversion", "ip_quality", "margin_cashflow_linkage"]:
+        d = dims.get(key) if isinstance(dims.get(key), dict) else {}
+        evs = [ev for ev in (d.get("evidence") or []) if isinstance(ev, dict)]
+        if not evs:
+            continue
+        ev = evs[0]
+        url = ""
+        urls = ev.get("urls") or ev.get("fallback_urls") or []
+        if urls:
+            url = f" / URL: {_clean(urls[0], 120)}"
+        evidence_lines.append(
+            f"- **{_clean(d.get('label') or key, 40)}:** {_clean(ev.get('snippet'), 180)} "
+            f"(source={_clean(ev.get('source_file'), 90)}{url})"
+        )
+    if evidence_lines:
+        lines.extend(["", "- **대표 근거:**"])
+        lines.extend(evidence_lines[:5])
+
+    checkpoints = bridge.get("next_checkpoints_refined") or summary.get("next_checkpoints_refined") or []
+    if checkpoints:
+        lines.extend(["", "- **다음 확인 포인트:**"])
+        for cp in checkpoints[:7]:
+            lines.append(f"  - {_clean(cp, 220)}")
+
+    files = bridge.get("output_files") if isinstance(bridge.get("output_files"), dict) else {}
+    detail = files.get("md") or files.get("prefixed_md")
+    if detail:
+        lines.append(f"- **상세 근거 파일:** `{_rel_project_path(detail)}`")
+    return "\n".join(lines).strip()
+
+
 def _render_compact_tech_section(summary: Dict[str, Any], company: str) -> str:
     company = company or summary.get("company") or summary.get("company_dir") or "기업"
     opinion = summary.get("opinion") or "보유"
@@ -353,6 +441,7 @@ def _render_compact_tech_section(summary: Dict[str, Any], company: str) -> str:
     final_grade = _final_bridge_grade(tv, ml)
     ip_block = _render_ip_evidence_block(tv, ml)
     investor_block = _render_investor_scorecard(summary, tv)
+    value_evidence_block = _render_value_evidence_bridge(summary)
 
     lines: List[str] = [
         "### 기술 분석",
@@ -428,9 +517,12 @@ def _render_compact_tech_section(summary: Dict[str, Any], company: str) -> str:
     else:
         lines.append("| 고객 채택·양산·매출 전환·FCF/현금흐름 | 확인 제한 | 확인 제한 | Tech-to-Value Evidence Confidence 산출 필요 |")
 
+    if value_evidence_block:
+        lines.extend(["", value_evidence_block])
+
     lines += [
         "",
-        "#### 5) 선택 ML 신호 요약",
+        "#### 8) 선택 ML 신호 요약",
         "| ML 신호 | 값 | Chair 반영 의미 |",
         "|---|---:|---|",
         f"| Technology Differentiation Score | {_fmt_score(diff.get('score'))} / {_fmt_pct(diff.get('percentile'))} | peer 대비 특허/IP 포트폴리오의 구별성입니다. |",
@@ -438,12 +530,12 @@ def _render_compact_tech_section(summary: Dict[str, Any], company: str) -> str:
         f"| Patent Momentum Score | {_fmt_score(pm.get('score'))} | 최근 특허 활동과 기술 지속성 신호입니다. |",
         f"| Tech/IP Strength Index + NMF Topic Modeling | {_fmt_score(ipml.get('score'))} / topic={_clean(ipml.get('dominant_topic'), 80)} | 특허/IP 포트폴리오 강도와 기술 주제 집중도를 설명합니다. |",
         "",
-        "#### 6) Tech Peer ML 통합 보정",
+        "#### 9) Tech Peer ML 통합 보정",
         "- **Peer ML 구성:** Reference Universe 기반 KMeans peer group, 5개 focal 기업 Cosine Similarity, UMAP 2D Peer Map, Peer Percentile 기반 Tech-to-Value Bridge 보정.",
         f"- **Peer-adjusted Bridge:** {_fmt_score(peer.get('peer_adjusted_bridge_score') or tv.get('peer_adjusted_bridge_score'))}, percentile={_fmt_pct(peer.get('peer_composite_percentile'))}, cluster={_clean(peer.get('cluster_name'), 80)}.",
         "- **해석:** 이 ML 신호는 미래 수익률 예측이 아니라 기술/IP 포트폴리오의 상대 위치와 차별성을 설명하기 위한 return-free 보조 지표입니다.",
         "",
-        "#### 7) Chair 반영 원칙",
+        "#### 10) Chair 반영 원칙",
     ]
     policies = summary.get("chair_policy") or []
     if policies:

@@ -1,12 +1,12 @@
 {
   "packet_version": "first_auditor_fixed_3stage_local_v2",
-  "created_at": "2026-05-15T05:29:28.990818+00:00",
+  "created_at": "2026-05-17T23:58:06.566793+00:00",
   "company_dir": "isc",
   "company": "ISC",
   "stage_count": 3,
   "retry_rounds_enabled": false,
   "legacy_max_rounds_arg": 1,
-  "pass_threshold": 0.8,
+  "pass_threshold": 0.75,
   "web_check_enabled": false,
   "auditor_llm_judge_enabled": false,
   "three_stage_policy": {
@@ -16,13 +16,11 @@
   },
   "result": {
     "stage_count": 3,
-    "passed": false,
-    "pass_threshold": 0.8,
-    "min_actual_match_ratio": 0.68,
-    "avg_actual_match_ratio": 0.8586,
-    "failed_agents": [
-      "market"
-    ],
+    "passed": true,
+    "pass_threshold": 0.75,
+    "min_actual_match_ratio": 0.845,
+    "avg_actual_match_ratio": 0.8851,
+    "failed_agents": [],
     "agent_results": {
       "finance": {
         "agent": "finance",
@@ -30,7 +28,7 @@
         "passed": true,
         "actual_match": 0.8631,
         "actual_match_ratio": 0.8631,
-        "pass_threshold": 0.8,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 0.8425,
           "stage2_framework": 0.8333,
@@ -65,6 +63,8 @@
               "issues": [],
               "warnings": [],
               "checked_company_fields": [
+                "isc",
+                "ISC",
                 "ISC",
                 "isc",
                 "ISC"
@@ -183,25 +183,30 @@
       },
       "market": {
         "agent": "market",
-        "status": "FAIL",
-        "passed": false,
-        "actual_match": 0.68,
-        "actual_match_ratio": 0.68,
-        "pass_threshold": 0.8,
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.9031,
+        "actual_match_ratio": 0.9031,
+        "pass_threshold": 0.75,
         "stage_scores": {
-          "stage1_basic_consistency": 1.0,
-          "stage2_framework": 0.25,
-          "stage3_decision_readiness": 0.7
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.9
         },
         "stages": {
           "stage1": {
             "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
-            "score": 1.0,
+            "score": 0.8425,
             "numeric_guardrail": {
-              "score": 1.0,
-              "checked_numbers": 14,
-              "matched_numbers": 14,
-              "scale_mismatch_examples": [],
+              "score": 0.65,
+              "checked_numbers": 10,
+              "matched_numbers": 10,
+              "scale_mismatch_examples": [
+                "claim 0.6016085070166581 ↔ source -0.059772296015180304",
+                "claim 20 ↔ source 2025",
+                "claim 20 ↔ source 2025",
+                "claim 20 ↔ source 2025"
+              ],
               "issues": []
             },
             "source_scope_guardrail": {
@@ -214,51 +219,54 @@
               "warnings": [],
               "checked_company_fields": [
                 "ISC",
+                "isc",
+                "isc",
                 "ISC",
                 "ISC"
               ],
-              "checked_decision_fields_count": 5,
-              "checked_metric_buckets": []
+              "checked_decision_fields_count": 2,
+              "checked_metric_buckets": [
+                "annual_return",
+                "mdd"
+              ]
             },
             "issues": [],
             "warnings": []
           },
           "stage2": {
             "stage": "stage2_literature_ib_deeptech_framework_validation",
-            "score": 0.25,
+            "score": 1.0,
             "framework_sources": [
               "return-risk-liquidity-volatility decomposition",
               "market signal must be separated from company fundamentals and news noise"
             ],
             "coverage": {
-              "return": false,
-              "drawdown": false,
-              "liquidity": false,
+              "return": true,
+              "drawdown": true,
+              "liquidity": true,
               "volatility": true
             },
-            "issues": [
-              "framework criterion not visible: return",
-              "framework criterion not visible: drawdown",
-              "framework criterion not visible: liquidity"
-            ]
+            "issues": []
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 0.7,
+            "score": 0.9,
             "decision": {
               "agent": "market",
               "agent_ko": "시장",
-              "signal": 0.21,
+              "signal": -0.14,
               "recommendation": "보유",
               "basis": [
-                "market_score 76.00/100"
+                "market_score 76.00/100",
+                "연수익률 -46.32%",
+                "MDD -53.90%"
               ],
               "components": {
                 "market_score": 0.6,
-                "annual_return": 0.0,
-                "mdd": 0.0,
+                "annual_return": -1.0,
+                "mdd": -1.0,
                 "liquidity": 0.0,
-                "volatility": 0.0
+                "volatility": 1.0
               }
             },
             "issues": []
@@ -267,108 +275,87 @@
         "decision": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": 0.21,
+          "signal": -0.14,
           "recommendation": "보유",
           "basis": [
-            "market_score 76.00/100"
+            "market_score 76.00/100",
+            "연수익률 -46.32%",
+            "MDD -53.90%"
           ],
           "components": {
             "market_score": 0.6,
-            "annual_return": 0.0,
-            "mdd": 0.0,
+            "annual_return": -1.0,
+            "mdd": -1.0,
             "liquidity": 0.0,
-            "volatility": 0.0
+            "volatility": 1.0
           }
         },
-        "issues": [
-          "framework criterion not visible: return",
-          "framework criterion not visible: drawdown",
-          "framework criterion not visible: liquidity"
-        ],
+        "issues": [],
         "supported_claims": [
-          "ISC에 대해 검증 가능한 핵심 근거는 다음과 같습니다. ISC 마켓 분석 total_score 값은 76점입니다. ISC stock_data.current_price 값은 247500입니다. ISC stock_data.change 값은 3500입니다. ISC stock_data.change_rate 값은 1.43%입니다. ISC stock_data.raw.clpr 값은 247500입니다.",
-          "ISC 마켓 분석 total_score 값은 76점입니다.",
-          "ISC stock_data.current_price 값은 247500입니다.",
-          "ISC stock_data.change 값은 3500입니다.",
-          "ISC stock_data.change_rate 값은 1.43%입니다.",
-          "ISC stock_data.raw.clpr 값은 247500입니다.",
-          "ISC stock_data.raw.vs 값은 3500입니다.",
-          "stock_data.raw.fltRt 값은 1.43%입니다."
+          "시장 측면에서는 ISC가 속한 반도체 테스트 산업은 AI 및 HBM 시장 성장에 힘입어 성장기 초입에 있으며, 첨단 반도체 수요 증가에 따른 수혜가 기대됩니다. ISC는 반도체 테스트 소켓 분야에서 세계 최초 실리콘 소켓 상용화 및 높은 시장 점유율을 바탕으로 밸류체인 내에서 강력한 위치를 확보하고 있습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
+          "AI 및 HBM 시장 성장 수혜 근거는 AI·HBM 반도체 시장의 높은 성장률 전망입니다.",
+          "실리콘 소켓 기술 리더십 근거는 세계 최초 상용화 및 높은 시장 점유율입니다.",
+          "정부 정책 지원 근거는 반도체 산업 R&D 지원 확대 등 정책 수혜 기대입니다.",
+          "산업 성장성: ISC가 속한 반도체 테스트 산업은 AI 및 HBM 시장 성장에 힘입어 성장기 초입에 있으며, 첨단 반도체 수요 증가에 따른 수혜가 기대됩니다.",
+          "밸류체인 포지션: ISC는 반도체 테스트 소켓 분야에서 세계 최초 실리콘 소켓 상용화 및 높은 시장 점유율을 바탕으로 밸류체인 내에서 강력한 위치를 확보하고 있습니다.",
+          "거시 경제 불확실성 및 경기 둔화 가능성 수준은 중이며, 근거는 OECD 경기선행지수 하회입니다.",
+          "높은 경쟁 강도 수준은 중이며, 근거는 DART 공시 상 경쟁 강도 '높음' 명시입니다."
         ],
-        "unsupported_claims": [
-          "framework criterion not visible: return",
-          "framework criterion not visible: drawdown",
-          "framework criterion not visible: liquidity"
-        ]
+        "unsupported_claims": []
       },
       "tech": {
         "agent": "tech",
         "status": "PASS",
         "passed": true,
-        "actual_match": 0.9402,
-        "actual_match_ratio": 0.9402,
-        "pass_threshold": 0.8,
+        "actual_match": 0.8759,
+        "actual_match_ratio": 0.8759,
+        "pass_threshold": 0.75,
         "stage_scores": {
-          "stage1_basic_consistency": 0.885,
-          "stage2_framework": 1.0,
-          "stage3_decision_readiness": 1.0
+          "stage1_basic_consistency": 0.946,
+          "stage2_framework": 0.8,
+          "stage3_decision_readiness": 0.8
         },
         "stages": {
           "stage1": {
             "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
-            "score": 0.885,
+            "score": 0.946,
             "numeric_guardrail": {
               "score": 1.0,
-              "checked_numbers": 2,
-              "matched_numbers": 2,
+              "checked_numbers": 4,
+              "matched_numbers": 4,
               "scale_mismatch_examples": [],
               "issues": []
             },
             "source_scope_guardrail": {
-              "score": 1.0,
-              "issues": []
+              "score": 0.82,
+              "issues": [
+                "template/request/missing-context phrase detected"
+              ]
             },
             "consistency_guardrail": {
-              "score": 0.54,
-              "issues": [
-                "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=25.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=25.0; tech_chair_summary.tech_to_value.investor_final_tech_score=58.8)"
-              ],
-              "warnings": [
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 41.0",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 41.0",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 3",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 3"
-              ],
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
               "checked_company_fields": [
                 "ISC",
                 "isc",
-                "ISC",
                 "isc",
                 "ISC",
-                "ISC",
-                "ISC",
-                "isc"
+                "ISC"
               ],
-              "checked_decision_fields_count": 53,
+              "checked_decision_fields_count": 2,
               "checked_metric_buckets": [
-                "patent_count",
-                "registered_patents",
                 "tech_score"
               ]
             },
             "issues": [
-              "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=25.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=25.0; tech_chair_summary.tech_to_value.investor_final_tech_score=58.8)"
+              "template/request/missing-context phrase detected"
             ],
-            "warnings": [
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 41.0",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 41.0",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 3",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 3"
-            ]
+            "warnings": []
           },
           "stage2": {
             "stage": "stage2_literature_ib_deeptech_framework_validation",
-            "score": 1.0,
+            "score": 0.8,
             "framework_sources": [
               "Financing Deep Tech: technology validation, first pilot, first commercial contract, early commercialization, scale-up",
               "Missing Middle: commercialization and scale-up evidence are required before valuation uplift",
@@ -379,33 +366,32 @@
               "technology": true,
               "commercialization": true,
               "ip_quality": true,
-              "rnd": true,
+              "rnd": false,
               "bridge": true
             },
-            "issues": []
+            "issues": [
+              "framework criterion not visible: rnd"
+            ]
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 1.0,
+            "score": 0.8,
             "decision": {
               "agent": "tech",
               "agent_ko": "기술",
-              "signal": -0.4993,
+              "signal": -0.39,
               "recommendation": "매도",
               "basis": [
                 "Tech 최종/Bridge 점수 25.00/100",
-                "peer percentile 50.00",
-                "IP Evidence Composite 20.00/100",
-                "특허 레코드 0건",
-                "기존 Tech Agent 내부 판단 참고=보유"
+                "기존 Tech Agent 내부 판단 참고=매도"
               ],
               "components": {
                 "final_score": -1.0,
-                "peer_percentile": -0.14285714285714285,
-                "ip_composite": -0.8571428571428571,
+                "peer_percentile": 0.0,
+                "ip_composite": 0.0,
                 "ip_quality": 0.0,
                 "commercialization": 0.35,
-                "original_agent_view_reference": 0.0
+                "original_agent_view_reference": -0.45
               }
             },
             "issues": []
@@ -414,34 +400,34 @@
         "decision": {
           "agent": "tech",
           "agent_ko": "기술",
-          "signal": -0.4993,
+          "signal": -0.39,
           "recommendation": "매도",
           "basis": [
             "Tech 최종/Bridge 점수 25.00/100",
-            "peer percentile 50.00",
-            "IP Evidence Composite 20.00/100",
-            "특허 레코드 0건",
-            "기존 Tech Agent 내부 판단 참고=보유"
+            "기존 Tech Agent 내부 판단 참고=매도"
           ],
           "components": {
             "final_score": -1.0,
-            "peer_percentile": -0.14285714285714285,
-            "ip_composite": -0.8571428571428571,
+            "peer_percentile": 0.0,
+            "ip_composite": 0.0,
             "ip_quality": 0.0,
             "commercialization": 0.35,
-            "original_agent_view_reference": 0.0
+            "original_agent_view_reference": -0.45
           }
         },
         "issues": [
-          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=25.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=25.0; tech_chair_summary.tech_to_value.investor_final_tech_score=58.8)"
+          "template/request/missing-context phrase detected",
+          "framework criterion not visible: rnd"
         ],
         "supported_claims": [
-          "ISC의 Tech-to-Value Bridge Score는 25.0/100이며 판정은 TECH_FINANCE_GAP이다.",
-          "ISC는 원천 문서 기준 WLP/FOWLP·반도체 패키징·후공정 관련 기술 또는 제품 축을 보유한 기업으로 확인된다.",
-          "ISC의 기술성은 사업화 가능성을 보조하지만, 최종 가치평가 가산에는 고객 채택·양산·매출 전환·FCF 개선 근거와의 결합 검증이 필요하다."
+          "KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다.",
+          "ISC의 Tech Agent는 기술-사업화 연결성 지표로 bridge_score=25.0, bridge_grade=보강 필요, total_score=8.75/35를 제공합니다.",
+          "ISC의 Tech Agent는 IP 정량 지표로 patent_records_count=None, registered_patents_count=None, tech_ip_strength_score=None를 제공합니다.",
+          "ISC의 Tech Agent는 기술 차별성·특허 모멘텀·근거 직접성 보조지표로 differentiation_score=None, patent_momentum_score=0.0, evidence_confidence_score=None를 제공합니다."
         ],
         "unsupported_claims": [
-          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=25.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=25.0; tech_chair_summary.tech_to_value.investor_final_tech_score=58.8)"
+          "template/request/missing-context phrase detected",
+          "framework criterion not visible: rnd"
         ]
       },
       "valuation": {
@@ -450,7 +436,7 @@
         "passed": true,
         "actual_match": 0.9428,
         "actual_match_ratio": 0.9428,
-        "pass_threshold": 0.8,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 0.89,
           "stage2_framework": 1.0,
@@ -474,19 +460,19 @@
             "consistency_guardrail": {
               "score": 0.56,
               "issues": [
-                "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-                "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.dcf.assumed_fcf_margin=0.21142074868671934; metrics.dcf.pv_fcf=187226847384.31677; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.2117848184251026)"
+                "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.00779296059872162; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=128.32093622596307; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.00779296059872162; metrics.advanced_valuation.market_snapshot.p_fcf_auto=128.32093622596307; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.007785144904159548)",
+                "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.14138992183914725; metrics.dcf.wacc=0.14138992183914725; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=537260669443.0)"
               ],
               "warnings": [],
               "checked_company_fields": [
                 "ISC",
                 "isc",
+                "ISC",
                 "isc",
                 "ISC",
-                "nepes",
-                "네패스",
-                "hanmi",
-                "한미반도체"
+                "isc",
+                "ISC",
+                "isc"
               ],
               "checked_decision_fields_count": 5,
               "checked_metric_buckets": [
@@ -499,8 +485,8 @@
               ]
             },
             "issues": [
-              "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-              "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.dcf.assumed_fcf_margin=0.21142074868671934; metrics.dcf.pv_fcf=187226847384.31677; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.2117848184251026)"
+              "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.00779296059872162; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=128.32093622596307; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.00779296059872162; metrics.advanced_valuation.market_snapshot.p_fcf_auto=128.32093622596307; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.007785144904159548)",
+              "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.14138992183914725; metrics.dcf.wacc=0.14138992183914725; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=537260669443.0)"
             ],
             "warnings": []
           },
@@ -578,8 +564,8 @@
           }
         },
         "issues": [
-          "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.dcf.assumed_fcf_margin=0.21142074868671934; metrics.dcf.pv_fcf=187226847384.31677; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.2117848184251026)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.00779296059872162; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=128.32093622596307; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.00779296059872162; metrics.advanced_valuation.market_snapshot.p_fcf_auto=128.32093622596307; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.007785144904159548)",
+          "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.14138992183914725; metrics.dcf.wacc=0.14138992183914725; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=537260669443.0)"
         ],
         "supported_claims": [
           "ISC Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 14.14%, DCF 내재주가 20,063원, 현재가 대비 괴리율 -91.93%를 산출했습니다. 검증 상태는 PASS이며 workbook과 dashboard payload가 생성되었습니다.",
@@ -588,8 +574,8 @@
           "ISC Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 PASS입니다."
         ],
         "unsupported_claims": [
-          "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.dcf.assumed_fcf_margin=0.21142074868671934; metrics.dcf.pv_fcf=187226847384.31677; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.2117848184251026)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.00779296059872162; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=128.32093622596307; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.00779296059872162; metrics.advanced_valuation.market_snapshot.p_fcf_auto=128.32093622596307; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.007785144904159548)",
+          "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.14138992183914725; metrics.dcf.wacc=0.14138992183914725; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=537260669443.0)"
         ]
       },
       "issue": {
@@ -598,7 +584,7 @@
         "passed": true,
         "actual_match": 0.8806,
         "actual_match_ratio": 0.8806,
-        "pass_threshold": 0.8,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 0.8425,
           "stage2_framework": 1.0,
@@ -628,8 +614,10 @@
               "warnings": [],
               "checked_company_fields": [
                 "ISC",
+                "isc",
                 "ISC",
-                "isc"
+                "isc",
+                "ISC"
               ],
               "checked_decision_fields_count": 2,
               "checked_metric_buckets": []
@@ -657,14 +645,14 @@
             "decision": {
               "agent": "issue",
               "agent_ko": "이슈",
-              "signal": 0.8491,
+              "signal": 0.8298,
               "recommendation": "매수",
               "basis": [
-                "긍정 키워드 49회",
+                "긍정 키워드 43회",
                 "부정/리스크 키워드 4회"
               ],
               "components": {
-                "positive_terms": 49,
+                "positive_terms": 43,
                 "negative_terms": 4
               }
             },
@@ -674,14 +662,14 @@
         "decision": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.8491,
+          "signal": 0.8298,
           "recommendation": "매수",
           "basis": [
-            "긍정 키워드 49회",
+            "긍정 키워드 43회",
             "부정/리스크 키워드 4회"
           ],
           "components": {
-            "positive_terms": 49,
+            "positive_terms": 43,
             "negative_terms": 4
           }
         },
@@ -700,7 +688,7 @@
         "passed": true,
         "actual_match": 0.845,
         "actual_match_ratio": 0.845,
-        "pass_threshold": 0.8,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 1.0,
           "stage2_framework": 0.6667,
@@ -726,6 +714,9 @@
               "warnings": [],
               "checked_company_fields": [
                 "ISC",
+                "ISC",
+                "isc",
+                "isc",
                 "ISC"
               ],
               "checked_decision_fields_count": 6,
@@ -756,14 +747,14 @@
             "decision": {
               "agent": "macro",
               "agent_ko": "거시",
-              "signal": 0.0,
-              "recommendation": "보유",
+              "signal": -0.45,
+              "recommendation": "매도",
               "basis": [
-                "macro_score -2.00/100",
-                "macro_signal=HOLD"
+                "macro_score 0.00/100",
+                "macro_signal=SELL"
               ],
               "components": {
-                "macro_signal": 0.0
+                "macro_signal": -0.45
               }
             },
             "issues": []
@@ -772,14 +763,14 @@
         "decision": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": 0.0,
-          "recommendation": "보유",
+          "signal": -0.45,
+          "recommendation": "매도",
           "basis": [
-            "macro_score -2.00/100",
-            "macro_signal=HOLD"
+            "macro_score 0.00/100",
+            "macro_signal=SELL"
           ],
           "components": {
-            "macro_signal": 0.0
+            "macro_signal": -0.45
           }
         },
         "issues": [
@@ -843,43 +834,42 @@
         "market": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": 0.21,
+          "signal": -0.14,
           "recommendation": "보유",
           "basis": [
-            "market_score 76.00/100"
+            "market_score 76.00/100",
+            "연수익률 -46.32%",
+            "MDD -53.90%"
           ],
           "components": {
             "market_score": 0.6,
-            "annual_return": 0.0,
-            "mdd": 0.0,
+            "annual_return": -1.0,
+            "mdd": -1.0,
             "liquidity": 0.0,
-            "volatility": 0.0
+            "volatility": 1.0
           },
           "weight": 0.15,
-          "weighted_contribution": 0.0315
+          "weighted_contribution": -0.021
         },
         "tech": {
           "agent": "tech",
           "agent_ko": "기술",
-          "signal": -0.4993,
+          "signal": -0.39,
           "recommendation": "매도",
           "basis": [
             "Tech 최종/Bridge 점수 25.00/100",
-            "peer percentile 50.00",
-            "IP Evidence Composite 20.00/100",
-            "특허 레코드 0건",
-            "기존 Tech Agent 내부 판단 참고=보유"
+            "기존 Tech Agent 내부 판단 참고=매도"
           ],
           "components": {
             "final_score": -1.0,
-            "peer_percentile": -0.14285714285714285,
-            "ip_composite": -0.8571428571428571,
+            "peer_percentile": 0.0,
+            "ip_composite": 0.0,
             "ip_quality": 0.0,
             "commercialization": 0.35,
-            "original_agent_view_reference": 0.0
+            "original_agent_view_reference": -0.45
           },
           "weight": 0.2,
-          "weighted_contribution": -0.0999
+          "weighted_contribution": -0.078
         },
         "valuation": {
           "agent": "valuation",
@@ -912,36 +902,36 @@
         "issue": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.8491,
+          "signal": 0.8298,
           "recommendation": "매수",
           "basis": [
-            "긍정 키워드 49회",
+            "긍정 키워드 43회",
             "부정/리스크 키워드 4회"
           ],
           "components": {
-            "positive_terms": 49,
+            "positive_terms": 43,
             "negative_terms": 4
           },
           "weight": 0.1,
-          "weighted_contribution": 0.0849
+          "weighted_contribution": 0.083
         },
         "macro": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": 0.0,
-          "recommendation": "보유",
+          "signal": -0.45,
+          "recommendation": "매도",
           "basis": [
-            "macro_score -2.00/100",
-            "macro_signal=HOLD"
+            "macro_score 0.00/100",
+            "macro_signal=SELL"
           ],
           "components": {
-            "macro_signal": 0.0
+            "macro_signal": -0.45
           },
           "weight": 0.1,
-          "weighted_contribution": 0.0
+          "weighted_contribution": -0.045
         }
       },
-      "weighted_signal": 0.1692,
+      "weighted_signal": 0.0917,
       "base_recommendation": "보유",
       "final_recommendation": "보유",
       "adjustment_reasons": [],
@@ -953,7 +943,7 @@
       "core_pillar_summary": {
         "finance_signal": 0.7991,
         "valuation_signal": -0.2354,
-        "tech_signal": -0.4993,
+        "tech_signal": -0.39,
         "core_positive_count": 1,
         "core_negative_count": 2
       }
@@ -1028,136 +1018,60 @@
         "agent": "market",
         "company_name": "ISC",
         "industry_type": "deeptech_semiconductor",
-        "summary": "ISC는 AI 및 HBM 시장 성장에 따른 반도체 테스트 산업의 높은 매력도와 실리콘 소켓 분야의 독보적인 경쟁력을 바탕으로 긍정적인 전망을 보입니다. 다만, 거시 경제 불확실성과 높은 경쟁 강도는 잠재적 리스크 요인으로 작용할 수 있어 '보유' 의견을 제시합니다.",
+        "summary": "시장 측면에서는 ISC가 속한 반도체 테스트 산업은 AI 및 HBM 시장 성장에 힘입어 성장기 초입에 있으며, 첨단 반도체 수요 증가에 따른 수혜가 기대됩니다. ISC는 반도체 테스트 소켓 분야에서 세계 최초 실리콘 소켓 상용화 및 높은 시장 점유율을 바탕으로 밸류체인 내에서 강력한 위치를 확보하고 있습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
         "key_thesis": [
-          "AI 및 HBM 시장 성장 수혜",
-          "실리콘 소켓 기술 리더십",
-          "정부 정책 지원",
-          "ISC가 속한 반도체 테스트 산업은 AI 및 HBM 시장 성장에 힘입어 성장기 초입에 있으며, 첨단 반도체 수요 증가에 따른 수혜가 기대됩니다."
+          "AI 및 HBM 시장 성장 수혜 근거는 AI·HBM 반도체 시장의 높은 성장률 전망입니다.",
+          "실리콘 소켓 기술 리더십 근거는 세계 최초 상용화 및 높은 시장 점유율입니다.",
+          "정부 정책 지원 근거는 반도체 산업 R&D 지원 확대 등 정책 수혜 기대입니다.",
+          "산업 성장성: ISC가 속한 반도체 테스트 산업은 AI 및 HBM 시장 성장에 힘입어 성장기 초입에 있으며, 첨단 반도체 수요 증가에 따른 수혜가 기대됩니다."
         ],
         "key_risks": [
-          "거시 경제 불확실성 및 경기 둔화 가능성",
-          "높은 경쟁 강도",
-          "업황 변동성",
-          "현재 주가는 247,500원으로 최근 상승세를 보이고 있으나, 업황 변동성과 거시 경제 불확실성으로 인한 변동성 확대 가능성이 존재합니다."
+          "거시 경제 불확실성 및 경기 둔화 가능성 수준은 중이며, 근거는 OECD 경기선행지수 하회입니다.",
+          "높은 경쟁 강도 수준은 중이며, 근거는 DART 공시 상 경쟁 강도 '높음' 명시입니다.",
+          "업황 변동성 수준은 중이며, 근거는 반도체 산업 특성 및 뉴스 기사 언급입니다.",
+          "주가·시장 모멘텀 리스크: 현재 주가는 247,500원으로 최근 상승세를 보이고 있으나, 업황 변동성과 거시 경제 불확실성으로 인한 변동성 확대 가능성이 존재합니다."
         ],
-        "metrics": {
-          "market_total_score": 76,
-          "current_price_krw": 247500,
-          "change_krw": 3500,
-          "change_rate_pct": 1.43,
-          "scoring": {
-            "거시환경": {
-              "score": 12,
-              "max": 20,
-              "reason": "OECD 경기선행지수 하회는 부정적이나, 반도체 산업 자체의 성장 동력이 이를 일부 상쇄합니다."
-            },
-            "산업매력도": {
-              "score": 18,
-              "max": 20,
-              "reason": "AI 및 HBM 시장의 폭발적인 성장으로 반도체 테스트 산업의 매력도가 매우 높습니다."
-            },
-            "경쟁위치": {
-              "score": 16,
-              "max": 20,
-              "reason": "실리콘 소켓 분야의 독보적인 기술력과 높은 시장 점유율은 강력한 경쟁 우위이나, 경쟁 강도가 높은 시장입니다."
-            },
-            "정책수혜": {
-              "score": 17,
-              "max": 20,
-              "reason": "정부의 반도체 산업 지원 정책과 DART 공시를 통한 사업 강점 확인은 긍정적입니다."
-            },
-            "시장모멘텀": {
-              "score": 13,
-              "max": 20,
-              "reason": "최근 주가 상승세는 긍정적이나, 거시 경제 불확실성으로 인한 변동성 확대 가능성이 존재합니다."
-            }
-          },
-          "qualitative_rubric": {
-            "macro_cycle": {
-              "assessment": "중",
-              "reason": "OECD 경기선행지수가 기준선 하회하며 경기 둔화 가능성을 시사하나, 반도체 산업 자체의 구조적 성장 요인이 이를 상쇄할 수 있습니다."
-            },
-            "industry_attractiveness": {
-              "assessment": "상",
-              "reason": "AI 및 HBM 시장의 폭발적인 성장으로 반도체 테스트 수요가 증가하며, 관련 산업의 매력도가 높습니다."
-            },
-            "value_chain_position": {
-              "assessment": "상",
-              "reason": "실리콘 소켓 분야의 독보적인 기술력과 높은 시장 점유율을 바탕으로 밸류체인 내에서 유리한 위치를 차지하고 있습니다."
-            },
-            "competitive_position": {
-              "assessment": "중",
-              "reason": "높은 기술력과 차별화된 경쟁력을 보유하고 있으나, 경쟁 강도가 높은 반도체 테스트 시장에서 지속적인 경쟁 우위 확보가 중요합니다."
-            },
-            "market_momentum": {
-              "assessment": "중",
-              "reason": "최근 주가 상승세를 보이고 있으나, 거시 경제 불확실성과 업황 변동성으로 인한 잠재적 변동성 확대 가능성이 있습니다."
-            },
-            "policy_disclosure_signal": {
-              "assessment": "상",
-              "reason": "반도체 산업 R&D 지원 확대 및 세액공제 검토 등 정부 정책이 긍정적이며, DART 공시를 통해 사업 개요 및 경쟁 우위가 명확히 드러나고 있습니다."
-            },
-            "downside_risk": {
-              "assessment": "중",
-              "reason": "반도체 업황 변동성, 높은 경쟁 강도, 거시 경제 불확실성 등이 잠재적 하방 리스크로 작용할 수 있습니다."
-            }
-          }
-        },
         "audit_trace": {
-          "original_claim_count": 9,
-          "original_evidence_count": 42,
+          "original_claim_count": 3,
+          "original_evidence_count": 11,
           "removed_fields_for_chair": [
             "claims",
             "confidence",
             "evidence",
             "evidences",
-            "grounding_check",
             "opinion",
-            "post_atomic_grounding_check",
-            "pre_sanitize_grounding_check",
-            "raw_payload"
+            "source_contexts"
           ],
-          "compact_source": "agent_specific_peer_aware_compact",
+          "compact_source": "generic_packet_fields",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
-        "watch_points": [
-          "산업의 강력한 성장성과 ISC의 독보적인 경쟁력을 바탕으로 긍정적인 전망을 제시하나, 거시 경제 불확실성으로 인해 투자의견을 '보유'로 설정하여 신중한 접근을 권고합니다."
-        ],
-        "output_files": {
-          "market_json": "data/반도체/ISC/market/isc_market.json",
-          "market_agent_packet_json": "data/반도체/ISC/market/isc_market_agent_packet.json"
-        },
-        "auditor_status": "FAIL",
-        "auditor_actual_match": 0.68,
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.9031,
         "auditor_stage_scores": {
-          "stage1_basic_consistency": 1.0,
-          "stage2_framework": 0.25,
-          "stage3_decision_readiness": 0.7
+          "stage1_basic_consistency": 0.8425,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.9
         },
-        "auditor_issues": [
-          "framework criterion not visible: return",
-          "framework criterion not visible: drawdown",
-          "framework criterion not visible: liquidity"
-        ],
         "auditor_recommendation": "보유",
-        "auditor_signal": 0.21,
+        "auditor_signal": -0.14,
         "auditor_decision_basis": [
-          "market_score 76.00/100"
+          "market_score 76.00/100",
+          "연수익률 -46.32%",
+          "MDD -53.90%"
         ],
         "auditor_signal_components": {
           "market_score": 0.6,
-          "annual_return": 0.0,
-          "mdd": 0.0,
+          "annual_return": -1.0,
+          "mdd": -1.0,
           "liquidity": 0.0,
-          "volatility": 0.0
+          "volatility": 1.0
         }
       },
       {
         "agent": "tech",
         "company_name": "ISC",
         "industry_type": "deeptech_semiconductor",
-        "summary": "기존 Tech Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 25.00/100 수준이며 판정은 TECH_EVIDENCE_WEAK입니다. peer 기준으로는 동종 기술군 내 상대 위치 확인이며, base 25.00점에서 peer 보정 후 25.00점으로 조정되었습니다. IP Evidence Composite는 20.00/100(IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
+        "summary": "기존 Tech Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 25.00/100 수준이며 판정은 TECH_EVIDENCE_WEAK입니다. peer 기준으로는 동종 기술군 내 상대 위치 확인이며, base 25.00점에서 peer 보정 후 25.00점으로 조정되었습니다. IP Evidence Composite는 20.00/100(IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
         "key_thesis": [
           "Peer 대비 Tech-to-Value: 동종 기술군 기준 상대 위치 확인, peer percentile 확인 제한%, 보정 확인 제한점.",
           "Bridge 점수 흐름: base 25.00/100 → peer-adjusted 25.00/100 → IP 반영 후 25.00/100.",
@@ -1169,7 +1083,7 @@
           "기술 점수는 peer 대비 우호적이어도 최종 가치평가 가산에는 고객 채택, 양산, 매출 전환, FCF 개선의 직접 근거가 필요합니다."
         ],
         "metrics": {
-          "original_agent_view_reference": "보유",
+          "original_agent_view_reference": "매도",
           "final_tech_investor_score": 58.8,
           "base_bridge_score": 25.0,
           "peer_adjusted_bridge_score": 25.0,
@@ -1197,56 +1111,30 @@
           "IP Evidence 중 청구항·인용·패밀리 수집 상태",
           "동종 peer 대비 기술 점수와 재무성과의 괴리 여부"
         ],
-        "output_files": {
-          "report_md": "data/반도체/ISC/tech/isc_tech_high_quality_report.md",
-          "packet_json": "data/반도체/ISC/tech/isc_tech_agent_packet.json",
-          "chair_packet_json": "data/반도체/ISC/tech/tech.json",
-          "tech_to_value_json": "data/반도체/ISC/tech/isc_tech_to_value_inputs.json",
-          "formula_catalog_json": "data/반도체/ISC/tech/isc_tech_formula_rules.json",
-          "formula_catalog_md": "data/반도체/ISC/tech/isc_tech_formula_rules.md",
-          "evidence_harvest_json": "data/반도체/ISC/tech/isc_tech_evidence_harvest.json",
-          "evidence_harvest_md": "data/반도체/ISC/tech/isc_tech_evidence_harvest.md",
-          "patent_json": "data/반도체/ISC/tech/isc_tech_patent_evidence.json",
-          "patent_md": "data/반도체/ISC/tech/isc_tech_patent_evidence.md",
-          "patent_csv": "data/반도체/ISC/tech/isc_tech_patent_normalized.csv",
-          "chair_summary_json": "data/반도체/ISC/tech/tech_chair_summary.json",
-          "chair_summary_md": "data/반도체/ISC/tech/isc_tech_chair_summary.md",
-          "tech_deep_dive_md": "data/반도체/ISC/tech/isc_tech_deep_dive.md",
-          "tech_investor_scorecard_json": "data/반도체/ISC/tech/tech_investor_scorecard.json",
-          "tech_investor_scorecard_md": "data/반도체/ISC/tech/isc_tech_investor_scorecard.md",
-          "tech_full_appendix_md": "data/반도체/ISC/tech/isc_tech_full_appendix.md",
-          "tech_full_appendix_json": null,
-          "tech_chair_summary_json": "data/반도체/ISC/tech/tech_chair_summary.json",
-          "tech_chair_summary_md": "data/반도체/ISC/tech/isc_tech_chair_summary.md",
-          "tech_json": "data/반도체/ISC/tech/isc_tech.json",
-          "tech_agent_packet_json": "data/반도체/ISC/tech/isc_tech_agent_packet.json"
-        },
         "auditor_status": "PASS",
-        "auditor_actual_match": 0.9402,
+        "auditor_actual_match": 0.8759,
         "auditor_stage_scores": {
-          "stage1_basic_consistency": 0.885,
-          "stage2_framework": 1.0,
-          "stage3_decision_readiness": 1.0
+          "stage1_basic_consistency": 0.946,
+          "stage2_framework": 0.8,
+          "stage3_decision_readiness": 0.8
         },
         "auditor_issues": [
-          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=25.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=25.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=25.0; tech_chair_summary.tech_to_value.investor_final_tech_score=58.8)"
+          "template/request/missing-context phrase detected",
+          "framework criterion not visible: rnd"
         ],
         "auditor_recommendation": "매도",
-        "auditor_signal": -0.4993,
+        "auditor_signal": -0.39,
         "auditor_decision_basis": [
           "Tech 최종/Bridge 점수 25.00/100",
-          "peer percentile 50.00",
-          "IP Evidence Composite 20.00/100",
-          "특허 레코드 0건",
-          "기존 Tech Agent 내부 판단 참고=보유"
+          "기존 Tech Agent 내부 판단 참고=매도"
         ],
         "auditor_signal_components": {
           "final_score": -1.0,
-          "peer_percentile": -0.14285714285714285,
-          "ip_composite": -0.8571428571428571,
+          "peer_percentile": 0.0,
+          "ip_composite": 0.0,
           "ip_quality": 0.0,
           "commercialization": 0.35,
-          "original_agent_view_reference": 0.0
+          "original_agent_view_reference": -0.45
         }
       },
       {
@@ -1306,62 +1194,8 @@
           "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
           "Reference universe의 valuation proxy와 credit proxy 괴리"
         ],
-        "output_files": {
-          "workbook_xlsx": "data/반도체/ISC/valuation/isc_valuation_workbook.xlsx",
-          "metrics_json": "data/반도체/ISC/valuation/isc_valuation_metrics.json",
-          "dashboard_payload_json": "data/반도체/ISC/valuation/isc_dashboard_payload.json",
-          "validation_json": "data/반도체/ISC/valuation/isc_valuation_validation.json",
-          "report_md": "data/반도체/ISC/valuation/isc_valuation_report.md",
-          "source_map_json": "data/반도체/ISC/valuation/isc_source_map.json"
-        },
-        "validation": {
-          "status": "PASS",
-          "issues": [
-            {
-              "severity": "INFO",
-              "code": "NO_MAJOR_WARNINGS",
-              "message": "주요 validation warning 없음"
-            }
-          ],
-          "audit_trail": [
-            {
-              "step": "normalized_financials",
-              "status": "OK",
-              "rows": 5
-            },
-            {
-              "step": "price_history",
-              "status": "OK",
-              "rows": 1220
-            },
-            {
-              "step": "share_count",
-              "status": "OK",
-              "shares_outstanding": 21197058.0
-            },
-            {
-              "step": "reference_universe",
-              "status": "OK",
-              "rows": 208
-            },
-            {
-              "step": "market_cap",
-              "status": "OK",
-              "market_cap": 5267468913000.0
-            },
-            {
-              "step": "liquidity_proxy",
-              "status": "OK",
-              "avg_trading_value_20d": 56043892550.0
-            },
-            {
-              "step": "workbook_created",
-              "status": "OK",
-              "path": "C:\\Agent_6.8\\data\\반도체\\ISC\\valuation\\isc_valuation_workbook.xlsx"
-            }
-          ],
-          "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
-        },
+        "output_files": {},
+        "validation": {},
         "auditor_status": "PASS",
         "auditor_actual_match": 0.9428,
         "auditor_stage_scores": {
@@ -1370,8 +1204,8 @@
           "stage3_decision_readiness": 1.0
         },
         "auditor_issues": [
-          "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.dcf.assumed_fcf_margin=0.21142074868671934; metrics.dcf.pv_fcf=187226847384.31677; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.2117848184251026)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈24049243744234.3 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.00779296059872162; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=128.32093622596307; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.00779296059872162; metrics.advanced_valuation.market_snapshot.p_fcf_auto=128.32093622596307; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.007785144904159548)",
+          "same-metric scale inconsistency suspected for wacc: ratio≈331081972885878.8 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.14138992183914725; metrics.dcf.wacc=0.14138992183914725; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=537260669443.0)"
         ],
         "auditor_recommendation": "보유",
         "auditor_signal": -0.2354,
@@ -1400,7 +1234,7 @@
         "agent": "issue",
         "company_name": "ISC",
         "industry_type": "deeptech_semiconductor",
-        "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** ISC는 최근 반도체 업황 회복 기대감과 함께 기관 투자자들의 매수세가 확대되고 있는 종목으로 파악됩니다. 특히 인공지능(AI) 서버 투자 확대, 고대역폭메모리(HBM) 수요 증가, 첨단 패키징 등 반도체 산업의 성장 동력과 맞물려 실적 개선 가능성이 반영되고 있습니다. 또한, 일부 ETF의 편입 종목으로 선정되면서 투자 저변이 확대되는 모습도 관찰됩니다. 다만, 국민연금의 보유 비중 축소 및 교환청구권 행사 이슈가 있었으며, 2주 뒤 예정된 실적 발표 결과가 향후 주가 흐름에 중요한 변수가 될 것으로 보입니다. 2. **기업에 미치는 영향** 반도체 업황 회복 및 AI 관련 투자 확대는 ISC의 주요 사업 부문에 긍정적인 영향을 미칠 것으로 예상됩니다. 기관 투자자들의 지속적인 매수세는 주가 상승 모멘텀으로 작용할 수 있습니다. 그러나 국민연금의 보유 비중 축소는 단기적으로 투자 심리에 부담을 줄 수 있으며, 실적 발표 결과에 따라 투자자들의 평가가 달라질 수 있습니다. 3. **긍정 시그널** * **기…",
+        "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** ISC는 최근 기관 투자자들의 반도체 장비 매수 확대 대상에 포함되었으며, 반도체 업황 회복 기대와 실적 개선 가능성이 투자 매력을 높이는 요인으로 작용하고 있습니다. 또한, 코스닥 액티브 ETF의 포트폴리오 재편 과정에서 실적 가시성이 뚜렷한 IT 및 반도체 소부장 종목으로 편입된 점도 긍정적으로 평가됩니다. 다만, 국민연금의 보유 비중 축소 및 교환청구권 행사 이슈가 있었으며, 2주 뒤 예정된 실적 발표 결과가 중요한 변수가 될 것으로 보입니다. 2. **기업에 미치는 영향** 기관 투자자들의 매수 확대는 단기적인 주가 모멘텀 강화에 긍정적인 영향을 줄 수 있습니다. 반도체 업황 회복 기대감은 ISC의 실적 개선 가능성을 높여 장기적인 기업 가치 상승에 기여할 수 있습니다. ETF 편입은 추가적인 수급 개선 효과를 기대하게 합니다. 그러나 국민연금의 움직임과 실적 발표 결과는 주가 변동성을 야기할 수 있는 요인입니다. 3. **긍정 시그널** * **기관 투자자 매수 확대:** 리노공업, ISC 등 반도…",
         "key_thesis": [
           "news_count 값은 10count입니다.",
           "rss_count 값은 16count입니다.",
@@ -1430,11 +1264,6 @@
           "compact_source": "agent_specific_peer_aware_compact",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
-        "output_files": {
-          "issue_json": "data/반도체/ISC/issue/isc_issue.json",
-          "issue_agent_packet_json": "data/반도체/ISC/issue/isc_issue_agent_packet.json",
-          "issue_report_md": "data/반도체/ISC/issue/isc_issue_report.md"
-        },
         "auditor_status": "PASS",
         "auditor_actual_match": 0.8806,
         "auditor_stage_scores": {
@@ -1443,13 +1272,13 @@
           "stage3_decision_readiness": 0.75
         },
         "auditor_recommendation": "매수",
-        "auditor_signal": 0.8491,
+        "auditor_signal": 0.8298,
         "auditor_decision_basis": [
-          "긍정 키워드 49회",
+          "긍정 키워드 43회",
           "부정/리스크 키워드 4회"
         ],
         "auditor_signal_components": {
-          "positive_terms": 49,
+          "positive_terms": 43,
           "negative_terms": 4
         }
       },
@@ -1457,63 +1286,63 @@
         "agent": "macro",
         "company_name": "ISC",
         "industry_type": "deeptech_semiconductor",
-        "summary": "현재 매크로 환경은 중립적인 수준으로 평가되며, 리스크 레벨은 'medium'으로 판단됩니다. 총점 -2점은 전반적으로 보수적인 접근이 필요한 상황을 시사합니다. 반도체 딥테크 섹터는 원달러 환율 변동성, 미중 규제 리스크, AI Capex 사이클, 고금리 환경, 원자재 가격 등 다양한 요인의 영향을 받을 수 있습니다.",
+        "summary": "LLM 보조 분석 실패로 rule-based macro score만 사용했습니다.",
         "key_thesis": [
+          "원달러 고수준(1400+) 구간 하락 → 환율 부담 완화",
           "신용스프레드_bbb- 고수준에서 축소 → 신용 리스크 완화 신호",
-          "신용스프레드_aa- 축소 → 신용 리스크 완화",
-          "미국_국채_10년 하락 → 글로벌 유동성 부담 완화",
-          "미국_국채_13주 하락 → 글로벌 유동성 부담 완화"
+          "신용스프레드_aa- 축소 → 신용 리스크 완화"
         ],
         "key_risks": [
-          "원달러 환율 상승세 지속 (1495.1원)",
-          "부정적 뉴스 키워드 수 (6개)",
-          "규제 리스크 키워드 수 (3개)"
+          "국고채_10년 고수준 구간 추가 상승 → 금리 부담 심화",
+          "국고채_3년 고수준 구간 추가 상승 → 금리 부담 심화",
+          "원달러 고수준(1400+) 구간 하락 → 환율 부담 완화",
+          "달러인덱스 상승 → 달러 강세/위험자산 부담"
         ],
         "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
         "metrics": {
-          "macro_score": -2,
-          "macro_signal": "HOLD",
-          "risk_level": "NEUTRAL",
+          "macro_score": -6,
+          "macro_signal": "SELL",
+          "risk_level": "HIGH",
           "ecos_daily": {
-            "국고채_10년_level": 4.085,
-            "국고채_10년_diff": 0.041,
-            "국고채_10년_zone": "high",
-            "국고채_3년_level": 3.654,
-            "국고채_3년_diff": 0.019,
-            "국고채_3년_zone": "high",
-            "콜금리_level": 2.524,
-            "콜금리_diff": 0.0,
-            "콜금리_zone": "neutral",
-            "cd금리_91일_level": 2.81,
             "cd금리_91일_diff": 0.0,
+            "cd금리_91일_level": 2.81,
             "cd금리_91일_zone": "neutral",
-            "원달러_level": 1495.1,
-            "원달러_diff": 10.8,
-            "원달러_zone": "high",
-            "신용스프레드_bbb-_level": 6.429,
-            "신용스프레드_bbb-_diff": -0.008,
+            "국고채_10년_diff": 0.132,
+            "국고채_10년_level": 4.217,
+            "국고채_10년_zone": "high",
+            "국고채_3년_diff": 0.112,
+            "국고채_3년_level": 3.766,
+            "국고채_3년_zone": "high",
+            "신용스프레드_aa-_diff": -0.005,
+            "신용스프레드_aa-_level": 0.625,
+            "신용스프레드_aa-_zone": "low",
+            "신용스프레드_bbb-_diff": -0.006,
+            "신용스프레드_bbb-_level": 6.423,
             "신용스프레드_bbb-_zone": "high",
-            "신용스프레드_aa-_level": 0.63,
-            "신용스프레드_aa-_diff": -0.008,
-            "신용스프레드_aa-_zone": "low"
+            "원달러_diff": -3.3,
+            "원달러_level": 1491.8,
+            "원달러_zone": "high",
+            "콜금리_diff": 0.0,
+            "콜금리_level": 2.535,
+            "콜금리_zone": "neutral"
           },
           "external_daily": {
-            "미국_국채_10년_level": 4.453,
-            "미국_국채_10년_diff": -0.028,
-            "미국_국채_10년_zone": "neutral",
-            "미국_국채_13주_level": 3.588,
-            "미국_국채_13주_diff": -0.012,
-            "미국_국채_13주_zone": "neutral",
-            "달러인덱스_dxy_level": 98.793,
-            "달러인덱스_dxy_diff": 0.313,
+            "구리_diff": -0.316,
+            "달러인덱스_dxy_diff": 0.39,
+            "달러인덱스_dxy_level": 99.27,
             "달러인덱스_dxy_zone": "neutral",
-            "유가_wti_diff": -0.1,
-            "유가_brent_diff": -0.46,
-            "구리_diff": -0.021
+            "미국_국채_10년_diff": 0.134,
+            "미국_국채_10년_level": 4.595,
+            "미국_국채_10년_zone": "high",
+            "미국_국채_13주_diff": 0.0,
+            "미국_국채_13주_level": 3.588,
+            "미국_국채_13주_zone": "neutral",
+            "유가_brent_diff": 3.54,
+            "유가_wti_diff": 4.25
           },
           "news_signal": {
-            "positive_keyword_count": 3,
-            "negative_keyword_count": 6
+            "negative_keyword_count": 6,
+            "positive_keyword_count": 2
           },
           "regulation_signal": {
             "regulation_risk_keyword_count": 3
@@ -1536,17 +1365,10 @@
           "compact_source": "agent_specific_peer_aware_compact",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
-        "watch_points": [
-          "{\"indicator\": \"원달러 환율\", \"current\": \"1495.1원 수준으로 상승세를 보임\", \"threshold\": \"1500원 돌파 및 지속적인 상승은 수요 둔화 우려 증폭\", \"semiconductor_relevance\": \"수출 기업의 원화 이익 증대 효과 상쇄 및 가격 경쟁력 약화 가능성\"}",
-          "{\"indicator\": \"미국 국채 10년물 금리\", \"current\": \"4.453% 수준으로 소폭 하락\", \"threshold\": \"다시 상승하여 4.5% 이상으로 올라갈 경우 성장주 밸류에이션에 부담\", \"semiconductor_relevance\": \"고금리 환경 장기화 시 반도체 딥테크 기업의 투자 매력도 감소\"}",
-          "{\"indicator\": \"뉴스 심리 지표\", \"current\": \"부정 키워드 수가 긍정 키워드 수를 상회\", \"threshold\": \"부정적 뉴스 지속 시 투자 심리 위축 심화\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 심리 악화 및 주가 하락 압력으로 작용 가능성\"}"
-        ],
         "output_files": {
-          "macro_signal_json": "data/반도체/ISC/macro/macro_signal_20260515.json",
-          "macro_signal_csv": "data/반도체/ISC/macro/macro_signal_20260515.csv",
-          "macro_report_md": "data/반도체/ISC/macro/macro_report_20260515.md",
-          "macro_json": "data/반도체/ISC/macro/isc_macro.json",
-          "macro_agent_packet_json": "data/반도체/ISC/macro/isc_macro_agent_packet.json"
+          "macro_report_md": "data/반도체/ISC/macro/macro_report_20260517.md",
+          "macro_signal_csv": "data/반도체/ISC/macro/macro_signal_20260517.csv",
+          "macro_signal_json": "data/반도체/ISC/macro/macro_signal_20260517.json"
         },
         "auditor_status": "PASS",
         "auditor_actual_match": 0.845,
@@ -1558,14 +1380,14 @@
         "auditor_issues": [
           "framework criterion not visible: supply_chain"
         ],
-        "auditor_recommendation": "보유",
-        "auditor_signal": 0.0,
+        "auditor_recommendation": "매도",
+        "auditor_signal": -0.45,
         "auditor_decision_basis": [
-          "macro_score -2.00/100",
-          "macro_signal=HOLD"
+          "macro_score 0.00/100",
+          "macro_signal=SELL"
         ],
         "auditor_signal_components": {
-          "macro_signal": 0.0
+          "macro_signal": -0.45
         }
       }
     ],
@@ -1594,7 +1416,7 @@
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\quanified_metrix.csv",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\quantified_metrics.csv",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\tech_excel_frame_items.csv",
-      "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\macro_signal_20260515.csv",
+      "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\macro_signal_20260517.csv",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\finance\\finance_standardize_manifest.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\finance\\ISC_finance.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\finance\\ISC_finance_agent_packet.json",
@@ -1604,15 +1426,15 @@
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_kipris_tech_ml_features.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_chair_summary.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_evidence_harvest.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_formula_rules.json",
-      "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_ip_evidence_composite.json",
-      "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_ip_legal_features.json",
+      "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_intake_value_evidence.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\issue\\isc_issue.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\issue\\isc_issue_agent_packet.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\isc_macro.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\isc_macro_agent_packet.json",
-      "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\macro_signal_20260515.json",
+      "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\macro_signal_20260517.json",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_kipris_bibliographic_normalized_summary.md",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_kipris_tech_ml_features.md",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_chair_summary.md",
@@ -1622,13 +1444,11 @@
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_formula_rules.md",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\tech\\isc_tech_full_appendix.md",
       "C:\\Agent_6.8\\data\\반도체\\ISC\\issue\\isc_issue_report.md",
-      "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\macro_report_20260515.md"
+      "C:\\Agent_6.8\\data\\반도체\\ISC\\macro\\macro_report_20260517.md"
     ],
     "web_items": [],
     "web_check_enabled": false,
     "has_source_context": true
   },
-  "repair_request_paths": {
-    "market": "C:\\Agent_6.8\\data\\반도체\\ISC\\auditor\\first_auditor\\agent_repair_inbox\\market_repair_request.json"
-  }
+  "repair_request_paths": {}
 }

@@ -1,4 +1,4 @@
-﻿# AlphaProve: 딥테크 상장기업 신용·가치평가 멀티에이전트 프레임워크
+# AlphaProve: 딥테크 상장기업 신용·가치평가 멀티에이전트 프레임워크
 
 개인투자자가 접근하기 어려운 딥테크 상장기업의 **재무 체력, 시장성, 기술/IP, 독립 가치평가, 이슈, 거시환경**을 6개 전문 에이전트가 분석하고, **First Auditor**와 **Chair Agent**가 검증·통합해 설명 가능한 투자 보고서와 대시보드용 산출물을 생성하는 프로젝트입니다.
 
@@ -514,7 +514,7 @@ requirements.txt
 권장 기업 목록 파일 형식은 다음과 같습니다.
 
 ```text
-data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv
+data\반도체\_sector_common\universe\selected_25_companies.csv
 ```
 
 CSV 컬럼은 최소한 아래 2개를 포함합니다.
@@ -533,7 +533,7 @@ ltc,엘티씨
 
 ---
 
-### 13-1. 25개/30개 기업 목록 불러오기
+### 13-1. 25개 기업 목록 불러오기
 
 PowerShell에서 실행합니다.
 
@@ -544,7 +544,7 @@ $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
 .\.venv\Scripts\Activate.ps1
 
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
 ```
 
 목록이 제대로 읽혔는지 확인합니다.
@@ -870,7 +870,7 @@ foreach ($c in $companies) {
 25개 기업 전체를 안정적으로 돌릴 때는 아래 순서를 권장합니다.
 
 ```text
-1. universe_30_semiconductor_20260514.csv 준비
+1. selected_25_companies.csv 준비
 2. data-intake 전체 또는 agent별 intake 실행
 3. finance / market / tech / valuation / issue / macro 실행
 4. auditor 실행
@@ -887,7 +887,7 @@ $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
 .\.venv\Scripts\Activate.ps1
 
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
 
 foreach ($c in $companies) {
   Write-Host "============================================================"
@@ -955,7 +955,7 @@ foreach ($c in $companies) {
 25개 기업 실행 후 누락된 Chair 보고서를 확인합니다.
 
 ```powershell
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
 
 foreach ($c in $companies) {
   $report = ".\data\반도체\$($c.company)\chair\$($c.company_dir)_chair_report.md"
@@ -1007,7 +1007,7 @@ core_negative_count
 PowerShell에서 JSON 존재 여부만 먼저 확인합니다.
 
 ```powershell
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
 
 foreach ($c in $companies) {
   $packet = ".\data\반도체\$($c.company)\auditor\first_auditor\compact_agent_packets\auditor_chair_packet.json"
@@ -1031,4 +1031,439 @@ foreach ($c in $companies) {
 `created_at`은 실제 파일 생성일이고, `evaluation_asof_date`는 판단 기준일입니다.  
 과거 데이터로 성과평가를 할 때는 `created_at`이 오늘이어도, 입력 데이터와 프롬프트가 `evaluation_asof_date` 기준으로 고정되어 있어야 합니다.
 
+# 18. AlphaProve Agent History DB-only 실행 패치
 
+## 핵심 변경
+
+이번 패치는 `agent_history.db`를 단순 파일 경로 목록이 아니라 **입력 JSON 본문과 결과 JSON/MD 본문을 모두 저장하는 저장소**로 사용하게 합니다.
+
+### 기존 정식 JSON 위치
+
+정식 agent JSON은 그대로 아래 위치가 기준입니다.
+
+```text
+data/반도체/<기업명>/<agent>/<json 파일>
+```
+
+예:
+
+```text
+data/반도체/네패스/market/nepes_market_agent_packet.json
+data/반도체/네패스/chair/nepes_chair_agent_packet.json
+```
+
+## 1. DB 초기화/문법 확인
+
+```powershell
+cd C:\Agent_6.8
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+
+python -m py_compile .\src\common\agent_history.py
+python -m py_compile .\src\chair_agent\graph.py
+python -m py_compile .\scripts\archive_agent_outputs_to_history_db.py
+python -m py_compile .\scripts\run_chair_history_db_only_all.py
+python -m py_compile .\scripts\export_agent_history_results_to_csv.py
+python -m py_compile .\scripts\quarantine_sector_common_generated_json.py
+```
+
+---
+
+## 2. 현재 agent JSON을 history DB에 저장
+
+단일 기업:
+
+```powershell
+python .\scripts\archive_agent_outputs_to_history_db.py `
+  --field "반도체" `
+  --company-dir nepes `
+  --company "네패스" `
+  --as-of-date "2025-05-01"
+```
+
+30개 기업 전체:
+
+```powershell
+python .\scripts\archive_agent_outputs_to_history_db.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+```
+
+이때 DB에는 `source_file`만 저장되는 것이 아니라 `payload_json`에 실제 JSON 본문이 저장됩니다.
+
+---
+
+## 3. DB snapshot을 입력으로 Chair 실행 + 결과도 DB에만 저장
+
+테스트 2개:
+
+```powershell
+python .\scripts\run_chair_history_db_only_all.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --limit 2 `
+  --fail-open
+```
+
+30개 전체:
+
+```powershell
+python .\scripts\run_chair_history_db_only_all.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --fail-open
+```
+
+이 스크립트는 내부적으로 아래 환경변수를 켭니다.
+
+```text
+ALPHAPROVE_USE_AGENT_HISTORY=1
+ALPHAPROVE_DB_ONLY_OUTPUT=1
+ALPHAPROVE_AS_OF_DATE=2025-05-01
+ALPHAPROVE_FIELD=반도체
+```
+
+따라서 Chair는 각 agent를 새로 돌리지 않고 `agent_history.db`의 입력 JSON을 읽습니다. Chair 최종 JSON/MD도 로컬 chair 폴더에 쓰지 않고 `agent_run_results` 테이블에 저장합니다.
+
+단, Auditor 내부 receipt 등 기존 코드의 일부 중간 파일은 별도 모듈에서 생성될 수 있습니다. 이번 패치의 핵심은 **Chair 산출물 JSON/MD를 DB 중심으로 전환**하는 것입니다.
+
+---
+
+## 4. CSV 저장 위치
+
+DB-only 실행 결과 CSV는 아래에만 저장됩니다.
+
+```text
+data/반도체/_sector_common/history_db_exports/
+```
+
+즉, 향후 1년치 일일 실행에서는 날짜별로 DB에 저장하고, 로컬에는 CSV만 남기는 구조로 운영할 수 있습니다.
+
+---
+
+## 5. DB에 저장된 Chair 결과만 다시 CSV로 export
+
+```powershell
+python .\scripts\export_agent_history_results_to_csv.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --run-id "위에서_출력된_run_id"
+```
+
+---
+
+## 6. 기존 파일 중 없애도 되는 것
+
+삭제해도 되는 후보는 **정식 agent JSON이 아닌 배치 복사본/로그/백업 폴더**입니다.
+
+삭제/격리 가능:
+
+```text
+data/반도체/_sector_common/chair_rerun_outputs
+data/반도체/_sector_common/chair_rerun_backups
+data/반도체/_sector_common/chair_rerun_logs
+data/반도체/_sector_common/chair_rerun_results
+data/반도체/_sector_common/chair_replay_logs
+data/반도체/_sector_common/chair_replay_results
+```
+
+삭제하면 안 되는 기준 파일:
+
+```text
+data/agent_history.db
+data/반도체/<기업명>/<agent>/*.json
+data/반도체/_sector_common/universe/*.csv
+src/common/agent_history.py
+src/chair_agent/graph.py
+scripts/archive_agent_outputs_to_history_db.py
+scripts/run_chair_history_db_only_all.py
+```
+
+정리 원칙:
+
+```text
+정식 원본: data/반도체/<기업명>/<agent>/
+일괄 실행 복사본: data/반도체/_sector_common/chair_rerun_outputs 등
+DB 저장본: data/agent_history.db
+최종 비교/성과용 표: data/반도체/_sector_common/history_db_exports/*.csv
+```
+
+# 19. AlphaProve History DB-only v2: auditor_chair_packet 저장 포함
+
+## 목적
+
+이 패치는 1년치 과거 일자별 실행을 대비해 아래 3가지를 DB 중심으로 관리합니다.
+
+1. 각 일자별 입력 agent JSON snapshot 저장
+2. 각 일자별 First Auditor → Chair 전달 패킷(`auditor_chair_packet.json`) DB 저장
+3. Chair 최종 JSON/MD도 DB 저장 후, 로컬에는 CSV export만 생성
+
+로컬에 계속 쌓이는 JSON/MD 파일을 줄이고, 성능검증용 CSV는 `data/반도체/_sector_common/history_db_exports/` 아래만 생성하는 구조입니다.
+
+---
+
+## 핵심 테이블
+
+### 1) agent_snapshots
+
+입력 agent 결과를 저장합니다.
+
+- finance
+- market
+- tech
+- valuation
+- issue
+- macro
+
+각 row는 `as_of_date + field + company_dir + agent` 기준으로 1개입니다.
+
+### 2) agent_run_results
+
+실행 결과 산출물을 저장합니다.
+
+이번 v2에서 저장되는 output_kind는 아래와 같습니다.
+
+- `auditor_chair_packet_json` : First Auditor가 Chair에 넘기는 compact packet
+- `chair_json` : Chair 최종 JSON
+- `chair_agent_packet_json` : 기존 chair agent packet 역할
+- `chair_report_md` : Chair 최종 보고서 Markdown 본문
+
+---
+
+## 적용 후 문법 확인
+
+```powershell
+cd C:\Agent_6.8
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+
+python -m py_compile .\src\common\agent_history.py
+python -m py_compile .\src\chair_agent\graph.py
+python -m py_compile .\scripts\archive_agent_outputs_to_history_db.py
+python -m py_compile .\scripts\archive_auditor_chair_packets_to_history_db.py
+python -m py_compile .\scripts\run_chair_history_db_only_all.py
+python -m py_compile .\scripts\run_chair_history_db_only_date_range_all.py
+python -m py_compile .\scripts\export_agent_history_results_to_csv.py
+python -m py_compile .\scripts\export_auditor_chair_packets_to_csv.py
+```
+
+---
+
+## 1단계: 특정 일자 agent snapshot DB 저장
+
+현재 로컬 agent JSON을 2025-05-01 기준 snapshot으로 DB에 저장합니다.
+
+```powershell
+python .\scripts\archive_agent_outputs_to_history_db.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+```
+
+이 단계는 입력 agent JSON을 DB에 저장합니다.
+
+---
+
+## 2단계: DB snapshot으로 Chair 실행 + auditor_chair_packet DB 저장
+
+2개 기업 테스트:
+
+```powershell
+python .\scripts\run_chair_history_db_only_all.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --limit 2 `
+  --fail-open
+```
+
+30개 전체:
+
+```powershell
+python .\scripts\run_chair_history_db_only_all.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --fail-open
+```
+
+이 실행에서는 환경변수로 아래가 자동 설정됩니다.
+
+```text
+ALPHAPROVE_USE_AGENT_HISTORY=1
+ALPHAPROVE_DB_ONLY_OUTPUT=1
+ALPHAPROVE_SAVE_AUDITOR_CHAIR_PACKET_TO_DB=1
+```
+
+따라서 `auditor_chair_packet.json` 파일을 로컬에 복사 저장하지 않고, DB `agent_run_results`에 `agent='auditor'`, `output_kind='auditor_chair_packet_json'`으로 저장합니다.
+
+---
+
+## 3단계: auditor_chair_packet만 CSV로 확인
+
+```powershell
+python .\scripts\export_auditor_chair_packets_to_csv.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --run-id "실행시_출력된_run_id"
+```
+
+저장 위치:
+
+```text
+data\반도체\_sector_common\history_db_exports\auditor_chair_packets_*.csv
+```
+
+---
+
+## 4단계: 기존 로컬 auditor_chair_packet.json도 DB에 넣고 싶을 때
+
+이미 로컬에 생성된 파일이 있다면 아래로 DB에 archive할 수 있습니다.
+
+```powershell
+python .\scripts\archive_auditor_chair_packets_to_history_db.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+```
+
+단일 기업만 저장:
+
+```powershell
+python .\scripts\archive_auditor_chair_packets_to_history_db.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --company-dir nepes `
+  --company "네패스"
+```
+
+---
+
+## 5단계: 1년치 일자 범위 실행
+
+1년 전체를 바로 돌리기 전에 5영업일 정도로 먼저 테스트하세요.
+
+```powershell
+python .\scripts\run_chair_history_db_only_date_range_all.py `
+  --field "반도체" `
+  --start-date "2025-05-01" `
+  --end-date "2025-05-09" `
+  --business-days-only `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --limit 2 `
+  --fail-open
+```
+
+1년치 전체 예시:
+
+```powershell
+python .\scripts\run_chair_history_db_only_date_range_all.py `
+  --field "반도체" `
+  --start-date "2025-05-01" `
+  --end-date "2026-04-30" `
+  --business-days-only `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --fail-open
+```
+
+주의: 이 명령은 각 날짜에 대해 `agent_snapshots`가 이미 있어야 합니다. 즉, 날짜별 finance/market/tech/valuation/issue/macro snapshot이 먼저 DB에 들어가 있어야 합니다.
+
+---
+
+## 이제 파일 구분
+
+정식 입력 JSON:
+
+```text
+data\반도체\<기업명>\<agent명>\*.json
+```
+
+DB-only historical output:
+
+```text
+data\agent_history.db
+```
+
+CSV export만 유지:
+
+```text
+data\반도체\_sector_common\history_db_exports\*.csv
+```
+
+격리 또는 삭제 가능 후보:
+
+```text
+data\반도체\_sector_common\chair_rerun_outputs
+data\반도체\_sector_common\chair_rerun_backups
+data\반도체\_sector_common\chair_rerun_logs
+data\반도체\_sector_common\chair_rerun_results
+data\반도체\_sector_common\chair_replay_logs
+data\반도체\_sector_common\chair_replay_results
+```
+
+삭제하면 안 되는 것:
+
+```text
+data\agent_history.db
+data\반도체\<기업명>\<agent명>\*.json
+data\반도체\_sector_common\universe\*.csv
+```
+
+# run_id 확인 (터미널 입력)
+
+cd C:\Agent_6.8
+
+@'
+import sqlite3
+from pathlib import Path
+
+db_path = Path("data/agent_history.db")
+
+conn = sqlite3.connect(db_path)
+conn.row_factory = sqlite3.Row
+
+rows = conn.execute("""
+SELECT
+    run_id,
+    field,
+    as_of_date,
+    COUNT(*) AS saved_rows,
+    MIN(created_at) AS first_saved_at,
+    MAX(created_at) AS last_saved_at
+FROM agent_run_results
+WHERE field = ?
+  AND as_of_date = ?
+GROUP BY run_id, field, as_of_date
+ORDER BY MAX(created_at) DESC
+""", ("반도체", "2025-05-01")).fetchall()
+
+print("=" * 80)
+print("[최근 DB 저장 run_id 목록]")
+print("=" * 80)
+
+if not rows:
+    print("저장된 run_id가 없습니다.")
+else:
+    for r in rows:
+        print(
+            f"run_id={r['run_id']} | "
+            f"field={r['field']} | "
+            f"as_of_date={r['as_of_date']} | "
+            f"rows={r['saved_rows']} | "
+            f"last_saved_at={r['last_saved_at']}"
+        )
+
+conn.close()
+'@ | Set-Content .\scripts\list_history_run_ids.py -Encoding UTF8
+
+python .\scripts\list_history_run_ids.py
+
+ex. python .\scripts\export_auditor_chair_packets_to_csv.py `
+  --field "반도체" `
+  --as-of-date "2025-05-01" `
+  --run-id "chair_db_only_2025-05-01_20260518_085442"
