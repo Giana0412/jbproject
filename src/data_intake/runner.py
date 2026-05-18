@@ -7,7 +7,7 @@ import traceback
 from datetime import datetime
 from typing import Any, Sequence
 
-from common.data_paths import company_agent_dir
+from common.data_paths import company_agent_dir, normalize_field_name
 from data_intake.tech_intake.runner import run_tech_intake
 
 # -----------------------------------------------------------------------------
@@ -291,6 +291,7 @@ def run_data_intake(
     finance_mode: str = "all",
     finance_years: list[int] | None = None,
 ) -> dict[str, Any]:
+    field = normalize_field_name(field)
     selected = agents or DEFAULT_AGENTS[:]
     selected = [str(a).strip().lower() for a in selected if str(a).strip()]
 

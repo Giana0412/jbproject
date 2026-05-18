@@ -183,10 +183,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 원익머트리얼즈 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-17T20:11:17
+- 생성 시각: 2026-05-18T19:16:25
 - 종합 점수: 75.25/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 98개
+- 원천 문서 수: 99개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -251,8 +251,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - **IR_HOMEPAGE**
   - detected: http://www.w3.org/2001/XMLSchema-instance
   - detected: http://www.nepes.co.kr
-  - detected: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR
-  - detected: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C
+  - detected: https://dart.fss.or.kr/
+  - detected: https://opendart.fss.or.kr/
   - detected: https://www.kipris.or.kr/khome/main.jsp
   - detected: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%EC%9B%90%EC%9D%B5%EB%A8%B8%ED%8A%B8%EB%A6%AC%EC%96%BC%EC%A6%88+IR

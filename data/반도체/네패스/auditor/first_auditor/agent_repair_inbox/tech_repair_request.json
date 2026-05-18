@@ -1,21 +1,24 @@
 {
   "repair_schema_version": "first_auditor_3stage_v1",
-  "created_at": "2026-05-17T06:47:27.676742+00:00",
+  "created_at": "2026-05-18T04:00:24.239917+00:00",
   "company_dir": "nepes",
   "company": "네패스",
   "target_agent": "tech",
   "pass_condition": "actual_match >= 75%",
-  "current_actual_match": 0.58,
+  "current_actual_match": 0.376,
   "stage_scores": {
-    "stage1_basic_consistency": 0.5385,
-    "stage2_framework": 1.0,
-    "stage3_decision_readiness": 1.0
+    "stage1_basic_consistency": 0.55,
+    "stage2_framework": 0.0,
+    "stage3_decision_readiness": 0.6
   },
   "issues": [
-    "template/request/missing-context phrase detected",
-    "legacy confidence out of expected range at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.patent_count: 420",
-    "same-metric scale inconsistency suspected for registered_patents: ratio≈15.5 (kipris_tech_ml_features.core_counts.registered_patents_estimated=310.0; tech_chair_summary.ip_legal_features.registered_patents_estimated=310.0; tech_chair_summary.ip_quant_signals.registered_patents=4809.0; tech_chair_summary.kipris_tech_ml_features.core_counts.registered_patents_estimated=310.0; tech_chair_summary.selected_ml.ip_legal_stability.registered_patents_estimated=310.0)",
-    "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.final_tech_score_policy.grade_thresholds.COMMERCIALIZATION_WATCH=52.0; tech_chair_summary.final_tech_score_policy.grade_thresholds.EVIDENCE_WEAK_OR_EARLY=0.0; tech_chair_summary.final_tech_score_policy.grade_thresholds.INVESTOR_TECH_CONVICTION=82.0; tech_chair_summary.final_tech_score_policy.grade_thresholds.TECH_TO_VALUE_READY=68.0; tech_chair_summary.final_tech_score_policy.score_caps.high_dilution_without_growth_use=70.0)"
+    "possible unit/scale mismatch: 2580",
+    "framework criterion not visible: technology",
+    "framework criterion not visible: commercialization",
+    "framework criterion not visible: ip_quality",
+    "framework criterion not visible: rnd",
+    "framework criterion not visible: bridge",
+    "quantitative decision basis is weak"
   ],
   "required_fix": [
     "원천 파일/해당 기업과 연결되지 않는 문장을 제거하세요.",
@@ -25,5 +28,5 @@
     "Tech는 특허 수 자체보다 등록/존속/청구항/인용/패밀리와 사업화 연결성을 분리하세요.",
     "Finance/Valuation은 CB/BW·유상증자·희석·오버행 가능성이 있으면 별도 위험으로 표시하세요."
   ],
-  "current_packet_preview": "{\"agent\": \"tech\", \"bridge_adjustment_points\": 2.0, \"bridge_signal\": \"IP_QUALITY_POSITIVE\", \"categories\": [{\"axis\": \"기술성\", \"category\": \"대표 기술\", \"evidence_count\": 9, \"items\": [{\"axis\": \"기술성\", \"category\": \"대표 기술\", \"evidence\": [{\"hits\": [\"기술\", \"공정\", \"WLP\", \"FOWLP\", \"PLP\", \"Bumping\", \"소재\", \"성능\", \"고순도\"], \"snippet\": \"즉, 반도체사업은 당사가 사업화에 성공한 플립칩 Bumping 기술을 확보하여 스마트폰, 서버, 고성능컴퓨터, 웨어러블 디바이스, 자동차 등 다양한 스마트 어프리케이션등의 Chip-set을 위한 WLP(Wafer Level Package), FOWLP/PLP로 국내외에서 확고한 입지를 구축하고 있으며, 전자재료 사업은 고순도재료생산 기술을 바탕으로 반도체, LCD등 미세회로 Pattern을 구성하기 위하여 사용되는 공정재료인 현상액(Developer), Etchant, PR(Photo regist), 세정제(Cleaner)등의 소재사업에 집중하고 있습니다.\", \"source_path\": \"data\\\\반도체\\\\네패스\\\\tech\\\\source\\\\dart_latest_business_report.txt\", \"source_plan_matched\": true, \"source_title\": \"dart_latest_business_report.txt\", \"source_type\": \"dart_filing\", \"source_url\": \"\"}, {\"hits\": [\"기술\", \"공정\", \"패키징\", \"후공정\", \"첨단 패키징\"], \"snippet\": \"한편, 네패스는 1990년 설립 이후 반도체 후공정 첨단 패키징과 전자재료 분야에서 전문성을 강화해 왔으며, 2022년에는 이병구 회장이 금탑산업훈장을 수훈한 데 이어 이번 대통령 표창으로 우수한 경영성과와 기술력을 다시 한 번 인정받았다.\", \"source_path\": \"\", \"source_plan_matched\": true, \"source_title\": \"네패스 김태훈 사장, ‘제11회 중견기업인의 날’ 대통령 표창 수상 - 뉴스&이벤트 - IR - NEPES | Global top-tier partner\", \"source_type\": \"ir\", \"source_url\": \"https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1124\"}, {\"hits\": [\"기술\", \"공정\", \"패키징\", \"소재\", \"첨단 패키징\"], \"snippet\": \"이번 협약은 GIST가 보유한 첨단 소재·공정·소자·회로 기반의 인공지능(AI) 반도체 연구 역량과 네패스의 반도체 첨단 패키징 기술 및 산업 노하우를 결합해 향후 온디바이스 AI 반도체 시대에 필수적인 이종접합 첨단 패키징 생태계를 구축하고 지역 반도체 산업 경쟁력을 강화하기 위해 마련했다.\", \"source_path\": \"\", \"source_plan_matched\": true, \"source_title\": \"네패스 - GIST, AI 반도체 첨단 패키징을 위한 업무협약(MOU) 체결 - 뉴스&이벤트 - IR - NEPES | Global top-tier partner\", \"source_type\": \"ir\", \"source_url\": \"https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1125\"}], \"item_name\": \"핵심 기술 키워드\", \"major_source_plan\": \"사업 보고서, 기업 홈페이지, 특허 사이트\", \"middle_source_plan\": \"사업보고서: 사업의 내용 → 주요 제품 및 서비스 / 연구개발활동 / 생산공정·기술설명 / 원재료 및 전구체 설명 / 신규사업 내용 기업 홈페이지: 기술소개 / 제품기술 페이지 / 소재·공정 설명 페이지 / Application(적용 분야) 페이지 / R&D센터 소개 특허 사이트: 대표 등록특허 초록 / 청구항 / IPC·CPC 분류 / 특허 패밀리 / 피인용 특허\", \"quant_metrics\": [{\"detail\": {\"WLP\": 34, \"fan-out packaging\": 4, \"wafer level packaging\": 3, \"반도체 패키징\": 7, \"첨단 패키징\": 10, \"후공정\": 1}, \"formula\": \"DART/IR/공식/특허/로컬 기술 원천에서 핵심 기술 키워드 출현 횟수 합산\", \"metric_name\": \"기술 키워드 등장 빈도\", \"unit\": \"회\", \"value\": 59}, {\"detail\": [\"WLP\", \"첨단 패키징\", \"반도체 패키징\", \"fan-out packaging\", \"wafer level packaging\", \"후공정\"], \"formula\": \"등장 빈도 1회 이상인 핵심 기술 후보 고유 개수\", \"metric_name\": \"확인 핵심 기술 수\", \"unit\": \"개\", \"value\": 6}, {\"detail\": [\"기술 키워드 등장 빈도\", \"적용 제품/공정 수\", \"수치화 가능한 성능(순도 %, 온도 °C, 수율 %, 처리속도, 수명 등)\"], \"formula\": \"tech_template.xlsx 수식/정량화 시트와 원문 수치 문맥의 매칭 개수\", \"metric_name\": \"수식 시트 매칭 지표 수\", \"unit\": \"개\", \"value\": 3}], \"quantifiable_plan\": \"기술 키워드 등장 빈도, 적용 제품/공정 수, 수치화 가능한 성능(순도 %, 온도 °C, 수율 %, 처리속도, 수명 등 : 따로 추출?)\"}, {\"axis\": \"기술성\", \"category\": \"대표 기술\", \"evidence\": [{\"hits\": [\"공정\", \"기술\", \"WLP\", \"FOWLP\", \"PLP\", \"Bumping\", \"소재\", \"성능\", \"고순도\"], \"snippet\": \"즉, 반도체사업은 당사가 사업화에 성공한 플립칩 Bumping 기술을 확보하여 스마트폰, 서버, 고성능컴퓨터, 웨어러블 디바이스, 자동차 등 다양한 스마트 어프리케이션등의 Chip-set을 위한 WLP(Wafer Level Package), FOWLP/PLP로 국내외에서 확고한 입지를 구축하고 있으며, 전자재료 사업은 고순도재료생산 기술을 바탕으로 반도체, LCD등 미세회로 Pattern을 구성하기 위하여 사용되는 공정재료인 현상액(Developer), Etchant, PR(Photo regist), 세정제(Cleaner)등의 소재사업에 집중하고 있습니다.\", \"source_path\": \"data\\\\반도체\\\\네패스\\\\tech\\\\source\\\\dart_latest_business_report.txt\", \"source_plan_matched\": true, \"source_title\": \"dart_latest_business_report.txt\", \"source_type\": \"dart_filing\", \"source_url\": \"\"}, {\"hits\": [\"공정\", \"패키징\", \"기술\", \"후공정\", \"첨단 패키징\"], \"snippet\": \"한편, 네패스는 1990년 설립 이후 반도체 후공정 첨단 패키징과 전자재료 분야에서 전문성을 강화해 왔으며, 2022년에는 이병구 회장이 금탑산업훈장을 수훈한 데 이어 이번 대통령 표창으로 우수한 경영성과와 기술력을 다시 한 번 인정받았다.\", \"source_path\": \"\", \"source_plan_matched\": true, \"source_title\": \"네패스 김태훈 사장, ‘제11회 중견기업인의 날’ 대통령 표창 수상 - 뉴스&이벤트 - IR - NEPES | Global top-tier partner\", \"source_type\": \"ir\", \"source_url\": \"https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1124\"}, {\"hits\": [\"공정\", \"패키징\", \"기술\", \"소재\", \"첨단 패키징\"], \"snippet\": \"이번 협약은 GIST가 보유한 첨단 소재·공정·소자·회로 기반의 인공지능(AI) 반도체 연구 역량과 네패스의 반도체 첨단 패키징 기술 및 산업 노하우를 결합해 향후 온디바이스 AI 반도체 시대에 필수적인 이종접합 첨단 패키징 생태계를 구축하고 지역 반도체 산업 경쟁력을 강화하기 위해 마련했다.\", \"source_path\": \"\", \"source_plan_matched\": true, \"source_title\": \"네패스 - GIST, AI 반도체 첨단 패키징을 위한 업무협약(MOU) 체결 - 뉴스&이벤트 - IR - NEPES | Global top-tier partner\", \"source_type\": \"ir\", \"source_url\": \"https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1125\"}], \"item_name\": \"적용 방식\", \"major_source_plan\": \"사업 보고서, 기업 홈페이지, 특허 사이트\", \"middle_source_plan\": \"사업보고서: 사업의 내용 → 주요 제품 및 서비스 / 연구개발활동 / 생산공정·기술설명 / 원재료 및 전구체 설명 / 신규사업 내용 기업 홈페이지: 기술소개 / 제품기술 페이지 / 소재·공정 설명 페이지 / Application(적용 분야) 페이지 / R&D센터 소개 특허 사이트: 대표 등록특허 초록 / 청구항 / IPC·CPC 분류 / 특허 패밀리 / 피인용 특허\", \"quant_metrics\": [{\"detail\": [\"Bumping\", \"WLP\", \"FOWLP\", \"PLP\", \"전자재료\", \"패키징\"], \"formula\": \"근거 문장 내 적용 제품·공정·Application 고유 키워드 수\", \"metric_name\": \"적용 제품/공정 수\", \"unit\": \"개\", \"value\": 6}, {\"detail\": [{\"context\": \"t), 세정제(Cleaner)등의 소재사업에 집중하고 있습니다. 한편, 네패스는 1990년 설립 이후 반도체 후공정 첨단 패키"
+  "current_packet_preview": "{\"agent\": \"tech\", \"company_name\": \"네패스\", \"summary\": \"tech 실행 실패: [SSL: ENCRYPTED_LENGTH_TOO_LONG] encrypted length too long (_ssl.c:2580)\", \"key_risks\": [\"tech 산출물 확인 제한\"], \"status\": \"FAILED\", \"agent_name\": \"tech\"}"
 }

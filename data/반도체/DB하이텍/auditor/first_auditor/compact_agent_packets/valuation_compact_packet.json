@@ -2,7 +2,7 @@
   "agent": "valuation",
   "company_name": "DB하이텍",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 52,949원이고 현재가 179,100원 대비 괴리율은 -70.44%입니다. peer 대비 P/S는 1.45배로 비교기업 중앙값 4.12배 대비 -64.82% 수준입니다. 208개 반도체 reference universe에서는 IDM/제조/메모리 기준 valuation proxy 66.53/100, label=ATTRACTIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 52,949원이고 현재가 179,100원 대비 괴리율은 -70.44%입니다. peer 대비 P/S는 1.45배로 비교기업 중앙값 4.12배 대비 -64.82% 수준입니다. 208개 반도체 reference universe에서는 IDM/제조/메모리 기준 valuation proxy 66.53/100, label=ATTRACTIVE입니다.",
   "key_thesis": [
     "DCF: 내재주가 52,949원, 현재가 179,100원, 괴리율 -70.44%.",
     "Peer P/S: 대상 1.45배 vs 비교기업 중앙값 4.12배, gap -64.82%.",
@@ -16,7 +16,7 @@
     "변동성: 연환산 변동성 52.49% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "매도",
+    "original_agent_view_reference": "보유",
     "implied_price_krw": 52949.23334374221,
     "current_price_krw": 179100.0,
     "upside_downside_pct": -0.7043593894821764,
@@ -58,35 +58,27 @@
   "output_files": {},
   "validation": {},
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9428,
+  "auditor_actual_match": 0.9414,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.89,
+    "stage1_basic_consistency": 0.945,
     "stage2_framework": 1.0,
-    "stage3_decision_readiness": 1.0
+    "stage3_decision_readiness": 0.8
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for fcf: ratio≈27859453104029.3 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.044650606053780136; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=22.396112581216347; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.044650606053780136; metrics.advanced_valuation.market_snapshot.p_fcf_auto=22.396112581216347; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.04234401283224463)",
-    "same-metric scale inconsistency suspected for wacc: ratio≈223195274562857.1 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1341503261941276; metrics.dcf.wacc=0.1341503261941276; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=2243995457046.0)"
+    "same-metric scale inconsistency suspected for fcf: ratio≈33671744313.0 (metrics.financial_fcf=217970669636.0; metrics.p_fcf_asof=6.4734)"
   ],
   "auditor_recommendation": "보유",
-  "auditor_signal": -0.1569,
+  "auditor_signal": 0.0,
   "auditor_decision_basis": [
-    "DCF 괴리율 -70.44%",
-    "Valuation scorecard 53.57/100",
-    "P/S 1.45배",
-    "peer median P/S 4.12배",
-    "peer P/S gap -64.82%",
-    "reference universe score 66.53/100",
-    "WACC 13.42%",
-    "validation_status=PASS",
-    "기존 Valuation Agent 내부 판단 참고=매도"
+    "P/S 1.22배",
+    "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": -1.0,
-    "scorecard": -0.18371428571428572,
-    "peer_psr": 1.0,
-    "reference_universe": 0.3295238095238095,
-    "original_agent_view_reference": -0.45,
+    "dcf_upside": 0.0,
+    "scorecard": 0.0,
+    "peer_psr": 0.0,
+    "reference_universe": 0.0,
+    "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0
   }

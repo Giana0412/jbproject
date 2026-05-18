@@ -141,6 +141,10 @@ def export_final_excel(reports: dict) -> str:
 
 
 def _upload_to_github(file_path: str) -> bool:
+    if not (REPO_ROOT / ".git").exists():
+        print("  [GitHub] git repository 아님 → 업로드 건너뜀")
+        return True
+
     msg = f"Auto update: {Path(file_path).name} ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
     cmds = [
         ["git", "-C", str(REPO_ROOT), "add", file_path],

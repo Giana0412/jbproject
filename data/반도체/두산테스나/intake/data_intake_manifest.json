@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-17T20:29:33",
+  "created_at": "2026-05-18T19:36:33",
   "company_dir": "doosan_tesna",
   "company": "두산테스나",
   "field": "諛섎룄泥?",
@@ -19,8 +19,8 @@
     {
       "agent": "macro",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T20:29:13",
-      "ended_at": "2026-05-17T20:29:13",
+      "started_at": "2026-05-18T19:36:15",
+      "ended_at": "2026-05-18T19:36:15",
       "company_dir": "doosan_tesna",
       "company": "두산테스나",
       "field": "諛섎룄泥?",
@@ -29,24 +29,24 @@
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T20:29:13",
-      "ended_at": "2026-05-17T20:29:13",
+      "started_at": "2026-05-18T19:36:15",
+      "ended_at": "2026-05-18T19:36:15",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T20:29:13",
-      "ended_at": "2026-05-17T20:29:13",
+      "started_at": "2026-05-18T19:36:15",
+      "ended_at": "2026-05-18T19:36:15",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T20:29:13",
-      "ended_at": "2026-05-17T20:29:14",
+      "started_at": "2026-05-18T19:36:15",
+      "ended_at": "2026-05-18T19:36:16",
       "company_dir": "doosan_tesna",
       "company": "두산테스나",
       "field": "諛섎룄泥?",
@@ -57,7 +57,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-17T20:29:33",
+      "created_at": "2026-05-18T19:36:33",
       "field": "諛섎룄泥?",
       "company_dir": "doosan_tesna",
       "company": "두산테스나",
@@ -94,85 +94,85 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:29:14",
-          "ended_at": "2026-05-17T20:29:16",
+          "started_at": "2026-05-18T19:36:16",
+          "ended_at": "2026-05-18T19:36:18",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 諛섎룄泥? --company-dir doosan_tesna"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:29:16",
-          "ended_at": "2026-05-17T20:29:18",
+          "started_at": "2026-05-18T19:36:18",
+          "ended_at": "2026-05-18T19:36:19",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 諛섎룄泥? --company-name 두산테스나 --company-slug doosan_tesna"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:29:18",
-          "ended_at": "2026-05-17T20:29:19",
+          "started_at": "2026-05-18T19:36:19",
+          "ended_at": "2026-05-18T19:36:20",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 諛섎룄泥? --company-name 두산테스나 --company-slug doosan_tesna"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:29:19",
-          "ended_at": "2026-05-17T20:29:20",
+          "started_at": "2026-05-18T19:36:20",
+          "ended_at": "2026-05-18T19:36:21",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 諛섎룄泥? --company-name 두산테스나 --company-slug doosan_tesna"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:29:20",
-          "ended_at": "2026-05-17T20:29:21",
+          "started_at": "2026-05-18T19:36:21",
+          "ended_at": "2026-05-18T19:36:21",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 諛섎룄泥? --company-name 두산테스나 --company-slug doosan_tesna"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:29:21",
-          "ended_at": "2026-05-17T20:29:21",
+          "started_at": "2026-05-18T19:36:21",
+          "ended_at": "2026-05-18T19:36:21",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 諛섎룄泥? --company-name 두산테스나 --company-slug doosan_tesna"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:29:21",
-          "ended_at": "2026-05-17T20:29:25",
+          "started_at": "2026-05-18T19:36:21",
+          "ended_at": "2026-05-18T19:36:25",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir doosan_tesna --company 두산테스나"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:29:25",
-          "ended_at": "2026-05-17T20:29:29",
+          "started_at": "2026-05-18T19:36:25",
+          "ended_at": "2026-05-18T19:36:29",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir doosan_tesna"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:29:29",
-          "ended_at": "2026-05-17T20:29:32",
+          "started_at": "2026-05-18T19:36:29",
+          "ended_at": "2026-05-18T19:36:33",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir doosan_tesna --company 두산테스나"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:29:32",
-          "ended_at": "2026-05-17T20:29:33",
+          "started_at": "2026-05-18T19:36:33",
+          "ended_at": "2026-05-18T19:36:33",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\두산테스나\\tech --slug doosan_tesna --company-name 두산테스나"
         }
       ],
       "artifacts": {
-        "file_count": 64,
+        "file_count": 65,
         "required_missing": [],
         "optional_exists": {
           "source_csv": true,
@@ -198,6 +198,7 @@
           "doosan_tesna_kipris_tech_ml_features.md",
           "doosan_tesna_tech.json",
           "doosan_tesna_tech_agent_packet.json",
+          "doosan_tesna_tech_chair_summary.json",
           "doosan_tesna_tech_chair_summary.md",
           "doosan_tesna_tech_deep_dive.md",
           "doosan_tesna_tech_evidence_harvest.json",

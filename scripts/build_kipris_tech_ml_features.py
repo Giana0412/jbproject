@@ -4,11 +4,19 @@ import argparse
 import json
 import math
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from common.data_paths import normalize_field_name
 
 
 DEFAULT_FIELD = "반도체"
@@ -529,8 +537,9 @@ def main() -> int:
     parser.add_argument("--company-name", default=DEFAULT_COMPANY_NAME)
     parser.add_argument("--company-slug", default=DEFAULT_COMPANY_SLUG)
     args = parser.parse_args()
+    field = normalize_field_name(args.field)
 
-    tech_dir = Path("data") / args.field / args.company_name / "tech"
+    tech_dir = Path("data") / field / args.company_name / "tech"
     source_csv = find_normalized_csv(tech_dir, args.company_slug)
 
     df = pd.read_csv(source_csv, encoding="utf-8-sig")
@@ -546,7 +555,7 @@ def main() -> int:
         df=enriched,
         source_csv=source_csv,
         enriched_csv=enriched_csv,
-        field=args.field,
+        field=field,
         company_name=args.company_name,
         company_slug=args.company_slug,
     )

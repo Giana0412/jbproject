@@ -1,10 +1,10 @@
 # 코아시아 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-17T19:30:59
+- 생성 시각: 2026-05-18T18:34:51
 - 종합 점수: 75.25/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 98개
+- 원천 문서 수: 99개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -32,18 +32,18 @@
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/코아시아/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: 코아시아는 2023년 이후 매출이 감소세를 보였으나 2025년에는 소폭 반등하며 역성장에서 벗어나는 흐름을 나타냈다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2025년 매출성장률이 4.84%로 전환되며 2년 연속의 역성장에서 벗어나는 모습을 보였다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 매출성장률: 코아시아 2025 기준 매출성장률 값은 4.84%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] report_core_points: 매출성장률: 코아시아 2025 기준 매출성장률 값은 4.84%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다. (source=data/반도체/코아시아/finance/코아시아_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] metric: sales_growth_% (source=data/반도체/코아시아/finance/코아시아_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] label: 매출성장률 (source=data/반도체/코아시아/finance/코아시아_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] snippet: 코아시아 2025 기준 매출성장률 값은 4.84%입니다. (source=data/반도체/코아시아/finance/코아시아_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] 그러나 영업이익률과 순이익률은 여전히 큰 폭의 마이너스를 기록하며 수익성 개선이 시급한 상황이다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2025년 영업이익률이 -0.60%로 개선되며 적자 폭이 축소되는 추세를 나타냈다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2023년부터 2025년까지 영업이익률이 지속적으로 -6.75%에서 -0.60% 사이의 큰 폭 마이너스를 기록하며 수익성 확보에 어려움을 겪고 있다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2023년 -28.68%에서 2025년 -15.77%로 ROE가 개선되었으나 여전히 음수 값을 유지하며 자본 대비 수익성이 부진하다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2024년 OCF가 -722.97억 원으로 큰 폭의 마이너스를 기록했으며, 2025년에도 129.62억 원으로 소폭 개선되었으나 CAPEX 지출로 인해 FCF는 -64.63억 원으로 마이너스를 유지하고 있어 현금 창출 능력에 대한 면밀한 검토가 필요하다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=FCF, CAPEX, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 영업이익률: 코아시아 2025 기준 영업이익률 값은 -0.60%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: ROE: 코아시아 2025 기준 ROE 값은 -15.77%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: FCF: 코아시아 2025 기준 FCF 값은 -6,462,985,878원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 영업이익률 -0.60%로 수익성 부담을 확인해야 합니다. (source=data/반도체/코아시아/finance/코아시아_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] report_core_points: 영업이익률: 코아시아 2025 기준 영업이익률 값은 -0.60%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/코아시아/finance/코아시아_finance_agent_packet.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/코아시아/tech/coasia_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -75,8 +75,8 @@
 - **IR_HOMEPAGE**
   - detected: http://www.w3.org/2001/XMLSchema-instance
   - detected: http://www.nepes.co.kr
-  - detected: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR
-  - detected: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C
+  - detected: https://dart.fss.or.kr/
+  - detected: https://opendart.fss.or.kr/
   - detected: https://www.kipris.or.kr/khome/main.jsp
   - detected: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%EC%BD%94%EC%95%84%EC%8B%9C%EC%95%84+IR

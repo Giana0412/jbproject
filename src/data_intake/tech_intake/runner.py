@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Sequence
 
-from common.data_paths import company_agent_dir, templates_dir
+from common.data_paths import company_agent_dir, normalize_field_name, templates_dir
 from data_intake.tech_intake.template_bridge import prepare_template_references
 
 
@@ -329,6 +329,7 @@ def run_tech_intake(
     kipris_plus_components: str | Sequence[str] | None = None,
     continue_on_error: bool = True,
 ) -> dict[str, Any]:
+    field = normalize_field_name(field)
     slug = company_dir
     display = company or DEFAULT_COMPANIES.get(slug, slug)
     max_patents = _env_int("TECH_INTAKE_MAX_PATENTS", 0) if max_patents is None else int(max_patents)

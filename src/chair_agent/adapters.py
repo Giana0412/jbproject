@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from common.evidence_contract import enforce_evidence_contract
-from common.agent_history import load_agent_snapshot
+from common.agent_history import load_agent_snapshot, history_source_label
+from common.data_paths import normalize_field_name
 
 
 VALID_OPINIONS = {"매수", "보유", "매도"}
@@ -21,7 +22,7 @@ HISTORY_TRUE_VALUES = {"1", "true", "yes", "y", "on"}
 def _history_mode_enabled() -> bool:
     """
     Chair adapter가 각 agent를 새로 실행하지 않고
-    data/agent_history.db에서 as_of_date snapshot을 읽도록 하는 모드.
+    Google Sheets history에서 as_of_date snapshot을 읽도록 하는 모드.
     """
     value = os.getenv("ALPHAPROVE_USE_AGENT_HISTORY", "")
     return str(value).strip().lower() in HISTORY_TRUE_VALUES
@@ -50,7 +51,7 @@ def _load_history_for_chair(
 ) -> dict | None:
     """
     history mode가 꺼져 있으면 None.
-    켜져 있으면 agent_history.db에서 snapshot을 읽는다.
+    켜져 있으면 Google Sheets history에서 snapshot을 읽는다.
 
     중요:
     history mode에서 snapshot이 없으면 최신 agent를 실행하지 않고 실패시킨다.
@@ -74,11 +75,11 @@ def _load_history_for_chair(
             "[Agent History Missing] "
             f"field={field}, as_of_date={as_of_date}, "
             f"company_dir={company_dir}, agent={agent_name} snapshot이 없습니다. "
-            "먼저 scripts/archive_agent_outputs_to_history_db.py로 저장하세요."
+            "먼저 scripts/archive_agent_outputs_to_google_sheets.py로 저장하세요."
         )
 
     print(
-        f"[Agent History Replay] loaded from DB: "
+        f"[Google Sheets History Replay] loaded from {history_source_label()}: "
         f"field={field}, as_of_date={as_of_date}, "
         f"company_dir={company_dir}, company={company}, agent={agent_name}",
         flush=True,
@@ -102,7 +103,7 @@ def _load_history_for_chair(
         "company_dir": company_dir,
         "company": company,
         "agent": agent_name,
-        "source": "data/agent_history.db",
+        "source": history_source_label(),
     }
 
     return payload
@@ -578,7 +579,7 @@ def _compute_market_metrics_from_price_files(
 
 def _load_valuation_history_for_same_context(payload: dict, *, company_dir: str) -> dict:
     context = _history_context(payload)
-    field = context.get("field") or "반도체"
+    field = normalize_field_name(context.get("field") or "반도체")
     as_of_date = context.get("as_of_date")
 
     if not as_of_date:
@@ -2681,11 +2682,18 @@ def run_market_for_chair(company_dir: str, company: str) -> dict:
 
     from market_agent.runner import run_market_report
 
-    return _with_evidence_contract(
+    compact_payload = _compact_market_history_for_auditor(
         run_market_report(company, company_dir=company_dir),
+        company=company,
+        company_dir=company_dir,
+    )
+    normalized = _with_evidence_contract(
+        compact_payload,
         agent_name="market",
         company=company,
     )
+    normalized.setdefault("market_adapter_status", "LIVE_COMPACT")
+    return normalized
 
 
 def run_tech_for_chair(company_dir: str, company: str) -> dict:

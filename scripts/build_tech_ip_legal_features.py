@@ -3,11 +3,19 @@
 import argparse
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from common.data_paths import normalize_field_name
 
 
 def _clean_text(value: Any) -> str:
@@ -187,8 +195,9 @@ def main() -> int:
     parser.add_argument("--company-slug", required=True, help="예: hanmi")
     parser.add_argument("--force", action="store_true", help="호환성 옵션: 기존 산출물을 덮어씁니다.")
     args = parser.parse_args()
+    field = normalize_field_name(args.field)
 
-    tech_dir = Path("data") / args.field / args.company_name / "tech"
+    tech_dir = Path("data") / field / args.company_name / "tech"
 
     candidates = [
         tech_dir / f"{args.company_slug}_kipris_bibliographic_normalized.csv",

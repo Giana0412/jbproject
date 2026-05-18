@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-17T20:07:45",
+  "created_at": "2026-05-18T19:12:38",
   "company_dir": "dongjin_semichem",
   "company": "동진쎄미켐",
   "field": "諛섎룄泥?",
@@ -19,8 +19,8 @@
     {
       "agent": "macro",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T20:07:24",
-      "ended_at": "2026-05-17T20:07:24",
+      "started_at": "2026-05-18T19:12:23",
+      "ended_at": "2026-05-18T19:12:23",
       "company_dir": "dongjin_semichem",
       "company": "동진쎄미켐",
       "field": "諛섎룄泥?",
@@ -29,24 +29,24 @@
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T20:07:24",
-      "ended_at": "2026-05-17T20:07:24",
+      "started_at": "2026-05-18T19:12:23",
+      "ended_at": "2026-05-18T19:12:23",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-17T20:07:24",
-      "ended_at": "2026-05-17T20:07:24",
+      "started_at": "2026-05-18T19:12:23",
+      "ended_at": "2026-05-18T19:12:23",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-17T20:07:24",
-      "ended_at": "2026-05-17T20:07:24",
+      "started_at": "2026-05-18T19:12:23",
+      "ended_at": "2026-05-18T19:12:23",
       "company_dir": "dongjin_semichem",
       "company": "동진쎄미켐",
       "field": "諛섎룄泥?",
@@ -57,7 +57,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-17T20:07:45",
+      "created_at": "2026-05-18T19:12:38",
       "field": "諛섎룄泥?",
       "company_dir": "dongjin_semichem",
       "company": "동진쎄미켐",
@@ -94,85 +94,85 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:07:24",
-          "ended_at": "2026-05-17T20:07:27",
+          "started_at": "2026-05-18T19:12:23",
+          "ended_at": "2026-05-18T19:12:25",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 諛섎룄泥? --company-dir dongjin_semichem"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:07:27",
-          "ended_at": "2026-05-17T20:07:29",
+          "started_at": "2026-05-18T19:12:25",
+          "ended_at": "2026-05-18T19:12:26",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 諛섎룄泥? --company-name 동진쎄미켐 --company-slug dongjin_semichem"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:07:29",
-          "ended_at": "2026-05-17T20:07:30",
+          "started_at": "2026-05-18T19:12:26",
+          "ended_at": "2026-05-18T19:12:27",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 諛섎룄泥? --company-name 동진쎄미켐 --company-slug dongjin_semichem"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:07:30",
-          "ended_at": "2026-05-17T20:07:31",
+          "started_at": "2026-05-18T19:12:27",
+          "ended_at": "2026-05-18T19:12:28",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 諛섎룄泥? --company-name 동진쎄미켐 --company-slug dongjin_semichem"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:07:31",
-          "ended_at": "2026-05-17T20:07:32",
+          "started_at": "2026-05-18T19:12:28",
+          "ended_at": "2026-05-18T19:12:28",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 諛섎룄泥? --company-name 동진쎄미켐 --company-slug dongjin_semichem"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:07:32",
-          "ended_at": "2026-05-17T20:07:32",
+          "started_at": "2026-05-18T19:12:28",
+          "ended_at": "2026-05-18T19:12:28",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 諛섎룄泥? --company-name 동진쎄미켐 --company-slug dongjin_semichem"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-17T20:07:32",
-          "ended_at": "2026-05-17T20:07:36",
+          "started_at": "2026-05-18T19:12:28",
+          "ended_at": "2026-05-18T19:12:32",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir dongjin_semichem --company 동진쎄미켐"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:07:36",
-          "ended_at": "2026-05-17T20:07:40",
+          "started_at": "2026-05-18T19:12:32",
+          "ended_at": "2026-05-18T19:12:35",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir dongjin_semichem"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:07:40",
-          "ended_at": "2026-05-17T20:07:44",
+          "started_at": "2026-05-18T19:12:35",
+          "ended_at": "2026-05-18T19:12:38",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir dongjin_semichem --company 동진쎄미켐"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-17T20:07:44",
-          "ended_at": "2026-05-17T20:07:45",
+          "started_at": "2026-05-18T19:12:38",
+          "ended_at": "2026-05-18T19:12:38",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\tech --slug dongjin_semichem --company-name 동진쎄미켐"
         }
       ],
       "artifacts": {
-        "file_count": 64,
+        "file_count": 65,
         "required_missing": [],
         "optional_exists": {
           "source_csv": true,
@@ -198,6 +198,7 @@
           "dongjin_semichem_kipris_tech_ml_features.md",
           "dongjin_semichem_tech.json",
           "dongjin_semichem_tech_agent_packet.json",
+          "dongjin_semichem_tech_chair_summary.json",
           "dongjin_semichem_tech_chair_summary.md",
           "dongjin_semichem_tech_deep_dive.md",
           "dongjin_semichem_tech_evidence_harvest.json",
