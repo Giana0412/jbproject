@@ -123,7 +123,7 @@ def fetch_vkospi(session: requests.Session) -> pd.DataFrame:
 if __name__ == "__main__":
     OUTPUT_PATH = (
         Path(__file__).resolve().parents[3]
-        / "data" / "finance_data" / "vkospi_data" / "vkospi.csv"
+        / "data" / "_global_common" / "vkospi.csv"
     )
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 

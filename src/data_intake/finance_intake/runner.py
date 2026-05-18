@@ -389,7 +389,7 @@ def main(argv=None):
     parser.add_argument("--years", type=int, nargs="+", default=[2023, 2024, 2025])
     parser.add_argument("--warning-mode", choices=["update", "overwrite"], default="update")
     parser.add_argument("--warning-days", type=int, default=1)
-    parser.add_argument("--sector", type=str, default="", help="섹터 폴더명 (예: 반도체)")  # 추가
+    parser.add_argument("--sector", type=str, default="반도체", help="섹터 폴더명 (예: 반도체)")  # 추가
     args = parser.parse_args(argv)
 
     if args.mode in ("warning", "all"):
