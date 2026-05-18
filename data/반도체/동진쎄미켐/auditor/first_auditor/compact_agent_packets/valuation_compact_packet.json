@@ -51,67 +51,8 @@
     "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
     "Reference universe의 valuation proxy와 credit proxy 괴리"
   ],
-  "output_files": {
-    "workbook_xlsx": "data/반도체/동진쎄미켐/valuation/dongjin_semichem_valuation_workbook.xlsx",
-    "metrics_json": "data/반도체/동진쎄미켐/valuation/dongjin_semichem_valuation_metrics.json",
-    "dashboard_payload_json": "data/반도체/동진쎄미켐/valuation/dongjin_semichem_dashboard_payload.json",
-    "validation_json": "data/반도체/동진쎄미켐/valuation/dongjin_semichem_valuation_validation.json",
-    "report_md": "data/반도체/동진쎄미켐/valuation/dongjin_semichem_valuation_report.md",
-    "source_map_json": "data/반도체/동진쎄미켐/valuation/dongjin_semichem_source_map.json"
-  },
-  "validation": {
-    "status": "FAIL",
-    "issues": [
-      {
-        "severity": "MEDIUM",
-        "code": "MISSING_REVENUE",
-        "message": "최근 연도 revenue 값이 없습니다."
-      },
-      {
-        "severity": "HIGH",
-        "code": "DCF_NOT_OK",
-        "message": "DCF 상태가 OK가 아닙니다: WARN_NO_REVENUE"
-      }
-    ],
-    "audit_trail": [
-      {
-        "step": "normalized_financials",
-        "status": "OK",
-        "rows": 5
-      },
-      {
-        "step": "price_history",
-        "status": "OK",
-        "rows": 1220
-      },
-      {
-        "step": "share_count",
-        "status": "OK",
-        "shares_outstanding": 51414494.0
-      },
-      {
-        "step": "reference_universe",
-        "status": "OK",
-        "rows": 208
-      },
-      {
-        "step": "market_cap",
-        "status": "OK",
-        "market_cap": 2910060360400.0
-      },
-      {
-        "step": "liquidity_proxy",
-        "status": "OK",
-        "avg_trading_value_20d": 53898339665.0
-      },
-      {
-        "step": "workbook_created",
-        "status": "OK",
-        "path": "C:\\Agent_6.8\\data\\반도체\\동진쎄미켐\\valuation\\dongjin_semichem_valuation_workbook.xlsx"
-      }
-    ],
-    "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
-  },
+  "output_files": {},
+  "validation": {},
   "auditor_status": "PASS",
   "auditor_actual_match": 0.8609,
   "auditor_stage_scores": {
@@ -120,8 +61,8 @@
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈83144581725714.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈1898299417014.7 (metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.178241633223125; metrics.peer_comps.median_p_fcf=18.045254344283617; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.054320845163701115)"
+    "same-metric scale inconsistency suspected for fcf: ratio≈1898299417014.7 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.06426337949955603; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=15.560961900656167; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.06426337949955603; metrics.advanced_valuation.market_snapshot.p_fcf_auto=15.560961900656167; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.054320845163701115)",
+    "same-metric scale inconsistency suspected for wacc: ratio≈83144581725714.3 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.11900266712697458; metrics.dcf.wacc=0.11900266712697458; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=1101580532373.0)"
   ],
   "auditor_recommendation": "매수",
   "auditor_signal": 0.3294,

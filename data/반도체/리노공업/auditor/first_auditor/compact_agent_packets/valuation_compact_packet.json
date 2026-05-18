@@ -55,62 +55,8 @@
     "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
     "Reference universe의 valuation proxy와 credit proxy 괴리"
   ],
-  "output_files": {
-    "workbook_xlsx": "data/반도체/리노공업/valuation/leeno_valuation_workbook.xlsx",
-    "metrics_json": "data/반도체/리노공업/valuation/leeno_valuation_metrics.json",
-    "dashboard_payload_json": "data/반도체/리노공업/valuation/leeno_dashboard_payload.json",
-    "validation_json": "data/반도체/리노공업/valuation/leeno_valuation_validation.json",
-    "report_md": "data/반도체/리노공업/valuation/leeno_valuation_report.md",
-    "source_map_json": "data/반도체/리노공업/valuation/leeno_source_map.json"
-  },
-  "validation": {
-    "status": "PASS",
-    "issues": [
-      {
-        "severity": "INFO",
-        "code": "NO_MAJOR_WARNINGS",
-        "message": "주요 validation warning 없음"
-      }
-    ],
-    "audit_trail": [
-      {
-        "step": "normalized_financials",
-        "status": "OK",
-        "rows": 5
-      },
-      {
-        "step": "price_history",
-        "status": "OK",
-        "rows": 1211
-      },
-      {
-        "step": "share_count",
-        "status": "OK",
-        "shares_outstanding": 76211850.0
-      },
-      {
-        "step": "reference_universe",
-        "status": "OK",
-        "rows": 208
-      },
-      {
-        "step": "market_cap",
-        "status": "OK",
-        "market_cap": 8230879800000.0
-      },
-      {
-        "step": "liquidity_proxy",
-        "status": "OK",
-        "avg_trading_value_20d": 126236495720.0
-      },
-      {
-        "step": "workbook_created",
-        "status": "OK",
-        "path": "C:\\Agent_6.8\\data\\반도체\\리노공업\\valuation\\leeno_valuation_workbook.xlsx"
-      }
-    ],
-    "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
-  },
+  "output_files": {},
+  "validation": {},
   "auditor_status": "PASS",
   "auditor_actual_match": 0.8609,
   "auditor_stage_scores": {
@@ -119,8 +65,8 @@
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈1124163355028512.6 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈16596078323925.0 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=361297624758.3889; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=7.267690127095065)"
+    "same-metric scale inconsistency suspected for fcf: ratio≈16596078323925.0 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.021770060233901118; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=45.934645529494865; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.021770060233901118; metrics.advanced_valuation.market_snapshot.p_fcf_auto=45.934645529494865; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.021835037328864448)",
+    "same-metric scale inconsistency suspected for wacc: ratio≈1124163355028512.6 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.14225903559119407; metrics.dcf.wacc=0.14225903559119407; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=731218952370.0)"
   ],
   "auditor_recommendation": "보유",
   "auditor_signal": -0.1732,

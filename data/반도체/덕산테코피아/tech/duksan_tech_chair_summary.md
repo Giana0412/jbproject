@@ -4,9 +4,11 @@
 - **의견:** 매수
 - **Tech-to-Value:** base 77.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **Peer-adjusted:** 50.72/100 / 근거 보강 필요형(TECH_EVIDENCE_WEAK)
-- **IP Evidence Composite:** 37.81/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)
+- **IP Evidence Composite:** 45.90/100 / IP 근거 중립형(IP_EVIDENCE_NEUTRAL)
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
-- **해석:** 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
+- **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
+- **루브릭 원천:** `src/tech_agent/prompts.py`
+- **최종 Tech 점수 정책:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
 
 ## 2. Excel-frame 핵심 요약
 | 대분류 | 항목 | 정량화 | 근거 | 등급 | 비고 |
@@ -26,21 +28,21 @@
 | Evidence Confidence | 88.00/100 | 고객 채택·양산·매출·FCF 근거의 직접성 |
 | Patent Momentum | 50.96/100 | 최근 특허 활동의 현재성·지속성 |
 | IP Legal Stability | 82.25/100 | 등록률·존속률·소멸/거절/취하 비중 기반 권리 안정성 |
-| IP Claim Defense | 20.00/100 | 청구항 수·독립항 수·수집 커버리지 기반 특허 방어력 |
+| IP Claim Defense | 22.59/100 | 청구항 수·독립항 수·수집 커버리지 기반 특허 방어력 |
 | IP Citation Impact | 확인 제한 | 피인용·외부인용 기반 기술 영향력/시장 참조 가치 |
-| IP Global Extension | 25.00/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
-| IP Evidence Composite | 37.81/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
-| IP Evidence Bridge Signal | IP_EVIDENCE_WEAK / -1.00점 | Tech-to-Value Bridge 보수적 보정 신호 |
+| IP Global Extension | 55.00/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
+| IP Evidence Composite | 45.90/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
+| IP Evidence Bridge Signal | IP_EVIDENCE_NEUTRAL / 0.00점 | Tech-to-Value Bridge 보수적 보정 신호 |
 | Peer-adjusted Bridge | 50.72/100 | Reference Universe, KMeans, Cosine Similarity, UMAP, Peer Percentile 기반 보정 |
 
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 263건 |
-| 회사 출원인/권리자 매칭 | 258건 |
-| 등록 특허 | 179건 |
-| 존속 가능 특허 | 210건 |
-| 최근 5년 특허 | 23건 |
+| 정규화 특허 텍스트 레코드 | 324건 |
+| 회사 출원인/권리자 매칭 | 324건 |
+| 등록 특허 | 232건 |
+| 존속 가능 특허 | 260건 |
+| 최근 5년 특허 | 26건 |
 | IPC/CPC 다양성 | 27개 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
 | KIPRIS 등록률(추정) | 78.95% |
@@ -53,16 +55,16 @@
 | 특허당 평균 청구항 / 독립항 비중 | 확인 제한 / 확인 제한 |
 | 피인용 총합 / 외부 피인용 | 확인 제한 / 확인 제한 |
 | 외부 피인용률 | 확인 제한 |
-| 해외 패밀리 보유율 | 0.00% |
+| 해외 패밀리 보유율 | 84.21% |
 | PCT/WO / US / JP / EP / CN | 확인 제한 / 확인 제한 / 확인 제한 / 확인 제한 / 확인 제한 |
 
 ## 5. IP Evidence Composite 세부 구성
 | 구성 요소 | Weight | Score | Contribution | Status |
 |---|---:|---:|---:|---|
 | 등록·존속 안정성 | 0.25 | 82.25/100 | 20.56점 | OK |
-| 청구항 방어 범위 | 0.3 | 20.00/100 | 6.00점 | OK |
-| 인용 기반 기술 영향력 | 0.25 | 25.00/100 | 6.25점 | OK |
-| 해외 패밀리 기반 글로벌 확장성 | 0.2 | 25.00/100 | 5.00점 | OK |
+| 청구항 방어 범위 | 0.3 | 22.59/100 | 6.78점 | OK |
+| 인용 기반 기술 영향력 | 0.25 | 30.26/100 | 7.57점 | OK |
+| 해외 패밀리 기반 글로벌 확장성 | 0.2 | 55.00/100 | 11.00점 | OK |
 
 ## 6. 사업화 연결 체크
 | 연결 항목 | 상태 | 점수 | 직접 | 간접 | 확인 제한 |
@@ -77,6 +79,14 @@
 - 상세 Excel-frame/ML 표는 Tech Agent 산출물과 부록 파일에서 확인합니다.
 - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다.
 - IP Evidence Composite Score는 직접 매출 근거가 아니라 특허 포트폴리오의 질적 보조 신호로만 사용합니다.
+- prompts.py 기준에 따라 R&D 투입, 특허/IP 산출, 고객·양산·매출 결과를 분리해 해석합니다.
+- CB/BW·유상증자·정부과제·기술이전은 성장투자와 희석/오버행 리스크를 분리한 watch point로만 사용합니다.
+
+## 8. prompts.py 루브릭 연동
+- **최종 점수 설명:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
+- **가중치:** {'tech_to_value_bridge': 0.4, 'ip_evidence_composite': 0.2, 'excel_quantified_evidence': 0.15, 'evidence_confidence': 0.15, 'commercialization_and_funding_signal': 0.1}
+- **판정 임계값:** {'INVESTOR_TECH_CONVICTION': 82, 'TECH_TO_VALUE_READY': 68, 'COMMERCIALIZATION_WATCH': 52, 'EVIDENCE_WEAK_OR_EARLY': 0}
+- **적용 원칙:** 특허 수보다 기술-사업화-가치평가 연결성을 우선하고, API/파일 권한 제한은 데이터 품질로 분리합니다.
 
 <!-- IP_EVIDENCE_COMPOSITE_START -->
 
@@ -84,17 +94,17 @@
 
 KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근거를 평가했습니다. 이 점수는 특허 수량이 아니라 등록·존속 안정성, 청구항 방어 범위, 인용 기반 기술 영향력, 해외 패밀리 확장성을 종합한 Tech-to-Value Bridge 보조 지표입니다.
 
-- IP Evidence Composite Score: **37.81 / 100**
+- IP Evidence Composite Score: **45.9 / 100**
 - Data Coverage Rate: **1.0**
-- Bridge Signal: **IP_EVIDENCE_WEAK**
-- Bridge Adjustment Points: **-1.0**
+- Bridge Signal: **IP_EVIDENCE_NEUTRAL**
+- Bridge Adjustment Points: **0.0**
 
 | Component | 의미 | Weight | Score | Contribution | Status |
 |---|---|---:|---:|---:|---|
 | legal_stability | 등록·존속 안정성 | 0.25 | 82.25 | 20.56 | OK |
-| claim_defense | 청구항 방어 범위 | 0.3 | 20.0 | 6.0 | OK |
-| citation_influence | 인용 기반 기술 영향력 | 0.25 | 25.0 | 6.25 | OK |
-| global_extension | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 25.0 | 5.0 | OK |
+| claim_defense | 청구항 방어 범위 | 0.3 | 22.59 | 6.78 | OK |
+| citation_influence | 인용 기반 기술 영향력 | 0.25 | 30.26 | 7.57 | OK |
+| global_extension | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 55.0 | 11.0 | OK |
 
 해석:
 - 법적 안정성과 청구항 방어력은 IP 포트폴리오의 방어력을 보여줍니다.
@@ -109,11 +119,11 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - 의미: KIPRIS 기반 IP Evidence Composite를 Tech-to-Value Bridge 최종 점수 산식에 정식 반영합니다.
 - 산식: final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points
 
-- IP Evidence Composite Score: 37.81
-- IP Evidence Bridge Signal: IP_EVIDENCE_WEAK
-- IP Evidence Adjustment Points: -1.0
+- IP Evidence Composite Score: 45.9
+- IP Evidence Bridge Signal: IP_EVIDENCE_NEUTRAL
+- IP Evidence Adjustment Points: 0.0
 - Peer-adjusted Score Before IP Evidence: 50.72
-- Final Bridge Score After IP Evidence: 49.72
+- Final Bridge Score After IP Evidence: 50.72
 - Source: `C:/Agent_6.8/data/반도체/덕산테코피아/tech/tech_ip_evidence_composite.json`
 
 해석:
@@ -125,38 +135,36 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** 덕산테코피아
-- **최종 Tech 점수:** 55.69/100
+- **최종 Tech 점수:** 58.65/100
 - **최종 판정:** 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함 `COMMERCIALIZATION_WATCH`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
 | 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
 |---|---:|---:|---:|---|
-| Tech-to-Value Bridge | 49.72 | 0.40 | 19.89 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
-| IP Evidence Composite | 37.81 | 0.20 | 7.56 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
+| Tech-to-Value Bridge | 50.72 | 0.40 | 20.29 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
+| IP Evidence Composite | 45.90 | 0.20 | 9.18 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
 | Excel 기반 정량 근거 | 82.73 | 0.15 | 12.41 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
 | 근거 직접성·충분성 | 63.17 | 0.15 | 9.48 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
-| 사업화·성장자금 지속성 | 63.50 | 0.10 | 6.35 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
+| 사업화·성장자금 지속성 | 73.00 | 0.10 | 7.30 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- 덕산테코피아의 개인투자자용 Tech 최종 점수는 55.69/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(49.72)와 IP Evidence(37.81) 및 Excel 기반 정량 근거(82.73)를 함께 반영했습니다.
-- 투자자가 확인할 핵심 근거는 11개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
+- 덕산테코피아의 개인투자자용 Tech 최종 점수는 58.65/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(50.72)와 IP Evidence(45.9) 및 Excel 기반 정량 근거(82.73)를 함께 반영했습니다.
+- 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
 | ID | 출처 | 근거 | 값 | 강도 |
 |---|---|---|---:|---|
-| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 덕산테코피아의 최종 기술-사업화 연결 점수는 49.72이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 49.72점 | 상 |
-| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 37.81입니다. | 37.81점 | 상 |
+| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 덕산테코피아의 최종 기술-사업화 연결 점수는 50.72이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 50.72점 | 상 |
+| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 45.9입니다. | 45.9점 | 상 |
 | tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.7895, 존속률 0.9667, 권리 안정성 점수 82.25를 확인했습니다. | 82.25점 | 중 |
-| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 0, 독립항 추정 0, claim defense score 20.0입니다. | 20.0점 | 중 |
+| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 0, 독립항 추정 0, claim defense score 22.59입니다. | 22.59점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
-| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.0, 감지 지역 None, global extension score 25.0입니다. | 25.0점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 덕산테코피아의 개인투자자용 Tech 최종 점수는 55.69/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다. | - | 중 |
-| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(49.72)와 IP Evidence(37.81) 및 Excel 기반 정량 근거(82.73)를 함께 반영했습니다. | - | 중 |
-| tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 11개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
-| tech.inv.ev.010 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 10개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
-| tech.inv.ev.011 | tech_summary | **Tech Agent 핵심 해석**: 덕산테코피아의 개인투자자용 Tech 최종 점수는 55.96/100이며, 판정은 사업화 전환을 추적할 관찰형입니다. | - | 중 |
+| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.8421, 감지 지역 None, global extension score 55.0입니다. | 55.0점 | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 덕산테코피아의 개인투자자용 Tech 최종 점수는 58.65/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(50.72)와 IP Evidence(45.9) 및 Excel 기반 정량 근거(82.73)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
 ### 4) 한계와 보완 필요사항
 - 이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.
@@ -165,3 +173,117 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - CB/BW·유상증자·정부과제·기술이전 신호는 성장자금과 희석/오버행 리스크를 분리해 보조 레이어로만 해석합니다.
 - R&D 비용은 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진은 commercial outcome으로 구분합니다.
 <!-- TECH_INVESTOR_SCORECARD_END -->
+
+<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_START -->
+# 덕산테코피아 Tech Intake Value Evidence Bridge
+
+## 1. 요약
+- 생성 시각: 2026-05-17T19:00:55
+- 종합 점수: 79.14/100
+- 종합 라벨: VALUE_EVIDENCE_STRONG
+- 원천 문서 수: 131개
+
+## 2. 기술 → 사업화 → 재무 연결 근거
+| 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
+|---|---|---:|---:|---:|---:|---|
+| 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+| 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+| 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+| IP 품질 | 부분 근거 확인 | 45.9 | 2 | 0 | 2 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
+
+## 3. 대표 근거
+
+### 고객 채택
+- [DIRECT_EVIDENCE] 재무제표 작성기준당사는 주식회사 등의 외부감사에 관한 법률 제5조 1항 1호에서 규정하고 있는 국제회계기준위원회의 국제회계기준을 채택하여 정한 회계처리기준인 한국채택국제회계기준에 따라 재무제표를 작성하였습니다.당사의 재무제표는 기업회계기준서 제1027호 '연결재무제표와 별도재무제표'에 따른 별도재무제표로서 지배기업, 관계기업의 투자자 또는 공동지배기업의 참여자가 투자자산을 피투자자의 보고된 성과와 순자산에 근거하지 않고 직접적인 지분 투자에 근거한 회계처리로 표시한 재무제표입니다. (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=채택, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] (2) 기능통화와 표시통화당사는 재무제표에 포함되는 항목들에 대하여 영업활동이 이루어지는 주된 경제환경의 통화(기능통화)인 원화를 이용하여 측정하고 있으며, 재무제표는 당사의 기능통화인 '원'으로 표시되어있습니다.(3) 추정과 판단한국채택국제회계기준에서는 재무제표를 작성함에 있어서 회계정책의 적용이나, 보고기간말 현재 자산, 부채 및 수익, 비용의 보고금액에 영향을 미치는 사항에 대하여 경영진의 최선의 판단을 기준으로 한 추정치와 가정의 사용을 요구하고 있습니다. (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=채택, 적용, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 3.1 당사가 채택한 제ㆍ개정 기준서 및 해석서(1) 기업회계기준서 제1021호 '환율변동효과'와 기업회계기준서 제1101호 '한국채택국제회계기준의 최초채택' 개정 - 교환가능성 결여통화의 교환가능성을 평가하고 다른 통화와 교환이 가능하지 않다면 현물환율을 추정하며 관련 정보를 공시하도록 하고 있습니다. (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=채택, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] (2) 한국채택국제회계기준 연차개선 Volume 11 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=채택, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 한국채택국제회계기준 연차개선 Volume 11은 2026년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=채택, 적용, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+
+### 양산
+- [DIRECT_EVIDENCE] - **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. (source=data/반도체/덕산테코피아/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다. (source=data/반도체/덕산테코피아/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] | Evidence Confidence | 79.70/100 | 고객 채택·양산·매출·FCF 근거의 직접성 | (source=data/반도체/덕산테코피아/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] | 양산 | 직접 근거 | 88.00/100 | 17건 | 63건 | 0건 | (source=data/반도체/덕산테코피아/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+- [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/덕산테코피아/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
+
+### 매출 전환
+- [DIRECT_EVIDENCE] 회사는 재무제표에 대한 주석 37에서 설명하고 있는 바와 같이 매출 등 중요한 영업활동에서 특수관계자에 대한 거래가 높은 비중을 차지하고 있습니다.따라서, 특수관계자와의 거래 및 잔액이 집계되고 공시되는 과정의 복잡성으로 인하여 공시가 완전하고 정확하게 이루어지지 아니할 위험을 고려하여 우리는 특수관계자와의 거래 및 잔액 공시의 적정성을 핵심감사사항으로 식별하였습니다. (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=매출, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 매출채권 및 기타유동채권 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=매출, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 매출채권 및 기타비유동채권 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=매출, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 지분상품은 현금성자산에서 제외되나, 상환일이 정해져 있고 취득일로부터 상환일까지의 기간이 단기인 우선주와 같이 실질적으로 현금성자산인 경우에는 현금성자산에 포함됩니다.(3) 재고자산재고자산의 단위원가는 월총평균법(미착품은 개별법)으로 결정하고 있으며, 취득원가는 매입원가, 전환원가 및 재고자산을 이용가능한 상태로 준비하는데 필요한 기타 원가를 포함하고 있습니다.재고자산의 판매에 따른 수익을 인식하는 기간에 재고자산의 장부금액을 매출원가로인식하고 있습니다. (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=매출, 판매, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 재고자산을 순실현가능가치로 감액함에 따른 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식되며, 재고자산의 순실현가능가치의 상승으로 인한 재고자산평가손실의 환입은 환입이 발생한 기간의 비용으로 인식된 재고자산의 매출원가에서 차감됩니다.(4) 금융상품1) 인식 및 최초 측정매출채권과 발행 채무증권은 발행되는 시점에 최초로 인식됩니다. (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=매출, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+
+### 마진·원가·현금흐름 연결
+- [DIRECT_EVIDENCE] 영업활동으로 인한 현금흐름 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 영업에서 창출된 현금흐름 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 투자활동으로 인한 현금흐름 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] 재무활동으로 인한 현금흐름 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+- [DIRECT_EVIDENCE] - 계약상 현금흐름의 시기나 금액을 변경시키는 계약조건이 기업에 미치는 영향과 기업이 노출되는 정도를 금융상품의 각 종류별로 공시 (source=data/반도체/덕산테코피아/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://dart.fss.or.kr/dsab007/main.do?option=corp)
+
+### IP 품질
+- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.7895, signal=None (source=data/반도체/덕산테코피아/tech/duksan_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/덕산테코피아/tech/duksan_tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/덕산테코피아/tech/duksan_tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] family: status=COLLECTED, count=38, score=None, signal=None (source=data/반도체/덕산테코피아/tech/duksan_tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=45.9, signal=IP_EVIDENCE_NEUTRAL (source=data/반도체/덕산테코피아/tech/duksan_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+
+## 4. 다음 확인 포인트
+- 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
+- 양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인
+- 매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인
+- IP 품질: claims, citations 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화
+- 마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인
+
+## 5. URL 인식 결과 및 대체 조회 URL
+- **KIPRIS**
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e2d625a3dcb0746fe407489d23bbfec243d35b63c3cf319be4d9cd61599ddbac925b9c463b5eae5cc7
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfbac8146295f64eae0a22c72751018cae3ea4faec35477ba09fcff13bf63bb9828fff3e733be7f97a193dc00a9584df28b58a8ae0d4bc5d92
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf12e47e6b79074e65a054e47268c5a27144329245dbdf29de930e2b8e4e4edcd61e80b971148c03f434d8a225232ea94a6d826708f8267d1d
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf361ad9284007f352e03984cd074e3a069a0f722471cacd9ec0775515afd2e2d65a7658db4a31e3060cc2fbd1bf742c61bc7f0c5d9fc19133
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf09b358ffd7596d98a20b8e3f2e0bf9a7d5ac5d3c1705cca09279d9c7c7a92293f065148ae32f6039b963e0864098075a0c58eb94e6543db6
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf40f561d7e8f5e19ccf57c8611a525f698e316ca4fb82c15a2836a8f0c263db94c38558a49af5728f77e840079652f2a351c017bcbd7e7d35
+  - fallback: https://www.kipris.or.kr/khome/main.jsp
+  - fallback: https://plus.kipris.or.kr/
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+KIPRIS+%ED%8A%B9%ED%97%88
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC
+- **TECH_OUTPUT**
+  - detected: https://www.dstp.co.kr/en/rnd/area.php
+  - detected: https://www.dstp.co.kr/en/rnd/technology.php
+  - detected: https://www.dstp.co.kr/en/ir/stock-information.php
+  - detected: https://www.dstp.co.kr/business/semiconductor-materials.php
+  - detected: https://www.dstp.co.kr/en/business/battery-materials.php
+  - detected: https://www.dstp.co.kr
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98
+- **IR_HOMEPAGE**
+  - detected: https://www.dstp.co.kr/en/rnd/area.php
+  - detected: https://www.dstp.co.kr/en/rnd/technology.php
+  - detected: https://www.dstp.co.kr/en/ir/stock-information.php
+  - detected: https://www.dstp.co.kr/business/semiconductor-materials.php
+  - detected: https://www.dstp.co.kr/en/business/battery-materials.php
+  - detected: https://www.dstp.co.kr
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+IR
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%EC%96%91%EC%82%B0+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EB%82%A9%ED%92%88
+- **DART**
+  - detected: URL 확인 제한
+  - fallback: https://dart.fss.or.kr/
+  - fallback: https://dart.fss.or.kr/dsab007/main.do?option=corp
+  - fallback: https://opendart.fss.or.kr/
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+DART+%EC%82%AC%EC%97%85%EB%B3%B4%EA%B3%A0%EC%84%9C
+- **VALUATION**
+  - detected: URL 확인 제한
+  - fallback: https://dart.fss.or.kr/
+  - fallback: https://finance.naver.com/
+  - fallback: https://comp.fnguide.com/
+  - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
+- **FINANCE**
+  - detected: URL 확인 제한
+  - fallback: https://dart.fss.or.kr/
+  - fallback: https://opendart.fss.or.kr/
+  - fallback: https://finance.naver.com/
+  - fallback: https://comp.fnguide.com/
+<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->

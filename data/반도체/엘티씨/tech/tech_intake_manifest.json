@@ -1,13 +1,13 @@
 {
   "pipeline": "tech_intake",
-  "status": "OK",
-  "created_at": "2026-05-13T23:36:52",
-  "field": "반도체",
+  "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
+  "created_at": "2026-05-17T19:03:29",
+  "field": "諛섎룄泥?",
   "company_dir": "ltc",
   "company": "엘티씨",
   "tech_dir": "C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech",
   "source_csv": "C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech\\ltc_kipris_bibliographic_normalized.csv",
-  "template_inventory_status": "OK",
+  "template_inventory_status": "NO_TEMPLATE_FILES",
   "nepes_reference_files": [
     "C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
     "C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
@@ -21,10 +21,10 @@
   "alias_files_created": [],
   "kipris_plus_network_enabled": false,
   "kipris_plus_network_config": {
-    "has_key": false,
-    "has_claims_endpoint": false,
-    "has_citation_endpoint": false,
-    "has_family_endpoint": false,
+    "has_key": true,
+    "has_claims_endpoint": true,
+    "has_citation_endpoint": true,
+    "has_family_endpoint": true,
     "mode": "free_local_fallback"
   },
   "max_patents": 0,
@@ -38,93 +38,85 @@
       "step": "build_tech_excel_quantified_metrics",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-13T23:35:24",
-      "ended_at": "2026-05-13T23:35:26",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir ltc"
+      "started_at": "2026-05-17T19:02:27",
+      "ended_at": "2026-05-17T19:02:30",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 諛섎룄泥? --company-dir ltc"
     },
     {
       "step": "prepare_kipris_bibliographic_normalized",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-13T23:35:26",
-      "ended_at": "2026-05-13T23:35:28",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 엘티씨 --company-slug ltc --force"
+      "started_at": "2026-05-17T19:02:30",
+      "ended_at": "2026-05-17T19:02:33",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
     },
     {
       "step": "build_kipris_tech_ml_features",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-13T23:35:28",
-      "ended_at": "2026-05-13T23:35:29",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 엘티씨 --company-slug ltc"
+      "status": "FAILED",
+      "returncode": 1,
+      "started_at": "2026-05-17T19:02:33",
+      "ended_at": "2026-05-17T19:02:35",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
     },
     {
       "step": "build_tech_ip_legal_features",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-13T23:35:29",
-      "ended_at": "2026-05-13T23:35:30",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 엘티씨 --company-slug ltc"
+      "status": "FAILED",
+      "returncode": 1,
+      "started_at": "2026-05-17T19:02:35",
+      "ended_at": "2026-05-17T19:02:36",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
     },
     {
       "step": "build_tech_ip_fallback_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-13T23:35:30",
-      "ended_at": "2026-05-13T23:35:31",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 엘티씨 --company-slug ltc"
+      "started_at": "2026-05-17T19:02:36",
+      "ended_at": "2026-05-17T19:02:36",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
     },
     {
       "step": "build_tech_ip_evidence_composite",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-13T23:35:31",
-      "ended_at": "2026-05-13T23:35:31",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 엘티씨 --company-slug ltc"
+      "status": "FAILED",
+      "returncode": 1,
+      "started_at": "2026-05-17T19:02:36",
+      "ended_at": "2026-05-17T19:02:36",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 諛섎룄泥? --company-name 엘티씨 --company-slug ltc"
     },
     {
       "step": "build_patent_semantic_fallback",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-13T23:35:31",
-      "ended_at": "2026-05-13T23:35:36",
+      "started_at": "2026-05-17T19:02:36",
+      "ended_at": "2026-05-17T19:02:44",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir ltc --company 엘티씨"
     },
     {
       "step": "run_tech_ip_ml",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-13T23:35:36",
-      "ended_at": "2026-05-13T23:35:53",
+      "started_at": "2026-05-17T19:02:44",
+      "ended_at": "2026-05-17T19:02:56",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir ltc"
     },
     {
       "step": "run_tech_ml_signal",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-13T23:35:53",
-      "ended_at": "2026-05-13T23:36:15",
+      "started_at": "2026-05-17T19:02:56",
+      "ended_at": "2026-05-17T19:03:29",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir ltc --company 엘티씨"
     },
     {
       "step": "check_ip_evidence_bridge_one",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-13T23:36:15",
-      "ended_at": "2026-05-13T23:36:15",
+      "started_at": "2026-05-17T19:03:29",
+      "ended_at": "2026-05-17T19:03:29",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\엘티씨\\tech --slug ltc --company-name 엘티씨"
-    },
-    {
-      "step": "main_py_tech_agent",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-13T23:36:15",
-      "ended_at": "2026-05-13T23:36:52",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir ltc --company 엘티씨"
     }
   ],
   "artifacts": {
-    "file_count": 85,
+    "file_count": 89,
     "required_missing": [],
     "optional_exists": {
       "source_csv": true,
@@ -166,6 +158,8 @@
       "ltc_tech_formula_rules.md",
       "ltc_tech_full_appendix.md",
       "ltc_tech_high_quality_report.md",
+      "ltc_tech_intake_value_evidence.json",
+      "ltc_tech_intake_value_evidence.md",
       "ltc_tech_investor_scorecard.md",
       "ltc_tech_ip_citation_features.json",
       "ltc_tech_ip_citation_features.md",
@@ -206,6 +200,8 @@
       "tech_full_appendix.md",
       "tech_intake_manifest.json",
       "tech_intake_manifest.md",
+      "tech_intake_value_evidence.json",
+      "tech_intake_value_evidence.md",
       "tech_investor_scorecard.json",
       "tech_ip_citation_features.json",
       "tech_ip_claim_features.json",

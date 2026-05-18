@@ -1,7 +1,7 @@
 # Tech IP Claim Fallback Features
 
 - status: FALLBACK_ESTIMATED
-- score: 20.0
+- score: 22.59
 - bridge_signal: IP_CLAIM_FALLBACK_ESTIMATED
 - bridge_adjustment_points: -0.5
 

@@ -1,10 +1,10 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-15T13:20:21",
+  "created_at": "2026-05-17T19:34:24",
   "company_dir": "gaochips",
   "company": "가온칩스",
-  "field": "반도체",
+  "field": "諛섎룄泥?",
   "default_agents": [
     "macro",
     "finance",
@@ -19,51 +19,51 @@
     {
       "agent": "macro",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-15T13:19:53",
-      "ended_at": "2026-05-15T13:19:53",
+      "started_at": "2026-05-17T19:33:52",
+      "ended_at": "2026-05-17T19:33:52",
       "company_dir": "gaochips",
       "company": "가온칩스",
-      "field": "반도체",
+      "field": "諛섎룄泥?",
       "reason": "data_intake가 --skip-network로 실행되어 macro_intake 네트워크 수집을 생략했습니다."
     },
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-15T13:19:53",
-      "ended_at": "2026-05-15T13:19:53",
+      "started_at": "2026-05-17T19:33:52",
+      "ended_at": "2026-05-17T19:33:52",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-15T13:19:53",
-      "ended_at": "2026-05-15T13:19:53",
+      "started_at": "2026-05-17T19:33:52",
+      "ended_at": "2026-05-17T19:33:52",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-15T13:19:53",
-      "ended_at": "2026-05-15T13:19:53",
+      "started_at": "2026-05-17T19:33:52",
+      "ended_at": "2026-05-17T19:33:52",
       "company_dir": "gaochips",
       "company": "가온칩스",
-      "field": "반도체",
+      "field": "諛섎룄泥?",
       "stock_code": "399720",
       "reason": "data_intake가 --skip-network로 실행되어 DART/주가/KIND 기반 finance_intake를 호출하지 않았습니다. 기존 finance 산출물이 있으면 finance_agent가 직접 읽습니다.",
-      "direct_command_example": "python -m data_intake.finance_intake.runner --mode all --stock 399720 --sector 반도체"
+      "direct_command_example": "python -m data_intake.finance_intake.runner --mode all --stock 399720 --sector 諛섎룄泥?"
     },
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-15T13:20:21",
-      "field": "반도체",
+      "created_at": "2026-05-17T19:34:24",
+      "field": "諛섎룄泥?",
       "company_dir": "gaochips",
       "company": "가온칩스",
       "tech_dir": "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech",
       "source_csv": "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech\\gaochips_kipris_bibliographic_normalized.csv",
-      "template_inventory_status": "OK",
+      "template_inventory_status": "NO_TEMPLATE_FILES",
       "nepes_reference_files": [
         "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
         "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
@@ -74,10 +74,7 @@
         "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech\\_nepes_reference_schema\\tech_ip_evidence_composite.json",
         "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech\\_nepes_reference_schema\\tech_to_value_bridge_ip_evidence_adjusted.json"
       ],
-      "alias_files_created": [
-        "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech\\tech_chair_summary.md",
-        "C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech\\tech_full_appendix.md"
-      ],
+      "alias_files_created": [],
       "kipris_plus_network_enabled": false,
       "kipris_plus_network_config": {
         "has_key": true,
@@ -97,85 +94,85 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-15T13:19:54",
-          "ended_at": "2026-05-15T13:19:58",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir gaochips"
+          "started_at": "2026-05-17T19:33:52",
+          "ended_at": "2026-05-17T19:33:59",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 諛섎룄泥? --company-dir gaochips"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-15T13:19:58",
-          "ended_at": "2026-05-15T13:20:00",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
+          "started_at": "2026-05-17T19:33:59",
+          "ended_at": "2026-05-17T19:34:03",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 諛섎룄泥? --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_kipris_tech_ml_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-15T13:20:00",
-          "ended_at": "2026-05-15T13:20:02",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-17T19:34:03",
+          "ended_at": "2026-05-17T19:34:04",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 諛섎룄泥? --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_tech_ip_legal_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-15T13:20:02",
-          "ended_at": "2026-05-15T13:20:04",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-17T19:34:04",
+          "ended_at": "2026-05-17T19:34:08",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 諛섎룄泥? --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-15T13:20:04",
-          "ended_at": "2026-05-15T13:20:04",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
+          "started_at": "2026-05-17T19:34:08",
+          "ended_at": "2026-05-17T19:34:08",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 諛섎룄泥? --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_tech_ip_evidence_composite",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-15T13:20:04",
-          "ended_at": "2026-05-15T13:20:05",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-17T19:34:08",
+          "ended_at": "2026-05-17T19:34:08",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 諛섎룄泥? --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-15T13:20:05",
-          "ended_at": "2026-05-15T13:20:10",
+          "started_at": "2026-05-17T19:34:08",
+          "ended_at": "2026-05-17T19:34:15",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir gaochips --company 가온칩스"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-15T13:20:10",
-          "ended_at": "2026-05-15T13:20:15",
+          "started_at": "2026-05-17T19:34:15",
+          "ended_at": "2026-05-17T19:34:21",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir gaochips"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-15T13:20:15",
-          "ended_at": "2026-05-15T13:20:20",
+          "started_at": "2026-05-17T19:34:21",
+          "ended_at": "2026-05-17T19:34:24",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir gaochips --company 가온칩스"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-15T13:20:20",
-          "ended_at": "2026-05-15T13:20:21",
+          "started_at": "2026-05-17T19:34:24",
+          "ended_at": "2026-05-17T19:34:24",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech --slug gaochips --company-name 가온칩스"
         }
       ],
       "artifacts": {
-        "file_count": 60,
+        "file_count": 64,
         "required_missing": [],
         "optional_exists": {
           "source_csv": true,
@@ -210,6 +207,8 @@
           "gaochips_tech_formula_rules.md",
           "gaochips_tech_full_appendix.md",
           "gaochips_tech_high_quality_report.md",
+          "gaochips_tech_intake_value_evidence.json",
+          "gaochips_tech_intake_value_evidence.md",
           "gaochips_tech_investor_scorecard.md",
           "gaochips_tech_ip_evidence_composite.json",
           "gaochips_tech_ip_evidence_composite.md",
@@ -240,6 +239,8 @@
           "tech_full_appendix.md",
           "tech_intake_manifest.json",
           "tech_intake_manifest.md",
+          "tech_intake_value_evidence.json",
+          "tech_intake_value_evidence.md",
           "tech_investor_scorecard.json",
           "tech_ip_evidence_composite.json",
           "tech_ip_legal_features.json",

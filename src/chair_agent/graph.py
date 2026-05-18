@@ -17,6 +17,7 @@ except Exception:
 from langgraph.graph import END, START, StateGraph
 
 from common.output_paths import agent_output_path, rel_project_path, write_json
+from common.agent_history import load_agent_snapshot, save_agent_run_result, save_auditor_chair_packet_result
 
 from .adapters import (
     run_finance_for_chair,
@@ -1368,7 +1369,112 @@ def _extract_final_recommendation(report: str) -> str:
     return "보유"
 
 
+def _db_only_output_enabled() -> bool:
+    """Chair 산출물을 파일 대신 agent_history.db에 저장할지 여부."""
+    return _env_bool("ALPHAPROVE_DB_ONLY_OUTPUT", False)
+
+
+def _history_output_run_id() -> str:
+    run_id = os.getenv("ALPHAPROVE_HISTORY_RUN_ID", "").strip()
+    if run_id:
+        return run_id
+    as_of_date = os.getenv("ALPHAPROVE_AS_OF_DATE", "live").strip() or "live"
+    return f"chair_db_only_{as_of_date}"
+
+
+def _history_output_as_of_date() -> str:
+    return os.getenv("ALPHAPROVE_AS_OF_DATE", os.getenv("ALPHAPROVE_DB_AS_OF_DATE", "live")).strip() or "live"
+
+
+def _history_output_field() -> str:
+    return os.getenv("ALPHAPROVE_FIELD", os.getenv("CHAIR_DATA_INTAKE_FIELD", "반도체")).strip() or "반도체"
+
+
+
+
+def _save_auditor_chair_packet_to_db_enabled() -> bool:
+    """First Auditor -> Chair handoff packet도 DB에 저장할지 여부."""
+    # DB-only 실행에서는 기본적으로 저장한다. 별도 env로 끌 수 있다.
+    if _env_bool("ALPHAPROVE_SKIP_AUDITOR_CHAIR_PACKET_DB_SAVE", False):
+        return False
+    return _db_only_output_enabled() or _env_bool("ALPHAPROVE_SAVE_AUDITOR_CHAIR_PACKET_TO_DB", False)
+
+
+def _build_auditor_chair_packet_payload(
+    *,
+    company: str,
+    company_dir: str,
+    compact_packets: list[dict[str, Any]],
+    audit_result: dict[str, Any],
+) -> dict[str, Any]:
+    """auditor_chair_packet.json과 동일한 역할의 DB 저장용 payload를 만든다."""
+    qd = _extract_quantitative_decision(audit_result, company_dir)
+    payload = {
+        "artifact": "auditor_chair_packet",
+        "schema_version": "history_db_v2",
+        "company": company,
+        "company_dir": company_dir,
+        "field": _history_output_field(),
+        "as_of_date": _history_output_as_of_date(),
+        "run_id": _history_output_run_id(),
+        "packets": compact_packets,
+        "compact_packets": compact_packets,
+        "quantitative_decision": qd,
+        "auditor_result": audit_result,
+        "packet_policy": "Saved to agent_history.db instead of local auditor_chair_packet.json for dated historical replay.",
+    }
+    return payload
+
+
+def _save_auditor_chair_packet_to_db(
+    *,
+    company: str,
+    company_dir: str,
+    compact_packets: list[dict[str, Any]],
+    audit_result: dict[str, Any],
+) -> None:
+    if not _save_auditor_chair_packet_to_db_enabled():
+        return
+
+    run_id = _history_output_run_id()
+    as_of_date = _history_output_as_of_date()
+    field = _history_output_field()
+    payload = _build_auditor_chair_packet_payload(
+        company=company,
+        company_dir=company_dir,
+        compact_packets=compact_packets,
+        audit_result=audit_result,
+    )
+    metadata = {
+        "db_only_output": _db_only_output_enabled(),
+        "history_replay": _agent_history_replay_enabled(),
+        "source": "chair_agent.graph.auditor_hook_node",
+        "packet_count": len(compact_packets),
+        "virtual_path": f"db://agent_run_results/{run_id}/{as_of_date}/{field}/{company_dir}/auditor/auditor_chair_packet_json",
+    }
+    save_auditor_chair_packet_result(
+        run_id=run_id,
+        as_of_date=as_of_date,
+        field=field,
+        company_dir=company_dir,
+        company_name=company,
+        packet=payload,
+        metadata=metadata,
+    )
+    print(
+        "[Chair] Auditor→Chair packet DB 저장 완료: "
+        f"run_id={run_id}, as_of_date={as_of_date}, company_dir={company_dir}, packets={len(compact_packets)}"
+    )
+
+def _virtual_db_output_path(company_dir: str, filename: str) -> Path:
+    # 실제 파일은 만들지 않는다. output_files에 남기는 식별자 역할만 한다.
+    return Path("data") / "_db_only" / "chair" / company_dir / filename
+
+
 def _write_report(company_dir: str, report: str) -> Path:
+    if _db_only_output_enabled():
+        return _virtual_db_output_path(company_dir, f"{company_dir}_chair_report.md")
+
     path = agent_output_path(company_dir, "chair", f"{company_dir}_chair_report.md")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(report, encoding="utf-8")
@@ -1376,13 +1482,75 @@ def _write_report(company_dir: str, report: str) -> Path:
 
 
 def _write_chair_json(company_dir: str, payload: dict[str, Any]) -> dict[str, str]:
-    primary = agent_output_path(company_dir, "chair", f"{company_dir}_chair.json")
-    packet = agent_output_path(company_dir, "chair", f"{company_dir}_chair_agent_packet.json")
+    db_only = _db_only_output_enabled()
+    primary = agent_output_path(company_dir, "chair", f"{company_dir}_chair.json", create=not db_only)
+    packet = agent_output_path(company_dir, "chair", f"{company_dir}_chair_agent_packet.json", create=not db_only)
+
+    if db_only:
+        primary = _virtual_db_output_path(company_dir, f"{company_dir}_chair.json")
+        packet = _virtual_db_output_path(company_dir, f"{company_dir}_chair_agent_packet.json")
+
     payload = dict(payload)
     payload.setdefault("output_files", {}).update({
         "chair_json": rel_project_path(primary),
         "chair_agent_packet_json": rel_project_path(packet),
     })
+
+    if db_only:
+        run_id = _history_output_run_id()
+        as_of_date = _history_output_as_of_date()
+        field = _history_output_field()
+        company_name = str(payload.get("company") or company_dir)
+        report_text = str(payload.get("chair_report") or "")
+        metadata = {
+            "db_only_output": True,
+            "history_replay": _agent_history_replay_enabled(),
+            "chair_json_virtual_path": rel_project_path(primary),
+            "chair_agent_packet_virtual_path": rel_project_path(packet),
+            "chair_report_virtual_path": rel_project_path(_virtual_db_output_path(company_dir, f"{company_dir}_chair_report.md")),
+        }
+
+        save_agent_run_result(
+            run_id=run_id,
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            company_name=company_name,
+            agent="chair",
+            output_kind="chair_json",
+            payload=payload,
+            source_mode="chair_db_only_output",
+            metadata=metadata,
+        )
+        save_agent_run_result(
+            run_id=run_id,
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            company_name=company_name,
+            agent="chair",
+            output_kind="chair_agent_packet_json",
+            payload=payload,
+            source_mode="chair_db_only_output",
+            metadata=metadata,
+        )
+        save_agent_run_result(
+            run_id=run_id,
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            company_name=company_name,
+            agent="chair",
+            output_kind="chair_report_md",
+            content_text=report_text,
+            source_mode="chair_db_only_output",
+            metadata=metadata,
+        )
+        return {
+            "chair_json": f"db://agent_run_results/{run_id}/{as_of_date}/{field}/{company_dir}/chair/chair_json",
+            "chair_agent_packet_json": f"db://agent_run_results/{run_id}/{as_of_date}/{field}/{company_dir}/chair/chair_agent_packet_json",
+        }
+
     write_json(primary, payload)
     write_json(packet, payload)
     return {"chair_json": rel_project_path(primary), "chair_agent_packet_json": rel_project_path(packet)}
@@ -1393,18 +1561,144 @@ def _chair_csv_env(name: str, default: str) -> list[str]:
     return [chunk.strip() for chunk in str(raw).replace(";", ",").split(",") if chunk.strip()]
 
 
+def _agent_history_replay_enabled() -> bool:
+    """Return True when Chair should use stored agent snapshots instead of live intake."""
+    return _env_bool("ALPHAPROVE_USE_AGENT_HISTORY", False)
+
+
+def _agent_history_as_of_date() -> str:
+    as_of_date = os.getenv("ALPHAPROVE_AS_OF_DATE", "").strip()
+    if not as_of_date:
+        raise RuntimeError(
+            "ALPHAPROVE_USE_AGENT_HISTORY=1 이지만 ALPHAPROVE_AS_OF_DATE가 없습니다. "
+            "예: $env:ALPHAPROVE_AS_OF_DATE='2025-05-01'"
+        )
+    return as_of_date
+
+
+def _agent_history_field() -> str:
+    return os.getenv("ALPHAPROVE_FIELD", os.getenv("CHAIR_DATA_INTAKE_FIELD", "반도체")).strip() or "반도체"
+
+
+def _agent_history_required_agents() -> list[str]:
+    """Agents required for a historical Chair replay.
+
+    Data Intake itself is not removed from the pipeline. In replay mode, this node
+    becomes an input-readiness check against data/agent_history.db so that latest
+    live intake files are not regenerated before the Chair run.
+    """
+    default = ",".join([agent for agent in AGENT_ORDER if agent in {"finance", "market", "tech", "valuation", "issue", "macro"}])
+    return _chair_csv_env("ALPHAPROVE_HISTORY_REQUIRED_AGENTS", default)
+
+
+def _validate_agent_history_snapshots(
+    *,
+    company_dir: str,
+    company: str,
+    field: str,
+    as_of_date: str,
+    agents: list[str],
+) -> dict[str, Any]:
+    """Validate that all required historical agent snapshots exist.
+
+    This deliberately checks only the stored snapshot presence. It does not run
+    live Data Intake and does not regenerate any agent files. Missing snapshots
+    fail fast to prevent mixing current/live data with historical replay data.
+    """
+    found: list[str] = []
+    missing: list[str] = []
+
+    for agent in agents:
+        payload = load_agent_snapshot(
+            as_of_date=as_of_date,
+            field=field,
+            company_dir=company_dir,
+            agent=agent,
+        )
+        if payload is None:
+            missing.append(agent)
+        else:
+            found.append(agent)
+
+    if missing:
+        raise RuntimeError(
+            "[Chair] Agent History Replay snapshot 누락: "
+            f"field={field}, as_of_date={as_of_date}, company_dir={company_dir}, "
+            f"company={company}, missing={missing}. "
+            "먼저 scripts/archive_agent_outputs_to_history_db.py 또는 as_of_date 생성 파이프라인으로 저장하세요."
+        )
+
+    return {
+        "status": "HISTORY_REPLAY_READY",
+        "mode": "AGENT_HISTORY_REPLAY",
+        "reason": "latest live Data Intake was not rerun; stored agent snapshots were validated",
+        "field": field,
+        "as_of_date": as_of_date,
+        "company_dir": company_dir,
+        "company": company,
+        "required_agents": agents,
+        "found_agents": found,
+        "missing_agents": missing,
+        "source": "data/agent_history.db",
+    }
+
+
 def data_intake_node(state: ChairState) -> dict[str, Any]:
+    """Prepare Chair inputs.
+
+    Normal/live mode:
+        Run Data Intake before specialist agents, as before.
+
+    Agent-history replay mode:
+        Do not regenerate latest Data Intake files. Instead, validate that
+        data/agent_history.db already contains the required as_of_date agent
+        snapshots. This keeps Data Intake conceptually required for snapshot
+        creation, while preventing current/live files from being mixed into a
+        historical Chair replay.
+    """
+    if _agent_history_replay_enabled():
+        as_of_date = _agent_history_as_of_date()
+        field = _agent_history_field()
+        agents = _agent_history_required_agents()
+
+        print("[Chair] 입력 준비 모드: AGENT_HISTORY_REPLAY")
+        print("[Chair] 최신 Data Intake 재실행하지 않음")
+        print(
+            f"[Chair] agent_history.db snapshot 검증 중... "
+            f"field={field}, as_of_date={as_of_date}, agents={agents}"
+        )
+
+        result = _validate_agent_history_snapshots(
+            company_dir=state["company_dir"],
+            company=state["company"],
+            field=field,
+            as_of_date=as_of_date,
+            agents=agents,
+        )
+
+        print(f"[Chair] agent_history.db snapshot 검증 완료 → found={result['found_agents']}")
+        return {"data_intake_result": result}
+
     env_default = _env_bool("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", True)
     run_flag = bool(state.get("run_data_intake")) or env_default
+
     if _env_bool("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", False):
         run_flag = False
+
     if not run_flag:
-        return {"data_intake_result": {"status": "SKIPPED", "reason": "chair data intake disabled"}}
+        return {
+            "data_intake_result": {
+                "status": "SKIPPED",
+                "mode": "LIVE_DATA_INTAKE_DISABLED",
+                "reason": "chair live data intake disabled",
+            }
+        }
 
     agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "macro,finance,tech,valuation")
     field = os.getenv("CHAIR_DATA_INTAKE_FIELD", "반도체")
     print("[Chair] Data Intake 선행 실행 중...")
     print(f"[Chair] Data Intake agents={agents}")
+
     try:
         from data_intake.runner import run_data_intake
 
@@ -1426,15 +1720,23 @@ def data_intake_node(state: ChairState) -> dict[str, Any]:
                 agents=agents,
                 continue_on_error=True,
             )
+
         print(f"[Chair] Data Intake 완료 → status={result.get('status') if isinstance(result, dict) else type(result).__name__}")
         return {"data_intake_result": result}
+
     except Exception as exc:
         print(f"[Chair] Data Intake 실패 → 에이전트 실행은 계속 진행: {exc}")
         return {"data_intake_result": {"status": "FAILED", "error": str(exc)}}
 
 
+def _agent_input_log_message(agent: str) -> str:
+    if _agent_history_replay_enabled():
+        return f"[Chair] {agent} 입력 패킷 준비 중..."
+    return f"[Chair] {agent} 에이전트 실행 중..."
+
+
 def _run_agent_node(state: ChairState, agent: str, runner) -> dict[str, Any]:
-    print(f"[Chair] {agent} 에이전트 실행 중...")
+    print(_agent_input_log_message(agent))
     try:
         packet = runner(state["company_dir"], state["company"])
     except Exception as exc:
@@ -1504,6 +1806,12 @@ def auditor_hook_node(state: ChairState) -> dict[str, Any]:
 
     compact_packets = _extract_compact_packets(result, state["company_dir"])
     print(f"[Chair] Auditor compact packet 수신: {[_agent_name(p) for p in compact_packets]}")
+    _save_auditor_chair_packet_to_db(
+        company=state["company"],
+        company_dir=state["company_dir"],
+        compact_packets=compact_packets,
+        audit_result=result,
+    )
     return {"audited_opinions": compact_packets, "auditor_result": result}
 
 

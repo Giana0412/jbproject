@@ -1,12 +1,5 @@
 from __future__ import annotations
 
-"""Prompt/rubric text for the local 3-stage First Auditor.
-
-The current First Auditor path is deterministic and does not require web verification or
-LLM judge calls. These strings are kept as a central documentation/rubric catalog so that
-future LLM-assisted audit modes can use the same policy without changing specialist agents.
-"""
-
 from typing import Final
 
 SYSTEM_PROMPT: Final[str] = """

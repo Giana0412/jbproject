@@ -1620,3 +1620,91 @@ try:  # pragma: no cover - runtime compatibility wrapper
         return summary
 except Exception:
     pass
+
+# ---------------------------------------------------------------------------
+# Tech Intake Value Evidence Bridge merge wrapper
+# ---------------------------------------------------------------------------
+# This wrapper keeps Tech Agent ownership intact while allowing tech_intake to
+# enrich Chair-facing checkpoints with customer adoption / mass production /
+# revenue conversion / IP quality / margin-FCF linkage evidence.
+try:  # pragma: no cover - runtime compatibility wrapper
+    _ap_value_evidence_original_build_tech_chair_summary = build_tech_chair_summary  # type: ignore[name-defined]
+
+    def build_tech_chair_summary(*args, **kwargs):  # type: ignore[no-redef]
+        summary = _ap_value_evidence_original_build_tech_chair_summary(*args, **kwargs)
+        if not isinstance(summary, dict):
+            return summary
+        try:
+            company_dir = kwargs.get("company_dir") or kwargs.get("company_slug") or kwargs.get("slug")
+            company_name = kwargs.get("company_name") or kwargs.get("company") or kwargs.get("name")
+            field = kwargs.get("field") or kwargs.get("sector") or summary.get("field") or "반도체"
+            if company_dir is None and args:
+                company_dir = args[0]
+            if company_name is None and len(args) >= 2:
+                company_name = args[1]
+            company_dir = str(company_dir or summary.get("company_dir") or summary.get("company_slug") or "").strip()
+            company_name = str(company_name or summary.get("company") or summary.get("company_name") or "").strip()
+            if not company_dir:
+                return summary
+
+            from data_intake.tech_intake.value_evidence_bridge import (
+                generate_value_evidence_bridge,
+                merge_value_evidence_into_summary,
+                render_value_evidence_bridge_md,
+            )
+
+            bridge = generate_value_evidence_bridge(
+                company_dir=company_dir,
+                company=company_name or None,
+                field=str(field or "반도체"),
+                write=True,
+                merge_summary=False,
+            )
+            summary = merge_value_evidence_into_summary(summary, bridge)
+
+            # Persist/update the dedicated summary files after the previous wrappers.
+            try:
+                tech_dir = _ipev_resolve_tech_dir(  # type: ignore[name-defined]
+                    field=str(field or "반도체"),
+                    company_name=company_name,
+                    company_slug=company_dir,
+                )
+            except Exception:
+                tech_dir = None
+            if tech_dir is not None:
+                import json as _ve_json
+                from pathlib import Path as _VEPath
+                slug = company_dir
+                json_candidates = [
+                    _VEPath(tech_dir) / "tech_chair_summary.json",
+                    _VEPath(tech_dir) / f"{slug}_tech_chair_summary.json",
+                ]
+                for p in json_candidates:
+                    try:
+                        p.parent.mkdir(parents=True, exist_ok=True)
+                        p.write_text(_ve_json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+                    except Exception:
+                        pass
+                md_block = "\n\n<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_START -->\n" + render_value_evidence_bridge_md(bridge).strip() + "\n<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->\n"
+                for p in [_VEPath(tech_dir) / "tech_chair_summary.md", _VEPath(tech_dir) / f"{slug}_tech_chair_summary.md"]:
+                    try:
+                        if p.exists():
+                            txt = p.read_text(encoding="utf-8", errors="replace")
+                            start = "<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_START -->"
+                            end = "<!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->"
+                            if start in txt and end in txt:
+                                before = txt.split(start, 1)[0].rstrip()
+                                after = txt.split(end, 1)[1].lstrip()
+                                txt = before + md_block + after
+                            else:
+                                txt = txt.rstrip() + md_block
+                            p.write_text(txt, encoding="utf-8")
+                    except Exception:
+                        pass
+        except Exception as exc:
+            warnings = list(summary.get("warnings") or [])
+            warnings.append(f"value_evidence_bridge_merge_failed: {exc}")
+            summary["warnings"] = warnings
+        return summary
+except Exception:
+    pass

@@ -1,12 +1,12 @@
 {
   "packet_version": "first_auditor_fixed_3stage_local_v2",
-  "created_at": "2026-05-15T06:30:46.266933+00:00",
+  "created_at": "2026-05-17T23:54:48.756511+00:00",
   "company_dir": "hanmi",
   "company": "한미반도체",
   "stage_count": 3,
   "retry_rounds_enabled": false,
   "legacy_max_rounds_arg": 1,
-  "pass_threshold": 0.8,
+  "pass_threshold": 0.75,
   "web_check_enabled": false,
   "auditor_llm_judge_enabled": false,
   "three_stage_policy": {
@@ -16,14 +16,11 @@
   },
   "result": {
     "stage_count": 3,
-    "passed": false,
-    "pass_threshold": 0.8,
-    "min_actual_match_ratio": 0.6256,
-    "avg_actual_match_ratio": 0.8259,
-    "failed_agents": [
-      "market",
-      "tech"
-    ],
+    "passed": true,
+    "pass_threshold": 0.75,
+    "min_actual_match_ratio": 0.8474,
+    "avg_actual_match_ratio": 0.8941,
+    "failed_agents": [],
     "agent_results": {
       "finance": {
         "agent": "finance",
@@ -31,7 +28,7 @@
         "passed": true,
         "actual_match": 0.8631,
         "actual_match_ratio": 0.8631,
-        "pass_threshold": 0.8,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 0.8425,
           "stage2_framework": 0.8333,
@@ -65,6 +62,8 @@
               "issues": [],
               "warnings": [],
               "checked_company_fields": [
+                "hanmi",
+                "한미반도체",
                 "한미반도체",
                 "hanmi",
                 "한미반도체"
@@ -181,30 +180,45 @@
       },
       "market": {
         "agent": "market",
-        "status": "FAIL",
-        "passed": false,
-        "actual_match": 0.6256,
-        "actual_match_ratio": 0.6256,
-        "pass_threshold": 0.8,
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.8474,
+        "actual_match_ratio": 0.8474,
+        "pass_threshold": 0.75,
         "stage_scores": {
-          "stage1_basic_consistency": 0.8425,
-          "stage2_framework": 0.25,
-          "stage3_decision_readiness": 0.7
+          "stage1_basic_consistency": 0.7353,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.9
         },
         "stages": {
           "stage1": {
             "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
-            "score": 0.8425,
+            "score": 0.7353,
             "numeric_guardrail": {
-              "score": 0.65,
-              "checked_numbers": 14,
+              "score": 0.4118,
+              "checked_numbers": 34,
               "matched_numbers": 14,
               "scale_mismatch_examples": [
-                "claim 9000 ↔ source 009",
-                "claim 9000 ↔ source 009",
-                "claim 9000 ↔ source 009"
+                "claim 2.5 ↔ source 0.02557567584266207",
+                "claim 2.5 ↔ source -25",
+                "claim 2.5 ↔ source -0.02464954624795801",
+                "claim 2.5 ↔ source 251.50",
+                "claim 2.5 ↔ source 25.34000015"
               ],
-              "issues": []
+              "issues": [
+                "possible unit/scale mismatch: 2.5",
+                "possible unit/scale mismatch: 2.5",
+                "possible unit/scale mismatch: 3",
+                "possible unit/scale mismatch: 2.5",
+                "possible unit/scale mismatch: 2.5",
+                "possible unit/scale mismatch: 3",
+                "possible unit/scale mismatch: 98.01",
+                "possible unit/scale mismatch: 100",
+                "possible unit/scale mismatch: 52",
+                "possible unit/scale mismatch: 52",
+                "possible unit/scale mismatch: 409,500원",
+                "possible unit/scale mismatch: 2.25%"
+              ]
             },
             "source_scope_guardrail": {
               "score": 1.0,
@@ -216,51 +230,67 @@
               "warnings": [],
               "checked_company_fields": [
                 "한미반도체",
+                "hanmi",
+                "hanmi",
                 "한미반도체",
                 "한미반도체"
               ],
-              "checked_decision_fields_count": 5,
-              "checked_metric_buckets": []
+              "checked_decision_fields_count": 2,
+              "checked_metric_buckets": [
+                "annual_return",
+                "mdd"
+              ]
             },
-            "issues": [],
+            "issues": [
+              "possible unit/scale mismatch: 2.5",
+              "possible unit/scale mismatch: 2.5",
+              "possible unit/scale mismatch: 3",
+              "possible unit/scale mismatch: 2.5",
+              "possible unit/scale mismatch: 2.5",
+              "possible unit/scale mismatch: 3",
+              "possible unit/scale mismatch: 98.01",
+              "possible unit/scale mismatch: 100",
+              "possible unit/scale mismatch: 52",
+              "possible unit/scale mismatch: 52",
+              "possible unit/scale mismatch: 409,500원",
+              "possible unit/scale mismatch: 2.25%"
+            ],
             "warnings": []
           },
           "stage2": {
             "stage": "stage2_literature_ib_deeptech_framework_validation",
-            "score": 0.25,
+            "score": 1.0,
             "framework_sources": [
               "return-risk-liquidity-volatility decomposition",
               "market signal must be separated from company fundamentals and news noise"
             ],
             "coverage": {
-              "return": false,
-              "drawdown": false,
-              "liquidity": false,
+              "return": true,
+              "drawdown": true,
+              "liquidity": true,
               "volatility": true
             },
-            "issues": [
-              "framework criterion not visible: return",
-              "framework criterion not visible: drawdown",
-              "framework criterion not visible: liquidity"
-            ]
+            "issues": []
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 0.7,
+            "score": 0.9,
             "decision": {
               "agent": "market",
               "agent_ko": "시장",
-              "signal": 0.25,
-              "recommendation": "매수",
+              "signal": -0.1,
+              "recommendation": "보유",
               "basis": [
-                "market_score 80.00/100"
+                "market_score 80.00/100",
+                "연수익률 -45.76%",
+                "MDD -68.15%"
               ],
               "components": {
                 "market_score": 0.7142857142857143,
-                "annual_return": 0.0,
-                "mdd": 0.0,
+                "annual_return": -1.0,
+                "mdd": -1.0,
                 "liquidity": 0.0,
-                "volatility": 0.0
+                "volatility": 1.0
               }
             },
             "issues": []
@@ -269,122 +299,109 @@
         "decision": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": 0.25,
-          "recommendation": "매수",
+          "signal": -0.1,
+          "recommendation": "보유",
           "basis": [
-            "market_score 80.00/100"
+            "market_score 80.00/100",
+            "연수익률 -45.76%",
+            "MDD -68.15%"
           ],
           "components": {
             "market_score": 0.7142857142857143,
-            "annual_return": 0.0,
-            "mdd": 0.0,
+            "annual_return": -1.0,
+            "mdd": -1.0,
             "liquidity": 0.0,
-            "volatility": 0.0
+            "volatility": 1.0
           }
         },
         "issues": [
-          "framework criterion not visible: return",
-          "framework criterion not visible: drawdown",
-          "framework criterion not visible: liquidity"
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 3",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 3",
+          "possible unit/scale mismatch: 98.01",
+          "possible unit/scale mismatch: 100",
+          "possible unit/scale mismatch: 52",
+          "possible unit/scale mismatch: 52",
+          "possible unit/scale mismatch: 409,500원",
+          "possible unit/scale mismatch: 2.25%"
         ],
         "supported_claims": [
-          "한미반도체에 대해 검증 가능한 핵심 근거는 다음과 같습니다. 한미반도체 마켓 분석 total_score 값은 80점입니다. 한미반도체 stock_data.current_price 값은 409500입니다. 한미반도체 stock_data.change 값은 9000입니다. 한미반도체 stock_data.change_rate 값은 2.25%입니다. 한미반도체 stock_data.raw.clpr 값은 409500입니다.",
-          "한미반도체 마켓 분석 total_score 값은 80점입니다.",
-          "한미반도체 stock_data.current_price 값은 409500입니다.",
-          "한미반도체 stock_data.change 값은 9000입니다.",
-          "한미반도체 stock_data.change_rate 값은 2.25%입니다.",
-          "한미반도체 stock_data.raw.clpr 값은 409500입니다.",
-          "한미반도체 stock_data.raw.vs 값은 9000입니다.",
-          "stock_data.raw.fltRt 값은 2.25%입니다."
+          "시장 측면에서는 한미반도체는 반도체 후공정 장비 분야에서 TC본더, 소 장비, EMI 실드, 2.5D 본더 등을 생산하며, 적층·절단 공정에 특화되어 있습니다. 한미반도체는 반도체 제조용 장비, 특히 후공정 장비 분야에서 2.5D, 3D 구조 반도체 구현에 필수적인 열압착 본딩 장비와 HBM 개별 칩 검사 장비를 제공하며 차별성을 확보하고 있습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
+          "AI·HBM 시장의 폭발적인 수요 증가 근거는 AI·HBM 반도체 시장의 성장 전망입니다.",
+          "첨단 반도체 장비 국산화 정책 수혜 근거는 정부 정책 및 반도체 장비 산업 성장 전망입니다.",
+          "산업 성장성: 한미반도체는 반도체 후공정 장비 분야에서 TC본더, 소 장비, EMI 실드, 2.5D 본더 등을 생산하며, 적층·절단 공정에 특화되어 있습니다. AI·HBM 반도체 시장의 폭발적인 수요와 HBM 공급 부족 지속으로 인해 성장기 초입에 있으며, 첨단 장비 수요 급증으로 국산화 기회도 존재합니다.",
+          "밸류체인 포지션: 한미반도체는 반도체 제조용 장비, 특히 후공정 장비 분야에서 2.5D, 3D 구조 반도체 구현에 필수적인 열압착 본딩 장비와 HBM 개별 칩 검사 장비를 제공하며 차별성을 확보하고 있습니다. 이는 AI·HBM 시장 성장의 직접적인 수혜를 받을 수 있는 위치입니다.",
+          "거시·경기 신호: OECD 경기선행지수가 98.01로 기준점(100) 하회하며 경기 둔화 가능성을 시사합니다. 이는 전반적인 투자 심리에 부정적인 영향을 줄 수 있습니다.",
+          "거시 경제 불확실성 및 경기 둔화 가능성 수준은 중이며, 근거는 OECD 경기선행지수 하회입니다.",
+          "높은 52주 베타로 인한 주가 변동성 확대 수준은 중이며, 근거는 52주 베타 1.64입니다."
         ],
         "unsupported_claims": [
-          "framework criterion not visible: return",
-          "framework criterion not visible: drawdown",
-          "framework criterion not visible: liquidity"
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 3",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 3",
+          "possible unit/scale mismatch: 98.01",
+          "possible unit/scale mismatch: 100"
         ]
       },
       "tech": {
         "agent": "tech",
-        "status": "FAIL",
-        "passed": false,
-        "actual_match": 0.7985,
-        "actual_match_ratio": 0.7985,
-        "pass_threshold": 0.8,
+        "status": "PASS",
+        "passed": true,
+        "actual_match": 0.8759,
+        "actual_match_ratio": 0.8759,
+        "pass_threshold": 0.75,
         "stage_scores": {
-          "stage1_basic_consistency": 0.6125,
-          "stage2_framework": 1.0,
-          "stage3_decision_readiness": 1.0
+          "stage1_basic_consistency": 0.946,
+          "stage2_framework": 0.8,
+          "stage3_decision_readiness": 0.8
         },
         "stages": {
           "stage1": {
             "stage": "stage1_basic_hallucination_unit_scope_consistency_guardrail",
-            "score": 0.6125,
+            "score": 0.946,
             "numeric_guardrail": {
-              "score": 0.65,
-              "checked_numbers": 6,
-              "matched_numbers": 6,
-              "scale_mismatch_examples": [
-                "claim 500건 ↔ source 005",
-                "claim 311건 ↔ source -31",
-                "claim 311건 ↔ source -31"
-              ],
+              "score": 1.0,
+              "checked_numbers": 4,
+              "matched_numbers": 4,
+              "scale_mismatch_examples": [],
               "issues": []
             },
             "source_scope_guardrail": {
-              "score": 1.0,
-              "issues": []
+              "score": 0.82,
+              "issues": [
+                "template/request/missing-context phrase detected"
+              ]
             },
             "consistency_guardrail": {
-              "score": 0.08,
-              "issues": [
-                "legacy confidence out of expected range at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.patent_count: 896",
-                "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=79.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=79.85; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=80.85; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=79.85; tech_chair_summary.tech_to_value.investor_final_tech_score=71.52)"
-              ],
-              "warnings": [
-                "buy and hold labels both appear in legacy decision-like fields",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.selected_ml.evidence_confidence.score: 88.0",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.selected_ml.evidence_confidence.direct_dimension_count: 4",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 82.0",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 82.0",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 8",
-                "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 4",
-                "same-metric value dispersion for registered_patents: ratio≈3.4 (tech_to_value_inputs.kipris_tech_ml_features.core_counts.registered_patents_estimated=511.0; tech_chair_summary.ip_quant_signals.registered_patents=1723.0; tech_chair_summary.selected_ml.ip_legal_stability.registered_patents_estimated=511.0; tech_chair_summary.ip_legal_features.registered_patents_estimated=511.0; tech_chair_summary.kipris_tech_ml_features.core_counts.registered_patents_estimated=511.0)"
-              ],
+              "score": 1.0,
+              "issues": [],
+              "warnings": [],
               "checked_company_fields": [
                 "한미반도체",
                 "hanmi",
-                "한미반도체",
                 "hanmi",
                 "한미반도체",
-                "한미반도체",
-                "한미반도체",
-                "hanmi"
+                "한미반도체"
               ],
-              "checked_decision_fields_count": 77,
+              "checked_decision_fields_count": 2,
               "checked_metric_buckets": [
-                "patent_count",
-                "registered_patents",
                 "tech_score"
               ]
             },
             "issues": [
-              "legacy confidence out of expected range at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.patent_count: 896",
-              "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=79.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=79.85; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=80.85; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=79.85; tech_chair_summary.tech_to_value.investor_final_tech_score=71.52)"
+              "template/request/missing-context phrase detected"
             ],
-            "warnings": [
-              "buy and hold labels both appear in legacy decision-like fields",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.selected_ml.evidence_confidence.score: 88.0",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.selected_ml.evidence_confidence.direct_dimension_count: 4",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.score: 82.0",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.score: 82.0",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.evidence_count: 8",
-              "legacy confidence appears to use 0-100 scale at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.claim_count: 4",
-              "same-metric value dispersion for registered_patents: ratio≈3.4 (tech_to_value_inputs.kipris_tech_ml_features.core_counts.registered_patents_estimated=511.0; tech_chair_summary.ip_quant_signals.registered_patents=1723.0; tech_chair_summary.selected_ml.ip_legal_stability.registered_patents_estimated=511.0; tech_chair_summary.ip_legal_features.registered_patents_estimated=511.0; tech_chair_summary.kipris_tech_ml_features.core_counts.registered_patents_estimated=511.0)"
-            ]
+            "warnings": []
           },
           "stage2": {
             "stage": "stage2_literature_ib_deeptech_framework_validation",
-            "score": 1.0,
+            "score": 0.8,
             "framework_sources": [
               "Financing Deep Tech: technology validation, first pilot, first commercial contract, early commercialization, scale-up",
               "Missing Middle: commercialization and scale-up evidence are required before valuation uplift",
@@ -395,35 +412,32 @@
               "technology": true,
               "commercialization": true,
               "ip_quality": true,
-              "rnd": true,
+              "rnd": false,
               "bridge": true
             },
-            "issues": []
+            "issues": [
+              "framework criterion not visible: rnd"
+            ]
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 1.0,
+            "score": 0.8,
             "decision": {
               "agent": "tech",
               "agent_ko": "기술",
-              "signal": 0.3525,
+              "signal": 0.3064,
               "recommendation": "매수",
               "basis": [
-                "Tech 최종/Bridge 점수 79.85/100",
-                "peer percentile 70.79",
-                "IP Evidence Composite 40.14/100",
-                "특허 레코드 896건",
-                "등록특허 511건",
-                "존속 가능 특허 321건",
-                "기존 Tech Agent 내부 판단 참고=보유"
+                "Tech 최종/Bridge 점수 80.85/100",
+                "기존 Tech Agent 내부 판단 참고=매수"
               ],
               "components": {
-                "final_score": 0.567142857142857,
-                "peer_percentile": 0.45114285714285735,
-                "ip_composite": -0.2817142857142857,
-                "ip_quality": 0.7,
+                "final_score": 0.5957142857142855,
+                "peer_percentile": 0.0,
+                "ip_composite": 0.0,
+                "ip_quality": 0.0,
                 "commercialization": 0.35,
-                "original_agent_view_reference": 0.0
+                "original_agent_view_reference": 0.45
               }
             },
             "issues": []
@@ -432,39 +446,38 @@
         "decision": {
           "agent": "tech",
           "agent_ko": "기술",
-          "signal": 0.3525,
+          "signal": 0.3064,
           "recommendation": "매수",
           "basis": [
-            "Tech 최종/Bridge 점수 79.85/100",
-            "peer percentile 70.79",
-            "IP Evidence Composite 40.14/100",
-            "특허 레코드 896건",
-            "등록특허 511건",
-            "존속 가능 특허 321건",
-            "기존 Tech Agent 내부 판단 참고=보유"
+            "Tech 최종/Bridge 점수 80.85/100",
+            "기존 Tech Agent 내부 판단 참고=매수"
           ],
           "components": {
-            "final_score": 0.567142857142857,
-            "peer_percentile": 0.45114285714285735,
-            "ip_composite": -0.2817142857142857,
-            "ip_quality": 0.7,
+            "final_score": 0.5957142857142855,
+            "peer_percentile": 0.0,
+            "ip_composite": 0.0,
+            "ip_quality": 0.0,
             "commercialization": 0.35,
-            "original_agent_view_reference": 0.0
+            "original_agent_view_reference": 0.45
           }
         },
         "issues": [
-          "legacy confidence out of expected range at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.patent_count: 896",
-          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=79.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=79.85; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=80.85; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=79.85; tech_chair_summary.tech_to_value.investor_final_tech_score=71.52)"
+          "template/request/missing-context phrase detected",
+          "framework criterion not visible: rnd"
         ],
         "supported_claims": [
-          "한미반도체의 Tech-to-Value Bridge Score는 79.0/100이며 판정은 VALUE_CONVERSION_CONFIRMED이다.",
-          "한미반도체는 원천 문서 기준 WLP/FOWLP·반도체 패키징·후공정 관련 기술 또는 제품 축을 보유한 기업으로 확인된다.",
-          "한미반도체의 기술성은 사업화 가능성을 보조하지만, 최종 가치평가 가산에는 고객 채택·양산·매출 전환·FCF 개선 근거와의 결합 검증이 필요하다.",
-          "KIPRIS 정규화 데이터 기준 한미반도체 관련 특허는 회사 매칭 500건, 등록 특허 311건, 최근 5년 특허 53건으로 집계된다."
+          "KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다.",
+          "기술성",
+          "수익성 기여",
+          "고객 채택도",
+          "진입장벽",
+          "확장성",
+          "양산성",
+          "한미반도체의 Tech Agent는 기술-사업화 연결성 지표로 bridge_score=80.85, bridge_grade=강, total_score=28.3/35를 제공합니다."
         ],
         "unsupported_claims": [
-          "legacy confidence out of expected range at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.patent_count: 896",
-          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=79.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=79.85; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=80.85; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=79.85; tech_chair_summary.tech_to_value.investor_final_tech_score=71.52)"
+          "template/request/missing-context phrase detected",
+          "framework criterion not visible: rnd"
         ]
       },
       "valuation": {
@@ -473,7 +486,7 @@
         "passed": true,
         "actual_match": 0.9428,
         "actual_match_ratio": 0.9428,
-        "pass_threshold": 0.8,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 0.89,
           "stage2_framework": 1.0,
@@ -497,19 +510,19 @@
             "consistency_guardrail": {
               "score": 0.56,
               "issues": [
-                "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-                "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=668744057721.3159; metrics.peer_comps.target_row.fcf=209512898063.0; metrics.peer_comps.target_row.fcf_margin=0.36330585378684743; metrics.peer_comps.target_row.p_fcf=166.04683206443477)"
+                "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.0060223973415641455; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=166.04683206443477; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.0060223973415641455; metrics.advanced_valuation.market_snapshot.p_fcf_auto=166.04683206443477; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.006049040920872486)",
+                "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1426434454949576; metrics.dcf.wacc=0.1426434454949576; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=690327519537.0)"
               ],
               "warnings": [],
               "checked_company_fields": [
                 "한미반도체",
                 "hanmi",
+                "한미반도체",
                 "hanmi",
                 "한미반도체",
-                "nepes",
-                "네패스",
                 "hanmi",
-                "한미반도체"
+                "한미반도체",
+                "hanmi"
               ],
               "checked_decision_fields_count": 5,
               "checked_metric_buckets": [
@@ -522,8 +535,8 @@
               ]
             },
             "issues": [
-              "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-              "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=668744057721.3159; metrics.peer_comps.target_row.fcf=209512898063.0; metrics.peer_comps.target_row.fcf_margin=0.36330585378684743; metrics.peer_comps.target_row.p_fcf=166.04683206443477)"
+              "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.0060223973415641455; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=166.04683206443477; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.0060223973415641455; metrics.advanced_valuation.market_snapshot.p_fcf_auto=166.04683206443477; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.006049040920872486)",
+              "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1426434454949576; metrics.dcf.wacc=0.1426434454949576; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=690327519537.0)"
             ],
             "warnings": []
           },
@@ -601,8 +614,8 @@
           }
         },
         "issues": [
-          "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=668744057721.3159; metrics.peer_comps.target_row.fcf=209512898063.0; metrics.peer_comps.target_row.fcf_margin=0.36330585378684743; metrics.peer_comps.target_row.p_fcf=166.04683206443477)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.0060223973415641455; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=166.04683206443477; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.0060223973415641455; metrics.advanced_valuation.market_snapshot.p_fcf_auto=166.04683206443477; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.006049040920872486)",
+          "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1426434454949576; metrics.dcf.wacc=0.1426434454949576; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=690327519537.0)"
         ],
         "supported_claims": [
           "한미반도체 Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 14.26%, DCF 내재주가 18,027원, 현재가 대비 괴리율 -95.06%를 산출했습니다. 검증 상태는 PASS이며 workbook과 dashboard payload가 생성되었습니다.",
@@ -611,8 +624,8 @@
           "한미반도체 Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 PASS입니다."
         ],
         "unsupported_claims": [
-          "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=668744057721.3159; metrics.peer_comps.target_row.fcf=209512898063.0; metrics.peer_comps.target_row.fcf_margin=0.36330585378684743; metrics.peer_comps.target_row.p_fcf=166.04683206443477)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.0060223973415641455; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=166.04683206443477; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.0060223973415641455; metrics.advanced_valuation.market_snapshot.p_fcf_auto=166.04683206443477; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.006049040920872486)",
+          "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1426434454949576; metrics.dcf.wacc=0.1426434454949576; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=690327519537.0)"
         ]
       },
       "issue": {
@@ -621,7 +634,7 @@
         "passed": true,
         "actual_match": 0.8806,
         "actual_match_ratio": 0.8806,
-        "pass_threshold": 0.8,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 0.8425,
           "stage2_framework": 1.0,
@@ -651,8 +664,10 @@
               "warnings": [],
               "checked_company_fields": [
                 "한미반도체",
+                "hanmi",
                 "한미반도체",
-                "hanmi"
+                "hanmi",
+                "한미반도체"
               ],
               "checked_decision_fields_count": 2,
               "checked_metric_buckets": []
@@ -680,15 +695,15 @@
             "decision": {
               "agent": "issue",
               "agent_ko": "이슈",
-              "signal": 0.6842,
-              "recommendation": "매수",
+              "signal": 0.1818,
+              "recommendation": "보유",
               "basis": [
-                "긍정 키워드 32회",
-                "부정/리스크 키워드 6회"
+                "긍정 키워드 26회",
+                "부정/리스크 키워드 18회"
               ],
               "components": {
-                "positive_terms": 32,
-                "negative_terms": 6
+                "positive_terms": 26,
+                "negative_terms": 18
               }
             },
             "issues": []
@@ -697,22 +712,22 @@
         "decision": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.6842,
-          "recommendation": "매수",
+          "signal": 0.1818,
+          "recommendation": "보유",
           "basis": [
-            "긍정 키워드 32회",
-            "부정/리스크 키워드 6회"
+            "긍정 키워드 26회",
+            "부정/리스크 키워드 18회"
           ],
           "components": {
-            "positive_terms": 32,
-            "negative_terms": 6
+            "positive_terms": 26,
+            "negative_terms": 18
           }
         },
         "issues": [],
         "supported_claims": [
-          "한미반도체에 대해 검증 가능한 핵심 근거는 다음과 같습니다. news_count 값은 10count입니다. rss_count 값은 15count입니다. related_keyword_count 값은 1count입니다.",
+          "한미반도체에 대해 검증 가능한 핵심 근거는 다음과 같습니다. news_count 값은 10count입니다. rss_count 값은 18count입니다. related_keyword_count 값은 1count입니다.",
           "news_count 값은 10count입니다.",
-          "rss_count 값은 15count입니다.",
+          "rss_count 값은 18count입니다.",
           "related_keyword_count 값은 1count입니다."
         ],
         "unsupported_claims": []
@@ -721,12 +736,12 @@
         "agent": "macro",
         "status": "PASS",
         "passed": true,
-        "actual_match": 0.845,
-        "actual_match_ratio": 0.845,
-        "pass_threshold": 0.8,
+        "actual_match": 0.955,
+        "actual_match_ratio": 0.955,
+        "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 1.0,
-          "stage2_framework": 0.6667,
+          "stage2_framework": 1.0,
           "stage3_decision_readiness": 0.7
         },
         "stages": {
@@ -749,6 +764,9 @@
               "warnings": [],
               "checked_company_fields": [
                 "한미반도체",
+                "한미반도체",
+                "hanmi",
+                "hanmi",
                 "한미반도체"
               ],
               "checked_decision_fields_count": 6,
@@ -759,7 +777,7 @@
           },
           "stage2": {
             "stage": "stage2_literature_ib_deeptech_framework_validation",
-            "score": 0.6667,
+            "score": 1.0,
             "framework_sources": [
               "semiconductor macro transmission: FX, rates, demand cycle, materials, supply-chain constraints",
               "macro is supporting context, not direct company earnings evidence"
@@ -767,11 +785,9 @@
             "coverage": {
               "rates_fx": true,
               "cycle": true,
-              "supply_chain": false
+              "supply_chain": true
             },
-            "issues": [
-              "framework criterion not visible: supply_chain"
-            ]
+            "issues": []
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
@@ -779,14 +795,14 @@
             "decision": {
               "agent": "macro",
               "agent_ko": "거시",
-              "signal": 0.0,
-              "recommendation": "보유",
+              "signal": -0.45,
+              "recommendation": "매도",
               "basis": [
-                "macro_score -2.00/100",
-                "macro_signal=HOLD"
+                "macro_score 0.00/100",
+                "macro_signal=SELL"
               ],
               "components": {
-                "macro_signal": 0.0
+                "macro_signal": -0.45
               }
             },
             "issues": []
@@ -795,26 +811,22 @@
         "decision": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": 0.0,
-          "recommendation": "보유",
+          "signal": -0.45,
+          "recommendation": "매도",
           "basis": [
-            "macro_score -2.00/100",
-            "macro_signal=HOLD"
+            "macro_score 0.00/100",
+            "macro_signal=SELL"
           ],
           "components": {
-            "macro_signal": 0.0
+            "macro_signal": -0.45
           }
         },
-        "issues": [
-          "framework criterion not visible: supply_chain"
-        ],
+        "issues": [],
         "supported_claims": [
           "검증 가능한 핵심 근거가 부족하여 보수적 판단이 필요합니다.",
           "검증 가능한 핵심 주장이 부족합니다."
         ],
-        "unsupported_claims": [
-          "framework criterion not visible: supply_chain"
-        ]
+        "unsupported_claims": []
       }
     },
     "quantitative_decision": {
@@ -866,45 +878,42 @@
         "market": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": 0.25,
-          "recommendation": "매수",
+          "signal": -0.1,
+          "recommendation": "보유",
           "basis": [
-            "market_score 80.00/100"
+            "market_score 80.00/100",
+            "연수익률 -45.76%",
+            "MDD -68.15%"
           ],
           "components": {
             "market_score": 0.7142857142857143,
-            "annual_return": 0.0,
-            "mdd": 0.0,
+            "annual_return": -1.0,
+            "mdd": -1.0,
             "liquidity": 0.0,
-            "volatility": 0.0
+            "volatility": 1.0
           },
           "weight": 0.15,
-          "weighted_contribution": 0.0375
+          "weighted_contribution": -0.015
         },
         "tech": {
           "agent": "tech",
           "agent_ko": "기술",
-          "signal": 0.3525,
+          "signal": 0.3064,
           "recommendation": "매수",
           "basis": [
-            "Tech 최종/Bridge 점수 79.85/100",
-            "peer percentile 70.79",
-            "IP Evidence Composite 40.14/100",
-            "특허 레코드 896건",
-            "등록특허 511건",
-            "존속 가능 특허 321건",
-            "기존 Tech Agent 내부 판단 참고=보유"
+            "Tech 최종/Bridge 점수 80.85/100",
+            "기존 Tech Agent 내부 판단 참고=매수"
           ],
           "components": {
-            "final_score": 0.567142857142857,
-            "peer_percentile": 0.45114285714285735,
-            "ip_composite": -0.2817142857142857,
-            "ip_quality": 0.7,
+            "final_score": 0.5957142857142855,
+            "peer_percentile": 0.0,
+            "ip_composite": 0.0,
+            "ip_quality": 0.0,
             "commercialization": 0.35,
-            "original_agent_view_reference": 0.0
+            "original_agent_view_reference": 0.45
           },
           "weight": 0.2,
-          "weighted_contribution": 0.0705
+          "weighted_contribution": 0.0613
         },
         "valuation": {
           "agent": "valuation",
@@ -937,36 +946,36 @@
         "issue": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.6842,
-          "recommendation": "매수",
+          "signal": 0.1818,
+          "recommendation": "보유",
           "basis": [
-            "긍정 키워드 32회",
-            "부정/리스크 키워드 6회"
+            "긍정 키워드 26회",
+            "부정/리스크 키워드 18회"
           ],
           "components": {
-            "positive_terms": 32,
-            "negative_terms": 6
+            "positive_terms": 26,
+            "negative_terms": 18
           },
           "weight": 0.1,
-          "weighted_contribution": 0.0684
+          "weighted_contribution": 0.0182
         },
         "macro": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": 0.0,
-          "recommendation": "보유",
+          "signal": -0.45,
+          "recommendation": "매도",
           "basis": [
-            "macro_score -2.00/100",
-            "macro_signal=HOLD"
+            "macro_score 0.00/100",
+            "macro_signal=SELL"
           ],
           "components": {
-            "macro_signal": 0.0
+            "macro_signal": -0.45
           },
           "weight": 0.1,
-          "weighted_contribution": 0.0
+          "weighted_contribution": -0.045
         }
       },
-      "weighted_signal": 0.0474,
+      "weighted_signal": -0.1095,
       "base_recommendation": "보유",
       "final_recommendation": "보유",
       "adjustment_reasons": [],
@@ -978,7 +987,7 @@
       "core_pillar_summary": {
         "finance_signal": 0.0347,
         "valuation_signal": -0.6883,
-        "tech_signal": 0.3525,
+        "tech_signal": 0.3064,
         "core_positive_count": 1,
         "core_negative_count": 1
       }
@@ -1052,136 +1061,74 @@
         "agent": "market",
         "company_name": "한미반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "AI·HBM 시장의 폭발적인 수요와 공급 부족 지속으로 한미반도체의 첨단 후공정 장비 사업은 높은 성장성이 기대됩니다. 차별화된 기술력과 긍정적인 시장 모멘텀을 바탕으로 '매수' 의견을 제시합니다. 다만, 거시 경제 불확실성과 높은 변동성은 유의해야 합니다.",
+        "summary": "시장 측면에서는 한미반도체는 반도체 후공정 장비 분야에서 TC본더, 소 장비, EMI 실드, 2.5D 본더 등을 생산하며, 적층·절단 공정에 특화되어 있습니다. 한미반도체는 반도체 제조용 장비, 특히 후공정 장비 분야에서 2.5D, 3D 구조 반도체 구현에 필수적인 열압착 본딩 장비와 HBM 개별 칩 검사 장비를 제공하며 차별성을 확보하고 있습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
         "key_thesis": [
-          "AI·HBM 시장의 폭발적인 수요 증가",
-          "첨단 반도체 장비 국산화 정책 수혜",
-          "한미반도체는 반도체 후공정 장비 분야에서 TC본더, 소 장비, EMI 실드, 2.5D 본더 등을 생산하며, 적층·절단 공정에 특화되어 있습니다. AI·HBM 반도체 시장의 폭발적인 수요와 HBM 공급 부족 지속으로 인해 성장기 초입에 있으며, 첨단 장비 수요 급증으로 국산화 기회도 존재합니다.",
-          "한미반도체는 반도체 제조용 장비, 특히 후공정 장비 분야에서 2.5D, 3D 구조 반도체 구현에 필수적인 열압착 본딩 장비와 HBM 개별 칩 검사 장비를 제공하며 차별성을 확보하고 있습니다. 이는 AI·HBM 시장 성장의 직접적인 수혜를 받을 수 있는 위치입니다."
+          "AI·HBM 시장의 폭발적인 수요 증가 근거는 AI·HBM 반도체 시장의 성장 전망입니다.",
+          "첨단 반도체 장비 국산화 정책 수혜 근거는 정부 정책 및 반도체 장비 산업 성장 전망입니다.",
+          "산업 성장성: 한미반도체는 반도체 후공정 장비 분야에서 TC본더, 소 장비, EMI 실드, 2.5D 본더 등을 생산하며, 적층·절단 공정에 특화되어 있습니다. AI·HBM 반도체 시장의 폭발적인 수요와 HBM 공급 부족 지속으로 인해 성장기 초입에 있으며, 첨단 장비 수요 급증으로 국산화 기회도 존재합니다.",
+          "밸류체인 포지션: 한미반도체는 반도체 제조용 장비, 특히 후공정 장비 분야에서 2.5D, 3D 구조 반도체 구현에 필수적인 열압착 본딩 장비와 HBM 개별 칩 검사 장비를 제공하며 차별성을 확보하고 있습니다. 이는 AI·HBM 시장 성장의 직접적인 수혜를 받을 수 있는 위치입니다."
         ],
         "key_risks": [
-          "거시 경제 불확실성 및 경기 둔화 가능성",
-          "높은 52주 베타로 인한 주가 변동성 확대",
-          "삼성전자 노사 이슈로 인한 반도체 생산 차질 우려",
-          "현재 주가는 409,500원으로 전일 대비 9,000원(2.25%) 상승하며 긍정적인 모멘텀을 보여주고 있습니다. 52주 베타는 1.64로 시장 대비 높은 변동성을 나타내지만, AI·HBM 시장의 성장과 공급 부족 지속으로 인한 업황 회복 기대감이 주가에 반영되고 있는 것으로 보입니다."
+          "거시 경제 불확실성 및 경기 둔화 가능성 수준은 중이며, 근거는 OECD 경기선행지수 하회입니다.",
+          "높은 52주 베타로 인한 주가 변동성 확대 수준은 중이며, 근거는 52주 베타 1.64입니다.",
+          "삼성전자 노사 이슈로 인한 반도체 생산 차질 우려 수준은 중이며, 근거는 업황 뉴스입니다.",
+          "주가·시장 모멘텀 리스크: 현재 주가는 409,500원으로 전일 대비 9,000원(2.25%) 상승하며 긍정적인 모멘텀을 보여주고 있습니다. 52주 베타는 1.64로 시장 대비 높은 변동성을 나타내지만, AI·HBM 시장의 성장과 공급 부족 지속으로 인한 업황 회복 기대감이 주가에 반영되고 있는 것으로 보입니다."
         ],
-        "metrics": {
-          "market_total_score": 80,
-          "current_price_krw": 409500,
-          "change_krw": 9000,
-          "change_rate_pct": 2.25,
-          "scoring": {
-            "거시환경": {
-              "score": 12,
-              "max": 20,
-              "reason": "OECD 경기선행지수 하회는 부정적이나, 반도체 산업 자체의 성장 동력은 별개로 작용할 수 있습니다."
-            },
-            "산업매력도": {
-              "score": 18,
-              "max": 20,
-              "reason": "AI·HBM 시장의 폭발적인 수요와 공급 부족 지속으로 첨단 반도체 장비 시장의 성장성이 매우 높습니다."
-            },
-            "경쟁위치": {
-              "score": 17,
-              "max": 20,
-              "reason": "핵심 제품군에서 차별성을 확보하고 있으며, 기술 경쟁력을 바탕으로 시장에서 유리한 포지션을 유지하고 있습니다."
-            },
-            "정책수혜": {
-              "score": 16,
-              "max": 20,
-              "reason": "정부 R&D 지원 및 반도체 장비 국산화 정책 수혜가 기대되며, DART 공시를 통해 투명한 정보 제공이 이루어지고 있습니다."
-            },
-            "시장모멘텀": {
-              "score": 17,
-              "max": 20,
-              "reason": "최근 주가 상승세와 긍정적인 업황 전망이 주가에 반영되고 있으나, 높은 베타는 변동성 확대 가능성을 시사합니다."
-            }
-          },
-          "qualitative_rubric": {
-            "macro_cycle": {
-              "assessment": "중",
-              "reason": "OECD 경기선행지수가 기준점 하회하며 경기 둔화 가능성을 시사하나, 반도체 산업 자체의 성장 동력은 별개로 작용할 수 있습니다."
-            },
-            "industry_attractiveness": {
-              "assessment": "상",
-              "reason": "AI·HBM 반도체 시장의 폭발적인 수요와 공급 부족 지속으로 인해 첨단 반도체 장비 시장은 높은 성장성을 보이고 있습니다."
-            },
-            "value_chain_position": {
-              "assessment": "상",
-              "reason": "2.5D, 3D 반도체 구현에 필수적인 열압착 본딩 장비와 HBM 검사 장비를 제공하며, AI·HBM 시장 성장의 직접적인 수혜가 예상됩니다."
-            },
-            "competitive_position": {
-              "assessment": "상",
-              "reason": "핵심 제품군에서 차별성을 확보하고 있으며, DART 공시에서도 높은 경쟁 강도 속 차별성을 언급하여 기술 경쟁력을 바탕으로 포지셔닝하고 있습니다."
-            },
-            "market_momentum": {
-              "assessment": "상",
-              "reason": "최근 주가 상승세를 보이며, AI·HBM 시장의 긍정적인 업황 전망이 주가에 반영되고 있습니다. 다만, 높은 베타는 변동성 확대 가능성을 내포합니다."
-            },
-            "policy_disclosure_signal": {
-              "assessment": "상",
-              "reason": "정부 R&D 지원, 반도체 장비 국산화 정책 수혜 기대감이 있으며, DART 공시를 통해 사업 내용과 경쟁 환경에 대한 정보를 제공하고 있습니다."
-            },
-            "downside_risk": {
-              "assessment": "중",
-              "reason": "높은 52주 베타로 인한 변동성 확대 가능성, 삼성전자 노사 이슈로 인한 반도체 생산 차질 우려가 잠재적 리스크로 작용할 수 있습니다."
-            }
-          }
-        },
         "audit_trace": {
-          "original_claim_count": 9,
-          "original_evidence_count": 42,
+          "original_claim_count": 3,
+          "original_evidence_count": 11,
           "removed_fields_for_chair": [
             "claims",
             "confidence",
             "evidence",
             "evidences",
-            "grounding_check",
             "opinion",
-            "post_atomic_grounding_check",
-            "pre_sanitize_grounding_check",
-            "raw_payload"
+            "source_contexts"
           ],
-          "compact_source": "agent_specific_peer_aware_compact",
+          "compact_source": "generic_packet_fields",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
-        "watch_points": [
-          "산업 자체의 강력한 성장성과 밸류체인 내에서의 유리한 위치가 긍정적인 투자 의견을 뒷받침하지만, 거시 경제 불확실성은 잠재적 하방 리스크로 고려됩니다."
-        ],
-        "output_files": {
-          "market_json": "data/반도체/한미반도체/market/hanmi_market.json",
-          "market_agent_packet_json": "data/반도체/한미반도체/market/hanmi_market_agent_packet.json"
-        },
-        "auditor_status": "FAIL",
-        "auditor_actual_match": 0.6256,
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.8474,
         "auditor_stage_scores": {
-          "stage1_basic_consistency": 0.8425,
-          "stage2_framework": 0.25,
-          "stage3_decision_readiness": 0.7
+          "stage1_basic_consistency": 0.7353,
+          "stage2_framework": 1.0,
+          "stage3_decision_readiness": 0.9
         },
         "auditor_issues": [
-          "framework criterion not visible: return",
-          "framework criterion not visible: drawdown",
-          "framework criterion not visible: liquidity"
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 3",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 2.5",
+          "possible unit/scale mismatch: 3",
+          "possible unit/scale mismatch: 98.01",
+          "possible unit/scale mismatch: 100",
+          "possible unit/scale mismatch: 52",
+          "possible unit/scale mismatch: 52",
+          "possible unit/scale mismatch: 409,500원",
+          "possible unit/scale mismatch: 2.25%"
         ],
-        "auditor_recommendation": "매수",
-        "auditor_signal": 0.25,
+        "auditor_recommendation": "보유",
+        "auditor_signal": -0.1,
         "auditor_decision_basis": [
-          "market_score 80.00/100"
+          "market_score 80.00/100",
+          "연수익률 -45.76%",
+          "MDD -68.15%"
         ],
         "auditor_signal_components": {
           "market_score": 0.7142857142857143,
-          "annual_return": 0.0,
-          "mdd": 0.0,
+          "annual_return": -1.0,
+          "mdd": -1.0,
           "liquidity": 0.0,
-          "volatility": 0.0
+          "volatility": 1.0
         }
       },
       {
         "agent": "tech",
         "company_name": "한미반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "기존 Tech Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 79.85/100 수준이며 판정은 COMMERCIALIZATION_WATCH입니다. peer 기준으로는 후공정/패키징/테스트 내 peer 중상위권이며, base 79.00점에서 peer 보정 후 79.85점으로 조정되었습니다. IP Evidence Composite는 40.14/100(IP_EVIDENCE_WEAK)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
+        "summary": "기존 Tech Agent 내부 판단은 매수였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 79.85/100 수준이며 판정은 COMMERCIALIZATION_WATCH입니다. peer 기준으로는 후공정/패키징/테스트 내 peer 중상위권이며, base 79.00점에서 peer 보정 후 79.85점으로 조정되었습니다. IP Evidence Composite는 40.14/100(IP_EVIDENCE_WEAK)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
         "key_thesis": [
           "Peer 대비 Tech-to-Value: 후공정/패키징/테스트 기준 peer 중상위권, peer percentile 70.79%, 보정 3.33점.",
           "Bridge 점수 흐름: base 79.00/100 → peer-adjusted 79.85/100 → IP 반영 후 79.85/100.",
@@ -1195,7 +1142,7 @@
           "IP 품질 신호가 IP_EVIDENCE_WEAK이므로 특허 방어력·글로벌 확장성은 보수적으로 해석해야 합니다."
         ],
         "metrics": {
-          "original_agent_view_reference": "보유",
+          "original_agent_view_reference": "매수",
           "final_tech_investor_score": 71.52,
           "base_bridge_score": 79.0,
           "peer_adjusted_bridge_score": 79.85,
@@ -1213,8 +1160,8 @@
           "nearest_peers": "네패스, 엘티씨, 한솔케미칼, 덕산테코피아"
         },
         "audit_trace": {
-          "original_claim_count": 4,
-          "original_evidence_count": 30,
+          "original_claim_count": 3,
+          "original_evidence_count": 11,
           "removed_fields_for_chair": [
             "claims",
             "confidence",
@@ -1231,59 +1178,30 @@
           "IP Evidence 중 청구항·인용·패밀리 수집 상태",
           "동종 peer 대비 기술 점수와 재무성과의 괴리 여부"
         ],
-        "output_files": {
-          "report_md": "data/반도체/한미반도체/tech/hanmi_tech_high_quality_report.md",
-          "packet_json": "data/반도체/한미반도체/tech/hanmi_tech_agent_packet.json",
-          "chair_packet_json": "data/반도체/한미반도체/tech/tech.json",
-          "tech_to_value_json": "data/반도체/한미반도체/tech/hanmi_tech_to_value_inputs.json",
-          "formula_catalog_json": "data/반도체/한미반도체/tech/hanmi_tech_formula_rules.json",
-          "formula_catalog_md": "data/반도체/한미반도체/tech/hanmi_tech_formula_rules.md",
-          "evidence_harvest_json": "data/반도체/한미반도체/tech/hanmi_tech_evidence_harvest.json",
-          "evidence_harvest_md": "data/반도체/한미반도체/tech/hanmi_tech_evidence_harvest.md",
-          "patent_json": "data/반도체/한미반도체/tech/hanmi_tech_patent_evidence.json",
-          "patent_md": "data/반도체/한미반도체/tech/hanmi_tech_patent_evidence.md",
-          "patent_csv": "data/반도체/한미반도체/tech/hanmi_tech_patent_normalized.csv",
-          "chair_summary_json": "data/반도체/한미반도체/tech/tech_chair_summary.json",
-          "chair_summary_md": "data/반도체/한미반도체/tech/hanmi_tech_chair_summary.md",
-          "tech_deep_dive_md": "data/반도체/한미반도체/tech/hanmi_tech_deep_dive.md",
-          "tech_investor_scorecard_json": "data/반도체/한미반도체/tech/tech_investor_scorecard.json",
-          "tech_investor_scorecard_md": "data/반도체/한미반도체/tech/hanmi_tech_investor_scorecard.md",
-          "tech_full_appendix_md": "data/반도체/한미반도체/tech/hanmi_tech_full_appendix.md",
-          "tech_full_appendix_json": null,
-          "tech_chair_summary_json": "data/반도체/한미반도체/tech/tech_chair_summary.json",
-          "tech_chair_summary_md": "data/반도체/한미반도체/tech/hanmi_tech_chair_summary.md",
-          "tech_json": "data/반도체/한미반도체/tech/hanmi_tech.json",
-          "tech_agent_packet_json": "data/반도체/한미반도체/tech/hanmi_tech_agent_packet.json"
-        },
-        "auditor_status": "FAIL",
-        "auditor_actual_match": 0.7985,
+        "auditor_status": "PASS",
+        "auditor_actual_match": 0.8759,
         "auditor_stage_scores": {
-          "stage1_basic_consistency": 0.6125,
-          "stage2_framework": 1.0,
-          "stage3_decision_readiness": 1.0
+          "stage1_basic_consistency": 0.946,
+          "stage2_framework": 0.8,
+          "stage3_decision_readiness": 0.8
         },
         "auditor_issues": [
-          "legacy confidence out of expected range at tech_chair_summary.tech_investor_view.score_components.evidence_confidence.meta.patent_count: 896",
-          "same-metric scale inconsistency suspected for tech_score: ratio≈820.0 (tech_chair_summary.tech_to_value.base_bridge_score=79.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=79.85; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=80.85; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=79.85; tech_chair_summary.tech_to_value.investor_final_tech_score=71.52)"
+          "template/request/missing-context phrase detected",
+          "framework criterion not visible: rnd"
         ],
         "auditor_recommendation": "매수",
-        "auditor_signal": 0.3525,
+        "auditor_signal": 0.3064,
         "auditor_decision_basis": [
-          "Tech 최종/Bridge 점수 79.85/100",
-          "peer percentile 70.79",
-          "IP Evidence Composite 40.14/100",
-          "특허 레코드 896건",
-          "등록특허 511건",
-          "존속 가능 특허 321건",
-          "기존 Tech Agent 내부 판단 참고=보유"
+          "Tech 최종/Bridge 점수 80.85/100",
+          "기존 Tech Agent 내부 판단 참고=매수"
         ],
         "auditor_signal_components": {
-          "final_score": 0.567142857142857,
-          "peer_percentile": 0.45114285714285735,
-          "ip_composite": -0.2817142857142857,
-          "ip_quality": 0.7,
+          "final_score": 0.5957142857142855,
+          "peer_percentile": 0.0,
+          "ip_composite": 0.0,
+          "ip_quality": 0.0,
           "commercialization": 0.35,
-          "original_agent_view_reference": 0.0
+          "original_agent_view_reference": 0.45
         }
       },
       {
@@ -1343,62 +1261,8 @@
           "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
           "Reference universe의 valuation proxy와 credit proxy 괴리"
         ],
-        "output_files": {
-          "workbook_xlsx": "data/반도체/한미반도체/valuation/hanmi_valuation_workbook.xlsx",
-          "metrics_json": "data/반도체/한미반도체/valuation/hanmi_valuation_metrics.json",
-          "dashboard_payload_json": "data/반도체/한미반도체/valuation/hanmi_dashboard_payload.json",
-          "validation_json": "data/반도체/한미반도체/valuation/hanmi_valuation_validation.json",
-          "report_md": "data/반도체/한미반도체/valuation/hanmi_valuation_report.md",
-          "source_map_json": "data/반도체/한미반도체/valuation/hanmi_source_map.json"
-        },
-        "validation": {
-          "status": "PASS",
-          "issues": [
-            {
-              "severity": "INFO",
-              "code": "NO_MAJOR_WARNINGS",
-              "message": "주요 validation warning 없음"
-            }
-          ],
-          "audit_trail": [
-            {
-              "step": "normalized_financials",
-              "status": "OK",
-              "rows": 5
-            },
-            {
-              "step": "price_history",
-              "status": "OK",
-              "rows": 1221
-            },
-            {
-              "step": "share_count",
-              "status": "OK",
-              "shares_outstanding": 95312200.0
-            },
-            {
-              "step": "reference_universe",
-              "status": "OK",
-              "rows": 208
-            },
-            {
-              "step": "market_cap",
-              "status": "OK",
-              "market_cap": 34788953000000.0
-            },
-            {
-              "step": "liquidity_proxy",
-              "status": "OK",
-              "avg_trading_value_20d": 462341710225.0
-            },
-            {
-              "step": "workbook_created",
-              "status": "OK",
-              "path": "C:\\Agent_6.8\\data\\반도체\\한미반도체\\valuation\\hanmi_valuation_workbook.xlsx"
-            }
-          ],
-          "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
-        },
+        "output_files": {},
+        "validation": {},
         "auditor_status": "PASS",
         "auditor_actual_match": 0.9428,
         "auditor_stage_scores": {
@@ -1407,8 +1271,8 @@
           "stage3_decision_readiness": 1.0
         },
         "auditor_issues": [
-          "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=668744057721.3159; metrics.peer_comps.target_row.fcf=209512898063.0; metrics.peer_comps.target_row.fcf_margin=0.36330585378684743; metrics.peer_comps.target_row.p_fcf=166.04683206443477)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈111042832246540.0 (metrics.advanced_valuation.market_implied_multiples.fcf_yield_market=0.0060223973415641455; metrics.advanced_valuation.market_implied_multiples.p_fcf_market=166.04683206443477; metrics.advanced_valuation.market_snapshot.fcf_yield_auto=0.0060223973415641455; metrics.advanced_valuation.market_snapshot.p_fcf_auto=166.04683206443477; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.006049040920872486)",
+          "same-metric scale inconsistency suspected for wacc: ratio≈9874064115895062.0 (metrics.advanced_valuation.reverse_dcf.wacc_used=0.1426434454949576; metrics.dcf.wacc=0.1426434454949576; metrics.wacc.after_tax_cost_of_debt=0.041800000000000004; metrics.wacc.beta=1.8; metrics.wacc.book_equity=690327519537.0)"
         ],
         "auditor_recommendation": "매도",
         "auditor_signal": -0.6883,
@@ -1437,16 +1301,16 @@
         "agent": "issue",
         "company_name": "한미반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** 한미반도체는 HBM(고대역폭 메모리) 시장의 슈퍼사이클에 힘입어 핵심 장비 기업으로 부상하며 주가 상승세를 보이고 있다. AI 투자 확대와 함께 반도체 밸류체인 전반으로 투자 범위가 확대되는 추세이며, 특히 메모리 및 CPU 기업의 주가 상승이 두드러지고 있다. 한편, 시장은 단순 실적보다는 '현금의 방향'에 주목하며 미래 기술 투자 또는 오너 지배력 강화 구조에 대한 판단을 중요하게 여기고 있다. 2. **기업에 미치는 영향** AI 및 HBM 시장의 성장은 한미반도체의 핵심 장비 공급사로서의 입지를 강화하고 실적 개선에 긍정적인 영향을 미칠 것으로 예상된다. 그러나 시장의 관심이 '현금의 방향'으로 이동함에 따라, 미래 기술 투자에 대한 명확한 방향 제시 여부가 기업 가치 평가에 중요한 요소로 작용할 수 있다. 3. **긍정 시그널** * **HBM 슈퍼사이클 수혜:** HBM 시장의 성장은 한미반도체의 핵심 장비 기업으로서의 입지를 강화하고 실적 개선에 긍정적인 영향을 미칠 것으로 예상된다. * **A…",
+        "summary": "opinion: 보유 confidence: 0.65 1. **핵심 이슈 요약** 한미반도체는 HBM(고대역폭 메모리) 시장의 핵심 장비 기업으로 부상하며 AI 투자 확대의 수혜를 받고 있으나, 최근 증시 전반의 하락세와 함께 주가 조정 국면을 겪고 있다. 시장은 단순 실적 외에 '현금의 방향' 즉, 미래 기술 투자 또는 오너 지배력 강화 구조에 대한 판단을 중요하게 보기 시작했다. 2. **기업에 미치는 영향** AI 반도체 밸류체인 전반의 투자 확대는 한미반도체에 긍정적인 영향을 미치고 있으며, 특히 HBM 관련 장비 수요 증가는 실적 개선으로 이어질 가능성이 높다. 그러나 지정학적 이슈, 거시 경제 지표 변화, 금리 인하 기대 약화 등 외부 요인으로 인한 증시 전반의 하락세는 단기적으로 주가에 부담으로 작용하고 있다. 또한, 시장의 관심이 실적을 넘어선 '현금의 방향'으로 이동함에 따라 기업의 자금 운용 및 투자 전략이 주가에 중요한 변수가 될 수 있다. 3. **긍정 시그널** * **HBM 슈퍼사이클 수혜:** 한미반도체는 HBM 시대의 핵심 장비 기업으로 부상하며 전방위적인 A…",
         "key_thesis": [
           "news_count 값은 10count입니다.",
-          "rss_count 값은 15count입니다.",
+          "rss_count 값은 18count입니다.",
           "related_keyword_count 값은 1count입니다."
         ],
         "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
         "metrics": {
           "news_count": 10,
-          "rss_count": 15,
+          "rss_count": 18,
           "related_keyword_count": 1,
           "df_news_rows": 139
         },
@@ -1467,11 +1331,6 @@
           "compact_source": "agent_specific_peer_aware_compact",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
-        "output_files": {
-          "issue_json": "data/반도체/한미반도체/issue/hanmi_issue.json",
-          "issue_agent_packet_json": "data/반도체/한미반도체/issue/hanmi_issue_agent_packet.json",
-          "issue_report_md": "data/반도체/한미반도체/issue/hanmi_issue_report.md"
-        },
         "auditor_status": "PASS",
         "auditor_actual_match": 0.8806,
         "auditor_stage_scores": {
@@ -1479,79 +1338,77 @@
           "stage2_framework": 1.0,
           "stage3_decision_readiness": 0.75
         },
-        "auditor_recommendation": "매수",
-        "auditor_signal": 0.6842,
+        "auditor_recommendation": "보유",
+        "auditor_signal": 0.1818,
         "auditor_decision_basis": [
-          "긍정 키워드 32회",
-          "부정/리스크 키워드 6회"
+          "긍정 키워드 26회",
+          "부정/리스크 키워드 18회"
         ],
         "auditor_signal_components": {
-          "positive_terms": 32,
-          "negative_terms": 6
+          "positive_terms": 26,
+          "negative_terms": 18
         }
       },
       {
         "agent": "macro",
         "company_name": "한미반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "LLM 보조 분석 실패로 rule-based macro score만 사용했습니다.",
+        "summary": "현재 매크로 환경은 중립 비우호적이며, 총점 -6점과 높은 리스크 레벨을 기록하고 있습니다. 이는 고금리 지속, 원달러 환율 변동성, 부정적 뉴스 및 규제 리스크 등이 복합적으로 작용한 결과로, 반도체 딥테크 기업 투자에 신중한 접근이 요구됩니다.",
         "key_thesis": [
+          "원달러 고수준(1400+) 구간 하락 → 환율 부담 완화",
           "신용스프레드_bbb- 고수준에서 축소 → 신용 리스크 완화 신호",
-          "신용스프레드_aa- 축소 → 신용 리스크 완화",
-          "미국_국채_10년 하락 → 글로벌 유동성 부담 완화",
-          "미국_국채_13주 하락 → 글로벌 유동성 부담 완화"
+          "신용스프레드_aa- 축소 → 신용 리스크 완화"
         ],
         "key_risks": [
-          "국고채_10년 고수준 구간 추가 상승 → 금리 부담 심화",
-          "국고채_3년 고수준 구간 추가 상승 → 금리 부담 심화",
-          "미국_국채_10년 하락 → 글로벌 유동성 부담 완화",
-          "미국_국채_13주 하락 → 글로벌 유동성 부담 완화"
+          "고금리 장기화로 인한 성장주 밸류에이션 할인 압력",
+          "높은 원달러 환율 변동성으로 인한 수출 기업의 수익성 및 수요 예측 불확실성 증대",
+          "미중 반도체 수출 규제 등 지정학적 리스크의 사업 영향 가능성"
         ],
         "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
         "metrics": {
-          "macro_score": -2,
-          "macro_signal": "HOLD",
-          "risk_level": "NEUTRAL",
+          "macro_score": -6,
+          "macro_signal": "SELL",
+          "risk_level": "HIGH",
           "ecos_daily": {
-            "국고채_10년_level": 4.085,
-            "국고채_10년_diff": 0.041,
-            "국고채_10년_zone": "high",
-            "국고채_3년_level": 3.654,
-            "국고채_3년_diff": 0.019,
-            "국고채_3년_zone": "high",
-            "콜금리_level": 2.524,
-            "콜금리_diff": 0.0,
-            "콜금리_zone": "neutral",
-            "cd금리_91일_level": 2.81,
             "cd금리_91일_diff": 0.0,
+            "cd금리_91일_level": 2.81,
             "cd금리_91일_zone": "neutral",
-            "원달러_level": 1495.1,
-            "원달러_diff": 10.8,
-            "원달러_zone": "high",
-            "신용스프레드_bbb-_level": 6.429,
-            "신용스프레드_bbb-_diff": -0.008,
+            "국고채_10년_diff": 0.132,
+            "국고채_10년_level": 4.217,
+            "국고채_10년_zone": "high",
+            "국고채_3년_diff": 0.112,
+            "국고채_3년_level": 3.766,
+            "국고채_3년_zone": "high",
+            "신용스프레드_aa-_diff": -0.005,
+            "신용스프레드_aa-_level": 0.625,
+            "신용스프레드_aa-_zone": "low",
+            "신용스프레드_bbb-_diff": -0.006,
+            "신용스프레드_bbb-_level": 6.423,
             "신용스프레드_bbb-_zone": "high",
-            "신용스프레드_aa-_level": 0.63,
-            "신용스프레드_aa-_diff": -0.008,
-            "신용스프레드_aa-_zone": "low"
+            "원달러_diff": -3.3,
+            "원달러_level": 1491.8,
+            "원달러_zone": "high",
+            "콜금리_diff": 0.0,
+            "콜금리_level": 2.535,
+            "콜금리_zone": "neutral"
           },
           "external_daily": {
-            "미국_국채_10년_level": 4.453,
-            "미국_국채_10년_diff": -0.028,
-            "미국_국채_10년_zone": "neutral",
-            "미국_국채_13주_level": 3.588,
-            "미국_국채_13주_diff": -0.012,
-            "미국_국채_13주_zone": "neutral",
-            "달러인덱스_dxy_level": 98.793,
-            "달러인덱스_dxy_diff": 0.313,
+            "구리_diff": -0.316,
+            "달러인덱스_dxy_diff": 0.39,
+            "달러인덱스_dxy_level": 99.27,
             "달러인덱스_dxy_zone": "neutral",
-            "유가_wti_diff": -0.1,
-            "유가_brent_diff": -0.46,
-            "구리_diff": -0.021
+            "미국_국채_10년_diff": 0.134,
+            "미국_국채_10년_level": 4.595,
+            "미국_국채_10년_zone": "high",
+            "미국_국채_13주_diff": 0.0,
+            "미국_국채_13주_level": 3.588,
+            "미국_국채_13주_zone": "neutral",
+            "유가_brent_diff": 3.54,
+            "유가_wti_diff": 4.25
           },
           "news_signal": {
-            "positive_keyword_count": 3,
-            "negative_keyword_count": 6
+            "negative_keyword_count": 6,
+            "positive_keyword_count": 2
           },
           "regulation_signal": {
             "regulation_risk_keyword_count": 3
@@ -1574,31 +1431,31 @@
           "compact_source": "agent_specific_peer_aware_compact",
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
+        "watch_points": [
+          "{\"current\": \"4.217% 수준으로 높은 편\", \"indicator\": \"국고채 10년물 금리\", \"semiconductor_relevance\": \"성장주인 반도체 기업의 자금 조달 비용 증가 및 투자 매력도 하락\", \"threshold\": \"추가 상승 시 유동성 축소 및 성장주 밸류에이션 부담 가중\"}",
+          "{\"current\": \"1491.8원 수준으로 높은 편\", \"indicator\": \"원달러 환율\", \"semiconductor_relevance\": \"수출 비중 높은 반도체 기업의 실적 변동성 증대 및 수요 예측 어려움\", \"threshold\": \"추가적인 급등 또는 급락 시 수출 기업 실적 및 환차손/이익 변동성 확대\"}",
+          "{\"current\": \"6건으로 긍정적 키워드 대비 높은 수준\", \"indicator\": \"뉴스 내 부정적 키워드 수\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 심리 악화 및 신규 투자 유입 둔화 가능성\", \"threshold\": \"지속적인 부정적 뉴스 발생 시 투자 심리 위축 심화\"}"
+        ],
         "output_files": {
-          "macro_signal_json": "data/반도체/한미반도체/macro/macro_signal_20260515.json",
-          "macro_signal_csv": "data/반도체/한미반도체/macro/macro_signal_20260515.csv",
-          "macro_report_md": "data/반도체/한미반도체/macro/macro_report_20260515.md",
-          "macro_json": "data/반도체/한미반도체/macro/hanmi_macro.json",
-          "macro_agent_packet_json": "data/반도체/한미반도체/macro/hanmi_macro_agent_packet.json"
+          "macro_report_md": "data/반도체/한미반도체/macro/macro_report_20260517.md",
+          "macro_signal_csv": "data/반도체/한미반도체/macro/macro_signal_20260517.csv",
+          "macro_signal_json": "data/반도체/한미반도체/macro/macro_signal_20260517.json"
         },
         "auditor_status": "PASS",
-        "auditor_actual_match": 0.845,
+        "auditor_actual_match": 0.955,
         "auditor_stage_scores": {
           "stage1_basic_consistency": 1.0,
-          "stage2_framework": 0.6667,
+          "stage2_framework": 1.0,
           "stage3_decision_readiness": 0.7
         },
-        "auditor_issues": [
-          "framework criterion not visible: supply_chain"
-        ],
-        "auditor_recommendation": "보유",
-        "auditor_signal": 0.0,
+        "auditor_recommendation": "매도",
+        "auditor_signal": -0.45,
         "auditor_decision_basis": [
-          "macro_score -2.00/100",
-          "macro_signal=HOLD"
+          "macro_score 0.00/100",
+          "macro_signal=SELL"
         ],
         "auditor_signal_components": {
-          "macro_signal": 0.0
+          "macro_signal": -0.45
         }
       }
     ],
@@ -1627,7 +1484,7 @@
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_kipris_plus_claim_request_targets.csv",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_kipris_plus_family_request_targets.csv",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_kipris_plus_request_targets.csv",
-      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\macro_signal_20260515.csv",
+      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\macro_signal_20260517.csv",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\finance\\한미반도체_finance.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\finance\\한미반도체_finance_agent_packet.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\market\\hanmi_market.json",
@@ -1636,15 +1493,15 @@
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_kipris_tech_ml_features.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_agent_packet.json",
+      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_chair_summary.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_differentiation.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_evidence_harvest.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_formula_rules.json",
-      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_ip_citation_features.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\issue\\hanmi_issue.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\issue\\hanmi_issue_agent_packet.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\hanmi_macro.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\hanmi_macro_agent_packet.json",
-      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\macro_signal_20260515.json",
+      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\macro_signal_20260517.json",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_kipris_bibliographic_normalized_summary.md",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_kipris_tech_ml_features.md",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_chair_summary.md",
@@ -1654,14 +1511,11 @@
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_formula_rules.md",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\tech\\hanmi_tech_full_appendix.md",
       "C:\\Agent_6.8\\data\\반도체\\한미반도체\\issue\\hanmi_issue_report.md",
-      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\macro_report_20260515.md"
+      "C:\\Agent_6.8\\data\\반도체\\한미반도체\\macro\\macro_report_20260517.md"
     ],
     "web_items": [],
     "web_check_enabled": false,
     "has_source_context": true
   },
-  "repair_request_paths": {
-    "market": "C:\\Agent_6.8\\data\\반도체\\한미반도체\\auditor\\first_auditor\\agent_repair_inbox\\market_repair_request.json",
-    "tech": "C:\\Agent_6.8\\data\\반도체\\한미반도체\\auditor\\first_auditor\\agent_repair_inbox\\tech_repair_request.json"
-  }
+  "repair_request_paths": {}
 }

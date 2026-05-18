@@ -9,10 +9,10 @@
 ## Steps
 - build_tech_excel_quantified_metrics: DONE (0)
 - prepare_kipris_bibliographic_normalized: FAILED (1)
-- build_kipris_tech_ml_features: DONE (0)
-- build_tech_ip_legal_features: DONE (0)
+- build_kipris_tech_ml_features: FAILED (1)
+- build_tech_ip_legal_features: FAILED (1)
 - build_tech_ip_fallback_features: FAILED (1)
-- build_tech_ip_evidence_composite: DONE (0)
+- build_tech_ip_evidence_composite: FAILED (1)
 - build_patent_semantic_fallback: FAILED (1)
 - run_tech_ip_ml: DONE (0)
 - run_tech_ml_signal: DONE (0)
