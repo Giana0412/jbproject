@@ -42,7 +42,7 @@ def render_sector_selector() -> None:
 
     columns = st.sidebar.columns(3, gap="small")
     for column, sector in zip(columns, SECTOR_OPTIONS):
-        selected = st.session_state.selected_sector == sector
+        selected = st.session_state.get("selected_sector") == sector
         with column:
             if st.button(
                 sector,
@@ -55,7 +55,18 @@ def render_sector_selector() -> None:
 
 
 def render_company_selector() -> None:
-    selected_sector = st.session_state.selected_sector
+    selected_sector = st.session_state.get("selected_sector")
+    if not selected_sector:
+        st.sidebar.markdown(
+            """
+            <div class="sidebar-empty">
+                분야를 선택하면 기업 목록이 표시됩니다.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        return
+
     companies = companies_by_sector.get(selected_sector, [])
     reset_company_if_needed(companies)
 
@@ -81,7 +92,7 @@ def render_company_selector() -> None:
             if not company_name:
                 continue
 
-            selected = st.session_state.selected_company == company_name
+            selected = st.session_state.get("company_name") == company_name
             label = f"✓  {company_name}" if selected else company_name
             if st.button(
                 label,
