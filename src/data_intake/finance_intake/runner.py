@@ -217,7 +217,7 @@ def run_financial(cfg: FinancialConfig, sector: str = "") -> None:
     report_issues("financial", issues)
 
     # 4. Save
-    output_path = BASE_DIR / "data" / sector / company_name / "finance" / f"{company_name}_재무데이터.csv"
+    output_path = BASE_DIR / "data" / sector / company_name / "finance" / f"{company_name}_재무.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(output_path, index=False, encoding="utf-8-sig")
     print(f"[financial] 저장 완료: {output_path}")
@@ -241,7 +241,7 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
         corp_name = cfg.stock_code
         print(f"[stock] corp_codes.csv 미발견 → EPS/PSR 스킵")
 
-    output_path = BASE_DIR / "data" / sector / corp_name / "finance" / f"{corp_name}_stock.csv"
+    output_path = BASE_DIR / "data" / sector / corp_name / "finance" / f"{corp_name}_주식.csv"
 
     # 기존 파일 기반 start 날짜 결정
     if output_path.exists():
