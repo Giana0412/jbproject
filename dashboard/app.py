@@ -17,6 +17,7 @@ st.set_page_config(
 
 
 def main() -> None:
+    from dashboard.chair_report import render_chair_report
     from dashboard.investor_report import render_investor_report
     from dashboard.quant_dashboard import render_quant_dashboard
     from dashboard.sidebar import render_sidebar
@@ -29,6 +30,10 @@ def main() -> None:
 
     if st.session_state.selected_menu == "quant_dashboard":
         render_quant_dashboard()
+        return
+
+    if st.session_state.selected_menu == "chair_report":
+        render_chair_report()
         return
 
     render_investor_report()

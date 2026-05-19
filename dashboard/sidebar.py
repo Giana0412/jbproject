@@ -5,7 +5,8 @@ from dashboard.state import reset_company_if_needed, select_company, select_sect
 
 
 MENU_OPTIONS = [
-    {"name": "투자자 보고서", "value": "investor_report"},
+    {"name": "보고서 요약", "value": "investor_report"},
+    {"name": "투자자 보고서", "value": "chair_report"},
     {"name": "정량 대시보드", "value": "quant_dashboard"},
 ]
 
