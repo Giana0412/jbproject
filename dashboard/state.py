@@ -14,6 +14,7 @@ def initialize_state() -> None:
         "selected_menu": "investor_report",
         "selected_sector": None,
         "company_name": None,
+        "chart_period": "6M",
     }
     for key, value in defaults.items():
         st.session_state.setdefault(key, value)

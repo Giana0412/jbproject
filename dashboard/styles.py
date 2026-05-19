@@ -262,6 +262,29 @@ def apply_custom_css() -> None:
                 font-size: 17px;
                 font-weight: 600;
             }
+            .metric-card {
+                flex: 1 1 160px;
+                padding: 16px 20px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                background: #ffffff;
+            }
+            .metric-label {
+                color: #667085;
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+            .metric-value {
+                color: #17213a;
+                font-size: 22px;
+                font-weight: 800;
+            }
+            .metric-sub {
+                color: #98a2b3;
+                font-size: 12px;
+                margin-top: 4px;
+            }
 
             @media (max-width: 760px) {
                 section[data-testid="stSidebar"] {
