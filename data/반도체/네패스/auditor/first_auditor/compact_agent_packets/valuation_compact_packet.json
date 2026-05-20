@@ -2,32 +2,32 @@
   "agent": "valuation",
   "company_name": "네패스",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 32,968원이고 현재가 27,700원 대비 괴리율은 19.02%입니다. peer 대비 P/S는 1.22배로 비교기업 중앙값 3.91배 대비 -68.67% 수준입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 63.85/100, label=ATTRACTIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 매수였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 33,455원이고 현재가 26,750원 대비 괴리율은 25.07%입니다. peer 대비 P/S는 1.18배로 비교기업 중앙값 3.55배 대비 -66.88% 수준입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 63.85/100, label=ATTRACTIVE입니다.",
   "key_thesis": [
-    "DCF: 내재주가 32,968원, 현재가 27,700원, 괴리율 19.02%.",
-    "Peer P/S: 대상 1.22배 vs 비교기업 중앙값 3.91배, gap -68.67%.",
+    "DCF: 내재주가 33,455원, 현재가 26,750원, 괴리율 25.07%.",
+    "Peer P/S: 대상 1.18배 vs 비교기업 중앙값 3.55배, gap -66.88%.",
     "Reference Universe: 208개 반도체 universe, 후공정/패키징/테스트 peer group 45개, valuation proxy 63.85/100(ATTRACTIVE).",
-    "Valuation scorecard: 77.32/100, label=VALUATION_ATTRACTIVE, validation=PASS.",
-    "할인율/가치: WACC 10.11%, DCF 기업가치 11,231.3억원, 지분가치 7,602.1억원."
+    "Valuation scorecard: 80.81/100, label=VALUATION_ATTRACTIVE, validation=PASS.",
+    "할인율/가치: WACC 10.03%, DCF 기업가치 11,343.8억원, 지분가치 7,714.6억원."
   ],
   "key_risks": [
-    "WACC가 10.11%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 10.03%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "Reference universe의 credit proxy가 MEDIUM_RISK로 나타나 가치 매력과 재무/신용 리스크를 함께 봐야 합니다.",
     "가격 리스크: MDD -86.36%로 변동성/낙폭 리스크 확인이 필요합니다.",
     "변동성: 연환산 변동성 56.85% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "보유",
-    "implied_price_krw": 32967.72616254615,
-    "current_price_krw": 27700.0,
-    "upside_downside_pct": 0.1901706195865036,
-    "wacc": 0.10112968055641477,
-    "enterprise_value": 1123132675819.8364,
-    "equity_value": 760209457062.8364,
-    "target_psr": 1.2249554479584128,
-    "peer_median_psr": 3.9097339872711383,
-    "psr_gap": -0.6866908459893993,
-    "valuation_scorecard_score": 77.32,
+    "original_agent_view_reference": "매수",
+    "implied_price_krw": 33455.41667058428,
+    "current_price_krw": 26750.0,
+    "upside_downside_pct": 0.2506697820779169,
+    "wacc": 0.10027054299315333,
+    "enterprise_value": 1134378429758.1704,
+    "equity_value": 771455211001.1704,
+    "target_psr": 1.176311007786779,
+    "peer_median_psr": 3.5519911111136824,
+    "psr_gap": -0.6688305316682053,
+    "valuation_scorecard_score": 80.81,
     "valuation_scorecard_label": "VALUATION_ATTRACTIVE",
     "reference_universe_rows": 208,
     "target_peer_group": "후공정/패키징/테스트",
@@ -82,7 +82,7 @@
       {
         "step": "price_history",
         "status": "OK",
-        "rows": 1220
+        "rows": 1221
       },
       {
         "step": "share_count",
@@ -97,12 +97,12 @@
       {
         "step": "market_cap",
         "status": "OK",
-        "market_cap": 638739895400.0
+        "market_cap": 616833653500.0
       },
       {
         "step": "liquidity_proxy",
         "status": "OK",
-        "avg_trading_value_20d": 15755190610.0
+        "avg_trading_value_20d": 15656479022.5
       },
       {
         "step": "workbook_created",
@@ -120,28 +120,28 @@
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈18249711297142.9 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈3700384402520.5 (metrics.dcf.assumed_fcf_margin=0.19901918228615012; metrics.dcf.pv_fcf=380939838296.78357; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.194308200631793)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈17623818671428.6 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈3627404377886.2 (metrics.dcf.assumed_fcf_margin=0.19901918228615012; metrics.dcf.pv_fcf=381776231874.72107; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=5.94832484248396)"
   ],
-  "auditor_recommendation": "보유",
-  "auditor_signal": 0.2155,
+  "auditor_recommendation": "매수",
+  "auditor_signal": 0.4068,
   "auditor_decision_basis": [
-    "DCF 괴리율 19.02%",
-    "Valuation scorecard 77.32/100",
-    "P/S 1.22배",
-    "peer median P/S 3.91배",
-    "peer P/S gap -68.67%",
+    "DCF 괴리율 25.07%",
+    "Valuation scorecard 80.81/100",
+    "P/S 1.18배",
+    "peer median P/S 3.55배",
+    "peer P/S gap -66.88%",
     "reference universe score 63.85/100",
-    "WACC 10.11%",
+    "WACC 10.03%",
     "validation_status=PASS",
-    "기존 Valuation Agent 내부 판단 참고=보유"
+    "기존 Valuation Agent 내부 판단 참고=매수"
   ],
   "auditor_signal_components": {
-    "dcf_upside": 0.7606824783460144,
-    "scorecard": 0.49485714285714266,
+    "dcf_upside": 1.0,
+    "scorecard": 0.5945714285714286,
     "peer_psr": 1.0,
     "reference_universe": 0.2529100529100532,
-    "original_agent_view_reference": 0.0,
+    "original_agent_view_reference": 1.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": -1.0
   }

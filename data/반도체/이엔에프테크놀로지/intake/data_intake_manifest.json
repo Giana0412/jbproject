@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-20T05:58:32",
+  "created_at": "2026-05-20T13:33:19",
   "company_dir": "enf_tech",
   "company": "이엔에프테크놀로지",
   "field": "반도체",
@@ -21,31 +21,31 @@
       "status": "DONE",
       "module": "data_intake.macro_intake.runner",
       "function": "run_macro_intake",
-      "started_at": "2026-05-20T05:56:27",
-      "ended_at": "2026-05-20T05:56:28"
+      "started_at": "2026-05-20T13:28:54",
+      "ended_at": "2026-05-20T13:29:00"
     },
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T05:56:28",
-      "ended_at": "2026-05-20T05:56:28",
+      "started_at": "2026-05-20T13:29:00",
+      "ended_at": "2026-05-20T13:29:00",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T05:56:28",
-      "ended_at": "2026-05-20T05:56:28",
+      "started_at": "2026-05-20T13:29:00",
+      "ended_at": "2026-05-20T13:29:00",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "PARTIAL",
-      "created_at": "2026-05-20T05:56:54",
-      "started_at": "2026-05-20T05:56:28",
-      "ended_at": "2026-05-20T05:56:54",
+      "created_at": "2026-05-20T13:29:54",
+      "started_at": "2026-05-20T13:29:00",
+      "ended_at": "2026-05-20T13:29:54",
       "company_dir": "enf_tech",
       "company": "이엔에프테크놀로지",
       "field": "반도체",
@@ -61,22 +61,22 @@
         {
           "name": "warning",
           "status": "FAILED",
-          "started_at": "2026-05-20T05:56:28",
-          "ended_at": "2026-05-20T05:56:35",
-          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xf7ba83+63395]\n\tGetHandleVerifier [0x0xf7bac4+63460]\n\t(No symbol) [0x0xdc2113]\n\t(No symbol) [0x0xdf3c06]\n\t(No symbol) [0x0xdf11a9]\n\t(No symbol) [0x0xe3ae57]\n\t(No symbol) [0x0xe3a74a]\n\t(No symbol) [0x0xe2f1a6]\n\t(No symbol) [0x0xdfe7b2]\n\t(No symbol) [0x0xdff654]\n\tGetHandleVerifier [0x0x11f8883+2672035]\n\tGetHandleVerifier [0x0x11f3cba+2652634]\n\tGetHandleVerifier [0x0xfa2bca+223466]\n\tGetHandleVerifier [0x0xf92cb8+158168]\n\tGetHandleVerifier [0x0xf9978d+185517]\n\tGetHandleVerifier [0x0xf83b78+96408]\n\tGetHandleVerifier [0x0xf83d02+96802]\n\tGetHandleVerifier [0x0xf6e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
-          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xf7ba83+63395]\n\tGetHandleVerifier [0x0xf7bac4+63460]\n\t(No symbol) [0x0xdc2113]\n\t(No symbol) [0x0xdf3c06]\n\t(No symbol) [0x0xdf11a9]\n\t(No symbol) [0x0xe3ae57]\n\t(No symbol) [0x0xe3a74a]\n\t(No symbol) [0x0xe2f1a6]\n\t(No symbol) [0x0xdfe7b2]\n\t(No symbol) [0x0xdff654]\n\tGetHandleVerifier [0x0x11f8883+2672035]\n\tGetHandleVerifier [0x0x11f3cba+2652634]\n\tGetHandleVerifier [0x0xfa2bca+223466]\n\tGetHandleVerifier [0x0xf92cb8+158168]\n\tGetHandleVerifier [0x0xf9978d+185517]\n\tGetHandleVerifier [0x0xf83b78+96408]\n\tGetHandleVerifier [0x0xf83d02+96802]\n\tGetHandleVerifier [0x0xf6e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
+          "started_at": "2026-05-20T13:29:00",
+          "ended_at": "2026-05-20T13:29:14",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xb3ba83+63395]\n\tGetHandleVerifier [0x0xb3bac4+63460]\n\t(No symbol) [0x0x982113]\n\t(No symbol) [0x0x9b3c06]\n\t(No symbol) [0x0x9b11a9]\n\t(No symbol) [0x0x9fae57]\n\t(No symbol) [0x0x9fa74a]\n\t(No symbol) [0x0x9ef1a6]\n\t(No symbol) [0x0x9be7b2]\n\t(No symbol) [0x0x9bf654]\n\tGetHandleVerifier [0x0xdb8883+2672035]\n\tGetHandleVerifier [0x0xdb3cba+2652634]\n\tGetHandleVerifier [0x0xb62bca+223466]\n\tGetHandleVerifier [0x0xb52cb8+158168]\n\tGetHandleVerifier [0x0xb5978d+185517]\n\tGetHandleVerifier [0x0xb43b78+96408]\n\tGetHandleVerifier [0x0xb43d02+96802]\n\tGetHandleVerifier [0x0xb2e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xb3ba83+63395]\n\tGetHandleVerifier [0x0xb3bac4+63460]\n\t(No symbol) [0x0x982113]\n\t(No symbol) [0x0x9b3c06]\n\t(No symbol) [0x0x9b11a9]\n\t(No symbol) [0x0x9fae57]\n\t(No symbol) [0x0x9fa74a]\n\t(No symbol) [0x0x9ef1a6]\n\t(No symbol) [0x0x9be7b2]\n\t(No symbol) [0x0x9bf654]\n\tGetHandleVerifier [0x0xdb8883+2672035]\n\tGetHandleVerifier [0x0xdb3cba+2652634]\n\tGetHandleVerifier [0x0xb62bca+223466]\n\tGetHandleVerifier [0x0xb52cb8+158168]\n\tGetHandleVerifier [0x0xb5978d+185517]\n\tGetHandleVerifier [0x0xb43b78+96408]\n\tGetHandleVerifier [0x0xb43d02+96802]\n\tGetHandleVerifier [0x0xb2e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
         },
         {
           "name": "financial",
           "status": "OK",
-          "started_at": "2026-05-20T05:56:35",
-          "ended_at": "2026-05-20T05:56:54"
+          "started_at": "2026-05-20T13:29:14",
+          "ended_at": "2026-05-20T13:29:53"
         },
         {
           "name": "stock",
           "status": "FAILED",
-          "started_at": "2026-05-20T05:56:54",
-          "ended_at": "2026-05-20T05:56:54",
+          "started_at": "2026-05-20T13:29:53",
+          "ended_at": "2026-05-20T13:29:54",
           "error": "'날짜' is not in list",
           "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 571, in <lambda>\n    _step(\"stock\", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 248, in run_stock\n    old_df = pd.read_csv(output_path, index_col=\"날짜\", parse_dates=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 162, in __init__\n    self._set_noconvert_columns()\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 215, in _set_noconvert_columns\n    noconvert_columns = self._set_noconvert_dtype_columns(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 673, in _set_noconvert_dtype_columns\n    noconvert_columns.add(_set(k))\n                          ^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 650, in _set\n    x = col_indices[names.index(x)]\n                    ^^^^^^^^^^^^^^\nValueError: '날짜' is not in list\n"
         }
@@ -85,7 +85,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-20T05:57:33",
+      "created_at": "2026-05-20T13:31:57",
       "field": "반도체",
       "company_dir": "enf_tech",
       "company": "이엔에프테크놀로지",
@@ -122,128 +122,112 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:56:55",
-          "ended_at": "2026-05-20T05:56:57",
+          "started_at": "2026-05-20T13:29:55",
+          "ended_at": "2026-05-20T13:30:04",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir enf_tech"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T05:56:57",
-          "ended_at": "2026-05-20T05:56:58",
+          "started_at": "2026-05-20T13:30:04",
+          "ended_at": "2026-05-20T13:30:10",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:56:58",
-          "ended_at": "2026-05-20T05:56:59",
+          "started_at": "2026-05-20T13:30:10",
+          "ended_at": "2026-05-20T13:30:17",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech"
-        },
-        {
-          "step": "build_tech_lifecycle_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T05:56:59",
-          "ended_at": "2026-05-20T05:57:00",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir enf_tech --company 이엔에프테크놀로지"
-        },
-        {
-          "step": "build_tech_certification_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T05:57:00",
-          "ended_at": "2026-05-20T05:57:02",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir enf_tech --company 이엔에프테크놀로지"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:02",
-          "ended_at": "2026-05-20T05:57:03",
+          "started_at": "2026-05-20T13:30:17",
+          "ended_at": "2026-05-20T13:30:20",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech"
         },
         {
           "step": "fetch_kipris_plus_claims",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:03",
-          "ended_at": "2026-05-20T05:57:04",
+          "started_at": "2026-05-20T13:30:20",
+          "ended_at": "2026-05-20T13:30:30",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
         },
         {
           "step": "fetch_kipris_plus_citations",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:04",
-          "ended_at": "2026-05-20T05:57:05",
+          "started_at": "2026-05-20T13:30:30",
+          "ended_at": "2026-05-20T13:30:40",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech --max-patents 0 --sleep-sec 0.6 --timeout 60"
         },
         {
           "step": "fetch_kipris_plus_family",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:05",
-          "ended_at": "2026-05-20T05:57:06",
+          "started_at": "2026-05-20T13:30:40",
+          "ended_at": "2026-05-20T13:30:43",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T05:57:06",
-          "ended_at": "2026-05-20T05:57:07",
+          "started_at": "2026-05-20T13:30:43",
+          "ended_at": "2026-05-20T13:30:43",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:07",
-          "ended_at": "2026-05-20T05:57:07",
+          "started_at": "2026-05-20T13:30:43",
+          "ended_at": "2026-05-20T13:30:44",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 이엔에프테크놀로지 --company-slug enf_tech"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T05:57:07",
-          "ended_at": "2026-05-20T05:57:10",
+          "started_at": "2026-05-20T13:30:44",
+          "ended_at": "2026-05-20T13:30:51",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir enf_tech --company 이엔에프테크놀로지"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:10",
-          "ended_at": "2026-05-20T05:57:13",
+          "started_at": "2026-05-20T13:30:51",
+          "ended_at": "2026-05-20T13:31:13",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir enf_tech"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:13",
-          "ended_at": "2026-05-20T05:57:16",
+          "started_at": "2026-05-20T13:31:13",
+          "ended_at": "2026-05-20T13:31:30",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir enf_tech --company 이엔에프테크놀로지"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:16",
-          "ended_at": "2026-05-20T05:57:16",
+          "started_at": "2026-05-20T13:31:30",
+          "ended_at": "2026-05-20T13:31:30",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\이엔에프테크놀로지\\tech --slug enf_tech --company-name 이엔에프테크놀로지"
         },
         {
           "step": "main_py_tech_agent",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T05:57:16",
-          "ended_at": "2026-05-20T05:57:33",
+          "started_at": "2026-05-20T13:31:30",
+          "ended_at": "2026-05-20T13:31:57",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir enf_tech --company 이엔에프테크놀로지"
         }
       ],
@@ -358,8 +342,8 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-20T05:58:32",
-      "started_at": "2026-05-20T05:57:33",
+      "created_at": "2026-05-20T13:33:19",
+      "started_at": "2026-05-20T13:31:58",
       "company": "이엔에프테크놀로지",
       "company_dir": "enf_tech",
       "skip_network": false,
@@ -385,7 +369,7 @@
       "counts": {
         "raw_dart_accounts": 942,
         "normalized_financial_years": 5,
-        "price_rows": 1220,
+        "price_rows": 1221,
         "share_count_rows": 15,
         "market_snapshot_metric_count": 19,
         "peer_rows": 5,
@@ -394,25 +378,25 @@
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 44850.0,
+        "latest_close": 43750.0,
         "first_close": 37300.0,
-        "return_total": 0.2024128686327078,
-        "return_1y": 0.6580406654343807,
-        "volatility_annualized": 0.4835670586396134,
+        "return_total": 0.17292225201072386,
+        "return_1y": 0.6540642722117203,
+        "volatility_annualized": 0.4835036565437247,
         "mdd": -0.6231770833333333,
         "high_52w": 62700.0,
-        "low_52w": 25750.0,
+        "low_52w": 26000.0,
         "shares_outstanding": 14287836.0,
-        "market_cap": 640809444600.0,
-        "latest_volume": 153900.0,
-        "latest_trading_value": 6902415000.0,
-        "avg_trading_value_20d": 9478523982.5,
-        "avg_volume_20d": 174022.2,
-        "turnover_latest": 0.010771400231637597,
-        "turnover_20d": 0.012179745064263057,
-        "price_rows": 1220,
+        "market_cap": 625092825000.0,
+        "latest_volume": 83071.0,
+        "latest_trading_value": 3634356250.0,
+        "avg_trading_value_20d": 9463943875.0,
+        "avg_volume_20d": 174580.55,
+        "turnover_latest": 0.005814106488904268,
+        "turnover_20d": 0.01221882376029512,
+        "price_rows": 1221,
         "price_start": "2021-05-20",
-        "price_end": "2026-05-19"
+        "price_end": "2026-05-20"
       },
       "share_summary": {
         "shares_outstanding": 14287836.0,
@@ -422,7 +406,7 @@
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-20T05:57:33",
+        "created_at": "2026-05-20T13:31:58",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 5,
@@ -467,14 +451,14 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-20T05:57:33"
+        "exported_at": "2026-05-20T13:31:58"
       },
       "diagnostics": [
         "DART API key detected for valuation intake.",
         "DART corp_code resolved from cache for 이엔에프테크놀로지/102710.",
         "DART financial rows collected: 2021=196, 2022=200, 2023=192, 2024=166, 2025=188",
-        "yfinance price rows for 102710.KQ: 1220",
-        "price provider selected: yfinance, rows=1220",
+        "yfinance price rows for 102710.KQ: 1221",
+        "price provider selected: yfinance, rows=1221",
         "DART corp_code resolved from cache for 이엔에프테크놀로지/102710.",
         "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
         "peer:nepes: price provider selected: yfinance, rows=728",

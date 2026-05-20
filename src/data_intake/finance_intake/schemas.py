@@ -5,61 +5,27 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[3]
 
-DATA_ROOT = BASE_DIR / "data"
-GLOBAL_DIR = DATA_ROOT / "_global_common"
-
-WARNING_DIR = GLOBAL_DIR
-WARNING_CSV = GLOBAL_DIR / "warning_data.csv"
-WARNING_JSON = GLOBAL_DIR / "warning_data.json"
-VKOSPI_CSV = GLOBAL_DIR / "vkospi.csv"
+WARNING_DIR  = BASE_DIR / "data" / "_global_common"
+STOCK_DIR    = BASE_DIR / "data"   # runner.py에서 기업명 폴더를 붙임
+FINANCIAL_DIR = BASE_DIR / "data"  # 동일
+DATA_DIR = BASE_DIR / "data" / "finance_data"
+VKOSPI_CSV = BASE_DIR / "data" / "_global_common" / "vkospi.csv"
 
 CORP_CODES_PATH = Path(__file__).resolve().parent / "corp_codes.csv"
 RND_PATH = Path(__file__).resolve().parent / "rnd.csv"
 
-STOCK_CODES = [
-    "000990",  # DB하이텍
-    "114570",  # GST
-    "095340",  # ISC
-    "092600",  # LX세미콘
-    "036540",  # SFA반도체
-    "399720",  # 가온칩스
-    "033640",  # 네패스
-    "089140",  # 넥스틴
-    "187220",  # 덕산테코피아
-    "005290",  # 동진쎄미켐
-    "131970",  # 두산테스나
-    "058470",  # 리노공업
-    "059090",  # 미코
-    "357780",  # 솔브레인
-    "102120",  # 어보브반도체
-    "039440",  # 에스티아이
-    "170920",  # 엘티씨
-    "240810",  # 원익IPS
-    "104830",  # 원익머트리얼즈
-    "101160",  # 월덱스
-    "084370",  # 유진테크
-    "102710",  # 이엔에프테크놀로지
-    "080220",  # 제주반도체
-    "045970",  # 코아시아
-    "095610",  # 테스
-    "054450",  # 텔레칩스
-    "064760",  # 티씨케이
-    "319660",  # 피에스케이
-    "042700",  # 한미반도체
-    "014680",  # 한솔케미칼
-]
+STOCK_CODES = ["014680", "033640"]
 
 WARNING_COLS = ["회사명", "종목코드", "구분", "지정일", "해제일", "비고"]
 
 STOCK_DISPLAY_COLS = [
-    "CompanyName", "StockCode", "Market",
-    "Open", "High", "Low", "Close", "Volume", "MarketCap",
-    "Return", "MarketReturn", "AbnormalReturn",
-    "MDD", "MA20", "MA60",
-    "MA20Ratio", "MA60Ratio",
+    "시가", "고가", "저가", "종가", "거래량", "시가총액",
+    "수익률", "시장수익률", "이상수익률",
+    "최대낙폭", "20일이동평균", "60일이동평균",
+    "20일이평비율", "60일이평비율",
     "VIX", "VKOSPI", "EPS", "PSR",
-    "CAR_3", "CAR_5",
-    "InstitutionNetBuy", "ForeignNetBuy", "SharesHeld", "HoldingRatio"
+    "누적이상수익률_3일", "누적이상수익률_5일",
+    "기관_순매매", "외국인_순매매", "보유주수", "보유율_%"
 ]
 
 

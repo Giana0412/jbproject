@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "OK",
-  "created_at": "2026-05-20T04:03:00",
+  "created_at": "2026-05-20T10:42:37",
   "company_dir": "hansol",
   "company": "한솔케미칼",
   "field": "반도체",
@@ -21,31 +21,31 @@
       "status": "DONE",
       "module": "data_intake.macro_intake.runner",
       "function": "run_macro_intake",
-      "started_at": "2026-05-20T03:59:28",
-      "ended_at": "2026-05-20T03:59:31"
+      "started_at": "2026-05-20T10:36:44",
+      "ended_at": "2026-05-20T10:36:53"
     },
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T03:59:31",
-      "ended_at": "2026-05-20T03:59:31",
+      "started_at": "2026-05-20T10:36:53",
+      "ended_at": "2026-05-20T10:36:53",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T03:59:31",
-      "ended_at": "2026-05-20T03:59:31",
+      "started_at": "2026-05-20T10:36:53",
+      "ended_at": "2026-05-20T10:36:53",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "PARTIAL",
-      "created_at": "2026-05-20T04:00:09",
-      "started_at": "2026-05-20T03:59:31",
-      "ended_at": "2026-05-20T04:00:09",
+      "created_at": "2026-05-20T10:38:18",
+      "started_at": "2026-05-20T10:36:53",
+      "ended_at": "2026-05-20T10:38:18",
       "company_dir": "hansol",
       "company": "한솔케미칼",
       "field": "반도체",
@@ -61,22 +61,22 @@
         {
           "name": "warning",
           "status": "FAILED",
-          "started_at": "2026-05-20T03:59:32",
-          "ended_at": "2026-05-20T03:59:40",
-          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x38ba83+63395]\n\tGetHandleVerifier [0x0x38bac4+63460]\n\t(No symbol) [0x0x1d2113]\n\t(No symbol) [0x0x203c06]\n\t(No symbol) [0x0x2011a9]\n\t(No symbol) [0x0x24ae57]\n\t(No symbol) [0x0x24a74a]\n\t(No symbol) [0x0x23f1a6]\n\t(No symbol) [0x0x20e7b2]\n\t(No symbol) [0x0x20f654]\n\tGetHandleVerifier [0x0x608883+2672035]\n\tGetHandleVerifier [0x0x603cba+2652634]\n\tGetHandleVerifier [0x0x3b2bca+223466]\n\tGetHandleVerifier [0x0x3a2cb8+158168]\n\tGetHandleVerifier [0x0x3a978d+185517]\n\tGetHandleVerifier [0x0x393b78+96408]\n\tGetHandleVerifier [0x0x393d02+96802]\n\tGetHandleVerifier [0x0x37e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
-          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x38ba83+63395]\n\tGetHandleVerifier [0x0x38bac4+63460]\n\t(No symbol) [0x0x1d2113]\n\t(No symbol) [0x0x203c06]\n\t(No symbol) [0x0x2011a9]\n\t(No symbol) [0x0x24ae57]\n\t(No symbol) [0x0x24a74a]\n\t(No symbol) [0x0x23f1a6]\n\t(No symbol) [0x0x20e7b2]\n\t(No symbol) [0x0x20f654]\n\tGetHandleVerifier [0x0x608883+2672035]\n\tGetHandleVerifier [0x0x603cba+2652634]\n\tGetHandleVerifier [0x0x3b2bca+223466]\n\tGetHandleVerifier [0x0x3a2cb8+158168]\n\tGetHandleVerifier [0x0x3a978d+185517]\n\tGetHandleVerifier [0x0x393b78+96408]\n\tGetHandleVerifier [0x0x393d02+96802]\n\tGetHandleVerifier [0x0x37e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
+          "started_at": "2026-05-20T10:36:53",
+          "ended_at": "2026-05-20T10:37:36",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x6dba83+63395]\n\tGetHandleVerifier [0x0x6dbac4+63460]\n\t(No symbol) [0x0x522113]\n\t(No symbol) [0x0x553c06]\n\t(No symbol) [0x0x5511a9]\n\t(No symbol) [0x0x59ae57]\n\t(No symbol) [0x0x59a74a]\n\t(No symbol) [0x0x58f1a6]\n\t(No symbol) [0x0x55e7b2]\n\t(No symbol) [0x0x55f654]\n\tGetHandleVerifier [0x0x958883+2672035]\n\tGetHandleVerifier [0x0x953cba+2652634]\n\tGetHandleVerifier [0x0x702bca+223466]\n\tGetHandleVerifier [0x0x6f2cb8+158168]\n\tGetHandleVerifier [0x0x6f978d+185517]\n\tGetHandleVerifier [0x0x6e3b78+96408]\n\tGetHandleVerifier [0x0x6e3d02+96802]\n\tGetHandleVerifier [0x0x6ce90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x6dba83+63395]\n\tGetHandleVerifier [0x0x6dbac4+63460]\n\t(No symbol) [0x0x522113]\n\t(No symbol) [0x0x553c06]\n\t(No symbol) [0x0x5511a9]\n\t(No symbol) [0x0x59ae57]\n\t(No symbol) [0x0x59a74a]\n\t(No symbol) [0x0x58f1a6]\n\t(No symbol) [0x0x55e7b2]\n\t(No symbol) [0x0x55f654]\n\tGetHandleVerifier [0x0x958883+2672035]\n\tGetHandleVerifier [0x0x953cba+2652634]\n\tGetHandleVerifier [0x0x702bca+223466]\n\tGetHandleVerifier [0x0x6f2cb8+158168]\n\tGetHandleVerifier [0x0x6f978d+185517]\n\tGetHandleVerifier [0x0x6e3b78+96408]\n\tGetHandleVerifier [0x0x6e3d02+96802]\n\tGetHandleVerifier [0x0x6ce90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
         },
         {
           "name": "financial",
           "status": "OK",
-          "started_at": "2026-05-20T03:59:40",
-          "ended_at": "2026-05-20T04:00:09"
+          "started_at": "2026-05-20T10:37:36",
+          "ended_at": "2026-05-20T10:38:11"
         },
         {
           "name": "stock",
           "status": "FAILED",
-          "started_at": "2026-05-20T04:00:09",
-          "ended_at": "2026-05-20T04:00:09",
+          "started_at": "2026-05-20T10:38:11",
+          "ended_at": "2026-05-20T10:38:18",
           "error": "'날짜' is not in list",
           "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 571, in <lambda>\n    _step(\"stock\", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 248, in run_stock\n    old_df = pd.read_csv(output_path, index_col=\"날짜\", parse_dates=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 162, in __init__\n    self._set_noconvert_columns()\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 215, in _set_noconvert_columns\n    noconvert_columns = self._set_noconvert_dtype_columns(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 673, in _set_noconvert_dtype_columns\n    noconvert_columns.add(_set(k))\n                          ^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 650, in _set\n    x = col_indices[names.index(x)]\n                    ^^^^^^^^^^^^^^\nValueError: '날짜' is not in list\n"
         }
@@ -85,7 +85,7 @@
     {
       "pipeline": "tech_intake",
       "status": "OK",
-      "created_at": "2026-05-20T04:02:01",
+      "created_at": "2026-05-20T10:40:45",
       "field": "반도체",
       "company_dir": "hansol",
       "company": "한솔케미칼",
@@ -122,128 +122,112 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:10",
-          "ended_at": "2026-05-20T04:00:14",
+          "started_at": "2026-05-20T10:38:19",
+          "ended_at": "2026-05-20T10:38:35",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir hansol"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:14",
-          "ended_at": "2026-05-20T04:00:15",
+          "started_at": "2026-05-20T10:38:35",
+          "ended_at": "2026-05-20T10:38:38",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:15",
-          "ended_at": "2026-05-20T04:00:17",
+          "started_at": "2026-05-20T10:38:38",
+          "ended_at": "2026-05-20T10:38:40",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol"
-        },
-        {
-          "step": "build_tech_lifecycle_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T04:00:17",
-          "ended_at": "2026-05-20T04:00:18",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir hansol --company 한솔케미칼"
-        },
-        {
-          "step": "build_tech_certification_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T04:00:18",
-          "ended_at": "2026-05-20T04:00:21",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir hansol --company 한솔케미칼"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:21",
-          "ended_at": "2026-05-20T04:00:22",
+          "started_at": "2026-05-20T10:38:40",
+          "ended_at": "2026-05-20T10:38:41",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol"
         },
         {
           "step": "fetch_kipris_plus_claims",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:22",
-          "ended_at": "2026-05-20T04:00:23",
+          "started_at": "2026-05-20T10:38:41",
+          "ended_at": "2026-05-20T10:38:44",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
         },
         {
           "step": "fetch_kipris_plus_citations",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:23",
-          "ended_at": "2026-05-20T04:00:25",
+          "started_at": "2026-05-20T10:38:44",
+          "ended_at": "2026-05-20T10:38:45",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol --max-patents 0 --sleep-sec 0.6 --timeout 60"
         },
         {
           "step": "fetch_kipris_plus_family",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:25",
-          "ended_at": "2026-05-20T04:00:26",
+          "started_at": "2026-05-20T10:38:45",
+          "ended_at": "2026-05-20T10:38:47",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:26",
-          "ended_at": "2026-05-20T04:00:26",
+          "started_at": "2026-05-20T10:38:47",
+          "ended_at": "2026-05-20T10:38:48",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:26",
-          "ended_at": "2026-05-20T04:00:27",
+          "started_at": "2026-05-20T10:38:48",
+          "ended_at": "2026-05-20T10:38:48",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 한솔케미칼 --company-slug hansol"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:27",
-          "ended_at": "2026-05-20T04:00:31",
+          "started_at": "2026-05-20T10:38:48",
+          "ended_at": "2026-05-20T10:38:54",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir hansol --company 한솔케미칼"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:31",
-          "ended_at": "2026-05-20T04:00:38",
+          "started_at": "2026-05-20T10:38:54",
+          "ended_at": "2026-05-20T10:39:01",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir hansol"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:38",
-          "ended_at": "2026-05-20T04:00:52",
+          "started_at": "2026-05-20T10:39:01",
+          "ended_at": "2026-05-20T10:39:27",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir hansol --company 한솔케미칼"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:52",
-          "ended_at": "2026-05-20T04:00:52",
+          "started_at": "2026-05-20T10:39:27",
+          "ended_at": "2026-05-20T10:39:28",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\한솔케미칼\\tech --slug hansol --company-name 한솔케미칼"
         },
         {
           "step": "main_py_tech_agent",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:00:52",
-          "ended_at": "2026-05-20T04:02:01",
+          "started_at": "2026-05-20T10:39:28",
+          "ended_at": "2026-05-20T10:40:45",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir hansol --company 한솔케미칼"
         }
       ],
@@ -372,8 +356,8 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-20T04:03:00",
-      "started_at": "2026-05-20T04:02:01",
+      "created_at": "2026-05-20T10:42:37",
+      "started_at": "2026-05-20T10:40:45",
       "company": "한솔케미칼",
       "company_dir": "hansol",
       "skip_network": false,
@@ -399,7 +383,7 @@
       "counts": {
         "raw_dart_accounts": 1371,
         "normalized_financial_years": 5,
-        "price_rows": 1221,
+        "price_rows": 1222,
         "share_count_rows": 20,
         "market_snapshot_metric_count": 19,
         "peer_rows": 5,
@@ -408,25 +392,25 @@
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 308500.0,
+        "latest_close": 279500.0,
         "first_close": 238000.0,
-        "return_total": 0.29621848739495804,
-        "return_1y": 1.572977481234362,
-        "volatility_annualized": 0.46177732463153437,
+        "return_total": 0.1743697478991597,
+        "return_1y": 1.2094861660079053,
+        "volatility_annualized": 0.46358585619414666,
         "mdd": -0.763758389261745,
         "high_52w": 338000.0,
         "low_52w": 112100.0,
         "shares_outstanding": 11335195.0,
-        "market_cap": 3496907657500.0,
-        "latest_volume": 115682.0,
-        "latest_trading_value": 35687897000.0,
-        "avg_trading_value_20d": 29645686175.0,
-        "avg_volume_20d": 97381.9,
-        "turnover_latest": 0.010205558880989696,
-        "turnover_20d": 0.008591109372181069,
-        "price_rows": 1221,
+        "market_cap": 3168187002500.0,
+        "latest_volume": 31444.0,
+        "latest_trading_value": 8788598000.0,
+        "avg_trading_value_20d": 29423595425.0,
+        "avg_volume_20d": 96649.15,
+        "turnover_latest": 0.002774014915491088,
+        "turnover_20d": 0.008526465579110019,
+        "price_rows": 1222,
         "price_start": "2021-05-20",
-        "price_end": "2026-05-19"
+        "price_end": "2026-05-20"
       },
       "share_summary": {
         "shares_outstanding": 11335195.0,
@@ -436,7 +420,7 @@
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-20T04:02:01",
+        "created_at": "2026-05-20T10:40:45",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 5,
@@ -481,14 +465,14 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-20T04:02:01"
+        "exported_at": "2026-05-20T10:40:45"
       },
       "diagnostics": [
         "DART API key detected for valuation intake.",
         "DART corp_code resolved from cache for 한솔케미칼/014680.",
         "DART financial rows collected: 2021=244, 2022=264, 2023=263, 2024=303, 2025=297",
-        "yfinance price rows for 014680.KS: 1221",
-        "price provider selected: yfinance, rows=1221",
+        "yfinance price rows for 014680.KS: 1222",
+        "price provider selected: yfinance, rows=1222",
         "DART corp_code resolved from cache for 한솔케미칼/014680.",
         "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
         "peer:nepes: price provider selected: yfinance, rows=728",

@@ -7,35 +7,15 @@ from dashboard.companies import companies_by_sector
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data"
-MENU_VALUES = {"investor_report", "chair_report", "quant_dashboard"}
-CHART_PERIODS = {"3M", "6M", "1Y", "2Y", "3Y"}
-
-
-def _query_value(key: str) -> str | None:
-    try:
-        value = st.query_params.get(key)
-    except AttributeError:
-        return None
-    if isinstance(value, list):
-        value = value[0] if value else None
-    return str(value) if value else None
 
 
 def initialize_state() -> None:
-    query_menu = _query_value("menu")
-    query_sector = _query_value("sector")
-    query_company = _query_value("company")
-    query_period = _query_value("period")
-
     defaults = {
-        "selected_menu": query_menu if query_menu in MENU_VALUES else "investor_report",
-        "selected_sector": query_sector if query_sector in companies_by_sector else None,
+        "selected_menu": "investor_report",
+        "selected_sector": None,
         "company_name": None,
-        "chart_period": query_period.upper() if query_period and query_period.upper() in CHART_PERIODS else "3M",
+        "chart_period": "6M",
     }
-    if defaults["selected_sector"] and query_company in companies_by_sector.get(defaults["selected_sector"], []):
-        defaults["company_name"] = query_company
-
     for key, value in defaults.items():
         st.session_state.setdefault(key, value)
 

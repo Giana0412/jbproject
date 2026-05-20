@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-20T04:44:53",
+  "created_at": "2026-05-20T11:49:43",
   "company_dir": "abov",
   "company": "어보브반도체",
   "field": "반도체",
@@ -21,31 +21,31 @@
       "status": "DONE",
       "module": "data_intake.macro_intake.runner",
       "function": "run_macro_intake",
-      "started_at": "2026-05-20T04:42:50",
-      "ended_at": "2026-05-20T04:42:51"
+      "started_at": "2026-05-20T11:45:11",
+      "ended_at": "2026-05-20T11:45:14"
     },
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T04:42:51",
-      "ended_at": "2026-05-20T04:42:51",
+      "started_at": "2026-05-20T11:45:14",
+      "ended_at": "2026-05-20T11:45:14",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T04:42:51",
-      "ended_at": "2026-05-20T04:42:51",
+      "started_at": "2026-05-20T11:45:14",
+      "ended_at": "2026-05-20T11:45:14",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "PARTIAL",
-      "created_at": "2026-05-20T04:43:18",
-      "started_at": "2026-05-20T04:42:51",
-      "ended_at": "2026-05-20T04:43:18",
+      "created_at": "2026-05-20T11:45:54",
+      "started_at": "2026-05-20T11:45:14",
+      "ended_at": "2026-05-20T11:45:54",
       "company_dir": "abov",
       "company": "어보브반도체",
       "field": "반도체",
@@ -61,22 +61,22 @@
         {
           "name": "warning",
           "status": "FAILED",
-          "started_at": "2026-05-20T04:42:51",
-          "ended_at": "2026-05-20T04:42:58",
-          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x5fba83+63395]\n\tGetHandleVerifier [0x0x5fbac4+63460]\n\t(No symbol) [0x0x442113]\n\t(No symbol) [0x0x473c06]\n\t(No symbol) [0x0x4711a9]\n\t(No symbol) [0x0x4bae57]\n\t(No symbol) [0x0x4ba74a]\n\t(No symbol) [0x0x4af1a6]\n\t(No symbol) [0x0x47e7b2]\n\t(No symbol) [0x0x47f654]\n\tGetHandleVerifier [0x0x878883+2672035]\n\tGetHandleVerifier [0x0x873cba+2652634]\n\tGetHandleVerifier [0x0x622bca+223466]\n\tGetHandleVerifier [0x0x612cb8+158168]\n\tGetHandleVerifier [0x0x61978d+185517]\n\tGetHandleVerifier [0x0x603b78+96408]\n\tGetHandleVerifier [0x0x603d02+96802]\n\tGetHandleVerifier [0x0x5ee90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
-          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x5fba83+63395]\n\tGetHandleVerifier [0x0x5fbac4+63460]\n\t(No symbol) [0x0x442113]\n\t(No symbol) [0x0x473c06]\n\t(No symbol) [0x0x4711a9]\n\t(No symbol) [0x0x4bae57]\n\t(No symbol) [0x0x4ba74a]\n\t(No symbol) [0x0x4af1a6]\n\t(No symbol) [0x0x47e7b2]\n\t(No symbol) [0x0x47f654]\n\tGetHandleVerifier [0x0x878883+2672035]\n\tGetHandleVerifier [0x0x873cba+2652634]\n\tGetHandleVerifier [0x0x622bca+223466]\n\tGetHandleVerifier [0x0x612cb8+158168]\n\tGetHandleVerifier [0x0x61978d+185517]\n\tGetHandleVerifier [0x0x603b78+96408]\n\tGetHandleVerifier [0x0x603d02+96802]\n\tGetHandleVerifier [0x0x5ee90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
+          "started_at": "2026-05-20T11:45:14",
+          "ended_at": "2026-05-20T11:45:25",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x8aba83+63395]\n\tGetHandleVerifier [0x0x8abac4+63460]\n\t(No symbol) [0x0x6f2113]\n\t(No symbol) [0x0x723c06]\n\t(No symbol) [0x0x7211a9]\n\t(No symbol) [0x0x76ae57]\n\t(No symbol) [0x0x76a74a]\n\t(No symbol) [0x0x75f1a6]\n\t(No symbol) [0x0x72e7b2]\n\t(No symbol) [0x0x72f654]\n\tGetHandleVerifier [0x0xb28883+2672035]\n\tGetHandleVerifier [0x0xb23cba+2652634]\n\tGetHandleVerifier [0x0x8d2bca+223466]\n\tGetHandleVerifier [0x0x8c2cb8+158168]\n\tGetHandleVerifier [0x0x8c978d+185517]\n\tGetHandleVerifier [0x0x8b3b78+96408]\n\tGetHandleVerifier [0x0x8b3d02+96802]\n\tGetHandleVerifier [0x0x89e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x8aba83+63395]\n\tGetHandleVerifier [0x0x8abac4+63460]\n\t(No symbol) [0x0x6f2113]\n\t(No symbol) [0x0x723c06]\n\t(No symbol) [0x0x7211a9]\n\t(No symbol) [0x0x76ae57]\n\t(No symbol) [0x0x76a74a]\n\t(No symbol) [0x0x75f1a6]\n\t(No symbol) [0x0x72e7b2]\n\t(No symbol) [0x0x72f654]\n\tGetHandleVerifier [0x0xb28883+2672035]\n\tGetHandleVerifier [0x0xb23cba+2652634]\n\tGetHandleVerifier [0x0x8d2bca+223466]\n\tGetHandleVerifier [0x0x8c2cb8+158168]\n\tGetHandleVerifier [0x0x8c978d+185517]\n\tGetHandleVerifier [0x0x8b3b78+96408]\n\tGetHandleVerifier [0x0x8b3d02+96802]\n\tGetHandleVerifier [0x0x89e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
         },
         {
           "name": "financial",
           "status": "OK",
-          "started_at": "2026-05-20T04:42:58",
-          "ended_at": "2026-05-20T04:43:18"
+          "started_at": "2026-05-20T11:45:25",
+          "ended_at": "2026-05-20T11:45:53"
         },
         {
           "name": "stock",
           "status": "FAILED",
-          "started_at": "2026-05-20T04:43:18",
-          "ended_at": "2026-05-20T04:43:18",
+          "started_at": "2026-05-20T11:45:53",
+          "ended_at": "2026-05-20T11:45:54",
           "error": "'날짜' is not in list",
           "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 571, in <lambda>\n    _step(\"stock\", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 248, in run_stock\n    old_df = pd.read_csv(output_path, index_col=\"날짜\", parse_dates=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 162, in __init__\n    self._set_noconvert_columns()\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 215, in _set_noconvert_columns\n    noconvert_columns = self._set_noconvert_dtype_columns(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 673, in _set_noconvert_dtype_columns\n    noconvert_columns.add(_set(k))\n                          ^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 650, in _set\n    x = col_indices[names.index(x)]\n                    ^^^^^^^^^^^^^^\nValueError: '날짜' is not in list\n"
         }
@@ -85,7 +85,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-20T04:43:56",
+      "created_at": "2026-05-20T11:48:17",
       "field": "반도체",
       "company_dir": "abov",
       "company": "어보브반도체",
@@ -122,128 +122,112 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:19",
-          "ended_at": "2026-05-20T04:43:21",
+          "started_at": "2026-05-20T11:45:54",
+          "ended_at": "2026-05-20T11:46:01",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir abov"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T04:43:21",
-          "ended_at": "2026-05-20T04:43:22",
+          "started_at": "2026-05-20T11:46:01",
+          "ended_at": "2026-05-20T11:46:11",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:22",
-          "ended_at": "2026-05-20T04:43:23",
+          "started_at": "2026-05-20T11:46:11",
+          "ended_at": "2026-05-20T11:46:14",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 어보브반도체 --company-slug abov"
-        },
-        {
-          "step": "build_tech_lifecycle_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T04:43:23",
-          "ended_at": "2026-05-20T04:43:24",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir abov --company 어보브반도체"
-        },
-        {
-          "step": "build_tech_certification_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T04:43:24",
-          "ended_at": "2026-05-20T04:43:26",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir abov --company 어보브반도체"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:26",
-          "ended_at": "2026-05-20T04:43:27",
+          "started_at": "2026-05-20T11:46:14",
+          "ended_at": "2026-05-20T11:46:20",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "fetch_kipris_plus_claims",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:27",
-          "ended_at": "2026-05-20T04:43:28",
+          "started_at": "2026-05-20T11:46:20",
+          "ended_at": "2026-05-20T11:46:47",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 어보브반도체 --company-slug abov --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
         },
         {
           "step": "fetch_kipris_plus_citations",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:28",
-          "ended_at": "2026-05-20T04:43:29",
+          "started_at": "2026-05-20T11:46:47",
+          "ended_at": "2026-05-20T11:47:02",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 어보브반도체 --company-slug abov --max-patents 0 --sleep-sec 0.6 --timeout 60"
         },
         {
           "step": "fetch_kipris_plus_family",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:29",
-          "ended_at": "2026-05-20T04:43:30",
+          "started_at": "2026-05-20T11:47:02",
+          "ended_at": "2026-05-20T11:47:04",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 어보브반도체 --company-slug abov --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T04:43:30",
-          "ended_at": "2026-05-20T04:43:30",
+          "started_at": "2026-05-20T11:47:04",
+          "ended_at": "2026-05-20T11:47:05",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:30",
-          "ended_at": "2026-05-20T04:43:31",
+          "started_at": "2026-05-20T11:47:05",
+          "ended_at": "2026-05-20T11:47:05",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 어보브반도체 --company-slug abov"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T04:43:31",
-          "ended_at": "2026-05-20T04:43:34",
+          "started_at": "2026-05-20T11:47:05",
+          "ended_at": "2026-05-20T11:47:12",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir abov --company 어보브반도체"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:34",
-          "ended_at": "2026-05-20T04:43:37",
+          "started_at": "2026-05-20T11:47:12",
+          "ended_at": "2026-05-20T11:47:18",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir abov"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:37",
-          "ended_at": "2026-05-20T04:43:40",
+          "started_at": "2026-05-20T11:47:18",
+          "ended_at": "2026-05-20T11:47:22",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir abov --company 어보브반도체"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:40",
-          "ended_at": "2026-05-20T04:43:40",
+          "started_at": "2026-05-20T11:47:22",
+          "ended_at": "2026-05-20T11:47:23",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\어보브반도체\\tech --slug abov --company-name 어보브반도체"
         },
         {
           "step": "main_py_tech_agent",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:43:40",
-          "ended_at": "2026-05-20T04:43:56",
+          "started_at": "2026-05-20T11:47:23",
+          "ended_at": "2026-05-20T11:48:17",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir abov --company 어보브반도체"
         }
       ],
@@ -358,8 +342,8 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-20T04:44:53",
-      "started_at": "2026-05-20T04:43:56",
+      "created_at": "2026-05-20T11:49:43",
+      "started_at": "2026-05-20T11:48:30",
       "company": "어보브반도체",
       "company_dir": "abov",
       "skip_network": false,
@@ -385,7 +369,7 @@
       "counts": {
         "raw_dart_accounts": 914,
         "normalized_financial_years": 5,
-        "price_rows": 1220,
+        "price_rows": 1221,
         "share_count_rows": 20,
         "market_snapshot_metric_count": 19,
         "peer_rows": 5,
@@ -394,25 +378,25 @@
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 12200.0,
+        "latest_close": 11890.0,
         "first_close": 15450.0,
-        "return_total": -0.21035598705501624,
-        "return_1y": 0.12338858195211788,
-        "volatility_annualized": 0.5896614153050249,
+        "return_total": -0.23042071197411007,
+        "return_1y": 0.11748120300751874,
+        "volatility_annualized": 0.5895368669727092,
         "mdd": -0.7125827814569536,
         "high_52w": 15250.0,
         "low_52w": 9900.0,
         "shares_outstanding": 17780753.0,
-        "market_cap": 216925186600.0,
-        "latest_volume": 307671.0,
-        "latest_trading_value": 3753586200.0,
-        "avg_trading_value_20d": 18504150972.0,
-        "avg_volume_20d": 1298592.45,
-        "turnover_latest": 0.017303597884746502,
-        "turnover_20d": 0.07303360268263104,
-        "price_rows": 1220,
+        "market_cap": 211413153170.0,
+        "latest_volume": 156333.0,
+        "latest_trading_value": 1858799370.0,
+        "avg_trading_value_20d": 18328562775.5,
+        "avg_volume_20d": 1285048.9,
+        "turnover_latest": 0.00879225981036911,
+        "turnover_20d": 0.0722719054699202,
+        "price_rows": 1221,
         "price_start": "2021-05-20",
-        "price_end": "2026-05-19"
+        "price_end": "2026-05-20"
       },
       "share_summary": {
         "shares_outstanding": 17780753.0,
@@ -422,7 +406,7 @@
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-20T04:43:56",
+        "created_at": "2026-05-20T11:48:30",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 5,
@@ -467,14 +451,14 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-20T04:43:56"
+        "exported_at": "2026-05-20T11:48:30"
       },
       "diagnostics": [
         "DART API key detected for valuation intake.",
         "DART corp_code resolved from cache for 어보브반도체/102120.",
         "DART financial rows collected: 2021=147, 2022=222, 2023=175, 2024=188, 2025=182",
-        "yfinance price rows for 102120.KQ: 1220",
-        "price provider selected: yfinance, rows=1220",
+        "yfinance price rows for 102120.KQ: 1221",
+        "price provider selected: yfinance, rows=1221",
         "DART corp_code resolved from cache for 어보브반도체/102120.",
         "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
         "peer:nepes: price provider selected: yfinance, rows=728",

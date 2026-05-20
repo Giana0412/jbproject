@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "OK",
-  "created_at": "2026-05-20T03:46:33",
+  "created_at": "2026-05-20T10:21:01",
   "company_dir": "nepes",
   "company": "네패스",
   "field": "반도체",
@@ -21,31 +21,31 @@
       "status": "DONE",
       "module": "data_intake.macro_intake.runner",
       "function": "run_macro_intake",
-      "started_at": "2026-05-20T03:33:01",
-      "ended_at": "2026-05-20T03:39:56"
+      "started_at": "2026-05-20T10:15:58",
+      "ended_at": "2026-05-20T10:16:02"
     },
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T03:39:56",
-      "ended_at": "2026-05-20T03:39:56",
+      "started_at": "2026-05-20T10:16:02",
+      "ended_at": "2026-05-20T10:16:02",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T03:39:56",
-      "ended_at": "2026-05-20T03:39:56",
+      "started_at": "2026-05-20T10:16:02",
+      "ended_at": "2026-05-20T10:16:02",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "PARTIAL",
-      "created_at": "2026-05-20T03:41:33",
-      "started_at": "2026-05-20T03:39:56",
-      "ended_at": "2026-05-20T03:41:33",
+      "created_at": "2026-05-20T10:16:44",
+      "started_at": "2026-05-20T10:16:02",
+      "ended_at": "2026-05-20T10:16:44",
       "company_dir": "nepes",
       "company": "네패스",
       "field": "반도체",
@@ -61,22 +61,22 @@
         {
           "name": "warning",
           "status": "FAILED",
-          "started_at": "2026-05-20T03:39:56",
-          "ended_at": "2026-05-20T03:41:05",
-          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x3cba83+63395]\n\tGetHandleVerifier [0x0x3cbac4+63460]\n\t(No symbol) [0x0x212113]\n\t(No symbol) [0x0x243c06]\n\t(No symbol) [0x0x2411a9]\n\t(No symbol) [0x0x28ae57]\n\t(No symbol) [0x0x28a74a]\n\t(No symbol) [0x0x27f1a6]\n\t(No symbol) [0x0x24e7b2]\n\t(No symbol) [0x0x24f654]\n\tGetHandleVerifier [0x0x648883+2672035]\n\tGetHandleVerifier [0x0x643cba+2652634]\n\tGetHandleVerifier [0x0x3f2bca+223466]\n\tGetHandleVerifier [0x0x3e2cb8+158168]\n\tGetHandleVerifier [0x0x3e978d+185517]\n\tGetHandleVerifier [0x0x3d3b78+96408]\n\tGetHandleVerifier [0x0x3d3d02+96802]\n\tGetHandleVerifier [0x0x3be90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
-          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x3cba83+63395]\n\tGetHandleVerifier [0x0x3cbac4+63460]\n\t(No symbol) [0x0x212113]\n\t(No symbol) [0x0x243c06]\n\t(No symbol) [0x0x2411a9]\n\t(No symbol) [0x0x28ae57]\n\t(No symbol) [0x0x28a74a]\n\t(No symbol) [0x0x27f1a6]\n\t(No symbol) [0x0x24e7b2]\n\t(No symbol) [0x0x24f654]\n\tGetHandleVerifier [0x0x648883+2672035]\n\tGetHandleVerifier [0x0x643cba+2652634]\n\tGetHandleVerifier [0x0x3f2bca+223466]\n\tGetHandleVerifier [0x0x3e2cb8+158168]\n\tGetHandleVerifier [0x0x3e978d+185517]\n\tGetHandleVerifier [0x0x3d3b78+96408]\n\tGetHandleVerifier [0x0x3d3d02+96802]\n\tGetHandleVerifier [0x0x3be90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
+          "started_at": "2026-05-20T10:16:02",
+          "ended_at": "2026-05-20T10:16:16",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x113ba83+63395]\n\tGetHandleVerifier [0x0x113bac4+63460]\n\t(No symbol) [0x0xf82113]\n\t(No symbol) [0x0xfb3c06]\n\t(No symbol) [0x0xfb11a9]\n\t(No symbol) [0x0xffae57]\n\t(No symbol) [0x0xffa74a]\n\t(No symbol) [0x0xfef1a6]\n\t(No symbol) [0x0xfbe7b2]\n\t(No symbol) [0x0xfbf654]\n\tGetHandleVerifier [0x0x13b8883+2672035]\n\tGetHandleVerifier [0x0x13b3cba+2652634]\n\tGetHandleVerifier [0x0x1162bca+223466]\n\tGetHandleVerifier [0x0x1152cb8+158168]\n\tGetHandleVerifier [0x0x115978d+185517]\n\tGetHandleVerifier [0x0x1143b78+96408]\n\tGetHandleVerifier [0x0x1143d02+96802]\n\tGetHandleVerifier [0x0x112e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x113ba83+63395]\n\tGetHandleVerifier [0x0x113bac4+63460]\n\t(No symbol) [0x0xf82113]\n\t(No symbol) [0x0xfb3c06]\n\t(No symbol) [0x0xfb11a9]\n\t(No symbol) [0x0xffae57]\n\t(No symbol) [0x0xffa74a]\n\t(No symbol) [0x0xfef1a6]\n\t(No symbol) [0x0xfbe7b2]\n\t(No symbol) [0x0xfbf654]\n\tGetHandleVerifier [0x0x13b8883+2672035]\n\tGetHandleVerifier [0x0x13b3cba+2652634]\n\tGetHandleVerifier [0x0x1162bca+223466]\n\tGetHandleVerifier [0x0x1152cb8+158168]\n\tGetHandleVerifier [0x0x115978d+185517]\n\tGetHandleVerifier [0x0x1143b78+96408]\n\tGetHandleVerifier [0x0x1143d02+96802]\n\tGetHandleVerifier [0x0x112e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
         },
         {
           "name": "financial",
           "status": "OK",
-          "started_at": "2026-05-20T03:41:05",
-          "ended_at": "2026-05-20T03:41:33"
+          "started_at": "2026-05-20T10:16:16",
+          "ended_at": "2026-05-20T10:16:44"
         },
         {
           "name": "stock",
           "status": "FAILED",
-          "started_at": "2026-05-20T03:41:33",
-          "ended_at": "2026-05-20T03:41:33",
+          "started_at": "2026-05-20T10:16:44",
+          "ended_at": "2026-05-20T10:16:44",
           "error": "'날짜' is not in list",
           "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 571, in <lambda>\n    _step(\"stock\", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 248, in run_stock\n    old_df = pd.read_csv(output_path, index_col=\"날짜\", parse_dates=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 162, in __init__\n    self._set_noconvert_columns()\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 215, in _set_noconvert_columns\n    noconvert_columns = self._set_noconvert_dtype_columns(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 673, in _set_noconvert_dtype_columns\n    noconvert_columns.add(_set(k))\n                          ^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 650, in _set\n    x = col_indices[names.index(x)]\n                    ^^^^^^^^^^^^^^\nValueError: '날짜' is not in list\n"
         }
@@ -85,7 +85,7 @@
     {
       "pipeline": "tech_intake",
       "status": "OK",
-      "created_at": "2026-05-20T03:44:52",
+      "created_at": "2026-05-20T10:19:48",
       "field": "반도체",
       "company_dir": "nepes",
       "company": "네패스",
@@ -113,128 +113,112 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:41:35",
-          "ended_at": "2026-05-20T03:41:47",
+          "started_at": "2026-05-20T10:16:45",
+          "ended_at": "2026-05-20T10:16:49",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir nepes"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:41:47",
-          "ended_at": "2026-05-20T03:41:49",
+          "started_at": "2026-05-20T10:16:49",
+          "ended_at": "2026-05-20T10:16:51",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:41:49",
-          "ended_at": "2026-05-20T03:41:50",
+          "started_at": "2026-05-20T10:16:51",
+          "ended_at": "2026-05-20T10:16:53",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 네패스 --company-slug nepes"
-        },
-        {
-          "step": "build_tech_lifecycle_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T03:41:50",
-          "ended_at": "2026-05-20T03:42:00",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir nepes --company 네패스"
-        },
-        {
-          "step": "build_tech_certification_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T03:42:00",
-          "ended_at": "2026-05-20T03:42:02",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir nepes --company 네패스"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:02",
-          "ended_at": "2026-05-20T03:42:03",
+          "started_at": "2026-05-20T10:16:53",
+          "ended_at": "2026-05-20T10:16:55",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "fetch_kipris_plus_claims",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:03",
-          "ended_at": "2026-05-20T03:42:08",
+          "started_at": "2026-05-20T10:16:55",
+          "ended_at": "2026-05-20T10:17:01",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
         },
         {
           "step": "fetch_kipris_plus_citations",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:08",
-          "ended_at": "2026-05-20T03:42:09",
+          "started_at": "2026-05-20T10:17:01",
+          "ended_at": "2026-05-20T10:17:04",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60"
         },
         {
           "step": "fetch_kipris_plus_family",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:09",
-          "ended_at": "2026-05-20T03:42:13",
+          "started_at": "2026-05-20T10:17:04",
+          "ended_at": "2026-05-20T10:17:07",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:13",
-          "ended_at": "2026-05-20T03:42:13",
+          "started_at": "2026-05-20T10:17:07",
+          "ended_at": "2026-05-20T10:17:07",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:13",
-          "ended_at": "2026-05-20T03:42:13",
+          "started_at": "2026-05-20T10:17:07",
+          "ended_at": "2026-05-20T10:17:08",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 네패스 --company-slug nepes"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:13",
-          "ended_at": "2026-05-20T03:42:30",
+          "started_at": "2026-05-20T10:17:08",
+          "ended_at": "2026-05-20T10:17:20",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir nepes --company 네패스"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:30",
-          "ended_at": "2026-05-20T03:42:40",
+          "started_at": "2026-05-20T10:17:20",
+          "ended_at": "2026-05-20T10:17:55",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir nepes"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:42:40",
-          "ended_at": "2026-05-20T03:43:34",
+          "started_at": "2026-05-20T10:17:55",
+          "ended_at": "2026-05-20T10:18:34",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir nepes --company 네패스"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:43:34",
-          "ended_at": "2026-05-20T03:43:34",
+          "started_at": "2026-05-20T10:18:34",
+          "ended_at": "2026-05-20T10:18:35",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\네패스\\tech --slug nepes --company-name 네패스"
         },
         {
           "step": "main_py_tech_agent",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T03:43:34",
-          "ended_at": "2026-05-20T03:44:52",
+          "started_at": "2026-05-20T10:18:35",
+          "ended_at": "2026-05-20T10:19:48",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir nepes --company 네패스"
         }
       ],
@@ -365,8 +349,8 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-20T03:46:33",
-      "started_at": "2026-05-20T03:44:53",
+      "created_at": "2026-05-20T10:21:01",
+      "started_at": "2026-05-20T10:19:49",
       "company": "네패스",
       "company_dir": "nepes",
       "skip_network": false,
@@ -390,9 +374,9 @@
         "reference_universe_summary_json": "data/반도체/네패스/valuation/intake/valuation_reference_universe_summary.json"
       },
       "counts": {
-        "raw_dart_accounts": 1219,
+        "raw_dart_accounts": 1488,
         "normalized_financial_years": 5,
-        "price_rows": 1220,
+        "price_rows": 1221,
         "share_count_rows": 20,
         "market_snapshot_metric_count": 18,
         "peer_rows": 5,
@@ -401,25 +385,25 @@
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 27700.0,
+        "latest_close": 26750.0,
         "first_close": 37900.0,
-        "return_total": -0.2691292875989446,
-        "return_1y": 2.7687074829931975,
-        "volatility_annualized": 0.568507163700979,
+        "return_total": -0.2941952506596306,
+        "return_1y": 2.4383033419023135,
+        "volatility_annualized": 0.5684922785807935,
         "mdd": -0.8636155606407323,
         "high_52w": 34800.0,
         "low_52w": 6890.0,
         "shares_outstanding": 23059202.0,
-        "market_cap": 638739895400.0,
-        "latest_volume": 255348.0,
-        "latest_trading_value": 7073139600.0,
-        "avg_trading_value_20d": 15755190610.0,
-        "avg_volume_20d": 495894.7,
-        "turnover_latest": 0.011073583552457713,
-        "turnover_20d": 0.021505284528059557,
-        "price_rows": 1220,
+        "market_cap": 616833653500.0,
+        "latest_volume": 82934.0,
+        "latest_trading_value": 2218484500.0,
+        "avg_trading_value_20d": 15656479022.5,
+        "avg_volume_20d": 492142.5,
+        "turnover_latest": 0.0035965685195871043,
+        "turnover_20d": 0.021342564239647147,
+        "price_rows": 1221,
         "price_start": "2021-05-20",
-        "price_end": "2026-05-19"
+        "price_end": "2026-05-20"
       },
       "share_summary": {
         "shares_outstanding": 23059202.0,
@@ -429,7 +413,7 @@
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-20T03:44:53",
+        "created_at": "2026-05-20T10:19:49",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 5,
@@ -474,15 +458,14 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-20T03:44:53"
+        "exported_at": "2026-05-20T10:19:49"
       },
       "diagnostics": [
         "DART API key detected for valuation intake.",
         "DART corp_code resolved from cache for 네패스/033640.",
-        "DART all-account fetch failed year=2021 fs_div=CFS: HTTPSConnectionPool(host='opendart.fss.or.kr', port=443): Max retries exceeded with url: /api/fnlttSinglAcntAll.json?crtfc_key=f5b2ff4cd8d9e4d11663fd286989e77ee6e271c4&corp_code=00227333&bsns_year=2021&reprt_code=11011&fs_div=CFS (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')))",
-        "DART financial rows collected: 2021=14, 2022=316, 2023=303, 2024=275, 2025=311",
-        "yfinance price rows for 033640.KQ: 1220",
-        "price provider selected: yfinance, rows=1220",
+        "DART financial rows collected: 2021=283, 2022=316, 2023=303, 2024=275, 2025=311",
+        "yfinance price rows for 033640.KQ: 1221",
+        "price provider selected: yfinance, rows=1221",
         "DART corp_code resolved from cache for 네패스/033640.",
         "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, bps_naver",
         "peer:nepes: price provider selected: yfinance, rows=728",

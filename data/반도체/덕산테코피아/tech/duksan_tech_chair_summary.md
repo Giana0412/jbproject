@@ -178,7 +178,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 덕산테코피아 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T04:13:04
+- 생성 시각: 2026-05-20T10:59:33
 - 종합 점수: 79.14/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
 - 원천 문서 수: 140개

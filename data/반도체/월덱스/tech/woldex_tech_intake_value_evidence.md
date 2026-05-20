@@ -1,7 +1,7 @@
 # 월덱스 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T06:09:59
+- 생성 시각: 2026-05-20T13:54:34
 - 종합 점수: 73.0/100
 - 종합 라벨: VALUE_EVIDENCE_PARTIAL_POSITIVE
 - 원천 문서 수: 113개

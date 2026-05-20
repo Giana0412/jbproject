@@ -1,7 +1,7 @@
 {
   "pipeline": "tech_intake",
   "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-  "created_at": "2026-05-20T06:08:02",
+  "created_at": "2026-05-20T13:51:39",
   "field": "반도체",
   "company_dir": "woldex",
   "company": "월덱스",
@@ -38,128 +38,112 @@
       "step": "build_tech_excel_quantified_metrics",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:24",
-      "ended_at": "2026-05-20T06:07:26",
+      "started_at": "2026-05-20T13:50:22",
+      "ended_at": "2026-05-20T13:50:28",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir woldex"
     },
     {
       "step": "prepare_kipris_bibliographic_normalized",
       "status": "FAILED",
       "returncode": 1,
-      "started_at": "2026-05-20T06:07:26",
-      "ended_at": "2026-05-20T06:07:27",
+      "started_at": "2026-05-20T13:50:28",
+      "ended_at": "2026-05-20T13:50:31",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 월덱스 --company-slug woldex"
     },
     {
       "step": "build_kipris_tech_ml_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:27",
-      "ended_at": "2026-05-20T06:07:28",
+      "started_at": "2026-05-20T13:50:31",
+      "ended_at": "2026-05-20T13:50:33",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 월덱스 --company-slug woldex"
-    },
-    {
-      "step": "build_tech_lifecycle_features",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T06:07:28",
-      "ended_at": "2026-05-20T06:07:29",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir woldex --company 월덱스"
-    },
-    {
-      "step": "build_tech_certification_features",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T06:07:29",
-      "ended_at": "2026-05-20T06:07:31",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir woldex --company 월덱스"
     },
     {
       "step": "build_tech_ip_legal_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:31",
-      "ended_at": "2026-05-20T06:07:32",
+      "started_at": "2026-05-20T13:50:33",
+      "ended_at": "2026-05-20T13:50:34",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 월덱스 --company-slug woldex"
     },
     {
       "step": "fetch_kipris_plus_claims",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:32",
-      "ended_at": "2026-05-20T06:07:33",
+      "started_at": "2026-05-20T13:50:34",
+      "ended_at": "2026-05-20T13:50:37",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 월덱스 --company-slug woldex --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
     },
     {
       "step": "fetch_kipris_plus_citations",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:33",
-      "ended_at": "2026-05-20T06:07:34",
+      "started_at": "2026-05-20T13:50:37",
+      "ended_at": "2026-05-20T13:50:43",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 월덱스 --company-slug woldex --max-patents 0 --sleep-sec 0.6 --timeout 60"
     },
     {
       "step": "fetch_kipris_plus_family",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:34",
-      "ended_at": "2026-05-20T06:07:35",
+      "started_at": "2026-05-20T13:50:43",
+      "ended_at": "2026-05-20T13:50:45",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 월덱스 --company-slug woldex --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
     },
     {
       "step": "build_tech_ip_fallback_features",
       "status": "FAILED",
       "returncode": 1,
-      "started_at": "2026-05-20T06:07:35",
-      "ended_at": "2026-05-20T06:07:36",
+      "started_at": "2026-05-20T13:50:45",
+      "ended_at": "2026-05-20T13:50:46",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 월덱스 --company-slug woldex"
     },
     {
       "step": "build_tech_ip_evidence_composite",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:36",
-      "ended_at": "2026-05-20T06:07:36",
+      "started_at": "2026-05-20T13:50:46",
+      "ended_at": "2026-05-20T13:50:46",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 월덱스 --company-slug woldex"
     },
     {
       "step": "build_patent_semantic_fallback",
       "status": "FAILED",
       "returncode": 1,
-      "started_at": "2026-05-20T06:07:36",
-      "ended_at": "2026-05-20T06:07:39",
+      "started_at": "2026-05-20T13:50:46",
+      "ended_at": "2026-05-20T13:50:55",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir woldex --company 월덱스"
     },
     {
       "step": "run_tech_ip_ml",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:39",
-      "ended_at": "2026-05-20T06:07:42",
+      "started_at": "2026-05-20T13:50:55",
+      "ended_at": "2026-05-20T13:51:01",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir woldex"
     },
     {
       "step": "run_tech_ml_signal",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:42",
-      "ended_at": "2026-05-20T06:07:46",
+      "started_at": "2026-05-20T13:51:01",
+      "ended_at": "2026-05-20T13:51:16",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir woldex --company 월덱스"
     },
     {
       "step": "check_ip_evidence_bridge_one",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:46",
-      "ended_at": "2026-05-20T06:07:46",
+      "started_at": "2026-05-20T13:51:16",
+      "ended_at": "2026-05-20T13:51:17",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\월덱스\\tech --slug woldex --company-name 월덱스"
     },
     {
       "step": "main_py_tech_agent",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T06:07:46",
-      "ended_at": "2026-05-20T06:08:02",
+      "started_at": "2026-05-20T13:51:17",
+      "ended_at": "2026-05-20T13:51:39",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir woldex --company 월덱스"
     }
   ],
