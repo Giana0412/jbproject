@@ -2,27 +2,27 @@
   "agent": "valuation",
   "company_name": "동진쎄미켐",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 57,600원 대비 괴리율은 확인 제한입니다. peer 대비 P/S는 1.22배로 비교기업 중앙값 3.91배 대비 -68.67% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 47.03/100, label=FAIR입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 54,300원 대비 괴리율은 확인 제한입니다. peer 대비 P/S는 1.22배로 비교기업 중앙값 3.43배 대비 -64.35% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 47.03/100, label=FAIR입니다.",
   "key_thesis": [
-    "DCF: 내재주가 확인 제한, 현재가 57,600원, 괴리율 확인 제한.",
-    "Peer P/S: 대상 1.22배 vs 비교기업 중앙값 3.91배, gap -68.67%.",
+    "DCF: 내재주가 확인 제한, 현재가 54,300원, 괴리율 확인 제한.",
+    "Peer P/S: 대상 1.22배 vs 비교기업 중앙값 3.43배, gap -64.35%.",
     "Reference Universe: 208개 반도체 universe, 소재 peer group 26개, valuation proxy 47.03/100(FAIR).",
-    "Valuation scorecard: 63.19/100, label=VALUATION_NEUTRAL_POSITIVE, validation=FAIL.",
-    "할인율/가치: WACC 11.93%, DCF 기업가치 확인 제한, 지분가치 확인 제한."
+    "Valuation scorecard: 61.84/100, label=VALUATION_NEUTRAL_POSITIVE, validation=FAIL.",
+    "할인율/가치: WACC 11.82%, DCF 기업가치 확인 제한, 지분가치 확인 제한."
   ],
   "key_risks": [
-    "WACC가 11.93%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 11.82%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "가격 리스크: MDD -60.00%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 51.22% 수준입니다."
+    "변동성: 연환산 변동성 51.27% 수준입니다."
   ],
   "metrics": {
     "original_agent_view_reference": "보유",
-    "current_price_krw": 57600.0,
-    "wacc": 0.11932180906556314,
-    "target_psr": 1.2249554479584128,
-    "peer_median_psr": 3.9097339872711383,
-    "psr_gap": -0.6866908459893993,
-    "valuation_scorecard_score": 63.19,
+    "current_price_krw": 54300.0,
+    "wacc": 0.11823494785408538,
+    "target_psr": 1.2227443370415203,
+    "peer_median_psr": 3.4301719213823465,
+    "psr_gap": -0.6435326377026727,
+    "valuation_scorecard_score": 61.84,
     "valuation_scorecard_label": "VALUATION_NEUTRAL_POSITIVE",
     "reference_universe_rows": 208,
     "target_peer_group": "소재",
@@ -82,7 +82,7 @@
       {
         "step": "price_history",
         "status": "OK",
-        "rows": 1220
+        "rows": 1221
       },
       {
         "step": "share_count",
@@ -97,12 +97,12 @@
       {
         "step": "market_cap",
         "status": "OK",
-        "market_cap": 2961474854400.0
+        "market_cap": 2791807024200.0
       },
       {
         "step": "liquidity_proxy",
         "status": "OK",
-        "avg_trading_value_20d": 57033627545.0
+        "avg_trading_value_20d": 56257479630.0
       },
       {
         "step": "workbook_created",
@@ -113,32 +113,32 @@
     "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
   },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9122,
+  "auditor_actual_match": 0.9511,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.7367,
+    "stage1_basic_consistency": 0.8533,
     "stage2_framework": 1.0,
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈84613567268571.4 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈1926649298060.6 (metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.194308200631793; metrics.peer_comps.median_p_fcf=17.47868434917267; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.053521535450069595)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈79765914977142.8 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈1833094690609.2 (metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.1831271388978015; metrics.peer_comps.median_p_fcf=15.155747369217794; metrics.advanced_valuation.reverse_dcf.required_fcf_yield_on_ev=0.05625308350641076)"
   ],
   "auditor_recommendation": "보유",
-  "auditor_signal": 0.0975,
+  "auditor_signal": 0.0464,
   "auditor_decision_basis": [
-    "DCF 괴리율 10.49%",
-    "Valuation scorecard 63.19/100",
+    "DCF 괴리율 2.51%",
+    "Valuation scorecard 61.84/100",
     "P/S 1.22배",
-    "peer median P/S 3.91배",
-    "peer P/S gap -68.67%",
+    "peer median P/S 3.43배",
+    "peer P/S gap -64.35%",
     "reference universe score 47.03/100",
-    "WACC 11.93%",
+    "WACC 11.82%",
     "validation_status=FAIL",
     "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": 0.41954554342069184,
-    "scorecard": 0.09114285714285708,
+    "dcf_upside": 0.1002600642913718,
+    "scorecard": 0.05257142857142867,
     "peer_psr": 1.0,
     "reference_universe": -0.22783882783882795,
     "original_agent_view_reference": 0.0,

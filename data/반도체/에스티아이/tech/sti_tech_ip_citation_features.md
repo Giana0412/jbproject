@@ -1,7 +1,7 @@
 # 에스티아이 KIPRIS Plus 인용/피인용 기반 IP 영향력 Feature
 
 - status: NO_CITATIONS_COLLECTED
-- created_at: 2026-05-20T05:30:35
+- created_at: 2026-05-20T12:47:58
 - input_csv: `C:\Agent_6.8\data\반도체\에스티아이\tech\sti_kipris_bibliographic_normalized.csv`
 - citations_csv: `C:\Agent_6.8\data\반도체\에스티아이\tech\sti_kipris_citations_normalized.csv`
 

@@ -1,7 +1,7 @@
 # 코아시아 KIPRIS Plus 인용/피인용 기반 IP 영향력 Feature
 
 - status: NO_CITATIONS_COLLECTED
-- created_at: 2026-05-20T04:54:11
+- created_at: 2026-05-20T12:05:47
 - input_csv: `C:\Agent_6.8\data\반도체\코아시아\tech\coasia_kipris_bibliographic_normalized.csv`
 - citations_csv: `C:\Agent_6.8\data\반도체\코아시아\tech\coasia_kipris_citations_normalized.csv`
 

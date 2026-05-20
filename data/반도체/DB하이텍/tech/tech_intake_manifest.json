@@ -1,7 +1,7 @@
 {
   "pipeline": "tech_intake",
   "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-  "created_at": "2026-05-20T04:22:40",
+  "created_at": "2026-05-20T11:12:36",
   "field": "반도체",
   "company_dir": "dbhitek",
   "company": "DB하이텍",
@@ -38,128 +38,112 @@
       "step": "build_tech_excel_quantified_metrics",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:04",
-      "ended_at": "2026-05-20T04:22:06",
+      "started_at": "2026-05-20T11:11:01",
+      "ended_at": "2026-05-20T11:11:08",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir dbhitek"
     },
     {
       "step": "prepare_kipris_bibliographic_normalized",
       "status": "FAILED",
       "returncode": 1,
-      "started_at": "2026-05-20T04:22:06",
-      "ended_at": "2026-05-20T04:22:07",
+      "started_at": "2026-05-20T11:11:08",
+      "ended_at": "2026-05-20T11:11:13",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek"
     },
     {
       "step": "build_kipris_tech_ml_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:07",
-      "ended_at": "2026-05-20T04:22:08",
+      "started_at": "2026-05-20T11:11:13",
+      "ended_at": "2026-05-20T11:11:14",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek"
-    },
-    {
-      "step": "build_tech_lifecycle_features",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T04:22:08",
-      "ended_at": "2026-05-20T04:22:09",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir dbhitek --company DB하이텍"
-    },
-    {
-      "step": "build_tech_certification_features",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T04:22:09",
-      "ended_at": "2026-05-20T04:22:11",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir dbhitek --company DB하이텍"
     },
     {
       "step": "build_tech_ip_legal_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:11",
-      "ended_at": "2026-05-20T04:22:12",
+      "started_at": "2026-05-20T11:11:14",
+      "ended_at": "2026-05-20T11:11:16",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek"
     },
     {
       "step": "fetch_kipris_plus_claims",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:12",
-      "ended_at": "2026-05-20T04:22:14",
+      "started_at": "2026-05-20T11:11:16",
+      "ended_at": "2026-05-20T11:11:18",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
     },
     {
       "step": "fetch_kipris_plus_citations",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:14",
-      "ended_at": "2026-05-20T04:22:16",
+      "started_at": "2026-05-20T11:11:18",
+      "ended_at": "2026-05-20T11:11:20",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek --max-patents 0 --sleep-sec 0.6 --timeout 60"
     },
     {
       "step": "fetch_kipris_plus_family",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:16",
-      "ended_at": "2026-05-20T04:22:17",
+      "started_at": "2026-05-20T11:11:20",
+      "ended_at": "2026-05-20T11:11:23",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
     },
     {
       "step": "build_tech_ip_fallback_features",
       "status": "FAILED",
       "returncode": 1,
-      "started_at": "2026-05-20T04:22:17",
-      "ended_at": "2026-05-20T04:22:17",
+      "started_at": "2026-05-20T11:11:23",
+      "ended_at": "2026-05-20T11:11:23",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek"
     },
     {
       "step": "build_tech_ip_evidence_composite",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:17",
-      "ended_at": "2026-05-20T04:22:17",
+      "started_at": "2026-05-20T11:11:23",
+      "ended_at": "2026-05-20T11:11:23",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name DB하이텍 --company-slug dbhitek"
     },
     {
       "step": "build_patent_semantic_fallback",
       "status": "FAILED",
       "returncode": 1,
-      "started_at": "2026-05-20T04:22:17",
-      "ended_at": "2026-05-20T04:22:21",
+      "started_at": "2026-05-20T11:11:23",
+      "ended_at": "2026-05-20T11:11:31",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir dbhitek --company DB하이텍"
     },
     {
       "step": "run_tech_ip_ml",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:21",
-      "ended_at": "2026-05-20T04:22:23",
+      "started_at": "2026-05-20T11:11:31",
+      "ended_at": "2026-05-20T11:11:41",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir dbhitek"
     },
     {
       "step": "run_tech_ml_signal",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:23",
-      "ended_at": "2026-05-20T04:22:26",
+      "started_at": "2026-05-20T11:11:41",
+      "ended_at": "2026-05-20T11:11:49",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir dbhitek --company DB하이텍"
     },
     {
       "step": "check_ip_evidence_bridge_one",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:26",
-      "ended_at": "2026-05-20T04:22:26",
+      "started_at": "2026-05-20T11:11:49",
+      "ended_at": "2026-05-20T11:11:50",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\DB하이텍\\tech --slug dbhitek --company-name DB하이텍"
     },
     {
       "step": "main_py_tech_agent",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T04:22:26",
-      "ended_at": "2026-05-20T04:22:40",
+      "started_at": "2026-05-20T11:11:50",
+      "ended_at": "2026-05-20T11:12:36",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir dbhitek --company DB하이텍"
     }
   ],

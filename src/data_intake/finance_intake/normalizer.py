@@ -111,8 +111,6 @@ def normalize_financials(raw: dict, year: int) -> dict:
         "total_assets": get_amount([r"^자산총계$"]),
         "total_liabilities": get_amount([r"^부채총계$"]),
         "total_equity": get_amount([r"^자본총계$"]),
-        "current_assets": get_amount([r"^유동자산$"]),
-        "current_liabilities": get_amount([r"^유동부채$"]),
     }
 
     for key, value in result.items():
@@ -203,7 +201,7 @@ def _extract_xml_tables(zip_bytes):
     with zipfile.ZipFile(BytesIO(zip_bytes)) as zf:
         for xml_name in zf.namelist():
             raw = zf.read(xml_name).decode("utf-8", errors="ignore")
-            soup = BeautifulSoup(raw, "xml")
+            soup = BeautifulSoup(raw, "html.parser")
 
             for table in soup.find_all("table"):
                 rows = []
@@ -222,6 +220,60 @@ def _extract_xml_tables(zip_bytes):
                     tables.append(rows)
 
     return tables
+
+
+def normalize_amortization(zip_bytes, year: int) -> dict:
+    if not zip_bytes:
+        return {
+            "amort_cogs": None,
+            "amort_sga": None,
+            "amort_total": None,
+        }
+
+    try:
+        tables = _extract_xml_tables(zip_bytes)
+
+        for rows in tables:
+            table_text = " ".join(" ".join(row) for row in rows)
+
+            if not re.search(r"기타\s*상각비|영업권\s*이외의\s*무형자산|무형자산", table_text):
+                continue
+
+            if not re.search(r"매출원가|판매비|일반관리비|기능별|항목", table_text):
+                continue
+
+            for row in rows:
+                row_text = " ".join(row)
+
+                if not re.search(r"기타\s*상각비|영업권\s*이외의\s*무형자산", row_text):
+                    continue
+
+                nums = [_to_number(x) for x in row]
+                nums = [x for x in nums if x is not None]
+
+                if len(nums) >= 3:
+                    return {
+                        "amort_cogs": nums[-3] * 1000,
+                        "amort_sga": nums[-2] * 1000,
+                        "amort_total": nums[-1] * 1000,
+                    }
+
+                if len(nums) == 2:
+                    return {
+                        "amort_cogs": 0,
+                        "amort_sga": nums[-2] * 1000,
+                        "amort_total": nums[-1] * 1000,
+                    }
+
+    except Exception:
+        pass
+
+    return {
+        "amort_cogs": None,
+        "amort_sga": None,
+        "amort_total": None,
+    }
+
 
 def normalize_rnd_from_xml(zip_bytes, year: int):
     if not zip_bytes:
@@ -284,16 +336,11 @@ def compute_financial_metrics(df: pd.DataFrame) -> pd.DataFrame:
         if col != "year":
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    df["ROE_%"] = df["net_income"] / df["total_equity"] * 100
-    df["operating_margin_%"] = df["operating_income"] / df["sales"] * 100
-    df["debt_ratio_%"] = df["total_liabilities"] / df["total_equity"] * 100
-    df["interest_coverage_ratio"] = df["operating_income"] / df["interest"]
-    df["current_ratio_%"] = (
-    df["current_assets"] / df["current_liabilities"] * 100
-    )
+    df["ROE"] = df["net_income"] / df["total_equity"] * 100
+    df["영업이익률"] = df["operating_income"] / df["sales"] * 100
+    df["부채비율"] = df["total_liabilities"] / df["total_equity"] * 100
+    df["이자보상배율"] = df["operating_income"] / df["interest"]
 
-    df["net_margin_%"] = (df["net_income"] / df["sales"] * 100)
-    df["sales_growth_%"] = (df["sales"].pct_change() * 100)
     return df
 
 
@@ -343,26 +390,7 @@ def normalize_volatility(
     # VKOSPI 처리
     # VKOSPI 수집 실패 시에도 전체 파이프라인이 죽지 않도록 NaN 처리
     if vkospi_df is not None and not vkospi_df.empty and price_col in vkospi_df.columns:
-
-        # 날짜 normalize
-        df.index = pd.to_datetime(df.index).normalize()
-        vkospi_df.index = pd.to_datetime(vkospi_df.index).normalize()
-
-        vkospi = (
-            vkospi_df[[price_col]]
-            .rename(columns={price_col: "VKOSPI"})
-            .copy()
-        )
-
-        df = df.join(vkospi, how="left")
-
-        vkospi = (
-            vkospi_df[[price_col]]
-            .rename(columns={price_col: "VKOSPI"})
-        )
-        # 기존 df에 VKOSPI가 이미 있으면 중복 join 오류 방지
-        if "VKOSPI" in df.columns:
-            df = df.drop(columns=["VKOSPI"])
+        vkospi = vkospi_df[[price_col]].rename(columns={price_col: "VKOSPI"}).copy()
         df = df.join(vkospi, how="left")
     else:
         df["VKOSPI"] = np.nan
@@ -466,23 +494,29 @@ def rename_stock_columns(
     df = df.copy()
 
     rename_dict = {
-        "Market_Close": "MarketClose",
-        "market_return": "MarketReturn",
-        "ABNRET": "AbnormalReturn",
-        "MA20_ratio": "MA20Ratio",
-        "MA60_ratio": "MA60Ratio",
-
-        "기관_순매매": "InstitutionNetBuy",
-        "외국인_순매매": "ForeignNetBuy",
-        "보유주수": "SharesHeld",
-        "보유율_%": "HoldingRatio",
+        "Open": "시가",
+        "High": "고가",
+        "Low": "저가",
+        "Close": "종가",
+        "Volume": "거래량",
+        "Return": "수익률",
+        "Market_Close": "시장종가",
+        "market_return": "시장수익률",
+        "ABNRET": "이상수익률",
+        "MDD": "최대낙폭",
+        "MA20": "20일이동평균",
+        "MA60": "60일이동평균",
+        "MA20_ratio": "20일이평비율",
+        "MA60_ratio": "60일이평비율",
+        "CAR_3": "누적이상수익률_3일",
+        "CAR_5": "누적이상수익률_5일",
     }
 
     df = df.rename(columns=rename_dict)
 
-    if not pd.isna(shares) and "Close" in df.columns:
-        df["MarketCap"] = df["Close"] * shares
+    if not pd.isna(shares) and "종가" in df.columns:
+        df["시가총액"] = df["종가"] * shares
     else:
-        df["MarketCap"] = np.nan
+        df["시가총액"] = np.nan
 
     return df

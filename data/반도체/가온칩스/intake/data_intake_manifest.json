@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-20T05:00:54",
+  "created_at": "2026-05-20T12:13:47",
   "company_dir": "gaochips",
   "company": "가온칩스",
   "field": "반도체",
@@ -21,31 +21,31 @@
       "status": "DONE",
       "module": "data_intake.macro_intake.runner",
       "function": "run_macro_intake",
-      "started_at": "2026-05-20T04:58:49",
-      "ended_at": "2026-05-20T04:58:51"
+      "started_at": "2026-05-20T12:11:43",
+      "ended_at": "2026-05-20T12:11:44"
     },
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T04:58:51",
-      "ended_at": "2026-05-20T04:58:51",
+      "started_at": "2026-05-20T12:11:44",
+      "ended_at": "2026-05-20T12:11:44",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T04:58:51",
-      "ended_at": "2026-05-20T04:58:51",
+      "started_at": "2026-05-20T12:11:44",
+      "ended_at": "2026-05-20T12:11:44",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "PARTIAL",
-      "created_at": "2026-05-20T04:59:17",
-      "started_at": "2026-05-20T04:58:51",
-      "ended_at": "2026-05-20T04:59:17",
+      "created_at": "2026-05-20T12:12:09",
+      "started_at": "2026-05-20T12:11:44",
+      "ended_at": "2026-05-20T12:12:09",
       "company_dir": "gaochips",
       "company": "가온칩스",
       "field": "반도체",
@@ -61,22 +61,22 @@
         {
           "name": "warning",
           "status": "FAILED",
-          "started_at": "2026-05-20T04:58:51",
-          "ended_at": "2026-05-20T04:58:58",
-          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xaeba83+63395]\n\tGetHandleVerifier [0x0xaebac4+63460]\n\t(No symbol) [0x0x932113]\n\t(No symbol) [0x0x963c06]\n\t(No symbol) [0x0x9611a9]\n\t(No symbol) [0x0x9aae57]\n\t(No symbol) [0x0x9aa74a]\n\t(No symbol) [0x0x99f1a6]\n\t(No symbol) [0x0x96e7b2]\n\t(No symbol) [0x0x96f654]\n\tGetHandleVerifier [0x0xd68883+2672035]\n\tGetHandleVerifier [0x0xd63cba+2652634]\n\tGetHandleVerifier [0x0xb12bca+223466]\n\tGetHandleVerifier [0x0xb02cb8+158168]\n\tGetHandleVerifier [0x0xb0978d+185517]\n\tGetHandleVerifier [0x0xaf3b78+96408]\n\tGetHandleVerifier [0x0xaf3d02+96802]\n\tGetHandleVerifier [0x0xade90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
-          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xaeba83+63395]\n\tGetHandleVerifier [0x0xaebac4+63460]\n\t(No symbol) [0x0x932113]\n\t(No symbol) [0x0x963c06]\n\t(No symbol) [0x0x9611a9]\n\t(No symbol) [0x0x9aae57]\n\t(No symbol) [0x0x9aa74a]\n\t(No symbol) [0x0x99f1a6]\n\t(No symbol) [0x0x96e7b2]\n\t(No symbol) [0x0x96f654]\n\tGetHandleVerifier [0x0xd68883+2672035]\n\tGetHandleVerifier [0x0xd63cba+2652634]\n\tGetHandleVerifier [0x0xb12bca+223466]\n\tGetHandleVerifier [0x0xb02cb8+158168]\n\tGetHandleVerifier [0x0xb0978d+185517]\n\tGetHandleVerifier [0x0xaf3b78+96408]\n\tGetHandleVerifier [0x0xaf3d02+96802]\n\tGetHandleVerifier [0x0xade90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
+          "started_at": "2026-05-20T12:11:44",
+          "ended_at": "2026-05-20T12:11:52",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x2aba83+63395]\n\tGetHandleVerifier [0x0x2abac4+63460]\n\t(No symbol) [0x0xf2113]\n\t(No symbol) [0x0x123c06]\n\t(No symbol) [0x0x1211a9]\n\t(No symbol) [0x0x16ae57]\n\t(No symbol) [0x0x16a74a]\n\t(No symbol) [0x0x15f1a6]\n\t(No symbol) [0x0x12e7b2]\n\t(No symbol) [0x0x12f654]\n\tGetHandleVerifier [0x0x528883+2672035]\n\tGetHandleVerifier [0x0x523cba+2652634]\n\tGetHandleVerifier [0x0x2d2bca+223466]\n\tGetHandleVerifier [0x0x2c2cb8+158168]\n\tGetHandleVerifier [0x0x2c978d+185517]\n\tGetHandleVerifier [0x0x2b3b78+96408]\n\tGetHandleVerifier [0x0x2b3d02+96802]\n\tGetHandleVerifier [0x0x29e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\t(No symbol) [0x0]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x2aba83+63395]\n\tGetHandleVerifier [0x0x2abac4+63460]\n\t(No symbol) [0x0xf2113]\n\t(No symbol) [0x0x123c06]\n\t(No symbol) [0x0x1211a9]\n\t(No symbol) [0x0x16ae57]\n\t(No symbol) [0x0x16a74a]\n\t(No symbol) [0x0x15f1a6]\n\t(No symbol) [0x0x12e7b2]\n\t(No symbol) [0x0x12f654]\n\tGetHandleVerifier [0x0x528883+2672035]\n\tGetHandleVerifier [0x0x523cba+2652634]\n\tGetHandleVerifier [0x0x2d2bca+223466]\n\tGetHandleVerifier [0x0x2c2cb8+158168]\n\tGetHandleVerifier [0x0x2c978d+185517]\n\tGetHandleVerifier [0x0x2b3b78+96408]\n\tGetHandleVerifier [0x0x2b3d02+96802]\n\tGetHandleVerifier [0x0x29e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\t(No symbol) [0x0]\n\n"
         },
         {
           "name": "financial",
           "status": "OK",
-          "started_at": "2026-05-20T04:58:58",
-          "ended_at": "2026-05-20T04:59:17"
+          "started_at": "2026-05-20T12:11:52",
+          "ended_at": "2026-05-20T12:12:09"
         },
         {
           "name": "stock",
           "status": "FAILED",
-          "started_at": "2026-05-20T04:59:17",
-          "ended_at": "2026-05-20T04:59:17",
+          "started_at": "2026-05-20T12:12:09",
+          "ended_at": "2026-05-20T12:12:09",
           "error": "'날짜' is not in list",
           "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 571, in <lambda>\n    _step(\"stock\", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 248, in run_stock\n    old_df = pd.read_csv(output_path, index_col=\"날짜\", parse_dates=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 162, in __init__\n    self._set_noconvert_columns()\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 215, in _set_noconvert_columns\n    noconvert_columns = self._set_noconvert_dtype_columns(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 673, in _set_noconvert_dtype_columns\n    noconvert_columns.add(_set(k))\n                          ^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 650, in _set\n    x = col_indices[names.index(x)]\n                    ^^^^^^^^^^^^^^\nValueError: '날짜' is not in list\n"
         }
@@ -85,7 +85,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-20T04:59:52",
+      "created_at": "2026-05-20T12:12:46",
       "field": "반도체",
       "company_dir": "gaochips",
       "company": "가온칩스",
@@ -122,128 +122,112 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:18",
-          "ended_at": "2026-05-20T04:59:20",
+          "started_at": "2026-05-20T12:12:10",
+          "ended_at": "2026-05-20T12:12:12",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir gaochips"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T04:59:20",
-          "ended_at": "2026-05-20T04:59:21",
+          "started_at": "2026-05-20T12:12:12",
+          "ended_at": "2026-05-20T12:12:14",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:21",
-          "ended_at": "2026-05-20T04:59:22",
+          "started_at": "2026-05-20T12:12:14",
+          "ended_at": "2026-05-20T12:12:15",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
-        },
-        {
-          "step": "build_tech_lifecycle_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T04:59:22",
-          "ended_at": "2026-05-20T04:59:23",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir gaochips --company 가온칩스"
-        },
-        {
-          "step": "build_tech_certification_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T04:59:23",
-          "ended_at": "2026-05-20T04:59:25",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir gaochips --company 가온칩스"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:25",
-          "ended_at": "2026-05-20T04:59:26",
+          "started_at": "2026-05-20T12:12:15",
+          "ended_at": "2026-05-20T12:12:16",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "fetch_kipris_plus_claims",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:26",
-          "ended_at": "2026-05-20T04:59:27",
+          "started_at": "2026-05-20T12:12:16",
+          "ended_at": "2026-05-20T12:12:17",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 가온칩스 --company-slug gaochips --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
         },
         {
           "step": "fetch_kipris_plus_citations",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:27",
-          "ended_at": "2026-05-20T04:59:28",
+          "started_at": "2026-05-20T12:12:17",
+          "ended_at": "2026-05-20T12:12:18",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 가온칩스 --company-slug gaochips --max-patents 0 --sleep-sec 0.6 --timeout 60"
         },
         {
           "step": "fetch_kipris_plus_family",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:28",
-          "ended_at": "2026-05-20T04:59:29",
+          "started_at": "2026-05-20T12:12:18",
+          "ended_at": "2026-05-20T12:12:20",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 가온칩스 --company-slug gaochips --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T04:59:29",
-          "ended_at": "2026-05-20T04:59:29",
+          "started_at": "2026-05-20T12:12:20",
+          "ended_at": "2026-05-20T12:12:20",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:29",
-          "ended_at": "2026-05-20T04:59:30",
+          "started_at": "2026-05-20T12:12:20",
+          "ended_at": "2026-05-20T12:12:20",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 가온칩스 --company-slug gaochips"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T04:59:30",
-          "ended_at": "2026-05-20T04:59:33",
+          "started_at": "2026-05-20T12:12:20",
+          "ended_at": "2026-05-20T12:12:24",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir gaochips --company 가온칩스"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:33",
-          "ended_at": "2026-05-20T04:59:35",
+          "started_at": "2026-05-20T12:12:24",
+          "ended_at": "2026-05-20T12:12:27",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir gaochips"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:35",
-          "ended_at": "2026-05-20T04:59:38",
+          "started_at": "2026-05-20T12:12:27",
+          "ended_at": "2026-05-20T12:12:30",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir gaochips --company 가온칩스"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:38",
-          "ended_at": "2026-05-20T04:59:38",
+          "started_at": "2026-05-20T12:12:30",
+          "ended_at": "2026-05-20T12:12:30",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\가온칩스\\tech --slug gaochips --company-name 가온칩스"
         },
         {
           "step": "main_py_tech_agent",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T04:59:38",
-          "ended_at": "2026-05-20T04:59:52",
+          "started_at": "2026-05-20T12:12:30",
+          "ended_at": "2026-05-20T12:12:46",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir gaochips --company 가온칩스"
         }
       ],
@@ -358,8 +342,8 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-20T05:00:54",
-      "started_at": "2026-05-20T04:59:52",
+      "created_at": "2026-05-20T12:13:47",
+      "started_at": "2026-05-20T12:12:46",
       "company": "가온칩스",
       "company_dir": "gaochips",
       "skip_network": false,
@@ -385,7 +369,7 @@
       "counts": {
         "raw_dart_accounts": 475,
         "normalized_financial_years": 4,
-        "price_rows": 975,
+        "price_rows": 976,
         "share_count_rows": 16,
         "market_snapshot_metric_count": 15,
         "peer_rows": 5,
@@ -394,25 +378,25 @@
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 55100.0,
+        "latest_close": 55400.0,
         "first_close": 27100.0,
-        "return_total": 1.0332103321033212,
-        "return_1y": 0.25942857142857134,
-        "volatility_annualized": 0.7689608440296555,
+        "return_total": 1.0442804428044279,
+        "return_1y": 0.3035294117647058,
+        "volatility_annualized": 0.7685681598078206,
         "mdd": -0.7760162601626016,
         "high_52w": 79900.0,
         "low_52w": 38700.0,
         "shares_outstanding": 11600420.0,
-        "market_cap": 639183142000.0,
-        "latest_volume": 108268.0,
-        "latest_trading_value": 5965566800.0,
-        "avg_trading_value_20d": 15225560070.0,
-        "avg_volume_20d": 213064.8,
-        "turnover_latest": 0.009333110352901016,
-        "turnover_20d": 0.018366990160701077,
-        "price_rows": 975,
+        "market_cap": 642663268000.0,
+        "latest_volume": 58100.0,
+        "latest_trading_value": 3218740000.0,
+        "avg_trading_value_20d": 15094698570.0,
+        "avg_volume_20d": 211367.3,
+        "turnover_latest": 0.005008439349609755,
+        "turnover_20d": 0.0182206592519926,
+        "price_rows": 976,
         "price_start": "2022-05-20",
-        "price_end": "2026-05-19"
+        "price_end": "2026-05-20"
       },
       "share_summary": {
         "shares_outstanding": 11600420.0,
@@ -422,7 +406,7 @@
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-20T04:59:52",
+        "created_at": "2026-05-20T12:12:46",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 5,
@@ -467,14 +451,14 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-20T04:59:52"
+        "exported_at": "2026-05-20T12:12:46"
       },
       "diagnostics": [
         "DART API key detected for valuation intake.",
         "DART corp_code resolved from cache for 가온칩스/399720.",
         "DART financial rows collected: 2022=122, 2023=119, 2024=117, 2025=117",
-        "yfinance price rows for 399720.KQ: 975",
-        "price provider selected: yfinance, rows=975",
+        "yfinance price rows for 399720.KQ: 976",
+        "price provider selected: yfinance, rows=976",
         "DART corp_code resolved from cache for 가온칩스/399720.",
         "Naver market snapshot collected: pbr_naver, eps_naver, per_naver, bps_naver",
         "peer:nepes: price provider selected: yfinance, rows=728",

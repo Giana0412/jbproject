@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "PARTIAL",
-  "created_at": "2026-05-20T06:03:49",
+  "created_at": "2026-05-20T13:43:05",
   "company_dir": "tck",
   "company": "티씨케이",
   "field": "반도체",
@@ -21,31 +21,31 @@
       "status": "DONE",
       "module": "data_intake.macro_intake.runner",
       "function": "run_macro_intake",
-      "started_at": "2026-05-20T06:01:46",
-      "ended_at": "2026-05-20T06:01:47"
+      "started_at": "2026-05-20T13:39:16",
+      "ended_at": "2026-05-20T13:39:23"
     },
     {
       "agent": "market",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T06:01:47",
-      "ended_at": "2026-05-20T06:01:47",
+      "started_at": "2026-05-20T13:39:23",
+      "ended_at": "2026-05-20T13:39:23",
       "reason": "market_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 market 노드에서 python main.py market 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py market --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "issue",
       "status": "SKIPPED_DIRECT_AGENT_ONLY",
-      "started_at": "2026-05-20T06:01:47",
-      "ended_at": "2026-05-20T06:01:47",
+      "started_at": "2026-05-20T13:39:23",
+      "ended_at": "2026-05-20T13:39:23",
       "reason": "issue_agent는 별도 data_intake 단계 없이 직접 실행하는 구조입니다. Chair 실행 시 issue 노드에서 python main.py issue 형태로 직접 실행됩니다.",
       "direct_run_command_example": "python main.py issue --company-dir <slug> --company \"<회사명>\""
     },
     {
       "agent": "finance",
       "status": "PARTIAL",
-      "created_at": "2026-05-20T06:02:09",
-      "started_at": "2026-05-20T06:01:47",
-      "ended_at": "2026-05-20T06:02:09",
+      "created_at": "2026-05-20T13:39:58",
+      "started_at": "2026-05-20T13:39:23",
+      "ended_at": "2026-05-20T13:39:58",
       "company_dir": "tck",
       "company": "티씨케이",
       "field": "반도체",
@@ -61,22 +61,22 @@
         {
           "name": "warning",
           "status": "FAILED",
-          "started_at": "2026-05-20T06:01:47",
-          "ended_at": "2026-05-20T06:01:54",
-          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x118ba83+63395]\n\tGetHandleVerifier [0x0x118bac4+63460]\n\t(No symbol) [0x0xfd2113]\n\t(No symbol) [0x0x1003c06]\n\t(No symbol) [0x0x10011a9]\n\t(No symbol) [0x0x104ae57]\n\t(No symbol) [0x0x104a74a]\n\t(No symbol) [0x0x103f1a6]\n\t(No symbol) [0x0x100e7b2]\n\t(No symbol) [0x0x100f654]\n\tGetHandleVerifier [0x0x1408883+2672035]\n\tGetHandleVerifier [0x0x1403cba+2652634]\n\tGetHandleVerifier [0x0x11b2bca+223466]\n\tGetHandleVerifier [0x0x11a2cb8+158168]\n\tGetHandleVerifier [0x0x11a978d+185517]\n\tGetHandleVerifier [0x0x1193b78+96408]\n\tGetHandleVerifier [0x0x1193d02+96802]\n\tGetHandleVerifier [0x0x117e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
-          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x118ba83+63395]\n\tGetHandleVerifier [0x0x118bac4+63460]\n\t(No symbol) [0x0xfd2113]\n\t(No symbol) [0x0x1003c06]\n\t(No symbol) [0x0x10011a9]\n\t(No symbol) [0x0x104ae57]\n\t(No symbol) [0x0x104a74a]\n\t(No symbol) [0x0x103f1a6]\n\t(No symbol) [0x0x100e7b2]\n\t(No symbol) [0x0x100f654]\n\tGetHandleVerifier [0x0x1408883+2672035]\n\tGetHandleVerifier [0x0x1403cba+2652634]\n\tGetHandleVerifier [0x0x11b2bca+223466]\n\tGetHandleVerifier [0x0x11a2cb8+158168]\n\tGetHandleVerifier [0x0x11a978d+185517]\n\tGetHandleVerifier [0x0x1193b78+96408]\n\tGetHandleVerifier [0x0x1193d02+96802]\n\tGetHandleVerifier [0x0x117e90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
+          "started_at": "2026-05-20T13:39:23",
+          "ended_at": "2026-05-20T13:39:35",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xbfba83+63395]\n\tGetHandleVerifier [0x0xbfbac4+63460]\n\t(No symbol) [0x0xa42113]\n\t(No symbol) [0x0xa73c06]\n\t(No symbol) [0x0xa711a9]\n\t(No symbol) [0x0xabae57]\n\t(No symbol) [0x0xaba74a]\n\t(No symbol) [0x0xaaf1a6]\n\t(No symbol) [0x0xa7e7b2]\n\t(No symbol) [0x0xa7f654]\n\tGetHandleVerifier [0x0xe78883+2672035]\n\tGetHandleVerifier [0x0xe73cba+2652634]\n\tGetHandleVerifier [0x0xc22bca+223466]\n\tGetHandleVerifier [0x0xc12cb8+158168]\n\tGetHandleVerifier [0x0xc1978d+185517]\n\tGetHandleVerifier [0x0xc03b78+96408]\n\tGetHandleVerifier [0x0xc03d02+96802]\n\tGetHandleVerifier [0x0xbee90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0xbfba83+63395]\n\tGetHandleVerifier [0x0xbfbac4+63460]\n\t(No symbol) [0x0xa42113]\n\t(No symbol) [0x0xa73c06]\n\t(No symbol) [0x0xa711a9]\n\t(No symbol) [0x0xabae57]\n\t(No symbol) [0x0xaba74a]\n\t(No symbol) [0x0xaaf1a6]\n\t(No symbol) [0x0xa7e7b2]\n\t(No symbol) [0x0xa7f654]\n\tGetHandleVerifier [0x0xe78883+2672035]\n\tGetHandleVerifier [0x0xe73cba+2652634]\n\tGetHandleVerifier [0x0xc22bca+223466]\n\tGetHandleVerifier [0x0xc12cb8+158168]\n\tGetHandleVerifier [0x0xc1978d+185517]\n\tGetHandleVerifier [0x0xc03b78+96408]\n\tGetHandleVerifier [0x0xc03d02+96802]\n\tGetHandleVerifier [0x0xbee90a+9770]\n\tBaseThreadInitThunk [0x0x76657ba9+25]\n\tRtlInitializeExceptionChain [0x0x7771c3ab+107]\n\tRtlClearBits [0x0x7771c32f+191]\n\n"
         },
         {
           "name": "financial",
           "status": "OK",
-          "started_at": "2026-05-20T06:01:54",
-          "ended_at": "2026-05-20T06:02:09"
+          "started_at": "2026-05-20T13:39:35",
+          "ended_at": "2026-05-20T13:39:58"
         },
         {
           "name": "stock",
           "status": "FAILED",
-          "started_at": "2026-05-20T06:02:09",
-          "ended_at": "2026-05-20T06:02:09",
+          "started_at": "2026-05-20T13:39:58",
+          "ended_at": "2026-05-20T13:39:58",
           "error": "'날짜' is not in list",
           "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 571, in <lambda>\n    _step(\"stock\", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src\\data_intake\\finance_intake\\runner.py\", line 248, in run_stock\n    old_df = pd.read_csv(output_path, index_col=\"날짜\", parse_dates=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 162, in __init__\n    self._set_noconvert_columns()\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 215, in _set_noconvert_columns\n    noconvert_columns = self._set_noconvert_dtype_columns(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 673, in _set_noconvert_dtype_columns\n    noconvert_columns.add(_set(k))\n                          ^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 650, in _set\n    x = col_indices[names.index(x)]\n                    ^^^^^^^^^^^^^^\nValueError: '날짜' is not in list\n"
         }
@@ -85,7 +85,7 @@
     {
       "pipeline": "tech_intake",
       "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-      "created_at": "2026-05-20T06:02:47",
+      "created_at": "2026-05-20T13:41:36",
       "field": "반도체",
       "company_dir": "tck",
       "company": "티씨케이",
@@ -122,128 +122,112 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:09",
-          "ended_at": "2026-05-20T06:02:12",
+          "started_at": "2026-05-20T13:39:59",
+          "ended_at": "2026-05-20T13:40:07",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir tck"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T06:02:12",
-          "ended_at": "2026-05-20T06:02:13",
+          "started_at": "2026-05-20T13:40:07",
+          "ended_at": "2026-05-20T13:40:11",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 티씨케이 --company-slug tck"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:13",
-          "ended_at": "2026-05-20T06:02:14",
+          "started_at": "2026-05-20T13:40:11",
+          "ended_at": "2026-05-20T13:40:14",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 티씨케이 --company-slug tck"
-        },
-        {
-          "step": "build_tech_lifecycle_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T06:02:14",
-          "ended_at": "2026-05-20T06:02:15",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir tck --company 티씨케이"
-        },
-        {
-          "step": "build_tech_certification_features",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-20T06:02:15",
-          "ended_at": "2026-05-20T06:02:17",
-          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir tck --company 티씨케이"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:17",
-          "ended_at": "2026-05-20T06:02:18",
+          "started_at": "2026-05-20T13:40:14",
+          "ended_at": "2026-05-20T13:40:16",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 티씨케이 --company-slug tck"
         },
         {
           "step": "fetch_kipris_plus_claims",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:18",
-          "ended_at": "2026-05-20T06:02:19",
+          "started_at": "2026-05-20T13:40:16",
+          "ended_at": "2026-05-20T13:40:19",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 티씨케이 --company-slug tck --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
         },
         {
           "step": "fetch_kipris_plus_citations",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:19",
-          "ended_at": "2026-05-20T06:02:20",
+          "started_at": "2026-05-20T13:40:19",
+          "ended_at": "2026-05-20T13:40:21",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 티씨케이 --company-slug tck --max-patents 0 --sleep-sec 0.6 --timeout 60"
         },
         {
           "step": "fetch_kipris_plus_family",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:20",
-          "ended_at": "2026-05-20T06:02:21",
+          "started_at": "2026-05-20T13:40:21",
+          "ended_at": "2026-05-20T13:40:24",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 티씨케이 --company-slug tck --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T06:02:21",
-          "ended_at": "2026-05-20T06:02:21",
+          "started_at": "2026-05-20T13:40:24",
+          "ended_at": "2026-05-20T13:40:24",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 티씨케이 --company-slug tck"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:21",
-          "ended_at": "2026-05-20T06:02:22",
+          "started_at": "2026-05-20T13:40:24",
+          "ended_at": "2026-05-20T13:40:25",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 티씨케이 --company-slug tck"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "FAILED",
           "returncode": 1,
-          "started_at": "2026-05-20T06:02:22",
-          "ended_at": "2026-05-20T06:02:25",
+          "started_at": "2026-05-20T13:40:25",
+          "ended_at": "2026-05-20T13:40:51",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir tck --company 티씨케이"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:25",
-          "ended_at": "2026-05-20T06:02:28",
+          "started_at": "2026-05-20T13:40:51",
+          "ended_at": "2026-05-20T13:41:02",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir tck"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:28",
-          "ended_at": "2026-05-20T06:02:31",
+          "started_at": "2026-05-20T13:41:02",
+          "ended_at": "2026-05-20T13:41:08",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir tck --company 티씨케이"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:31",
-          "ended_at": "2026-05-20T06:02:31",
+          "started_at": "2026-05-20T13:41:08",
+          "ended_at": "2026-05-20T13:41:09",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\티씨케이\\tech --slug tck --company-name 티씨케이"
         },
         {
           "step": "main_py_tech_agent",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-20T06:02:31",
-          "ended_at": "2026-05-20T06:02:47",
+          "started_at": "2026-05-20T13:41:09",
+          "ended_at": "2026-05-20T13:41:36",
           "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir tck --company 티씨케이"
         }
       ],
@@ -358,8 +342,8 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-20T06:03:49",
-      "started_at": "2026-05-20T06:02:48",
+      "created_at": "2026-05-20T13:43:05",
+      "started_at": "2026-05-20T13:41:36",
       "company": "티씨케이",
       "company_dir": "tck",
       "skip_network": false,
@@ -385,7 +369,7 @@
       "counts": {
         "raw_dart_accounts": 548,
         "normalized_financial_years": 5,
-        "price_rows": 1219,
+        "price_rows": 1220,
         "share_count_rows": 16,
         "market_snapshot_metric_count": 19,
         "peer_rows": 5,
@@ -394,25 +378,25 @@
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 277000.0,
+        "latest_close": 274500.0,
         "first_close": 172900.0,
-        "return_total": 0.6020821283979179,
-        "return_1y": 1.8527291452111228,
-        "volatility_annualized": 0.5067161322302821,
+        "return_total": 0.587622903412377,
+        "return_1y": 1.8773584905660377,
+        "volatility_annualized": 0.5065281396657912,
         "mdd": -0.6708922476840565,
         "high_52w": 348500.0,
         "low_52w": 85000.0,
         "shares_outstanding": 11179416.0,
-        "market_cap": 3096698232000.0,
-        "latest_volume": 78754.0,
-        "latest_trading_value": 21814858000.0,
-        "avg_trading_value_20d": 23583909200.0,
-        "avg_volume_20d": 77648.4,
-        "turnover_latest": 0.007044554026793528,
-        "turnover_20d": 0.006945657984281111,
-        "price_rows": 1219,
+        "market_cap": 3068749692000.0,
+        "latest_volume": 45429.0,
+        "latest_trading_value": 12470260500.0,
+        "avg_trading_value_20d": 22623238225.0,
+        "avg_volume_20d": 74262.05,
+        "turnover_latest": 0.004063629084023709,
+        "turnover_20d": 0.006642748601536968,
+        "price_rows": 1220,
         "price_start": "2021-05-20",
-        "price_end": "2026-05-19"
+        "price_end": "2026-05-20"
       },
       "share_summary": {
         "shares_outstanding": 11179416.0,
@@ -422,7 +406,7 @@
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-20T06:02:48",
+        "created_at": "2026-05-20T13:41:36",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 5,
@@ -467,14 +451,14 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-20T06:02:48"
+        "exported_at": "2026-05-20T13:41:36"
       },
       "diagnostics": [
         "DART API key detected for valuation intake.",
         "DART corp_code resolved from cache for 티씨케이/064760.",
         "DART financial rows collected: 2021=96, 2022=109, 2023=104, 2024=104, 2025=135",
-        "yfinance price rows for 064760.KQ: 1219",
-        "price provider selected: yfinance, rows=1219",
+        "yfinance price rows for 064760.KQ: 1220",
+        "price provider selected: yfinance, rows=1220",
         "DART corp_code resolved from cache for 티씨케이/064760.",
         "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
         "peer:nepes: price provider selected: yfinance, rows=728",
