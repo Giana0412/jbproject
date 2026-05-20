@@ -70,7 +70,7 @@ def main() -> int:
         env["AUDITOR_FIRST_FAIL_OPEN"] = "1"
 
     print("=" * 100)
-    print("[Chair Google Sheets DB-only Run]")
+    print("[Chair Google Sheets dual-save Run]")
     print(f"field        : {args.field}")
     print(f"as_of_date   : {args.as_of_date}")
     print(f"run_id       : {run_id}")
@@ -106,7 +106,7 @@ def main() -> int:
                 break
 
     print("\n" + "=" * 100)
-    print("[Chair Google Sheets DB-only Summary]")
+    print("[Chair Google Sheets dual-save Summary]")
     print(f"run_id : {run_id}")
     print(f"ok     : {ok}")
     print(f"fail   : {fail}")

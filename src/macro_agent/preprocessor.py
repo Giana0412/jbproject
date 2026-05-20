@@ -55,11 +55,14 @@ def preprocess_macro_data(data_dict: Dict[str, pd.DataFrame]) -> Dict[str, pd.Da
             print(f"  ⚠️ 중복 date 제거: {before - after}개")
 
         # 7. 숫자 컬럼 변환
+        # pandas errors="ignore"는 deprecated라 FutureWarning을 발생시키므로,
+        # 변환 성공률이 있는 컬럼만 numeric으로 바꾼다.
         for col in df.columns:
             if col == "date":
                 continue
-
-            df[col] = pd.to_numeric(df[col], errors="ignore")
+            converted = pd.to_numeric(df[col], errors="coerce")
+            if converted.notna().sum() > 0:
+                df[col] = converted
 
         # 8. 결측치 처리
         df = df.ffill()

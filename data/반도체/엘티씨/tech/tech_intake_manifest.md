@@ -1,19 +1,25 @@
 # Tech Intake Manifest - 엘티씨 (ltc)
 
-- status: WARN_STEP_FAILURE_WITH_FALLBACK
+- status: OK
 - source_csv: C:\Agent_6.8\data\반도체\엘티씨\tech\ltc_kipris_bibliographic_normalized.csv
-- kipris_plus_network_enabled: False
-- kipris_mode: free_local_fallback
+- kipris_plus_network_enabled: True
+- kipris_mode: plus_network
 - required_missing: []
 
 ## Steps
 - build_tech_excel_quantified_metrics: DONE (0)
 - prepare_kipris_bibliographic_normalized: DONE (0)
-- build_kipris_tech_ml_features: FAILED (1)
-- build_tech_ip_legal_features: FAILED (1)
+- build_kipris_tech_ml_features: DONE (0)
+- build_tech_lifecycle_features: DONE (0)
+- build_tech_certification_features: DONE (0)
+- build_tech_ip_legal_features: DONE (0)
+- fetch_kipris_plus_claims: DONE (0)
+- fetch_kipris_plus_citations: DONE (0)
+- fetch_kipris_plus_family: DONE (0)
 - build_tech_ip_fallback_features: DONE (0)
-- build_tech_ip_evidence_composite: FAILED (1)
+- build_tech_ip_evidence_composite: DONE (0)
 - build_patent_semantic_fallback: DONE (0)
 - run_tech_ip_ml: DONE (0)
 - run_tech_ml_signal: DONE (0)
 - check_ip_evidence_bridge_one: DONE (0)
+- main_py_tech_agent: DONE (0)

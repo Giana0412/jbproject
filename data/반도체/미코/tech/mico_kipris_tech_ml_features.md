@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\미코\tech\mico_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\미코\tech\mico_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-15T12:51:19
+- generated_at: 2026-05-20T04:27:24
 
 ## 2. Core Counts
 - total_patents: 0

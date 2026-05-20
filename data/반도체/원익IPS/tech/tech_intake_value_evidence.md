@@ -1,10 +1,10 @@
 # 원익IPS Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-18T18:42:55
-- 종합 점수: 75.25/100
-- 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 99개
+- 생성 시각: 2026-05-20T05:07:04
+- 종합 점수: 73.0/100
+- 종합 라벨: VALUE_EVIDENCE_PARTIAL_POSITIVE
+- 원천 문서 수: 113개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -12,7 +12,7 @@
 | 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
-| IP 품질 | 부분 근거 확인 | 20.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| IP 품질 | 부분 근거 확인 | 5.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
 | 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 
 ## 3. 대표 근거
@@ -32,22 +32,25 @@
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/원익IPS/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: 원익IPS는 2023년 매출이 큰 폭으로 감소하며 영업이익과 순이익이 적자 전환했으나, 2024년 이후 매출 성장세와 함께 흑자 전환에 성공하며 수익성이 개선되는 추세다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] 2025년에는 매출 성장률, 영업이익률, 순이익률, ROE 등 주요 재무 지표가 뚜렷한 상승세를 보였다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 매출 성장률 8.38%를 기록하며 전년도 역성장에서 벗어났고, 2025년에는 21.60%로 가속화되었다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2023년 매출이 -31.75% 감소하며 큰 폭의 역성장을 기록했다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] report_core_points: 매출성장률: 원익IPS 2025 기준 매출성장률 값은 21.60%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다. (source=data/반도체/원익IPS/finance/원익IPS_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 원익IPS는 2023년 영업이익 및 순이익 적자를 기록했으나, 2024년 흑자전환에 성공하며 2025년에는 매출액 9097억원, 영업이익 738억원으로 큰 폭의 성장이 예상된다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=매출, 매출액, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2025년 예상 매출액 9097억원, 영업이익 738억원으로 전년 대비 각각 21.6%, 594.8%의 높은 성장률이 전망된다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=매출, 매출액, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/원익IPS/finance/원익IPS_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/원익IPS/finance/원익IPS_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] sales: 909795691103.0 (source=data/반도체/원익IPS/finance/원익IPS_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] summary: 원익IPS는 2023년 매출이 큰 폭으로 감소하며 영업이익과 순이익이 적자 전환했으나, 2024년 이후 매출 성장세와 함께 흑자 전환에 성공하며 수익성이 개선되는 추세다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] 2025년에는 매출 성장률, 영업이익률, 순이익률, ROE 등 주요 재무 지표가 뚜렷한 상승세를 보였다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 영업이익률 -2.62%에서 2024년 1.42%, 2025년 8.11%로 흑자 전환 및 가파른 개선세를 보였다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 ROE -1.56%에서 2024년 2.34%, 2025년 8.66%로 수익성이 회복되는 추세다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 흑자 전환 이후 2025년까지 영업활동현금흐름(OCF)이 지속적으로 증가하며 현금 창출 능력이 향상되었다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] 2025년 기준 영업이익률 8.11%, ROE 8.66%로 수익성이 개선될 전망이며, 부채비율도 20.06%로 안정적인 수준을 유지할 것으로 보인다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익 106억원, 순이익 207억원으로 흑자전환에 성공하며 수익성 개선의 기반을 마련했다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2025년 예상 영업이익률 8.11%, ROE 8.66%로 수익성이 크게 개선될 것으로 예상된다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2025년 예상 자유현금흐름(FCF)은 1246억원으로 대폭 증가하여 투자 및 운영 자금 확보에 긍정적이다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2023년 영업이익률 -2.62%, ROE -1.56%로 큰 폭의 적자를 기록하며 수익성 변동성이 높았다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/원익IPS/tech/tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=20.0, signal=IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW (source=data/반도체/원익IPS/tech/tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] family: status=NO_FAMILY_COLLECTED, count=0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_family_features.json, keywords=family, NO_FAMILY_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=5.0, signal=IP_EVIDENCE_WEAK (source=data/반도체/원익IPS/tech/tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 
 ## 4. 다음 확인 포인트
 - 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
@@ -78,7 +81,7 @@
   - fallback: https://www.google.com/search?q=%EC%9B%90%EC%9D%B5IPS+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88
   - fallback: https://www.google.com/search?q=%EC%9B%90%EC%9D%B5IPS+%EC%96%91%EC%82%B0+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EB%82%A9%ED%92%88
 - **KIPRIS**
-  - detected: URL 확인 제한
+  - detected: http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch
   - fallback: https://www.kipris.or.kr/khome/main.jsp
   - fallback: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%EC%9B%90%EC%9D%B5IPS+KIPRIS+%ED%8A%B9%ED%97%88
@@ -90,7 +93,7 @@
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EC%9B%90%EC%9D%B5IPS+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: URL 확인 제한
+  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

@@ -2,31 +2,31 @@
   "agent": "valuation",
   "company_name": "가온칩스",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -2,935원이고 현재가 65,400원 대비 괴리율은 -104.49%입니다. peer 대비 P/S는 1.45배로 비교기업 중앙값 4.14배 대비 -64.87% 수준입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 31.19/100, label=EXPENSIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -2,907원이고 현재가 55,100원 대비 괴리율은 -105.28%입니다. peer 대비 P/S는 1.22배로 비교기업 중앙값 3.91배 대비 -68.67% 수준입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 31.19/100, label=EXPENSIVE입니다.",
   "key_thesis": [
-    "DCF: 내재주가 -2,935원, 현재가 65,400원, 괴리율 -104.49%.",
-    "Peer P/S: 대상 1.45배 vs 비교기업 중앙값 4.14배, gap -64.87%.",
+    "DCF: 내재주가 -2,907원, 현재가 55,100원, 괴리율 -105.28%.",
+    "Peer P/S: 대상 1.22배 vs 비교기업 중앙값 3.91배, gap -68.67%.",
     "Reference Universe: 208개 반도체 universe, 팹리스/설계 peer group 33개, valuation proxy 31.19/100(EXPENSIVE).",
     "Valuation scorecard: 35.54/100, label=VALUATION_RISK, validation=PASS_WITH_WARNINGS.",
-    "할인율/가치: WACC 13.07%, DCF 기업가치 178.5억원, 지분가치 -340.4억원."
+    "할인율/가치: WACC 12.88%, DCF 기업가치 181.7억원, 지분가치 -337.3억원."
   ],
   "key_risks": [
-    "WACC가 13.07%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 12.88%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "Reference universe의 credit proxy가 HIGH_RISK로 나타나 가치 매력과 재무/신용 리스크를 함께 봐야 합니다.",
     "가격 리스크: MDD -77.60%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 76.75% 수준입니다."
+    "변동성: 연환산 변동성 76.90% 수준입니다."
   ],
   "metrics": {
     "original_agent_view_reference": "보유",
-    "implied_price_krw": -2934.659432850783,
-    "current_price_krw": 65400.0,
-    "upside_downside_pct": -1.0448724683922137,
-    "wacc": 0.13073550158315067,
-    "enterprise_value": 17853677354.969124,
-    "equity_value": -34043281978.030884,
-    "target_psr": 1.4526998723983342,
-    "peer_median_psr": 4.135440914563763,
-    "psr_gap": -0.6487194709317772,
+    "implied_price_krw": -2907.267819912572,
+    "current_price_krw": 55100.0,
+    "upside_downside_pct": -1.0527634813051283,
+    "wacc": 0.12876534329281694,
+    "enterprise_value": 18171431569.529804,
+    "equity_value": -33725527763.4702,
+    "target_psr": 1.2249554479584128,
+    "peer_median_psr": 3.9097339872711383,
+    "psr_gap": -0.6866908459893993,
     "valuation_scorecard_score": 35.54,
     "valuation_scorecard_label": "VALUATION_RISK",
     "reference_universe_rows": 208,
@@ -56,31 +56,98 @@
     "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
     "Reference universe의 valuation proxy와 credit proxy 괴리"
   ],
-  "output_files": {},
-  "validation": {},
+  "output_files": {
+    "workbook_xlsx": "data/반도체/가온칩스/valuation/gaochips_valuation_workbook.xlsx",
+    "metrics_json": "data/반도체/가온칩스/valuation/gaochips_valuation_metrics.json",
+    "dashboard_payload_json": "data/반도체/가온칩스/valuation/gaochips_dashboard_payload.json",
+    "validation_json": "data/반도체/가온칩스/valuation/gaochips_valuation_validation.json",
+    "report_md": "data/반도체/가온칩스/valuation/gaochips_valuation_report.md",
+    "source_map_json": "data/반도체/가온칩스/valuation/gaochips_source_map.json"
+  },
+  "validation": {
+    "status": "PASS_WITH_WARNINGS",
+    "issues": [
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_FCF_MARGIN",
+        "message": "최근 연도 FCF margin이 음수입니다. DCF 결과 해석 시 보수적으로 봐야 합니다."
+      },
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_EQUITY_VALUE",
+        "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
+      }
+    ],
+    "audit_trail": [
+      {
+        "step": "normalized_financials",
+        "status": "OK",
+        "rows": 4
+      },
+      {
+        "step": "price_history",
+        "status": "OK",
+        "rows": 975
+      },
+      {
+        "step": "share_count",
+        "status": "OK",
+        "shares_outstanding": 11600420.0
+      },
+      {
+        "step": "reference_universe",
+        "status": "OK",
+        "rows": 208
+      },
+      {
+        "step": "market_cap",
+        "status": "OK",
+        "market_cap": 639183142000.0
+      },
+      {
+        "step": "liquidity_proxy",
+        "status": "OK",
+        "avg_trading_value_20d": 15225560070.0
+      },
+      {
+        "step": "workbook_created",
+        "status": "OK",
+        "path": "C:\\Agent_6.8\\data\\반도체\\가온칩스\\valuation\\gaochips_valuation_workbook.xlsx"
+      }
+    ],
+    "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+  },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9414,
+  "auditor_actual_match": 0.9511,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.945,
+    "stage1_basic_consistency": 0.8533,
     "stage2_framework": 1.0,
-    "stage3_decision_readiness": 0.8
+    "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for fcf: ratio≈4620104.6 (metrics.financial_fcf=1557299129.0; metrics.p_fcf_asof=337.0701)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈18262375485714.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈17955753096188.2 (metrics.dcf.assumed_fcf_margin=0.021706701912954564; metrics.dcf.pv_fcf=7145521362.383311; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.194308200631793)"
   ],
   "auditor_recommendation": "보유",
-  "auditor_signal": 0.0,
+  "auditor_signal": -0.3399,
   "auditor_decision_basis": [
-    "P/S 8.25배",
+    "DCF 괴리율 -105.28%",
+    "Valuation scorecard 35.54/100",
+    "P/S 1.22배",
+    "peer median P/S 3.91배",
+    "peer P/S gap -68.67%",
+    "reference universe score 31.19/100",
+    "WACC 12.88%",
+    "validation_status=PASS_WITH_WARNINGS",
     "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": 0.0,
-    "scorecard": 0.0,
-    "peer_psr": 0.0,
-    "reference_universe": 0.0,
+    "dcf_upside": -1.0,
+    "scorecard": -0.6988571428571428,
+    "peer_psr": 1.0,
+    "reference_universe": -0.6802308802308804,
     "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
-    "credit_risk_overlay": 0.0
+    "credit_risk_overlay": -1.0
   }
 }

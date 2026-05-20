@@ -57,15 +57,33 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
 
     graph = build_chair_graph()
-    state = graph.invoke(
-        {
-            "company_dir": args.company_dir,
-            "company": args.company,
-            # Intake already ran above. Chair still runs the 6 agent nodes and Auditor.
-            "run_data_intake": False,
-            "data_intake_result": intake_result,
-        }
-    )
+
+    # Data Intake already ran above. Chair must NOT run it again.
+    # Set both state and temporary env guards so the no-rerun contract is honored
+    # even if an older chair graph is still imported from cache or another path.
+    previous_disable = os.environ.get("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS")
+    previous_run = os.environ.get("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS")
+    os.environ["CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS"] = "1"
+    os.environ["CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS"] = "0"
+    try:
+        state = graph.invoke(
+            {
+                "company_dir": args.company_dir,
+                "company": args.company,
+                "run_data_intake": False,
+                "data_intake_result": intake_result,
+                "pipeline_data_intake_already_ran": True,
+            }
+        )
+    finally:
+        if previous_disable is None:
+            os.environ.pop("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", None)
+        else:
+            os.environ["CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS"] = previous_disable
+        if previous_run is None:
+            os.environ.pop("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", None)
+        else:
+            os.environ["CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS"] = previous_run
 
     report = state.get("chair_report") or ""
     print("=" * 88)

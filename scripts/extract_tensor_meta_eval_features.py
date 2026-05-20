@@ -142,6 +142,31 @@ def parse_simple_company_yaml(company_dir: Path) -> Dict[str, str]:
     return out
 
 
+def infer_primary_market_benchmark(market: str) -> str:
+    text = str(market or "").strip().lower()
+    if "kosdaq" in text or "코스닥" in text:
+        return "KOSDAQ_지수"
+    if "kospi" in text or "코스피" in text or "유가증권" in text:
+        return "KOSPI_지수"
+    return ""
+
+
+def infer_sector_benchmark(sector: str, sub_sector: str = "", vc_role: str = "") -> str:
+    text = " ".join(str(x or "") for x in (sector, sub_sector, vc_role)).lower()
+    if "반도체" in text or "semiconductor" in text:
+        return "KRX_반도체_지수"
+    return ""
+
+
+def benchmark_selection_rule(primary_benchmark: str, sector_benchmark: str) -> str:
+    rules = []
+    if primary_benchmark:
+        rules.append("KOSPI-listed uses KOSPI, KOSDAQ-listed uses KOSDAQ")
+    if sector_benchmark:
+        rules.append("semiconductor excess return uses KRX semiconductor sector benchmark when available")
+    return "; ".join(rules)
+
+
 def get_agent_packet_map(packet: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     packets = packet.get("packets", [])
     if not isinstance(packets, list):
@@ -275,8 +300,19 @@ def extract_one_company(company_dir: Path, sector: str) -> Optional[Dict[str, An
     )
 
     # 향후 수익률 라벨을 붙일 자리
+    primary_benchmark = infer_primary_market_benchmark(yaml_meta.get("market", ""))
+    sector_benchmark = infer_sector_benchmark(
+        sector,
+        yaml_meta.get("sub_sector", ""),
+        yaml_meta.get("vc_role", ""),
+    )
     row["base_close"] = ""
     row["next_month_close"] = ""
+    row["primary_market_benchmark"] = primary_benchmark
+    row["sector_benchmark"] = sector_benchmark
+    row["primary_benchmark_1m_return"] = ""
+    row["sector_benchmark_1m_return"] = ""
+    row["benchmark_selection_rule"] = benchmark_selection_rule(primary_benchmark, sector_benchmark)
     row["future_1m_return"] = ""
     row["sector_1m_return"] = ""
     row["future_1m_excess_return"] = ""
@@ -338,6 +374,11 @@ def get_fieldnames() -> List[str]:
     label_cols = [
         "base_close",
         "next_month_close",
+        "primary_market_benchmark",
+        "sector_benchmark",
+        "primary_benchmark_1m_return",
+        "sector_benchmark_1m_return",
+        "benchmark_selection_rule",
         "future_1m_return",
         "sector_1m_return",
         "future_1m_excess_return",

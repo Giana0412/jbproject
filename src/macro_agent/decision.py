@@ -23,6 +23,9 @@ def make_decision(score_result: Dict[str, Any]) -> Dict[str, Any]:
     if llm_analysis:
         details["llm_analysis"] = llm_analysis
 
+    if score_result.get("macro_numeric_criteria"):
+        details["macro_numeric_criteria"] = score_result.get("macro_numeric_criteria")
+
     signal = decide_signal(score)
     risk_level = decide_risk_level(score)
 

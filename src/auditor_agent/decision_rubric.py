@@ -9,20 +9,13 @@ already collected by the Chair adapters and converts them into an auditable, qua
 
 import json
 import math
+import os
 import re
 from typing import Any
 
-AGENT_WEIGHTS: dict[str, float] = {
-    # 문헌·IB·재무/신용 자료 기반의 균형형 기준.
-    # Valuation을 유일한 anchor로 확정하지 않고,
-    # 재무 지속성·기술 가치전환·가격 매력·시장 확인·촉매·거시 할인율을 함께 본다.
-    "finance": 0.25,
-    "valuation": 0.20,
-    "tech": 0.20,
-    "market": 0.15,
-    "issue": 0.10,
-    "macro": 0.10,
-}
+from .dynamic_model_averaging import AGENT_ORDER, compute_dma_label_posterior, compute_dma_weights, compute_signal_dma_weights, normalize_recommendation_label
+
+REMOVED_FIXED_WEIGHT_POLICY = "no_static_agent_weight; use compute_dma_weights()"
 
 AGENT_KO: dict[str, str] = {
     "finance": "재무",
@@ -32,6 +25,10 @@ AGENT_KO: dict[str, str] = {
     "issue": "이슈",
     "macro": "거시",
 }
+
+# Backward-compatible name only.  Do not put fixed values here.
+# Agent and component weights are computed by Dynamic Model Averaging.
+AGENT_WEIGHTS: dict[str, float] = {}
 
 POSITIVE_TERMS = [
     "성장", "개선", "흑자", "수혜", "확대", "회복", "견조", "호조", "반등",
@@ -72,6 +69,53 @@ def _json_text(value: Any) -> str:
 
 def _clamp(value: float, low: float = -1.0, high: float = 1.0) -> float:
     return max(low, min(high, float(value)))
+
+
+
+def _component_dma_signal(group: str, components: dict[str, float]) -> tuple[float, dict[str, float], dict[str, Any]]:
+    """Combine component signals with DMA instead of hard-coded component weights.
+
+    Each component is treated as a candidate model.  When a component-level
+    history CSV exists, set ALPHAPROVE_DMA_COMPONENT_HISTORY_CSV and include
+    columns such as ``sales_growth_signal`` plus a realized target column.  If
+    no such history exists, the objective fallback is the equal prior over
+    available component signals.  No fixed preset component weights are
+    used here.
+    """
+
+    clean: dict[str, float] = {}
+    for key, value in components.items():
+        num = _to_float(value)
+        if num is None:
+            continue
+        clean[str(key)] = _clamp(float(num))
+
+    if not clean:
+        return 0.0, {}, {"method": "component_dma_no_available_signals", "group": group}
+
+    aliases = {name: (f"{group}_{name}", f"{group}_{name}_signal", f"{name}_signal") for name in clean}
+    try:
+        dma = compute_signal_dma_weights(clean, model_aliases=aliases)
+    except Exception as exc:
+        # Fail safe: equal prior is objective when realized component history is unavailable.
+        n = len(clean)
+        dma = {
+            "method": "component_dma_equal_prior_after_error",
+            "error": str(exc),
+            "history_used": False,
+            "history_observations": 0,
+            "weights_adjusted": {name: 1.0 / n for name in clean},
+        }
+
+    weights = {name: float((dma.get("weights_adjusted") or dma.get("weights") or {}).get(name, 0.0) or 0.0) for name in clean}
+    total = sum(weights.values())
+    if total <= 0:
+        weights = {name: 1.0 / len(clean) for name in clean}
+    else:
+        weights = {name: weight / total for name, weight in weights.items()}
+
+    signal = sum(clean[name] * weights.get(name, 0.0) for name in clean)
+    return _clamp(signal), {name: round(weight, 6) for name, weight in weights.items()}, dma
 
 
 def _pct_to_ratio_or_percent(value: Any) -> float | None:
@@ -141,11 +185,46 @@ def _ratio_score(value: float | None, good: float, bad: float, *, higher_is_bett
 
 
 def _signal_to_label(signal: float) -> str:
-    if signal >= 0.25:
-        return "매수"
-    if signal <= -0.25:
-        return "매도"
+    """Legacy placeholder only.
+
+    Current final recommendations are not derived from numeric signal cutoffs.
+    When no categorical label exists in an old packet, use neutral as a display
+    placeholder and let DMA label posterior calibrate from history/signal.
+    """
     return "보유"
+
+
+def _extract_packet_label(packet: dict[str, Any]) -> str | None:
+    """Extract an explicit categorical label from an agent packet.
+
+    No numeric signal threshold is used here.  If no categorical label exists,
+    the caller may fall back to a diagnostic label, but final recommendation is
+    decided by DMA categorical posterior.
+    """
+    candidates = [
+        packet.get("auditor_recommendation"),
+        packet.get("recommendation"),
+        packet.get("final_recommendation"),
+        packet.get("opinion"),
+        packet.get("final_opinion"),
+        packet.get("investment_view"),
+    ]
+    for key in ("decision", "signal", "summary", "result", "raw_payload"):
+        value = packet.get(key)
+        if isinstance(value, dict):
+            candidates.extend([
+                value.get("auditor_recommendation"),
+                value.get("recommendation"),
+                value.get("final_recommendation"),
+                value.get("opinion"),
+                value.get("final_opinion"),
+                value.get("investment_view"),
+            ])
+    for value in candidates:
+        label = normalize_recommendation_label(value)
+        if label:
+            return label
+    return None
 
 
 def _finance_signal(packet: dict[str, Any]) -> dict[str, Any]:
@@ -169,17 +248,7 @@ def _finance_signal(packet: dict[str, Any]) -> dict[str, Any]:
         "mdd": _ratio_score(mdd, good=-10.0, bad=-35.0),
         "warning_stock": -1.0 if warning in {"true", "1", "yes", "y", "투자경고", "warning"} else 0.0,
     }
-    weights = {
-        "sales_growth": 0.14,
-        "operating_margin": 0.18,
-        "roe": 0.12,
-        "fcf": 0.18,
-        "debt_ratio": 0.16,
-        "current_ratio": 0.10,
-        "mdd": 0.10,
-        "warning_stock": 0.02,
-    }
-    signal = sum(components[k] * weights[k] for k in weights)
+    signal, component_weights, component_dma_model = _component_dma_signal("finance", components)
     basis = []
     if sales_growth is not None:
         basis.append(f"매출성장률 {sales_growth:.2f}%")
@@ -193,7 +262,13 @@ def _finance_signal(packet: dict[str, Any]) -> dict[str, Any]:
         basis.append(f"부채비율 {debt_ratio:.2f}%")
     if mdd is not None:
         basis.append(f"MDD {mdd:.2f}%")
-    return {"signal": round(_clamp(signal), 4), "basis": basis, "components": components}
+    return {
+        "signal": round(_clamp(signal), 4),
+        "basis": basis,
+        "components": components,
+        "component_weights": component_weights,
+        "component_dma_model": component_dma_model,
+    }
 
 
 def _market_signal(packet: dict[str, Any]) -> dict[str, Any]:
@@ -215,8 +290,7 @@ def _market_signal(packet: dict[str, Any]) -> dict[str, Any]:
         "liquidity": _ratio_score(volume_ratio, good=1.2, bad=0.6),
         "volatility": _ratio_score(volatility, good=18.0, bad=35.0, higher_is_better=False),
     }
-    weights = {"market_score": 0.35, "annual_return": 0.25, "mdd": 0.20, "liquidity": 0.10, "volatility": 0.10}
-    signal = sum(components[k] * weights[k] for k in weights)
+    signal, component_weights, component_dma_model = _component_dma_signal("market", components)
     basis = []
     if total_score is not None:
         basis.append(f"market_score {total_score:.2f}/100")
@@ -224,7 +298,13 @@ def _market_signal(packet: dict[str, Any]) -> dict[str, Any]:
         basis.append(f"연수익률 {annual_return:.2f}%")
     if mdd is not None:
         basis.append(f"MDD {mdd:.2f}%")
-    return {"signal": round(_clamp(signal), 4), "basis": basis, "components": components}
+    return {
+        "signal": round(_clamp(signal), 4),
+        "basis": basis,
+        "components": components,
+        "component_weights": component_weights,
+        "component_dma_model": component_dma_model,
+    }
 
 
 def _original_view_signal(packet: dict[str, Any]) -> tuple[float, str | None]:
@@ -243,9 +323,9 @@ def _original_view_signal(packet: dict[str, Any]) -> tuple[float, str | None]:
             continue
         upper = text.upper()
         if "매수" in text or "BUY" in upper:
-            return 0.45, "매수"
+            return 1.0, "매수"
         if "매도" in text or "SELL" in upper:
-            return -0.45, "매도"
+            return -1.0, "매도"
         if "보유" in text or "HOLD" in upper:
             return 0.0, "보유"
     return 0.0, None
@@ -306,13 +386,13 @@ def _tech_signal(packet: dict[str, Any]) -> dict[str, Any]:
 
     ip_quality = 0.0
     if patents and registered:
-        ip_quality += 0.35 if registered / max(1.0, patents) >= 0.5 else -0.20
+        ip_quality += 1.0 if registered / max(1.0, patents) >= 0.5 else -1.0
     if registered and active:
-        ip_quality += 0.35 if active / max(1.0, registered) >= 0.6 else -0.20
+        ip_quality += 1.0 if active / max(1.0, registered) >= 0.6 else -1.0
     ip_quality = _clamp(ip_quality)
 
     has_commercial_terms = any(term in text for term in ["고객", "채택", "양산", "매출", "수익성", "CAPEX", "FCF", "사업화"])
-    commercialization = 0.35 if has_commercial_terms else -0.20
+    commercialization = 1.0 if has_commercial_terms else -1.0
 
     components = {
         "final_score": score_component,
@@ -322,15 +402,7 @@ def _tech_signal(packet: dict[str, Any]) -> dict[str, Any]:
         "commercialization": commercialization,
         "original_agent_view_reference": original_signal,
     }
-    weights = {
-        "final_score": 0.38,
-        "peer_percentile": 0.18,
-        "ip_composite": 0.15,
-        "ip_quality": 0.09,
-        "commercialization": 0.10,
-        "original_agent_view_reference": 0.10,
-    }
-    signal = sum(components[k] * weights[k] for k in weights)
+    signal, component_weights, component_dma_model = _component_dma_signal("tech", components)
     basis = []
     if final_score is not None:
         basis.append(f"Tech 최종/Bridge 점수 {final_score:.2f}/100")
@@ -346,7 +418,13 @@ def _tech_signal(packet: dict[str, Any]) -> dict[str, Any]:
         basis.append(f"존속 가능 특허 {active:.0f}건")
     if original_label:
         basis.append(f"기존 Tech Agent 내부 판단 참고={original_label}")
-    return {"signal": round(_clamp(signal), 4), "basis": basis, "components": components}
+    return {
+        "signal": round(_clamp(signal), 4),
+        "basis": basis,
+        "components": components,
+        "component_weights": component_weights,
+        "component_dma_model": component_dma_model,
+    }
 
 
 def _valuation_signal(packet: dict[str, Any]) -> dict[str, Any]:
@@ -388,20 +466,11 @@ def _valuation_signal(packet: dict[str, Any]) -> dict[str, Any]:
     else:
         components["validation_penalty"] = 0.0
     if credit_label and "RISK" in credit_label.upper() and "LOW" not in credit_label.upper():
-        components["credit_risk_overlay"] = -0.15
+        components["credit_risk_overlay"] = -1.0
     else:
         components["credit_risk_overlay"] = 0.0
 
-    weights = {
-        "dcf_upside": 0.30,
-        "scorecard": 0.22,
-        "peer_psr": 0.18,
-        "reference_universe": 0.12,
-        "original_agent_view_reference": 0.08,
-        "validation_penalty": 0.07,
-        "credit_risk_overlay": 0.03,
-    }
-    signal = sum(components[k] * weights[k] for k in weights)
+    signal, component_weights, component_dma_model = _component_dma_signal("valuation", components)
 
     basis = []
     if upside is not None:
@@ -422,7 +491,13 @@ def _valuation_signal(packet: dict[str, Any]) -> dict[str, Any]:
         basis.append(f"validation_status={validation_status}")
     if original_label:
         basis.append(f"기존 Valuation Agent 내부 판단 참고={original_label}")
-    return {"signal": round(_clamp(signal), 4), "basis": basis, "components": components}
+    return {
+        "signal": round(_clamp(signal), 4),
+        "basis": basis,
+        "components": components,
+        "component_weights": component_weights,
+        "component_dma_model": component_dma_model,
+    }
 
 
 def _issue_signal(packet: dict[str, Any]) -> dict[str, Any]:
@@ -441,27 +516,96 @@ def _issue_signal(packet: dict[str, Any]) -> dict[str, Any]:
 
 
 def _macro_signal(packet: dict[str, Any]) -> dict[str, Any]:
+    """Return a continuous macro signal without binary label cutoffs.
+
+    Earlier history replay packets often contained a categorical macro view such
+    as SELL/HOLD.  Mapping that label directly to -1/0 made macro_signal nearly
+    binary.  In history mode, prefer the continuous robust-z macro signal that is
+    computed from macro_월별/macro_일별 CSV rows.  The categorical packet label is
+    ignored for macro when this continuous source exists; it can still be used as
+    a fallback for old packets that do not have official macro rows.
+    """
     text = _json_text(packet).lower()
-    raw_signal = str(_nested_get(packet, ["signal", "decision", "recommendation"]) or "").upper()
+    continuous = _metric(
+        packet,
+        [
+            "macro_history_continuous_signal",
+            "macro_continuous_signal",
+            "macro_robust_z_signal",
+            "history_macro_continuous_signal",
+        ],
+        text,
+    )
     score = _metric(packet, ["macro_environment_score", "macro_score", "score"], text)
-    if raw_signal in {"BUY", "매수"}:
-        signal = 0.45
-    elif raw_signal in {"SELL", "매도"}:
-        signal = -0.45
-    elif raw_signal in {"HOLD", "보유"}:
-        signal = 0.0
+    raw_signal = str(_nested_get(packet, ["signal", "decision", "recommendation"]) or "").upper()
+
+    basis: list[str] = []
+    components: dict[str, Any] = {}
+    ignore_packet_label = False
+
+    if continuous is not None:
+        signal = _clamp(float(continuous))
+        basis.append(f"macro continuous robust-z signal {signal:.4f}")
+        method = _nested_get(packet, ["macro_history_continuous_signal_method"])
+        source_file = _nested_get(packet, ["macro_history_continuous_signal_source_file"])
+        matched_date = _nested_get(packet, ["macro_history_continuous_signal_matched_date"])
+        factor_count = _nested_get(packet, ["macro_history_continuous_signal_factor_count"])
+        group_signals = _nested_get(packet, ["macro_history_continuous_signal_group_signals"])
+        if method:
+            basis.append(f"method={method}")
+        if source_file:
+            basis.append(f"source={source_file}")
+        if matched_date:
+            basis.append(f"matched_date={matched_date}")
+        if factor_count:
+            basis.append(f"factor_count={factor_count}")
+        components = {
+            "macro_history_continuous_signal": signal,
+            "method": method or "continuous_macro_robust_z_by_factor_group_v9",
+            "source_file": source_file or "",
+            "matched_date": matched_date or "",
+            "factor_count": factor_count or 0,
+            "group_signals": group_signals or {},
+        }
+        ignore_packet_label = True
     elif score is not None and 0 <= score <= 100:
-        signal = (score - 55.0) / 40.0
+        # Convert a 0-100 macro score to a continuous diagnostic signal only.
+        # This is a score normalization fallback, not a buy/hold/sell threshold.
+        signal = _clamp((float(score) - 55.0) / 40.0)
+        basis.append(f"macro_score {score:.2f}/100")
+        components = {"macro_score_signal": signal}
+        ignore_packet_label = True
     else:
+        # Final fallback for old packets without macro CSV rows.  Keep it
+        # continuous by keyword balance; use categorical packet label only when
+        # no objective macro data or score is available.
         positive = sum(text.count(term.lower()) for term in ["완화", "금리 인하", "수요 증가", "공급 안정", "성장"])
         negative = sum(text.count(term.lower()) for term in ["긴축", "금리 상승", "환율", "침체", "공급 차질", "가격 급등", "불확실"])
-        signal = (positive - negative) / max(1, positive + negative)
-    basis = []
-    if score is not None:
-        basis.append(f"macro_score {score:.2f}/100")
+        if positive + negative > 0:
+            signal = (positive - negative) / max(1, positive + negative)
+            components = {"positive_terms": positive, "negative_terms": negative}
+        elif raw_signal in {"BUY", "매수"}:
+            signal = 1.0
+            components = {"legacy_raw_macro_label_signal": signal}
+        elif raw_signal in {"SELL", "매도"}:
+            signal = -1.0
+            components = {"legacy_raw_macro_label_signal": signal}
+        elif raw_signal in {"HOLD", "보유"}:
+            signal = 0.0
+            components = {"legacy_raw_macro_label_signal": signal}
+        else:
+            signal = 0.0
+            components = {"macro_signal": signal}
+
+    signal = _clamp(signal)
     if raw_signal:
-        basis.append(f"macro_signal={raw_signal}")
-    return {"signal": round(_clamp(signal), 4), "basis": basis, "components": {"macro_signal": signal}}
+        basis.append(f"raw_macro_label_seen_but_not_primary={raw_signal}")
+    return {
+        "signal": round(signal, 4),
+        "basis": basis,
+        "components": components,
+        "ignore_packet_categorical_label": ignore_packet_label,
+    }
 
 
 def compute_agent_decision(agent: str, packet: dict[str, Any]) -> dict[str, Any]:
@@ -480,113 +624,181 @@ def compute_agent_decision(agent: str, packet: dict[str, Any]) -> dict[str, Any]
         result = _macro_signal(packet)
     else:
         result = {"signal": 0.0, "basis": ["unknown agent"], "components": {}}
-    signal = _clamp(float(result.get("signal") or 0.0))
-    label = _signal_to_label(signal)
+
+    raw_signal = result.get("signal")
+    if raw_signal is None or (float(raw_signal or 0.0) == 0.0 and packet.get("auditor_signal") is not None):
+        raw_signal = packet.get("auditor_signal")
+    signal = _clamp(float(raw_signal or 0.0))
+
+    explicit_label = _extract_packet_label(packet)
+    original_signal, original_label = _original_view_signal(packet)
+    if agent == "macro" and result.get("ignore_packet_categorical_label"):
+        # Macro categorical labels in old packets are often generated from coarse
+        # risk-off rules and caused -1/0 binary behavior.  When an objective
+        # continuous macro CSV signal exists, keep macro as a continuous signal
+        # contributor and let DMA history/kernel calibration use macro_signal;
+        # do not force a current buy/hold/sell label from the old packet.
+        explicit_label = None
+        original_label = None
+    label = explicit_label or original_label or _signal_to_label(signal)
+    label_source = "explicit_packet_label" if explicit_label else ("original_agent_view" if original_label else "neutral_placeholder_no_categorical_label")
+    if agent == "macro" and result.get("ignore_packet_categorical_label"):
+        label_source = "macro_continuous_signal_no_categorical_cutoff"
+    basis = list(result.get("basis") or result.get("reasons") or [])
+    if label_source == "neutral_placeholder_no_categorical_label":
+        basis.append("명시적 매수/보유/매도 label이 없어 보유 placeholder로 표시하고, 최종 판단은 DMA label posterior가 수행")
     return {
         "agent": agent,
         "agent_ko": AGENT_KO.get(agent, agent),
         "signal": round(signal, 4),
+        "auditor_signal": round(signal, 4),
+        "original_recommendation": original_label or explicit_label or "",
+        "recommendation_label_source": label_source,
+        "auditor_recommendation": label,
         "recommendation": label,
-        "basis": result.get("basis") or [],
+        "basis": basis,
         "components": result.get("components") or {},
+        "component_weights": result.get("component_weights") or {},
+        "component_dma_model": result.get("component_dma_model") or {},
     }
-
 
 def compute_portfolio_decision(agent_packets: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Create the Chair-facing quantitative decision without changing specialist agents.
 
-    Weighting philosophy:
-    - Finance is the largest single pillar because cash generation, leverage, liquidity,
-      and funding quality determine whether a deep-tech story can survive to scale-up.
-    - Valuation and Tech are equal co-core pillars. Valuation gives price discipline,
-      while Tech captures IP/commercialization potential. Valuation is not treated as a
-      fixed sole anchor because deep-tech value can be under-recognized before scale-up.
-    - Market, Issue, and Macro are confirmation/discount pillars. They can reinforce or
-      weaken the decision but should not dominate company fundamentals and Tech-to-Value.
+    Dynamic weighting policy
+    ------------------------
+    Fixed preset agent weights are not used.
+
+    Each specialist agent is treated as one candidate model.  The initial prior
+    is equal across the agents that actually produced packets, and the posterior
+    weight is updated with Dynamic Model Averaging (DMA):
+
+        pi_pred_i = pi_prev_i^alpha / sum_j(pi_prev_j^alpha)
+        pi_post_i = pi_pred_i * L_i / sum_j(pi_pred_j * L_j)
+
+    L_i is the predictive likelihood of the agent's past signal against the
+    realized target when a local history CSV is available.  If no realized
+    history is available, the system keeps the equal prior instead of inventing
+    subjective agent ranges.
+
+    Reference: Raftery et al. (2010); Catania & Nonejad (2018), eDMA.
     """
+
     available = {a: p for a, p in agent_packets.items() if isinstance(p, dict)}
-    weights = {a: AGENT_WEIGHTS.get(a, 0.0) for a in available}
-    total_weight = sum(weights.values()) or 1.0
-    weights = {a: w / total_weight for a, w in weights.items() if w > 0}
+    if not available:
+        return {
+            "method": "auditor_stage3_dma_no_available_packets",
+            "weighted_signal": 0.0,
+            "base_recommendation": "보유",
+            "final_recommendation": "보유",
+            "adjustment_reasons": ["사용 가능한 에이전트 packet이 없어 보유로 처리"],
+            "weights_adjusted": {},
+            "agent_decisions": {},
+        }
 
+    # Step 1: Compute each agent's deterministic signal from its existing packet.
     agent_decisions: dict[str, Any] = {}
-    weighted_signal = 0.0
-    for agent, weight in weights.items():
-        dec = compute_agent_decision(agent, available[agent])
-        dec["weight"] = round(weight, 4)
-        dec["weighted_contribution"] = round(dec["signal"] * weight, 4)
+    current_signals: dict[str, float] = {}
+    for agent in AGENT_ORDER:
+        packet = available.get(agent)
+        if packet is None:
+            continue
+        dec = compute_agent_decision(agent, packet)
         agent_decisions[agent] = dec
-        weighted_signal += dec["signal"] * weight
+        current_signals[agent] = float(dec.get("signal", 0.0) or 0.0)
 
-    base = _signal_to_label(weighted_signal)
+    # Step 2: DMA posterior weights.  This function reads realized historical
+    # signal/performance CSVs when available; otherwise it returns the equal
+    # prior over available agents.
+    dma_result = compute_dma_weights(available, signals=current_signals)
+    weights = {
+        agent: float(weight)
+        for agent, weight in (dma_result.get("weights_adjusted") or dma_result.get("weights") or {}).items()
+        if agent in agent_decisions
+    }
+    if not weights:
+        weights = {a: 1.0 / len(agent_decisions) for a in agent_decisions}
+
+    total_weight = sum(weights.values()) or 1.0
+    weights = {a: w / total_weight for a, w in weights.items()}
+
+    # Step 3: Weighted signal.
+    weighted_signal = 0.0
+    for agent, dec in agent_decisions.items():
+        weight = float(weights.get(agent, 0.0))
+        dec["weight"] = round(weight, 6)
+        dec["dma_weight"] = round(weight, 6)
+        dec["weight_range_95"] = (dma_result.get("weight_ranges_95") or {}).get(agent)
+        dec["weighted_contribution"] = round(float(dec.get("signal", 0.0) or 0.0) * weight, 6)
+        weighted_signal += float(dec.get("signal", 0.0) or 0.0) * weight
+
+    # Step 4: DMA current-label posterior.
+    #
+    # No final buy/hold/sell label is created from arbitrary weighted_signal
+    # thresholds.  Following the DMA logic, current agent categorical forecasts
+    # are combined by posterior model weights:
+    #     P_current(y=c|F_t)=sum_i pi_i,t * I(label_i,t=c)
+    # Realized-history CSVs are retained only as calibration diagnostics and do
+    # not override the current-label posterior final label.
+    label_posterior_model = compute_dma_label_posterior(agent_decisions, weights)
+    base = str(label_posterior_model.get("final_recommendation") or "보유")
     final = base
-    adjustment_reasons: list[str] = []
+    adjustment_reasons: list[str] = [
+        "Final recommendation uses DMA-weighted current label posterior, not weighted_signal numeric cutoffs",
+        "weighted_signal is retained only as a continuous direction/diagnostic value",
+        "realized history is retained as calibration diagnostics and does not override the current-label posterior final label",
+    ]
+    if not label_posterior_model.get("history_used"):
+        adjustment_reasons.append(
+            "No realized target history was available; current-label posterior used DMA-weighted current agent labels"
+        )
 
+    # Step 5: Extract core pillar signals for diagnostics only.
     finance_signal = float(agent_decisions.get("finance", {}).get("signal", 0.0) or 0.0)
     valuation_signal = float(agent_decisions.get("valuation", {}).get("signal", 0.0) or 0.0)
     tech_signal = float(agent_decisions.get("tech", {}).get("signal", 0.0) or 0.0)
     market_signal = float(agent_decisions.get("market", {}).get("signal", 0.0) or 0.0)
     macro_signal = float(agent_decisions.get("macro", {}).get("signal", 0.0) or 0.0)
+    issue_signal = float(agent_decisions.get("issue", {}).get("signal", 0.0) or 0.0)
 
     core_signals = {
         "finance": finance_signal,
         "valuation": valuation_signal,
         "tech": tech_signal,
     }
-    core_positive_count = sum(1 for v in core_signals.values() if v > 0.05)
-    core_negative_count = sum(1 for v in core_signals.values() if v < -0.20)
-
-    # 매수는 단순 합산 점수뿐 아니라 핵심 3축 중 2축 이상의 확인이 필요하다.
-    if base == "매수" and core_positive_count < 2:
-        final = "보유"
-        adjustment_reasons.append("핵심 3축(재무·가치평가·기술) 중 2개 이상이 뚜렷하게 양수일 때만 매수로 확정")
-    if base == "매수" and finance_signal < -0.15:
-        final = "보유"
-        adjustment_reasons.append("현금흐름·수익성·부채 등 재무 지속성 신호가 약해 매수 결론을 보수화")
-    if base == "매수" and valuation_signal < -0.25:
-        final = "보유"
-        adjustment_reasons.append("가격 안전마진이 약하거나 고평가 신호가 있어 매수 결론을 보수화")
-    if base == "매수" and market_signal < -0.30:
-        final = "보유"
-        adjustment_reasons.append("시장 모멘텀·변동성 신호가 약해 매수 결론을 보수화")
-    if base == "매수" and macro_signal < -0.40:
-        final = "보유"
-        adjustment_reasons.append("금리·환율·신용환경 부담이 커 매수 결론을 보수화")
-
-    # 매도는 합산 점수 외에도 재무와 가격이 동시에 훼손될 때 보수적으로 인정한다.
-    if final != "매도" and finance_signal <= -0.35 and valuation_signal <= -0.25:
-        final = "매도"
-        adjustment_reasons.append("재무 지속성과 가격 매력이 동시에 약해 매도 위험을 우선 반영")
-    elif final != "매도" and core_negative_count >= 2 and weighted_signal <= -0.15:
-        final = "매도"
-        adjustment_reasons.append("핵심 3축 중 2개 이상이 음수이고 종합 신호도 약해 매도 위험을 반영")
+    core_positive_count = sum(1 for v in core_signals.values() if v > 0.0)
+    core_negative_count = sum(1 for v in core_signals.values() if v < 0.0)
 
     return {
-        "method": "auditor_stage3_balanced_deeptech_investor_weighted_signal_v3",
-        "weight_policy": "finance 0.25, valuation 0.20, tech 0.20, market 0.15, issue 0.10, macro 0.10",
+        "method": "auditor_stage3_dma_current_label_posterior_no_signal_cutoff_v10",
+        "weight_policy_base": "removed: no fixed finance/tech/valuation/macro/market/issue base weights",
         "weight_rationale": {
-            "finance": "현금창출력·부채·유동성·자금조달 질은 딥테크 기업의 생존성과 scale-up 가능성을 결정하는 핵심축",
-            "valuation": "DCF·동종기업 비교·안전마진은 가격 규율을 제공하되, 단독 anchor로 고정하지 않음",
-            "tech": "특허/IP·기술차별성·사업화 연결은 딥테크의 성장 옵션을 설명하는 핵심축",
-            "market": "주가 모멘텀·유동성·변동성은 투자자 체감 리스크와 가격 확인 신호",
-            "issue": "뉴스·공시·섹터 촉매는 단기 기대와 리스크를 조정하는 보조축",
-            "macro": "금리·환율·신용환경은 성장주 할인율과 위험선호를 조정하는 보조축",
+            "policy": "각 전문 에이전트를 후보 모델로 보고 DMA posterior probability로 가중치를 계산",
+            "prior": "현재 packet이 있는 에이전트에 균등 prior 부여",
+            "likelihood": "로컬 history CSV가 있으면 과거 signal과 realized target의 predictive likelihood로 갱신",
+            "fallback": "실현 성과 history가 없으면 임의 가중치·임의 범위를 만들지 않고 균등 prior 유지",
         },
-        "weights": weights,
+        "dma_model": dma_result,
+        "weights_adjusted": {a: round(float(w), 6) for a, w in weights.items()},
+        "weight_ranges_95": dma_result.get("weight_ranges_95", {}),
         "agent_decisions": agent_decisions,
         "weighted_signal": round(_clamp(weighted_signal), 4),
         "base_recommendation": base,
         "final_recommendation": final,
         "adjustment_reasons": adjustment_reasons,
-        "thresholds": {
-            "buy": ">= +0.25 and at least two positive core pillars among finance/valuation/tech",
-            "hold": "between sell and buy, or positive score with insufficient core confirmation",
-            "sell": "<= -0.25, or finance+valuation/core-pillar deterioration rule",
+        "decision_rule": {
+            "type": "dma_current_label_posterior",
+            "formula": "P_current(y=c|F_t)=sum_i pi_i,t * I(label_i,t=c)",
+            "note": "No arbitrary weighted_signal buy/hold/sell cutoff is applied; realized history is calibration diagnostic only",
         },
+        "label_posterior_model": label_posterior_model,
         "core_pillar_summary": {
             "finance_signal": round(finance_signal, 4),
             "valuation_signal": round(valuation_signal, 4),
             "tech_signal": round(tech_signal, 4),
+            "market_signal": round(market_signal, 4),
+            "macro_signal": round(macro_signal, 4),
+            "issue_signal": round(issue_signal, 4),
             "core_positive_count": core_positive_count,
             "core_negative_count": core_negative_count,
         },

@@ -155,7 +155,7 @@ def fetch_semiconductor_worldmonitor_news(today: datetime, max_per_category: int
                     })
             except Exception as exc:
                 print(f"  ⚠️ WM_RSS [{category}/{source_name}] 스킵: {exc}")
-            time.sleep(float(os.getenv("MACRO_WM_RSS_SLEEP_SEC", "0.4")))
+            time.sleep(float(os.getenv("MACRO_WM_RSS_SLEEP_SEC", "0.05")))
 
     df = pd.DataFrame(rows)
     if df.empty:
@@ -198,7 +198,7 @@ def fetch_federal_register_semiconductor_rules(today: datetime, max_rows: int = 
             "fields[]": ["title", "html_url", "publication_date", "type"],
         }
         try:
-            resp = requests.get(endpoint, params=params, headers=HEADERS, timeout=20)
+            resp = requests.get(endpoint, params=params, headers=HEADERS, timeout=float(os.getenv("MACRO_HTTP_TIMEOUT_SEC", "5")))
             resp.raise_for_status()
             for item in resp.json().get("results", []):
                 title = _clean(item.get("title", ""), 260)
@@ -214,7 +214,7 @@ def fetch_federal_register_semiconductor_rules(today: datetime, max_rows: int = 
                 })
         except Exception as exc:  # noqa: BLE001
             print(f"  ⚠️ FederalRegister [{source}] 스킵: {exc}")
-        time.sleep(float(os.getenv("MACRO_FR_SLEEP_SEC", "0.25")))
+        time.sleep(float(os.getenv("MACRO_FR_SLEEP_SEC", "0.05")))
     df = pd.DataFrame(rows)
     if df.empty:
         return df
@@ -266,7 +266,7 @@ def fetch_regulatory_worldmonitor_fallback(today: datetime, max_rows: int = 40) 
                 })
         except Exception as exc:
             print(f"  ⚠️ WM_REG [{meta['source']}] 스킵: {exc}")
-        time.sleep(float(os.getenv("MACRO_WM_REG_SLEEP_SEC", "0.4")))
+        time.sleep(float(os.getenv("MACRO_WM_REG_SLEEP_SEC", "0.05")))
 
     df = pd.DataFrame(rows)
     if df.empty:
@@ -299,7 +299,7 @@ def fetch_portwatch_disruptions(today: datetime) -> pd.DataFrame:
         "f": "json",
     }
     try:
-        r = requests.get(base, params=params, headers=HEADERS, timeout=30)
+        r = requests.get(base, params=params, headers=HEADERS, timeout=float(os.getenv("MACRO_HTTP_TIMEOUT_SEC", "5")))
         r.raise_for_status()
         body = r.json()
         if body.get("error"):

@@ -9,7 +9,7 @@
 - **의견:** 매수
 - **Tech-to-Value:** base 79.00/100 / 가치 전환 확인형(VALUE_CONVERSION_CONFIRMED)
 - **Peer-adjusted:** 80.85/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
-- **IP Evidence Composite:** 40.14/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)
+- **IP Evidence Composite:** 42.22/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
 - **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
 - **루브릭 원천:** `src/tech_agent/prompts.py`
@@ -36,14 +36,14 @@
 | IP Claim Defense | 29.10/100 | 청구항 수·독립항 수·수집 커버리지 기반 특허 방어력 |
 | IP Citation Impact | 확인 제한 | 피인용·외부인용 기반 기술 영향력/시장 참조 가치 |
 | IP Global Extension | 55.00/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
-| IP Evidence Composite | 40.14/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
+| IP Evidence Composite | 42.22/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
 | IP Evidence Bridge Signal | IP_EVIDENCE_WEAK / -1.00점 | Tech-to-Value Bridge 보수적 보정 신호 |
 | Peer-adjusted Bridge | 80.85/100 | Reference Universe, KMeans, Cosine Similarity, UMAP, Peer Percentile 기반 보정 |
 
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 7,193건 |
+| 정규화 특허 텍스트 레코드 | 7,188건 |
 | 회사 출원인/권리자 매칭 | 5,208건 |
 | 등록 특허 | 1,723건 |
 | 존속 가능 특허 | 2,190건 |
@@ -68,7 +68,7 @@
 |---|---:|---:|---:|---|
 | 등록·존속 안정성 | 0.25 | 56.66/100 | 14.16점 | OK |
 | 청구항 방어 범위 | 0.3 | 29.10/100 | 8.73점 | OK |
-| 인용 기반 기술 영향력 | 0.25 | 25.00/100 | 6.25점 | OK |
+| 인용 기반 기술 영향력 | 0.25 | 33.30/100 | 8.32점 | OK |
 | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 55.00/100 | 11.00점 | OK |
 
 ## 6. 사업화 연결 체크

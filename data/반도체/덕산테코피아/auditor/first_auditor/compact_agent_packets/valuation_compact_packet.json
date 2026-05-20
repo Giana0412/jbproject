@@ -2,32 +2,31 @@
   "agent": "valuation",
   "company_name": "덕산테코피아",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -39,057원이고 현재가 24,300원 대비 괴리율은 -2.61%입니다. peer 대비 P/S는 4.44배로 비교기업 중앙값 4.18배 대비 6.20% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 25.10/100, label=EXPENSIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -39,706원이고 현재가 21,400원 대비 괴리율은 -2.86%입니다. peer 대비 P/S는 3.91배로 비교기업 중앙값 3.91배 대비 확인 제한 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 25.10/100, label=EXPENSIVE입니다.",
   "key_thesis": [
-    "DCF: 내재주가 -39,057원, 현재가 24,300원, 괴리율 -2.61%.",
-    "Peer P/S: 대상 4.44배 vs 비교기업 중앙값 4.18배, gap 6.20%.",
+    "DCF: 내재주가 -39,706원, 현재가 21,400원, 괴리율 -2.86%.",
+    "Peer P/S: 대상 3.91배 vs 비교기업 중앙값 3.91배, gap 확인 제한.",
     "Reference Universe: 208개 반도체 universe, 소재 peer group 26개, valuation proxy 25.10/100(EXPENSIVE).",
-    "Valuation scorecard: 24.55/100, label=VALUATION_RISK, validation=PASS_WITH_WARNINGS.",
-    "할인율/가치: WACC 9.03%, DCF 기업가치 -2,995.7억원, 지분가치 -7,997.6억원."
+    "Valuation scorecard: 28.03/100, label=VALUATION_RISK, validation=PASS_WITH_WARNINGS.",
+    "할인율/가치: WACC 8.71%, DCF 기업가치 -3,128.4억원, 지분가치 -8,130.4억원."
   ],
   "key_risks": [
     "DCF 괴리율이 ±10% 이내라 안전마진이 크지 않아 매수/매도보다 보유 판단에 가깝습니다.",
     "Reference universe의 credit proxy가 HIGH_RISK로 나타나 가치 매력과 재무/신용 리스크를 함께 봐야 합니다.",
     "가격 리스크: MDD -76.66%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 67.89% 수준입니다."
+    "변동성: 연환산 변동성 68.03% 수준입니다."
   ],
   "metrics": {
     "original_agent_view_reference": "보유",
-    "implied_price_krw": -39057.43461324251,
-    "current_price_krw": 24300.0,
-    "upside_downside_pct": -2.607301835935906,
-    "wacc": 0.09032057813219502,
-    "enterprise_value": -299565313976.56775,
-    "equity_value": -799762840682.5677,
-    "target_psr": 4.439557751901339,
-    "peer_median_psr": 4.180321668675308,
-    "psr_gap": 0.06201342953308653,
-    "valuation_scorecard_score": 24.55,
+    "implied_price_krw": -39705.60832695032,
+    "current_price_krw": 21400.0,
+    "upside_downside_pct": -2.8554022582687066,
+    "wacc": 0.0871233975246356,
+    "enterprise_value": -312837697471.8977,
+    "equity_value": -813035224177.8977,
+    "target_psr": 3.9097339872711383,
+    "peer_median_psr": 3.9097339872711383,
+    "valuation_scorecard_score": 28.03,
     "valuation_scorecard_label": "VALUATION_RISK",
     "reference_universe_rows": 208,
     "target_peer_group": "소재",
@@ -56,31 +55,104 @@
     "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
     "Reference universe의 valuation proxy와 credit proxy 괴리"
   ],
-  "output_files": {},
-  "validation": {},
+  "output_files": {
+    "workbook_xlsx": "data/반도체/덕산테코피아/valuation/duksan_valuation_workbook.xlsx",
+    "metrics_json": "data/반도체/덕산테코피아/valuation/duksan_valuation_metrics.json",
+    "dashboard_payload_json": "data/반도체/덕산테코피아/valuation/duksan_dashboard_payload.json",
+    "validation_json": "data/반도체/덕산테코피아/valuation/duksan_valuation_validation.json",
+    "report_md": "data/반도체/덕산테코피아/valuation/duksan_valuation_report.md",
+    "source_map_json": "data/반도체/덕산테코피아/valuation/duksan_source_map.json"
+  },
+  "validation": {
+    "status": "PASS_WITH_WARNINGS",
+    "issues": [
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_FCF_MARGIN",
+        "message": "최근 연도 FCF margin이 음수입니다. DCF 결과 해석 시 보수적으로 봐야 합니다."
+      },
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_ENTERPRISE_VALUE",
+        "message": "DCF EV가 음수입니다. FCF margin/성장률/WACC 가정을 확인하세요."
+      },
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_EQUITY_VALUE",
+        "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
+      }
+    ],
+    "audit_trail": [
+      {
+        "step": "normalized_financials",
+        "status": "OK",
+        "rows": 5
+      },
+      {
+        "step": "price_history",
+        "status": "OK",
+        "rows": 1220
+      },
+      {
+        "step": "share_count",
+        "status": "OK",
+        "shares_outstanding": 20476584.0
+      },
+      {
+        "step": "reference_universe",
+        "status": "OK",
+        "rows": 208
+      },
+      {
+        "step": "market_cap",
+        "status": "OK",
+        "market_cap": 438198897600.0
+      },
+      {
+        "step": "liquidity_proxy",
+        "status": "OK",
+        "avg_trading_value_20d": 11567174230.0
+      },
+      {
+        "step": "workbook_created",
+        "status": "OK",
+        "path": "C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\valuation\\duksan_valuation_workbook.xlsx"
+      }
+    ],
+    "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+  },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9414,
+  "auditor_actual_match": 0.9267,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.945,
+    "stage1_basic_consistency": 0.78,
     "stage2_framework": 1.0,
-    "stage3_decision_readiness": 0.8
+    "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for fcf: ratio≈92388534.7 (metrics.financial_fcf=-8055356342.0; metrics.p_fcf_asof=-87.19)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈15435146993514.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈3954105066551.5 (metrics.dcf.assumed_fcf_margin=-0.2; metrics.dcf.pv_fcf=-91014913929.0839; metrics.peer_comps.target_row.fcf=-21599848348.0; metrics.peer_comps.target_row.fcf_margin=-0.19271993076341767; metrics.peer_comps.target_row.p_fcf=-20.287128434425988)",
+    "same-metric scale inconsistency suspected for roe: ratio≈12.1 (metrics.peer_comps.target_row.roe=-0.9913109279609765; metrics.peer_comps.median_roe=0.0821384093070814)"
   ],
   "auditor_recommendation": "보유",
-  "auditor_signal": 0.0,
+  "auditor_signal": -0.4355,
   "auditor_decision_basis": [
-    "P/S 7.47배",
+    "DCF 괴리율 -2.86%",
+    "Valuation scorecard 28.03/100",
+    "P/S 3.91배",
+    "peer median P/S 3.91배",
+    "peer P/S gap 0.00%",
+    "reference universe score 25.10/100",
+    "WACC 8.71%",
+    "validation_status=PASS_WITH_WARNINGS",
     "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": 0.0,
-    "scorecard": 0.0,
-    "peer_psr": 0.0,
-    "reference_universe": 0.0,
+    "dcf_upside": -0.11421609033074831,
+    "scorecard": -0.9134285714285714,
+    "peer_psr": -0.16666666666666663,
+    "reference_universe": -0.8542124542124542,
     "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
-    "credit_risk_overlay": 0.0
+    "credit_risk_overlay": -1.0
   }
 }

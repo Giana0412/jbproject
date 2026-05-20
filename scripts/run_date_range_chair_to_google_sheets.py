@@ -42,7 +42,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         description=(
             "지정 기간의 각 일자별로 Chair를 실행하고 auditor/chair 결과 JSON은 Google Sheets에 저장합니다. "
-            "로컬에는 이후 export 스크립트로 CSV만 생성하는 흐름입니다."
+            "Google Sheets에 저장하면서 auditor/chair 로컬 JSON/MD도 함께 남기는 흐름입니다."
         )
     )
     ap.add_argument("--field", default="반도체")

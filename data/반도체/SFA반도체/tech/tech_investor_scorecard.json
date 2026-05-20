@@ -1,13 +1,13 @@
 {
   "version": "tech-investor-scorecard-v2",
-  "generated_at": "2026-05-18T19:32:50",
+  "generated_at": "2026-05-20T06:20:18",
   "company_slug": "sfa_semicon",
   "company_name": "SFA반도체",
-  "final_tech_investor_score": 59.1,
+  "final_tech_investor_score": 47.19,
   "final_tech_investor_grade": {
-    "code": "COMMERCIALIZATION_WATCH",
-    "label": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
-    "threshold": 52.0
+    "code": "EVIDENCE_WEAK_OR_EARLY",
+    "label": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요",
+    "threshold": 0.0
   },
   "score_policy": {
     "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
@@ -91,27 +91,27 @@
   "score_components": {
     "tech_to_value_bridge": {
       "label": "Tech-to-Value Bridge",
-      "score": 71.43,
+      "score": 68.57,
       "weight": 0.4,
       "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성",
       "meta": {
-        "raw_value": 25.0,
+        "raw_value": 24.0,
         "base_bridge_score": 25.0,
-        "peer_adjusted_bridge_score": 25.0,
-        "final_bridge_score_after_ip_evidence": 25.0,
+        "peer_adjusted_bridge_score": 24.0,
+        "final_bridge_score_after_ip_evidence": 24.0,
         "grade": "TECH_EVIDENCE_WEAK",
-        "signal": "IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW"
+        "signal": "IP_EVIDENCE_WEAK"
       }
     },
     "ip_evidence_composite": {
       "label": "IP Evidence Composite",
-      "score": 57.14,
+      "score": 14.29,
       "weight": 0.2,
       "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질",
       "meta": {
-        "score": 57.14,
-        "bridge_signal": "IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW",
-        "bridge_adjustment_points": 0.0,
+        "score": 14.29,
+        "bridge_signal": "IP_EVIDENCE_WEAK",
+        "bridge_adjustment_points": -1.0,
         "data_coverage": null,
         "component_scores": {
           "legal_stability": {
@@ -129,35 +129,38 @@
           "claim_defense": {
             "component": "claim_defense",
             "label_ko": "청구항 방어 범위",
-            "status": "MISSING_FILE",
-            "source_file": "",
+            "status": "OK",
+            "feature_status": "NO_CLAIMS_COLLECTED",
+            "source_file": "data\\반도체\\SFA반도체\\tech\\tech_ip_claim_features.json",
             "weight": 0.3,
-            "score_estimated": null,
+            "score_estimated": 0.0,
             "weighted_contribution_points": 0.0,
-            "bridge_signal": "",
-            "bridge_adjustment_points": null
+            "bridge_signal": "IP_CLAIM_DATA_NOT_AVAILABLE",
+            "bridge_adjustment_points": 0.0
           },
           "citation_influence": {
             "component": "citation_influence",
             "label_ko": "인용 기반 기술 영향력",
-            "status": "MISSING_FILE",
-            "source_file": "",
+            "status": "OK",
+            "feature_status": "NO_CITATIONS_COLLECTED",
+            "source_file": "data\\반도체\\SFA반도체\\tech\\tech_ip_citation_features.json",
             "weight": 0.25,
-            "score_estimated": null,
+            "score_estimated": 0.0,
             "weighted_contribution_points": 0.0,
-            "bridge_signal": "",
-            "bridge_adjustment_points": null
+            "bridge_signal": "IP_CITATION_DATA_NOT_AVAILABLE",
+            "bridge_adjustment_points": 0.0
           },
           "global_extension": {
             "component": "global_extension",
             "label_ko": "해외 패밀리 기반 글로벌 확장성",
-            "status": "MISSING_FILE",
-            "source_file": "",
+            "status": "OK",
+            "feature_status": "NO_FAMILY_COLLECTED",
+            "source_file": "data\\반도체\\SFA반도체\\tech\\tech_ip_family_features.json",
             "weight": 0.2,
-            "score_estimated": null,
+            "score_estimated": 0.0,
             "weighted_contribution_points": 0.0,
-            "bridge_signal": "",
-            "bridge_adjustment_points": null
+            "bridge_signal": "IP_GLOBAL_EXTENSION_DATA_NOT_AVAILABLE",
+            "bridge_adjustment_points": -1.0
           }
         }
       }
@@ -195,26 +198,22 @@
     },
     "commercialization_and_funding_signal": {
       "label": "사업화·성장자금 지속성",
-      "score": 59.0,
+      "score": 37.0,
       "weight": 0.1,
       "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도",
       "meta": {
-        "score": 59.0,
-        "detected_signal_groups": [
-          "commercial"
-        ],
+        "score": 37.0,
+        "detected_signal_groups": [],
         "detected_flags": {
           "rd": false,
-          "commercial": true,
+          "commercial": false,
           "government": false,
           "transfer": false,
           "funding": false
         },
         "recent_5y_patents": null,
         "warnings": [
-          "claim_feature_missing_or_limited",
-          "citation_feature_missing_or_limited",
-          "family_feature_missing_or_limited",
+          "customer_mass_production_revenue_signal_limited",
           "rd_or_recent_patent_continuity_limited",
           "capital_raising_signal_not_explicitly_detected"
         ],
@@ -226,17 +225,17 @@
     {
       "component": "tech_to_value_bridge",
       "label": "Tech-to-Value Bridge",
-      "score": 71.43,
+      "score": 68.57,
       "weight": 0.4,
-      "weighted_score": 28.572,
+      "weighted_score": 27.428,
       "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성"
     },
     {
       "component": "ip_evidence_composite",
       "label": "IP Evidence Composite",
-      "score": 57.14,
+      "score": 14.29,
       "weight": 0.2,
-      "weighted_score": 11.428,
+      "weighted_score": 2.858,
       "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질"
     },
     {
@@ -258,23 +257,23 @@
     {
       "component": "commercialization_and_funding_signal",
       "label": "사업화·성장자금 지속성",
-      "score": 59.0,
+      "score": 37.0,
       "weight": 0.1,
-      "weighted_score": 5.9,
+      "weighted_score": 3.7,
       "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도"
     }
   ],
   "key_takeaways": [
-    "SFA반도체의 개인투자자용 Tech 최종 점수는 59.10/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.",
-    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(71.43)와 IP Evidence(57.14) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
-    "투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
+    "SFA반도체의 개인투자자용 Tech 최종 점수는 47.19/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
+    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(68.57)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+    "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
   ],
   "investor_evidence": [
     {
       "source": "tech_to_value",
       "title": "최종 Tech-to-Value Bridge",
-      "detail": "SFA반도체의 최종 기술-사업화 연결 점수는 25.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다.",
-      "value": 25.0,
+      "detail": "SFA반도체의 최종 기술-사업화 연결 점수는 24.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다.",
+      "value": 24.0,
       "unit": "점",
       "path": null,
       "strength": "상",
@@ -283,8 +282,8 @@
     {
       "source": "kipris_ip_evidence",
       "title": "IP Evidence Composite",
-      "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 57.14입니다.",
-      "value": 57.14,
+      "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 14.29입니다.",
+      "value": 14.29,
       "unit": "점",
       "path": null,
       "strength": "상",
@@ -301,34 +300,64 @@
       "evidence_id": "tech.inv.ev.003"
     },
     {
-      "source": "tech_summary",
-      "title": "Tech Agent 핵심 해석",
-      "detail": "SFA반도체의 개인투자자용 Tech 최종 점수는 57.70/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.",
-      "value": null,
-      "unit": null,
+      "source": "kipris_claim",
+      "title": "청구항 방어력",
+      "detail": "청구항 수 0, 독립항 추정 0, claim defense score 0.0입니다.",
+      "value": 0.0,
+      "unit": "점",
       "path": null,
       "strength": "중",
       "evidence_id": "tech.inv.ev.004"
     },
     {
-      "source": "tech_summary",
-      "title": "Tech Agent 핵심 해석",
-      "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(71.43)와 IP Evidence(57.14) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+      "source": "kipris_citation",
+      "title": "인용 영향력",
+      "detail": "전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_DATA_NOT_AVAILABLE입니다.",
       "value": null,
-      "unit": null,
+      "unit": "점",
       "path": null,
       "strength": "중",
       "evidence_id": "tech.inv.ev.005"
     },
     {
+      "source": "kipris_family",
+      "title": "글로벌 패밀리 확장성",
+      "detail": "해외 패밀리 비중 0.0, 감지 지역 [], global extension score 0.0입니다.",
+      "value": 0.0,
+      "unit": "점",
+      "path": null,
+      "strength": "중",
+      "evidence_id": "tech.inv.ev.006"
+    },
+    {
       "source": "tech_summary",
       "title": "Tech Agent 핵심 해석",
-      "detail": "투자자가 확인할 핵심 근거는 3개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.",
+      "detail": "SFA반도체의 개인투자자용 Tech 최종 점수는 47.19/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
       "value": null,
       "unit": null,
       "path": null,
       "strength": "중",
-      "evidence_id": "tech.inv.ev.006"
+      "evidence_id": "tech.inv.ev.007"
+    },
+    {
+      "source": "tech_summary",
+      "title": "Tech Agent 핵심 해석",
+      "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(68.57)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+      "value": null,
+      "unit": null,
+      "path": null,
+      "strength": "중",
+      "evidence_id": "tech.inv.ev.008"
+    },
+    {
+      "source": "tech_summary",
+      "title": "Tech Agent 핵심 해석",
+      "detail": "투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.",
+      "value": null,
+      "unit": null,
+      "path": null,
+      "strength": "중",
+      "evidence_id": "tech.inv.ev.009"
     }
   ],
   "limitations": [
@@ -347,8 +376,8 @@
     "ip_composite_json": "data/반도체/SFA반도체/tech/tech_ip_evidence_composite.json",
     "patent_json": "data/반도체/SFA반도체/tech/sfa_semicon_tech_patent_evidence.json",
     "legal_feature_json": "data/반도체/SFA반도체/tech/tech_ip_legal_features.json",
-    "claim_feature_json": null,
-    "citation_feature_json": null,
-    "family_feature_json": null
+    "claim_feature_json": "data/반도체/SFA반도체/tech/tech_ip_claim_features.json",
+    "citation_feature_json": "data/반도체/SFA반도체/tech/tech_ip_citation_features.json",
+    "family_feature_json": "data/반도체/SFA반도체/tech/tech_ip_family_features.json"
   }
 }

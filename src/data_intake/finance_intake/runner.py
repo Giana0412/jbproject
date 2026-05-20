@@ -16,7 +16,7 @@ import os
 import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
-from dateutil.relativedelta import relativedelta
+
 import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
@@ -24,9 +24,8 @@ from .schemas import STOCK_CODES
 from .schemas import (
     FinancialConfig, StockConfig, WarningConfig,
     WARNING_COLS, STOCK_DISPLAY_COLS,
-    BASE_DIR, WARNING_DIR,
-    VKOSPI_CSV,
-    CORP_CODES_PATH, RND_PATH,
+    BASE_DIR, DATA_DIR, WARNING_DIR, STOCK_DIR, FINANCIAL_DIR,
+    CORP_CODES_PATH, RND_PATH, VKOSPI_CSV,
 )
 from .collector import (
     fetch_kind_warning_excel,
@@ -41,7 +40,8 @@ from .collector import (
 from .normalizer import (
     normalize_warning, merge_warning,
     normalize_financials, normalize_capex_ocf, normalize_interest,
-    normalize_rnd_from_xml,compute_financial_metrics,
+    normalize_amortization, normalize_rnd_from_xml,
+    compute_financial_metrics,
     normalize_stock_price, normalize_market_return, normalize_volatility,
     normalize_car, normalize_eps_psr, normalize_supply, rename_stock_columns,
 )
@@ -53,9 +53,6 @@ load_dotenv()
 # =========================
 # 공통 유틸
 # =========================
-def _company_finance_dir(sector: str, company: str) -> Path:
-    return BASE_DIR / "data" / sector / company / "finance"
-
 
 def _load_corp_code(stock_code: str) -> tuple[str, str]:
     """stock_code → (corp_code, corp_name)"""
@@ -196,6 +193,9 @@ def run_financial(cfg: FinancialConfig, sector: str = "") -> None:
         # 2. Normalize
         fin    = normalize_financials(fin_raw, year)
         capex, ocf = normalize_capex_ocf(all_raw)
+        interest   = normalize_interest(all_raw, all_raw_ofs)
+        amort      = normalize_amortization(report_zip, year)
+
         rnd = _load_rnd_csv(cfg.stock_code, year)
         if rnd is None:
             rnd = normalize_rnd_from_xml(report_zip, year)
@@ -204,9 +204,8 @@ def run_financial(cfg: FinancialConfig, sector: str = "") -> None:
         fin["capex"]    = capex
         fin["ocf"]      = ocf
         fin["fcf"]      = (ocf or 0) - (capex or 0)
-
-        interest = normalize_interest(all_raw, all_raw_ofs)
         fin["interest"] = interest
+        fin.update(amort)
 
         rows.append(fin)
 
@@ -218,15 +217,8 @@ def run_financial(cfg: FinancialConfig, sector: str = "") -> None:
     report_issues("financial", issues)
 
     # 4. Save
-    output_path = (
-    _company_finance_dir(sector, company_name)
-    / f"{company_name}_재무.csv"
-)
+    output_path = BASE_DIR / "data" / sector / company_name / "finance" / f"{company_name}_재무.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    df_save["company_name"] = company_name
-    df_save["stock_code"] = cfg.stock_code
-    df_save["market"] = "KOSPI" if ticker.endswith(".KS") else "KOSDAQ"
-    df = df.drop(columns=["fs_div_used"], errors="ignore")
     df.to_csv(output_path, index=False, encoding="utf-8-sig")
     print(f"[financial] 저장 완료: {output_path}")
     print(df)
@@ -243,40 +235,22 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
     # corp_code / 회사명
     try:
-        corp_code, company_name  = _load_corp_code(cfg.stock_code)
+        corp_code, corp_name = _load_corp_code(cfg.stock_code)
     except ValueError:
         corp_code = None
-        company_name = cfg.stock_code
+        corp_name = cfg.stock_code
         print(f"[stock] corp_codes.csv 미발견 → EPS/PSR 스킵")
 
-    output_path = (
-    _company_finance_dir(sector, company_name)
-    / f"{company_name}_주식.csv"
-)
+    output_path = BASE_DIR / "data" / sector / corp_name / "finance" / f"{corp_name}_주식.csv"
 
     # 기존 파일 기반 start 날짜 결정
-    old_df = None
-    start = (datetime.now() - relativedelta(years=cfg.lookback_years)).strftime("%Y-%m-%d")
-
     if output_path.exists():
-        old_df = pd.read_csv(output_path)
-
-        if "날짜" in old_df.columns:
-            old_df["날짜"] = pd.to_datetime(old_df["날짜"])
-            old_df.set_index("날짜", inplace=True)
-        elif "Date" in old_df.columns:
-            old_df["Date"] = pd.to_datetime(old_df["Date"])
-            old_df.set_index("Date", inplace=True)
-        elif "date" in old_df.columns:
-            old_df["date"] = pd.to_datetime(old_df["date"])
-            old_df.set_index("date", inplace=True)
-        else:
-            raise ValueError(f"날짜 컬럼 없음: {old_df.columns.tolist()}")
-
-        last_date = old_df.index.max()
-        start = (last_date - timedelta(days=7)).strftime("%Y-%m-%d")
-        print(f"[stock] 기존 파일 기준 업데이트 시작: {start}")
+        old_df = pd.read_csv(output_path, index_col="날짜", parse_dates=True)
+        start = (old_df.index.max() - timedelta(days=90)).strftime("%Y-%m-%d")
     else:
+        old_df = None
+        from dateutil.relativedelta import relativedelta
+        start = (datetime.now() - relativedelta(years=cfg.lookback_years)).strftime("%Y-%m-%d")
         print("[stock] 초기 수집 시작")
 
     ticker       = resolve_ticker(cfg.stock_code)
@@ -284,13 +258,13 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
     market_ticker = get_market_ticker(ticker)
     price_col    = "Close"
 
-    print(f"[stock] {company_name} | ticker={ticker} | market={market_ticker} | start={start}")
+    print(f"[stock] {corp_name} | ticker={ticker} | market={market_ticker} | start={start}")
 
     # 1. Collect
     df      = fetch_stock_price(ticker, start)
     mkt     = fetch_market_index(market_ticker, start)
     vix_df  = fetch_vix(start)
-    vkospi_df = fetch_vkospi(start)
+    vkospi_df = fetch_vkospi(start, csv_path=str(VKOSPI_CSV))
 
     shares = np.nan
     df_dart = pd.DataFrame()
@@ -330,19 +304,14 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
     # 워밍업 기간 제거 (MA 계산 안정화)
     from datetime import datetime as dt
-
-    if old_df is None:
-        start_dt = dt.strptime(start, "%Y-%m-%d")
-        df = df[df.index >= start_dt + timedelta(days=90)]
+    from dateutil.relativedelta import relativedelta
+    start_dt = dt.strptime(start, "%Y-%m-%d")
+    df = df[df.index >= start_dt + timedelta(days=90)]
 
     df_save = df[STOCK_DISPLAY_COLS].copy()
 
-    df_save.index.name = "Date"
-
     if old_df is not None:
-        old_df.index.name = "Date"
         df_save = pd.concat([old_df, df_save])
-
     df_save = df_save[~df_save.index.duplicated(keep="last")].sort_index()
 
     cutoff = dt.now() - relativedelta(years=cfg.lookback_years)
@@ -354,9 +323,9 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
     # 4. Save
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    df_save.to_csv(output_path, index=True, index_label="Date", encoding="utf-8-sig")
+    df_save.to_csv(output_path, index=True, index_label="날짜", encoding="utf-8-sig")
     print(f"[stock] 저장 완료: {output_path}")
-    print(df_save[STOCK_DISPLAY_COLS].tail().to_string())
+    print(df_save[STOCK_DISPLAY_COLS].tail())
 
 
 # =========================
@@ -365,30 +334,42 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
 def run_vkospi_update() -> None:
     """
-    DATA_DIR/vkospi.csv를 읽어서
-    stock_data 내 모든 종목 CSV의 VKOSPI 컬럼을 업데이트합니다.
-    vkospi.py 단독 실행으로 CSV를 먼저 만들어두어야 합니다.
+    data/_global_common/vkospi.csv를 읽어서
+    data 아래 회사별 *_stock.csv의 VKOSPI 컬럼을 업데이트합니다.
     """
-    from .schemas import VKOSPI_CSV
-
     if not VKOSPI_CSV.exists():
         print(f"[vkospi] CSV 없음: {VKOSPI_CSV}")
-        print("[vkospi] vkospi.py를 먼저 실행해 주세요.")
+        print("[vkospi] src/data_intake/finance_intake/vkospi.py를 먼저 실행해 주세요.")
         return
 
     vk = pd.read_csv(VKOSPI_CSV)
-    vk["date"] = pd.to_datetime(vk["date"], errors="coerce")
-    vk = vk.dropna(subset=["date"]).set_index("date").sort_index()
-    vk = vk[["vkospi"]].rename(columns={"vkospi": "VKOSPI"})
+    date_col = next((c for c in ["date", "Date", "날짜", "일자"] if c in vk.columns), None)
+    value_col = next((c for c in ["vkospi", "VKOSPI", "Close", "close", "종가"] if c in vk.columns), None)
+    if not date_col or not value_col:
+        print(f"[vkospi] CSV 컬럼 인식 실패: {VKOSPI_CSV} / columns={list(vk.columns)}")
+        return
+    vk[date_col] = pd.to_datetime(vk[date_col], errors="coerce")
+    vk[value_col] = pd.to_numeric(vk[value_col].astype(str).str.replace(",", "", regex=False), errors="coerce")
+    vk = vk.dropna(subset=[date_col, value_col]).set_index(date_col).sort_index()
+    vk = vk[[value_col]].rename(columns={value_col: "VKOSPI"})
 
-    stock_files = list((BASE_DIR / "data").glob("*/*/finance/*_주식.csv"))
+    stock_files = [
+        p for p in STOCK_DIR.rglob("*_stock.csv")
+        if "_global_common" not in p.parts and "_sector_common" not in p.parts
+    ]
     if not stock_files:
-        print(f"[vkospi] stock_data에 CSV 없음: {BASE_DIR / 'data'}")
+        print(f"[vkospi] data 아래 *_stock.csv 없음: {STOCK_DIR}")
         return
 
     for stock_file in stock_files:
         try:
-            df = pd.read_csv(stock_file, index_col="Date", parse_dates=True)
+            df = pd.read_csv(stock_file)
+            stock_date_col = next((c for c in ["날짜", "date", "Date", "일자"] if c in df.columns), None)
+            if not stock_date_col:
+                print(f"[vkospi] {stock_file.name} 날짜 컬럼 없음 → 건너뜀")
+                continue
+            df[stock_date_col] = pd.to_datetime(df[stock_date_col], errors="coerce")
+            df = df.dropna(subset=[stock_date_col]).set_index(stock_date_col).sort_index()
 
             # VKOSPI 컬럼이 없거나 전부 NaN인 날짜만 업데이트
             if "VKOSPI" not in df.columns:
@@ -397,7 +378,7 @@ def run_vkospi_update() -> None:
             overlap = df.index.intersection(vk.index)
             df.loc[overlap, "VKOSPI"] = vk.loc[overlap, "VKOSPI"].values
 
-            df.to_csv(stock_file, index=True, index_label="Date", encoding="utf-8-sig")
+            df.to_csv(stock_file, index=True, index_label=stock_date_col, encoding="utf-8-sig")
             filled = df["VKOSPI"].notna().sum()
             print(f"[vkospi] {stock_file.name} 업데이트 완료 ({filled}행 채움)")
 
@@ -617,4 +598,3 @@ def run_finance_intake(
 
 def run_intake(company_dir: str | None = None, company: str | None = None, **kwargs: object):
     return run_finance_intake(company_dir=company_dir, company=company, **kwargs)
-

@@ -9,6 +9,12 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from auditor_agent.dynamic_model_averaging import compute_dma_label_posterior, compute_dma_weights
+except Exception:  # Chair must still render if auditor package is unavailable.
+    compute_dma_weights = None  # type: ignore
+    compute_dma_label_posterior = None  # type: ignore
+
+try:
     from dotenv import load_dotenv
 
     load_dotenv()
@@ -42,16 +48,7 @@ AGENT_KO = {
     "issue": "이슈 분석",
     "macro": "거시경제",
 }
-AGENT_WEIGHTS = {
-    # Chair fallback weights only. Auditor quantitative decision remains the primary source.
-    # Balanced deep-tech investor policy: finance sustainability + technology commercialization + valuation discipline.
-    "finance": 0.25,
-    "valuation": 0.20,
-    "tech": 0.20,
-    "market": 0.15,
-    "issue": 0.10,
-    "macro": 0.10,
-}
+AGENT_WEIGHT_POLICY = "no_static_agent_weights; fallback uses DMA uniform prior/posterior"
 
 DEFAULT_MIN_REPORT_CHARS = 1200
 MIN_REPORT_CHARS = int(os.getenv("CHAIR_MIN_REPORT_CHARS", str(DEFAULT_MIN_REPORT_CHARS)))
@@ -121,7 +118,16 @@ def _clip(text: Any, limit: int = 260) -> str:
     raw = re.sub(r"\s+", " ", _to_text(text)).strip()
     if len(raw) <= limit:
         return raw
-    return raw[: limit - 1].rstrip() + "…"
+    cut = raw[:limit].rstrip()
+    boundaries = [cut.rfind(x) for x in (". ", "다. ", "요. ", "음. ", "! ", "? ", "。")]
+    boundary = max(boundaries)
+    if boundary >= min(80, max(10, int(limit * 0.25))):
+        cut = cut[: boundary + 1].rstrip()
+    else:
+        comma = max(cut.rfind("다."), cut.rfind("요."), cut.rfind("음."), cut.rfind(";"))
+        if comma >= min(80, max(10, int(limit * 0.20))):
+            cut = cut[: comma + 1].rstrip()
+    return cut.rstrip(" ,;:/·-…")
 
 
 def _agent_name(packet: dict[str, Any], default: str = "unknown") -> str:
@@ -154,16 +160,21 @@ def _normalize_recommendation(value: Any) -> str:
     return "보유"
 
 
-def _signal_to_recommendation(value: Any) -> str:
+def _dma_signal_to_direction(value: Any) -> str:
+    """Interpret DMA weighted_signal only as a continuous direction.
+
+    This is not a buy/hold/sell cutoff.  Final recommendation should come from
+    the Auditor DMA categorical posterior when available.
+    """
     try:
         num = float(value)
     except Exception:
-        return "보유"
-    if num >= 0.25:
-        return "매수"
-    if num <= -0.25:
-        return "매도"
-    return "보유"
+        return "중립"
+    if num > 0:
+        return "긍정 방향"
+    if num < 0:
+        return "부정 방향"
+    return "중립"
 
 
 def _safe_float(value: Any, default: float = 0.0) -> float:
@@ -781,23 +792,56 @@ def _decision_from_quantitative(qd: dict[str, Any], packets: list[dict[str, Any]
         reasons = _list_text(qd.get("adjustment_reasons"), 5)
         return final, weighted, base, reasons
 
-    weighted = 0.0
-    used = 0.0
+    available_packets: dict[str, dict[str, Any]] = {}
+    signal_by_agent: dict[str, float] = {}
     for packet in packets:
         agent = _agent_name(packet)
-        weight = AGENT_WEIGHTS.get(agent)
-        if weight is None:
+        if not agent:
             continue
         signal = packet.get("auditor_signal")
         if signal is None:
             rec = _normalize_recommendation(packet.get("auditor_recommendation"))
             signal = {"매수": 1.0, "보유": 0.0, "매도": -1.0}.get(rec, 0.0)
-        weighted += _safe_float(signal, 0.0) * weight
-        used += weight
-    if used > 0:
-        weighted = weighted / used
-    base = _signal_to_recommendation(weighted)
-    return base, weighted, base, []
+        available_packets[agent] = packet
+        signal_by_agent[agent] = _safe_float(signal, 0.0)
+
+    if not signal_by_agent:
+        return "보유", 0.0, "보유", ["사용 가능한 에이전트 신호가 없어 보유로 처리"]
+
+    if compute_dma_weights is not None:
+        dma_result = compute_dma_weights(available_packets, signals=signal_by_agent)
+        weights = dma_result.get("weights_adjusted") or dma_result.get("weights") or {}
+    else:
+        weights = {}
+
+    if not weights:
+        weights = {agent: 1.0 / len(signal_by_agent) for agent in signal_by_agent}
+
+    total_weight = sum(float(weights.get(a, 0.0) or 0.0) for a in signal_by_agent) or 1.0
+    weights = {a: float(weights.get(a, 0.0) or 0.0) / total_weight for a in signal_by_agent}
+    weighted = sum(signal_by_agent[a] * weights.get(a, 0.0) for a in signal_by_agent)
+
+    agent_decisions = {}
+    for packet in packets:
+        agent = _agent_name(packet)
+        if agent not in signal_by_agent:
+            continue
+        label = _normalize_recommendation(
+            packet.get("auditor_recommendation")
+            or packet.get("recommendation")
+            or packet.get("final_recommendation")
+            or packet.get("opinion")
+        )
+        agent_decisions[agent] = {"signal": signal_by_agent[agent], "recommendation": label}
+
+    final = "보유"
+    if compute_dma_label_posterior is not None and agent_decisions:
+        try:
+            label_model = compute_dma_label_posterior(agent_decisions, weights)
+            final = _normalize_recommendation(label_model.get("final_recommendation"))
+        except Exception:
+            final = "보유"
+    return final, weighted, final, ["Auditor 정량결과가 없어 Chair fallback에서도 signal cutoff 없이 DMA categorical posterior/current labels로 계산"]
 
 
 
@@ -815,38 +859,26 @@ def _signal_direction(value: Any) -> str:
         num = float(value)
     except Exception:
         num = 0.0
-    if num >= 0.25:
-        return "매수 쪽으로 기울어진 신호"
-    if num <= -0.25:
-        return "매도 쪽으로 기울어진 신호"
-    if num > 0:
-        return "약한 우호 신호"
-    if num < 0:
-        return "약한 부담 신호"
-    return "중립 신호"
+    if num > 0.0:
+        return "연속 신호 양(+) 방향"
+    if num < 0.0:
+        return "연속 신호 음(-) 방향"
+    return "연속 신호 중립"
 
 
 
 
 def _signal_word(value: Any) -> str:
-    """Translate numeric signal to Korean investment language without exposing raw scores."""
+    """Interpret DMA weighted_signal as direction only, not as a label cutoff."""
     try:
         num = float(value)
     except Exception:
         num = 0.0
-    if num >= 0.55:
-        return "강한 우호 신호"
-    if num >= 0.25:
-        return "우호 신호"
-    if num > 0.05:
-        return "약한 우호 신호"
-    if num <= -0.55:
-        return "강한 부담 신호"
-    if num <= -0.25:
-        return "부담 신호"
-    if num < -0.05:
-        return "약한 부담 신호"
-    return "중립 신호"
+    if num > 0.0:
+        return "에이전트 가중평균 양(+) 방향"
+    if num < 0.0:
+        return "에이전트 가중평균 음(-) 방향"
+    return "에이전트 가중평균 중립(0)"
 
 
 def _format_number(value: Any, decimals: int = 1) -> str:
@@ -1408,12 +1440,27 @@ def _write_chair_json(
 
 
 def _sheets_history_result_mode() -> bool:
-    """Google Sheets에 Chair/Auditor 결과를 저장하고 로컬 JSON/MD 저장을 생략하는 모드.
+    """Return True when Chair/Auditor outputs should be stored in Google Sheets.
 
-    ALPHAPROVE_HISTORY_BACKEND=sheets 와 ALPHAPROVE_SHEETS_DB_ONLY=1을 같이 사용합니다.
-    입력 snapshot은 Google Sheets에서 읽고, auditor_chair_packet 및 Chair 결과도 Google Sheets에 저장합니다.
+    In historical replay runs this mode is enabled by
+    ALPHAPROVE_HISTORY_BACKEND=sheets and ALPHAPROVE_SHEETS_DB_ONLY=1.
+    The input agent snapshots are read from Google Sheets and Chair/Auditor
+    run results are appended back to Google Sheets.
     """
     return using_google_sheets_history() and _env_bool("ALPHAPROVE_SHEETS_DB_ONLY", True)
+
+
+def _history_local_write_disabled() -> bool:
+    """Do not write history replay outputs under data/<field>/<company>/<agent>.
+
+    User requirement: when running daily/monthly history + DMA, historical
+    snapshots and Chair/Auditor run results must be stored in Google Sheets
+    and exported only to data/<field>/_sector_common/history_sheets_exports.
+    They must not overwrite or refresh the normal per-company agent folders.
+    """
+    if not _sheets_history_result_mode():
+        return False
+    return _env_bool("ALPHAPROVE_HISTORY_LOCAL_WRITE_DISABLED", True)
 
 
 def _history_run_id() -> str:
@@ -1607,18 +1654,39 @@ def data_intake_node(state: ChairState) -> dict[str, Any]:
         print(f"[Chair] {history_source_label()} snapshot 검증 완료 → found={result['found_agents']}")
         return {"data_intake_result": result}
 
+    # IMPORTANT: In full-pipeline mode, data_intake has already run before the
+    # Chair graph is invoked. Older logic used
+    #     explicit False was combined with an env default True
+    # so an explicit False from pipeline_runner was overwritten when
+    # CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS defaulted to True. That caused Chair to
+    # call data_intake a second time. Here an explicit state value always wins.
     env_default = _env_bool("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", True)
-    run_flag = bool(state.get("run_data_intake")) or env_default
+    explicit_run_intake = state.get("run_data_intake", None)
+    if explicit_run_intake is None:
+        run_flag = env_default
+    else:
+        run_flag = bool(explicit_run_intake)
 
     if _env_bool("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", False):
         run_flag = False
 
     if not run_flag:
+        existing_result = state.get("data_intake_result")
+        if isinstance(existing_result, dict) and existing_result:
+            reused_result = dict(existing_result)
+            reused_result.setdefault("status", existing_result.get("status", "OK"))
+            reused_result["chair_data_intake_mode"] = "REUSED_PREVIOUS_PIPELINE_STAGE"
+            reused_result["chair_data_intake_rerun"] = False
+            print("[Chair] Data Intake 선행 실행 생략: pipeline에서 이미 실행한 data_intake_result 재사용")
+            return {"data_intake_result": reused_result}
+
+        print("[Chair] Data Intake 선행 실행 생략: --no-intake 또는 CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS=1")
         return {
             "data_intake_result": {
                 "status": "SKIPPED",
                 "mode": "LIVE_DATA_INTAKE_DISABLED",
-                "reason": "chair live data intake disabled",
+                "reason": "chair live data intake disabled by explicit flag",
+                "chair_data_intake_rerun": False,
             }
         }
 
@@ -1849,13 +1917,19 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
                 "chair_report": report,
             },
         )
-        print(f"[Chair] 보고서 생성 완료 ({len(report)} chars)")
-        print("[Chair] Google Sheets DB-only 모드: 로컬 chair JSON/MD 저장 생략")
-        print("\n" + "=" * 60)
-        print(" 최종 보고서 Google Sheets 저장 완료")
-        print("=" * 60 + "\n")
-        print(report)
-        return {"chair_report": report}
+        if _history_local_write_disabled():
+            print("[Chair] Google Sheets 저장 완료: history 모드이므로 로컬 chair JSON/MD 저장을 건너뜁니다")
+            chair_payload["output_files"] = {
+                "storage": "google_sheets_run_results",
+                "local_write_disabled": True,
+                "run_id": _history_run_id(),
+                "as_of_date": _history_result_as_of_date(),
+            }
+            print(f"[Chair] 보고서 생성 완료 ({len(report)} chars)")
+            print(report)
+            return {"chair_report": report}
+
+        print("[Chair] Google Sheets 저장 완료: 로컬 chair JSON/MD도 계속 저장합니다")
 
     path = _write_report(company_dir, report)
     chair_payload["output_files"] = {"chair_report_md": rel_project_path(path)}

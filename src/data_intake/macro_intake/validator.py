@@ -22,6 +22,10 @@ def validate_columns(df, schema_name):
 
     if missing:
         print(f"⚠️ {schema_name} 일부 컬럼 누락: {missing}")
+        # 추가 진단: 누락된 컬럼의 카테고리 분석
+        market_cols = [c for c in missing if any(x in c for x in ['지수', '수익률', '변동성', '모멘텀', 'risk_off', '스프레드'])]
+        if market_cols:
+            print(f"   → 시장 지수 관련 누락 ({len(market_cols)}): pykrx/Yahoo 수집 실패 가능성")
 
 
 def validate_required_columns(df, schema_name):
@@ -59,10 +63,16 @@ def validate_value_ranges(df, schema_name):
             continue
 
         numeric_col = pd.to_numeric(df[col], errors="coerce")
-        invalid = df[(numeric_col < min_value) | (numeric_col > max_value)]
+        invalid_idx = (numeric_col < min_value) | (numeric_col > max_value)
+        invalid = df[invalid_idx]
 
         if not invalid.empty:
-            print(f"⚠️ {schema_name} {col} 이상값 {len(invalid)}개 발견")
+            invalid_count = len(invalid)
+            pct = (invalid_count / len(df)) * 100 if len(df) > 0 else 0
+            print(f"⚠️ {schema_name} {col} 이상값 {invalid_count}개 발견 ({pct:.1f}%)")
+            if invalid_count <= 5:
+                sample_vals = invalid[col].dropna().head(3).tolist()
+                print(f"   → 샘플값: {sample_vals}")
 
 
 def validate_text_columns(df, schema_name):

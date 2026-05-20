@@ -218,7 +218,24 @@ def _numeric_summary(df: pd.DataFrame, max_cols: int = 20) -> dict[str, Any]:
     if df.empty:
         return {}
     out: dict[str, Any] = {}
-    for col in df.columns:
+    priority_cols = [
+        "시장수익률_20일",
+        "한국시장수익률_20일",
+        "미국시장수익률_20일",
+        "반도체섹터수익률_20일",
+        "시장변동성_20일",
+        "시장변동성_z_252일",
+        "시장모멘텀_20_60",
+        "시장_risk_off_비율",
+        "KOSPI_지수",
+        "KOSDAQ_지수",
+        "KRX_반도체_지수",
+        "SOX_반도체_지수",
+        "S&P500",
+    ]
+    cols = [c for c in priority_cols if c in df.columns]
+    cols.extend(c for c in df.columns if c not in priority_cols)
+    for col in cols:
         if len(out) >= max_cols:
             break
         vals = pd.to_numeric(df[col], errors="coerce").dropna()
@@ -479,11 +496,11 @@ def _recommendation_from_signal_value(signal: Any) -> str:
     num = _to_float(signal)
     if num is None:
         return ""
-    if num >= 0.25:
-        return "매수"
-    if num <= -0.25:
+    if num < 0.0:
         return "매도"
-    return "보유"
+    if num < 1.0:
+        return "보유"
+    return "매수"
 
 
 def _objective_valuation_signal(metrics: dict[str, Any]) -> tuple[float | None, str]:
@@ -533,6 +550,17 @@ def _objective_macro_signal_from_indicators(indicators: dict[str, Any]) -> tuple
                 components.append(max(-2.0, min(2.0, pressure)))
                 return
 
+    def add_direction_pressure(key_contains: str, positive_is_good: bool = True) -> None:
+        for k, v in vals.items():
+            if key_contains in k:
+                if v > 0:
+                    components.append(-1.0 if positive_is_good else 1.0)
+                elif v < 0:
+                    components.append(1.0 if positive_is_good else -1.0)
+                else:
+                    components.append(0.0)
+                return
+
     add_pressure("원달러", 1300.0, 250.0)
     add_pressure("달러인덱스", 100.0, 10.0)
     add_pressure("국고채_3년", 3.0, 1.0)
@@ -541,13 +569,21 @@ def _objective_macro_signal_from_indicators(indicators: dict[str, Any]) -> tuple
     add_pressure("신용스프레드_AA", 0.7, 0.5)
     add_pressure("미국_하이일드_스프레드", 3.5, 2.0)
     add_pressure("유가_WTI", 75.0, 25.0)
+    add_direction_pressure("시장수익률_20일", positive_is_good=True)
+    add_direction_pressure("한국시장수익률_20일", positive_is_good=True)
+    add_direction_pressure("미국시장수익률_20일", positive_is_good=True)
+    add_direction_pressure("반도체섹터수익률_20일", positive_is_good=True)
+    add_direction_pressure("시장모멘텀_20_60", positive_is_good=True)
+    add_direction_pressure("반도체섹터모멘텀_20_60", positive_is_good=True)
+    add_pressure("시장변동성_z_252일", 0.0, 1.0)
+    add_pressure("시장_risk_off_비율", 0.5, 0.5)
 
     if not components:
         return None, "NO_SUPPORTED_MACRO_INDICATOR_KEYS"
     avg_pressure = sum(components) / len(components)
     # Higher pressure is bad, so signal is negative pressure.
     signal = _clip_signal(-avg_pressure / 2.0)
-    return signal, "macro_pressure_formula:negative_avg_standardized_fx_rate_credit_oil_pressure"
+    return signal, "macro_pressure_formula:negative_avg_standardized_fx_rate_credit_oil_market_benchmark_pressure"
 
 
 def _num_is_zero(value: Any) -> bool:
@@ -572,9 +608,10 @@ def _apply_objective_zero_signal_backfill(row: dict[str, Any]) -> dict[str, Any]
             row.update({k: v for k, v in metrics.items() if k.startswith("valuation_")})
             row["valuation_signal"] = sig
             row["valuation_recommendation"] = _recommendation_from_signal_value(sig)
-            weight = _to_float(row.get("valuation_weight")) or 0.2
-            row["valuation_weight"] = weight
-            row["valuation_weighted_signal"] = round(sig * weight, 6)
+            weight = _to_float(row.get("valuation_weight"))
+            if weight is not None:
+                row["valuation_weight"] = weight
+                row["valuation_weighted_signal"] = round(sig * weight, 6)
             row["valuation_signal_source"] = f"objective_daily_valuation_source_backfill:{formula}"
             changed = True
 
@@ -593,9 +630,10 @@ def _apply_objective_zero_signal_backfill(row: dict[str, Any]) -> dict[str, Any]
         if sig is not None and not _num_is_zero(sig):
             row["macro_signal"] = sig
             row["macro_recommendation"] = _recommendation_from_signal_value(sig)
-            weight = _to_float(row.get("macro_weight")) or 0.1
-            row["macro_weight"] = weight
-            row["macro_weighted_signal"] = round(sig * weight, 6)
+            weight = _to_float(row.get("macro_weight"))
+            if weight is not None:
+                row["macro_weight"] = weight
+                row["macro_weighted_signal"] = round(sig * weight, 6)
             row["macro_signal_source"] = f"objective_daily_macro_source_backfill:{formula}"
             changed = True
 
@@ -1039,6 +1077,28 @@ def _enhance_finance_daily(target: CompanyTarget, window: DailyWindow, snapshot:
     return _jsonable(snapshot)
 
 
+def _decode_escaped_unicode(text: str) -> str:
+    return re.sub(r"#U([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), str(text))
+
+
+def _split_name_and_date(stem: str) -> tuple[str, str]:
+    decoded = _decode_escaped_unicode(stem)
+    m = re.match(r"^(?P<base>.+?)_(?P<date>20\d{6})$", decoded)
+    if not m:
+        return decoded, "00000000"
+    return m.group("base"), m.group("date")
+
+
+def _select_latest_files_by_key(files: list[Path]) -> list[Path]:
+    latest_by_key: dict[str, tuple[str, Path]] = {}
+    for path in sorted(files, key=lambda p: p.name):
+        key, d = _split_name_and_date(path.stem)
+        old = latest_by_key.get(key)
+        if old is None or d > old[0]:
+            latest_by_key[key] = (d, path)
+    return [item[1] for item in sorted(latest_by_key.values(), key=lambda x: x[1].name)]
+
+
 def _macro_candidate_files(field: str) -> list[Path]:
     root = project_root()
     patterns = [
@@ -1052,21 +1112,27 @@ def _macro_candidate_files(field: str) -> list[Path]:
     files: list[Path] = []
     for pat in patterns:
         files.extend(root.glob(pat))
+    exclude_keys = ["macro_run_summary", "run_summary", "summary"]
+    files = [
+        p for p in files
+        if p.exists()
+        and p.is_file()
+        and not any(ex in p.name.lower() for ex in exclude_keys)
+        and "debug" not in [part.lower() for part in p.parts]
+    ]
     # Additional filename keyword scan, limited to obvious macro names.
     keywords = ["macro", "ecos", "fred", "oecd", "exchange", "fx", "rate", "interest", "환율", "금리", "cpi", "물가"]
     for p in (root / "data" / "_global_common").rglob("*") if (root / "data" / "_global_common").exists() else []:
         if p.is_file() and p.suffix.lower() in {".csv", ".xlsx", ".xlsm"}:
-            name = p.name.lower()
-            if any(k in name for k in keywords):
+            lower_name = p.name.lower()
+            lower_parts = [part.lower() for part in p.parts]
+            if any(ex in lower_name for ex in exclude_keys):
+                continue
+            if "debug" in lower_parts:
+                continue
+            if any(k in lower_name for k in keywords):
                 files.append(p)
-    seen = set()
-    out = []
-    for p in files:
-        key = str(p).replace("\\", "/").lower()
-        if key not in seen and p.exists() and p.is_file():
-            seen.add(key)
-            out.append(p)
-    return out
+    return _select_latest_files_by_key(files)
 
 
 def _latest_before_day(df: pd.DataFrame, window: DailyWindow) -> pd.DataFrame:
