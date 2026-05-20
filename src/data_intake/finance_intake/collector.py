@@ -69,7 +69,7 @@ def fetch_vkospi(start: str, csv_path: str | None = None) -> pd.DataFrame:
       2. 네이버 크롤링
       3. 실패 시 빈 DataFrame 반환 → normalizer에서 NaN 처리
 
-    csv_path 기본값: DATA_DIR / "vkospi_data" / "vkospi.csv"
+    csv_path 기본값: DATA_DIR / "_global_common" / "vkospi.csv"
     (schemas.py의 DATA_DIR 기준)
     """
     from pathlib import Path
@@ -80,7 +80,7 @@ def fetch_vkospi(start: str, csv_path: str | None = None) -> pd.DataFrame:
     if csv_path is None:
         # schemas.py와 동일한 경로 규칙 사용
         _base = Path(__file__).resolve().parents[3]
-        csv_path = str(_base / "data" / "finance_data" / "vkospi_data" / "vkospi.csv")
+        csv_path = str(_base / "data" /  "_global_common" / "vkospi.csv")
 
     try:
         df_csv = pd.read_csv(csv_path)
