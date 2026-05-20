@@ -11,7 +11,7 @@ from common.output_paths import company_dir_from_name
 from .decision import make_decision
 from .feature_builder import build_macro_features
 from .llm_analyzer import analyze_with_llm
-from .loader import load_macro_data
+from .loader import load_macro_data, resolve_macro_input_dir
 from .preprocessor import preprocess_macro_data
 from .reporter import save_csv_report, save_json_report, save_markdown_report
 from .scorer import calculate_macro_score
@@ -79,6 +79,32 @@ def _save_standard_packet(company_dir: str, packet: dict[str, Any]) -> dict[str,
     }
 
 
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    raw = __import__("os").getenv(name)
+    if raw is None or str(raw).strip() == "":
+        return default
+    return str(raw).strip().lower() in {"1", "true", "yes", "y", "on"}
+
+
+def _run_macro_intake_once_if_missing(input_dir: Path) -> None:
+    """Build raw macro CSVs once when standalone macro is executed without source files.
+
+    Full pipeline normally runs data_intake first.  This fallback is only for
+    direct commands such as `python main.py macro ...` after a copy/patch step
+    where data/_global_common/macro is empty.
+    """
+    if not _env_bool("MACRO_AUTO_INTAKE_IF_MISSING", True):
+        return
+    print("\n[Macro] raw CSV 없음 → macro_intake 1회 자동 실행을 시도합니다.")
+    print("        자동 실행을 원하지 않으면 $env:MACRO_AUTO_INTAKE_IF_MISSING='0' 설정")
+    try:
+        from data_intake.macro_intake.runner import run as run_macro_intake
+        run_macro_intake()
+    except Exception as exc:
+        print(f"⚠️ macro_intake 자동 실행 실패: {exc}")
+
 def run(date: str = "latest", company_dir: str | None = None, company: str | None = None, use_llm: bool = True) -> dict[str, Any]:
     """Macro Agent 실행.
 
@@ -104,7 +130,14 @@ def run(date: str = "latest", company_dir: str | None = None, company: str | Non
     print(f"📅 분석 기준일: {run_date}")
 
     print("\n[1/6] 데이터 로드 중...")
-    raw_data = load_macro_data(input_dir=input_dir, date=date)
+    try:
+        raw_data = load_macro_data(input_dir=input_dir, date=date)
+    except ValueError as exc:
+        if "CSV 파일이 없습니다" not in str(exc) and "raw CSV" not in str(exc):
+            raise
+        print(f"⚠️ Macro raw CSV 로드 실패: {exc}")
+        _run_macro_intake_once_if_missing(input_dir)
+        raw_data = load_macro_data(input_dir=input_dir, date=date)
 
     print("[2/6] 데이터 전처리 중...")
     clean_data = preprocess_macro_data(raw_data)
@@ -113,7 +146,7 @@ def run(date: str = "latest", company_dir: str | None = None, company: str | Non
     feature_data = build_macro_features(clean_data)
 
     print("[4/6] 매크로 점수 계산 중...")
-    score_result = calculate_macro_score(feature_data)
+    score_result = calculate_macro_score(feature_data, company_dir=slug, company=company)
 
     if use_llm:
         try:
@@ -182,6 +215,8 @@ def run(date: str = "latest", company_dir: str | None = None, company: str | Non
         "key_risks": llm_result.get("key_risks") or [],
         "watch_points": watch_points_text,
         "evidence_links": llm_result.get("evidence_links") or [],
+        "macro_numeric_criteria": decision_result.get("details", {}).get("macro_numeric_criteria", {}),
+        "company_macro_sensitivity": decision_result.get("details", {}).get("기업별_macro_민감도", {}),
     }
 
     packet = {

@@ -30,6 +30,8 @@ ECOS_BASE_URL = "https://ecos.bok.or.kr/api"
 if not ECOS_API_KEY:
     raise ValueError("ECOS_API_KEY가 .env 파일에 없습니다.")
 
+# FRED_API_KEY가 없어도 fredapi는 일부 환경에서 동작할 수 있으나,
+# 공식 금리 데이터를 안정적으로 쓰려면 .env에 FRED_API_KEY를 두는 것을 권장.
 fred = Fred(api_key=FRED_API_KEY) if FRED_API_KEY else Fred()
 
 
@@ -40,8 +42,8 @@ fred = Fred(api_key=FRED_API_KEY) if FRED_API_KEY else Fred()
 session = requests.Session()
 
 retry = Retry(
-    total=4,
-    backoff_factor=2,
+    total=int(os.getenv("MACRO_HTTP_RETRY_TOTAL", "1")),
+    backoff_factor=float(os.getenv("MACRO_HTTP_BACKOFF_FACTOR", "0.3")),
     status_forcelist=[429, 500, 502, 503, 504],
     allowed_methods=["GET"],
     respect_retry_after_header=True,
@@ -77,10 +79,19 @@ def to_daily_df(series, label):
     """
     yfinance/FRED Series를 일별 DataFrame으로 변환
     """
-    df = series.dropna().reset_index()
+    if series is None:
+        return pd.DataFrame()
+
+    raw = series.dropna()
+
+    if raw.empty:
+        print(f"⚠️ [{label}] 데이터 없음")
+        return pd.DataFrame()
+
+    df = raw.reset_index()
     df.columns = ["date", label]
 
-    df["date"] = pd.to_datetime(df["date"]).dt.tz_localize(None)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.tz_localize(None)
     df[label] = pd.to_numeric(df[label], errors="coerce")
 
     df = df.dropna(subset=["date"])
@@ -95,10 +106,19 @@ def to_monthly_df(series, label):
     """
     FRED Series를 월별 DataFrame으로 변환
     """
-    df = series.dropna().reset_index()
+    if series is None:
+        return pd.DataFrame()
+
+    raw = series.dropna()
+
+    if raw.empty:
+        print(f"⚠️ [{label}] 데이터 없음")
+        return pd.DataFrame()
+
+    df = raw.reset_index()
     df.columns = ["date", label]
 
-    df["date"] = pd.to_datetime(df["date"]).dt.tz_localize(None)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.tz_localize(None)
     df[label] = pd.to_numeric(df[label], errors="coerce")
 
     df = df.dropna(subset=["date"])
@@ -132,7 +152,7 @@ def show_item_codes(stat_code):
     url = f"{ECOS_BASE_URL}/StatisticItemList/{ECOS_API_KEY}/json/kr/1/200/{stat_code}"
 
     try:
-        response = session.get(url, timeout=15)
+        response = session.get(url, timeout=float(os.getenv("MACRO_HTTP_TIMEOUT_SEC", "5")))
         response.raise_for_status()
 
         rows = response.json().get("StatisticItemList", {}).get("row", [])
@@ -160,7 +180,14 @@ def fetch_ecos(
     label=None,
 ):
     """
-    ECOS API에서 통계 데이터를 수집
+    ECOS API에서 통계 데이터를 수집.
+
+    예:
+    - 한국은행 기준금리:
+      fetch_ecos("722Y001", "M", M_START, M_END, "0101000", label="한국은행_기준금리")
+
+    - 국고채 10년:
+      fetch_ecos("817Y002", "D", D_START, D_END, "010210000", label="국고채_10년")
     """
     url = (
         f"{ECOS_BASE_URL}/StatisticSearch/{ECOS_API_KEY}/json/kr/1/10000"
@@ -169,7 +196,7 @@ def fetch_ecos(
     )
 
     try:
-        response = session.get(url, timeout=15)
+        response = session.get(url, timeout=float(os.getenv("MACRO_HTTP_TIMEOUT_SEC", "5")))
         response.raise_for_status()
 
         rows = response.json().get("StatisticSearch", {}).get("row", [])
@@ -199,7 +226,11 @@ def fetch_ecos(
 
 def fetch_yf(ticker, label, start, end):
     """
-    yfinance에서 종가 데이터를 수집
+    yfinance에서 종가 데이터를 수집.
+
+    주의:
+    - 정책금리, 기준금리, 연방기금금리에는 사용하지 않는다.
+    - 정책금리는 ECOS/FRED 공식 계열만 사용한다.
     """
     try:
         raw = yf.download(
@@ -227,7 +258,12 @@ def fetch_yf(ticker, label, start, end):
 
 def fetch_fred(series_id, label, start, end):
     """
-    FRED에서 경제지표를 수집
+    FRED에서 월별 경제지표를 수집.
+
+    기존 macro_intake에서 사용하던 함수.
+    예:
+    - FEDFUNDS: 월별 Federal Funds Rate
+    - EFFR: Effective Federal Funds Rate 계열
     """
     try:
         raw = fred.get_series(
@@ -243,6 +279,37 @@ def fetch_fred(series_id, label, start, end):
         return pd.DataFrame()
 
 
+def fetch_fred_daily(series_id, label, start, end):
+    """
+    FRED에서 일별 공식 경제지표를 수집.
+
+    정책금리/연방기금금리용 공식 계열:
+    - DFF       : Federal Funds Effective Rate, 일별
+    - DFEDTARU : Federal Funds Target Range - Upper Limit, 일별
+    - DFEDTARL : Federal Funds Target Range - Lower Limit, 일별
+
+    사용 예:
+    fetch_fred_daily("DFF", "미국_연방기금금리_DFF", FRED_START, FRED_END)
+    fetch_fred_daily("DFEDTARU", "미국_정책금리_상단", FRED_START, FRED_END)
+    fetch_fred_daily("DFEDTARL", "미국_정책금리_하단", FRED_START, FRED_END)
+
+    주의:
+    - 정책금리/연방기금금리는 yfinance가 아니라 FRED 공식 계열만 사용한다.
+    """
+    try:
+        raw = fred.get_series(
+            series_id,
+            observation_start=start,
+            observation_end=end,
+        ).dropna()
+
+        return to_daily_df(raw, label)
+
+    except Exception as e:
+        print(f"❌ [{label}] FRED daily 오류: {e}")
+        return pd.DataFrame()
+
+
 # ============================================================
 # OECD CLI
 # ============================================================
@@ -255,27 +322,30 @@ FRED_CLI_FALLBACK_SERIES = {
 
 
 def _to_oecd_month_period(value):
-    """Return YYYY-MM for OECD SDMX startPeriod/endPeriod.
+    """
+    OECD SDMX startPeriod/endPeriod를 YYYY-MM으로 정규화.
 
-    The previous code sliced strings like 20210501[:7] -> 2021050,
-    which caused OECD 422 errors. This helper accepts YYYYMM, YYYYMMDD,
-    YYYY-MM, YYYY-MM-DD, datetime-like values and normalizes them to YYYY-MM.
+    기존 코드에서 20210501[:7] -> 2021050처럼 잘리는 문제가 있어
+    YYYYMM, YYYYMMDD, YYYY-MM, YYYY-MM-DD, datetime-like 값을 모두 YYYY-MM으로 맞춘다.
     """
     if value is None:
         return ""
+
     raw = str(value).strip()
+
     if not raw:
         return ""
 
     digits = re.sub(r"\D", "", raw)
+
     if len(digits) >= 6:
         return f"{digits[:4]}-{digits[4:6]}"
 
     parsed = pd.to_datetime(raw, errors="coerce")
+
     if pd.notna(parsed):
         return parsed.strftime("%Y-%m")
 
-    # Fallback: current month. Should rarely be used, but avoids malformed URLs.
     return datetime.today().strftime("%Y-%m")
 
 
@@ -284,6 +354,7 @@ def _parse_oecd_cli_csv(text, label):
         return pd.DataFrame()
 
     df = pd.read_csv(StringIO(text))
+
     if df.empty:
         return pd.DataFrame()
 
@@ -293,6 +364,7 @@ def _parse_oecd_cli_csv(text, label):
         "Time period",
         "TIME",
     ]
+
     value_candidates = [
         "OBS_VALUE",
         "OBS_VALUE:Observation value",
@@ -304,50 +376,72 @@ def _parse_oecd_cli_csv(text, label):
     value_col = next((c for c in value_candidates if c in df.columns), None)
 
     if date_col is None or value_col is None:
-        # Some OECD CSV variants have colon-suffixed labels; detect by contains.
-        date_col = next((c for c in df.columns if "TIME_PERIOD" in c or "Time period" in c), None)
-        value_col = next((c for c in df.columns if "OBS_VALUE" in c or "Observation value" in c), None)
+        date_col = next(
+            (c for c in df.columns if "TIME_PERIOD" in c or "Time period" in c),
+            None,
+        )
+        value_col = next(
+            (c for c in df.columns if "OBS_VALUE" in c or "Observation value" in c),
+            None,
+        )
 
     if date_col is None or value_col is None:
         return pd.DataFrame()
 
     out = df[[date_col, value_col]].copy()
     out.columns = ["date", label]
-    out["date"] = pd.to_datetime(out["date"].astype(str).str[:7] + "-01", errors="coerce")
+
+    out["date"] = pd.to_datetime(
+        out["date"].astype(str).str[:7] + "-01",
+        errors="coerce",
+    )
     out[label] = pd.to_numeric(out[label], errors="coerce")
+
     out = out.dropna(subset=["date"])
     out = out.groupby("date", as_index=False)[label].mean()
-    return out.sort_values("date").reset_index(drop=True)
+    out = out.sort_values("date").reset_index(drop=True)
+
+    return out
 
 
 def _fetch_fred_cli_fallback(country_code, label, start_m, end_m):
     series_id = FRED_CLI_FALLBACK_SERIES.get(str(country_code).upper())
+
     if not series_id:
         print(f"  ⚠️ [{label}] OECD 실패 후 FRED fallback 없음 → skip")
         return pd.DataFrame()
 
     start_date = f"{start_m}-01"
     end_date = f"{end_m}-01"
+
     try:
         raw = fred.get_series(
             series_id,
             observation_start=start_date,
             observation_end=end_date,
         ).dropna()
+
         df = to_monthly_df(raw, label)
+
         if not df.empty:
             print(f"  ✅ [{label}] FRED fallback {series_id} 사용")
+
         return df
+
     except Exception as e:
         print(f"  ⚠️ [{label}] FRED fallback 오류: {e}")
         return pd.DataFrame()
 
 
 def fetch_oecd_cli(country_code, label, start, end):
-    """OECD 경기선행지수 CLI 수집.
+    """
+    OECD 경기선행지수 CLI 수집.
 
-    Primary: OECD SDMX REST CSV.
-    Fallback: FRED OECD CLI series for KOR/USA.
+    Primary:
+    - OECD SDMX REST CSV
+
+    Fallback:
+    - FRED OECD CLI series for KOR/USA
     """
     country_code = str(country_code).upper().strip()
     start_m = _to_oecd_month_period(start)
@@ -369,16 +463,23 @@ def fetch_oecd_cli(country_code, label, start, end):
         )
 
         try:
-            response = session.get(url, timeout=40)
+            response = session.get(url, timeout=float(os.getenv("MACRO_HTTP_TIMEOUT_SEC", "5")))
+
             if response.status_code == 422:
-                print(f"  ⚠️ [{label}] OECD 422: query={query}, start={start_m}, end={end_m}")
+                print(
+                    f"  ⚠️ [{label}] OECD 422: "
+                    f"query={query}, start={start_m}, end={end_m}"
+                )
                 continue
+
             response.raise_for_status()
 
             df = _parse_oecd_cli_csv(response.text, label)
+
             if not df.empty:
                 print(f"  ✅ [{label}] OECD {len(df)}행 수집")
                 return df
+
             print(f"  ⚠️ [{label}] OECD 응답 파싱 실패: query={query}")
 
         except Exception as e:
@@ -393,11 +494,11 @@ def fetch_oecd_cli(country_code, label, start, end):
 
 def fetch_gdelt_news(keyword, label, max_results=3):
     """
-    GDELT에서 외신 뉴스 수집
-    category 컬럼에 검색 키워드(label)를 기록
+    GDELT에서 외신 뉴스 수집.
+    category 컬럼에 검색 키워드(label)를 기록.
     """
     url = "https://api.gdeltproject.org/api/v2/doc/doc"
- 
+
     params = {
         "query": f"{keyword} sourcelang:english",
         "mode": "artlist",
@@ -405,61 +506,66 @@ def fetch_gdelt_news(keyword, label, max_results=3):
         "format": "json",
         "sort": "DateDesc",
     }
- 
+
     for attempt in range(4):
         try:
-            response = session.get(url, params=params, timeout=30)
- 
+            response = session.get(url, params=params, timeout=float(os.getenv("MACRO_HTTP_TIMEOUT_SEC", "5")))
+
             if response.status_code == 429:
-                wait = int(response.headers.get("Retry-After", 20))
-                time.sleep(wait + random.uniform(1, 3))
+                wait = min(int(response.headers.get("Retry-After", 3)), int(os.getenv("MACRO_GDELT_429_SLEEP_CAP_SEC", "3")))
+                time.sleep(wait + random.uniform(0.1, 0.5))
                 continue
- 
+
             response.raise_for_status()
- 
+
             articles = response.json().get("articles", [])
- 
+
             rows = []
+
             for article in articles:
                 title = article.get("title", "")
- 
+
                 if not is_english(title):
                     continue
- 
+
                 domain = article.get("domain", "")
- 
+
                 rows.append(
                     {
-                        "category": label,               # 검색 키워드 (한국경제, 연준 등)
+                        "category": label,
                         "date": article.get("seendate", "")[:8],
                         "title": title,
                         "url": article.get("url", ""),
-                        "domain": domain,                # 출처 도메인 (nytimes.com 등)
-                        "source": domain,                # schemas.py NEWS_COLUMNS 호환용
+                        "domain": domain,
+                        "source": domain,
                     }
                 )
- 
+
             df = pd.DataFrame(rows)
- 
+
             if not df.empty:
-                df["date"] = pd.to_datetime(df["date"], format="%Y%m%d", errors="coerce")
+                df["date"] = pd.to_datetime(
+                    df["date"],
+                    format="%Y%m%d",
+                    errors="coerce",
+                )
                 df = df.dropna(subset=["date"])
                 df = df.sort_values("date", ascending=False).reset_index(drop=True)
- 
+
             print(f"  ✅ [{label}] {len(df)}건 수집")
             return df
- 
+
         except requests.exceptions.Timeout:
             if attempt < 3:
                 time.sleep((attempt + 1) * 10)
                 continue
- 
+
             print(f"❌ [{label}] GDELT 오류: timeout")
             return pd.DataFrame()
- 
+
         except Exception as e:
             print(f"❌ [{label}] GDELT 오류: {e}")
             return pd.DataFrame()
- 
+
     print(f"❌ [{label}] GDELT 오류: rate limit 초과")
     return pd.DataFrame()

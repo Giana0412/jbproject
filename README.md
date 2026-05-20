@@ -53,6 +53,22 @@ $env:PYTHONIOENCODING="utf-8"
 .\.venv\Scripts\Activate.ps1
 ```
 
+### PowerShell 여러 줄 명령 주의
+
+PowerShell의 백틱(`)은 줄의 맨 마지막 문자여야 합니다. 백틱 뒤에 공백이 하나라도 있으면 다음 줄이 새 명령으로 해석되어 `--frequency` 같은 옵션에서 `MissingExpressionAfterOperator` 오류가 납니다.
+
+history Sheets-only 파이프라인은 백틱 실수를 피하려면 래퍼 스크립트를 쓰세요.
+
+```powershell
+.\scripts\run_history_sheets_only_pipeline.ps1 -Field "반도체" -AsOfDate "2025-01-31" -Frequency monthly -UniverseCsv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" -ContinueOnError
+```
+
+파이썬 스크립트를 직접 실행할 때는 한 줄로 실행하는 것도 안전합니다.
+
+```powershell
+python .\scripts\run_history_sheets_only_pipeline.py --field "반도체" --as-of-date "2025-01-31" --frequency monthly --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" --continue-on-error
+```
+
 가상환경이 없으면:
 
 ```powershell
@@ -161,6 +177,7 @@ python main.py issue --company-dir nepes --company "네패스"
 ```powershell
 python main.py finance --company "네패스"
 ```
+python main.py finance --company "이엔에프테크놀로지"
 
 주요 산출물:
 
@@ -265,6 +282,10 @@ python main.py macro --company-dir nepes --company "네패스"
 ```
 
 FRED/OECD 등 외부 키가 없거나 제한되면 fallback 산출물이 생성될 수 있습니다.
+
+macro_intake는 공통 시장 벤치마크도 함께 적재합니다. KOSPI, KOSDAQ, KOSPI200, KRX 반도체, NASDAQ, SOX 반도체, S&P500 지수와 1/5/20/60일 수익률, 20일 실현변동성, 20/60일 모멘텀, risk-off 비율을 `data\_global_common\macro`의 일별 매크로 데이터에 포함합니다. 개별 종목의 excess return 검증에서는 상장 시장은 KOSPI/KOSDAQ, 반도체 섹터는 KRX 반도체 지수를 우선 벤치마크로 사용합니다.
+
+**⚠️ pykrx 주의**: KRX 지수(KOSPI, KOSDAQ, KRX 반도체 등) 수집 시 pykrx 라이브러리에서 JSON 파싱 오류가 발생할 수 있습니다. 이 경우 자동으로 Yahoo Finance fallback을 사용하거나, 프록시 ETF(KODEX 반도체)를 사용합니다. 네트워크/API 상태에 따라 컬럼 누락이 경고로 표시되지만 실행은 계속됩니다.
 
 ---
 
@@ -545,7 +566,7 @@ $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
 .\.venv\Scripts\Activate.ps1
 
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 ```
 
 목록이 제대로 읽혔는지 확인합니다.
@@ -1257,3 +1278,174 @@ python .\scripts\run_date_range_chair_to_google_sheets.py `
 ```
 
 주의: 이 스크립트는 `FINANCE_AS_OF_DATE`, `MARKET_END_DATE`, `ISSUE_START_DATE`, `ISSUE_END_DATE`, `MACRO_AS_OF_DATE` 같은 공통 환경변수를 전달합니다. 각 agent 코드가 이 값을 실제로 읽도록 구현되어 있어야 완전한 과거 재계산입니다. 이 패치의 첫 목적은 기존 JSON 인식과 signal export를 먼저 안정화하는 것입니다.
+
+
+# AlphaProve Macro Fast/Dual-Save Patch
+
+## 적용 파일
+
+- `src/data_intake/macro_intake/normalizer.py`
+- `src/data_intake/macro_intake/runner.py`
+- `src/data_intake/macro_intake/collector.py`
+- `src/data_intake/macro_intake/material_collectors.py`
+- `src/data_intake/macro_intake/worldmonitor_fallbacks.py`
+- `src/macro_agent/loader.py`
+- `src/macro_agent/preprocessor.py`
+- `src/macro_agent/scorer.py`
+- `src/macro_agent/decision.py`
+- `src/macro_agent/runner.py`
+- `src/auditor_agent/packet_sanitizer.py`
+- `src/chair_agent/graph.py`
+- `scripts/run_chair_google_sheets_only_all.py`
+- `scripts/run_date_range_chair_to_google_sheets.py`
+
+## 핵심 변경
+
+1. `macro_공통.csv` 한글 mojibake 복구: `?ы넗瑜섏닔?낃?寃⑹???` → `희토류수입가격지수`.
+2. Macro intake 기본 기간을 1900년부터가 아니라 2018년부터로 변경해 속도 개선. 필요하면 `MACRO_HISTORY_START_YEAR=1900`으로 전체 이력 재수집 가능.
+3. HTTP retry/timeouts/sleep 기본값을 축소해 GDELT/뉴스/소재/WorldMonitor 단계 지연을 줄임.
+4. `macro_일별.csv`와 `macro_월별.csv` 모두 동일 지표 universe를 갖도록 정렬.
+   - 일별: 일별 원천 + 월별/분기별 값을 일별 축으로 forward-fill.
+   - 월별: 일별 원천을 월말 값으로 resample + 월별/분기별 원천 병합.
+5. Chair Google Sheets 실행 시 Sheets 저장 후 로컬 chair JSON/MD도 저장. Auditor는 기존 local compact packets/receipt 저장을 유지하면서 Sheets에도 저장.
+6. Issue 문장이 중간에서 `…`로 끊기지 않도록 section 추출과 문장 경계 clip 보강.
+7. Macro numeric 기준을 하드코딩 숫자 판단이 아니라 입력 이력의 경험적 분위수 기준으로 생성.
+   - 기본: high=80분위, low=20분위.
+   - 관측치가 30개 미만이면 기존 config/default threshold를 fallback으로 사용.
+
+## 권장 실행 환경변수
+
+```powershell
+cd C:\Agent_6.8
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+
+# 속도 기본값. 더 빠르게 할 때는 timeout을 3~4초까지 낮출 수 있음.
+$env:MACRO_HISTORY_START_YEAR="2018"
+$env:MACRO_HTTP_TIMEOUT_SEC="5"
+$env:MACRO_HTTP_RETRY_TOTAL="1"
+$env:MACRO_GDELT_MIN_INTERVAL_SEC="0.8"
+$env:MACRO_GDELT_MAXRECORDS="3"
+$env:MACRO_GDELT_LOOP_SLEEP_SEC="0.05"
+$env:MACRO_SHORT_SLEEP_SEC="0.05"
+$env:MACRO_MATERIAL_RETRIES="1"
+$env:MACRO_MATERIAL_CONNECT_TIMEOUT="3"
+$env:MACRO_MATERIAL_READ_TIMEOUT="8"
+```
+
+## 주의
+
+- 실제 3~4분 달성 여부는 네트워크/API 응답속도, yfinance/GDELT/ECOS/FRED 상태에 따라 달라진다.
+- 이 패치는 과정을 생략하지 않고 기본 기간, timeout, retry, sleep을 줄이는 방식이다.
+- full historical macro rebuild가 필요하면 `MACRO_HISTORY_START_YEAR=1900`으로 바꾸면 되지만 실행 시간은 크게 늘어난다.
+
+# AlphaProve Macro B Patch v2 — 변화율/rolling 기준 추가
+
+## 적용 대상
+
+아래 파일을 `C:\Agent_6.8` 기준으로 덮어쓰면 됩니다.
+
+```text
+src\macro_agent\rolling_criteria.py
+src\macro_agent\feature_builder.py
+src\macro_agent\scorer.py
+scripts\check_macro_rolling_criteria_features.py
+```
+
+## 추가된 기준
+
+### 1. 변화율
+
+- 일별 데이터: 1영업일, 5영업일, 20영업일, 60영업일 변화율
+- 월별 데이터: 1개월, 3개월, 6개월, 12개월 변화율
+- 금리/스프레드 계열은 pct 변화율 외에 bp 변화도 같이 생성
+
+### 2. rolling z-score
+
+현재값을 직전 rolling window의 평균/표준편차와 비교합니다.
+
+- 일별 기본 window: 252영업일
+- 월별 기본 window: 60개월
+- watch: |z| >= 2
+- extreme: |z| >= 3
+
+현재값은 평균/표준편차 계산에서 제외하므로 미래 데이터 누수 없이 작동합니다.
+
+### 3. 평균회귀 기준
+
+- z <= -2: 평균 대비 낮은 구간 → 평균회귀 반등 여지
+- z >= +2: 평균 대비 높은 구간 → 평균회귀 하락 압력
+
+### 4. 급등/급락 cutoff
+
+고정 숫자가 아니라 직전 rolling window의 경험적 분위수를 씁니다.
+
+- watch 급락/급등: 5% / 95%
+- extreme 급락/급등: 1% / 99%
+
+급등은 변화율이 양수일 때만, 급락은 변화율이 음수일 때만 판정합니다. 완만한 우상향 시계열에서 작은 양(+)의 변화가 하위 분위수라는 이유만으로 급락으로 분류되는 오류를 막기 위한 객관적 방향성 방어입니다.
+
+기본 모드는 속도 때문에 latest row 기준 cutoff만 계산합니다. as-of-date 파이프라인에서는 각 실행의 latest row가 기준일이므로 미래 데이터 누수가 없습니다.
+
+전체 과거 row별 cutoff가 필요할 때만 아래를 켜면 됩니다.
+
+```powershell
+$env:MACRO_ROLLING_FULL_HISTORY="1"
+```
+
+단, 전체 row별 rolling quantile은 속도가 느려질 수 있으므로 3~4분 목표에서는 기본값 `0`을 권장합니다.
+
+## 객관 기준 근거
+
+- z-score는 현재값이 과거 평균에서 표준편차 몇 개만큼 벗어났는지를 보는 표준화 통계량입니다.
+- ±3σ는 공정관리 control chart에서 널리 쓰이는 이상 신호 기준이며, NIST Engineering Statistics Handbook도 3σ control limit을 설명합니다.
+- 급등/급락 cutoff는 고정 숫자 대신 해당 지표의 과거 경험분포 분위수로 계산합니다. 지표별 변동성이 다르기 때문에 원달러, 금리, 유가, 지수에 같은 절대 숫자 cutoff를 박지 않습니다.
+- 1/5/20/60영업일은 투자/시장 데이터에서 전일·주간·월간·분기 흐름을 나누는 관측 horizon으로 사용합니다. 월별 데이터에는 영업일 기준을 억지 적용하지 않고 1/3/6/12개월 horizon으로 변환했습니다.
+
+## 확인 명령
+
+```powershell
+cd C:\Agent_6.8
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+
+python -m py_compile .\src\macro_agent\rolling_criteria.py
+python -m py_compile .\src\macro_agent\feature_builder.py
+python -m py_compile .\src\macro_agent\scorer.py
+python .\scripts\check_macro_rolling_criteria_features.py
+```
+
+## 속도 관련 권장값
+
+3~4분 목표에서는 아래 기본값을 유지하세요.
+
+```powershell
+$env:MACRO_ROLLING_FULL_HISTORY="0"
+```
+
+과거 모든 row별 rolling cutoff가 필요한 백테스트 전용 실행에서만 `1`로 바꾸세요.
+
+30개 CSV 기준 실행
+
+.\scripts\run_pipeline_companies.ps1 `
+  -Agent pipeline `
+  -Csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  -ContinueOnError
+
+DMA를 실제 과거 성과 기반으로 돌리려면 history CSV
+
+$env:ALPHAPROVE_DMA_HISTORY_CSV="C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\daily\signal_df_daily_2025-01.csv"
+$env:ALPHAPROVE_DMA_ALPHA="0.99"
+
+적용 후 기본실행
+
+cd C:\Agent_6.8
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+
+.\scripts\run_pipeline_companies.ps1 -Agent pipeline -DefaultFive -ContinueOnError

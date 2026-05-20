@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 import pandas as pd
 import yaml
+
+from .rolling_criteria import score_rolling_criteria
+from .company_sensitivity import score_company_macro_sensitivity
 
 
 # ============================================================
@@ -100,16 +104,75 @@ def _get_weight(col: str, key: str, default: int, sector: str = "default") -> in
     return default
 
 
-def _level(value: float, col: str) -> str:
+def _canonical_col(col: str) -> str:
+    return str(col or "").strip().lower()
+
+
+def _series_thresholds(df: pd.DataFrame | None, col: str, *, high_q: float = 0.80, low_q: float = 0.20) -> dict[str, Any]:
+    """Return objective level thresholds from the available historical distribution.
+
+    Primary rule: rolling empirical percentiles from the input history, not hand-picked cutoffs.
+    Fallback rule: config/default thresholds only when there are too few numeric observations.
+    """
+    key = _canonical_col(col)
+    if df is not None and key in df.columns:
+        series = pd.to_numeric(df[key], errors="coerce").dropna()
+        if len(series) >= 30:
+            return {
+                "method": "empirical_percentile",
+                "lookback_observations": int(len(series)),
+                "high": float(series.quantile(high_q)),
+                "low": float(series.quantile(low_q)),
+                "high_q": high_q,
+                "low_q": low_q,
+            }
+    t = THRESHOLDS.get(key) or THRESHOLDS.get(col)
+    if t is not None:
+        return {"method": "fallback_static_when_history_insufficient", "high": float(t["high"]), "low": float(t["low"])}
+    return {"method": "unavailable", "high": None, "low": None}
+
+
+def _level(value: float, col: str, df: pd.DataFrame | None = None) -> str:
     """해당 컬럼의 현재 수준이 고수준/중립/저수준 중 어디인지 반환한다."""
-    t = THRESHOLDS.get(col)
-    if t is None:
+    t = _series_thresholds(df, col)
+    if t.get("high") is None or t.get("low") is None:
         return "neutral"
-    if value >= t["high"]:
+    if value >= float(t["high"]):
         return "high"
-    if value <= t["low"]:
+    if value <= float(t["low"]):
         return "low"
     return "neutral"
+
+
+def _macro_criteria_snapshot(df: pd.DataFrame | None, columns: list[str]) -> dict[str, Any]:
+    if df is None or df.empty:
+        return {}
+    out: dict[str, Any] = {}
+    for col in columns:
+        key = _canonical_col(col)
+        if key not in df.columns:
+            continue
+        latest = pd.to_numeric(df[key], errors="coerce").dropna()
+        if latest.empty:
+            continue
+        th = _series_thresholds(df, key)
+        out[key] = {
+            **th,
+            "latest": float(latest.iloc[-1]),
+            "zone": _level(float(latest.iloc[-1]), key, df),
+        }
+    return out
+
+
+def _finite_float(value: Any) -> float | None:
+    """NaN/inf를 제외한 실수만 반환한다."""
+    try:
+        out = float(value)
+    except Exception:
+        return None
+    if pd.isna(out) or not math.isfinite(out):
+        return None
+    return out
 
 
 def _score_rate(
@@ -123,6 +186,7 @@ def _score_rate(
     up_weight: int = -1,
     down_weight: int = 1,
     sector: str = "default",
+    df: pd.DataFrame | None = None,
 ) -> Tuple[int, str, dict]:
     """금리/환율처럼 '상승=부정, 하락=긍정'인 지표의 점수를 계산한다.
 
@@ -138,11 +202,13 @@ def _score_rate(
     dw = _get_weight(col, "down_weight", default=down_weight, sector=sector)
     hm = _get_weight(col, "high_multiplier", default=2,       sector=sector)
 
-    lv = _level(level_val, col)
+    lv = _level(level_val, col, df)
+    th = _series_thresholds(df, col)
     detail = {
         f"{col}_level": round(float(level_val), 4),
         f"{col}_diff":  round(float(diff_val), 4),
         f"{col}_zone":  lv,
+        f"{col}_criteria": th,
     }
 
     if diff_val > 0:
@@ -164,6 +230,8 @@ def _score_rate(
 def calculate_macro_score(
     feature_data: Dict[str, pd.DataFrame],
     sector: str = "default",
+    company_dir: str | None = None,
+    company: str | None = None,
 ) -> Dict[str, Any]:
     """feature_builder.py에서 만든 feature_data를 바탕으로 매크로 환경 점수를 계산한다.
 
@@ -184,6 +252,7 @@ def calculate_macro_score(
     - ext_월별:    미국 기준금리, 실업률, OECD CLI
     - 뉴스:        키워드 기반 투자심리
     - 규제:        수출규제/관세 리스크
+    - 기업별 민감도: 수출/원자재/장비규제/HBM·메모리/금리/신용스프레드 노출도
     """
     total_score = 0
     reasons: List[str] = []
@@ -192,7 +261,7 @@ def calculate_macro_score(
     # 데이터 커버리지 추적 (coverage_ratio 계산용)
     available: List[str] = []
     all_keys = [
-        "ecos_일별", "ext_일별",
+        "ecos_일별", "ext_일별", "시장벤치마크",
         "ecos_월별", "ecos_분기별", "ext_월별",
         "뉴스", "규제",
     ]
@@ -215,6 +284,15 @@ def calculate_macro_score(
     # 2. 외부 일별
     if (df := feature_data.get("ext_일별")) is not None:
         _run("ext_일별", lambda d: score_ext_daily(d, sector=sector), df)
+        try:
+            s, r, d = score_market_benchmarks(df, sector=sector)
+            if d.get("market_benchmark_available"):
+                total_score += s
+                reasons.extend(r)
+                details["시장벤치마크"] = d
+                available.append("시장벤치마크")
+        except Exception as e:
+            print(f"  ⚠️ 시장벤치마크 점수 계산 실패: {e}")
 
     # 3. ECOS 월별 (신규)
     if (df := feature_data.get("ecos_월별")) is not None:
@@ -236,16 +314,94 @@ def calculate_macro_score(
     if (df := feature_data.get("규제")) is not None:
         _run("규제", score_regulation, df)
 
+
+    # B. 변화율/rolling 기준
+    # - 기준 산정은 feature_builder의 rolling_criteria.py에서 생성한 backward-looking feature를 사용한다.
+    # - z-score/급등급락은 객관적 통계 기준을 쓰되, macro 총점 왜곡 방지를 위해 전체 영향은 ±4로 cap.
+    rolling_raw_score = 0
+    rolling_reasons: List[str] = []
+    rolling_details: Dict[str, Any] = {}
+
+    for rolling_key in ("ecos_일별", "ext_일별", "ecos_월별", "ext_월별"):
+        rolling_df = feature_data.get(rolling_key)
+        if rolling_df is None:
+            continue
+        try:
+            rs, rr, rd = score_rolling_criteria(rolling_df, dataset_name=rolling_key)
+            rolling_raw_score += rs
+            rolling_reasons.extend(rr)
+            rolling_details[rolling_key] = rd
+        except Exception as e:
+            rolling_details[rolling_key] = {
+                "rolling_available": False,
+                "reason": f"rolling 기준 계산 실패: {e}",
+            }
+
+    if rolling_details:
+        rolling_capped_score = max(-4, min(4, rolling_raw_score))
+        total_score += rolling_capped_score
+        reasons.extend(rolling_reasons[:8])
+        details["변화율_rolling_기준"] = {
+            "score_raw": rolling_raw_score,
+            "score_capped": rolling_capped_score,
+            "details": rolling_details,
+        }
+
+    # F. 기업별 민감도 기준
+    # - 기업 exposure는 로컬 company.yaml/finance CSV/선택 외부 CSV만 읽는다.
+    # - macro shock은 A/B에서 만든 공식 시계열 기반 rolling 기준을 그대로 사용한다.
+    # - 전체 macro 점수 왜곡 방지를 위해 company sensitivity 총 영향은 company_sensitivity.py 내부에서 ±4로 cap한다.
+    company_sensitivity_result: Dict[str, Any] | None = None
+    if company_dir or company:
+        try:
+            cs, cr, cd = score_company_macro_sensitivity(
+                feature_data,
+                company_dir=company_dir,
+                company=company,
+                sector=sector,
+            )
+            total_score += cs
+            if cr:
+                reasons.extend(cr[:8])
+            company_sensitivity_result = {
+                "score": cs,
+                "reasons": cr,
+                "details": cd,
+            }
+            details["기업별_macro_민감도"] = company_sensitivity_result
+        except Exception as e:
+            company_sensitivity_result = {
+                "score": 0,
+                "reasons": [],
+                "details": {
+                    "available": False,
+                    "reason": f"기업별 macro 민감도 계산 실패: {e}",
+                },
+            }
+            details["기업별_macro_민감도"] = company_sensitivity_result
+
     # 커버리지 비율 계산
     coverage_ratio = round(len(available) / len(all_keys), 2)
     print(f"  📊 데이터 커버리지: {len(available)}/{len(all_keys)} ({coverage_ratio * 100:.0f}%)")
     print(f"  ⚙️  적용 섹터 가중치: {sector}")
+
+    macro_numeric_criteria = {}
+    for _k, _cols in {
+        "ecos_일별": ["국고채_10년", "국고채_3년", "콜금리", "cd금리_91일", "국고채_10년_3년_스프레드", "회사채_aa-", "회사채_bbb-", "신용스프레드_aa-", "신용스프레드_bbb-", "원달러"],
+        "ext_일별": ["달러인덱스_dxy", "미국_국채_10년", "미국_국채_13주", "미국_국채_10년_13주_스프레드", "미국_국채_10년_2년_스프레드", "유가_wti", "유가_brent", "유가_평균", "천연가스", "구리"],
+    }.items():
+        if isinstance(feature_data.get(_k), pd.DataFrame):
+            snap = _macro_criteria_snapshot(feature_data.get(_k), _cols)
+            if snap:
+                macro_numeric_criteria[_k] = snap
 
     return {
         "score": total_score,
         "interpretation": _interpret_score(total_score),
         "reasons": reasons,
         "details": details,
+        "macro_numeric_criteria": macro_numeric_criteria,
+        "company_macro_sensitivity": company_sensitivity_result,
         "data_coverage": {
             "available": available,
             "missing": [k for k in all_keys if k not in available],
@@ -285,11 +441,29 @@ def score_ecos_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Li
             up_high_msg=f"{col} 고수준 구간 추가 상승 → 금리 부담 심화",
             down_high_msg=f"{col} 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)",
             sector=sector,
+            df=df,
         )
         score += s
         detail.update(d)
         if msg:
             reasons.append(msg)
+
+    # 국내 장단기 금리차: 역전/축소는 경기 둔화 신호, 확대는 정상화 신호
+    if "국고채_10년_3년_스프레드" in df.columns:
+        spread = _finite_float(latest.get("국고채_10년_3년_스프레드"))
+        spread_diff = _finite_float(latest.get("국고채_10년_3년_스프레드_diff")) or 0.0
+        if spread is not None:
+            detail["국고채_10년_3년_스프레드"] = round(spread, 4)
+            detail["국고채_10년_3년_스프레드_criteria"] = _series_thresholds(df, "국고채_10년_3년_스프레드")
+            if spread < 0:
+                score -= 2
+                reasons.append("국내 장단기 금리차 역전 → 경기 둔화·자금조달 부담 신호")
+            elif spread_diff < 0:
+                score -= 1
+                reasons.append("국내 장단기 금리차 축소 → 경기 기대 약화 신호")
+            elif spread_diff > 0:
+                score += 1
+                reasons.append("국내 장단기 금리차 확대 → 경기 정상화 신호")
 
     # 원달러: 방향 + 수준
     if "원달러_diff" in df.columns and "원달러" in df.columns:
@@ -299,9 +473,10 @@ def score_ecos_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Li
             diff_val=latest["원달러_diff"],
             up_msg="원달러 상승 → 원화 약세/위험 회피",
             down_msg="원달러 하락 → 원화 강세/위험 선호",
-            up_high_msg="원달러 고수준(1400+) 구간 추가 상승 → 환율 리스크 심화",
-            down_high_msg="원달러 고수준(1400+) 구간 하락 → 환율 부담 완화",
+            up_high_msg="원달러 고수준 구간 추가 상승 → 환율 리스크 심화",
+            down_high_msg="원달러 고수준 구간 하락 → 환율 부담 완화",
             sector=sector,
+            df=df,
         )
         score += s
         detail.update(d)
@@ -312,7 +487,7 @@ def score_ecos_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Li
     for spread_col in ["신용스프레드_bbb-", "신용스프레드_aa-"]:
         if spread_col not in df.columns or f"{spread_col}_diff" not in df.columns:
             continue
-        lv = _level(latest[spread_col], spread_col)
+        lv = _level(latest[spread_col], spread_col, df)
         diff_val = latest[f"{spread_col}_diff"]
         detail[f"{spread_col}_level"] = round(float(latest[spread_col]), 4)
         detail[f"{spread_col}_diff"]  = round(float(diff_val), 4)
@@ -369,7 +544,38 @@ def score_ext_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Lis
 
     latest = df.iloc[-1]
 
-    # 미국 금리: 방향 + 수준
+    # 미국 금리: 10Y-2Y 장단기 금리차 우선, 없으면 10Y-13W 스프레드를 사용
+    if "미국_국채_10년_2년_스프레드_diff" in df.columns:
+        spread = latest["미국_국채_10년_2년_스프레드"]
+        spread_diff = latest["미국_국채_10년_2년_스프레드_diff"]
+        detail["미국_국채_10년_2년_스프레드"] = round(float(spread), 4)
+        detail["미국_국채_10년_2년_스프레드_diff"] = round(float(spread_diff), 4)
+        detail["미국_국채_10년_2년_스프레드_criteria"] = _series_thresholds(df, "미국_국채_10년_2년_스프레드")
+        if spread < 0:
+            score -= 2
+            reasons.append("미국 10년-2년 장단기 금리차 역전 → 경기 둔화 리스크 신호")
+        elif spread_diff > 0:
+            score += 1
+            reasons.append("10년-2년 스프레드 확대 → 경기 정상화/수요 개선 신호")
+        elif spread_diff < 0:
+            score -= 1
+            reasons.append("10년-2년 스프레드 축소 → 성장 둔화·경기 약화 우려")
+    elif "미국_국채_10년_13주_스프레드_diff" in df.columns:
+        spread = latest["미국_국채_10년_13주_스프레드"]
+        spread_diff = latest["미국_국채_10년_13주_스프레드_diff"]
+        detail["미국_국채_10년_13주_스프레드"] = round(float(spread), 4)
+        detail["미국_국채_10년_13주_스프레드_diff"] = round(float(spread_diff), 4)
+        detail["미국_국채_10년_13주_스프레드_criteria"] = _series_thresholds(df, "미국_국채_10년_13주_스프레드")
+        if spread < 0:
+            score -= 2
+            reasons.append("미국 10년-13주 장단기 금리차 역전 → 경기 둔화 리스크 신호")
+        elif spread_diff > 0:
+            score += 1
+            reasons.append("10년-13주 스프레드 확대 → 경기 정상화/수요 개선 신호")
+        elif spread_diff < 0:
+            score -= 1
+            reasons.append("10년-13주 스프레드 축소 → 성장 둔화·경기 약화 우려")
+
     for col in ["미국_국채_10년", "미국_국채_13주"]:
         if f"{col}_diff" not in df.columns or col not in df.columns:
             continue
@@ -382,6 +588,7 @@ def score_ext_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Lis
             up_high_msg=f"{col} 고수준 구간 추가 상승 → 글로벌 긴축 압력 심화",
             down_high_msg=f"{col} 고수준 구간 하락 → 글로벌 긴축 완화 기대",
             sector=sector,
+            df=df,
         )
         score += s
         detail.update(d)
@@ -397,16 +604,27 @@ def score_ext_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Lis
             diff_val=latest[f"{col}_diff"],
             up_msg="달러인덱스 상승 → 달러 강세/위험자산 부담",
             down_msg="달러인덱스 하락 → 위험자산에 우호적",
-            up_high_msg="달러인덱스 고수준(105+) 추가 상승 → 신흥국/위험자산 압박 심화",
+            up_high_msg="달러인덱스 고수준 구간 추가 상승 → 신흥국/위험자산 압박 심화",
             down_high_msg="달러인덱스 고수준에서 하락 → 달러 강세 완화",
             sector=sector,
+            df=df,
         )
         score += s
         detail.update(d)
         if msg:
             reasons.append(msg)
 
-    # 유가: 방향 (인플레이션 관점) — 섹터 가중치 미적용 (단순 방향 판단)
+    # 유가: 방향 (인플레이션/원가 부담 관점)
+    if "유가_평균_diff" in df.columns:
+        diff_val = latest["유가_평균_diff"]
+        detail["유가_평균_diff"] = round(float(diff_val), 4)
+        if diff_val > 0:
+            score -= 1
+            reasons.append("평균 유가 상승 → 원가 부담·인플레이션 압력")
+        elif diff_val < 0:
+            score += 1
+            reasons.append("평균 유가 하락 → 원가 부담 완화")
+
     for col in ["유가_wti", "유가_brent"]:
         if f"{col}_diff" not in df.columns:
             continue
@@ -414,10 +632,18 @@ def score_ext_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Lis
         detail[f"{col}_diff"] = round(float(diff_val), 4)
         if diff_val > 0:
             score -= 1
-            reasons.append(f"{col} 상승 → 인플레이션 부담")
+            reasons.append(f"{col} 상승 → 유가 상승은 경기 회복과 비용 부담을 동시에 반영")
         elif diff_val < 0:
             score += 1
-            reasons.append(f"{col} 하락 → 인플레이션 부담 완화")
+            reasons.append(f"{col} 하락 → 유가 하락은 원가 부담 완화와 성장 둔화 신호")
+
+    if "유가_브렌트_wti_스프레드_diff" in df.columns:
+        spread_diff = latest["유가_브렌트_wti_스프레드_diff"]
+        if isinstance(spread_diff, (int, float)):
+            if spread_diff > 0:
+                reasons.append("브렌트-위티 스프레드 확대 → 글로벌 공급 우려가 상대적으로 커지는 신호")
+            elif spread_diff < 0:
+                reasons.append("브렌트-위티 스프레드 축소 → 수요 회복이 더 강한 신호")
 
     # 구리: 경기 선행 신호 — config 가중치 적용
     col = "구리"
@@ -436,7 +662,7 @@ def score_ext_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Lis
     # 미국 하이일드 스프레드 (ext_일별에 포함된 경우)
     col = "미국_하이일드_스프레드"
     if col in df.columns and f"{col}_diff" in df.columns:
-        lv = _level(latest[col], col) if col in THRESHOLDS else "neutral"
+        lv = _level(latest[col], col, df)
         diff_val = latest[f"{col}_diff"]
         detail[f"{col}_level"] = round(float(latest[col]), 4)
         detail[f"{col}_diff"]  = round(float(diff_val), 4)
@@ -451,6 +677,128 @@ def score_ext_daily(df: pd.DataFrame, sector: str = "default") -> Tuple[int, Lis
         elif diff_val < 0:
             score += 1
             reasons.append("미국 하이일드 스프레드 축소 → 글로벌 신용 리스크 완화")
+
+    return score, reasons, detail
+
+
+def score_market_benchmarks(df: pd.DataFrame, sector: str = "default") -> Tuple[int, List[str], Dict]:
+    """시장 공통 벤치마크의 수익률/변동성/모멘텀을 별도 레이어로 점수화한다.
+
+    기준은 방향성(0 초과/미만), 252거래일 기준 변동성 z-score, 과반 risk-off 여부처럼
+    데이터에서 바로 재현 가능한 규칙만 사용한다.
+    """
+    df = df.copy()
+    df.columns = df.columns.str.strip().str.lower()
+
+    score = 0
+    reasons: List[str] = []
+    detail: Dict[str, Any] = {"market_benchmark_available": False}
+
+    if df.empty:
+        return 0, ["시장 벤치마크 데이터 없음"], detail
+
+    latest = df.iloc[-1]
+
+    index_cols = [
+        "kospi_지수",
+        "kosdaq_지수",
+        "krx_반도체_지수",
+        "krx_반도체_프록시_kodex반도체",
+        "코스피200",
+        "나스닥",
+        "sox_반도체_지수",
+        "s&p500",
+    ]
+    metric_cols = [
+        "시장수익률_20일",
+        "시장수익률_60일",
+        "시장변동성_20일",
+        "시장변동성_z_252일",
+        "시장모멘텀_20_60",
+        "시장_risk_off_비율",
+        "한국시장수익률_20일",
+        "미국시장수익률_20일",
+        "반도체섹터수익률_20일",
+        "반도체섹터변동성_20일",
+        "반도체섹터모멘텀_20_60",
+    ]
+
+    available = []
+    for col in index_cols + metric_cols:
+        if col not in df.columns:
+            continue
+        value = _finite_float(latest.get(col))
+        if value is None:
+            continue
+        available.append(col)
+        detail[col] = round(value, 4)
+
+    if not available:
+        detail["missing_reason"] = "시장 지수/수익률/변동성/모멘텀 컬럼 없음"
+        return 0, ["시장 벤치마크 데이터 없음"], detail
+
+    detail["market_benchmark_available"] = True
+    detail["available_market_benchmark_columns"] = available
+
+    if "krx_반도체_지수" not in available and "krx_반도체_프록시_kodex반도체" in available:
+        detail["semiconductor_benchmark_note"] = "KRX 반도체 지수 원천값이 없어서 KODEX 반도체 ETF 프록시만 사용 가능"
+
+    def get(col: str) -> float | None:
+        if col not in df.columns:
+            return None
+        return _finite_float(latest.get(col))
+
+    def add_signed_return(col: str, label: str) -> None:
+        nonlocal score
+        value = get(col)
+        if value is None:
+            return
+        if value > 0:
+            score += 1
+            reasons.append(f"{label} 20일 수익률 양수 → 시장/섹터 방향성 우호")
+        elif value < 0:
+            score -= 1
+            reasons.append(f"{label} 20일 수익률 음수 → 시장/섹터 방향성 약화")
+
+    def add_signed_momentum(col: str, label: str) -> None:
+        nonlocal score
+        value = get(col)
+        if value is None:
+            return
+        if value > 0:
+            score += 1
+            reasons.append(f"{label} 20/60일 모멘텀 양수 → 추세 우호")
+        elif value < 0:
+            score -= 1
+            reasons.append(f"{label} 20/60일 모멘텀 음수 → 추세 약화")
+
+    add_signed_return("시장수익률_20일", "전체 시장")
+    add_signed_return("한국시장수익률_20일", "한국 시장")
+    add_signed_return("미국시장수익률_20일", "미국 시장")
+    add_signed_return("반도체섹터수익률_20일", "반도체 섹터")
+    add_signed_momentum("시장모멘텀_20_60", "전체 시장")
+    add_signed_momentum("반도체섹터모멘텀_20_60", "반도체 섹터")
+
+    vol_z = get("시장변동성_z_252일")
+    if vol_z is not None:
+        if vol_z > 1.0:
+            score -= 1
+            reasons.append("시장 변동성 z-score가 +1 초과 → 최근 변동성이 1년 기준보다 높음")
+        elif vol_z < -1.0:
+            score += 1
+            reasons.append("시장 변동성 z-score가 -1 미만 → 최근 변동성이 1년 기준보다 낮음")
+
+    risk_off = get("시장_risk_off_비율")
+    if risk_off is not None:
+        if risk_off >= 0.5:
+            score -= 1
+            reasons.append("시장 risk-off 비율 50% 이상 → 벤치마크 과반이 약세")
+        elif risk_off <= 0.25:
+            score += 1
+            reasons.append("시장 risk-off 비율 25% 이하 → 벤치마크 약세 비중 낮음")
+
+    if not reasons:
+        reasons.append("시장 벤치마크 원천값은 있으나 방향성/변동성 신호는 중립")
 
     return score, reasons, detail
 
@@ -485,6 +833,7 @@ def score_ecos_monthly(df: pd.DataFrame, sector: str = "default") -> Tuple[int, 
             up_high_msg="한국 기준금리 고수준 추가 인상 → 긴축 압력 심화",
             down_high_msg="한국 기준금리 고수준에서 인하 → 피벗 기대 강화",
             sector=sector,
+            df=df,
         )
         score += s
         detail.update(d)
@@ -626,6 +975,7 @@ def score_ext_monthly(df: pd.DataFrame, sector: str = "default") -> Tuple[int, L
             up_weight=-1,
             down_weight=2,  # config에 등록돼 있으면 config 값 우선
             sector=sector,
+            df=df,
         )
         score += s
         detail.update(d)

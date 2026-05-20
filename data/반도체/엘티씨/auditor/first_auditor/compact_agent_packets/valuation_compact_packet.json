@@ -2,31 +2,31 @@
   "agent": "valuation",
   "company_name": "엘티씨",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -2,538원이고 현재가 38,400원 대비 괴리율은 -106.61%입니다. peer 대비 P/S는 1.31배로 비교기업 중앙값 4.18배 대비 -68.74% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 58.38/100, label=FAIR입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 -2,655원이고 현재가 42,700원 대비 괴리율은 -106.22%입니다. peer 대비 P/S는 1.45배로 비교기업 중앙값 3.91배 대비 -62.83% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 58.38/100, label=FAIR입니다.",
   "key_thesis": [
-    "DCF: 내재주가 -2,538원, 현재가 38,400원, 괴리율 -106.61%.",
-    "Peer P/S: 대상 1.31배 vs 비교기업 중앙값 4.18배, gap -68.74%.",
+    "DCF: 내재주가 -2,655원, 현재가 42,700원, 괴리율 -106.22%.",
+    "Peer P/S: 대상 1.45배 vs 비교기업 중앙값 3.91배, gap -62.83%.",
     "Reference Universe: 208개 반도체 universe, 소재 peer group 26개, valuation proxy 58.38/100(FAIR).",
-    "Valuation scorecard: 56.28/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
-    "할인율/가치: WACC 11.44%, DCF 기업가치 579.6억원, 지분가치 -268.1억원."
+    "Valuation scorecard: 51.79/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
+    "할인율/가치: WACC 11.65%, DCF 기업가치 567.1억원, 지분가치 -280.5억원."
   ],
   "key_risks": [
-    "WACC가 11.44%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 11.65%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "가격 리스크: MDD -58.49%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 60.68% 수준입니다."
+    "변동성: 연환산 변동성 60.82% 수준입니다."
   ],
   "metrics": {
     "original_agent_view_reference": "보유",
-    "implied_price_krw": -2537.7799103082607,
-    "current_price_krw": 38400.0,
-    "upside_downside_pct": -1.066088018497611,
-    "wacc": 0.11442024691755213,
-    "enterprise_value": 57957719845.23484,
-    "equity_value": -26809426732.765167,
-    "target_psr": 1.306966498028329,
-    "peer_median_psr": 4.180321668675308,
-    "psr_gap": -0.6873526485241768,
-    "valuation_scorecard_score": 56.28,
+    "implied_price_krw": -2655.4563039952504,
+    "current_price_krw": 42700.0,
+    "upside_downside_pct": -1.0621886722247131,
+    "wacc": 0.11654596815717658,
+    "enterprise_value": 56714571595.09987,
+    "equity_value": -28052574982.90013,
+    "target_psr": 1.453319517338793,
+    "peer_median_psr": 3.9097339872711383,
+    "psr_gap": -0.6282817393535358,
+    "valuation_scorecard_score": 51.79,
     "valuation_scorecard_label": "VALUATION_NEUTRAL",
     "reference_universe_rows": 208,
     "target_peer_group": "소재",
@@ -55,29 +55,91 @@
     "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
     "Reference universe의 valuation proxy와 credit proxy 괴리"
   ],
-  "output_files": {},
-  "validation": {},
+  "output_files": {
+    "workbook_xlsx": "data/반도체/엘티씨/valuation/ltc_valuation_workbook.xlsx",
+    "metrics_json": "data/반도체/엘티씨/valuation/ltc_valuation_metrics.json",
+    "dashboard_payload_json": "data/반도체/엘티씨/valuation/ltc_dashboard_payload.json",
+    "validation_json": "data/반도체/엘티씨/valuation/ltc_valuation_validation.json",
+    "report_md": "data/반도체/엘티씨/valuation/ltc_valuation_report.md",
+    "source_map_json": "data/반도체/엘티씨/valuation/ltc_source_map.json"
+  },
+  "validation": {
+    "status": "PASS_WITH_WARNINGS",
+    "issues": [
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_EQUITY_VALUE",
+        "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
+      }
+    ],
+    "audit_trail": [
+      {
+        "step": "normalized_financials",
+        "status": "OK",
+        "rows": 5
+      },
+      {
+        "step": "price_history",
+        "status": "OK",
+        "rows": 1219
+      },
+      {
+        "step": "share_count",
+        "status": "OK",
+        "shares_outstanding": 10564126.0
+      },
+      {
+        "step": "reference_universe",
+        "status": "OK",
+        "rows": 208
+      },
+      {
+        "step": "market_cap",
+        "status": "OK",
+        "market_cap": 451088180200.0
+      },
+      {
+        "step": "liquidity_proxy",
+        "status": "OK",
+        "avg_trading_value_20d": 15066025805.0
+      },
+      {
+        "step": "workbook_created",
+        "status": "OK",
+        "path": "C:\\Agent_6.8\\data\\반도체\\엘티씨\\valuation\\ltc_valuation_workbook.xlsx"
+      }
+    ],
+    "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+  },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9414,
+  "auditor_actual_match": 0.9511,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.945,
+    "stage1_basic_consistency": 0.8533,
     "stage2_framework": 1.0,
-    "stage3_decision_readiness": 0.8
+    "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for fcf: ratio≈1596600669.6 (metrics.financial_fcf=-12810644793.0; metrics.p_fcf_asof=-8.0237)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈12888233720000.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈1856762711917.2 (metrics.dcf.assumed_fcf_margin=0.013308047264416228; metrics.dcf.pv_fcf=20485036377.912773; metrics.peer_comps.target_row.fcf=24709885929.0; metrics.peer_comps.target_row.fcf_margin=0.07961050869457234; metrics.peer_comps.target_row.p_fcf=18.255372829163658)"
   ],
   "auditor_recommendation": "보유",
-  "auditor_signal": 0.0,
+  "auditor_signal": -0.0197,
   "auditor_decision_basis": [
-    "P/S 0.91배",
+    "DCF 괴리율 -106.22%",
+    "Valuation scorecard 51.79/100",
+    "P/S 1.45배",
+    "peer median P/S 3.91배",
+    "peer P/S gap -62.83%",
+    "reference universe score 58.38/100",
+    "WACC 11.65%",
+    "validation_status=PASS_WITH_WARNINGS",
     "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": 0.0,
-    "scorecard": 0.0,
-    "peer_psr": 0.0,
-    "reference_universe": 0.0,
+    "dcf_upside": -1.0,
+    "scorecard": -0.2345714285714286,
+    "peer_psr": 1.0,
+    "reference_universe": 0.09670329670329657,
     "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0

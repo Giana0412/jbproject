@@ -33,8 +33,8 @@
     "nearest_peers": "엘티씨, 한솔케미칼, 네패스, 한미반도체"
   },
   "audit_trace": {
-    "original_claim_count": 3,
-    "original_evidence_count": 11,
+    "original_claim_count": 4,
+    "original_evidence_count": 30,
     "removed_fields_for_chair": [
       "claims",
       "confidence",
@@ -51,29 +51,57 @@
     "IP Evidence 중 청구항·인용·패밀리 수집 상태",
     "동종 peer 대비 기술 점수와 재무성과의 괴리 여부"
   ],
+  "output_files": {
+    "report_md": "data/반도체/덕산테코피아/tech/duksan_tech_high_quality_report.md",
+    "packet_json": "data/반도체/덕산테코피아/tech/duksan_tech_agent_packet.json",
+    "chair_packet_json": "data/반도체/덕산테코피아/tech/tech.json",
+    "tech_to_value_json": "data/반도체/덕산테코피아/tech/duksan_tech_to_value_inputs.json",
+    "formula_catalog_json": "data/반도체/덕산테코피아/tech/duksan_tech_formula_rules.json",
+    "formula_catalog_md": "data/반도체/덕산테코피아/tech/duksan_tech_formula_rules.md",
+    "evidence_harvest_json": "data/반도체/덕산테코피아/tech/duksan_tech_evidence_harvest.json",
+    "evidence_harvest_md": "data/반도체/덕산테코피아/tech/duksan_tech_evidence_harvest.md",
+    "patent_json": "data/반도체/덕산테코피아/tech/duksan_tech_patent_evidence.json",
+    "patent_md": "data/반도체/덕산테코피아/tech/duksan_tech_patent_evidence.md",
+    "patent_csv": "data/반도체/덕산테코피아/tech/duksan_tech_patent_normalized.csv",
+    "chair_summary_json": "data/반도체/덕산테코피아/tech/tech_chair_summary.json",
+    "chair_summary_md": "data/반도체/덕산테코피아/tech/duksan_tech_chair_summary.md",
+    "tech_deep_dive_md": "data/반도체/덕산테코피아/tech/duksan_tech_deep_dive.md",
+    "tech_investor_scorecard_json": "data/반도체/덕산테코피아/tech/tech_investor_scorecard.json",
+    "tech_investor_scorecard_md": "data/반도체/덕산테코피아/tech/duksan_tech_investor_scorecard.md",
+    "tech_full_appendix_md": "data/반도체/덕산테코피아/tech/duksan_tech_full_appendix.md",
+    "tech_full_appendix_json": null,
+    "tech_chair_summary_json": "data/반도체/덕산테코피아/tech/tech_chair_summary.json",
+    "tech_chair_summary_md": "data/반도체/덕산테코피아/tech/duksan_tech_chair_summary.md",
+    "tech_json": "data/반도체/덕산테코피아/tech/duksan_tech.json",
+    "tech_agent_packet_json": "data/반도체/덕산테코피아/tech/duksan_tech_agent_packet.json"
+  },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.8759,
+  "auditor_actual_match": 0.9033,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.946,
-    "stage2_framework": 0.8,
-    "stage3_decision_readiness": 0.8
+    "stage1_basic_consistency": 0.71,
+    "stage2_framework": 1.0,
+    "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "template/request/missing-context phrase detected",
-    "framework criterion not visible: rnd"
+    "same-metric scale inconsistency suspected for tech_score: ratio≈780.0 (tech_chair_summary.tech_to_value.base_bridge_score=77.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=50.72; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=50.72; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=50.72; tech_chair_summary.tech_to_value.investor_final_tech_score=58.65)"
   ],
   "auditor_recommendation": "보유",
-  "auditor_signal": -0.0658,
+  "auditor_signal": 0.29,
   "auditor_decision_basis": [
     "Tech 최종/Bridge 점수 50.72/100",
+    "peer percentile 59.29",
+    "IP Evidence Composite 45.90/100",
+    "특허 레코드 38건",
+    "등록특허 30건",
+    "존속 가능 특허 29건",
     "기존 Tech Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
     "final_score": -0.2651428571428572,
-    "peer_percentile": 0.0,
-    "ip_composite": 0.0,
-    "ip_quality": 0.0,
-    "commercialization": 0.35,
+    "peer_percentile": 0.12257142857142855,
+    "ip_composite": -0.11714285714285719,
+    "ip_quality": 1.0,
+    "commercialization": 1.0,
     "original_agent_view_reference": 0.0
   }
 }

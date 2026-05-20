@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\GST\tech\gst_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\GST\tech\gst_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-15T13:45:03
+- generated_at: 2026-05-20T05:25:18
 
 ## 2. Core Counts
 - total_patents: 0

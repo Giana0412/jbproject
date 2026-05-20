@@ -1,13 +1,13 @@
 {
   "pipeline": "tech_intake",
-  "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-  "created_at": "2026-05-18T18:02:46",
-  "field": "諛섎룄泥?",
+  "status": "OK",
+  "created_at": "2026-05-20T04:09:19",
+  "field": "반도체",
   "company_dir": "duksan",
   "company": "덕산테코피아",
   "tech_dir": "C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\tech",
   "source_csv": "C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\tech\\duksan_kipris_bibliographic_normalized.csv",
-  "template_inventory_status": "NO_TEMPLATE_FILES",
+  "template_inventory_status": "OK",
   "nepes_reference_files": [
     "C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
     "C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
@@ -19,13 +19,13 @@
     "C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\tech\\_nepes_reference_schema\\tech_to_value_bridge_ip_evidence_adjusted.json"
   ],
   "alias_files_created": [],
-  "kipris_plus_network_enabled": false,
+  "kipris_plus_network_enabled": true,
   "kipris_plus_network_config": {
     "has_key": true,
     "has_claims_endpoint": true,
     "has_citation_endpoint": true,
     "has_family_endpoint": true,
-    "mode": "free_local_fallback"
+    "mode": "plus_network"
   },
   "max_patents": 0,
   "kipris_plus_components_requested": [
@@ -38,85 +38,133 @@
       "step": "build_tech_excel_quantified_metrics",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-18T18:02:18",
-      "ended_at": "2026-05-18T18:02:21",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 諛섎룄泥? --company-dir duksan"
+      "started_at": "2026-05-20T04:07:26",
+      "ended_at": "2026-05-20T04:07:29",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir duksan"
     },
     {
       "step": "prepare_kipris_bibliographic_normalized",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-18T18:02:21",
-      "ended_at": "2026-05-18T18:02:23",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 諛섎룄泥? --company-name 덕산테코피아 --company-slug duksan"
+      "started_at": "2026-05-20T04:07:29",
+      "ended_at": "2026-05-20T04:07:30",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan"
     },
     {
       "step": "build_kipris_tech_ml_features",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-18T18:02:23",
-      "ended_at": "2026-05-18T18:02:24",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 諛섎룄泥? --company-name 덕산테코피아 --company-slug duksan"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:30",
+      "ended_at": "2026-05-20T04:07:31",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan"
+    },
+    {
+      "step": "build_tech_lifecycle_features",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:31",
+      "ended_at": "2026-05-20T04:07:32",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_lifecycle_features.py --field 반도체 --company-dir duksan --company 덕산테코피아"
+    },
+    {
+      "step": "build_tech_certification_features",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:32",
+      "ended_at": "2026-05-20T04:07:35",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_certification_features.py --field 반도체 --company-dir duksan --company 덕산테코피아"
     },
     {
       "step": "build_tech_ip_legal_features",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-18T18:02:24",
-      "ended_at": "2026-05-18T18:02:25",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 諛섎룄泥? --company-name 덕산테코피아 --company-slug duksan"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:35",
+      "ended_at": "2026-05-20T04:07:37",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan"
+    },
+    {
+      "step": "fetch_kipris_plus_claims",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:37",
+      "ended_at": "2026-05-20T04:07:38",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
+    },
+    {
+      "step": "fetch_kipris_plus_citations",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:38",
+      "ended_at": "2026-05-20T04:07:39",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan --max-patents 0 --sleep-sec 0.6 --timeout 60"
+    },
+    {
+      "step": "fetch_kipris_plus_family",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:39",
+      "ended_at": "2026-05-20T04:07:40",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
     },
     {
       "step": "build_tech_ip_fallback_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-18T18:02:25",
-      "ended_at": "2026-05-18T18:02:26",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 諛섎룄泥? --company-name 덕산테코피아 --company-slug duksan"
+      "started_at": "2026-05-20T04:07:40",
+      "ended_at": "2026-05-20T04:07:41",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan"
     },
     {
       "step": "build_tech_ip_evidence_composite",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-18T18:02:26",
-      "ended_at": "2026-05-18T18:02:26",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 諛섎룄泥? --company-name 덕산테코피아 --company-slug duksan"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:07:41",
+      "ended_at": "2026-05-20T04:07:41",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 덕산테코피아 --company-slug duksan"
     },
     {
       "step": "build_patent_semantic_fallback",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-18T18:02:26",
-      "ended_at": "2026-05-18T18:02:30",
+      "started_at": "2026-05-20T04:07:41",
+      "ended_at": "2026-05-20T04:07:45",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir duksan --company 덕산테코피아"
     },
     {
       "step": "run_tech_ip_ml",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-18T18:02:30",
-      "ended_at": "2026-05-18T18:02:33",
+      "started_at": "2026-05-20T04:07:45",
+      "ended_at": "2026-05-20T04:07:49",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir duksan"
     },
     {
       "step": "run_tech_ml_signal",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-18T18:02:33",
-      "ended_at": "2026-05-18T18:02:46",
+      "started_at": "2026-05-20T04:07:49",
+      "ended_at": "2026-05-20T04:08:01",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir duksan --company 덕산테코피아"
     },
     {
       "step": "check_ip_evidence_bridge_one",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-18T18:02:46",
-      "ended_at": "2026-05-18T18:02:46",
+      "started_at": "2026-05-20T04:08:01",
+      "ended_at": "2026-05-20T04:08:01",
       "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\덕산테코피아\\tech --slug duksan --company-name 덕산테코피아"
+    },
+    {
+      "step": "main_py_tech_agent",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T04:08:01",
+      "ended_at": "2026-05-20T04:09:19",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir duksan --company 덕산테코피아"
     }
   ],
   "artifacts": {
-    "file_count": 90,
+    "file_count": 98,
     "required_missing": [],
     "optional_exists": {
       "source_csv": true,
@@ -188,6 +236,9 @@
       "quanified_metrix.csv",
       "quantified_metrics.csv",
       "tech.json",
+      "tech_certification_evidence.csv",
+      "tech_certification_features.json",
+      "tech_certification_features.md",
       "tech_chair_summary.json",
       "tech_chair_summary.md",
       "tech_differentiation.json",
@@ -197,6 +248,7 @@
       "tech_excel_frame_summary.md",
       "tech_excel_quantified_metrics.csv",
       "tech_excel_quantified_metrics.json",
+      "tech_extra_intake_packet.json",
       "tech_full_appendix.json",
       "tech_full_appendix.md",
       "tech_intake_manifest.json",
@@ -210,6 +262,10 @@
       "tech_ip_family_features.json",
       "tech_ip_legal_features.json",
       "tech_ip_ml.json",
+      "tech_lifecycle_annual_trends.csv",
+      "tech_lifecycle_features.json",
+      "tech_lifecycle_features.md",
+      "tech_lifecycle_keyword_trends.csv",
       "tech_ml_signal.json",
       "tech_momentum_confidence.json",
       "tech_patent_semantic_features.json",

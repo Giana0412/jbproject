@@ -62,41 +62,76 @@ def fetch_vix(start: str) -> pd.DataFrame:
     return fetch_market_index("^VIX", start)
 
 
+def _vkospi_csv_candidates(csv_path: str | None = None) -> list[Path]:
+    base = Path(__file__).resolve().parents[3]
+    candidates: list[Path] = []
+    if csv_path:
+        candidates.append(Path(csv_path))
+    candidates.extend(
+        [
+            base / "data" / "_global_common" / "vkospi.csv",
+            base / "data" / "finance_data" / "vkospi_data" / "vkospi.csv",
+        ]
+    )
+
+    out: list[Path] = []
+    seen: set[str] = set()
+    for path in candidates:
+        key = str(path.resolve()) if path.is_absolute() else str(path)
+        if key not in seen:
+            seen.add(key)
+            out.append(path)
+    return out
+
+
+def _read_vkospi_csv(path: Path, start_dt: pd.Timestamp) -> pd.DataFrame:
+    df_csv = pd.read_csv(path)
+    date_col = next((c for c in ["date", "Date", "날짜", "일자"] if c in df_csv.columns), None)
+    value_col = next((c for c in ["vkospi", "VKOSPI", "Close", "close", "종가"] if c in df_csv.columns), None)
+    if not date_col or not value_col:
+        raise ValueError(f"required columns not found: date={date_col}, value={value_col}")
+
+    df_csv[date_col] = pd.to_datetime(df_csv[date_col], errors="coerce")
+    df_csv[value_col] = pd.to_numeric(
+        df_csv[value_col].astype(str).str.replace(",", "", regex=False),
+        errors="coerce",
+    )
+    df_csv = df_csv.dropna(subset=[date_col, value_col])
+    df_csv = df_csv.set_index(date_col).sort_index()
+    df_csv = df_csv.rename(columns={value_col: "Close"})
+    df_csv = df_csv[["Close"]]
+    return df_csv[df_csv.index >= start_dt]
+
+
 def fetch_vkospi(start: str, csv_path: str | None = None) -> pd.DataFrame:
     """
     VKOSPI 수집 (우선순위 순):
-      1. csv_path CSV 파일 (vkospi.py로 수동 저장한 파일)
-      2. 네이버 크롤링
-      3. 실패 시 빈 DataFrame 반환 → normalizer에서 NaN 처리
-
-    csv_path 기본값: DATA_DIR / "vkospi_data" / "vkospi.csv"
-    (schemas.py의 DATA_DIR 기준)
+      1. csv_path CSV 파일
+      2. data/_global_common/vkospi.csv
+      3. legacy data/finance_data/vkospi_data/vkospi.csv
+      4. 네이버 크롤링
+      5. 실패 시 빈 DataFrame 반환 → normalizer에서 NaN 처리
     """
-    from pathlib import Path
-
     start_dt = pd.to_datetime(start)
 
     # --- 1. CSV 우선 ---
-    if csv_path is None:
-        # schemas.py와 동일한 경로 규칙 사용
-        _base = Path(__file__).resolve().parents[3]
-        csv_path = str(_base / "data" / "finance_data" / "vkospi_data" / "vkospi.csv")
+    csv_errors: list[str] = []
+    for candidate in _vkospi_csv_candidates(csv_path):
+        if not candidate.exists():
+            continue
+        try:
+            df_csv = _read_vkospi_csv(candidate, start_dt)
+            if not df_csv.empty:
+                print(f"[vkospi] CSV 로드 성공: {candidate} ({len(df_csv)}행)")
+                return df_csv
+            csv_errors.append(f"{candidate}: rows before start date only")
+        except Exception as e:
+            csv_errors.append(f"{candidate}: {e}")
 
-    try:
-        df_csv = pd.read_csv(csv_path)
-        df_csv["date"] = pd.to_datetime(df_csv["date"], errors="coerce")
-        df_csv = df_csv.dropna(subset=["date"])
-        df_csv = df_csv.set_index("date").sort_index()
-        df_csv = df_csv.rename(columns={"vkospi": "Close"})
-        df_csv = df_csv[["Close"]]
-        df_csv = df_csv[df_csv.index >= start_dt]
-
-        if not df_csv.empty:
-            print(f"[vkospi] CSV 로드 성공: {csv_path} ({len(df_csv)}행)")
-            return df_csv
-
-    except Exception as e:
-        print(f"[vkospi] CSV 로드 실패 → 네이버 시도: {e}")
+    if csv_errors:
+        print(f"[vkospi] CSV 로드 실패/공백 → 네이버 시도: {'; '.join(csv_errors[:3])}")
+    else:
+        print("[vkospi] CSV 없음 → 네이버 시도")
 
     # --- 2. 네이버 폴백 ---
     try:

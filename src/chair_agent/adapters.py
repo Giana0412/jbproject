@@ -2794,7 +2794,7 @@ def _build_valuation_contract(raw_result: dict, *, company_dir: str, company: st
         or "확인 제한"
     )
 
-    wacc_v = wacc.get("wacc")
+    wacc_v = wacc.get("wacc") if isinstance(wacc, dict) else wacc
     implied = dcf.get("implied_price")
     current = price.get("latest_close") or dcf.get("latest_close")
     upside = dcf.get("upside_downside_pct")

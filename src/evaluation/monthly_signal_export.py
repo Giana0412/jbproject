@@ -14,16 +14,13 @@ from evaluation.monthly_eval import (
     project_root,
     read_universe,
 )
+from auditor_agent.dynamic_model_averaging import compute_dma_weights
 
 
-DEFAULT_WEIGHTS = {
-    "finance": 0.25,
-    "valuation": 0.20,
-    "tech": 0.20,
-    "market": 0.15,
-    "issue": 0.10,
-    "macro": 0.10,
-}
+# Fixed preset agent weights were removed.  Monthly export uses the same DMA
+# posterior used by the Auditor.  If no realized history CSV is available,
+# compute_dma_weights returns the objective uniform prior over available agents.
+DEFAULT_WEIGHTS: dict[str, float] = {}
 
 
 def _to_float(value: Any) -> float | None:
@@ -95,12 +92,18 @@ def _deep_find(data: Any, keys: list[str], max_depth: int = 7) -> Any:
     return None
 
 
-def _signal_to_recommendation(signal: float) -> str:
-    if signal >= 0.25:
-        return "매수"
-    if signal <= -0.25:
-        return "매도"
-    return "보유"
+def _signal_description(signal: float) -> str:
+    """DMA weighted_signal의 방향성 설명 (Catania & Nonejad eDMA 기반)
+    
+    임계값 기반 판정이 아니라, 동적으로 평균된 신호의 방향성만 표시합니다.
+    신호 값 자체(weighted_signal)가 최종 판정이며, 여러 모형의 가중치가 
+    시간에 따라 동적으로 업데이트됩니다.
+    """
+    if signal > 0.25:
+        return "긍정적 신호"
+    if signal < -0.25:
+        return "부정적 신호"
+    return "중립적 신호"
 
 
 def _score100_to_signal(score: Any, *, neutral: float = 50.0, scale: float = 50.0) -> float:
@@ -404,41 +407,70 @@ def _build_signal_row(
     as_of_date: str,
     target: Any,
     snapshots: dict[str, dict[str, Any]],
-    weights: dict[str, float],
+    weights: dict[str, float] | None,
     run_id: str,
 ) -> dict[str, Any]:
     row: dict[str, Any] = {
         "date": month,
-        "ticker": target.company_name,
+        "field": target.field,
+        "company": target.company_name,
+        "ticker": getattr(target, "ticker", "") or target.company_name,
+        "stock_code": target.stock_code,
         "recommendation": "",
         "weighted_signal": 0.0,
-        "stock_code": target.stock_code,
         "company_dir": target.company_dir,
-        "field": target.field,
         "as_of_date": as_of_date,
+        "signal_source": "monthly_signal_export_dma",
         "run_id": run_id,
     }
 
-    weighted_signal = 0.0
-
+    current_signals: dict[str, float] = {}
+    reasons: dict[str, str] = {}
     for agent in AGENTS:
         payload = snapshots.get(agent) or {}
-        weight = float(weights.get(agent, 0.0))
-
         signal, reason = _agent_signal(agent, payload)
-        recommendation = _signal_to_recommendation(signal)
-        weighted_contribution = signal * weight
+        current_signals[agent] = signal
+        reasons[agent] = reason
 
+    available_packets = {agent: (snapshots.get(agent) or {"agent": agent}) for agent in AGENTS if agent in current_signals}
+    dma = compute_dma_weights(available_packets, signals=current_signals)
+    dma_weights = {
+        agent: float(weight)
+        for agent, weight in (dma.get("weights_adjusted") or dma.get("weights") or {}).items()
+        if agent in current_signals
+    }
+
+    # Optional explicit weights are accepted only for backward compatibility in
+    # external callers.  The default path is DMA, not a hard-coded preset.
+    if weights:
+        dma_weights = {agent: float(weights.get(agent, 0.0)) for agent in AGENTS if agent in current_signals}
+
+    total_w = sum(dma_weights.values())
+    if total_w <= 0:
+        dma_weights = {agent: 1.0 / len(current_signals) for agent in current_signals}
+    else:
+        dma_weights = {agent: weight / total_w for agent, weight in dma_weights.items()}
+
+    weighted_signal = 0.0
+    for agent in AGENTS:
+        signal = float(current_signals.get(agent, 0.0) or 0.0)
+        weight = float(dma_weights.get(agent, 0.0) or 0.0)
+        weighted_contribution = signal * weight
         weighted_signal += weighted_contribution
 
         row[f"{agent}_signal"] = round(signal, 4)
-        row[f"{agent}_recommendation"] = recommendation
-        row[f"{agent}_weight"] = weight
         row[f"{agent}_weighted_signal"] = round(weighted_contribution, 4)
-        row[f"{agent}_reason"] = reason
+        row[f"{agent}_signal_direction"] = _signal_description(signal)
+        row[f"{agent}_weight"] = round(weight, 6)
+        row[f"{agent}_reason"] = reasons.get(agent, "")
 
     row["weighted_signal"] = round(_clamp(weighted_signal), 4)
-    row["recommendation"] = _signal_to_recommendation(row["weighted_signal"])
+    row["signal_direction"] = _signal_description(row["weighted_signal"])
+    row["dma_method"] = "eDMA_Catania_Nonejad_2018_dynamic_posterior"
+    row["dma_history_used"] = dma.get("history_used")
+    row["dma_history_observations"] = dma.get("history_observations")
+    row["dma_history_csv"] = dma.get("history_csv")
+    row["dma_alpha"] = dma.get("alpha")
 
     finance = snapshots.get("finance") or {}
     market = snapshots.get("market") or {}
@@ -475,7 +507,6 @@ def _build_signal_row(
     )
 
     return row
-
 
 def run_monthly_signal_export(
     *,
@@ -547,12 +578,24 @@ def run_monthly_signal_export(
 
     front_cols = [
         "date",
+        "field",
+        "company",
         "ticker",
+        "stock_code",
         "recommendation",
         "weighted_signal",
+        "as_of_date",
+        "signal_source",
     ]
+    for agent in AGENTS:
+        front_cols.extend([
+            f"{agent}_signal",
+            f"{agent}_weighted_signal",
+            f"{agent}_recommendation",
+            f"{agent}_weight",
+        ])
 
-    df = df[front_cols + [c for c in df.columns if c not in front_cols]]
+    df = df[[c for c in front_cols if c in df.columns] + [c for c in df.columns if c not in front_cols]]
     df.to_csv(out_path, index=False, encoding="utf-8-sig")
 
     print(f"[DONE] monthly signal_df 저장 완료: {out_path}")

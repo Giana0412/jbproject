@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 덕산테코피아 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-18T18:03:59
+- 생성 시각: 2026-05-20T04:13:04
 - 종합 점수: 79.14/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 132개
+- 원천 문서 수: 140개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -281,9 +281,64 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EB%8D%95%EC%82%B0%ED%85%8C%EC%BD%94%ED%94%BC%EC%95%84+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: URL 확인 제한
+  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/
   - fallback: https://comp.fnguide.com/
 <!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->
+
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_START -->
+# Technology Lifecycle Features
+
+- company: 덕산테코피아
+- status: OK
+- overall_lifecycle_stage: DECLINE_OR_SHIFT
+- overall_lifecycle_score: 31.58
+- source_patent_csv: `C:\Agent_6.8\data\반도체\덕산테코피아\tech\duksan_kipris_bibliographic_normalized.csv`
+
+## Summary
+power_thermal_efficiency, process_yield_quality, semiconductor_materials 관련 최근 출원 밀도가 약해져 쇠퇴 또는 차세대 기술 전환 가능성을 점검해야 합니다.
+
+## Keyword Trends
+| keyword | stage | score | total | recent | baseline | trend_ratio | reason |
+|---|---:|---:|---:|---:|---:|---:|---|
+| advanced_packaging | INTRODUCTION_OR_SPARSE | 35.0 | 2 | 0 | 0 | None | 출원 수가 적어 도입기 또는 확인 제한으로 분류합니다. |
+| hbm_ai_memory | NO_DATA | 0.0 | 0 | 0 | 0 | None | 특허 출원 추세 데이터가 없습니다. |
+| fan_out_wlp | NO_DATA | 0.0 | 0 | 0 | 0 | None | 특허 출원 추세 데이터가 없습니다. |
+| bump_rdl_interposer | UNCERTAIN | 40.0 | 5 | 0 | 1 | 0.0 | 출원 추세만으로 수명주기 단계를 단정하기 어렵습니다. |
+| semiconductor_test | NO_DATA | 0.0 | 0 | 0 | 0 | None | 특허 출원 추세 데이터가 없습니다. |
+| semiconductor_materials | DECLINE_OR_SHIFT | 30.0 | 7 | 0 | 5 | 0.0 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| process_yield_quality | DECLINE_OR_SHIFT | 30.0 | 10 | 0 | 5 | 0.0 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| power_thermal_efficiency | DECLINE_OR_SHIFT | 30.0 | 14 | 0 | 4 | 0.0 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+
+## External Signals
+- status: NOT_PROVIDED
+- summary: 논문/보고서 증가 추세, 산업 리포트 채택 단계, 고객 산업 채택 속도는 외부 CSV가 없어 확인 제한입니다.
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_END -->
+
+<!-- CERTIFICATION_STANDARDS_SUMMARY_START -->
+# Certification & Standards Features
+
+- company: 덕산테코피아
+- status: OK
+- certification_signal: CERTIFICATION_STRONG
+- certification_score: 40.24
+- quality_gate_stage: 5 / SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED
+- evidence_count: 5
+
+## Summary
+FDA, GMP, SEMICONDUCTOR_QUALIFICATION 관련 근거가 확인되어 고객 품질·상용화 게이트 통과 가능성을 강하게 보강합니다. 단계: SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED.
+
+## Confirmed Keys
+FDA, GMP, SEMICONDUCTOR_QUALIFICATION
+
+## Evidence
+| certification | status | confidence | source | evidence |
+|---|---:|---:|---|---|
+| GMP | CONFIRMED | HIGH | duksan_tech_excel_frame_evidence.json | / 양산 승인 기사 / 테스트베드 기사 / 개발 지연·검증 이슈 기사", "quantifiable": "필요 인증 수, 예상 개발 기간(개월), 검증 단계 수, 고객 테스트 횟수", "item_name": "인증 종류", "content": "ISO, GMP, 자동차 품질규격 등 구체 인증명 리스트는 직접 확인 불가\n  |
+| SEMICONDUCTOR_QUALIFICATION | CONFIRMED | HIGH | duksan_tech_excel_frame_evidence.json | , "middle_source": "사업보고서: 신규시장 진입 계획 / 개발 일정 / 품질 요구 / 고객 승인 절차 / 시험평가 / 리스크 요인\n규제자료: 산업별 필수 인증 / 시험규격 / 법적 허가 / 환경규제 / 안전기준 / 공급 승인 조건\n기사: 인증 획득 기사 / 양산 승인 기사 / 테스트베드 기사 / 개발 지 |
+| GMP | CONFIRMED | HIGH | duksan_tech_excel_frame_evidence.md | 준 / 공급 승인 조건 기사: 인증 획득 기사 / 양산 승인 기사 / 테스트베드 기사 / 개발 지연·검증 이슈 기사 - 정량화 가능 부분: 필요 인증 수, 예상 개발 기간(개월), 검증 단계 수, 고객 테스트 횟수 - 수치 신호 수: 0 / 키워드 신호 수: 5 - 내용: ISO, GMP, 자동차 품질규격 등 구체 인증명 |
+| SEMICONDUCTOR_QUALIFICATION | CONFIRMED | HIGH | duksan_tech_excel_frame_evidence.md | 수 / 출처: 사업보고서 / 규제자료 / 기사 > 사업보고서: 신규시장 진입 계획 / 개발 일정 / 품질 요구 / 고객 승인 절차 / 시험평가 / 리스크 요인 규제자료: 산업별 필수 인증 / 시험규격 / 법적 허가 / 환경규제 / 안전기준 / 공급 승인 조건 기사: 인증 획득 기사 / 양산 승인 기사 / 테스트베드 기사  |
+| FDA | MENTIONED | LOW | kipris_duksan_patents.csv | 공된다. / http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa5deddbc755cf187f6d3757ef79ca6fb35b40029cad8a01c83497d4b4b7c359d87a36e3fda61940e3560536772a |
+<!-- CERTIFICATION_STANDARDS_SUMMARY_END -->

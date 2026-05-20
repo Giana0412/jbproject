@@ -119,11 +119,11 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - 의미: KIPRIS 기반 IP Evidence Composite를 Tech-to-Value Bridge 최종 점수 산식에 정식 반영합니다.
 - 산식: final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points
 
-- IP Evidence Composite Score: 20.0
-- IP Evidence Bridge Signal: IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW
-- IP Evidence Adjustment Points: 0.0
+- IP Evidence Composite Score: 5.0
+- IP Evidence Bridge Signal: IP_EVIDENCE_WEAK
+- IP Evidence Adjustment Points: -1.0
 - Peer-adjusted Score Before IP Evidence: 22.0
-- Final Bridge Score After IP Evidence: 22.0
+- Final Bridge Score After IP Evidence: 21.0
 - Source: `C:/Agent_6.8/data/반도체/동진쎄미켐/tech/tech_ip_evidence_composite.json`
 
 해석:
@@ -183,10 +183,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 동진쎄미켐 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-18T19:12:55
-- 종합 점수: 75.25/100
-- 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 99개
+- 생성 시각: 2026-05-20T05:48:35
+- 종합 점수: 73.0/100
+- 종합 라벨: VALUE_EVIDENCE_PARTIAL_POSITIVE
+- 원천 문서 수: 113개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -194,7 +194,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
-| IP 품질 | 부분 근거 확인 | 20.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| IP 품질 | 부분 근거 확인 | 5.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
 | 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 
 ## 3. 대표 근거
@@ -214,22 +214,25 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/동진쎄미켐/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: 동진쎄미켐은 2024년 매출이 7.5% 성장했으나, 2025년에는 15.2% 감소하며 다시 역성장 전환이 예상됩니다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 매출성장률이 7.5%로 양수 전환하며 이전 역성장에서 벗어나는 흐름을 보였다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2025년 매출성장률이 -15.2%로 예상되어 다시 역성장 국면에 진입할 가능성이 있다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] report_core_points: 매출성장률: 동진쎄미켐 2025 기준 매출성장률 값은 -15.20%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] metric: sales_growth_% (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 동진쎄미켐은 2024년 매출 및 영업이익이 성장했으나, 2025년에는 매출이 감소하고 영업이익률은 소폭 하락할 것으로 전망된다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 매출액은 1조 4,081억원으로 전년 대비 7.5% 증가하며 성장세를 이어갔다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=매출, 매출액, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2025년 매출액은 1조 1,941억원으로 전년 대비 15.2% 감소할 것으로 전망되어 성장세 둔화가 우려된다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=매출, 매출액, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] 영업이익률은 13~14% 수준을 유지하고 있으나, ROE는 2024년 14.1%에서 2025년 8.5%로 하락할 것으로 전망됩니다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] 2024년 흑자 전환한 잉여현금흐름은 2025년에도 양수 값을 유지할 것으로 보이나, 부채비율이 80% 이상으로 높아 재무 건전성 관리가 필요합니다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 영업이익률이 2023년 13.4%에서 2024년 14.8%로 상승 후 2025년에도 14.4% 수준을 유지할 것으로 예상되어 수익성 방어력이 확인된다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 잉여현금흐름(FCF)이 514억 원으로 흑자 전환했으며, 2025년에도 1,098억 원으로 증가할 것으로 전망되어 현금 창출 능력이 개선될 가능성이 있다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2025년 ROE가 8.5%로 하락할 것으로 전망되어 자본 대비 수익성이 둔화될 수 있다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 동진쎄미켐은 2024년 매출 및 영업이익이 성장했으나, 2025년에는 매출이 감소하고 영업이익률은 소폭 하락할 것으로 전망된다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률은 14.8%로 전년 대비 1.3%p 상승하며 수익성이 개선되었다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2025년 ROE는 8.5%로 전년 대비 크게 하락할 것으로 예상되어 수익성 악화 가능성이 있다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2023년 FCF는 -1,692억원으로 마이너스를 기록했으며, 2024년에는 513억원으로 흑자전환했으나 2025년에는 1,098억원으로 다시 증가할 것으로 예상되어 투자 및 운영 자금 소요를 확인해야 한다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] report_core_points: FCF: 동진쎄미켐 2025 기준 FCF 값은 109,848,775,204원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다. (source=data/반도체/동진쎄미켐/finance/동진쎄미켐_finance_agent_packet.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/동진쎄미켐/tech/dongjin_semichem_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=20.0, signal=IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW (source=data/반도체/동진쎄미켐/tech/dongjin_semichem_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/동진쎄미켐/tech/dongjin_semichem_tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/동진쎄미켐/tech/dongjin_semichem_tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [PARTIAL_EVIDENCE] family: status=NO_FAMILY_COLLECTED, count=0, score=None, signal=None (source=data/반도체/동진쎄미켐/tech/dongjin_semichem_tech_ip_family_features.json, keywords=family, NO_FAMILY_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=5.0, signal=IP_EVIDENCE_WEAK (source=data/반도체/동진쎄미켐/tech/dongjin_semichem_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 
 ## 4. 다음 확인 포인트
 - 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
@@ -240,18 +243,18 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 
 ## 5. URL 인식 결과 및 대체 조회 URL
 - **KIPRIS**
-  - detected: URL 확인 제한
+  - detected: http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch
   - fallback: https://www.kipris.or.kr/khome/main.jsp
   - fallback: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90+KIPRIS+%ED%8A%B9%ED%97%88
   - fallback: https://www.google.com/search?q=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC
 - **TECH_OUTPUT**
+  - detected: http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch
   - detected: https://www.kipris.or.kr/khome/main.jsp
   - detected: https://plus.kipris.or.kr/
   - detected: https://www.google.com/search?q=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90+KIPRIS+%ED%8A%B9%ED%97%88
   - detected: https://www.google.com/search?q=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC
   - detected: https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1124
-  - detected: https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1126
   - fallback: https://www.google.com/search?q=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95
   - fallback: https://www.google.com/search?q=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98
 - **IR_HOMEPAGE**
@@ -272,9 +275,51 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: URL 확인 제한
+  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/
   - fallback: https://comp.fnguide.com/
 <!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->
+
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_START -->
+# Technology Lifecycle Features
+
+- company: 동진쎄미켐
+- status: EMPTY_PATENT_CSV
+- overall_lifecycle_stage: UNKNOWN
+- overall_lifecycle_score: 0.0
+- source_patent_csv: `C:\Agent_6.8\data\반도체\동진쎄미켐\tech\dongjin_semichem_kipris_bibliographic_normalized.csv`
+
+## Summary
+특허 CSV는 존재하지만 행이 없어 기술 수명주기 추세를 계산하지 못했습니다.
+
+## Keyword Trends
+| keyword | stage | score | total | recent | baseline | trend_ratio | reason |
+|---|---:|---:|---:|---:|---:|---:|---|
+
+## External Signals
+- status: NOT_PROVIDED
+- summary: 논문/보고서 증가 추세, 산업 리포트 채택 단계, 고객 산업 채택 속도는 외부 CSV가 없어 확인 제한입니다.
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_END -->
+
+<!-- CERTIFICATION_STANDARDS_SUMMARY_START -->
+# Certification & Standards Features
+
+- company: 동진쎄미켐
+- status: NOT_PROVIDED
+- certification_signal: NOT_PROVIDED
+- certification_score: 0.0
+- quality_gate_stage: 0 / NOT_PROVIDED
+- evidence_count: 0
+
+## Summary
+기술 표준·인증 데이터가 아직 제공되지 않았습니다. 이는 감점이 아니라 확인 제한으로 처리합니다.
+
+## Confirmed Keys
+-
+
+## Evidence
+| certification | status | confidence | source | evidence |
+|---|---:|---:|---|---|
+<!-- CERTIFICATION_STANDARDS_SUMMARY_END -->

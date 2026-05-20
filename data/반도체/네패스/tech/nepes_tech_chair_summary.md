@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 네패스 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-19T01:00:45
+- 생성 시각: 2026-05-20T03:49:21
 - 종합 점수: 80.28/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 143개
+- 원천 문서 수: 151개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -278,9 +278,62 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: URL 확인 제한
+  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/
   - fallback: https://comp.fnguide.com/
 <!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->
+
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_START -->
+# Technology Lifecycle Features
+
+- company: 네패스
+- status: OK
+- overall_lifecycle_stage: DECLINE_OR_SHIFT
+- overall_lifecycle_score: 30.24
+- source_patent_csv: `C:\Agent_6.8\data\반도체\네패스\tech\nepes_kipris_bibliographic_normalized.csv`
+
+## Summary
+advanced_packaging, bump_rdl_interposer, power_thermal_efficiency 관련 최근 출원 밀도가 약해져 쇠퇴 또는 차세대 기술 전환 가능성을 점검해야 합니다.
+
+## Keyword Trends
+| keyword | stage | score | total | recent | baseline | trend_ratio | reason |
+|---|---:|---:|---:|---:|---:|---:|---|
+| advanced_packaging | DECLINE_OR_SHIFT | 30.0 | 204 | 20 | 90 | 0.37 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| hbm_ai_memory | DECLINE_OR_SHIFT | 30.0 | 5 | 1 | 3 | 0.556 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| fan_out_wlp | UNCERTAIN | 40.0 | 14 | 0 | 0 | None | 출원 추세만으로 수명주기 단계를 단정하기 어렵습니다. |
+| bump_rdl_interposer | DECLINE_OR_SHIFT | 30.0 | 175 | 18 | 68 | 0.441 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| semiconductor_test | DECLINE_OR_SHIFT | 30.0 | 13 | 1 | 7 | 0.238 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| semiconductor_materials | DECLINE_OR_SHIFT | 30.0 | 23 | 0 | 4 | 0.0 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| process_yield_quality | DECLINE_OR_SHIFT | 30.0 | 72 | 2 | 8 | 0.417 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| power_thermal_efficiency | DECLINE_OR_SHIFT | 30.0 | 78 | 2 | 29 | 0.115 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+
+## External Signals
+- status: NOT_PROVIDED
+- summary: 논문/보고서 증가 추세, 산업 리포트 채택 단계, 고객 산업 채택 속도는 외부 CSV가 없어 확인 제한입니다.
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_END -->
+
+<!-- CERTIFICATION_STANDARDS_SUMMARY_START -->
+# Certification & Standards Features
+
+- company: 네패스
+- status: OK
+- certification_signal: CERTIFICATION_STRONG
+- certification_score: 28.24
+- quality_gate_stage: 5 / SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED
+- evidence_count: 3
+
+## Summary
+FDA, SEMICONDUCTOR_QUALIFICATION 관련 근거가 확인되어 고객 품질·상용화 게이트 통과 가능성을 강하게 보강합니다. 단계: SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED.
+
+## Confirmed Keys
+FDA, SEMICONDUCTOR_QUALIFICATION
+
+## Evidence
+| certification | status | confidence | source | evidence |
+|---|---:|---:|---|---|
+| FDA | MENTIONED | LOW | kipris_nepes_patents.csv | 명에 따른 감광성 도전 페이스트 조성물은 고해상도, 낮은 접촉저항, 우수한 보관 안정성 및 전기 비저항 등을 나타낼 수 있다. / http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf8fc21fda6626cf8b16e9d70a6 |
+| SEMICONDUCTOR_QUALIFICATION | CONFIRMED | HIGH | nepes_tech_excel_frame_evidence.json | , "middle_source": "사업보고서: 신규시장 진입 계획 / 개발 일정 / 품질 요구 / 고객 승인 절차 / 시험평가 / 리스크 요인\n규제자료: 산업별 필수 인증 / 시험규격 / 법적 허가 / 환경규제 / 안전기준 / 공급 승인 조건\n기사: 인증 획득 기사 / 양산 승인 기사 / 테스트베드 기사 / 개발 지 |
+| SEMICONDUCTOR_QUALIFICATION | CONFIRMED | HIGH | nepes_tech_excel_frame_evidence.md | 수 / 출처: 사업보고서 / 규제자료 / 기사 > 사업보고서: 신규시장 진입 계획 / 개발 일정 / 품질 요구 / 고객 승인 절차 / 시험평가 / 리스크 요인 규제자료: 산업별 필수 인증 / 시험규격 / 법적 허가 / 환경규제 / 안전기준 / 공급 승인 조건 기사: 인증 획득 기사 / 양산 승인 기사 / 테스트베드 기사  |
+<!-- CERTIFICATION_STANDARDS_SUMMARY_END -->

@@ -29,14 +29,87 @@ STAGE2_FRAMEWORK_GUARDRAIL: Final[str] = """
 """.strip()
 
 STAGE3_DECISION_RUBRIC: Final[str] = """
-3차 검증: Chair 전달 전 정량적 추천 기준
-- opinion/confidence 필드가 없어도 Chair가 읽을 수 있도록 auditor_signal(-1~+1)과 auditor_recommendation을 만든다.
-- 균형형 가중치는 finance 0.25, valuation 0.20, tech 0.20, market 0.15, issue 0.10, macro 0.10이다.
-- 이 가중치는 Valuation 단독 anchor가 아니라, 재무 지속성·가격 규율·기술 가치전환·시장 확인·촉매·거시 할인율을 함께 반영하는 구조다.
-- weighted_signal >= +0.25이면 기본 매수, <= -0.25이면 기본 매도, 그 사이는 기본 보유다.
-- 단, 매수는 finance/valuation/tech 핵심 3축 중 2개 이상이 양수일 때만 확정한다. 기술 또는 뉴스만 좋아서 매수가 되는 구조를 막는다.
-- finance와 valuation이 동시에 강한 음수이면 weighted_signal이 보유 근처라도 매도 위험을 우선 반영할 수 있다.
-- 최종 보고서에는 내부 점수·confidence·stage score를 그대로 노출하지 말고, 개인투자자가 이해할 수 있는 근거·주의점·확인 포인트로 번역한다.
+3차 검증: Chair 전달 전 정량 신호와 DMA 기반 categorical consensus
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1️⃣ 고정 가중치 제거 원칙
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- finance/tech/valuation 등 agent별 고정 preset weight를 사용하지 않는다.
+- 각 전문 에이전트는 하나의 후보 모델(model)로 본다.
+- 현재 packet이 존재하는 N개 에이전트에 대해 초기 prior는 균등분포로 둔다.
+
+  pi_i,0 = 1 / N
+
+- 이후 로컬 성과 history CSV가 있으면 Dynamic Model Averaging(DMA) posterior로 갱신한다.
+
+  pi_i,t|t-1 = pi_i,t-1^alpha / Σ_j pi_j,t-1^alpha
+
+  pi_i,t = [pi_i,t|t-1 × L_i,t] / Σ_j [pi_j,t|t-1 × L_j,t]
+
+  여기서 L_i,t는 과거 realized target과 agent signal의 predictive likelihood다.
+
+- 실현 성과 history가 없으면 임의 범위나 임의 sample weight를 만들지 않는다.
+  이 경우 객관적으로 관측 가능한 정보가 없으므로 균등 prior를 유지한다.
+
+논문 근거:
+- Raftery, Karny & Ettler (2010): DMA posterior model probability update.
+- Catania & Nonejad (2018), eDMA: 경제·금융 실무에서 많은 예측변수/모델을 DMA로 평균하는 구현.
+- alpha 기본값은 0.99를 사용하되, 환경변수 ALPHAPROVE_DMA_ALPHA로 조정한다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2️⃣ Agent signal 산출과 weighted_signal
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+각 에이전트 signal은 -1~+1 범위로 표준화한다.
+
+가중평균 신호:
+  weighted_signal = Σ_i(signal_i × pi_i,t)
+
+중요:
+- weighted_signal은 DMA posterior로 평균한 연속형 예측 신호다.
+- Catania & Nonejad의 eDMA 논문은 posterior weight와 predictive average를 제시하지만,
+  signal >= 1 같은 매수/보유/매도 임계값을 직접 제시하지 않는다.
+- 따라서 weighted_signal을 임의 숫자 구간으로 매수/보유/매도에 매핑하지 않는다.
+
+각 agent 내부 component 역시 고정 비중을 쓰지 않고, history가 있으면 component-level DMA posterior,
+history가 없으면 균등 prior를 사용한다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3️⃣ 매수/보유/매도 categorical consensus
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+최종 categorical label은 numeric signal threshold가 아니라, 이미 각 전문 에이전트가 산출한
+매수/보유/매도 label을 DMA posterior weight로 합산해 결정한다.
+
+  P(label=c | F_t) = Σ_i pi_i,t × I(label_i = c)
+
+  final_label = argmax_c P(label=c | F_t)
+
+- label_i가 없는 agent는 categorical consensus에서 제외한다.
+- categorical label이 전혀 없으면 signal threshold로 억지 변환하지 않고,
+  판단 불충분 상태로 보유/중립 fallback을 명시한다.
+- 동률이면 특정 숫자 임계값으로 해결하지 않고 보유/중립 fallback을 명시한다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4️⃣ 출력 원칙
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+반드시 아래를 구분해 출력한다.
+
+- agent_decisions: 각 에이전트의 signal과 기존 categorical label
+- dma_model: alpha, history 사용 여부, history 관측 수, posterior weight, 95% weight range
+- weights_adjusted: 최종 DMA posterior weights
+- weighted_signal: 최종 가중평균 신호. 단, 이 값을 임계값으로 라벨 변환하지 않는다.
+- categorical_consensus: label별 posterior mass와 최종 final_recommendation
+- final_recommendation: DMA-weighted categorical posterior argmax 결과
+- adjustment_reasons: signal threshold 미사용 및 DMA 산식 적용 여부
+
+금지:
+- 고정 base weight 나열 금지
+- signal >= 1, signal < 0 같은 numeric threshold로 매수/보유/매도 분류 금지
+- 임의 sample 값으로 누락 컬럼 채우기 금지
+- 공식/원천 데이터가 없는데 값이 있는 것처럼 생성 금지
 """.strip()
 
 COMPACT_PACKET_POLICY: Final[str] = """

@@ -17,18 +17,60 @@ def _chair_env_bool(name: str, default: bool = False) -> bool:
 
 
 
+def _history_local_write_disabled() -> bool:
+    backend = os.getenv("ALPHAPROVE_HISTORY_BACKEND", "").strip().lower()
+    sheets_mode = backend in {"sheets", "google_sheets", "gsheets", "google"} or bool(os.getenv("ALPHAPROVE_HISTORY_SPREADSHEET_ID"))
+    db_only = _chair_env_bool("ALPHAPROVE_SHEETS_DB_ONLY", False)
+    disabled = _chair_env_bool("ALPHAPROVE_HISTORY_LOCAL_WRITE_DISABLED", True)
+    return sheets_mode and db_only and disabled
+
+
 def _save_report(company_dir: str, report: str) -> Path:
     safe_name = "".join(
         ch for ch in company_dir if ch not in '\\/:*?"<>|'
     ).strip() or "chair"
+
+    if _history_local_write_disabled():
+        # Return a virtual path for logging only.  Do not write under
+        # data/<field>/<company>/chair during history replay.
+        return Path(f"google_sheets_only://{safe_name}_chair_report.md")
 
     output_path = agent_output_path(safe_name, "chair", f"{safe_name}_chair_report.md")
     output_path.write_text(report, encoding="utf-8")
     return output_path
 
 
+def _invoke_graph_with_intake_guard(graph, initial_state: dict, *, run_intake: bool):
+    """Invoke Chair graph while preserving an explicit no-intake request.
+
+    This is intentionally defensive. Even if an older graph implementation is
+    still present, CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS=1 prevents Chair from
+    starting a second Data Intake pass when the caller used --no-intake or when
+    pipeline_runner already completed Data Intake.
+    """
+    if run_intake:
+        return graph.invoke(initial_state)
+
+    previous_disable = os.environ.get("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS")
+    previous_run = os.environ.get("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS")
+    os.environ["CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS"] = "1"
+    os.environ["CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS"] = "0"
+    try:
+        return graph.invoke(initial_state)
+    finally:
+        if previous_disable is None:
+            os.environ.pop("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", None)
+        else:
+            os.environ["CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS"] = previous_disable
+        if previous_run is None:
+            os.environ.pop("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", None)
+        else:
+            os.environ["CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS"] = previous_run
+
+
 def run_chair(company_dir: str, company: str, *, run_intake: bool | None = None) -> int:
-    # Chair cycle default: Data Intake -> Agents -> Auditor -> Report
+    # Chair standalone default remains backward-compatible: run Data Intake first.
+    # Explicit --no-intake must override this default completely.
     if run_intake is None:
         run_intake = _chair_env_bool("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", True)
     if _chair_env_bool("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", False):
@@ -49,7 +91,7 @@ def run_chair(company_dir: str, company: str, *, run_intake: bool | None = None)
         "opinions": [],
     }
 
-    result = graph.invoke(initial_state)
+    result = _invoke_graph_with_intake_guard(graph, initial_state, run_intake=bool(run_intake))
 
     report = result.get("chair_report", "")
     if not report:

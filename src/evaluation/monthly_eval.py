@@ -1097,24 +1097,41 @@ def build_issue_snapshot(target: CompanyTarget, window: MonthWindow) -> dict[str
 # ------------------------- Macro -------------------------
 
 
+def _decode_escaped_unicode(text: str) -> str:
+    return re.sub(r"#U([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), str(text))
+
+
+def _split_name_and_date(stem: str) -> tuple[str, str]:
+    decoded = _decode_escaped_unicode(stem)
+    m = re.match(r"^(?P<base>.+?)_(?P<date>20\d{6})$", decoded)
+    if not m:
+        return decoded, "00000000"
+    return m.group("base"), m.group("date")
+
+
+def _select_latest_files_by_key(paths: list[Path]) -> list[Path]:
+    latest_by_key: dict[str, tuple[str, Path]] = {}
+    for path in sorted(paths, key=lambda p: p.name):
+        key, d = _split_name_and_date(path.stem)
+        old = latest_by_key.get(key)
+        if old is None or d > old[0]:
+            latest_by_key[key] = (d, path)
+    return [item[1] for item in sorted(latest_by_key.values(), key=lambda x: x[1].name)]
+
+
 def _macro_source_files() -> list[Path]:
     root = data_root() / "_global_common" / "macro"
     if not root.exists():
         return []
-    preferred = [
-        root / "ecos_월별_20260517.csv",
-        root / "ext_월별_20260517.csv",
-        root / "ecos_일별_20260517.csv",
-        root / "ext_일별_20260517.csv",
-        root / "반도체_공급망_리스크_20260517.csv",
-        root / "희토류_20260517.csv",
-        root / "헬륨_20260517.csv",
-        root / "규제_20260517.csv",
-    ]
-    out = [p for p in preferred if p.exists()]
-    if not out:
-        out = list(root.glob("*.csv"))
-    return out
+    exclude_keys = ["macro_run_summary", "run_summary", "summary"]
+    all_files: list[Path] = []
+    for pattern in ("*.csv", "*.xlsx", "*.xls", "*.xlsm"):
+        all_files.extend([p for p in root.rglob(pattern) if p.is_file()])
+    all_files = [p for p in all_files if not any(ex in p.name.lower() for ex in exclude_keys) and "debug" not in [part.lower() for part in p.parts]]
+    if not all_files:
+        return []
+    latest = _select_latest_files_by_key(all_files)
+    return latest if latest else sorted(all_files)
 
 
 def build_macro_snapshot(target: CompanyTarget, window: MonthWindow) -> dict[str, Any]:
@@ -1127,6 +1144,8 @@ def build_macro_snapshot(target: CompanyTarget, window: MonthWindow) -> dict[str
 
     for p in _macro_source_files():
         df = _try_read_csv(p)
+        if df is None and p.suffix.lower() in {".xlsx", ".xls", ".xlsm"}:
+            df = _try_read_excel(p)
         if df is None or len(df) == 0:
             continue
         dcol = _find_date_column(df)
@@ -1156,7 +1175,24 @@ def build_macro_snapshot(target: CompanyTarget, window: MonthWindow) -> dict[str
     payload["data_quality"] = {"status": "OK" if indicator_values else "NO_MACRO_ROWS_BEFORE_CUTOFF", "source_files": source_files, "source_rows_total": source_rows_total, "monthly_rows_total": month_rows_total, "note": "Macro indicators are common by sector/month; values differ by month, not necessarily by company."}
     payload["summary"] = f"{target.company_name} macro snapshot은 {window.month} 월내 또는 {window.as_of_date} 이전 최신 거시지표만 사용했습니다. 거시지표는 기업별 값이 아니라 섹터 공통 월별 환경값입니다."
     if indicator_values:
-        _add_evidence(payload, evidence_id="MACRO_MONTH_INDICATORS", source_type="macro_local_csv", source_name="data/_global_common/macro", period=window.month, source_file="; ".join(source_files[:5]), value=payload["metrics"], snippet=f"{window.month} macro indicators: " + ", ".join([f"{k}={v}" for k, v in list(indicator_values.items())[:10]]))
+        priority_keys = [
+            "시장수익률_20일",
+            "한국시장수익률_20일",
+            "미국시장수익률_20일",
+            "반도체섹터수익률_20일",
+            "시장변동성_20일",
+            "시장변동성_z_252일",
+            "시장모멘텀_20_60",
+            "시장_risk_off_비율",
+            "KOSPI_지수",
+            "KOSDAQ_지수",
+            "KRX_반도체_지수",
+            "SOX_반도체_지수",
+            "S&P500",
+        ]
+        preview_items = [(k, indicator_values[k]) for k in priority_keys if k in indicator_values]
+        preview_items.extend((k, v) for k, v in indicator_values.items() if k not in priority_keys)
+        _add_evidence(payload, evidence_id="MACRO_MONTH_INDICATORS", source_type="macro_local_csv", source_name="data/_global_common/macro", period=window.month, source_file="; ".join(source_files[:5]), value=payload["metrics"], snippet=f"{window.month} macro indicators: " + ", ".join([f"{k}={v}" for k, v in preview_items[:10]]))
         _add_claim(payload, claim_id="MACRO_FACT_001", text=f"{target.company_name} macro replay는 {window.month} 월내 또는 월말 이전 최신 macro CSV 지표만 사용했습니다.", evidence_ids=["MACRO_MONTH_INDICATORS"])
     return payload
 
@@ -1509,7 +1545,25 @@ def _metric_preview(snapshot: dict[str, Any]) -> str:
 
     # agent별 핵심 객관값만 CSV 한 칸에 짧게 붙인다. 신호/판단이 아니라 원천 지표 확인용이다.
     if isinstance(metrics.get("macro_indicators"), dict):
-        items = list(metrics.get("macro_indicators", {}).items())[:8]
+        indicators = metrics.get("macro_indicators", {})
+        priority_keys = [
+            "시장수익률_20일",
+            "한국시장수익률_20일",
+            "미국시장수익률_20일",
+            "반도체섹터수익률_20일",
+            "시장변동성_20일",
+            "시장변동성_z_252일",
+            "시장모멘텀_20_60",
+            "시장_risk_off_비율",
+            "KOSPI_지수",
+            "KOSDAQ_지수",
+            "KRX_반도체_지수",
+            "SOX_반도체_지수",
+            "S&P500",
+        ]
+        items = [(k, indicators[k]) for k in priority_keys if k in indicators]
+        items.extend((k, v) for k, v in indicators.items() if k not in priority_keys)
+        items = items[:8]
         return "; ".join(f"{k}={v}" for k, v in items)
 
     if "monthly_issue_count" in metrics:

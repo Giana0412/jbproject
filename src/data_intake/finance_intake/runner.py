@@ -25,7 +25,7 @@ from .schemas import (
     FinancialConfig, StockConfig, WarningConfig,
     WARNING_COLS, STOCK_DISPLAY_COLS,
     BASE_DIR, DATA_DIR, WARNING_DIR, STOCK_DIR, FINANCIAL_DIR,
-    CORP_CODES_PATH, RND_PATH,
+    CORP_CODES_PATH, RND_PATH, VKOSPI_CSV,
 )
 from .collector import (
     fetch_kind_warning_excel,
@@ -264,7 +264,7 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
     df      = fetch_stock_price(ticker, start)
     mkt     = fetch_market_index(market_ticker, start)
     vix_df  = fetch_vix(start)
-    vkospi_df = fetch_vkospi(start)
+    vkospi_df = fetch_vkospi(start, csv_path=str(VKOSPI_CSV))
 
     shares = np.nan
     df_dart = pd.DataFrame()
@@ -334,30 +334,42 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
 def run_vkospi_update() -> None:
     """
-    vkospi_data/vkospi.csv를 읽어서
-    stock_data 내 모든 종목 CSV의 VKOSPI 컬럼을 업데이트합니다.
-    vkospi.py 단독 실행으로 CSV를 먼저 만들어두어야 합니다.
+    data/_global_common/vkospi.csv를 읽어서
+    data 아래 회사별 *_stock.csv의 VKOSPI 컬럼을 업데이트합니다.
     """
-    from .schemas import VKOSPI_CSV, STOCK_DIR
-
     if not VKOSPI_CSV.exists():
         print(f"[vkospi] CSV 없음: {VKOSPI_CSV}")
-        print("[vkospi] vkospi.py를 먼저 실행해 주세요.")
+        print("[vkospi] src/data_intake/finance_intake/vkospi.py를 먼저 실행해 주세요.")
         return
 
     vk = pd.read_csv(VKOSPI_CSV)
-    vk["date"] = pd.to_datetime(vk["date"], errors="coerce")
-    vk = vk.dropna(subset=["date"]).set_index("date").sort_index()
-    vk = vk[["vkospi"]].rename(columns={"vkospi": "VKOSPI"})
+    date_col = next((c for c in ["date", "Date", "날짜", "일자"] if c in vk.columns), None)
+    value_col = next((c for c in ["vkospi", "VKOSPI", "Close", "close", "종가"] if c in vk.columns), None)
+    if not date_col or not value_col:
+        print(f"[vkospi] CSV 컬럼 인식 실패: {VKOSPI_CSV} / columns={list(vk.columns)}")
+        return
+    vk[date_col] = pd.to_datetime(vk[date_col], errors="coerce")
+    vk[value_col] = pd.to_numeric(vk[value_col].astype(str).str.replace(",", "", regex=False), errors="coerce")
+    vk = vk.dropna(subset=[date_col, value_col]).set_index(date_col).sort_index()
+    vk = vk[[value_col]].rename(columns={value_col: "VKOSPI"})
 
-    stock_files = list(STOCK_DIR.glob("*_stock.csv"))
+    stock_files = [
+        p for p in STOCK_DIR.rglob("*_stock.csv")
+        if "_global_common" not in p.parts and "_sector_common" not in p.parts
+    ]
     if not stock_files:
-        print(f"[vkospi] stock_data에 CSV 없음: {STOCK_DIR}")
+        print(f"[vkospi] data 아래 *_stock.csv 없음: {STOCK_DIR}")
         return
 
     for stock_file in stock_files:
         try:
-            df = pd.read_csv(stock_file, index_col="날짜", parse_dates=True)
+            df = pd.read_csv(stock_file)
+            stock_date_col = next((c for c in ["날짜", "date", "Date", "일자"] if c in df.columns), None)
+            if not stock_date_col:
+                print(f"[vkospi] {stock_file.name} 날짜 컬럼 없음 → 건너뜀")
+                continue
+            df[stock_date_col] = pd.to_datetime(df[stock_date_col], errors="coerce")
+            df = df.dropna(subset=[stock_date_col]).set_index(stock_date_col).sort_index()
 
             # VKOSPI 컬럼이 없거나 전부 NaN인 날짜만 업데이트
             if "VKOSPI" not in df.columns:
@@ -366,7 +378,7 @@ def run_vkospi_update() -> None:
             overlap = df.index.intersection(vk.index)
             df.loc[overlap, "VKOSPI"] = vk.loc[overlap, "VKOSPI"].values
 
-            df.to_csv(stock_file, index=True, index_label="날짜", encoding="utf-8-sig")
+            df.to_csv(stock_file, index=True, index_label=stock_date_col, encoding="utf-8-sig")
             filled = df["VKOSPI"].notna().sum()
             print(f"[vkospi] {stock_file.name} 업데이트 완료 ({filled}행 채움)")
 
@@ -586,4 +598,3 @@ def run_finance_intake(
 
 def run_intake(company_dir: str | None = None, company: str | None = None, **kwargs: object):
     return run_finance_intake(company_dir=company_dir, company=company, **kwargs)
-

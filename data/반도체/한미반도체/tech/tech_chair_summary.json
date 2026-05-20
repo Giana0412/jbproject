@@ -1,7 +1,7 @@
 {
   "agent": "tech",
   "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
-  "created_at": "2026-05-18T17:56:07",
+  "created_at": "2026-05-20T03:56:31",
   "field": "반도체",
   "company": "한미반도체",
   "company_name": "한미반도체",
@@ -21,11 +21,11 @@
     "ip_legal_bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL",
     "ip_claim_bridge_adjustment_points": -0.5,
     "ip_claim_bridge_signal": "IP_CLAIM_FALLBACK_ESTIMATED",
-    "ip_citation_bridge_adjustment_points": -0.5,
+    "ip_citation_bridge_adjustment_points": 0.0,
     "ip_citation_bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
     "ip_family_bridge_adjustment_points": 0.0,
     "ip_family_bridge_signal": "IP_FAMILY_FALLBACK_ESTIMATED",
-    "ip_evidence_composite_score": 40.14,
+    "ip_evidence_composite_score": 42.22,
     "ip_evidence_bridge_adjustment_points": -1.0,
     "ip_evidence_bridge_signal": "IP_EVIDENCE_WEAK",
     "rubric_source": "src/tech_agent/prompts.py",
@@ -39,13 +39,13 @@
     "ip_evidence_adjusted_score": 79.85,
     "ip_evidence_formula": "final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points",
     "ip_evidence_adjusted_grade": "COMMERCIALIZATION_WATCH",
-    "investor_final_tech_score": 71.52,
+    "investor_final_tech_score": 71.93,
     "investor_final_tech_grade": {
       "code": "TECH_TO_VALUE_READY",
       "label": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
       "threshold": 68.0
     },
-    "value_evidence_score": 78.27,
+    "value_evidence_score": 78.58,
     "value_evidence_label": "VALUE_EVIDENCE_STRONG"
   },
   "excel_frame_summary": [
@@ -107,7 +107,7 @@
     }
   ],
   "ip_quant_signals": {
-    "normalized_patent_text_records": 7193,
+    "normalized_patent_text_records": 7188,
     "company_matched_patents": 5208,
     "registered_patents": 1723,
     "alive_patents": 2190,
@@ -183,7 +183,7 @@
     },
     "ip_citation_impact": {
       "status": "FALLBACK_ESTIMATED",
-      "target_patent_count": 500,
+      "target_patent_count": 896,
       "patents_with_citation_data": null,
       "citation_collection_coverage": 0.0,
       "forward_citation_count_total": null,
@@ -197,7 +197,7 @@
       "cited_patent_rate": null,
       "top10_forward_citation_share": null,
       "ip_citation_impact_score_estimated": null,
-      "bridge_adjustment_points": -0.5,
+      "bridge_adjustment_points": 0.0,
       "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
       "parse_error_count": null,
       "usage_rule": "KIPRIS Plus citation data were unavailable. This fallback uses portfolio recency only and is not true citation impact evidence.",
@@ -229,7 +229,7 @@
     },
     "ip_evidence_composite": {
       "status": "OK",
-      "ip_evidence_composite_score": 40.14,
+      "ip_evidence_composite_score": 42.22,
       "ip_evidence_data_coverage_rate": 1.0,
       "bridge_signal": "IP_EVIDENCE_WEAK",
       "bridge_adjustment_points": -1.0,
@@ -265,10 +265,10 @@
           "feature_status": "FALLBACK_ESTIMATED",
           "source_file": "data\\반도체\\한미반도체\\tech\\tech_ip_citation_features.json",
           "weight": 0.25,
-          "score_estimated": 25.0,
-          "weighted_contribution_points": 6.25,
+          "score_estimated": 33.3,
+          "weighted_contribution_points": 8.32,
           "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
-          "bridge_adjustment_points": -0.5
+          "bridge_adjustment_points": 0.0
         },
         "global_extension": {
           "component": "global_extension",
@@ -286,11 +286,11 @@
       "usage_rule": "Use this composite IP evidence score as the integrated IP-quality layer in Tech-to-Value Bridge. It summarizes legal stability, claim scope defense, citation influence, and global family expansion. It is not direct revenue evidence and should be combined with finance, market, and commercialization signals.",
       "source_file": "data/반도체/한미반도체/tech/tech_ip_evidence_composite.json"
     },
-    "ip_evidence_composite_score": 40.14,
+    "ip_evidence_composite_score": 42.22,
     "ip_evidence_bridge_signal": "IP_EVIDENCE_WEAK",
     "ip_evidence_bridge_adjustment_points": -1.0,
     "final_bridge_score_after_ip_evidence": 79.85,
-    "investor_final_tech_score": 71.52,
+    "investor_final_tech_score": 71.93,
     "investor_final_tech_grade": {
       "code": "TECH_TO_VALUE_READY",
       "label": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
@@ -340,7 +340,7 @@
   "ip_claim_feature_merge_status": "MERGED",
   "ip_citation_features": {
     "status": "FALLBACK_ESTIMATED",
-    "target_patent_count": 500,
+    "target_patent_count": 896,
     "patents_with_citation_data": null,
     "citation_collection_coverage": 0.0,
     "forward_citation_count_total": null,
@@ -354,7 +354,7 @@
     "cited_patent_rate": null,
     "top10_forward_citation_share": null,
     "ip_citation_impact_score_estimated": null,
-    "bridge_adjustment_points": -0.5,
+    "bridge_adjustment_points": 0.0,
     "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
     "parse_error_count": null,
     "usage_rule": "KIPRIS Plus citation data were unavailable. This fallback uses portfolio recency only and is not true citation impact evidence.",
@@ -388,7 +388,7 @@
   "ip_family_feature_merge_status": "MERGED",
   "ip_evidence_composite_features": {
     "status": "OK",
-    "ip_evidence_composite_score": 40.14,
+    "ip_evidence_composite_score": 42.22,
     "ip_evidence_data_coverage_rate": 1.0,
     "bridge_adjustment_points": -1.0,
     "bridge_signal": "IP_EVIDENCE_WEAK",
@@ -412,11 +412,11 @@
       },
       "citation_influence": {
         "status": "OK",
-        "score_estimated": 25.0,
+        "score_estimated": 33.3,
         "weight": 0.25,
-        "weighted_contribution_points": 6.25,
+        "weighted_contribution_points": 8.32,
         "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
-        "bridge_adjustment_points": -0.5
+        "bridge_adjustment_points": 0.0
       },
       "global_extension": {
         "status": "OK",
@@ -571,7 +571,7 @@
     "company_name": "한미반도체",
     "field": "반도체",
     "status": "OK",
-    "created_at": "2026-05-15T15:25:43",
+    "created_at": "2026-05-20T03:52:01",
     "weights": {
       "legal_stability": 0.25,
       "claim_defense": 0.3,
@@ -610,10 +610,10 @@
         "feature_status": "FALLBACK_ESTIMATED",
         "source_file": "data\\반도체\\한미반도체\\tech\\tech_ip_citation_features.json",
         "weight": 0.25,
-        "score_estimated": 25.0,
-        "weighted_contribution_points": 6.25,
+        "score_estimated": 33.3,
+        "weighted_contribution_points": 8.32,
         "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
-        "bridge_adjustment_points": -0.5
+        "bridge_adjustment_points": 0.0
       },
       "global_extension": {
         "component": "global_extension",
@@ -629,10 +629,10 @@
       }
     },
     "score_calculation": {
-      "weighted_sum_on_full_100_scale": 40.14,
+      "weighted_sum_on_full_100_scale": 42.22,
       "available_weight": 1.0,
       "data_coverage_rate": 1.0,
-      "composite_score_estimated": 40.14,
+      "composite_score_estimated": 42.22,
       "formula": "IP Evidence Composite Score = legal_stability*0.25 + claim_defense*0.30 + citation_influence*0.25 + global_extension*0.20. If a component score is missing, the score is normalized by available weight."
     },
     "tech_to_value_bridge": {
@@ -642,7 +642,7 @@
     },
     "bridge_adjustment_points": -1.0,
     "bridge_signal": "IP_EVIDENCE_WEAK",
-    "ip_evidence_composite_score": 40.14,
+    "ip_evidence_composite_score": 42.22,
     "ip_evidence_data_coverage_rate": 1.0,
     "strengths": [],
     "cautions": [
@@ -652,7 +652,7 @@
     "_source_file": "data/반도체/한미반도체/tech/tech_ip_evidence_composite.json"
   },
   "tech_to_value_bridge": {
-    "ip_evidence_composite_score": 40.14,
+    "ip_evidence_composite_score": 42.22,
     "ip_evidence_bridge_signal": "IP_EVIDENCE_WEAK",
     "ip_evidence_bridge_adjustment_points": -1.0,
     "ip_evidence_data_coverage_rate": 1.0
@@ -667,13 +667,13 @@
     "tech_full_appendix_json": ""
   },
   "ip_evidence_bridge_adjustment_status": "APPLIED",
-  "ip_evidence_bridge_adjustment_applied_at": "2026-05-18T17:56:08",
+  "ip_evidence_bridge_adjustment_applied_at": "2026-05-20T03:56:39",
   "tech_investor_view": {
     "version": "tech-investor-scorecard-v2",
-    "generated_at": "2026-05-18T17:56:29",
+    "generated_at": "2026-05-20T03:57:46",
     "company_slug": "hanmi",
     "company_name": "한미반도체",
-    "final_tech_investor_score": 71.52,
+    "final_tech_investor_score": 71.93,
     "final_tech_investor_grade": {
       "code": "TECH_TO_VALUE_READY",
       "label": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
@@ -775,11 +775,11 @@
       },
       "ip_evidence_composite": {
         "label": "IP Evidence Composite",
-        "score": 40.14,
+        "score": 42.22,
         "weight": 0.2,
         "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질",
         "meta": {
-          "score": 40.14,
+          "score": 42.22,
           "bridge_signal": "IP_EVIDENCE_WEAK",
           "bridge_adjustment_points": -1.0,
           "data_coverage": null,
@@ -815,10 +815,10 @@
               "feature_status": "FALLBACK_ESTIMATED",
               "source_file": "data\\반도체\\한미반도체\\tech\\tech_ip_citation_features.json",
               "weight": 0.25,
-              "score_estimated": 25.0,
-              "weighted_contribution_points": 6.25,
+              "score_estimated": 33.3,
+              "weighted_contribution_points": 8.32,
               "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
-              "bridge_adjustment_points": -0.5
+              "bridge_adjustment_points": 0.0
             },
             "global_extension": {
               "component": "global_extension",
@@ -903,9 +903,9 @@
       {
         "component": "ip_evidence_composite",
         "label": "IP Evidence Composite",
-        "score": 40.14,
+        "score": 42.22,
         "weight": 0.2,
-        "weighted_score": 8.028,
+        "weighted_score": 8.444,
         "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질"
       },
       {
@@ -934,8 +934,8 @@
       }
     ],
     "key_takeaways": [
-      "한미반도체의 개인투자자용 Tech 최종 점수는 71.52/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
-      "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(79.85)와 IP Evidence(40.14) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
+      "한미반도체의 개인투자자용 Tech 최종 점수는 71.93/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
+      "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(79.85)와 IP Evidence(42.22) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
       "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
     ],
     "investor_evidence": [
@@ -952,8 +952,8 @@
       {
         "source": "kipris_ip_evidence",
         "title": "IP Evidence Composite",
-        "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 40.14입니다.",
-        "value": 40.14,
+        "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 42.22입니다.",
+        "value": 42.22,
         "unit": "점",
         "path": null,
         "strength": "상",
@@ -1002,7 +1002,7 @@
       {
         "source": "tech_summary",
         "title": "Tech Agent 핵심 해석",
-        "detail": "한미반도체의 개인투자자용 Tech 최종 점수는 71.52/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
+        "detail": "한미반도체의 개인투자자용 Tech 최종 점수는 71.93/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
         "value": null,
         "unit": null,
         "path": null,
@@ -1012,7 +1012,7 @@
       {
         "source": "tech_summary",
         "title": "Tech Agent 핵심 해석",
-        "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(79.85)와 IP Evidence(40.14) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
+        "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(79.85)와 IP Evidence(42.22) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
         "value": null,
         "unit": null,
         "path": null,
@@ -1052,8 +1052,8 @@
     }
   },
   "key_takeaways": [
-    "한미반도체의 개인투자자용 Tech 최종 점수는 71.52/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
-    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(79.85)와 IP Evidence(40.14) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
+    "한미반도체의 개인투자자용 Tech 최종 점수는 71.93/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
+    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(79.85)와 IP Evidence(42.22) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
     "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.",
     "투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
   ],
@@ -1061,12 +1061,12 @@
     "agent": "tech_intake",
     "artifact": "tech_intake_value_evidence_bridge",
     "version": "value_evidence_bridge_v2_url_fallback_batch_ready",
-    "created_at": "2026-05-18T17:56:23",
+    "created_at": "2026-05-20T03:57:39",
     "field": "반도체",
     "company": "한미반도체",
     "company_dir": "hanmi",
     "company_slug": "hanmi",
-    "source_document_count": 134,
+    "source_document_count": 141,
     "source_documents": [
       {
         "source_group": "KIPRIS",
@@ -1085,12 +1085,6 @@
         "source_file": "data/반도체/한미반도체/tech/hanmi_kipris_bibliographic_normalized_summary.md",
         "detected_url_count": 0,
         "fallback_url_count": 4
-      },
-      {
-        "source_group": "KIPRIS",
-        "source_file": "data/반도체/한미반도체/tech/hanmi_kipris_citations_normalized.csv",
-        "detected_url_count": 5,
-        "fallback_url_count": 0
       },
       {
         "source_group": "KIPRIS",
@@ -1387,6 +1381,24 @@
         "fallback_url_count": 2
       },
       {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_certification_evidence.csv",
+        "detected_url_count": 4,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_certification_features.json",
+        "detected_url_count": 4,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_certification_features.md",
+        "detected_url_count": 2,
+        "fallback_url_count": 0
+      },
+      {
         "source_group": "IR_HOMEPAGE",
         "source_file": "data/반도체/한미반도체/tech/tech_chair_summary.json",
         "detected_url_count": 0,
@@ -1437,6 +1449,12 @@
       {
         "source_group": "TECH_OUTPUT",
         "source_file": "data/반도체/한미반도체/tech/tech_excel_quantified_metrics.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_extra_intake_packet.json",
         "detected_url_count": 0,
         "fallback_url_count": 2
       },
@@ -1515,6 +1533,30 @@
       {
         "source_group": "TECH_OUTPUT",
         "source_file": "data/반도체/한미반도체/tech/tech_ip_ml.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_lifecycle_annual_trends.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_lifecycle_features.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_lifecycle_features.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/한미반도체/tech/tech_lifecycle_keyword_trends.csv",
         "detected_url_count": 0,
         "fallback_url_count": 2
       },
@@ -1869,8 +1911,8 @@
       {
         "source_group": "FINANCE",
         "source_file": "data/반도체/한미반도체/finance/intake/finance_intake_manifest.json",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
+        "detected_url_count": 1,
+        "fallback_url_count": 0
       }
     ],
     "source_url_map": {
@@ -1896,11 +1938,6 @@
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e2d625a3dcb0746fe48a5ee3d6a139d53eacb7c5cb1cdfc073a2f50ec59c23228b0e144b3efd200043",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e2d625a3dcb0746fe484b73ac8e410bb2273498fde8d49eee97a365a1c280ea7eca05d7617eefb2627",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf465ef74c93422c59571ac97abaa53e5eeebd96dd1b66c39da1d7e9751ecacd6461b493fd4a65754b43705cfc0075064946aefcaaebfa1152",
-          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019850000805&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
-          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019890006978&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
-          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019900005259&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
-          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019900020597&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
-          "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019930002361&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93c84b81bbf751471c94f4ca4b596116118b9582bf16b614a0bd2488f34e7e38c6d27945b8057ffa28b28d54c3b1cce1d07321ced3db3621eb",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93996788729f3e796495476bd1c705c630ae8f8e7f6b85dd6a22ddadef53551981d751aad36a0adbaec98fb4fb8f20a9e268e7f2eebeb1a2b9",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9301e5fd02ecca54290ce0d481d24901bc0653cd045bc5dacb15195af8b3d1fc160d2622c93f6deeb3f89888fbc0b1b6ccea3d484f8ded6bfb",
@@ -2050,6 +2087,10 @@
           "https://weeklyinvestmentupdate.tistory.com/37",
           "https://orangeboard.co.kr/@365wealthbuilder/%ED%95%9C%EB%AF%B8%EB%B0%98%EB%8F%84%EC%B2%B4-%EC%A3%BC%EA%B0%80-%EB%B6%84%EC%84%9D-%EB%B0%8F-%EC%82%AC%EC%97%85%EB%B3%B4%EA%B3%A0%EC%84%9C-IR-%EB%B6%84%EC%84%9D",
           "https://f",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e2d625a3dc",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=452306798ef1fd035bfb5ff666db4c9c592fb536ea920a4d52c365f2181c5fa3c22314d27af5ba35703d4af764d5be0b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba71",
+          "http://plus.ki",
           "https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1124",
           "https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1126"
         ],
@@ -2144,7 +2185,9 @@
         ]
       },
       "FINANCE": {
-        "detected_urls": [],
+        "detected_urls": [
+          "https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception"
+        ],
         "fallback_urls": [
           "https://dart.fss.or.kr/",
           "https://opendart.fss.or.kr/",
@@ -2765,12 +2808,12 @@
       "ip_quality": {
         "dimension": "ip_quality",
         "label": "IP 품질",
-        "status": "DIRECT_EVIDENCE",
-        "status_kr": "직접 근거 확인",
-        "score": 40.14,
-        "direct_evidence_count": 3,
+        "status": "PARTIAL_EVIDENCE",
+        "status_kr": "부분 근거 확인",
+        "score": 42.22,
+        "direct_evidence_count": 2,
         "indirect_evidence_count": 0,
-        "partial_or_cross_check_count": 1,
+        "partial_or_cross_check_count": 2,
         "limited_evidence_count": 0,
         "components": {
           "legal_status": {
@@ -2784,8 +2827,8 @@
             "source_file": "data/반도체/한미반도체/tech/hanmi_tech_ip_claim_features.json"
           },
           "citations": {
-            "status": "COLLECTED",
-            "count": 5,
+            "status": "NO_CITATION_COLLECTED",
+            "count": 0,
             "source_file": "data/반도체/한미반도체/tech/hanmi_tech_ip_citation_features.json"
           },
           "family": {
@@ -2795,7 +2838,7 @@
           },
           "composite": {
             "status": "COLLECTED",
-            "score": 40.14,
+            "score": 42.22,
             "bridge_signal": "IP_EVIDENCE_WEAK",
             "source_file": "data/반도체/한미반도체/tech/hanmi_tech_ip_evidence_composite.json"
           }
@@ -2838,12 +2881,12 @@
           {
             "source_group": "KIPRIS",
             "source_file": "data/반도체/한미반도체/tech/hanmi_tech_ip_citation_features.json",
-            "evidence_level": "DIRECT_EVIDENCE",
+            "evidence_level": "PARTIAL_EVIDENCE",
             "matched_keywords": [
               "citations",
-              "COLLECTED"
+              "NO_CITATION_COLLECTED"
             ],
-            "snippet": "citations: status=COLLECTED, count=5, score=None, signal=None",
+            "snippet": "citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None",
             "urls": [],
             "fallback_urls": [
               "https://www.kipris.or.kr/khome/main.jsp",
@@ -2877,7 +2920,7 @@
               "composite",
               "COLLECTED"
             ],
-            "snippet": "composite: status=COLLECTED, count=None, score=40.14, signal=IP_EVIDENCE_WEAK",
+            "snippet": "composite: status=COLLECTED, count=None, score=42.22, signal=IP_EVIDENCE_WEAK",
             "urls": [],
             "fallback_urls": [
               "https://www.kipris.or.kr/khome/main.jsp",
@@ -2890,13 +2933,13 @@
         "summary": "KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다."
       }
     },
-    "value_evidence_score": 78.27,
+    "value_evidence_score": 78.58,
     "value_evidence_label": "VALUE_EVIDENCE_STRONG",
     "next_checkpoints_refined": [
       "고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인",
       "양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인",
       "매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인",
-      "IP 품질: claims 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화",
+      "IP 품질: claims, citations 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화",
       "마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인"
     ],
     "usage_rule": "This artifact does not claim that technology already generated revenue or FCF. It separates direct evidence, indirect evidence, partial evidence, and cross-check-required items for Chair reporting.",
@@ -2908,13 +2951,139 @@
     }
   },
   "value_evidence_bridge_merge_status": "MERGED",
-  "value_evidence_score": 78.27,
+  "value_evidence_score": 78.58,
   "value_evidence_label": "VALUE_EVIDENCE_STRONG",
   "next_checkpoints_refined": [
     "고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인",
     "양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인",
     "매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인",
-    "IP 품질: claims 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화",
+    "IP 품질: claims, citations 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화",
     "마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인"
-  ]
+  ],
+  "technology_lifecycle": {
+    "status": "OK",
+    "overall_lifecycle_stage": "DECLINE_OR_SHIFT",
+    "overall_lifecycle_score": 48.55,
+    "summary": "power_thermal_efficiency, bump_rdl_interposer, semiconductor_test 관련 최근 출원 밀도가 약해져 쇠퇴 또는 차세대 기술 전환 가능성을 점검해야 합니다.",
+    "top_lifecycle_keywords": [
+      {
+        "keyword": "power_thermal_efficiency",
+        "stage": "GROWTH",
+        "score": 67.59,
+        "recent_count": 24,
+        "trend_ratio": 1.379
+      },
+      {
+        "keyword": "bump_rdl_interposer",
+        "stage": "GROWTH",
+        "score": 90.0,
+        "recent_count": 18,
+        "trend_ratio": 3.333
+      },
+      {
+        "keyword": "semiconductor_test",
+        "stage": "GROWTH",
+        "score": 73.33,
+        "recent_count": 12,
+        "trend_ratio": 1.667
+      },
+      {
+        "keyword": "process_yield_quality",
+        "stage": "DECLINE_OR_SHIFT",
+        "score": 30.0,
+        "recent_count": 8,
+        "trend_ratio": 0.417
+      },
+      {
+        "keyword": "advanced_packaging",
+        "stage": "DECLINE_OR_SHIFT",
+        "score": 30.0,
+        "recent_count": 2,
+        "trend_ratio": 0.196
+      }
+    ],
+    "external_signal_status": "NOT_PROVIDED"
+  },
+  "selected_ml_signals": {
+    "technology_lifecycle": {
+      "status": "OK",
+      "overall_lifecycle_stage": "DECLINE_OR_SHIFT",
+      "overall_lifecycle_score": 48.55,
+      "summary": "power_thermal_efficiency, bump_rdl_interposer, semiconductor_test 관련 최근 출원 밀도가 약해져 쇠퇴 또는 차세대 기술 전환 가능성을 점검해야 합니다.",
+      "top_lifecycle_keywords": [
+        {
+          "keyword": "power_thermal_efficiency",
+          "stage": "GROWTH",
+          "score": 67.59,
+          "recent_count": 24,
+          "trend_ratio": 1.379
+        },
+        {
+          "keyword": "bump_rdl_interposer",
+          "stage": "GROWTH",
+          "score": 90.0,
+          "recent_count": 18,
+          "trend_ratio": 3.333
+        },
+        {
+          "keyword": "semiconductor_test",
+          "stage": "GROWTH",
+          "score": 73.33,
+          "recent_count": 12,
+          "trend_ratio": 1.667
+        },
+        {
+          "keyword": "process_yield_quality",
+          "stage": "DECLINE_OR_SHIFT",
+          "score": 30.0,
+          "recent_count": 8,
+          "trend_ratio": 0.417
+        },
+        {
+          "keyword": "advanced_packaging",
+          "stage": "DECLINE_OR_SHIFT",
+          "score": 30.0,
+          "recent_count": 2,
+          "trend_ratio": 0.196
+        }
+      ],
+      "external_signal_status": "NOT_PROVIDED"
+    },
+    "technology_lifecycle_score": 48.55,
+    "technology_lifecycle_stage": "DECLINE_OR_SHIFT",
+    "certification_standards": {
+      "status": "OK",
+      "certification_signal": "CERTIFICATION_STRONG",
+      "certification_score": 42.97,
+      "quality_gate_stage": 5,
+      "quality_gate_stage_label": "SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED",
+      "confirmed_certification_keys": [
+        "CE",
+        "FDA",
+        "ISO_45001",
+        "RoHS",
+        "SEMICONDUCTOR_QUALIFICATION"
+      ],
+      "evidence_count": 9,
+      "summary": "CE, FDA, ISO_45001, RoHS, SEMICONDUCTOR_QUALIFICATION 관련 근거가 확인되어 고객 품질·상용화 게이트 통과 가능성을 강하게 보강합니다. 단계: SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED."
+    },
+    "certification_score": 42.97,
+    "certification_signal": "CERTIFICATION_STRONG"
+  },
+  "certification_standards": {
+    "status": "OK",
+    "certification_signal": "CERTIFICATION_STRONG",
+    "certification_score": 42.97,
+    "quality_gate_stage": 5,
+    "quality_gate_stage_label": "SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED",
+    "confirmed_certification_keys": [
+      "CE",
+      "FDA",
+      "ISO_45001",
+      "RoHS",
+      "SEMICONDUCTOR_QUALIFICATION"
+    ],
+    "evidence_count": 9,
+    "summary": "CE, FDA, ISO_45001, RoHS, SEMICONDUCTOR_QUALIFICATION 관련 근거가 확인되어 고객 품질·상용화 게이트 통과 가능성을 강하게 보강합니다. 단계: SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED."
+  }
 }

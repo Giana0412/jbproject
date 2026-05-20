@@ -18,9 +18,9 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 from .collector import (
     fetch_ecos, show_item_codes, merge_dfs,
-    fetch_yf, fetch_fred, fetch_oecd_cli, fetch_gdelt_news,
+    fetch_yf, fetch_fred, fetch_fred_daily, fetch_oecd_cli, fetch_gdelt_news,
 )
-from .normalizer import normalize, normalize_news, normalize_rare_earth, normalize_helium
+from .normalizer import clean_text_frame, normalize, normalize_news, normalize_rare_earth, normalize_helium
 from .validator import validate_dataset
 from common.data_paths import macro_common_dir
 from .worldmonitor_fallbacks import (
@@ -30,6 +30,8 @@ from .worldmonitor_fallbacks import (
 )
 from . import material_collectors
 from .manual_macro_signals import build_bigtech_credit_macro_signals
+from .market_indices import collect_market_index_benchmarks
+from .schema_tools import prepare_official_macro_csv
 
 
 # ============================================================
@@ -55,12 +57,170 @@ def parse_date(raw):
         return pd.NaT
 
 
+def attach_monthly_policy_rate_to_daily(
+    df_daily: pd.DataFrame,
+    df_monthly_rate: pd.DataFrame,
+    rate_col: str = "한국은행_기준금리",
+) -> pd.DataFrame:
+    """
+    ECOS 월별 기준금리 공식값을 일별 df_daily 날짜축에 붙인다.
+
+    이유:
+    - 한국은행 기준금리는 정책 결정일 기준으로 변하지만,
+      ECOS 테이블/주기 조합에 따라 D 조회가 빈 값으로 올 수 있다.
+    - Macro Agent 일별 입력에는 일별 컬럼이 필요하므로,
+      월별 공식값을 일별 날짜축에 forward-fill로 확장한다.
+    """
+    if df_daily is None or df_daily.empty:
+        return df_daily
+
+    if df_monthly_rate is None or df_monthly_rate.empty:
+        print(f"⚠️ [{rate_col}] 월별 기준금리 데이터 없음 → 일별 부착 생략")
+        return df_daily
+
+    daily = df_daily.copy()
+    monthly = df_monthly_rate.copy()
+
+    daily["date"] = pd.to_datetime(daily["date"], errors="coerce")
+    monthly["date"] = pd.to_datetime(monthly["date"], errors="coerce")
+
+    if rate_col not in monthly.columns:
+        alt_cols = [c for c in monthly.columns if "기준금리" in c and c != "date"]
+        if alt_cols:
+            monthly = monthly.rename(columns={alt_cols[0]: rate_col})
+        else:
+            print(f"⚠️ [{rate_col}] 월별 기준금리 컬럼 없음 → 일별 부착 생략")
+            return df_daily
+
+    monthly = monthly[["date", rate_col]].dropna()
+    monthly = monthly.sort_values("date")
+    monthly["date"] = monthly["date"].dt.to_period("M").dt.to_timestamp()
+
+    rate_daily = pd.DataFrame({"date": daily["date"].dropna().sort_values().unique()})
+    rate_daily["month"] = rate_daily["date"].dt.to_period("M").dt.to_timestamp()
+
+    rate_monthly = monthly.rename(columns={"date": "month"})
+    rate_daily = rate_daily.merge(rate_monthly, on="month", how="left")
+    rate_daily[rate_col] = rate_daily[rate_col].ffill().bfill()
+    rate_daily = rate_daily[["date", rate_col]]
+
+    if rate_col in daily.columns:
+        daily = daily.drop(columns=[rate_col])
+
+    daily = daily.merge(rate_daily, on="date", how="left")
+
+    print(f"✅ [{rate_col}] 월별 공식값을 일별 파일에 부착 완료")
+    return daily
+
+
 def make_reg_row(country, reg_type, date, title, url, source):
     return {
         "country": country, "type": reg_type,
         "date": date, "title": clean(title),
         "url": url, "source": source,
     }
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, str(default)))
+    except Exception:
+        return default
+
+
+def _env_str(name: str, default: str) -> str:
+    value = os.getenv(name)
+    return value if value not in (None, "") else default
+
+
+def _merge_on_date(frames: list[pd.DataFrame | None]) -> pd.DataFrame | None:
+    result = None
+    for frame in frames:
+        if frame is None or frame.empty:
+            continue
+        tmp = normalize(frame)
+        if tmp is None or tmp.empty:
+            continue
+        result = tmp.copy() if result is None else pd.merge(result, tmp, on="date", how="outer", sort=True)
+    if result is None:
+        return None
+    return normalize(result)
+
+
+def _resample_to_monthly(frame: pd.DataFrame | None) -> pd.DataFrame | None:
+    if frame is None or frame.empty or "date" not in frame.columns:
+        return None
+    df = normalize(frame)
+    if df is None or df.empty:
+        return None
+    df = df.copy()
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df = df.dropna(subset=["date"]).sort_values("date")
+    if df.empty:
+        return None
+    df["date"] = df["date"].dt.to_period("M").dt.to_timestamp("M")
+    numeric_cols = [c for c in df.columns if c != "date" and pd.api.types.is_numeric_dtype(df[c])]
+    text_cols = [c for c in df.columns if c != "date" and c not in numeric_cols]
+    agg: dict[str, object] = {c: "last" for c in numeric_cols}
+    for col in text_cols:
+        agg[col] = "last"
+    return df.groupby("date", as_index=False).agg(agg).sort_values("date").reset_index(drop=True)
+
+
+def _expand_to_daily(frame: pd.DataFrame | None, daily_dates: pd.Series | list[pd.Timestamp]) -> pd.DataFrame | None:
+    if frame is None or frame.empty or "date" not in frame.columns:
+        return None
+    df = normalize(frame)
+    if df is None or df.empty:
+        return None
+    dates = pd.to_datetime(pd.Series(list(daily_dates)), errors="coerce").dropna().drop_duplicates().sort_values()
+    if dates.empty:
+        dates = pd.date_range(df["date"].min(), df["date"].max(), freq="D")
+    base = pd.DataFrame({"date": dates})
+    src = df.copy().sort_values("date")
+    return pd.merge_asof(base.sort_values("date"), src.sort_values("date"), on="date", direction="backward")
+
+
+def _align_daily_monthly(
+    daily_frames: list[pd.DataFrame | None],
+    monthly_frames: list[pd.DataFrame | None],
+) -> tuple[pd.DataFrame | None, pd.DataFrame | None]:
+    """Make macro_일별 and macro_월별 carry the same indicator universe.
+
+    - 일별: native daily values + native monthly/quarterly values forward-filled to the daily date axis.
+    - 월별: daily values resampled to month-end + native monthly/quarterly values.
+    """
+    daily_native = _merge_on_date(daily_frames)
+    monthly_native = _merge_on_date(monthly_frames)
+
+    if daily_native is not None and not daily_native.empty:
+        date_axis = daily_native["date"]
+    elif monthly_native is not None and not monthly_native.empty:
+        start, end = monthly_native["date"].min(), monthly_native["date"].max()
+        date_axis = pd.Series(pd.date_range(start, end, freq="D"))
+    else:
+        return None, None
+
+    monthly_as_daily = _expand_to_daily(monthly_native, date_axis)
+    macro_daily = _merge_on_date([daily_native, monthly_as_daily])
+
+    daily_as_monthly = _resample_to_monthly(daily_native)
+    monthly_native_eom = _resample_to_monthly(monthly_native)
+    macro_monthly = _merge_on_date([daily_as_monthly, monthly_native_eom])
+
+    return macro_daily, macro_monthly
+
+
+def _safe_write_csv(df: pd.DataFrame, path: Path) -> None:
+    """Write a macro CSV after official schema/outlier hygiene.
+
+    Missing columns are added as NA and outliers are masked as NA.  No sample or
+    arbitrary substitute values are generated here.
+    """
+    clean = clean_text_frame(df)
+    clean = prepare_official_macro_csv(clean, path)
+    clean.to_csv(path, index=False, encoding="utf-8-sig")
+
 
 
 # ============================================================
@@ -80,9 +240,9 @@ re_session = requests.Session()
 re_session.headers.update(HEADERS)
 
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=8))
+@retry(stop=stop_after_attempt(int(os.getenv("MACRO_HTTP_RETRY_TOTAL", "1"))), wait=wait_exponential(multiplier=0.3, min=0.3, max=2))
 def safe_get(url, **kwargs):
-    r = re_session.get(url, timeout=40, **kwargs)
+    r = re_session.get(url, timeout=float(os.getenv("MACRO_HTTP_TIMEOUT_SEC", "5")), **kwargs)
     r.raise_for_status()
     return r
 
@@ -290,21 +450,12 @@ def _valid_api_key(value):
 def _today_stage_files(save_dir: Path, today_str: str) -> dict[str, Path | None]:
     """Return today's canonical macro output files if they exist.
 
-    Data Intake is expensive because ECOS/FRED/OECD/GDELT/RSS/USGS are all
-    external calls. This helper lets the pipeline reuse same-day outputs and
-    prevents Chair runs from recollecting the same data repeatedly.
+    Data Intake uses a consolidated macro output layout with only three files.
     """
     wanted = {
-        "ecos_daily": f"ecos_일별_{today_str}.csv",
-        "ecos_monthly": f"ecos_월별_{today_str}.csv",
-        "ecos_quarterly": f"ecos_분기별_{today_str}.csv",
-        "ext_daily": f"ext_일별_{today_str}.csv",
-        "ext_monthly": f"ext_월별_{today_str}.csv",
-        "rare_earth": f"희토류_{today_str}.csv",
-        "helium": f"헬륨_{today_str}.csv",
-        "supply_chain": f"반도체_공급망_리스크_{today_str}.csv",
-        "news": f"뉴스_{today_str}.csv",
-        "regulation": f"규제_{today_str}.csv",
+        "macro_daily": f"macro_일별_{today_str}.csv",
+        "macro_monthly": f"macro_월별_{today_str}.csv",
+        "macro_common": f"macro_공통_{today_str}.csv",
     }
     out: dict[str, Path | None] = {}
     for key, name in wanted.items():
@@ -322,7 +473,7 @@ def _reuse_today_outputs_if_complete(save_dir: Path, today_str: str) -> bool:
     missing = [key for key, path in files.items() if path is None]
     if missing:
         return False
-    print("\n♻️ Macro Intake: 오늘 날짜 산출물이 이미 모두 있어 재수집을 생략합니다.")
+    print("\n♻️ Macro Intake: 오늘 날짜 통합 macro 출력물이 이미 모두 있어 재수집을 생략합니다.")
     print("   강제 재수집이 필요하면 PowerShell에서 $env:MACRO_FORCE_REFRESH='1' 설정 후 재실행하세요.")
     for key, path in files.items():
         if path is not None:
@@ -360,13 +511,34 @@ def _write_run_summary(save_dir: Path, today_str: str) -> None:
         pd.DataFrame(rows).to_csv(save_dir / "macro_run_summary_latest.csv", index=False, encoding="utf-8-sig")
 
 
+def _cleanup_legacy_macro_files(save_dir: Path) -> None:
+    patterns = [
+        "ecos_*.csv",
+        "ext_*.csv",
+        "희토류_*.csv",
+        "헬륨_*.csv",
+        "반도체_공급망_리스크_*.csv",
+        "AI_크레딧_리스크_*.csv",
+        "뉴스_*.csv",
+        "규제_*.csv",
+        "반도체_뉴스_fallback_*.csv",
+        "규제_fallback_*.csv",
+    ]
+    for pattern in patterns:
+        for path in save_dir.glob(pattern):
+            try:
+                path.unlink()
+            except Exception:
+                pass
+
+
 def _gdelt_get(params, *, timeout=35):
     global _GDELT_LAST_REQUEST_TS
 
     if not _env_bool("MACRO_ENABLE_GDELT", True):
         return None, "disabled"
 
-    min_interval = _env_float("MACRO_GDELT_MIN_INTERVAL_SEC", 15)
+    min_interval = _env_float("MACRO_GDELT_MIN_INTERVAL_SEC", 0.8)
     elapsed = time.time() - _GDELT_LAST_REQUEST_TS
     if elapsed < min_interval:
         time.sleep(min_interval - elapsed + random.uniform(0.3, 1.2))
@@ -450,14 +622,14 @@ def fetch_news_gdelt_ext(keyword, label, retries=None):
         retries = 1 if _env_bool("MACRO_GDELT_RETRY_ON_429", False) else 0
     params = {
         "query": f"{keyword} sourcelang:english",
-        "mode": "artlist", "maxrecords": int(os.getenv("MACRO_GDELT_MAXRECORDS", "5")),
+        "mode": "artlist", "maxrecords": int(os.getenv("MACRO_GDELT_MAXRECORDS", "3")),
         "format": "json", "sort": "DateDesc", "timespan": "30d",
     }
     for attempt in range(retries + 1):
         data, err = _gdelt_get(params, timeout=35)
         if err:
             if "rate_limited_429" in err and attempt < retries:
-                wait = _env_float("MACRO_GDELT_429_SLEEP_SEC", 35)
+                wait = _env_float("MACRO_GDELT_429_SLEEP_SEC", 3)
                 print(f"  ⏳ GDELT [{label}] 429 회피 대기 {int(wait)}초")
                 time.sleep(wait + random.uniform(1, 3))
                 continue
@@ -511,7 +683,7 @@ def fetch_rss(category, today):
                     "url": entry.get("link", ""),
                     "domain": feed_url.split("/")[2],
                 })
-            time.sleep(0.5)
+            time.sleep(_env_float("MACRO_API_LOOP_SLEEP_SEC", 0.05))
         except Exception as e:
             print(f"  ⚠️ RSS 피드 오류 ({feed_url[:40]}...): {e}")
 
@@ -598,14 +770,14 @@ def fetch_reg_gdelt(query, country, reg_type, source_name, retries=None):
         retries = 1 if _env_bool("MACRO_GDELT_RETRY_ON_429", False) else 0
     # REG_GDELT_QUERIES already includes sourcelang filters.
     params = {
-        "query": query, "mode": "artlist", "maxrecords": int(os.getenv("MACRO_GDELT_MAXRECORDS", "5")),
+        "query": query, "mode": "artlist", "maxrecords": int(os.getenv("MACRO_GDELT_MAXRECORDS", "3")),
         "format": "json", "sort": "DateDesc", "timespan": "30d",
     }
     for attempt in range(retries + 1):
         data, err = _gdelt_get(params, timeout=35)
         if err:
             if "rate_limited_429" in err and attempt < retries:
-                wait = _env_float("MACRO_GDELT_429_SLEEP_SEC", 35)
+                wait = _env_float("MACRO_GDELT_429_SLEEP_SEC", 3)
                 print(f"  ⏳ {source_name}: 429 회피 대기 {int(wait)}초")
                 time.sleep(wait + random.uniform(1, 3))
                 continue
@@ -703,15 +875,19 @@ def run():
     tz_hours = int(os.getenv("MACRO_INTAKE_TZ_HOURS", "9"))
     TODAY = datetime.now(timezone(timedelta(hours=tz_hours))).replace(tzinfo=None)
 
-    D_START  = (TODAY - timedelta(days=365 * 3)).strftime("%Y%m%d")
+    # Fast default: use a recent-enough rolling window for percentile/level criteria.
+    # Override with MACRO_HISTORY_START_YEAR=1900 only when a full historical rebuild is required.
+    history_start_year = _env_int("MACRO_HISTORY_START_YEAR", 2018)
+    start_date = datetime(history_start_year, 1, 1)
+    D_START  = _env_str("MACRO_D_START", start_date.strftime("%Y%m%d"))
     D_END    = TODAY.strftime("%Y%m%d")
-    M_START  = (TODAY - timedelta(days=365 * 5)).strftime("%Y%m")
+    M_START  = _env_str("MACRO_M_START", start_date.strftime("%Y%m"))
     M_END    = TODAY.strftime("%Y%m")
-    FRED_START = (TODAY - timedelta(days=365 * 5)).strftime("%Y-%m-%d")
+    FRED_START = _env_str("MACRO_FRED_START", start_date.strftime("%Y-%m-%d"))
     FRED_END   = TODAY.strftime("%Y-%m-%d")
-    Q_START  = f"{TODAY.year - 7}Q1"
+    Q_START  = _env_str("MACRO_Q_START", f"{history_start_year}Q1")
     Q_END    = f"{TODAY.year}Q4"
-    YF_START = (TODAY - timedelta(days=365 * 3)).strftime("%Y-%m-%d")
+    YF_START = _env_str("MACRO_YF_START", start_date.strftime("%Y-%m-%d"))
     YF_END   = TODAY.strftime("%Y-%m-%d")
 
     # Macro 원천 데이터는 전역 공통 경로 하나로 통일한다.
@@ -724,12 +900,15 @@ def run():
         _write_run_summary(SAVE_DIR, today_str)
         return
 
+    _cleanup_legacy_macro_files(SAVE_DIR)
+
     # ============================================================
     # 1. ECOS
     # ============================================================
     print("\n📊 ECOS 데이터 수집 시작")
 
-    show_item_codes("817Y002")
+    if _env_bool("MACRO_SHOW_ITEM_CODES", False):
+        show_item_codes("817Y002")
 
     daily_list = [
         normalize(fetch_ecos("817Y002", "D", D_START, D_END, "010210000", label="국고채_10년")),
@@ -747,6 +926,8 @@ def run():
     df_daily = merge_dfs([df for df in daily_list if df is not None and not df.empty])
     if df_daily is not None:
         df_daily = normalize(df_daily)
+        if "국고채_10년" in df_daily.columns and "국고채_3년" in df_daily.columns:
+            df_daily["국고채_10년_3년_스프레드"] = df_daily["국고채_10년"] - df_daily["국고채_3년"]
         if "국고채_3년" in df_daily.columns:
             if "회사채_AA-" in df_daily.columns:
                 df_daily["신용스프레드_AA-"] = df_daily["회사채_AA-"] - df_daily["국고채_3년"]
@@ -754,7 +935,7 @@ def run():
                 df_daily["신용스프레드_BBB-"] = df_daily["회사채_BBB-"] - df_daily["국고채_3년"]
         print("📊 ECOS 일별 완료")
 
-    time.sleep(0.3)
+    time.sleep(_env_float("MACRO_SHORT_SLEEP_SEC", 0.05))
 
     monthly_list = [
         normalize(fetch_ecos("722Y001", "M", M_START, M_END, "0101000",     label="한국_기준금리")),
@@ -769,6 +950,15 @@ def run():
     df_monthly = merge_dfs([df for df in monthly_list if df is not None and not df.empty])
     if df_monthly is not None:
         df_monthly = normalize(df_monthly)
+        if "한국은행_기준금리" in df_monthly.columns and "한국_기준금리" not in df_monthly.columns:
+            df_monthly = df_monthly.rename(columns={"한국은행_기준금리": "한국_기준금리"})
+
+    if df_daily is not None and df_monthly is not None:
+        df_daily = attach_monthly_policy_rate_to_daily(
+            df_daily=df_daily,
+            df_monthly_rate=df_monthly,
+            rate_col="한국은행_기준금리",
+        )
 
     quarterly_list = [
         normalize(fetch_ecos("200Y102", "Q", Q_START, Q_END, "10111", label="GDP성장률_전기비")),
@@ -782,15 +972,6 @@ def run():
     validate_dataset(df_daily,     "ecos_daily")
     validate_dataset(df_monthly,   "ecos_monthly")
     validate_dataset(df_quarterly, "ecos_quarterly")
-
-    for file in SAVE_DIR.glob("ecos_*.csv"):
-        file.unlink()
-    for name, df in [("일별", df_daily), ("월별", df_monthly), ("분기별", df_quarterly)]:
-        if df is not None and not df.empty:
-            fname = SAVE_DIR / f"ecos_{name}_{today_str}.csv"
-            df.to_csv(fname, index=False, encoding="utf-8-sig")
-            print(f"✅ 저장 완료: {fname}")
-
     print("🎉 ECOS 완료")
 
     # ============================================================
@@ -798,9 +979,22 @@ def run():
     # ============================================================
     print("\n📊 외부 거시지표 수집 시작")
 
+    # ext_일별:
+    # - 미국_국채_10년: 글로벌 장기 금리, 한국 딥테크 할인율 참고용
+    # - 미국_국채_13주: 단기 금리, 10Y-13W 스프레드를 통한 경기 사이클 확인
+    # - 달러인덱스_DXY: 글로벌 달러 강세/약세 지표, 원달러와 함께 교차 검증
+    # - 유가_WTI/Brent: 원가 부담·인플레이션과 경기 회복 신호가 혼재하므로 평균/스프레드로 보완
+    # - 천연가스: 에너지 비용·AI/데이터센터 전력 비용 부담 지표로 해석
+    # - 구리: 경기 선행 신호이자 원자재 수요/원가 압력 참고용
+
     ext_daily_list = [
+        fetch_fred_daily("DFF",       "미국_연방기금금리_DFF",       FRED_START, FRED_END),
+        fetch_fred_daily("DFEDTARU",  "미국_정책금리_상단",          FRED_START, FRED_END),
+        fetch_fred_daily("DFEDTARL",  "미국_정책금리_하단",          FRED_START, FRED_END),
+
         fetch_yf("^TNX",     "미국_국채_10년",  YF_START, YF_END),
         fetch_yf("^IRX",     "미국_국채_13주",  YF_START, YF_END),
+        fetch_fred_daily("DGS2", "미국_국채_2년",   FRED_START, FRED_END),
         fetch_yf("DX-Y.NYB", "달러인덱스_DXY",  YF_START, YF_END),
         fetch_yf("CL=F",     "유가_WTI",        YF_START, YF_END),
         fetch_yf("BZ=F",     "유가_Brent",      YF_START, YF_END),
@@ -811,9 +1005,24 @@ def run():
     df_ext_daily = merge_dfs([normalize(df) for df in ext_daily_list if df is not None and not df.empty])
     if df_ext_daily is not None:
         df_ext_daily = normalize(df_ext_daily)
+        if "미국_국채_10년" in df_ext_daily.columns and "미국_국채_13주" in df_ext_daily.columns:
+            df_ext_daily["미국_국채_10년_13주_스프레드"] = (
+                df_ext_daily["미국_국채_10년"] - df_ext_daily["미국_국채_13주"]
+            )
+        if "미국_국채_10년" in df_ext_daily.columns and "미국_국채_2년" in df_ext_daily.columns:
+            df_ext_daily["미국_국채_10년_2년_스프레드"] = (
+                df_ext_daily["미국_국채_10년"] - df_ext_daily["미국_국채_2년"]
+            )
+        if "유가_WTI" in df_ext_daily.columns and "유가_Brent" in df_ext_daily.columns:
+            df_ext_daily["유가_평균"] = df_ext_daily[["유가_WTI", "유가_Brent"]].mean(axis=1)
+            df_ext_daily["유가_브렌트_WTI_스프레드"] = (
+                df_ext_daily["유가_Brent"] - df_ext_daily["유가_WTI"]
+            )
+        if "구리" in df_ext_daily.columns and "천연가스" in df_ext_daily.columns:
+            df_ext_daily["구리_천연가스_평균"] = df_ext_daily[["구리", "천연가스"]].mean(axis=1)
         print("📊 외부 일별 완료")
 
-    time.sleep(0.3)
+    time.sleep(_env_float("MACRO_SHORT_SLEEP_SEC", 0.05))
 
     ext_monthly_list = [
         fetch_fred("FEDFUNDS",        "미국_기준금리_FFR",     FRED_START, FRED_END),
@@ -844,15 +1053,23 @@ def run():
     else:
         print("⚠️ ext_monthly 데이터 없음 → 검증 생략")
 
-    for file in SAVE_DIR.glob("ext_*.csv"):
-        file.unlink()
-    for name, df in [("일별", df_ext_daily), ("월별", df_ext_monthly)]:
-        if df is not None and not df.empty:
-            fname = SAVE_DIR / f"ext_{name}_{today_str}.csv"
-            df.to_csv(fname, index=False, encoding="utf-8-sig")
-            print(f"✅ 저장 완료: {fname}")
-
     print("🎉 외부 거시지표 완료")
+
+    # ============================================================
+    # 2-1. 시장 공통 벤치마크 지수
+    # ============================================================
+    # Macro Agent가 개별 기업 부진, 한국 시장 risk-off, 반도체 섹터 동반 약세를
+    # 분리해서 볼 수 있도록 KOSPI/KOSDAQ/섹터/미국 대표 지수를 일별 입력에 합친다.
+    df_market_indices = collect_market_index_benchmarks(YF_START, YF_END)
+    if df_market_indices is not None and not df_market_indices.empty:
+        if df_ext_daily is not None and not df_ext_daily.empty:
+            df_ext_daily = pd.merge(df_ext_daily, df_market_indices, on="date", how="outer", sort=True)
+        else:
+            df_ext_daily = df_market_indices.copy()
+        df_ext_daily = normalize(df_ext_daily)
+        validate_dataset(df_ext_daily, "ext_daily")
+    else:
+        print("⚠️ 시장 공통 벤치마크 지수 없음 → Macro Agent 시장/섹터 분해 점수 생략 가능")
 
     # ============================================================
     # 3. 희토류 + 헬륨
@@ -870,14 +1087,10 @@ def run():
             tmp["source"] = src
             rare_frames.append(tmp)
 
-    for file in SAVE_DIR.glob("희토류_*.csv"):
-        file.unlink()
     if rare_frames:
         df_rare_all = pd.concat(rare_frames, ignore_index=True, sort=False)
-        fname = SAVE_DIR / f"희토류_{today_str}.csv"
-        df_rare_all.to_csv(fname, index=False, encoding="utf-8-sig")
-        print(f"✅ 저장 완료: {fname}")
     else:
+        df_rare_all = None
         print("⚠️ 희토류 데이터 없음")
 
     df_he_usgs = material_collectors.fetch_usgs_helium(TODAY)
@@ -891,14 +1104,10 @@ def run():
             tmp["source"] = src
             helium_frames.append(tmp)
 
-    for file in SAVE_DIR.glob("헬륨_*.csv"):
-        file.unlink()
     if helium_frames:
         df_helium_all = pd.concat(helium_frames, ignore_index=True, sort=False)
-        fname = SAVE_DIR / f"헬륨_{today_str}.csv"
-        df_helium_all.to_csv(fname, index=False, encoding="utf-8-sig")
-        print(f"✅ 저장 완료: {fname}")
     else:
+        df_helium_all = None
         print("⚠️ 헬륨 데이터 없음")
 
     print("🎉 희토류 + 헬륨 완료")
@@ -908,13 +1117,7 @@ def run():
     # ============================================================
     print("\n🧭 반도체 공급망/소재/항만 리스크 보강 수집 시작")
     df_supply_risk = collect_semiconductor_supply_chain_risks(TODAY)
-    for file in SAVE_DIR.glob("반도체_공급망_리스크_*.csv"):
-        file.unlink()
-    if df_supply_risk is not None and not df_supply_risk.empty:
-        fname = SAVE_DIR / f"반도체_공급망_리스크_{today_str}.csv"
-        df_supply_risk.to_csv(fname, index=False, encoding="utf-8-sig")
-        print(f"✅ 저장 완료: {fname} ({len(df_supply_risk)}건)")
-    else:
+    if df_supply_risk is None or df_supply_risk.empty:
         print("⚠️ 반도체 공급망/소재/항만 리스크 보강 데이터 없음")
 
     # ============================================================
@@ -922,13 +1125,7 @@ def run():
     # ============================================================
     print("\n🏦 AI/빅테크 크레딧 스프레드 리스크 보강 저장")
     df_bigtech_credit = build_bigtech_credit_macro_signals(TODAY)
-    for file in SAVE_DIR.glob("AI_크레딧_리스크_*.csv"):
-        file.unlink()
-    if df_bigtech_credit is not None and not df_bigtech_credit.empty:
-        fname = SAVE_DIR / f"AI_크레딧_리스크_{today_str}.csv"
-        df_bigtech_credit.to_csv(fname, index=False, encoding="utf-8-sig")
-        print(f"✅ 저장 완료: {fname} ({len(df_bigtech_credit)}건)")
-    else:
+    if df_bigtech_credit is None or df_bigtech_credit.empty:
         print("⚠️ AI/빅테크 크레딧 스프레드 리스크 보강 데이터 없음")
 
     # ============================================================
@@ -941,26 +1138,19 @@ def run():
         df = fetch_news_gdelt_ext(kw, label)
         if not df.empty:
             news_dfs.append(df)
-        time.sleep(_env_float("MACRO_GDELT_LOOP_SLEEP_SEC", 2))
+        time.sleep(_env_float("MACRO_GDELT_LOOP_SLEEP_SEC", 0.05))
 
     for category in RSS_FEEDS:
         df = fetch_rss(category, TODAY)
         if not df.empty:
             news_dfs.append(df)
-        time.sleep(1)
+        time.sleep(_env_float("MACRO_RSS_LOOP_SLEEP_SEC", 0.05))
 
     # GDELT/Reuters RSS가 막히거나 부족할 때 WorldMonitor 참고형 Google News/RSS fallback 추가
     df_wm_news = fetch_semiconductor_worldmonitor_news(TODAY)
-    for file in SAVE_DIR.glob("반도체_뉴스_fallback_*.csv"):
-        file.unlink()
     if df_wm_news is not None and not df_wm_news.empty:
-        wm_news_path = SAVE_DIR / f"반도체_뉴스_fallback_{today_str}.csv"
-        df_wm_news.to_csv(wm_news_path, index=False, encoding="utf-8-sig")
-        print(f"✅ 보조 저장 완료: {wm_news_path} ({len(df_wm_news)}건)")
         news_dfs.append(df_wm_news)
 
-    for file in SAVE_DIR.glob("뉴스_*.csv"):
-        file.unlink()
     if news_dfs:
         df_news = pd.concat(news_dfs, ignore_index=True)
         df_news["_key"] = df_news["title"].str[:40].str.lower()
@@ -968,10 +1158,8 @@ def run():
                           .drop(columns=["_key"])
                           .sort_values(["category", "date"], ascending=[True, False])
                           .reset_index(drop=True))
-        fname = SAVE_DIR / f"뉴스_{today_str}.csv"
-        df_news.to_csv(fname, index=False, encoding="utf-8-sig")
-        print(f"✅ 저장 완료: {fname} ({len(df_news)}건)")
     else:
+        df_news = None
         print("⚠️ 외신 뉴스 없음")
 
     print("🎉 외신 뉴스 완료")
@@ -992,36 +1180,29 @@ def run():
         df = fetch_newsapi_reg(query, country, reg_type, source, NEWS_API_KEY)
         if not df.empty:
             reg_dfs.append(df)
-        time.sleep(0.5)
+        time.sleep(_env_float("MACRO_API_LOOP_SLEEP_SEC", 0.05))
 
     print("\n▶ GDELT 규제 수집 중...")
     for query, country, reg_type, source in REG_GDELT_QUERIES:
         df = fetch_reg_gdelt(query, country, reg_type, source)
         if not df.empty:
             reg_dfs.append(df)
-        time.sleep(_env_float("MACRO_GDELT_LOOP_SLEEP_SEC", 2))
+        time.sleep(_env_float("MACRO_GDELT_LOOP_SLEEP_SEC", 0.05))
 
     print("\n▶ Serper 수집 중...")
     for query, country, reg_type, source in SERPER_QUERIES:
         df = fetch_serper_reg(query, country, reg_type, source, SERPER_API_KEY)
         if not df.empty:
             reg_dfs.append(df)
-        time.sleep(0.5)
+        time.sleep(_env_float("MACRO_API_LOOP_SLEEP_SEC", 0.05))
 
     print("\n▶ WorldMonitor 참고형 공식/RSS 규제 fallback 수집 중...")
     df_wm_reg = fetch_regulatory_worldmonitor_fallback(TODAY)
-    for file in SAVE_DIR.glob("규제_fallback_*.csv"):
-        file.unlink()
     if df_wm_reg is not None and not df_wm_reg.empty:
-        wm_reg_path = SAVE_DIR / f"규제_fallback_{today_str}.csv"
-        df_wm_reg.to_csv(wm_reg_path, index=False, encoding="utf-8-sig")
-        print(f"✅ 보조 저장 완료: {wm_reg_path} ({len(df_wm_reg)}건)")
         reg_dfs.append(df_wm_reg)
 
     since_180d = (TODAY - timedelta(days=180)).strftime("%Y-%m-%d")
 
-    for file in SAVE_DIR.glob("규제_*.csv"):
-        file.unlink()
     if reg_dfs:
         df_reg = pd.concat(reg_dfs, ignore_index=True)
         df_reg = df_reg[
@@ -1032,13 +1213,53 @@ def run():
                         .drop(columns=["_key"])
                         .sort_values(["country", "type", "date"], ascending=[True, True, False])
                         .reset_index(drop=True))
-        fname = SAVE_DIR / f"규제_{today_str}.csv"
-        df_reg.to_csv(fname, index=False, encoding="utf-8-sig")
-        print(f"✅ 저장 완료: {fname} ({len(df_reg)}건)")
     else:
+        df_reg = None
         print("⚠️ 규제 데이터 없음")
 
     print("🎉 규제 공고 완료")
+
+    # ============================================================
+    # 6. 통합 output 파일 쓰기
+    # ============================================================
+    print("\n💾 macro_일별 / macro_월별 / macro_공통 통합 저장 시작")
+
+    df_macro_daily, df_macro_monthly = _align_daily_monthly(
+        daily_frames=[df_daily, df_ext_daily],
+        monthly_frames=[df_monthly, df_quarterly, df_ext_monthly],
+    )
+
+    common_frames = []
+    for optional_df in [df_rare_all, df_helium_all, df_supply_risk, df_bigtech_credit, df_news, df_reg]:
+        if optional_df is not None and not optional_df.empty:
+            common_frames.append(optional_df)
+    df_macro_common = pd.concat(common_frames, ignore_index=True, sort=False) if common_frames else None
+
+    for file in SAVE_DIR.glob("macro_*.csv"):
+        file.unlink()
+
+    if df_macro_daily is not None and not df_macro_daily.empty:
+        fname = SAVE_DIR / f"macro_일별_{today_str}.csv"
+        _safe_write_csv(df_macro_daily, fname)
+        print(f"✅ 저장 완료: {fname}")
+    else:
+        print("⚠️ macro_일별 데이터 없음")
+
+    if df_macro_monthly is not None and not df_macro_monthly.empty:
+        fname = SAVE_DIR / f"macro_월별_{today_str}.csv"
+        _safe_write_csv(df_macro_monthly, fname)
+        print(f"✅ 저장 완료: {fname}")
+    else:
+        print("⚠️ macro_월별 데이터 없음")
+
+    if df_macro_common is not None and not df_macro_common.empty:
+        fname = SAVE_DIR / f"macro_공통_{today_str}.csv"
+        _safe_write_csv(df_macro_common, fname)
+        print(f"✅ 저장 완료: {fname}")
+    else:
+        print("⚠️ macro_공통 데이터 없음")
+
+    print("🎉 macro 통합 출력 완료")
 
     # ============================================================
     # 완료 요약

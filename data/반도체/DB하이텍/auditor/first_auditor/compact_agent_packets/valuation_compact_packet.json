@@ -2,31 +2,31 @@
   "agent": "valuation",
   "company_name": "DB하이텍",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 52,949원이고 현재가 179,100원 대비 괴리율은 -70.44%입니다. peer 대비 P/S는 1.45배로 비교기업 중앙값 4.12배 대비 -64.82% 수준입니다. 208개 반도체 reference universe에서는 IDM/제조/메모리 기준 valuation proxy 66.53/100, label=ATTRACTIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 53,532원이고 현재가 157,300원 대비 괴리율은 -65.97%입니다. peer 대비 P/S는 1.22배로 비교기업 중앙값 3.91배 대비 -68.67% 수준입니다. 208개 반도체 reference universe에서는 IDM/제조/메모리 기준 valuation proxy 66.53/100, label=ATTRACTIVE입니다.",
   "key_thesis": [
-    "DCF: 내재주가 52,949원, 현재가 179,100원, 괴리율 -70.44%.",
-    "Peer P/S: 대상 1.45배 vs 비교기업 중앙값 4.12배, gap -64.82%.",
+    "DCF: 내재주가 53,532원, 현재가 157,300원, 괴리율 -65.97%.",
+    "Peer P/S: 대상 1.22배 vs 비교기업 중앙값 3.91배, gap -68.67%.",
     "Reference Universe: 208개 반도체 universe, IDM/제조/메모리 peer group 40개, valuation proxy 66.53/100(ATTRACTIVE).",
-    "Valuation scorecard: 53.57/100, label=VALUATION_NEUTRAL, validation=PASS.",
-    "할인율/가치: WACC 13.42%, DCF 기업가치 27,350.3억원, 지분가치 23,095.0억원."
+    "Valuation scorecard: 54.79/100, label=VALUATION_NEUTRAL, validation=PASS.",
+    "할인율/가치: WACC 13.30%, DCF 기업가치 27,604.4억원, 지분가치 23,349.1억원."
   ],
   "key_risks": [
-    "WACC가 13.42%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 13.30%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "가격 리스크: MDD -65.61%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 52.49% 수준입니다."
+    "변동성: 연환산 변동성 52.88% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "보유",
-    "implied_price_krw": 52949.23334374221,
-    "current_price_krw": 179100.0,
-    "upside_downside_pct": -0.7043593894821764,
-    "wacc": 0.1341503261941276,
-    "enterprise_value": 2735027371194.9727,
-    "equity_value": 2309495553275.9727,
-    "target_psr": 1.4482776505645494,
-    "peer_median_psr": 4.116206305658816,
-    "psr_gap": -0.6481523172020052,
-    "valuation_scorecard_score": 53.57,
+    "original_agent_view_reference": "매도",
+    "implied_price_krw": 53531.939883609084,
+    "current_price_krw": 157300.0,
+    "upside_downside_pct": -0.6596825182224471,
+    "wacc": 0.13304451422840743,
+    "enterprise_value": 2760443379656.338,
+    "equity_value": 2334911561737.338,
+    "target_psr": 1.2249554479584128,
+    "peer_median_psr": 3.9097339872711383,
+    "psr_gap": -0.6866908459893993,
+    "valuation_scorecard_score": 54.79,
     "valuation_scorecard_label": "VALUATION_NEUTRAL",
     "reference_universe_rows": 208,
     "target_peer_group": "IDM/제조/메모리",
@@ -55,30 +55,92 @@
     "Peer P/S 저평가가 수익성·성장성 차이 때문인지",
     "Reference universe의 valuation proxy와 credit proxy 괴리"
   ],
-  "output_files": {},
-  "validation": {},
+  "output_files": {
+    "workbook_xlsx": "data/반도체/DB하이텍/valuation/dbhitek_valuation_workbook.xlsx",
+    "metrics_json": "data/반도체/DB하이텍/valuation/dbhitek_valuation_metrics.json",
+    "dashboard_payload_json": "data/반도체/DB하이텍/valuation/dbhitek_dashboard_payload.json",
+    "validation_json": "data/반도체/DB하이텍/valuation/dbhitek_valuation_validation.json",
+    "report_md": "data/반도체/DB하이텍/valuation/dbhitek_valuation_report.md",
+    "source_map_json": "data/반도체/DB하이텍/valuation/dbhitek_source_map.json"
+  },
+  "validation": {
+    "status": "PASS",
+    "issues": [
+      {
+        "severity": "INFO",
+        "code": "NO_MAJOR_WARNINGS",
+        "message": "주요 validation warning 없음"
+      }
+    ],
+    "audit_trail": [
+      {
+        "step": "normalized_financials",
+        "status": "OK",
+        "rows": 5
+      },
+      {
+        "step": "price_history",
+        "status": "OK",
+        "rows": 1221
+      },
+      {
+        "step": "share_count",
+        "status": "OK",
+        "shares_outstanding": 43617167.0
+      },
+      {
+        "step": "reference_universe",
+        "status": "OK",
+        "rows": 208
+      },
+      {
+        "step": "market_cap",
+        "status": "OK",
+        "market_cap": 6860980369100.0
+      },
+      {
+        "step": "liquidity_proxy",
+        "status": "OK",
+        "avg_trading_value_20d": 130593110935.0
+      },
+      {
+        "step": "workbook_created",
+        "status": "OK",
+        "path": "C:\\Agent_6.8\\data\\반도체\\DB하이텍\\valuation\\dbhitek_valuation_workbook.xlsx"
+      }
+    ],
+    "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+  },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9414,
+  "auditor_actual_match": 0.9511,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.945,
+    "stage1_basic_consistency": 0.8533,
     "stage2_framework": 1.0,
-    "stage3_decision_readiness": 0.8
+    "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for fcf: ratio≈33671744313.0 (metrics.financial_fcf=217970669636.0; metrics.p_fcf_asof=6.4734)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈196028010545714.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈24709807431770.4 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=1182851059579.2632; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.194308200631793)"
   ],
-  "auditor_recommendation": "보유",
-  "auditor_signal": 0.0,
+  "auditor_recommendation": "매도",
+  "auditor_signal": -0.117,
   "auditor_decision_basis": [
+    "DCF 괴리율 -65.97%",
+    "Valuation scorecard 54.79/100",
     "P/S 1.22배",
-    "기존 Valuation Agent 내부 판단 참고=보유"
+    "peer median P/S 3.91배",
+    "peer P/S gap -68.67%",
+    "reference universe score 66.53/100",
+    "WACC 13.30%",
+    "validation_status=PASS",
+    "기존 Valuation Agent 내부 판단 참고=매도"
   ],
   "auditor_signal_components": {
-    "dcf_upside": 0.0,
-    "scorecard": 0.0,
-    "peer_psr": 0.0,
-    "reference_universe": 0.0,
-    "original_agent_view_reference": 0.0,
+    "dcf_upside": -1.0,
+    "scorecard": -0.14885714285714288,
+    "peer_psr": 1.0,
+    "reference_universe": 0.3295238095238095,
+    "original_agent_view_reference": -1.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0
   }

@@ -1,6 +1,6 @@
 # 한솔케미칼 Tech Agent Full Appendix
 
-- **생성 시각:** 2026-05-18T18:00:07
+- **생성 시각:** 2026-05-20T04:04:55
 - **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.
 - **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.
 
@@ -73,10 +73,10 @@
 | 대표 기술 | 핵심 기술 키워드 | 5 / 5 (기술성) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 7건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
 | 핵심 제품/서비스 | 제품명/서비스명 | 5 / 5 (수익성 기여) | (5) Precursor (6) 전자재료 (7) 이차전지재료 (8) 기타 화공약품주요 종속회사인 테이팩스의 주요제품은 아래와 같습니다.; 직접근거 9건, 공식/D... | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
 | 고객 구매 이유 | 고객 효익 | 5 / 5 (고객 채택도) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 3건, 정량화 지표 9건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
-| 경쟁 우위/대체가능성 | 등록 특허 | 5 / 5 (진입장벽) | 산업재산권 제도ᆞ출원 심사 등록 수수료 등; 직접근거 12건, 공식/DART/IR/특허 근거 10건, 정량화 지표 10건 | 강 | https://www.kipris.or.kr/khome/main.jsp |
+| 경쟁 우위/대체가능성 | 등록 특허 | 5 / 5 (진입장벽) | 산업재산권 제도ᆞ출원 심사 등록 수수료 등; 직접근거 12건, 공식/DART/IR/특허 근거 11건, 정량화 지표 12건 | 강 | https://www.kipris.or.kr/khome/main.jsp |
 | 활용 및 확장 산업 | 활용 산업 | 5 / 5 (확장성) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 3건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
 | 진입 부담/장벽 | 인증/승인 | 5 / 5 (양산성) | (1) 라텍스 (2) 과산화수소 (3) PAM(고분자응집제) (4) 차아황산소다; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 6건 | 강 | data\반도체\한솔케미칼\tech\source\dart_latest_business_report.txt |
-| R&D 강도 | 연구개발비 | 4 / 5 (투자 지속성) | 국내외 특허ᆞ실용신안, 디자인, 상표, 심판, 논문 등; 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 3건 | 강 | https://www.kipris.or.kr/khome/main.jsp |
+| R&D 강도 | 연구개발비 | 5 / 5 (투자 지속성) | KPA 서지정보 제공 안내(특허 공개일: 2026년 4월 1일 ∼ 30일); 직접근거 9건, 공식/DART/IR/특허 근거 9건, 정량화 지표 6건 | 강 | https://www.kipris.or.kr/khome/main.jsp |
 ## Step 2. Tech-to-Value Bridge
 - **산출물 상태:** 확인됨: `data/반도체/한솔케미칼/tech/hansol_tech_to_value_inputs.json`
 | 항목 | 값 | 해석 |

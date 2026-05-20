@@ -1,20 +1,7 @@
 from __future__ import annotations
 
-"""Create compact Auditor/Chair packets without editing specialist agent files.
-
-This module is the only place where long specialist outputs are converted into
-Chair-facing compact packets.  Finance/Market/Tech/Valuation/Issue/Macro agent
-source files remain untouched.
-
-Current design target:
-- Chair-facing packet should look like the Finance compact style:
-  agent / company_name / industry_type / summary / key_thesis / key_risks / warning_note.
-- Remove opinion, confidence, claims, evidence/evidences and evidence-heavy fields.
-- For Market, Issue and Macro, do not fall back to count-only summaries when richer
-  raw_payload analysis is available.
-"""
-
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,6 +31,21 @@ REMOVE_FOR_CHAIR = {
 COUNT_ONLY_RE = re.compile(r"(?:news_count|rss_count|related_keyword_count|count|_count)\s*값은", re.I)
 
 
+def _env_bool(name: str, default: bool = False) -> bool:
+    raw = os.getenv(name)
+    if raw is None or str(raw).strip() == "":
+        return default
+    return str(raw).strip().lower() in {"1", "true", "yes", "on", "y"}
+
+
+def _history_local_write_disabled() -> bool:
+    backend = os.getenv("ALPHAPROVE_HISTORY_BACKEND", "").strip().lower()
+    sheets_mode = backend in {"sheets", "google_sheets", "gsheets", "google"} or bool(os.getenv("ALPHAPROVE_HISTORY_SPREADSHEET_ID"))
+    db_only = _env_bool("ALPHAPROVE_SHEETS_DB_ONLY", False)
+    disabled = _env_bool("ALPHAPROVE_HISTORY_LOCAL_WRITE_DISABLED", True)
+    return sheets_mode and db_only and disabled
+
+
 def _agent_name(packet: dict[str, Any]) -> str:
     for key in ("agent", "agent_name", "source_agent", "name"):
         value = packet.get(key)
@@ -71,7 +73,19 @@ def _text(value: Any) -> str:
 
 def _clip(value: Any, limit: int = 360) -> str:
     text = _text(value)
-    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rstrip()
+    # Keep complete Korean/English sentences instead of leaving '...패키지…' fragments.
+    boundaries = [cut.rfind(x) for x in (". ", "다. ", "요. ", "임. ", "음. ", "! ", "? ", "。")]
+    boundary = max(boundaries)
+    if boundary >= min(80, max(10, int(limit * 0.25))):
+        cut = cut[: boundary + 1].rstrip()
+    else:
+        comma = max(cut.rfind(". "), cut.rfind("다."), cut.rfind("요."), cut.rfind("음."), cut.rfind(";"))
+        if comma >= min(80, max(10, int(limit * 0.20))):
+            cut = cut[: comma + 1].rstrip()
+    return cut.rstrip(" ,;:/·-…")
 
 
 def _as_list(value: Any, limit: int = 6) -> list[Any]:
@@ -160,12 +174,27 @@ def _markdown_section(text: str, title_keywords: list[str]) -> str:
     clean = _strip_report_noise(text)
     lines = clean.splitlines()
     start: int | None = None
-    heading_re = re.compile(r"^\s{0,3}#{2,5}\s*(.+?)\s*$")
+    # Accept markdown headings and numbered bold issue-agent headings such as
+    # '1. **핵심 이슈 요약**'. This prevents fallback clipping from cutting issue text.
+    heading_re = re.compile(r"^\s{0,3}(?:#{2,5}\s*)?(?:\d+[.)]\s*)?(?:[-*•]\s*)?(?:\*\*)?(.+?)(?:\*\*)?\s*:?\s*$")
+
+    def _is_heading(raw: str) -> bool:
+        stripped = raw.strip()
+        if stripped.startswith("##"):
+            return True
+        if re.match(r"^\d+[.)]\s+\*\*.+?\*\*", stripped):
+            return True
+        if re.match(r"^\*\*[^*]{2,40}\*\*\s*:?$", stripped):
+            return True
+        return False
+
     for idx, line in enumerate(lines):
+        if not _is_heading(line):
+            continue
         m = heading_re.match(line)
         if not m:
             continue
-        heading = re.sub(r"^[0-9.\-\s]+", "", m.group(1)).strip()
+        heading = re.sub(r"^[0-9.\-\s]+", "", m.group(1)).strip(" *:")
         if any(keyword in heading for keyword in title_keywords):
             start = idx + 1
             break
@@ -173,7 +202,7 @@ def _markdown_section(text: str, title_keywords: list[str]) -> str:
         return ""
     end = len(lines)
     for idx in range(start, len(lines)):
-        if heading_re.match(lines[idx]):
+        if _is_heading(lines[idx]):
             end = idx
             break
     return "\n".join(lines[start:end]).strip()
@@ -958,6 +987,13 @@ def persist_compact_packets(
     compact_packets: list[dict[str, Any]],
     quantitative_decision: dict[str, Any],
 ) -> dict[str, Any]:
+    if _history_local_write_disabled():
+        return {
+            "bundle_path": "google_sheets_only://auditor_chair_packet.json",
+            "agent_packet_paths": {str(p.get("agent") or "unknown").lower(): "google_sheets_only://compact_packet" for p in compact_packets},
+            "local_write_disabled": True,
+            "storage": "google_sheets_run_results",
+        }
     base = first_auditor_dir(company_dir) / "compact_agent_packets"
     base.mkdir(parents=True, exist_ok=True)
     paths: dict[str, str] = {}

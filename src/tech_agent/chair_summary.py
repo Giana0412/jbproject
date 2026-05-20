@@ -1708,3 +1708,153 @@ try:  # pragma: no cover - runtime compatibility wrapper
         return summary
 except Exception:
     pass
+
+# ---------------------------------------------------------------------------
+# Technology Lifecycle merge wrapper
+# ---------------------------------------------------------------------------
+# Adds tech_intake's technology lifecycle feature to Chair-facing Tech summary
+# without changing the original Tech Agent scoring path. Missing external report
+# data is treated as 확인 제한, not as a negative signal.
+try:  # pragma: no cover - runtime compatibility wrapper
+    _ap_lifecycle_original_build_tech_chair_summary = build_tech_chair_summary  # type: ignore[name-defined]
+
+    def build_tech_chair_summary(*args, **kwargs):  # type: ignore[no-redef]
+        summary = _ap_lifecycle_original_build_tech_chair_summary(*args, **kwargs)
+        if not isinstance(summary, dict):
+            return summary
+        try:
+            company_dir = kwargs.get("company_dir") or kwargs.get("company_slug") or kwargs.get("slug")
+            company_name = kwargs.get("company_name") or kwargs.get("company") or kwargs.get("name")
+            field = kwargs.get("field") or kwargs.get("sector") or summary.get("field") or "반도체"
+            if company_dir is None and args:
+                company_dir = args[0]
+            if company_name is None and len(args) >= 2:
+                company_name = args[1]
+            company_dir = str(company_dir or summary.get("company_dir") or summary.get("company_slug") or "").strip()
+            company_name = str(company_name or summary.get("company") or summary.get("company_name") or "").strip()
+            if not company_dir:
+                return summary
+
+            from common.data_paths import company_agent_dir as _lc_company_agent_dir
+            from data_intake.tech_intake.technology_lifecycle import (
+                build_technology_lifecycle_features as _lc_build,
+                merge_lifecycle_into_summary as _lc_merge,
+                render_lifecycle_md as _lc_render_md,
+            )
+            from pathlib import Path as _LCPath
+            import json as _lc_json
+
+            tech_dir = _lc_company_agent_dir(company_dir, "tech", create=True)
+            feature_path = _LCPath(tech_dir) / "tech_lifecycle_features.json"
+            if feature_path.exists():
+                feature = _lc_json.loads(feature_path.read_text(encoding="utf-8"))
+            else:
+                feature = _lc_build(company_dir=company_dir, company=company_name or None, field=str(field or "반도체"), write=True)
+
+            summary = _lc_merge(summary, feature)
+
+            for p in [_LCPath(tech_dir) / "tech_chair_summary.json", _LCPath(tech_dir) / f"{company_dir}_tech_chair_summary.json"]:
+                try:
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text(_lc_json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+                except Exception:
+                    pass
+
+            md_block = "\n\n<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_START -->\n" + _lc_render_md(feature).strip() + "\n<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_END -->\n"
+            start = "<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_START -->"
+            end = "<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_END -->"
+            for p in [_LCPath(tech_dir) / "tech_chair_summary.md", _LCPath(tech_dir) / f"{company_dir}_tech_chair_summary.md"]:
+                try:
+                    if p.exists():
+                        txt = p.read_text(encoding="utf-8", errors="replace")
+                        if start in txt and end in txt:
+                            before = txt.split(start, 1)[0].rstrip()
+                            after = txt.split(end, 1)[1].lstrip()
+                            txt = before + md_block + after
+                        else:
+                            txt = txt.rstrip() + md_block
+                        p.write_text(txt, encoding="utf-8")
+                except Exception:
+                    pass
+        except Exception as exc:
+            warnings = list(summary.get("warnings") or [])
+            warnings.append(f"technology_lifecycle_merge_failed: {exc}")
+            summary["warnings"] = warnings
+        return summary
+except Exception:
+    pass
+
+# ---------------------------------------------------------------------------
+# Certification & Standards merge wrapper
+# ---------------------------------------------------------------------------
+# Adds tech_intake's certification/standards feature to Chair-facing Tech summary
+# without changing the original Tech Agent scoring path. Missing certification
+# data is treated as 확인 제한, not as a negative signal.
+try:  # pragma: no cover - runtime compatibility wrapper
+    _ap_certification_original_build_tech_chair_summary = build_tech_chair_summary  # type: ignore[name-defined]
+
+    def build_tech_chair_summary(*args, **kwargs):  # type: ignore[no-redef]
+        summary = _ap_certification_original_build_tech_chair_summary(*args, **kwargs)
+        if not isinstance(summary, dict):
+            return summary
+        try:
+            company_dir = kwargs.get("company_dir") or kwargs.get("company_slug") or kwargs.get("slug")
+            company_name = kwargs.get("company_name") or kwargs.get("company") or kwargs.get("name")
+            field = kwargs.get("field") or kwargs.get("sector") or summary.get("field") or "반도체"
+            if company_dir is None and args:
+                company_dir = args[0]
+            if company_name is None and len(args) >= 2:
+                company_name = args[1]
+            company_dir = str(company_dir or summary.get("company_dir") or summary.get("company_slug") or "").strip()
+            company_name = str(company_name or summary.get("company") or summary.get("company_name") or "").strip()
+            if not company_dir:
+                return summary
+
+            from common.data_paths import company_agent_dir as _cert_company_agent_dir
+            from data_intake.tech_intake.certification_standards import (
+                build_certification_standard_features as _cert_build,
+                merge_certification_into_summary as _cert_merge,
+                render_certification_md as _cert_render_md,
+            )
+            from pathlib import Path as _CertPath
+            import json as _cert_json
+
+            tech_dir = _cert_company_agent_dir(company_dir, "tech", create=True)
+            feature_path = _CertPath(tech_dir) / "tech_certification_features.json"
+            if feature_path.exists():
+                feature = _cert_json.loads(feature_path.read_text(encoding="utf-8"))
+            else:
+                feature = _cert_build(company_dir=company_dir, company=company_name or None, field=str(field or "반도체"), write=True)
+
+            summary = _cert_merge(summary, feature)
+
+            for p in [_CertPath(tech_dir) / "tech_chair_summary.json", _CertPath(tech_dir) / f"{company_dir}_tech_chair_summary.json"]:
+                try:
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text(_cert_json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+                except Exception:
+                    pass
+
+            md_block = "\n\n<!-- CERTIFICATION_STANDARDS_SUMMARY_START -->\n" + _cert_render_md(feature).strip() + "\n<!-- CERTIFICATION_STANDARDS_SUMMARY_END -->\n"
+            start = "<!-- CERTIFICATION_STANDARDS_SUMMARY_START -->"
+            end = "<!-- CERTIFICATION_STANDARDS_SUMMARY_END -->"
+            for p in [_CertPath(tech_dir) / "tech_chair_summary.md", _CertPath(tech_dir) / f"{company_dir}_tech_chair_summary.md"]:
+                try:
+                    if p.exists():
+                        txt = p.read_text(encoding="utf-8", errors="replace")
+                        if start in txt and end in txt:
+                            before = txt.split(start, 1)[0].rstrip()
+                            after = txt.split(end, 1)[1].lstrip()
+                            txt = before + md_block + after
+                        else:
+                            txt = txt.rstrip() + md_block
+                        p.write_text(txt, encoding="utf-8")
+                except Exception:
+                    pass
+        except Exception as exc:
+            warnings = list(summary.get("warnings") or [])
+            warnings.append(f"certification_standards_merge_failed: {exc}")
+            summary["warnings"] = warnings
+        return summary
+except Exception:
+    pass

@@ -120,9 +120,9 @@ def _parse_date(value) -> pd.Timestamp:
 
 
 def _request_get(url: str, *, params: dict | None = None, timeout: float | tuple[float, float] | None = None, retries: int | None = None, sleep: float | None = None) -> requests.Response:
-    retries = _env_int("MACRO_MATERIAL_RETRIES", 3) if retries is None else int(retries)
-    sleep = _env_float("MACRO_MATERIAL_RETRY_SLEEP_SEC", 2.0) if sleep is None else float(sleep)
-    timeout = timeout or (_env_float("MACRO_MATERIAL_CONNECT_TIMEOUT", 8), _env_float("MACRO_MATERIAL_READ_TIMEOUT", 90))
+    retries = _env_int("MACRO_MATERIAL_RETRIES", 1) if retries is None else int(retries)
+    sleep = _env_float("MACRO_MATERIAL_RETRY_SLEEP_SEC", 0.3) if sleep is None else float(sleep)
+    timeout = timeout or (_env_float("MACRO_MATERIAL_CONNECT_TIMEOUT", 3), _env_float("MACRO_MATERIAL_READ_TIMEOUT", 8))
     last_exc: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
@@ -316,7 +316,7 @@ def _fetch_smm_public_prices(today: datetime) -> pd.DataFrame:
     headers = _smm_headers()
     for label, meta in SMM_PAGES.items():
         try:
-            resp = SESSION.get(meta["url"], headers=headers, timeout=(8, 45))
+            resp = SESSION.get(meta["url"], headers=headers, timeout=(_env_float("MACRO_MATERIAL_CONNECT_TIMEOUT", 3), _env_float("MACRO_MATERIAL_READ_TIMEOUT", 8)))
             resp.raise_for_status()
             soup = BeautifulSoup(resp.text, "lxml")
             text = soup.get_text(" ", strip=True)
@@ -341,7 +341,7 @@ def _fetch_smm_public_prices(today: datetime) -> pd.DataFrame:
                 print(f"  ✅ SMM [{label}]: {price}")
         except Exception as exc:  # noqa: BLE001
             print(f"  ⚠️ SMM [{label}] 실패: {type(exc).__name__}: {exc}")
-        time.sleep(_env_float("MACRO_SMM_SLEEP_SEC", 1.0))
+        time.sleep(_env_float("MACRO_SMM_SLEEP_SEC", 0.05))
     if not rows:
         return pd.DataFrame()
     df = pd.DataFrame(rows)
@@ -367,7 +367,7 @@ def _fetch_price_news_proxy(today: datetime) -> pd.DataFrame:
             total += count
         except Exception:
             row[col] = 0
-        time.sleep(_env_float("MACRO_MATERIAL_NEWS_SLEEP_SEC", 0.3))
+        time.sleep(_env_float("MACRO_MATERIAL_NEWS_SLEEP_SEC", 0.05))
     if total <= 0:
         return pd.DataFrame()
     row["가격뉴스_총건수"] = total
@@ -440,7 +440,7 @@ def _pdf_text(urls: Iterable[str], debug_prefix: str) -> tuple[str, str]:
     errors = []
     for url in urls:
         try:
-            resp = _request_get(url, timeout=(8, 90), retries=2)
+            resp = _request_get(url, timeout=(_env_float("MACRO_MATERIAL_CONNECT_TIMEOUT", 3), _env_float("MACRO_MATERIAL_READ_TIMEOUT", 8)), retries=_env_int("MACRO_MATERIAL_RETRIES", 1))
             with pdfplumber.open(io.BytesIO(resp.content)) as pdf:
                 text = "\n".join(page.extract_text() or "" for page in pdf.pages[:3])
             if text.strip():
@@ -547,7 +547,7 @@ def fetch_blm_helium(today: datetime | None = None) -> pd.DataFrame:
     today = today or datetime.today()
     url = "https://www.blm.gov/programs/energy-and-minerals/helium"
     try:
-        resp = _request_get(url, timeout=(8, 45), retries=2)
+        resp = _request_get(url, timeout=(_env_float("MACRO_MATERIAL_CONNECT_TIMEOUT", 3), _env_float("MACRO_MATERIAL_READ_TIMEOUT", 8)), retries=2)
         soup = BeautifulSoup(resp.text, "lxml")
         title = soup.title.get_text(strip=True) if soup.title else "BLM Helium"
         print("  ✅ BLM 페이지 접근 성공")
@@ -588,7 +588,7 @@ def fetch_helium_news(today: datetime | None = None) -> pd.DataFrame:
                 })
         except Exception:
             continue
-        time.sleep(_env_float("MACRO_HELIUM_NEWS_SLEEP_SEC", 0.3))
+        time.sleep(_env_float("MACRO_HELIUM_NEWS_SLEEP_SEC", 0.05))
     df = pd.DataFrame(rows)
     if df.empty:
         print("  ⚠️ 헬륨 뉴스 0건")

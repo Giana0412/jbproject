@@ -2,70 +2,37 @@
   "agent_name": "finance",
   "company_name": "코아시아",
   "company_dir": "coasia",
-  "industry_type": "deeptech_semiconductor",
-  "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
+  "industry_type": "deeptech",
+  "summary": "코아시아는 2023년부터 2025년까지 지속적인 매출 감소와 영업손실을 기록했으나, 2025년에는 영업손실 폭이 크게 줄어들며 개선 가능성을 보였다. 그러나 여전히 높은 부채비율과 음(-)의 ROE는 재무 건전성 및 수익성 측면에서 부담으로 작용한다. 최근 1개월 주가 데이터는 변동성이 크며, 연간 수익률 또한 최근 3년간 큰 폭의 하락과 상승을 반복하며 불안정한 흐름을 보이고 있다.",
   "key_thesis": [
-    "매출성장률: 코아시아 2025 기준 매출성장률 값은 4.84%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다.",
-    "영업이익률: 코아시아 2025 기준 영업이익률 값은 -0.60%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
-    "ROE: 코아시아 2025 기준 ROE 값은 -15.77%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다.",
-    "FCF: 코아시아 2025 기준 FCF 값은 -6,462,985,878원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다."
+    "2025년 영업이익률이 -0.60%로 개선되며 이전 연도(-6.75%, -11.07%) 대비 손실 폭이 크게 축소되었다.",
+    "2025년 영업활동현금흐름(OCF)이 129억 원으로 흑자 전환하며 현금 창출 능력이 회복되는 추세를 보였다.",
+    "2025년 매출액이 3,751억 원으로 전년(3,578억 원) 대비 4.8% 증가하며 매출 성장세가 재개되었다.",
+    "2025년 연간 수익률이 43.21%로 전년(-47.75%) 대비 큰 폭으로 반등하며 주가 모멘텀이 개선되었다."
   ],
   "key_risks": [
-    "영업이익률 -0.60%로 수익성 부담을 확인해야 합니다.",
-    "부채비율 195.95%로 재무 레버리지 부담을 확인해야 합니다.",
+    "2025년 부채비율이 195.95%로 높은 수준을 유지하고 있어 재무 레버리지 부담이 크다.",
+    "2025년 ROE가 -15.77%로 여전히 음수 값을 기록하며 자본 대비 수익성이 부진하다.",
+    "2025년 이자보상배율이 -0.12로 1배 미만이며, 이자 지급 능력에 대한 우려가 존재한다.",
+    "최근 1개월 주가 데이터에서 '누적최고가' 대비 '드로다운율'이 최대 -51.62%에 달하는 등 높은 변동성을 보이고 있다.",
+    "2024년 연간 MDD가 -69.84%로 매우 큰 폭의 하락을 경험했으며, 이는 투자 위험을 시사한다.",
     "연간 MDD -34.79%로 주가 낙폭 리스크를 확인해야 합니다."
   ],
   "report_core_points": [
-    "매출성장률: 코아시아 2025 기준 매출성장률 값은 4.84%이며, 성장성 방향을 보여주는 핵심 재무 지표입니다.",
-    "영업이익률: 코아시아 2025 기준 영업이익률 값은 -0.60%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
-    "ROE: 코아시아 2025 기준 ROE 값은 -15.77%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다.",
     "FCF: 코아시아 2025 기준 FCF 값은 -6,462,985,878원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
-    "부채비율: 코아시아 2025 기준 부채비율 값은 195.95%이며, 재무 레버리지와 안정성 부담을 확인하는 지표입니다.",
     "연수익률: 코아시아 2026 기준 연수익률 값은 -9.18%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
     "연간 MDD: 코아시아 2026 기준 연간 MDD 값은 -34.79%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
     "거래량: 코아시아 2026 기준 거래량 값은 313055.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
     "이동평균 대비 비율: 코아시아 2026 기준 이동평균 대비 비율 값은 0.96배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다."
   ],
   "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율",
     "변동성지수"
   ],
   "evidence": [
-    {
-      "evidence_id": "finance.ev.001",
-      "source_type": "financial_csv",
-      "source": "코아시아_재무.csv",
-      "metric": "sales_growth_%",
-      "label": "매출성장률",
-      "value": 4.840287377645325,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "코아시아 2025 기준 매출성장률 값은 4.84%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.002",
-      "source_type": "financial_csv",
-      "source": "코아시아_재무.csv",
-      "metric": "operating_margin_%",
-      "label": "영업이익률",
-      "value": -0.5965895173128866,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "코아시아 2025 기준 영업이익률 값은 -0.60%입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.003",
-      "source_type": "financial_csv",
-      "source": "코아시아_재무.csv",
-      "metric": "ROE_%",
-      "label": "ROE",
-      "value": -15.77199515757502,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "코아시아 2025 기준 ROE 값은 -15.77%입니다.",
-      "prompt_rationale": null
-    },
     {
       "evidence_id": "finance.ev.004",
       "source_type": "financial_csv",
@@ -76,18 +43,6 @@
       "unit": "원",
       "period": "2025",
       "snippet": "코아시아 2025 기준 FCF 값은 -6,462,985,878원입니다.",
-      "prompt_rationale": null
-    },
-    {
-      "evidence_id": "finance.ev.005",
-      "source_type": "financial_csv",
-      "source": "코아시아_재무.csv",
-      "metric": "debt_ratio_%",
-      "label": "부채비율",
-      "value": 195.94818703283445,
-      "unit": "%",
-      "period": "2025",
-      "snippet": "코아시아 2025 기준 부채비율 값은 195.95%입니다.",
       "prompt_rationale": null
     },
     {
@@ -165,42 +120,10 @@
   ],
   "claims": [
     {
-      "claim_id": "finance.safe_cl.001",
-      "text": "코아시아 2025 기준 매출성장률 값은 4.84%입니다.",
-      "evidence_ids": [
-        "finance.ev.001"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.002",
-      "text": "코아시아 2025 기준 영업이익률 값은 -0.60%입니다.",
-      "evidence_ids": [
-        "finance.ev.002"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.003",
-      "text": "코아시아 2025 기준 ROE 값은 -15.77%입니다.",
-      "evidence_ids": [
-        "finance.ev.003"
-      ],
-      "audit_safe": true
-    },
-    {
       "claim_id": "finance.safe_cl.004",
       "text": "코아시아 2025 기준 FCF 값은 -6,462,985,878원입니다.",
       "evidence_ids": [
         "finance.ev.004"
-      ],
-      "audit_safe": true
-    },
-    {
-      "claim_id": "finance.safe_cl.005",
-      "text": "코아시아 2025 기준 부채비율 값은 195.95%입니다.",
-      "evidence_ids": [
-        "finance.ev.005"
       ],
       "audit_safe": true
     },
@@ -244,7 +167,7 @@
     "warning_stock_csv=투자경고종목.csv",
     "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
     "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
-    "필수 지표 산출 한계: 변동성지수"
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수"
   ],
   "raw_payload": {
     "latest_financial_row": {
@@ -255,14 +178,14 @@
       "total_assets": 360325583031.0,
       "total_liabilities": 238572655046.0,
       "total_equity": 121752927985.0,
-      "ocf": 12961694124,
       "capex": 19424680002,
+      "ocf": 12961694124,
       "fcf": -6462985878,
-      "sales_growth_%": 4.840287377645325,
-      "operating_margin_%": -0.5965895173128866,
-      "net_margin_%": -5.119003216173768,
-      "debt_ratio_%": 195.94818703283445,
-      "ROE_%": -15.77199515757502
+      "interest": 18761480457.0,
+      "ROE": -15.77199515757502,
+      "영업이익률": -0.5965895173128866,
+      "부채비율": 195.94818703283445,
+      "이자보상배율": -0.1192859131841591
     },
     "latest_stock_metric": {
       "year": 2026,

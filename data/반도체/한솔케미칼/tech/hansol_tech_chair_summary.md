@@ -19,7 +19,7 @@
 | 경쟁 우위/대체가능성 | 경쟁 우위/대체가능성 | 5 | 확인 제한 | 강 | 필요 시 원천 근거 확인 |
 | 활용 및 확장 산업 | 활용 및 확장 산업 | 5 | 확인 제한 | 강 | 필요 시 원천 근거 확인 |
 | 진입 부담/장벽 | 진입 부담/장벽 | 5 | 확인 제한 | 강 | 필요 시 원천 근거 확인 |
-| R&D 강도 | R&D 강도 | 4 | 확인 제한 | 중 | 필요 시 원천 근거 확인 |
+| R&D 강도 | R&D 강도 | 5 | 확인 제한 | 강 | 필요 시 원천 근거 확인 |
 
 ## 3. 선택 ML/IP 요약
 | ML/IP 신호 | 값 | Chair 해석 |
@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 한솔케미칼 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-18T18:00:07
+- 생성 시각: 2026-05-20T04:04:54
 - 종합 점수: 79.57/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 132개
+- 원천 문서 수: 140개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -279,9 +279,62 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: URL 확인 제한
+  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/
   - fallback: https://comp.fnguide.com/
 <!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_END -->
+
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_START -->
+# Technology Lifecycle Features
+
+- company: 한솔케미칼
+- status: OK
+- overall_lifecycle_stage: GROWTH
+- overall_lifecycle_score: 69.81
+- source_patent_csv: `C:\Agent_6.8\data\반도체\한솔케미칼\tech\hansol_kipris_bibliographic_normalized.csv`
+
+## Summary
+power_thermal_efficiency, semiconductor_materials, process_yield_quality 중심의 최근 특허 출원 밀도가 높아 기술 수명주기는 성장기 신호에 가깝습니다. 다만 논문/산업 리포트/고객 채택 속도 데이터가 없으면 확정이 아니라 특허 기반 추정입니다.
+
+## Keyword Trends
+| keyword | stage | score | total | recent | baseline | trend_ratio | reason |
+|---|---:|---:|---:|---:|---:|---:|---|
+| advanced_packaging | DECLINE_OR_SHIFT | 30.0 | 5 | 1 | 4 | 0.417 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| hbm_ai_memory | MATURITY | 55.0 | 3 | 1 | 1 | 1.667 | 장기간 출원이 누적되고 최근 출원도 유지되어 성숙기 신호로 분류합니다. |
+| fan_out_wlp | NO_DATA | 0.0 | 0 | 0 | 0 | None | 특허 출원 추세 데이터가 없습니다. |
+| bump_rdl_interposer | DECLINE_OR_SHIFT | 30.0 | 30 | 3 | 10 | 0.5 | 과거 대비 최근 출원 밀도가 약해져 쇠퇴 또는 기술 전환 신호로 분류합니다. |
+| semiconductor_test | MATURITY | 55.0 | 4 | 1 | 2 | 0.833 | 장기간 출원이 누적되고 최근 출원도 유지되어 성숙기 신호로 분류합니다. |
+| semiconductor_materials | GROWTH | 67.21 | 103 | 40 | 49 | 1.361 | 최근 출원 밀도가 과거 구간보다 뚜렷하게 높아 성장기 신호로 분류합니다. |
+| process_yield_quality | GROWTH | 81.33 | 103 | 31 | 25 | 2.067 | 최근 출원 밀도가 과거 구간보다 뚜렷하게 높아 성장기 신호로 분류합니다. |
+| power_thermal_efficiency | GROWTH | 72.8 | 194 | 62 | 63 | 1.64 | 최근 출원 밀도가 과거 구간보다 뚜렷하게 높아 성장기 신호로 분류합니다. |
+
+## External Signals
+- status: NOT_PROVIDED
+- summary: 논문/보고서 증가 추세, 산업 리포트 채택 단계, 고객 산업 채택 속도는 외부 CSV가 없어 확인 제한입니다.
+<!-- TECHNOLOGY_LIFECYCLE_SUMMARY_END -->
+
+<!-- CERTIFICATION_STANDARDS_SUMMARY_START -->
+# Certification & Standards Features
+
+- company: 한솔케미칼
+- status: OK
+- certification_signal: CERTIFICATION_STRONG
+- certification_score: 38.0
+- quality_gate_stage: 5 / SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED
+- evidence_count: 3
+
+## Summary
+FDA, SEMICONDUCTOR_QUALIFICATION 관련 근거가 확인되어 고객 품질·상용화 게이트 통과 가능성을 강하게 보강합니다. 단계: SEMICONDUCTOR_CUSTOMER_QUALIFICATION_MENTIONED.
+
+## Confirmed Keys
+FDA, SEMICONDUCTOR_QUALIFICATION
+
+## Evidence
+| certification | status | confidence | source | evidence |
+|---|---:|---:|---|---|
+| SEMICONDUCTOR_QUALIFICATION | CONFIRMED | HIGH | hansol_tech_excel_frame_evidence.json | , "middle_source": "사업보고서: 신규시장 진입 계획 / 개발 일정 / 품질 요구 / 고객 승인 절차 / 시험평가 / 리스크 요인\n규제자료: 산업별 필수 인증 / 시험규격 / 법적 허가 / 환경규제 / 안전기준 / 공급 승인 조건\n기사: 인증 획득 기사 / 양산 승인 기사 / 테스트베드 기사 / 개발 지 |
+| SEMICONDUCTOR_QUALIFICATION | CONFIRMED | HIGH | hansol_tech_excel_frame_evidence.md | 수 / 출처: 사업보고서 / 규제자료 / 기사 > 사업보고서: 신규시장 진입 계획 / 개발 일정 / 품질 요구 / 고객 승인 절차 / 시험평가 / 리스크 요인 규제자료: 산업별 필수 인증 / 시험규격 / 법적 허가 / 환경규제 / 안전기준 / 공급 승인 조건 기사: 인증 획득 기사 / 양산 승인 기사 / 테스트베드 기사  |
+| FDA | CONFIRMED | HIGH | kipris_hansol_patents.csv | 1da412f4dc31e33b545f650988a70b35a / http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93b9d11a69450b116343e25733ebb1af1b8df3c3c662fda27c66c6df218525a1 |
+<!-- CERTIFICATION_STANDARDS_SUMMARY_END -->
