@@ -12,13 +12,19 @@ def apply_custom_css() -> None:
                 --ap-ink: #17213a;
                 --ap-muted: #667085;
                 --ap-line: #dfe5ef;
-                --ap-bg: #f6f8fc;
+                --ap-bg: #ffffff;
+                --ap-sidebar-bg: #f6f8fc;
             }
 
             .stApp {
                 background: var(--ap-bg);
                 color: var(--ap-ink);
                 font-family: "Inter", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+            }
+
+            div[data-testid="stAppViewContainer"],
+            section.main {
+                background: var(--ap-bg);
             }
 
             header[data-testid="stHeader"] {
@@ -35,14 +41,14 @@ def apply_custom_css() -> None:
 
             section[data-testid="stSidebar"] {
                 width: 330px !important;
-                background: #ffffff;
+                background: var(--ap-sidebar-bg);
                 border-right: 1px solid #e7ecf4;
                 box-shadow: 8px 0 24px rgba(15, 23, 42, 0.04);
             }
 
             section[data-testid="stSidebar"] > div {
                 padding: 30px 18px 22px;
-                background: #ffffff;
+                background: var(--ap-sidebar-bg);
             }
 
             div[data-testid="stSidebarUserContent"] {
@@ -224,10 +230,10 @@ def apply_custom_css() -> None:
                 max-width: 1280px;
                 margin: 22px auto 0;
                 padding: 34px 38px;
-                border: 1px solid #e2e8f0;
-                border-radius: 18px;
-                background: #ffffff;
-                box-shadow: 0 18px 50px rgba(15, 23, 42, 0.05);
+                border: 0;
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
             }
             .st-key-investor_shell {
                 max-width: 1400px;
