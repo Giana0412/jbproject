@@ -336,10 +336,19 @@ def compute_financial_metrics(df: pd.DataFrame) -> pd.DataFrame:
         if col != "year":
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    df["ROE"] = df["net_income"] / df["total_equity"] * 100
-    df["영업이익률"] = df["operating_income"] / df["sales"] * 100
-    df["부채비율"] = df["total_liabilities"] / df["total_equity"] * 100
-    df["이자보상배율"] = df["operating_income"] / df["interest"]
+    df["roe"] = df["net_income"] / df["total_equity"] * 100
+
+    df["operating_margin"] = (
+        df["operating_income"] / df["sales"] * 100
+    )
+
+    df["debt_ratio"] = (
+        df["total_liabilities"] / df["total_equity"] * 100
+    )
+
+    df["interest_coverage"] = (
+        df["operating_income"] / df["interest_expense"]
+    )
 
     return df
 
@@ -379,23 +388,33 @@ def normalize_volatility(
     price_col: str = "Close",
 ) -> pd.DataFrame:
     df = df.copy()
+    df.index = pd.to_datetime(df.index).normalize()
 
     # VIX 처리
     if vix_df is not None and not vix_df.empty and price_col in vix_df.columns:
-        vix = vix_df[[price_col]].rename(columns={price_col: "VIX"}).copy()
+        vix_df = vix_df.copy()
+        vix_df.index = pd.to_datetime(vix_df.index).normalize()
+
+        vix = vix_df[[price_col]].rename(columns={price_col: "VIX"})
         df = df.join(vix, how="left")
     else:
         df["VIX"] = np.nan
 
     # VKOSPI 처리
-    # VKOSPI 수집 실패 시에도 전체 파이프라인이 죽지 않도록 NaN 처리
     if vkospi_df is not None and not vkospi_df.empty and price_col in vkospi_df.columns:
-        vkospi = vkospi_df[[price_col]].rename(columns={price_col: "VKOSPI"}).copy()
+        vkospi_df = vkospi_df.copy()
+        vkospi_df.index = pd.to_datetime(vkospi_df.index).normalize()
+
+        vkospi = vkospi_df[[price_col]].rename(columns={price_col: "VKOSPI"})
         df = df.join(vkospi, how="left")
     else:
         df["VKOSPI"] = np.nan
 
-    df[["VIX", "VKOSPI"]] = df[["VIX", "VKOSPI"]].ffill()
+    df[["VIX", "VKOSPI"]] = (
+        df[["VIX", "VKOSPI"]]
+        .ffill()
+        .bfill()
+    )
 
     return df
 
@@ -494,29 +513,37 @@ def rename_stock_columns(
     df = df.copy()
 
     rename_dict = {
-        "Open": "시가",
-        "High": "고가",
-        "Low": "저가",
-        "Close": "종가",
-        "Volume": "거래량",
-        "Return": "수익률",
-        "Market_Close": "시장종가",
-        "market_return": "시장수익률",
-        "ABNRET": "이상수익률",
-        "MDD": "최대낙폭",
-        "MA20": "20일이동평균",
-        "MA60": "60일이동평균",
-        "MA20_ratio": "20일이평비율",
-        "MA60_ratio": "60일이평비율",
-        "CAR_3": "누적이상수익률_3일",
-        "CAR_5": "누적이상수익률_5일",
+        "Open": "open",
+        "High": "high",
+        "Low": "low",
+        "Close": "close",
+        "Volume": "volume",
+        "Return": "return",
+        "Market_Close": "market_close",
+        "market_return": "market_return",
+        "ABNRET": "abnormal_return",
+        "MDD": "mdd",
+        "MA20": "ma20",
+        "MA60": "ma60",
+        "MA20_ratio": "ma20_ratio",
+        "MA60_ratio": "ma60_ratio",
+        "VIX": "vix",
+        "VKOSPI": "vkospi",
+        "EPS": "eps",
+        "PSR": "psr",
+        "CAR_3": "car_3",
+        "CAR_5": "car_5",
+        "기관_순매매": "inst_net_buy",
+        "외국인_순매매": "foreign_net_buy",
+        "보유주수": "foreign_holding_shares",
+        "보유율_%": "foreign_holding_pct",
     }
 
     df = df.rename(columns=rename_dict)
 
-    if not pd.isna(shares) and "종가" in df.columns:
-        df["시가총액"] = df["종가"] * shares
+    if not pd.isna(shares) and "close" in df.columns:
+        df["market_cap"] = df["close"] * shares
     else:
-        df["시가총액"] = np.nan
+        df["market_cap"] = np.nan
 
     return df

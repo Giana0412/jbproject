@@ -105,6 +105,112 @@ def _read_kind_excel(path: str) -> pd.DataFrame:
     raise ValueError(f"파일을 읽을 수 없습니다: {path}")
 
 
+
+def _standardize_stock_old_df(old_df: pd.DataFrame) -> pd.DataFrame:
+    """
+    기존 주식 CSV가 한글 컬럼/영문 컬럼/레거시 컬럼 중 무엇이든
+    현재 표준 영어 컬럼(STOCK_DISPLAY_COLS)으로 맞춥니다.
+    """
+    rename_map = {
+        # date-like columns are handled before this function
+        "시가": "open",
+        "고가": "high",
+        "저가": "low",
+        "종가": "close",
+        "거래량": "volume",
+        "시가총액": "market_cap",
+
+        "수익률": "return",
+        "시장수익률": "market_return",
+        "이상수익률": "abnormal_return",
+
+        "최대낙폭": "mdd",
+
+        "20일이동평균": "ma20",
+        "60일이동평균": "ma60",
+        "20일이평비율": "ma20_ratio",
+        "60일이평비율": "ma60_ratio",
+
+        "VIX": "vix",
+        "VKOSPI": "vkospi",
+
+        "EPS": "eps",
+        "PSR": "psr",
+
+        "누적이상수익률_3일": "car_3",
+        "누적이상수익률_5일": "car_5",
+
+        "기관_순매매": "inst_net_buy",
+        "외국인_순매매": "foreign_net_buy",
+        "보유주수": "foreign_holding_shares",
+        "보유 주수": "foreign_holding_shares",
+        "보유율_%": "foreign_holding_pct",
+
+        # legacy yfinance columns
+        "Open": "open",
+        "High": "high",
+        "Low": "low",
+        "Close": "close",
+        "Volume": "volume",
+        "Return": "return",
+        "Market_Close": "market_close",
+        "ABNRET": "abnormal_return",
+        "MDD": "mdd",
+        "MA20": "ma20",
+        "MA60": "ma60",
+        "MA20_ratio": "ma20_ratio",
+        "MA60_ratio": "ma60_ratio",
+        "CAR_3": "car_3",
+        "CAR_5": "car_5",
+    }
+
+    old_df = old_df.copy()
+    old_df.columns = old_df.columns.astype(str).str.strip()
+    old_df = old_df.rename(columns=rename_map)
+    old_df = old_df.loc[:, ~old_df.columns.duplicated()]
+    old_df = old_df.reindex(columns=STOCK_DISPLAY_COLS)
+
+    return old_df
+
+
+def _read_existing_stock_csv(output_path: Path) -> pd.DataFrame | None:
+    """
+    기존 주식 CSV를 읽어서 날짜 인덱스를 복원합니다.
+    날짜 컬럼명이 date/날짜/Date/일자/Unnamed: 0 등으로 달라도 처리합니다.
+    """
+    try:
+        old_df = pd.read_csv(output_path)
+    except Exception as e:
+        print(f"[stock] 기존 파일 읽기 실패 → 기존 파일 무시: {output_path} / {e}")
+        return None
+
+    old_df.columns = old_df.columns.astype(str).str.strip()
+
+    date_col = next(
+        (
+            c for c in ["date", "날짜", "Date", "일자", "Unnamed: 0"]
+            if c in old_df.columns
+        ),
+        None,
+    )
+
+    if date_col is None:
+        print(f"[stock] 기존 파일 날짜 컬럼 없음 → 기존 파일 무시: {output_path}")
+        return None
+
+    old_df[date_col] = pd.to_datetime(old_df[date_col], errors="coerce")
+    old_df = (
+        old_df
+        .dropna(subset=[date_col])
+        .set_index(date_col)
+        .sort_index()
+    )
+    old_df.index.name = "date"
+
+    return _standardize_stock_old_df(old_df)
+
+
+
 # =========================
 # 1. 경고 파이프라인
 # =========================
@@ -204,14 +310,18 @@ def run_financial(cfg: FinancialConfig, sector: str = "") -> None:
         fin["capex"]    = capex
         fin["ocf"]      = ocf
         fin["fcf"]      = (ocf or 0) - (capex or 0)
-        fin["interest"] = interest
+        fin["interest_expense"] = interest
         fin.update(amort)
 
         rows.append(fin)
 
     df = pd.DataFrame(rows)
-    df = compute_financial_metrics(df)
+    if df.empty:
+        print(f"[financial] {company_name}: 저장할 재무데이터 없음 - 스킵")
+        return
 
+    df = compute_financial_metrics(df)
+    df = df.loc[:, ~df.columns.astype(str).str.startswith("amort_")]
     # 3. Validate
     issues = validate_financials(rows)
     report_issues("financial", issues)
@@ -245,12 +355,33 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
     # 기존 파일 기반 start 날짜 결정
     if output_path.exists():
-        old_df = pd.read_csv(output_path, index_col="날짜", parse_dates=True)
-        start = (old_df.index.max() - timedelta(days=90)).strftime("%Y-%m-%d")
+        old_df = _read_existing_stock_csv(output_path)
+
+        if old_df is not None and not old_df.empty:
+            start = (
+                old_df.index.max() - timedelta(days=90)
+            ).strftime("%Y-%m-%d")
+        else:
+            from dateutil.relativedelta import relativedelta
+
+            old_df = None
+            start = (
+                datetime.now()
+                - relativedelta(years=cfg.lookback_years)
+            ).strftime("%Y-%m-%d")
+
+            print("[stock] 기존 파일 사용 불가 → 초기 수집 시작")
+
     else:
         old_df = None
+
         from dateutil.relativedelta import relativedelta
-        start = (datetime.now() - relativedelta(years=cfg.lookback_years)).strftime("%Y-%m-%d")
+
+        start = (
+            datetime.now()
+            - relativedelta(years=cfg.lookback_years)
+        ).strftime("%Y-%m-%d")
+
         print("[stock] 초기 수집 시작")
 
     ticker       = resolve_ticker(cfg.stock_code)
@@ -311,7 +442,11 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
     df_save = df[STOCK_DISPLAY_COLS].copy()
 
     if old_df is not None:
+        old_df = _standardize_stock_old_df(old_df)
         df_save = pd.concat([old_df, df_save])
+
+    df_save = df_save.loc[:, ~df_save.columns.duplicated()]
+    df_save = df_save.reindex(columns=STOCK_DISPLAY_COLS)
     df_save = df_save[~df_save.index.duplicated(keep="last")].sort_index()
 
     cutoff = dt.now() - relativedelta(years=cfg.lookback_years)
@@ -323,7 +458,7 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
     # 4. Save
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    df_save.to_csv(output_path, index=True, index_label="날짜", encoding="utf-8-sig")
+    df_save.to_csv(output_path, index=True, index_label="date", encoding="utf-8-sig")
     print(f"[stock] 저장 완료: {output_path}")
     print(df_save[STOCK_DISPLAY_COLS].tail())
 

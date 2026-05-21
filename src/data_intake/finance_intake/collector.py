@@ -155,7 +155,7 @@ def fetch_vkospi(start: str, csv_path: str | None = None) -> pd.DataFrame:
 
         if not df.empty:
             print(f"[vkospi] 네이버 크롤링 성공 ({len(df)}행)")
-            return df[["Close"]]
+            return df[["Close"]].asfreq("B")
 
     except Exception as e:
         print(f"[vkospi] 네이버 크롤링 실패 → NaN 처리: {e}")
