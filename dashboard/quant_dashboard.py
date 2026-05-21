@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from dashboard.peer_comparison import render_peer_comparison
 from dashboard.state import get_chair_report_dir
 
 # ──────────────────────────────────────────────
@@ -163,7 +164,7 @@ def render_quant_dashboard() -> None:
     with tab_valuation:
         render_valuation_tab(payload)
     with tab_peer:
-        render_peer_tab(payload)
+        render_peer_comparison(payload)
     with tab_risk:
         render_risk_tab(payload)
     with tab_sensitivity:
