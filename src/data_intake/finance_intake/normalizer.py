@@ -347,6 +347,9 @@ def compute_financial_metrics(df: pd.DataFrame) -> pd.DataFrame:
     df["current_ratio_%"] = (
         df["current_assets"] / df["current_liabilities"] * 100
     )
+    df["debt_ratio"] = (
+        df["total_liabilities"] / df["total_equity"] * 100
+    )
     df["interest_coverage"] = (
         df["operating_income"] / df["interest_expense"]
     )

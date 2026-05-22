@@ -15,6 +15,7 @@ import streamlit as st
 import plotly.graph_objects as go
 from dashboard.peer_comparison import render_peer_comparison
 from dashboard.state import get_chair_report_dir
+from dashboard.risk_tab import render_risk_tab
 
 # ──────────────────────────────────────────────
 # 데이터 로딩
@@ -829,116 +830,6 @@ def render_peer_tab(p: dict) -> None:
 # 탭 6: 리스크
 # ──────────────────────────────────────────────
 
-def render_risk_tab(p: dict) -> None:
-    ps = p.get("price_summary", {})
-    av = p.get("advanced_valuation", {})
-    diagnostics = av.get("valuation_quality_diagnostics", [])
-    source_plan = av.get("source_completion_plan", [])
-    validation = p.get("validation", {})
-    ml_factors = p.get("ml_overlay", {}).get("factors", [])
-
-    st.markdown("### ⚠️ 주가 리스크 지표")
-    col1, col2, col3, col4 = st.columns(4)
-    vol = float(ps.get("volatility_annualized", 0))
-    mdd = float(ps.get("mdd", 0))
-    ret_1y = float(ps.get("return_1y", 0))
-    turnover = float(ps.get("turnover_20d", 0))
-
-    with col1:
-        color = "#e74c3c" if vol > 0.4 else "#f39c12" if vol > 0.25 else "#27ae60"
-        st.markdown(
-            f"""<div class="metric-card">
-                <div class="metric-label">연환산 변동성</div>
-                <div class="metric-value" style="color:{color};">{vol*100:.1f}%</div>
-                <div class="metric-sub">{"고위험" if vol > 0.4 else "중위험" if vol > 0.25 else "저위험"}</div>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-    with col2:
-        color_mdd = "#e74c3c" if mdd < -0.5 else "#f39c12" if mdd < -0.3 else "#27ae60"
-        st.markdown(
-            f"""<div class="metric-card">
-                <div class="metric-label">MDD (최대낙폭)</div>
-                <div class="metric-value" style="color:{color_mdd};">{mdd*100:.1f}%</div>
-                <div class="metric-sub">고점 대비</div>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-    with col3:
-        st.metric("1년 수익률", f"{ret_1y*100:.1f}%")
-    with col4:
-        st.metric("20일 평균 회전율", f"{turnover*100:.2f}%")
-
-    # ML 요인 중 리스크 관련
-    if ml_factors:
-        risk_factors_ml = [f for f in ml_factors if "위험" in f.get("factor", "") or "MDD" in f.get("factor", "") or "변동성" in f.get("factor", "")]
-        if risk_factors_ml:
-            st.markdown("---")
-            st.markdown("### 🤖 ML 리스크 요인")
-            for f in risk_factors_ml:
-                score = float(f.get("score", 0))
-                color = _score_color(score)
-                st.markdown(
-                    f"""<div style="display:flex;align-items:center;gap:16px;padding:10px 14px;
-                        border-radius:8px;background:#fff;border:1px solid #e2e8f0;margin-bottom:8px;">
-                        <div style="flex:1;font-weight:700;color:#17213a;">{f.get("factor","")}</div>
-                        <div style="color:{color};font-weight:800;font-size:18px;">{score:.1f}점</div>
-                        <div style="color:#667085;font-size:13px;">{f.get("direction","")}</div>
-                    </div>""",
-                    unsafe_allow_html=True,
-                )
-
-    st.markdown("---")
-
-    # 가치평가 품질 진단
-    if diagnostics:
-        st.markdown("### 🔍 가치평가 품질 진단")
-        rows_diag = []
-        for d in diagnostics:
-            rows_diag.append({
-                "진단항목": d.get("진단항목", ""),
-                "상태": d.get("상태", ""),
-                "근거값": d.get("근거값", ""),
-                "해석": d.get("해석", ""),
-            })
-        df_diag = pd.DataFrame(rows_diag)
-        st.dataframe(df_diag, use_container_width=True, hide_index=True)
-
-    # 데이터 커버리지
-    if source_plan:
-        st.markdown("---")
-        st.markdown("### 📦 데이터 수집 현황")
-        rows_src = []
-        for s in source_plan:
-            rows_src.append({
-                "데이터블록": s.get("데이터블록", ""),
-                "상태": s.get("상태", ""),
-                "수집경로": s.get("수집경로", ""),
-                "가치평가 활용": s.get("가치평가 활용", ""),
-            })
-        df_src = pd.DataFrame(rows_src)
-        st.dataframe(df_src, use_container_width=True, hide_index=True)
-
-    # 검증 감사 추적
-    audit = validation.get("audit_trail", [])
-    if audit:
-        st.markdown("---")
-        st.markdown("### ✅ 검증 감사 추적")
-        rows_audit = []
-        for a in audit:
-            rows_audit.append({
-                "단계": a.get("step", ""),
-                "상태": a.get("status", ""),
-                "상세": str({k: v for k, v in a.items() if k not in ("step", "status")}),
-            })
-        df_audit = pd.DataFrame(rows_audit)
-        st.dataframe(df_audit, use_container_width=True, hide_index=True)
-
-
-# ──────────────────────────────────────────────
-# 탭 7: 민감도 (리팩터링)
-# ──────────────────────────────────────────────
-
 def render_sensitivity_tab(p: dict, vdir: Path) -> None:
     dcf      = p.get("dcf", {})
     wacc_d   = p.get("wacc", {})
@@ -1174,52 +1065,73 @@ def _build_tornado(
             _calc_price(base_rev, growth, margin, wacc, tgr, cash, debt, shares) - base_px
         )
 
-    variables = [
-        ("WACC ±1%p", delta(wacc=base_wacc - 0.01), delta(wacc=base_wacc + 0.01)),
+    # (label, delta_a, delta_b) — 두 값 중 큰 쪽이 favorable, 작은 쪽이 unfavorable
+    raw = [
+        ("WACC ±1%p",      delta(wacc=base_wacc - 0.01),    delta(wacc=base_wacc + 0.01)),
+        ("WACC ±2%p",      delta(wacc=base_wacc - 0.02),    delta(wacc=base_wacc + 0.02)),
         ("영업이익률 ±3%p", delta(margin=fcf_margin + 0.03), delta(margin=fcf_margin - 0.03)),
+        ("영업이익률 ±5%p", delta(margin=fcf_margin + 0.05), delta(margin=fcf_margin - 0.05)),
         ("매출성장률 ±2%p", delta(growth=rev_growth + 0.02), delta(growth=rev_growth - 0.02)),
-        ("목표 점유율 ±2%p", 6000, -6000),
-        ("환율 ±5%", 4000, -4000),
-        ("ASP ±3%", 3000, -3000),
+        ("영구성장률 ±1%p", delta(tgr=base_tgr + 0.01),     delta(tgr=base_tgr - 0.01)),
     ]
 
-    variables.sort(key=lambda r: abs(r[1] - r[2]))
+    # favorable = max(a,b), unfavorable = min(a,b) — 항상 favorable≥0 방향, unfavorable≤0 방향
+    variables = [
+        (label, max(a, b), min(a, b))
+        for label, a, b in raw
+    ]
+    # 영향 크기(range) 기준 오름차순 정렬 (위쪽이 가장 민감)
+    variables.sort(key=lambda r: r[1] - r[2])
 
-    labels = [v[0] for v in variables]
-    pos = [v[1] for v in variables]
-    neg = [v[2] for v in variables]
+    labels   = [v[0] for v in variables]
+    fav      = [v[1] for v in variables]   # 항상 양수 or 0 (오른쪽 초록)
+    unfav    = [v[2] for v in variables]   # 항상 음수 or 0 (왼쪽 빨강)
+
+    x_min = min(unfav)
+    x_max = max(fav)
+    pad   = (x_max - x_min) * 0.18
 
     fig = go.Figure()
 
+    # 하락 바 (왼쪽, 빨강)
     fig.add_bar(
         y=labels,
-        x=neg,
+        x=unfav,
         orientation="h",
         name="하락",
         marker_color="#ef4444",
-        text=[f"{v:,}" for v in neg],
+        text=[f"{v:,}" for v in unfav],
         textposition="outside",
+        textfont=dict(color="#ef4444", size=10),
+        constraintext="none",
     )
 
+    # 상승 바 (오른쪽, 초록)
     fig.add_bar(
         y=labels,
-        x=pos,
+        x=fav,
         orientation="h",
         name="상승",
         marker_color="#22c55e",
-        text=[f"+{v:,}" for v in pos],
+        text=[f"+{v:,}" for v in fav],
         textposition="outside",
+        textfont=dict(color="#22c55e", size=10),
+        constraintext="none",
     )
 
-    fig.add_vline(x=0, line_width=1.5, line_color="#555")
+    fig.add_vline(x=0, line_width=1.5, line_color="#888")
 
     fig.update_layout(
         barmode="overlay",
-        height=260,
-        margin=dict(l=10, r=40, t=10, b=10),
-        xaxis=dict(title="적정가 변동 (원)"),
+        height=310,
+        margin=dict(l=10, r=10, t=55, b=10),
+        xaxis=dict(
+            title="적정가 변동 (원)",
+            range=[x_min - pad, x_max + pad],
+            zeroline=False,
+        ),
         yaxis=dict(tickfont=dict(size=11)),
-        legend=dict(orientation="h", y=1.05),
+        legend=dict(orientation="h", y=1.22, x=0.5, xanchor="center"),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(size=11),
