@@ -113,7 +113,33 @@ def load_data(company_dir: Path) -> tuple[dict[str, Any], pd.DataFrame | None, p
     )
     df_stock = None
     if stock_files:
-        df_stock = pd.read_csv(stock_files[0], parse_dates=["Date"])
+        df_stock = pd.read_csv(stock_files[0])
+        df_stock.columns = df_stock.columns.str.strip()
+        rename_map = {
+            "날짜": "Date",
+            "date": "Date",
+            "종가": "Close",
+            "close": "Close",
+            "현재가": "Close",
+            "시가": "Open",
+            "고가": "High",
+            "저가": "Low",
+            "거래량": "Volume",
+        }
+
+        df_stock = df_stock.rename(columns=rename_map)
+
+        if "Date" not in df_stock.columns:
+            st.error(f"주가 CSV에 Date 컬럼이 없습니다. 현재 컬럼: {list(df_stock.columns)}")
+            st.stop()
+
+        if "Close" not in df_stock.columns:
+            st.error(f"주가 CSV에 Close 컬럼이 없습니다. 현재 컬럼: {list(df_stock.columns)}")
+            st.stop()
+
+        df_stock["Date"] = pd.to_datetime(df_stock["Date"], errors="coerce")
+        df_stock["Close"] = pd.to_numeric(df_stock["Close"], errors="coerce")
+        df_stock = df_stock.dropna(subset=["Date", "Close"])
         df_stock = df_stock.sort_values("Date").reset_index(drop=True)
         if "Volume" in df_stock.columns:
             df_stock = df_stock[df_stock["Volume"] > 0]
@@ -125,7 +151,25 @@ def load_data(company_dir: Path) -> tuple[dict[str, Any], pd.DataFrame | None, p
     )
     df_finance = None
     if finance_files:
-        df_finance = _sort_finance_frame(pd.read_csv(finance_files[0]))
+        df_finance = pd.read_csv(finance_files[0])
+        df_finance.columns = df_finance.columns.str.strip()
+
+        finance_rename_map = {
+            "roe": "ROE_%",
+            "operating_margin": "operating_margin_%",
+            "debt_ratio": "debt_ratio_%",
+        }
+
+        df_finance = df_finance.rename(columns=finance_rename_map)
+
+        if "sales_growth_%" not in df_finance.columns and "sales" in df_finance.columns:
+            df_finance["sales_growth_%"] = (
+                pd.to_numeric(df_finance["sales"], errors="coerce")
+                .pct_change()
+                * 100
+            )
+
+        df_finance = _sort_finance_frame(df_finance)
 
     return data, df_stock, df_finance
 
@@ -266,14 +310,16 @@ def calc_metrics(df: pd.DataFrame) -> dict[str, Any]:
     price_1m_ago = df.iloc[idx]["Close"]
     ret_1m = (current_price / price_1m_ago - 1) * 100
 
-    if "일수익률_%" in df.columns:
-        recent_30 = pd.to_numeric(df["일수익률_%"], errors="coerce").dropna().tail(30)
-        vol_30 = recent_30.std() * np.sqrt(252) if not recent_30.empty else None
-    else:
-        vol_30 = None
+    daily_return = pd.to_numeric(df["Close"], errors="coerce").pct_change() * 100
 
-    if "드로다운_%" in df.columns:
-        mdd_1y = pd.to_numeric(df["드로다운_%"], errors="coerce").tail(252).min()
+    recent_30 = daily_return.dropna().tail(30)
+    vol_30 = recent_30.std() * np.sqrt(252) if not recent_30.empty else None
+
+    recent_1y_close = pd.to_numeric(df["Close"], errors="coerce").dropna().tail(252)
+    if not recent_1y_close.empty:
+        running_max = recent_1y_close.cummax()
+        drawdown = (recent_1y_close / running_max - 1) * 100
+        mdd_1y = drawdown.min()
     else:
         mdd_1y = None
 

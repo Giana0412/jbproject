@@ -17,7 +17,7 @@ load_dotenv(r"C:\Users\smile\team-a\src\.env")
 API_KEY = os.getenv("DART_API_KEY")
 if not API_KEY:
     raise ValueError("DART_API_KEY 없음 (.env 확인)")
-YEARS = [2023, 2024, 2025]
+YEARS = [2022, 2023, 2024, 2025]
 # 사업보고서 주석에서 확인한 연구개발비 보정값
 # 단위: 천원 → 원으로 변환
 RND_PATH = BASE_DIR / "rnd.csv"
@@ -432,7 +432,7 @@ df["ROE"] = df["net_income"] / df["total_equity"] * 100
 df["영업이익률"] = df["operating_income"] / df["sales"] * 100
 df["부채비율"] = df["total_liabilities"] / df["total_equity"] * 100
 df["이자보상배율"] = df["operating_income"] / df["interest"]
-
+df["sales_growth"] = df["sales"].pct_change() * 100
 print(df)
 
 df.to_csv(OUTPUT_PATH, index=False, encoding="utf-8-sig")

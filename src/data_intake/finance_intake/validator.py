@@ -60,29 +60,43 @@ def validate_financials(rows: list[dict]) -> list[str]:
 
 def validate_stock(df: pd.DataFrame) -> list[str]:
     """주가 DataFrame 검증. 문제 메시지 리스트 반환"""
+
     issues = []
 
     if df.empty:
-        issues.append("주가 데이터가 비어 있습니다.")
+        issues.append("stock dataframe is empty")
         return issues
 
-    null_close = df["종가"].isna().sum() if "종가" in df.columns else df.get("Close", pd.Series()).isna().sum()
+    # close
+    if "close" in df.columns:
+        null_close = df["close"].isna().sum()
+    elif "Close" in df.columns:
+        null_close = df["Close"].isna().sum()
+    else:
+        null_close = len(df)
+
     if null_close > 0:
-        issues.append(f"종가 누락 {null_close}건")
+        issues.append(f"close missing: {null_close}")
 
-    if "EPS" in df.columns and df["EPS"].isna().all():
-        issues.append("EPS 전체 누락 (발행주식수 미확인 또는 DART 조회 실패)")
+    # eps
+    if "eps" in df.columns and df["eps"].isna().all():
+        issues.append("eps fully missing")
 
-    if "PSR" in df.columns and df["PSR"].isna().all():
-        issues.append("PSR 전체 누락")
+    # psr
+    if "psr" in df.columns and df["psr"].isna().all():
+        issues.append("psr fully missing")
 
-    supply_cols = ["기관_순매매", "외국인_순매매"]
+    # supply
+    supply_cols = [
+        "inst_net_buy",
+        "foreign_net_buy",
+    ]
+
     for col in supply_cols:
         if col in df.columns and df[col].isna().all():
-            issues.append(f"{col} 전체 누락 (네이버 수급 수집 실패)")
+            issues.append(f"{col} fully missing")
 
     return issues
-
 
 # =========================
 # 공통 출력 헬퍼

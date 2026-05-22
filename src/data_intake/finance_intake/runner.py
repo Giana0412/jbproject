@@ -533,7 +533,7 @@ def main(argv=None):
         required=True,
     )
     parser.add_argument("--stock", type=str, help="종목코드 (financial / stock 필수)")
-    parser.add_argument("--years", type=int, nargs="+", default=[2023, 2024, 2025])
+    parser.add_argument("--years", type=int, nargs="+", default=[2022, 2023, 2024, 2025])
     parser.add_argument("--warning-mode", choices=["update", "overwrite"], default="update")
     parser.add_argument("--warning-days", type=int, default=1)
     parser.add_argument("--sector", type=str, default="반도체", help="섹터 폴더명 (예: 반도체)")  # 추가
@@ -633,7 +633,7 @@ def run_finance_intake(
     out_dir = company_agent_dir(slug, "finance", create=True) / "intake"
     out_dir.mkdir(parents=True, exist_ok=True)
     resolved_stock = _resolve_stock()
-    years = years or [2023, 2024, 2025]
+    years = years or [2022, 2023, 2024, 2025]
     steps: list[dict[str, object]] = []
 
     if skip_network:

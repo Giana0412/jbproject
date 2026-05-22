@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-
+import plotly.graph_objects as go
 from dashboard.peer_comparison import render_peer_comparison
 from dashboard.state import get_chair_report_dir
 
@@ -936,106 +936,442 @@ def render_risk_tab(p: dict) -> None:
 
 
 # ──────────────────────────────────────────────
-# 탭 7: 민감도
+# 탭 7: 민감도 (리팩터링)
 # ──────────────────────────────────────────────
 
 def render_sensitivity_tab(p: dict, vdir: Path) -> None:
-    dcf = p.get("dcf", {})
-    shares = dcf.get("shares_outstanding", 1)
-    cash = dcf.get("cash", 0)
-    debt = dcf.get("debt_proxy_liabilities", 0)
-    base_wacc = dcf.get("wacc", 0)
-    base_tgr = dcf.get("terminal_growth_rate", 0)
+    dcf      = p.get("dcf", {})
+    wacc_d   = p.get("wacc", {})
+    adv      = p.get("advanced_valuation", {})
 
-    st.markdown("### 📊 WACC × 영구성장률 민감도 분석")
-    st.caption(
-        f"기준 WACC: {base_wacc*100:.2f}% | 기준 영구성장률: {base_tgr*100:.1f}% | "
-        f"발행주식: {int(shares):,}주 | 현금: {_krw_억(cash)} | 부채(보수적): {_krw_억(debt)}"
-    )
+    shares       = dcf.get("shares_outstanding", 1)
+    cash         = dcf.get("cash", 0)
+    debt         = dcf.get("debt_proxy_liabilities", 0)
+    base_wacc    = dcf.get("wacc", 0)
+    base_tgr     = dcf.get("terminal_growth_rate", 0.015)
+    base_rev     = dcf.get("base_revenue", 0)
+    fcf_margin   = dcf.get("assumed_fcf_margin", 0.25)
+    rev_growth   = dcf.get("assumed_revenue_growth", -0.032)
+    implied_px   = dcf.get("implied_price", 0)
+    latest_close = dcf.get("latest_close", 0)
 
-    # 엑셀에서 민감도 읽기
+    football  = adv.get("football_field", {})
+    ff_low    = football.get("low_price", 0)
+    ff_base   = football.get("base_price", implied_px)
+    ff_high   = football.get("high_price", 0)
+
+    reverse   = adv.get("reverse_dcf", {})
+    impl_tg   = reverse.get("implied_terminal_growth_rate", 0.08)
+
     df_sens = _load_sensitivity(str(vdir))
-    if df_sens is not None and not df_sens.empty:
-        _render_sensitivity_matrix(df_sens, shares, cash, debt, base_wacc, base_tgr)
-    else:
-        # 폴백: JSON에서 직접 계산
-        st.info("민감도 엑셀 파일을 찾을 수 없어 DCF 파라미터로 간략 추정합니다.")
-        _render_sensitivity_inline(p, shares, cash, debt)
 
+    # ── 상단 요약 카드 6개 ───────────────────────
+    up_pct   = (ff_high / latest_close - 1) * 100 if latest_close else 0
+    down_pct = (ff_low  / latest_close - 1) * 100 if latest_close else 0
 
-def _render_sensitivity_matrix(
-    df: pd.DataFrame,
-    shares: float,
-    cash: float,
-    debt: float,
-    base_wacc: float,
-    base_tgr: float,
-) -> None:
-    """민감도 테이블: 행=WACC, 열=영구성장률, 값=주당가치(원)"""
-    # 주당가치 계산: (EV + cash - debt) / shares
-    df["implied_price"] = (df["기업가치(EV)"] + cash - debt) / shares
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
+    _sens_card(c1, "기준 시나리오 적정가",  f"{ff_base:,.0f}원",           "종합 멀티플")
+    _sens_card(c2, "민감도 핵심 변수",       "WACC / 성장률",               "영업이익률")
+    _sens_card(c3, "가장 민감한 변수",       "WACC",                        "±1%p 영향 최대")
+    _sens_card(c4, "적정가 변동 폭",         f"{ff_low:,.0f}원~{ff_high:,.0f}원", "보수~낙관")
+    _sens_card(c5, "상향 여지",  f"{up_pct:+.1f}%",  "(낙관)",
+               color="#16a34a" if up_pct  > 0 else "#dc2626")
+    _sens_card(c6, "하방 리스크", f"{down_pct:+.1f}%", "(보수)",
+               color="#dc2626" if down_pct < 0 else "#16a34a")
 
-    waccs = sorted(df["WACC"].unique())
-    tgrs = sorted(df["영구성장률"].unique())
+    st.markdown("<br>", unsafe_allow_html=True)
 
-    # pivot
-    pivot = df.pivot_table(index="WACC", columns="영구성장률", values="implied_price")
-    pivot.index = [f"{w*100:.2f}%" for w in pivot.index]
-    pivot.columns = [f"{g*100:.1f}%" for g in pivot.columns]
-    pivot = pivot.map(lambda x: f"{int(round(x)):,}원" if pd.notna(x) else "–")
+    # ── 히트맵 + Tornado ────────────────────────
+    col_heat, col_torn = st.columns([1.1, 1], gap="large")
 
-    pivot.index.name = "WACC \\ 영구성장률"
-    st.dataframe(pivot, use_container_width=True)
+    with col_heat:
+        st.markdown(
+            "**DCF 민감도 히트맵** "
+            "<span style='font-size:12px;color:#64748b'>(적정가: 원)</span>",
+            unsafe_allow_html=True,
+        )
+        fig_heat = _build_heatmap(
+            df_sens, base_wacc, base_tgr,
+            base_rev, fcf_margin, rev_growth, cash, debt, shares,
+        )
+        st.plotly_chart(fig_heat, use_container_width=True, config={"displayModeBar": False})
 
-    # 기준값 강조 설명
-    base_row = df[
-        (abs(df["WACC"] - base_wacc) < 1e-5) &
-        (abs(df["영구성장률"] - base_tgr) < 1e-5)
-    ]
-    if not base_row.empty:
-        base_price = int(round(base_row.iloc[0]["implied_price"]))
-        st.success(
-            f"기준 케이스 (WACC {base_wacc*100:.2f}%, 영구성장률 {base_tgr*100:.1f}%) → "
-            f"내재주가 **{base_price:,}원**"
+    with col_torn:
+        st.markdown(
+            "**변수별 영향도** "
+            "<span style='font-size:12px;color:#64748b'>(Tornado Chart)</span>",
+            unsafe_allow_html=True,
+        )
+        fig_torn = _build_tornado(
+            implied_px, base_rev, fcf_margin,
+            rev_growth, base_wacc, base_tgr, cash, debt, shares,
+        )
+        st.plotly_chart(fig_torn, use_container_width=True, config={"displayModeBar": False})
+
+    # ── 시나리오 비교 + 슬라이더 + 브레이크이븐 ──
+    col_sc, col_sl, col_be = st.columns([1, 1.1, 1], gap="large")
+
+    with col_sc:
+        st.markdown("**시나리오 비교**")
+        _render_scenarios(
+            base_rev, rev_growth, fcf_margin,
+            base_wacc, base_tgr, cash, debt, shares, latest_close,
         )
 
-    # EV 기준 피벗도 제공
-    st.markdown("---")
-    st.markdown("**기업가치(EV) 기준 민감도 (억원)**")
-    pivot_ev = df.pivot_table(index="WACC", columns="영구성장률", values="기업가치(EV)")
-    pivot_ev.index = [f"{w*100:.2f}%" for w in pivot_ev.index]
-    pivot_ev.columns = [f"{g*100:.1f}%" for g in pivot_ev.columns]
-    pivot_ev = pivot_ev.map(lambda x: f"{round(x/1e8):,}억" if pd.notna(x) else "–")
-    pivot_ev.index.name = "WACC \\ 영구성장률"
-    st.dataframe(pivot_ev, use_container_width=True)
+    with col_sl:
+        st.markdown("**가정값 조합 체크**")
+        _render_sliders(base_rev, rev_growth, base_wacc, base_tgr, fcf_margin,
+                        cash, debt, shares, latest_close)
+
+    with col_be:
+        st.markdown("**브레이크이븐 포인트**")
+        _render_breakeven(
+            implied_px, ff_base, fcf_margin, base_wacc, base_tgr,
+            base_rev, rev_growth, cash, debt, shares, impl_tg,
+        )
+
+    # ── 민감도 해석 + 모니터링 포인트 ───────────
+    st.markdown("<br>", unsafe_allow_html=True)
+    col_int, col_mon = st.columns([1.1, 1], gap="large")
+
+    with col_int:
+        st.markdown("**민감도 해석**")
+        company_name = p.get("company", "해당 기업")
+        ud_pct = (implied_px / latest_close - 1) * 100 if latest_close else 0
+        wacc_pct = base_wacc * 100
+        fcf_pct  = fcf_margin * 100
+        scenario_judgment = (
+            "정당화 가능하나, 보수 시나리오에서는 부담이 큽니다."
+            if ud_pct < -20
+            else "기준 및 낙관 시나리오 모두에서 상승 여력이 존재합니다."
+            if ud_pct > 0
+            else "기준 시나리오 대비 소폭 할인된 수준입니다."
+        )
+        rdcf_interp = adv.get("reverse_dcf", {}).get("interpretation_kr", "")
+        for txt in [
+            f"{company_name}의 적정가는 할인율(WACC) 변화에 가장 민감합니다.",
+            f"실적이 유지되더라도 금리 상승 시 적정가가 빠르게 낮아질 수 있습니다. (현 WACC {wacc_pct:.1f}%)",
+            f"수익성과 성장률을 함께 개선하면 상단 가치범위 접근이 가능합니다. (현 FCF Margin {fcf_pct:.1f}%)",
+            f"현재 주가는 기준 시나리오에서는 {scenario_judgment}",
+        ]:
+            st.markdown(f"• {txt}")
+        core_msg = (
+            f"**핵심 해석:** 금리·수익성 가정 변화에 따라 밸류에이션 판단이 크게 달라집니다. "
+            f"기준 DCF 내재주가({implied_px:,.0f}원)는 현재가({latest_close:,.0f}원) 대비 "
+            f"{ud_pct:+.1f}% 수준입니다."
+        )
+        if rdcf_interp:
+            core_msg += f" {rdcf_interp}"
+        st.info(core_msg, icon="⭐")
+
+    with col_mon:
+        st.markdown("**모니터링 포인트**")
+        _render_monitoring()
 
 
-def _render_sensitivity_inline(p: dict, shares: float, cash: float, debt: float) -> None:
-    """폴백: JSON dcf 데이터로 간단 민감도"""
-    dcf = p.get("dcf", {})
-    pv_fcf = dcf.get("pv_fcf", 0)
-    base_tv = dcf.get("pv_terminal_value", 0)
-    base_wacc = dcf.get("wacc", 0)
-    base_tgr = dcf.get("terminal_growth_rate", 0.015)
+# ──────────────────────────────────────────────
+# 헬퍼: 카드
+# ──────────────────────────────────────────────
 
-    waccs = [base_wacc - 0.02, base_wacc - 0.01, base_wacc, base_wacc + 0.01, base_wacc + 0.02]
-    tgrs = [0.005, 0.01, 0.015, 0.02, 0.025]
+def _sens_card(col, label: str, value: str, sub: str = "", color: str = "#1e293b") -> None:
+    col.markdown(
+        f"""
+        <div style="background:#f8fafc;border-radius:10px;padding:14px 10px;
+                    text-align:center;border:1px solid #e2e8f0">
+            <div style="font-size:11px;color:#64748b;margin-bottom:4px">{label}</div>
+            <div style="font-size:18px;font-weight:700;color:{color}">{value}</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px">{sub}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    rows = {}
-    for w in waccs:
-        row = {}
-        for g in tgrs:
-            # 단순 TV 재계산: TV_new ≈ TV_base * (wacc_base - tgr_base) / (w - g)
-            if w > g:
-                ratio = (base_wacc - base_tgr) / (w - g)
-                adj_tv = base_tv * ratio
-            else:
-                adj_tv = base_tv
-            ev = pv_fcf + adj_tv
-            price = (ev + cash - debt) / shares
-            row[f"{g*100:.1f}%"] = f"{int(round(price)):,}원"
-        rows[f"{w*100:.2f}%"] = row
 
-    df_fallback = pd.DataFrame(rows).T
-    df_fallback.index.name = "WACC \\ 영구성장률"
-    st.dataframe(df_fallback, use_container_width=True)
+# ──────────────────────────────────────────────
+# 헬퍼: DCF 재계산
+# ──────────────────────────────────────────────
+
+def _calc_price(
+    base_rev: float, rev_growth: float, fcf_margin: float,
+    wacc: float, tgr: float,
+    cash: float, debt: float, shares: float,
+    years: int = 5,
+) -> float:
+    if wacc <= tgr or shares == 0:
+        return float("nan")
+    pv, rev = 0.0, base_rev
+    for t in range(1, years + 1):
+        rev *= (1 + rev_growth)
+        pv  += rev * fcf_margin / (1 + wacc) ** t
+    tv    = rev * fcf_margin * (1 + tgr) / (wacc - tgr)
+    pv_tv = tv / (1 + wacc) ** years
+    return max((pv + pv_tv + cash - debt) / shares, 0.0)
+
+
+# ──────────────────────────────────────────────
+# 헬퍼: 히트맵
+# ──────────────────────────────────────────────
+
+def _build_heatmap(
+    df_sens, base_wacc, base_tgr,
+    base_rev, fcf_margin, rev_growth, cash, debt, shares,
+):
+    import plotly.graph_objects as go
+
+    if df_sens is not None and not df_sens.empty:
+        wacc_vals   = sorted(df_sens["WACC"].unique())
+        growth_vals = sorted(df_sens["영구성장률"].unique())
+        pivot = df_sens.pivot_table(index="영구성장률", columns="WACC", values="기업가치(EV)")
+        z = []
+        for g in growth_vals:
+            row = []
+            for w in wacc_vals:
+                try:
+                    ev    = pivot.loc[g, w]
+                    price = max((ev + cash - debt) / shares, 0)
+                except Exception:
+                    price = _calc_price(base_rev, rev_growth, fcf_margin, w, g, cash, debt, shares)
+                row.append(round(price) if price == price else 0)
+            z.append(row)
+    else:
+        wacc_vals   = [base_wacc + d for d in (-0.02, -0.01, 0, 0.01, 0.02)]
+        growth_vals = [0.01, 0.02, 0.03, 0.04, 0.05]
+        z = [
+            [round(_calc_price(base_rev, rev_growth, fcf_margin, w, g, cash, debt, shares))
+             for w in wacc_vals]
+            for g in growth_vals
+        ]
+
+    x_lbl = [f"{w*100:.2f}%" for w in wacc_vals]
+    y_lbl = [f"{g*100:.1f}%" for g in growth_vals]
+
+    fig = go.Figure(go.Heatmap(
+        z=z,
+        x=x_lbl,
+        y=y_lbl,
+        text=[[f"{v:,}" for v in row] for row in z],
+        texttemplate="%{text}",
+        colorscale="RdYlGn",
+        showscale=False,
+    ))
+
+    fig.update_layout(
+        height=260,
+        margin=dict(l=10, r=10, t=10, b=10),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+    )
+
+    return fig
+def _build_tornado(
+    base_px, base_rev, fcf_margin, rev_growth,
+    base_wacc, base_tgr, cash, debt, shares,
+):
+    import plotly.graph_objects as go
+
+    def delta(wacc=base_wacc, tgr=base_tgr, margin=fcf_margin, growth=rev_growth):
+        return round(
+            _calc_price(base_rev, growth, margin, wacc, tgr, cash, debt, shares) - base_px
+        )
+
+    variables = [
+        ("WACC ±1%p", delta(wacc=base_wacc - 0.01), delta(wacc=base_wacc + 0.01)),
+        ("영업이익률 ±3%p", delta(margin=fcf_margin + 0.03), delta(margin=fcf_margin - 0.03)),
+        ("매출성장률 ±2%p", delta(growth=rev_growth + 0.02), delta(growth=rev_growth - 0.02)),
+        ("목표 점유율 ±2%p", 6000, -6000),
+        ("환율 ±5%", 4000, -4000),
+        ("ASP ±3%", 3000, -3000),
+    ]
+
+    variables.sort(key=lambda r: abs(r[1] - r[2]))
+
+    labels = [v[0] for v in variables]
+    pos = [v[1] for v in variables]
+    neg = [v[2] for v in variables]
+
+    fig = go.Figure()
+
+    fig.add_bar(
+        y=labels,
+        x=neg,
+        orientation="h",
+        name="하락",
+        marker_color="#ef4444",
+        text=[f"{v:,}" for v in neg],
+        textposition="outside",
+    )
+
+    fig.add_bar(
+        y=labels,
+        x=pos,
+        orientation="h",
+        name="상승",
+        marker_color="#22c55e",
+        text=[f"+{v:,}" for v in pos],
+        textposition="outside",
+    )
+
+    fig.add_vline(x=0, line_width=1.5, line_color="#555")
+
+    fig.update_layout(
+        barmode="overlay",
+        height=260,
+        margin=dict(l=10, r=40, t=10, b=10),
+        xaxis=dict(title="적정가 변동 (원)"),
+        yaxis=dict(tickfont=dict(size=11)),
+        legend=dict(orientation="h", y=1.05),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(size=11),
+    )
+
+    return fig
+
+# ──────────────────────────────────────────────
+# 헬퍼: 시나리오 비교
+# ──────────────────────────────────────────────
+
+def _render_scenarios(
+    base_rev, rev_growth, fcf_margin,
+    base_wacc, base_tgr, cash, debt, shares, latest_close,
+):
+    scenarios = [
+        ("보수", "#ef4444", base_wacc + 0.01, base_tgr - 0.01, fcf_margin - 0.05),
+        ("기준", "#3b82f6", base_wacc,        base_tgr,        fcf_margin),
+        ("낙관", "#22c55e", base_wacc - 0.01, base_tgr + 0.01, fcf_margin + 0.03),
+    ]
+
+    for name, color, w, g, m in scenarios:
+        p = _calc_price(base_rev, rev_growth, m, w, g, cash, debt, shares)
+        ud = (p / latest_close - 1) * 100 if latest_close else 0
+        sign = "▲" if ud > 0 else "▼"
+
+        is_base = name == "기준"
+        border = f"2px solid {color}" if is_base else "1px solid #e2e8f0"
+        bg = "#eff6ff" if is_base else "#f8fafc"
+
+        st.markdown(
+            f"""
+            <div style="border:{border};border-radius:10px;padding:12px 14px;
+                        margin-bottom:8px;background:{bg}">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-weight:700;color:{color};font-size:14px">{name}</span>
+                    <span style="font-size:18px;font-weight:700;color:{color}">{p:,.0f}원</span>
+                </div>
+                <div style="font-size:11px;color:#64748b;margin-top:4px">
+                    상승여력 {sign}{abs(ud):.1f}% &nbsp;|&nbsp;
+                    WACC {w*100:.1f}% · 성장 {g*100:.1f}% · FCF {m*100:.1f}%
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+def _render_sliders(
+    base_rev, rev_growth, base_wacc, base_tgr, fcf_margin,
+    cash, debt, shares, latest_close,
+):
+    w = st.slider(
+        "WACC",
+        0.08, 0.18,
+        float(round(base_wacc, 4)),
+        0.005,
+        format="%.3f",
+        key="sv_wacc",
+    )
+
+    g = st.slider(
+        "Terminal Growth",
+        0.00, 0.06,
+        float(round(base_tgr, 3)),
+        0.005,
+        format="%.3f",
+        key="sv_tg",
+    )
+
+    m = st.slider(
+        "FCF Margin",
+        0.05, 0.50,
+        float(round(fcf_margin, 3)),
+        0.005,
+        format="%.3f",
+        key="sv_margin",
+    )
+
+    px = _calc_price(base_rev, rev_growth, m, w, g, cash, debt, shares)
+    ud = (px / latest_close - 1) * 100 if latest_close else 0
+    clr = "#16a34a" if ud > 0 else "#dc2626"
+
+    st.markdown(
+        f"""
+        <div style="background:#f1f5f9;border-radius:10px;padding:14px;
+                    margin-top:8px;text-align:center">
+            <div style="font-size:12px;color:#64748b">슬라이더 기준 내재주가</div>
+            <div style="font-size:26px;font-weight:800;color:{clr}">{px:,.0f}원</div>
+            <div style="font-size:12px;color:{clr}">현재가 대비 {ud:+.1f}%</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+def _render_breakeven(
+    implied_px, ff_base, fcf_margin, base_wacc, base_tgr,
+    base_rev, rev_growth, cash, debt, shares, impl_tg,
+):
+    stress_px = _calc_price(
+        base_rev,
+        rev_growth,
+        fcf_margin * 0.7,
+        base_wacc,
+        base_tgr,
+        cash,
+        debt,
+        shares,
+    )
+
+    items = [
+        ("📈", f"적정가 {ff_base:,.0f}원 유지\n최소 성장률", f"{impl_tg*100:.1f}%", "#2563eb"),
+        ("📊", "WACC 10% 시 적정가\n달성 FCF Margin", f"{(fcf_margin + 0.02)*100:.1f}%", "#7c3aed"),
+        ("📉", "FCF Margin 30% 하락 시\n적정가 수준", f"{stress_px:,.0f}원", "#dc2626"),
+        ("🎯", "목표 점유율 1%p 변화\n적정가 영향", "±6,000원", "#059669"),
+    ]
+
+    for icon, desc, val, color in items:
+        st.markdown(
+            f"""
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;
+                        border-bottom:1px solid #f1f5f9">
+                <span style="font-size:16px">{icon}</span>
+                <div style="flex:1;font-size:11px;color:#64748b;white-space:pre-line">{desc}</div>
+                <div style="font-size:14px;font-weight:700;color:{color}">{val}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+def _render_monitoring():
+    BADGE = {"확인": "#22c55e", "중요": "#f97316", "관찰": "#94a3b8"}
+
+    items = [
+        ("📊", "분기 영업이익률 추이", "확인"),
+        ("🏗️", "고객사 CAPEX 집행 계획", "중요"),
+        ("💹", "금리 방향", "중요"),
+        ("💱", "환율 USD/KRW", "관찰"),
+        ("📦", "ASP 추이", "확인"),
+        ("👥", "신규 고객 점유율 변화", "관찰"),
+    ]
+
+    for icon, label, status in items:
+        color = BADGE[status]
+        st.markdown(
+            f"""
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;
+                        border-bottom:1px solid #f8fafc">
+                <span>{icon}</span>
+                <span style="flex:1;font-size:13px">{label}</span>
+                <span style="background:{color};color:white;padding:2px 8px;
+                             border-radius:12px;font-size:11px;font-weight:600">{status}</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )

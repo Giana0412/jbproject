@@ -111,6 +111,8 @@ def normalize_financials(raw: dict, year: int) -> dict:
         "total_assets": get_amount([r"^자산총계$"]),
         "total_liabilities": get_amount([r"^부채총계$"]),
         "total_equity": get_amount([r"^자본총계$"]),
+        "current_assets": get_amount([r"^유동자산$"]),
+        "current_liabilities": get_amount([r"^유동부채$"]),
     }
 
     for key, value in result.items():
@@ -342,14 +344,13 @@ def compute_financial_metrics(df: pd.DataFrame) -> pd.DataFrame:
         df["operating_income"] / df["sales"] * 100
     )
 
-    df["debt_ratio"] = (
-        df["total_liabilities"] / df["total_equity"] * 100
+    df["current_ratio_%"] = (
+        df["current_assets"] / df["current_liabilities"] * 100
     )
-
     df["interest_coverage"] = (
         df["operating_income"] / df["interest_expense"]
     )
-
+    df["sales_growth"] = df["sales"].pct_change() * 100
     return df
 
 
