@@ -308,9 +308,9 @@ def _latest_finance_metrics(df_finance: pd.DataFrame | None) -> list[dict[str, s
             "sub": year_sub,
         },
         {
-            "label": "이자보상배율",
+            "label": "유동성",
             "hint": "",
-            "value": _format_number(latest.get("interest_coverage"), digits=1, suffix="배"),
+            "value": _format_percent(latest.get("current_ratio_%"), digits=0),
             "sub": year_sub,
         },
     ]
