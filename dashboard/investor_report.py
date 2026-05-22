@@ -70,26 +70,7 @@ def _as_float(value: Any) -> float | None:
 
 
 def _sort_finance_frame(df: pd.DataFrame) -> pd.DataFrame:
-    frame = df.copy()
-    date_columns = ["Date", "date", "날짜", "기준일"]
-    for column in date_columns:
-        if column in frame.columns:
-            frame["__period_sort"] = pd.to_datetime(frame[column], errors="coerce")
-            return (
-                frame.sort_values("__period_sort")
-                .drop(columns=["__period_sort"])
-                .reset_index(drop=True)
-            )
-
-    if "year" in frame.columns:
-        frame["__period_sort"] = pd.to_numeric(frame["year"], errors="coerce")
-        return (
-            frame.sort_values("__period_sort")
-            .drop(columns=["__period_sort"])
-            .reset_index(drop=True)
-        )
-
-    return frame.reset_index(drop=True)
+    return df.sort_values("year").reset_index(drop=True)
 
 
 @st.cache_data(show_spinner=False)
@@ -113,36 +94,9 @@ def load_data(company_dir: Path) -> tuple[dict[str, Any], pd.DataFrame | None, p
     )
     df_stock = None
     if stock_files:
-        df_stock = pd.read_csv(stock_files[0])
-        df_stock.columns = df_stock.columns.str.strip()
-        rename_map = {
-            "날짜": "Date",
-            "date": "Date",
-            "종가": "Close",
-            "close": "Close",
-            "현재가": "Close",
-            "시가": "Open",
-            "고가": "High",
-            "저가": "Low",
-            "거래량": "Volume",
-        }
-
-        df_stock = df_stock.rename(columns=rename_map)
-
-        if "Date" not in df_stock.columns:
-            st.error(f"주가 CSV에 Date 컬럼이 없습니다. 현재 컬럼: {list(df_stock.columns)}")
-            st.stop()
-
-        if "Close" not in df_stock.columns:
-            st.error(f"주가 CSV에 Close 컬럼이 없습니다. 현재 컬럼: {list(df_stock.columns)}")
-            st.stop()
-
-        df_stock["Date"] = pd.to_datetime(df_stock["Date"], errors="coerce")
-        df_stock["Close"] = pd.to_numeric(df_stock["Close"], errors="coerce")
-        df_stock = df_stock.dropna(subset=["Date", "Close"])
-        df_stock = df_stock.sort_values("Date").reset_index(drop=True)
-        if "Volume" in df_stock.columns:
-            df_stock = df_stock[df_stock["Volume"] > 0]
+        df_stock = pd.read_csv(stock_files[0], parse_dates=["date"])
+        df_stock = df_stock.sort_values("date").reset_index(drop=True)
+        df_stock = df_stock[df_stock["volume"] > 0]
 
     finance_files = sorted(
         finance_dir.glob("*_재무.csv"),
@@ -151,25 +105,7 @@ def load_data(company_dir: Path) -> tuple[dict[str, Any], pd.DataFrame | None, p
     )
     df_finance = None
     if finance_files:
-        df_finance = pd.read_csv(finance_files[0])
-        df_finance.columns = df_finance.columns.str.strip()
-
-        finance_rename_map = {
-            "roe": "ROE_%",
-            "operating_margin": "operating_margin_%",
-            "debt_ratio": "debt_ratio_%",
-        }
-
-        df_finance = df_finance.rename(columns=finance_rename_map)
-
-        if "sales_growth_%" not in df_finance.columns and "sales" in df_finance.columns:
-            df_finance["sales_growth_%"] = (
-                pd.to_numeric(df_finance["sales"], errors="coerce")
-                .pct_change()
-                * 100
-            )
-
-        df_finance = _sort_finance_frame(df_finance)
+        df_finance = _sort_finance_frame(pd.read_csv(finance_files[0]))
 
     return data, df_stock, df_finance
 
@@ -302,26 +238,17 @@ def _set_chart_period(period: str) -> None:
 
 def calc_metrics(df: pd.DataFrame) -> dict[str, Any]:
     latest = df.iloc[-1]
-    current_price = latest["Close"]
-    date_str = latest["Date"].strftime("%m/%d")
-    update_date = latest["Date"].strftime("%Y.%m.%d")
+    current_price = latest["close"]
+    date_str = latest["date"].strftime("%m/%d")
+    update_date = latest["date"].strftime("%Y.%m.%d")
 
     idx = max(0, len(df) - 21)
-    price_1m_ago = df.iloc[idx]["Close"]
+    price_1m_ago = df.iloc[idx]["close"]
     ret_1m = (current_price / price_1m_ago - 1) * 100
 
-    daily_return = pd.to_numeric(df["Close"], errors="coerce").pct_change() * 100
-
-    recent_30 = daily_return.dropna().tail(30)
-    vol_30 = recent_30.std() * np.sqrt(252) if not recent_30.empty else None
-
-    recent_1y_close = pd.to_numeric(df["Close"], errors="coerce").dropna().tail(252)
-    if not recent_1y_close.empty:
-        running_max = recent_1y_close.cummax()
-        drawdown = (recent_1y_close / running_max - 1) * 100
-        mdd_1y = drawdown.min()
-    else:
-        mdd_1y = None
+    recent_30 = pd.to_numeric(df["return"], errors="coerce").dropna().tail(30)
+    vol_30 = recent_30.std() * np.sqrt(252) * 100 if not recent_30.empty else None
+    mdd_1y = pd.to_numeric(df["mdd"], errors="coerce").tail(252).min() * 100
 
     return {
         "current_price": current_price,
@@ -342,36 +269,36 @@ def _latest_finance_metrics(df_finance: pd.DataFrame | None) -> list[dict[str, s
     year = str(int(year_value)) if _as_float(year_value) is not None else ""
     year_sub = f"({year})" if year else ""
 
-    current_ratio = _as_float(latest.get("current_ratio_%"))
-    if current_ratio is None:
-        current_assets = _as_float(latest.get("current_assets"))
-        current_liabilities = _as_float(latest.get("current_liabilities"))
-        if current_assets is not None and current_liabilities:
-            current_ratio = current_assets / current_liabilities * 100
+    sales_growth = None
+    if len(df_finance) >= 2:
+        latest_sales = _as_float(latest.get("sales"))
+        previous_sales = _as_float(df_finance.iloc[-2].get("sales"))
+        if latest_sales is not None and previous_sales:
+            sales_growth = (latest_sales / previous_sales - 1) * 100
 
     return [
         {
             "label": "매출성장률",
             "hint": "(YoY)",
-            "value": _format_percent(latest.get("sales_growth_%"), digits=1, signed=True),
+            "value": _format_percent(sales_growth, digits=1, signed=True),
             "sub": year_sub,
         },
         {
             "label": "영업이익률",
             "hint": "",
-            "value": _format_percent(latest.get("operating_margin_%"), digits=1),
+            "value": _format_percent(latest.get("operating_margin"), digits=1),
             "sub": year_sub,
         },
         {
             "label": "ROE",
             "hint": "",
-            "value": _format_percent(latest.get("ROE_%"), digits=1),
+            "value": _format_percent(latest.get("roe"), digits=1),
             "sub": year_sub,
         },
         {
             "label": "부채비율",
             "hint": "",
-            "value": _format_percent(latest.get("debt_ratio_%"), digits=1),
+            "value": _format_percent(latest.get("debt_ratio"), digits=1),
             "sub": year_sub,
         },
         {
@@ -381,9 +308,9 @@ def _latest_finance_metrics(df_finance: pd.DataFrame | None) -> list[dict[str, s
             "sub": year_sub,
         },
         {
-            "label": "유동성",
-            "hint": "(유동비율)",
-            "value": _format_percent(current_ratio, digits=0),
+            "label": "이자보상배율",
+            "hint": "",
+            "value": _format_number(latest.get("interest_coverage"), digits=1, suffix="배"),
             "sub": year_sub,
         },
     ]
@@ -516,23 +443,23 @@ def _signal_factor_rows(data: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _stock_chart_frame(df_stock: pd.DataFrame | None, period: str) -> pd.DataFrame:
     if df_stock is None or df_stock.empty:
-        return pd.DataFrame(columns=["Date", "Close"])
-    if "Date" not in df_stock.columns or "Close" not in df_stock.columns:
-        return pd.DataFrame(columns=["Date", "Close"])
+        return pd.DataFrame(columns=["date", "close"])
+    if "date" not in df_stock.columns or "close" not in df_stock.columns:
+        return pd.DataFrame(columns=["date", "close"])
 
-    frame = df_stock[["Date", "Close"]].copy()
-    frame["Date"] = pd.to_datetime(frame["Date"], errors="coerce")
-    frame["Close"] = pd.to_numeric(frame["Close"], errors="coerce")
-    frame = frame.dropna(subset=["Date", "Close"]).sort_values("Date").reset_index(drop=True)
+    frame = df_stock[["date", "close"]].copy()
+    frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
+    frame["close"] = pd.to_numeric(frame["close"], errors="coerce")
+    frame = frame.dropna(subset=["date", "close"]).sort_values("date").reset_index(drop=True)
     if frame.empty:
         return frame
 
-    latest_date = frame["Date"].max()
-    return frame[frame["Date"] >= latest_date - PERIOD_DELTAS[period]].reset_index(drop=True)
+    latest_date = frame["date"].max()
+    return frame[frame["date"] >= latest_date - PERIOD_DELTAS[period]].reset_index(drop=True)
 
 
 def _stock_price_figure(df_chart: pd.DataFrame) -> go.Figure:
-    prices = df_chart["Close"]
+    prices = df_chart["close"]
     min_price = float(prices.min())
     max_price = float(prices.max())
     padding = (max_price - min_price) * 0.08 or max_price * 0.04 or 1
@@ -542,7 +469,7 @@ def _stock_price_figure(df_chart: pd.DataFrame) -> go.Figure:
     fig = go.Figure()
     fig.add_trace(
         go.Scatter(
-            x=df_chart["Date"],
+            x=df_chart["date"],
             y=[y_min] * len(df_chart),
             mode="lines",
             line={"width": 0},
@@ -552,8 +479,8 @@ def _stock_price_figure(df_chart: pd.DataFrame) -> go.Figure:
     )
     fig.add_trace(
         go.Scatter(
-            x=df_chart["Date"],
-            y=df_chart["Close"],
+            x=df_chart["date"],
+            y=df_chart["close"],
             mode="lines",
             line={"color": "#1263ff", "width": 3},
             fill="tonexty",
