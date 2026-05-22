@@ -45,16 +45,16 @@ def build_prompt(company_name: str, finance_result: List[Dict[str, Any]], stock_
   아래 지표는 반드시 summary, key_thesis 또는 key_risks에 반영한다.
   데이터 컬럼은 영어일 수 있으므로 아래 매핑을 참고하여 해석한다.
 
-  - 매출성장률: sales_growth_%
-  - 영업이익률: operating_margin_%
-  - ROE: ROE_%
+  - 매출성장률: sales_growth
+  - 영업이익률: operating_margin
+  - ROE: roe
   - FCF: fcf
-  - 부채비율: debt_ratio_%
+  - 부채비율: debt_ratio
   - 연수익률: annual_metrics.annual_return_%
   - 연간 MDD: annual_metrics.annual_mdd_%
-  - 거래량: Volume
-  - 이동평균 대비 비율: 거래량_이동평균대비비율
-  - 변동성지수: VKOSPI
+  - 거래량: volume
+  - 이동평균 대비 비율: ma20_ratio
+  - 변동성지수: vkospi
 
   필수 지표 외 추가 지표는 최대 3개까지만 허용한다.
 
@@ -68,7 +68,7 @@ def build_prompt(company_name: str, finance_result: List[Dict[str, Any]], stock_
   3. 추정 기반 지표는 금지한다.
 
   [추가 데이터 요청 옵션]
-  현재 최근 3개월 일별 원 데이터, 연도별 요약, annual_metrics가 제공되었다.
+  현재 최근 1개월 일별 원 데이터, 연도별 요약, annual_metrics가 제공되었다.
   만약 분석 도중 특정 기간의 일별 원 데이터가 반드시 필요하다고 판단되면,
   최종 보고서 대신 아래 형식의 JSON을 출력하여 추가 데이터를 요청할 수 있다.
 

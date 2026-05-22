@@ -17,87 +17,15 @@ try:
         company_name as _canonical_company_name,
         company_slug as _company_slug,
         decode_escaped_unicode as _decode_escaped_unicode,
-        finance_csv_path as _canonical_finance_csv_path,
-        stock_csv_path as _canonical_stock_csv_path,
         warning_csv_path as _canonical_warning_csv_path,
     )
 except Exception:  # pragma: no cover - standalone fallback
     _canonical_company_name = None  # type: ignore[assignment]
     _company_slug = None  # type: ignore[assignment]
-    _canonical_finance_csv_path = None  # type: ignore[assignment]
-    _canonical_stock_csv_path = None  # type: ignore[assignment]
     _canonical_warning_csv_path = None  # type: ignore[assignment]
 
     def _decode_escaped_unicode(value: Any) -> str:  # type: ignore[no-redef]
         return str(value or "")
-
-
-def _dedupe_values(values: list[Any]) -> list[str]:
-    out: list[str] = []
-    seen: set[str] = set()
-    for value in values:
-        text = _decode_escaped_unicode(str(value or "")).strip()
-        if not text:
-            continue
-        if text not in seen:
-            out.append(text)
-            seen.add(text)
-    return out
-
-
-def _existing_child_by_decoded(parent: Path, child_name: str) -> Path | None:
-    """Find a child even when a zip extraction produced literal #Uxxxx names."""
-    if not parent.exists() or not parent.is_dir():
-        return None
-    target = _decode_escaped_unicode(child_name).strip()
-    for child in parent.iterdir():
-        if _decode_escaped_unicode(child.name).strip() == target:
-            return child
-    return None
-
-
-def _existing_path_by_decoded(path: Path) -> Path | None:
-    """Resolve a path component-by-component with #Uxxxx decoded matching."""
-    if path.exists():
-        return path
-
-    try:
-        parts = path.parts
-        if path.is_absolute():
-            current = Path(parts[0])
-            remaining = parts[1:]
-        else:
-            current = Path(parts[0]) if parts else Path(".")
-            remaining = parts[1:]
-
-        if not current.exists():
-            return _existing_child_by_decoded(path.parent, path.name)
-
-        for part in remaining:
-            direct = current / part
-            if direct.exists():
-                current = direct
-                continue
-            decoded = _existing_child_by_decoded(current, part)
-            if decoded is None:
-                return _existing_child_by_decoded(path.parent, path.name)
-            current = decoded
-        return current if current.exists() else None
-    except Exception:
-        return _existing_child_by_decoded(path.parent, path.name)
-
-
-def _first_existing_path(paths: list[Path]) -> Path | None:
-    seen: set[str] = set()
-    for path in paths:
-        key = str(path).replace("\\", "/")
-        if key in seen:
-            continue
-        seen.add(key)
-        found = _existing_path_by_decoded(path)
-        if found is not None and found.exists():
-            return found
-    return None
 
 
 def _safe_company_slug(value: str, default: str | None = None) -> str:
@@ -118,110 +46,20 @@ def _safe_company_display(value: str, fallback: str | None = None) -> str:
     return (fallback or value or "").strip()
 
 
-def _canonical_data_path(kind: str, slug: str) -> Path | None:
-    try:
-        if kind == "finance" and callable(_canonical_finance_csv_path):
-            return _canonical_finance_csv_path(slug)
-        if kind == "stock" and callable(_canonical_stock_csv_path):
-            return _canonical_stock_csv_path(slug)
-    except Exception:
-        return None
-    return None
-
-
-def _field_root_candidates() -> list[Path]:
-    roots: list[Path] = []
-    for candidate in (COMPANIES_DIR, _existing_path_by_decoded(COMPANIES_DIR)):
-        if isinstance(candidate, Path) and candidate not in roots:
-            roots.append(candidate)
-
-    try:
-        parent = COMPANIES_DIR.parent
-        target = _decode_escaped_unicode(COMPANIES_DIR.name)
-        if parent.exists():
-            for child in parent.iterdir():
-                if child.is_dir() and _decode_escaped_unicode(child.name) == target and child not in roots:
-                    roots.append(child)
-    except Exception:
-        pass
-
-    return roots
-
-
 def resolve_company_files(company_name: str, display_name: str | None = None) -> tuple[Path, Path, str]:
-    """Resolve finance/stock CSVs across slug-based and Korean-name data layouts.
+    """Resolve the fixed finance-agent input files.
 
-    Chair calls this runner as `run_finance_agent(company_dir, company)`, for example
-    `run_finance_agent("nepes", "네패스")`.  Older code only looked for
-    `data/반도체/nepes/finance/nepes_재무.csv`, while the current standardized data
-    tree stores files under `data/반도체/네패스/finance/네패스_재무.csv`.
-    This resolver supports both layouts and also tolerates zip-extracted literal
-    `#Uxxxx` folder/file names.
+    Canonical input layout:
+      data/반도체/<회사명>/finance/<회사명>_재무.csv
+      data/반도체/<회사명>/finance/<회사명>_주식.csv
     """
     raw = _decode_escaped_unicode(str(company_name or "")).strip()
     display = _decode_escaped_unicode(str(display_name or "")).strip()
     slug = _safe_company_slug(raw or display, default=raw or display)
     canonical_display = _safe_company_display(slug, fallback=display or raw or slug)
-
-    name_candidates = _dedupe_values([
-        display,
-        canonical_display,
-        raw,
-        slug,
-    ])
-
-    field_roots = _field_root_candidates()
-    field_root = field_roots[0] if field_roots else COMPANIES_DIR
-    dir_candidates: list[Path] = []
-    for root in field_roots or [COMPANIES_DIR]:
-        for name in name_candidates:
-            dir_candidates.append(root / name / "finance")
-
-    # Canonical helpers already understand company.yaml and slug/name mapping.
-    canonical_finance = _canonical_data_path("finance", slug)
-    canonical_stock = _canonical_data_path("stock", slug)
-
-    finance_candidates: list[Path] = []
-    stock_candidates: list[Path] = []
-    if canonical_finance is not None:
-        finance_candidates.append(canonical_finance)
-    if canonical_stock is not None:
-        stock_candidates.append(canonical_stock)
-
-    for base in dir_candidates:
-        for name in name_candidates:
-            finance_candidates.append(base / f"{name}_재무.csv")
-            stock_candidates.append(base / f"{name}_주식.csv")
-
-    # Last-resort scan in current field finance folders, including literal #Uxxxx zip names.
-    for base in field_roots or [field_root, COMPANIES_DIR]:
-        existing_base = _existing_path_by_decoded(base)
-        if existing_base is None or not existing_base.exists():
-            continue
-        try:
-            for finance_dir in existing_base.glob("*/finance"):
-                decoded_parent = _decode_escaped_unicode(finance_dir.parent.name)
-                if decoded_parent in name_candidates:
-                    for name in name_candidates:
-                        finance_candidates.append(finance_dir / f"{name}_재무.csv")
-                        stock_candidates.append(finance_dir / f"{name}_주식.csv")
-                    finance_candidates.extend(finance_dir.glob("*재무.csv"))
-                    finance_candidates.extend(finance_dir.glob("*#Uc7ac#Ubb34.csv"))
-                    stock_candidates.extend(finance_dir.glob("*주식.csv"))
-                    stock_candidates.extend(finance_dir.glob("*#Uc8fc#Uc2dd.csv"))
-        except Exception:
-            pass
-
-    finance_path = _first_existing_path(finance_candidates)
-    stock_path = _first_existing_path(stock_candidates)
-
-    # Return the most likely canonical target path even if a file is missing, so
-    # FileNotFoundError remains clear and actionable.
-    default_dir = _existing_path_by_decoded(field_root / canonical_display / "finance") or (field_root / canonical_display / "finance")
-    if finance_path is None:
-        finance_path = canonical_finance or (default_dir / f"{canonical_display}_재무.csv")
-    if stock_path is None:
-        stock_path = canonical_stock or (default_dir / f"{canonical_display}_주식.csv")
+    finance_dir = COMPANIES_DIR / canonical_display / "finance"
+    finance_path = finance_dir / f"{canonical_display}_재무.csv"
+    stock_path = finance_dir / f"{canonical_display}_주식.csv"
 
     return finance_path, stock_path, slug
 
@@ -297,10 +135,10 @@ def _latest_row(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _latest_recent_stock(recent_rows: list[dict[str, Any]]) -> dict[str, Any]:
-    rows = [r for r in recent_rows if isinstance(r, dict) and r.get("Date")]
+    rows = [r for r in recent_rows if isinstance(r, dict) and r.get("date")]
     if not rows:
         return {}
-    rows = sorted(rows, key=lambda r: str(r.get("Date")))
+    rows = sorted(rows, key=lambda r: str(r.get("date")))
     return rows[-1]
 
 
@@ -357,16 +195,15 @@ def _claim(claim_id: str, text: str, evidence_ids: list[str], *, audit_safe: boo
 
 
 METRIC_LABELS: dict[str, str] = {
-    "sales_growth_%": "매출성장률",
-    "operating_margin_%": "영업이익률",
-    "ROE_%": "ROE",
+    "sales_growth": "매출성장률",
+    "operating_margin": "영업이익률",
+    "roe": "ROE",
     "fcf": "FCF",
-    "debt_ratio_%": "부채비율",
-    "current_ratio_%": "유동비율",
+    "debt_ratio": "부채비율",
     "annual_return_%": "연수익률",
     "annual_mdd_%": "연간 MDD",
     "volume_mean": "거래량",
-    "volume_ma_ratio_mean": "이동평균 대비 비율",
+    "ma20_ratio_mean": "MA20 대비 비율",
     "vkospi_mean": "변동성지수",
     "latest_close": "최근 종가",
     "warning_stock": "투자경고 여부",
@@ -374,16 +211,15 @@ METRIC_LABELS: dict[str, str] = {
 
 
 METRIC_DESCRIPTIONS: dict[str, str] = {
-    "sales_growth_%": "성장성 방향을 보여주는 핵심 재무 지표입니다.",
-    "operating_margin_%": "영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
-    "ROE_%": "자기자본 대비 수익성 수준을 확인하는 지표입니다.",
+    "sales_growth": "성장성 방향을 보여주는 핵심 재무 지표입니다.",
+    "operating_margin": "영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
+    "roe": "자기자본 대비 수익성 수준을 확인하는 지표입니다.",
     "fcf": "투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
-    "debt_ratio_%": "재무 레버리지와 안정성 부담을 확인하는 지표입니다.",
-    "current_ratio_%": "단기 유동성 대응력을 확인하는 지표입니다.",
+    "debt_ratio": "재무 레버리지와 안정성 부담을 확인하는 지표입니다.",
     "annual_return_%": "해당 연도 주가 성과를 보여주는 지표입니다.",
     "annual_mdd_%": "투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
     "volume_mean": "해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
-    "volume_ma_ratio_mean": "거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다.",
+    "ma20_ratio_mean": "현재 가격이 20일 이동평균선(MA20) 대비 얼마나 떨어져/올라가 있는지 보여주는 지표입니다.",
     "vkospi_mean": "시장 변동성 환경을 함께 확인하기 위한 보조 지표입니다.",
 }
 
@@ -396,15 +232,15 @@ def _build_report_points_from_metrics(
     report_points: list[str] = []
     missing_metrics: list[str] = []
     mandatory_order = [
-        "sales_growth_%",
-        "operating_margin_%",
-        "ROE_%",
+        "sales_growth",
+        "operating_margin",
+        "roe",
         "fcf",
-        "debt_ratio_%",
+        "debt_ratio",
         "annual_return_%",
         "annual_mdd_%",
         "volume_mean",
-        "volume_ma_ratio_mean",
+        "ma20_ratio_mean",
         "vkospi_mean",
     ]
     for metric in mandatory_order:
@@ -450,7 +286,7 @@ def build_auditor_safe_finance_packet(
     year = int(_num(latest_fin.get("year")) or _num(latest_stock.get("year")) or 0) or None
     stock_year = int(_num(latest_stock.get("year")) or year or 0) or None
     yearly_stock_year = int(_num(latest_yearly.get("year")) or stock_year or 0) or None
-    latest_date = latest_recent.get("Date")
+    latest_date = latest_recent.get("date")
 
     finance_source = _clean_source_name(finance_path)
     stock_source = _clean_source_name(stock_path)
@@ -499,19 +335,19 @@ def build_auditor_safe_finance_packet(
             )
         )
 
-    add_metric(idx=1, source_type="financial_csv", source=finance_source, row=latest_fin, metric="sales_growth_%", unit="%", period=year)
-    add_metric(idx=2, source_type="financial_csv", source=finance_source, row=latest_fin, metric="operating_margin_%", unit="%", period=year)
-    add_metric(idx=3, source_type="financial_csv", source=finance_source, row=latest_fin, metric="ROE_%", unit="%", period=year)
+    add_metric(idx=1, source_type="stock_csv", source=stock_source, row=latest_yearly, metric="sales_growth", unit="%", period=yearly_stock_year)
+    add_metric(idx=2, source_type="financial_csv", source=finance_source, row=latest_fin, metric="operating_margin", unit="%", period=year)
+    add_metric(idx=3, source_type="financial_csv", source=finance_source, row=latest_fin, metric="roe", unit="%", period=year)
     add_metric(idx=4, source_type="financial_csv", source=finance_source, row=latest_fin, metric="fcf", unit="원", period=year, digits=0)
-    add_metric(idx=5, source_type="financial_csv", source=finance_source, row=latest_fin, metric="debt_ratio_%", unit="%", period=year)
-    add_metric(idx=6, source_type="financial_csv", source=finance_source, row=latest_fin, metric="current_ratio_%", unit="%", period=year)
+    add_metric(idx=5, source_type="financial_csv", source=finance_source, row=latest_fin, metric="debt_ratio", unit="%", period=year)
     add_metric(idx=7, source_type="stock_csv", source=stock_source, row=latest_stock, metric="annual_return_%", unit="%", period=stock_year)
     add_metric(idx=8, source_type="stock_csv", source=stock_source, row=latest_stock, metric="annual_mdd_%", unit="%", period=stock_year)
     add_metric(idx=9, source_type="stock_csv", source=stock_source, row=latest_yearly, metric="volume_mean", unit="주", period=yearly_stock_year, digits=0)
-    add_metric(idx=10, source_type="stock_csv", source=stock_source, row=latest_yearly, metric="volume_ma_ratio_mean", unit="배", period=yearly_stock_year, digits=4)
+    add_metric(idx=10, source_type="stock_csv", source=stock_source, row=latest_yearly, metric="ma20_ratio_mean", unit="배", period=yearly_stock_year, digits=4)
     add_metric(idx=11, source_type="stock_csv", source=stock_source, row=latest_yearly, metric="vkospi_mean", unit=None, period=yearly_stock_year)
 
-    if latest_date and _num(latest_recent.get("Close")) is not None:
+    latest_close = latest_recent.get("close")
+    if latest_date and _num(latest_close) is not None:
         evidence_id = "finance.ev.012"
         ev = _evidence(
             evidence_id=evidence_id,
@@ -519,10 +355,10 @@ def build_auditor_safe_finance_packet(
             source=stock_source,
             metric="latest_close",
             label="최근 종가",
-            value=_num(latest_recent.get("Close")),
+            value=_num(latest_close),
             unit="원",
             period=latest_date,
-            snippet=f"{company_name} {latest_date} 최근 종가 값은 {_fmt_metric_value(latest_recent.get('Close'), '원')}입니다.",
+            snippet=f"{company_name} {latest_date} 최근 종가 값은 {_fmt_metric_value(latest_close, '원')}입니다.",
         )
         evidences.append(ev)
         evidence_by_metric["latest_close"] = ev
@@ -579,10 +415,12 @@ def build_auditor_safe_finance_packet(
         text = _clean_text(value, 220)
         if text and text not in key_risks:
             key_risks.append(text)
-    if _num(latest_fin.get("operating_margin_%")) is not None and (_num(latest_fin.get("operating_margin_%")) or 0) < 0:
-        key_risks.append(f"영업이익률 {_fmt_metric_value(latest_fin.get('operating_margin_%'), '%')}로 수익성 부담을 확인해야 합니다.")
-    if _num(latest_fin.get("debt_ratio_%")) is not None and (_num(latest_fin.get("debt_ratio_%")) or 0) >= 180:
-        key_risks.append(f"부채비율 {_fmt_metric_value(latest_fin.get('debt_ratio_%'), '%')}로 재무 레버리지 부담을 확인해야 합니다.")
+    operating_margin = latest_fin.get("operating_margin")
+    debt_ratio = latest_fin.get("debt_ratio")
+    if _num(operating_margin) is not None and (_num(operating_margin) or 0) < 0:
+        key_risks.append(f"영업이익률 {_fmt_metric_value(operating_margin, '%')}로 수익성 부담을 확인해야 합니다.")
+    if _num(debt_ratio) is not None and (_num(debt_ratio) or 0) >= 180:
+        key_risks.append(f"부채비율 {_fmt_metric_value(debt_ratio, '%')}로 재무 레버리지 부담을 확인해야 합니다.")
     if _num(latest_stock.get("annual_mdd_%")) is not None and (_num(latest_stock.get("annual_mdd_%")) or 0) <= -25:
         key_risks.append(f"연간 MDD {_fmt_metric_value(latest_stock.get('annual_mdd_%'), '%')}로 주가 낙폭 리스크를 확인해야 합니다.")
     key_risks = list(dict.fromkeys([k for k in key_risks if k]))[:8]
@@ -657,7 +495,6 @@ def run_finance_agent(company_name: str, display_name: str | None = None) -> dic
         warning_path = _canonical_warning_csv_path() if callable(_canonical_warning_csv_path) else WORKSPACE_DIR / "투자경고종목.csv"
     except Exception:
         warning_path = WORKSPACE_DIR / "투자경고종목.csv"
-    warning_path = _existing_path_by_decoded(warning_path) or warning_path
 
     if not finance_path.exists():
         raise FileNotFoundError(f"재무 데이터 파일을 찾을 수 없습니다: {finance_path}")

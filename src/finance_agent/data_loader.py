@@ -6,10 +6,6 @@ import pandas as pd
 
 
 def _read_csv_any(path: str | Path) -> pd.DataFrame:
-    """Read CSV robustly across utf-8-sig / utf-8 / cp949.
-
-    Finance Intake outputs are usually utf-8-sig, but team files may vary.
-    """
     p = Path(path)
     last_error: Exception | None = None
 
@@ -37,12 +33,7 @@ def _infer_company_name_from_path(path: str | Path) -> str:
 
     for suffix in (
         "_재무",
-        "_재무데이터",
-        "_financial",
-        "_finance",
         "_주식",
-        "_stock",
-        "_price",
     ):
         if stem.endswith(suffix):
             stem = stem[: -len(suffix)]
@@ -60,61 +51,31 @@ def _infer_company_name_from_path(path: str | Path) -> str:
     return "unknown_company"
 
 
-def _pick_column(df: pd.DataFrame, candidates: list[str]) -> str | None:
-    lower_to_original = {str(c).strip().lower(): c for c in df.columns}
-
-    for c in candidates:
-        if c in df.columns:
-            return c
-        found = lower_to_original.get(c.lower())
-        if found:
-            return found
-
-    return None
-
-
 def _ensure_finance_agent_columns(df: pd.DataFrame, path: str | Path) -> pd.DataFrame:
-    """Guarantee columns expected by the existing Finance Agent.
-
-    Older finance_agent/data_loader.py assumed every finance CSV already had:
-      - company
-      - fs_div_used
-
-    New finance_intake outputs such as DB하이텍_재무데이터.csv may not include them.
-    This keeps the agent compatible without changing Finance Intake itself.
-    """
+    """Add metadata columns that are not part of the fixed finance CSV schema."""
     out = _clean_columns(df)
 
     if "company" not in out.columns:
-        # Accept a few possible variants first.
-        existing = _pick_column(out, ["회사명", "corp_name", "company_name", "name"])
-        if existing:
-            out["company"] = out[existing].astype(str)
-        else:
-            out["company"] = _infer_company_name_from_path(path)
+        out["company"] = _infer_company_name_from_path(path)
 
     if "fs_div_used" not in out.columns:
-        existing = _pick_column(out, ["fs_div", "fs_division", "연결구분", "재무제표구분"])
-        if existing:
-            out["fs_div_used"] = out[existing].astype(str)
-        else:
-            out["fs_div_used"] = "CFS"
+        out["fs_div_used"] = "CFS"
 
     return out
 
 
 def calculate_annual_stock_metrics(df: pd.DataFrame) -> list[dict]:
     df = df.copy()
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df = df.dropna(subset=["Date"])
-    df = df.sort_values("Date")
-    df["year"] = df["Date"].dt.year
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df = df.dropna(subset=["date"])
+    df = df.sort_values("date")
+    df["year"] = df["date"].dt.year
 
     results = []
 
     for year, group in df.groupby("year"):
-        group = group.sort_values("Date")
-        close = pd.to_numeric(group["Close"], errors="coerce").dropna()
+        group = group.sort_values("date")
+        close = pd.to_numeric(group["close"], errors="coerce").dropna()
 
         if close.empty:
             continue
@@ -143,14 +104,14 @@ def calculate_annual_stock_metrics(df: pd.DataFrame) -> list[dict]:
 def _summarize_stock_by_year(df: pd.DataFrame) -> list[dict]:
     """연도별 주가·거래량·변동성 핵심 통계를 집계합니다."""
     df = df.copy()
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df = df.dropna(subset=["Date"])
-    df["year"] = df["Date"].dt.year
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df = df.dropna(subset=["date"])
+    df["year"] = df["date"].dt.year
     summaries = []
 
     for year, grp in df.groupby("year"):
-        grp = grp.sort_values("Date")
-        close = pd.to_numeric(grp["Close"], errors="coerce").dropna()
+        grp = grp.sort_values("date")
+        close = pd.to_numeric(grp["close"], errors="coerce").dropna()
 
         if close.empty:
             continue
@@ -161,15 +122,19 @@ def _summarize_stock_by_year(df: pd.DataFrame) -> list[dict]:
         entry["close_high"] = round(float(close.max()), 2)
         entry["close_low"] = round(float(close.min()), 2)
 
-        if "Volume" in grp.columns:
-            entry["volume_mean"] = round(float(pd.to_numeric(grp["Volume"], errors="coerce").mean()), 0)
+        if "volume" in grp.columns:
+            entry["volume_mean"] = round(float(pd.to_numeric(grp["volume"], errors="coerce").mean()), 0)
 
-        ma_col = "거래량_이동평균대비비율"
-        if ma_col in grp.columns:
-            entry["volume_ma_ratio_mean"] = round(float(pd.to_numeric(grp[ma_col], errors="coerce").mean()), 4)
+        if "sales_growth" in grp.columns:
+            sales_growth = pd.to_numeric(grp["sales_growth"], errors="coerce").dropna()
+            if not sales_growth.empty:
+                entry["sales_growth"] = round(float(sales_growth.iloc[-1]), 2)
 
-        if "VKOSPI" in grp.columns and grp["VKOSPI"].notna().any():
-            entry["vkospi_mean"] = round(float(pd.to_numeric(grp["VKOSPI"], errors="coerce").mean()), 2)
+        if "ma20_ratio" in grp.columns:
+            entry["ma20_ratio_mean"] = round(float(pd.to_numeric(grp["ma20_ratio"], errors="coerce").mean()), 4)
+
+        if "vkospi" in grp.columns and grp["vkospi"].notna().any():
+            entry["vkospi_mean"] = round(float(pd.to_numeric(grp["vkospi"], errors="coerce").mean()), 2)
 
         summaries.append(entry)
 
@@ -215,34 +180,15 @@ def load_stock_data(path: str) -> dict[str, Any]:
     df = _read_csv_any(path)
     df = _clean_columns(df)
 
-    # Accept raw Finance Intake stock CSV too.
-    rename_map = {
-        "날짜": "Date",
-        "시가": "Open",
-        "고가": "High",
-        "저가": "Low",
-        "종가": "Close",
-        "거래량": "Volume",
-    }
-    for old, new in rename_map.items():
-        if old in df.columns and new not in df.columns:
-            df[new] = df[old]
+    if "date" not in df.columns:
+        raise KeyError(f"stock csv has no 'date' column: {path}")
 
-    if "Date" not in df.columns:
-        # Many yfinance exports keep date in the first unnamed column.
-        unnamed = [c for c in df.columns if str(c).lower().startswith("unnamed")]
-        if unnamed:
-            df["Date"] = df[unnamed[0]]
+    if "close" not in df.columns:
+        raise KeyError(f"stock csv has no 'close' column: {path}")
 
-    if "Date" not in df.columns:
-        raise KeyError(f"stock csv has no Date/날짜 column: {path}")
-
-    if "Close" not in df.columns:
-        raise KeyError(f"stock csv has no Close/종가 column: {path}")
-
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df = df.dropna(subset=["Date"])
-    df = df[df["Date"] >= "2023-01-01"].sort_values("Date")
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df = df.dropna(subset=["date"])
+    df = df[df["date"] >= "2023-01-01"].sort_values("date")
 
     if df.empty:
         raise ValueError(f"stock csv has no usable rows after 2023-01-01: {path}")
@@ -253,17 +199,17 @@ def load_stock_data(path: str) -> dict[str, Any]:
     inferred_company = _infer_company_name_from_path(path)
 
     meta = {
-        "company_name": str(df.iloc[0].get("회사명") or inferred_company),
-        "ticker": str(df.iloc[0].get("종목코드") or ""),
-        "market": str(df.iloc[0].get("시장") or ""),
+        "company_name": str(df.iloc[0].get("company") or inferred_company),
+        "ticker": str(df.iloc[0].get("ticker") or ""),
+        "market": str(df.iloc[0].get("market") or ""),
     }
 
-    df_clean = df.drop(["회사명", "종목코드", "시장"], axis=1, errors="ignore")
+    df_clean = df.drop(["company", "ticker", "market"], axis=1, errors="ignore")
 
-    latest_date = df_clean["Date"].max()
+    latest_date = df_clean["date"].max()
     month_ago = latest_date - timedelta(days=30)
-    recent_df = df_clean[df_clean["Date"] >= month_ago].copy()
-    recent_df["Date"] = recent_df["Date"].dt.strftime("%Y-%m-%d")
+    recent_df = df_clean[df_clean["date"] >= month_ago].copy()
+    recent_df["date"] = recent_df["date"].dt.strftime("%Y-%m-%d")
     recent_1m = recent_df.to_dict(orient="records")
 
     return {
@@ -279,14 +225,14 @@ def get_stock_data_range(path: str, start_date: str, end_date: str) -> list[dict
     df = _read_csv_any(path)
     df = _clean_columns(df)
 
-    if "Date" not in df.columns and "날짜" in df.columns:
-        df["Date"] = df["날짜"]
+    if "date" not in df.columns:
+        raise KeyError(f"stock csv has no 'date' column: {path}")
 
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df = df[(df["Date"] >= start_date) & (df["Date"] <= end_date)]
-    df = df.sort_values("Date")
-    df = df.drop(["회사명", "종목코드", "시장"], axis=1, errors="ignore")
-    df["Date"] = df["Date"].dt.strftime("%Y-%m-%d")
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df = df[(df["date"] >= start_date) & (df["date"] <= end_date)]
+    df = df.sort_values("date")
+    df = df.drop(["company", "ticker", "market"], axis=1, errors="ignore")
+    df["date"] = df["date"].dt.strftime("%Y-%m-%d")
     return df.to_dict(orient="records")
 
 
