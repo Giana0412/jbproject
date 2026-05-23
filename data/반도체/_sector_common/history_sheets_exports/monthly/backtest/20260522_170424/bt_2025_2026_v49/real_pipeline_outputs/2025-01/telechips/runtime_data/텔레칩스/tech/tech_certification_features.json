@@ -1,0 +1,59 @@
+{
+  "feature_name": "certification_standards",
+  "created_at": "2026-05-22T19:05:06",
+  "field": "반도체",
+  "company_dir": "telechips",
+  "company": "텔레칩스",
+  "status": "OK",
+  "certification_signal": "CERTIFICATION_PARTIAL",
+  "certification_score": 6.24,
+  "quality_gate_stage": 3,
+  "quality_gate_stage_label": "SECTOR_OR_REGULATORY_CERTIFICATION_MENTIONED",
+  "confirmed_certification_keys": [
+    "FDA"
+  ],
+  "expired_or_revoked_keys": [],
+  "evidence_count": 1,
+  "evidence_by_category": {
+    "regulatory_approval": 1
+  },
+  "summary": "FDA 관련 근거가 일부 확인되어 상용화 준비도 보조 신호로 활용할 수 있습니다. 단계: SECTOR_OR_REGULATORY_CERTIFICATION_MENTIONED.",
+  "evidence": [
+    {
+      "certification_key": "FDA",
+      "matched_alias": "FDA",
+      "category": "regulatory_approval",
+      "status": "MENTIONED",
+      "year": null,
+      "expiry_date": "",
+      "source_type": "local_text_scan",
+      "source_name": "telechips_kipris_plus_bibliographic_raw.csv",
+      "source_path": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\텔레칩스\\tech\\source\\telechips_kipris_plus_bibliographic_raw.csv",
+      "evidence_text": "선한다. 에러 싱크 데이터, 판독대상 섹터, 에러 정정 디코딩 | nan | nan | nan | http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=452306798ef1fd035bfb5ff666db4c9c8b05d8ff1d82925118ae3a3fda393e98cfdee10f03fd3faa60713fd755563a0a | True | False | True | 0 | http://plus.kipris.or.kr/openapi/rest/patUtiModInfoSearchSevice/applicantNameSearchInfo |",
+      "directness": "TEXT_MENTION",
+      "confidence": "LOW"
+    }
+  ],
+  "schema_keys": [
+    "ISO_9001",
+    "ISO_14001",
+    "ISO_45001",
+    "IATF_16949",
+    "UL",
+    "CE",
+    "RoHS",
+    "REACH",
+    "GMP",
+    "KGMP",
+    "FDA",
+    "KC",
+    "CUSTOMER_QUALITY_CERTIFICATION",
+    "SEMICONDUCTOR_QUALIFICATION"
+  ],
+  "external_signal_paths": [],
+  "interpretation_policy": {
+    "missing_data_rule": "인증/표준 데이터 없음은 부정이 아니라 확인 제한으로 처리합니다.",
+    "direct_evidence_rule": "공시·IR·홈페이지·수동 CSV의 인증/승인 근거는 직접 또는 회사공시 근거로 분류합니다.",
+    "customer_gate_rule": "고객사 품질 인증과 반도체 qualification은 ISO 일반 인증보다 상용화 게이트 신호를 더 강하게 봅니다."
+  }
+}

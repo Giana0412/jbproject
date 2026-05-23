@@ -1,0 +1,223 @@
+{
+  "agent_name": "finance",
+  "company_name": "SFA반도체",
+  "company_dir": "sfa_semicon",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "SFA반도체는 2023년 큰 폭의 영업손실 이후 2024년 흑자전환에 성공했으나, 2025년 다시 영업손실을 기록하며 수익성 변동성이 큰 모습을 보이고 있습니다. 2023년 이후 자유현금흐름은 양수 값을 유지하고 있으나, 2025년에는 큰 폭의 마이너스를 기록하며 재무 상태에 대한 점검이 필요합니다. 주가는 2026년 들어 높은 연수익률과 함께 급등락을 반복하며 높은 변동성을 나타내고 있습니다.",
+  "key_thesis": [
+    "2024년 영업이익률이 -0.0077%로 개선되며 2023년의 -3.81% 대비 수익성 회복 가능성을 시사했습니다.",
+    "2023년(88억 1583만) 및 2024년(164억 5488만)에 이어 2025년에도 긍정적인 영업활동현금흐름(54억 5632만)을 기록했습니다.",
+    "2026년 연수익률 65.3%는 최근 주가 상승 모멘텀을 보여줍니다.",
+    "2026년 거래량_이동평균대비비율 평균 1.308은 시장의 높은 관심과 거래량을 반영합니다.",
+    "2024년 부채비율 25.22%는 2023년 29.72% 대비 개선된 재무 건전성을 나타냅니다."
+  ],
+  "key_risks": [
+    "2025년 영업이익률이 -5.34%로 다시 악화되었으며, 이는 본업의 수익성 확보에 대한 불확실성을 높입니다.",
+    "2025년 자유현금흐름이 -166억 360만으로 크게 감소하며 현금 창출 능력에 대한 우려를 제기합니다.",
+    "2026년 연간 MDD -28.18%는 높은 주가 변동성과 잠재적 손실 위험을 시사합니다.",
+    "2025년 ROE -4.05%는 자본 대비 수익성이 여전히 마이너스 상태임을 보여줍니다.",
+    "2025년 이자보상배율 -5.72는 이자 지급 능력이 부족함을 나타내며 재무적 부담이 가중될 수 있습니다.",
+    "연간 MDD -28.18%로 주가 낙폭 리스크를 확인해야 합니다."
+  ],
+  "report_core_points": [
+    "FCF: SFA반도체 2025 기준 FCF 값은 -16,603,600,772원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: SFA반도체 2026 기준 연수익률 값은 65.30%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: SFA반도체 2026 기준 연간 MDD 값은 -28.18%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: SFA반도체 2026 기준 거래량 값은 5811596.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: SFA반도체 2026 기준 이동평균 대비 비율 값은 1.31배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율",
+    "변동성지수"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "SFA반도체_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": -16603600772.0,
+      "unit": "원",
+      "period": "2025",
+      "snippet": "SFA반도체 2025 기준 FCF 값은 -16,603,600,772원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "SFA반도체_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 65.3,
+      "unit": "%",
+      "period": "2026",
+      "snippet": "SFA반도체 2026 기준 연수익률 값은 65.30%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "SFA반도체_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -28.18,
+      "unit": "%",
+      "period": "2026",
+      "snippet": "SFA반도체 2026 기준 연간 MDD 값은 -28.18%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "SFA반도체_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 5811596.0,
+      "unit": "주",
+      "period": "2026",
+      "snippet": "SFA반도체 2026 기준 거래량 값은 5811596주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "SFA반도체_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 1.308,
+      "unit": "배",
+      "period": "2026",
+      "snippet": "SFA반도체 2026 기준 이동평균 대비 비율 값은 1.3080배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "SFA반도체_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 8050.0,
+      "unit": "원",
+      "period": "2026-05-13",
+      "snippet": "SFA반도체 2026-05-13 최근 종가 값은 8,050원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "SFA반도체 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "SFA반도체 2025 기준 FCF 값은 -16,603,600,772원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "SFA반도체 2026 기준 연수익률 값은 65.30%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "SFA반도체 2026 기준 연간 MDD 값은 -28.18%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "SFA반도체 2026 기준 거래량 값은 5811596주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "SFA반도체 2026 기준 이동평균 대비 비율 값은 1.3080배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=SFA반도체_재무.csv",
+    "stock_csv=SFA반도체_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2025,
+      "sales": 367389147993.0,
+      "operating_income": -19626671175.0,
+      "net_income": -19130997781.0,
+      "total_assets": 549454597885.0,
+      "total_liabilities": 76627410257.0,
+      "total_equity": 472827187628.0,
+      "capex": 22059925984,
+      "ocf": 5456325212,
+      "fcf": -16603600772,
+      "interest": 3430596637.0,
+      "ROE": -4.046086663707554,
+      "영업이익률": -5.342202207718437,
+      "부채비율": 16.20621915618083,
+      "이자보상배율": -5.72106640673536
+    },
+    "latest_stock_metric": {
+      "year": 2026,
+      "annual_return_%": 65.3,
+      "annual_mdd_%": -28.18
+    },
+    "latest_yearly_summary": {
+      "year": 2026,
+      "close_start": 4870.0,
+      "close_end": 8050.0,
+      "close_high": 9960.0,
+      "close_low": 4870.0,
+      "volume_mean": 5811596.0,
+      "volume_ma_ratio_mean": 1.308
+    },
+    "latest_recent_stock_row": {
+      "Date": "2026-05-13",
+      "Open": 7810.0,
+      "High": 8260.0,
+      "Low": 7650.0,
+      "Close": 8050.0,
+      "Volume": 2587968,
+      "Change": 0.0075093867334168,
+      "VKOSPI": NaN,
+      "일수익률_%": 0.7509386733416801,
+      "누적최고가": 9960.0,
+      "드로다운_%": -19.176706827309243,
+      "거래량_20일평균": 8155696.5,
+      "거래량_이동평균대비비율": 0.3173202926322724
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

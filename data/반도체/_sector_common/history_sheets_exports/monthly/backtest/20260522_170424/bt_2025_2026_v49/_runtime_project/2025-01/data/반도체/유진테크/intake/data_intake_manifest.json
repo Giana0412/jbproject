@@ -1,0 +1,476 @@
+{
+  "pipeline": "data_intake",
+  "status": "PARTIAL",
+  "created_at": "2026-05-22T19:42:44",
+  "company_dir": "eugene_tech",
+  "company": "유진테크",
+  "field": "반도체",
+  "default_agents": [
+    "macro",
+    "finance",
+    "tech",
+    "valuation"
+  ],
+  "direct_agent_only_agents": [
+    "issue",
+    "market"
+  ],
+  "agents": [
+    {
+      "agent": "macro",
+      "status": "DONE",
+      "module": "data_intake.macro_intake.runner",
+      "function": "run_macro_intake",
+      "started_at": "2026-05-22T19:39:26",
+      "ended_at": "2026-05-22T19:39:35"
+    },
+    {
+      "agent": "finance",
+      "status": "PARTIAL",
+      "created_at": "2026-05-22T19:40:17",
+      "started_at": "2026-05-22T19:39:37",
+      "ended_at": "2026-05-22T19:40:17",
+      "company_dir": "eugene_tech",
+      "company": "유진테크",
+      "field": "반도체",
+      "stock_code": "084370",
+      "mode": "all",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "force_fetch": false,
+      "steps": [
+        {
+          "name": "warning",
+          "status": "FAILED",
+          "started_at": "2026-05-22T19:39:37",
+          "ended_at": "2026-05-22T19:39:54",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x10aba83+63395]\n\tGetHandleVerifier [0x0x10abac4+63460]\n\t(No symbol) [0x0xef2113]\n\t(No symbol) [0x0xf23c06]\n\t(No symbol) [0x0xf211a9]\n\t(No symbol) [0x0xf6ae57]\n\t(No symbol) [0x0xf6a74a]\n\t(No symbol) [0x0xf5f1a6]\n\t(No symbol) [0x0xf2e7b2]\n\t(No symbol) [0x0xf2f654]\n\tGetHandleVerifier [0x0x1328883+2672035]\n\tGetHandleVerifier [0x0x1323cba+2652634]\n\tGetHandleVerifier [0x0x10d2bca+223466]\n\tGetHandleVerifier [0x0x10c2cb8+158168]\n\tGetHandleVerifier [0x0x10c978d+185517]\n\tGetHandleVerifier [0x0x10b3b78+96408]\n\tGetHandleVerifier [0x0x10b3d02+96802]\n\tGetHandleVerifier [0x0x109e90a+9770]\n\tBaseThreadInitThunk [0x0x764b7ba9+25]\n\tRtlInitializeExceptionChain [0x0x77afc3ab+107]\n\tRtlClearBits [0x0x77afc32f+191]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src_eval\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src_eval\\data_intake\\finance_intake\\runner.py\", line 563, in <lambda>\n    _step(\"warning\", lambda: run_warning(WarningConfig(mode=\"update\", days=1)))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src_eval\\data_intake\\finance_intake\\runner.py\", line 123, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src_eval\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 274, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 370, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 450, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x10aba83+63395]\n\tGetHandleVerifier [0x0x10abac4+63460]\n\t(No symbol) [0x0xef2113]\n\t(No symbol) [0x0xf23c06]\n\t(No symbol) [0x0xf211a9]\n\t(No symbol) [0x0xf6ae57]\n\t(No symbol) [0x0xf6a74a]\n\t(No symbol) [0x0xf5f1a6]\n\t(No symbol) [0x0xf2e7b2]\n\t(No symbol) [0x0xf2f654]\n\tGetHandleVerifier [0x0x1328883+2672035]\n\tGetHandleVerifier [0x0x1323cba+2652634]\n\tGetHandleVerifier [0x0x10d2bca+223466]\n\tGetHandleVerifier [0x0x10c2cb8+158168]\n\tGetHandleVerifier [0x0x10c978d+185517]\n\tGetHandleVerifier [0x0x10b3b78+96408]\n\tGetHandleVerifier [0x0x10b3d02+96802]\n\tGetHandleVerifier [0x0x109e90a+9770]\n\tBaseThreadInitThunk [0x0x764b7ba9+25]\n\tRtlInitializeExceptionChain [0x0x77afc3ab+107]\n\tRtlClearBits [0x0x77afc32f+191]\n\n"
+        },
+        {
+          "name": "financial",
+          "status": "OK",
+          "started_at": "2026-05-22T19:39:54",
+          "ended_at": "2026-05-22T19:40:17"
+        },
+        {
+          "name": "stock",
+          "status": "FAILED",
+          "started_at": "2026-05-22T19:40:17",
+          "ended_at": "2026-05-22T19:40:17",
+          "error": "'날짜' is not in list",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.8\\src_eval\\data_intake\\finance_intake\\runner.py\", line 541, in _step\n    func()\n  File \"C:\\Agent_6.8\\src_eval\\data_intake\\finance_intake\\runner.py\", line 571, in <lambda>\n    _step(\"stock\", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\src_eval\\data_intake\\finance_intake\\runner.py\", line 248, in run_stock\n    old_df = pd.read_csv(output_path, index_col=\"날짜\", parse_dates=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\readers.py\", line 1898, in _make_engine\n    return mapping[engine](f, **self.options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 162, in __init__\n    self._set_noconvert_columns()\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\c_parser_wrapper.py\", line 215, in _set_noconvert_columns\n    noconvert_columns = self._set_noconvert_dtype_columns(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 673, in _set_noconvert_dtype_columns\n    noconvert_columns.add(_set(k))\n                          ^^^^^^^\n  File \"C:\\Agent_6.8\\.venv\\Lib\\site-packages\\pandas\\io\\parsers\\base_parser.py\", line 650, in _set\n    x = col_indices[names.index(x)]\n                    ^^^^^^^^^^^^^^\nValueError: '날짜' is not in list\n"
+        }
+      ]
+    },
+    {
+      "pipeline": "tech_intake",
+      "status": "WARN_MISSING_REQUIRED_ARTIFACTS",
+      "created_at": "2026-05-22T19:41:45",
+      "field": "반도체",
+      "company_dir": "eugene_tech",
+      "company": "유진테크",
+      "tech_dir": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech",
+      "source_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech\\eugene_tech_kipris_bibliographic_normalized.csv",
+      "template_inventory_status": "OK",
+      "nepes_reference_files": [
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech\\_nepes_reference_schema\\tech_chair_summary.md",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech\\_nepes_reference_schema\\nepes_tech_chair_summary.md"
+      ],
+      "alias_files_created": [
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech\\tech_chair_summary.md"
+      ],
+      "kipris_plus_network_enabled": true,
+      "kipris_plus_network_config": {
+        "has_key": true,
+        "has_biblio_endpoint": true,
+        "has_claims_endpoint": true,
+        "has_citation_endpoint": true,
+        "has_family_endpoint": true,
+        "mode": "plus_network"
+      },
+      "max_patents": 0,
+      "kipris_plus_components_requested": [
+        "bibliographic",
+        "citation",
+        "claims",
+        "family"
+      ],
+      "steps": [
+        {
+          "step": "build_tech_excel_quantified_metrics",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:17",
+          "ended_at": "2026-05-22T19:40:23",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir eugene_tech"
+        },
+        {
+          "step": "fetch_kipris_plus_bibliographic",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:23",
+          "ended_at": "2026-05-22T19:40:27",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_bibliographic.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech --max-patents 0 --sleep-sec 0.6 --timeout 60"
+        },
+        {
+          "step": "prepare_kipris_bibliographic_normalized",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:27",
+          "ended_at": "2026-05-22T19:40:32",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech"
+        },
+        {
+          "step": "build_kipris_tech_ml_features",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:32",
+          "ended_at": "2026-05-22T19:40:33",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech"
+        },
+        {
+          "step": "build_tech_ip_legal_features",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:33",
+          "ended_at": "2026-05-22T19:40:35",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech"
+        },
+        {
+          "step": "fetch_kipris_plus_claims",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:35",
+          "ended_at": "2026-05-22T19:40:37",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
+        },
+        {
+          "step": "fetch_kipris_plus_citations",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:37",
+          "ended_at": "2026-05-22T19:40:38",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech --max-patents 0 --sleep-sec 0.6 --timeout 60"
+        },
+        {
+          "step": "fetch_kipris_plus_family",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:38",
+          "ended_at": "2026-05-22T19:40:40",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
+        },
+        {
+          "step": "build_tech_ip_fallback_features",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:40",
+          "ended_at": "2026-05-22T19:40:40",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech"
+        },
+        {
+          "step": "build_tech_ip_evidence_composite",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:40",
+          "ended_at": "2026-05-22T19:40:40",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 유진테크 --company-slug eugene_tech"
+        },
+        {
+          "step": "build_patent_semantic_fallback",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:40",
+          "ended_at": "2026-05-22T19:40:46",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir eugene_tech --company 유진테크"
+        },
+        {
+          "step": "run_tech_ip_ml",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:46",
+          "ended_at": "2026-05-22T19:40:50",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir eugene_tech"
+        },
+        {
+          "step": "run_tech_ml_signal",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:40:50",
+          "ended_at": "2026-05-22T19:41:11",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir eugene_tech --company 유진테크"
+        },
+        {
+          "step": "check_ip_evidence_bridge_one",
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-22T19:41:11",
+          "ended_at": "2026-05-22T19:41:12",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\유진테크\\tech --slug eugene_tech --company-name 유진테크"
+        },
+        {
+          "step": "main_py_tech_agent",
+          "status": "DONE",
+          "returncode": 0,
+          "started_at": "2026-05-22T19:41:12",
+          "ended_at": "2026-05-22T19:41:45",
+          "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir eugene_tech --company 유진테크"
+        }
+      ],
+      "artifacts": {
+        "file_count": 66,
+        "required_missing": [
+          "tech_ip_evidence_composite.json",
+          "tech_to_value_bridge_ip_evidence_adjusted.json"
+        ],
+        "optional_exists": {
+          "source_csv": true,
+          "template_inventory": true,
+          "kipris_tech_ml": false,
+          "legal": false,
+          "claim": true,
+          "citation": true,
+          "family": true,
+          "composite": false,
+          "semantic": true,
+          "chair_summary_json": true,
+          "chair_summary_md": true
+        },
+        "files_sample": [
+          "eugene_tech_kipris_bibliographic_normalized.csv",
+          "eugene_tech_kipris_bibliographic_normalized_summary.json",
+          "eugene_tech_kipris_bibliographic_normalized_summary.md",
+          "eugene_tech_kipris_patents_normalized.csv",
+          "eugene_tech_kipris_plus_bibliographic_request_log.json",
+          "eugene_tech_kipris_plus_bibliographic_summary.json",
+          "eugene_tech_kipris_plus_bibliographic_summary.md",
+          "eugene_tech_kipris_plus_request_targets.csv",
+          "eugene_tech_tech.json",
+          "eugene_tech_tech_agent_packet.json",
+          "eugene_tech_tech_chair_summary.json",
+          "eugene_tech_tech_chair_summary.md",
+          "eugene_tech_tech_deep_dive.md",
+          "eugene_tech_tech_evidence_harvest.json",
+          "eugene_tech_tech_evidence_harvest.md",
+          "eugene_tech_tech_excel_quantified_metrics.md",
+          "eugene_tech_tech_formula_rules.json",
+          "eugene_tech_tech_formula_rules.md",
+          "eugene_tech_tech_high_quality_report.md",
+          "eugene_tech_tech_intake_value_evidence.json",
+          "eugene_tech_tech_intake_value_evidence.md",
+          "eugene_tech_tech_investor_scorecard.md",
+          "eugene_tech_tech_ip_citation_features.json",
+          "eugene_tech_tech_ip_citation_features.md",
+          "eugene_tech_tech_ip_claim_features.json",
+          "eugene_tech_tech_ip_claim_features.md",
+          "eugene_tech_tech_ip_family_features.json",
+          "eugene_tech_tech_ip_family_features.md",
+          "eugene_tech_tech_ip_ml.json",
+          "eugene_tech_tech_ml_signal.json",
+          "eugene_tech_tech_ml_signal.md",
+          "eugene_tech_tech_patent_evidence.json",
+          "eugene_tech_tech_patent_evidence.md",
+          "eugene_tech_tech_patent_normalized.csv",
+          "eugene_tech_tech_patent_semantic_features.json",
+          "eugene_tech_tech_patent_semantic_features.md",
+          "eugene_tech_tech_to_value_inputs.json",
+          "quantified_metrics.csv",
+          "tech.json",
+          "tech_certification_evidence.csv",
+          "tech_certification_features.json",
+          "tech_certification_features.md",
+          "tech_chair_summary.json",
+          "tech_chair_summary.md",
+          "tech_excel_quantified_metrics.csv",
+          "tech_excel_quantified_metrics.json",
+          "tech_extra_intake_packet.json",
+          "tech_history_features_2025-01-31.csv",
+          "tech_history_features_2025-01-31.json",
+          "tech_intake_value_evidence.json",
+          "tech_intake_value_evidence.md",
+          "tech_investor_scorecard.json",
+          "tech_ip_citation_features.json",
+          "tech_ip_claim_features.json",
+          "tech_ip_family_features.json",
+          "tech_ip_ml.json",
+          "tech_lifecycle_annual_trends.csv",
+          "tech_lifecycle_features.json",
+          "tech_lifecycle_features.md",
+          "tech_lifecycle_keyword_trends.csv",
+          "tech_ml_signal.json",
+          "tech_patent_semantic_features.json",
+          "tech_patent_semantic_features.md",
+          "tech_patent_similarity_top_pairs.csv",
+          "tech_template_inventory.json",
+          "tech_template_inventory.md"
+        ]
+      },
+      "reference_design": {
+        "korean_patent_mcp": "Search/detail/citing functions are mirrored through local KIPRIS Plus scripts when API credentials are available.",
+        "patent_sberta": "Offline TF-IDF cosine fallback is generated now; sentence-transformer PatentSBERTa can be added later without breaking intake."
+      }
+    },
+    {
+      "pipeline": "valuation_intake",
+      "status": "OK",
+      "created_at": "2026-05-22T19:42:44",
+      "started_at": "2026-05-22T19:41:45",
+      "company": "유진테크",
+      "company_dir": "eugene_tech",
+      "skip_network": false,
+      "years": 5,
+      "outputs": {
+        "intake_dir": "data/반도체/유진테크/valuation/intake",
+        "valuation_source_map": "data/반도체/유진테크/valuation/intake/valuation_source_map.json",
+        "template_catalog_csv": "data/반도체/유진테크/valuation/intake/valuation_modeling_template_catalog.csv",
+        "template_catalog_json": "data/반도체/유진테크/valuation/intake/valuation_modeling_template_catalog.json",
+        "raw_dart_accounts_csv": "data/반도체/유진테크/valuation/intake/valuation_raw_dart_accounts.csv",
+        "normalized_financials_csv": "data/반도체/유진테크/valuation/intake/valuation_normalized_financials.csv",
+        "price_history_csv": "data/반도체/유진테크/valuation/intake/valuation_price_history.csv",
+        "share_count_csv": "data/반도체/유진테크/valuation/intake/valuation_share_count.csv",
+        "price_summary_json": "data/반도체/유진테크/valuation/intake/valuation_price_summary.json",
+        "market_snapshot_json": "data/반도체/유진테크/valuation/intake/valuation_market_snapshot.json",
+        "market_snapshot_csv": "data/반도체/유진테크/valuation/intake/valuation_market_snapshot.csv",
+        "peer_input_csv": "data/반도체/유진테크/valuation/intake/valuation_peer_input.csv",
+        "assumptions_json": "data/반도체/유진테크/valuation/intake/valuation_assumptions.json",
+        "reference_universe_208_csv": "data/반도체/유진테크/valuation/intake/valuation_reference_universe_208.csv",
+        "reference_universe_focus_csv": "data/반도체/유진테크/valuation/intake/valuation_reference_universe_focus.csv",
+        "reference_universe_summary_json": "data/반도체/유진테크/valuation/intake/valuation_reference_universe_summary.json"
+      },
+      "counts": {
+        "raw_dart_accounts": 805,
+        "normalized_financial_years": 5,
+        "price_rows": 0,
+        "share_count_rows": 20,
+        "market_snapshot_metric_count": 0,
+        "peer_rows": 5,
+        "reference_universe_rows": 208,
+        "reference_focus_rows": 40,
+        "template_archetypes": 9
+      },
+      "price_summary": {
+        "latest_close": null,
+        "return_1y": null,
+        "volatility_annualized": null,
+        "mdd": null,
+        "price_rows": 0,
+        "market_cap": null
+      },
+      "share_summary": {
+        "shares_outstanding": 22916042.0,
+        "share_count_year": 2025,
+        "share_count_class": "합계",
+        "share_count_source": "OpenDART_stockTotqySttus"
+      },
+      "reference_universe_summary": {
+        "status": "OK",
+        "created_at": "2026-05-22T19:41:45",
+        "reference_universe_rows": 208,
+        "focus_rows": 40,
+        "focal_5_rows": 30,
+        "target_company": "유진테크",
+        "target_peer_group": "장비",
+        "target_peer_group_size": 50,
+        "attractive_rows": 43,
+        "high_risk_rows": 67,
+        "target_reference_row": {
+          "universe_rank": 106,
+          "company_dir": "eugene_tech",
+          "company_name": "유진테크",
+          "ticker6": "084370",
+          "market": "KOSDAQ",
+          "peer_group": "장비",
+          "semiconductor_tag": "장비",
+          "is_focal_5": true,
+          "market_data_available": true,
+          "data_quality_status": "OK",
+          "data_quality_status_kr": "데이터 사용 가능",
+          "manual_review_priority": "LOW",
+          "manual_review_priority_kr": "LOW",
+          "valuation_proxy_score": 0.4335999999999999,
+          "valuation_proxy_label": "FAIR",
+          "valuation_proxy_label_kr": "FAIR",
+          "valuation_pred_label": "FAIR",
+          "valuation_confidence": 0.7415227894291446,
+          "valuation_confidence_bucket": "HIGH",
+          "valuation_confidence_bucket_kr": "HIGH",
+          "credit_risk_score": 0.0,
+          "credit_proxy_label": "LOW_RISK",
+          "credit_proxy_label_kr": "저위험",
+          "credit_pred_label": "LOW_RISK",
+          "credit_confidence": 0.972105078189685,
+          "credit_confidence_bucket": "HIGH",
+          "credit_confidence_bucket_kr": "HIGH",
+          "credit_anomaly_score": 0.06698695126425369,
+          "credit_anomaly_flag_top15pct": false,
+          "auditor_requires_human_review": false,
+          "source_type": "valuation_credit_ml_overlay_candidate.csv",
+          "source_note": "208개 반도체 reference universe. Valuation Agent가 자체 intake 폴더로 복제해 Peer/ML/대시보드 비교에 사용."
+        },
+        "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
+        "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
+        "exported_at": "2026-05-22T19:41:45"
+      },
+      "diagnostics": [
+        "DART API key detected for valuation intake.",
+        "DART corp_code resolved from cache for 유진테크/.",
+        "DART financial rows collected: 2021=149, 2022=149, 2023=153, 2024=158, 2025=196",
+        "yfinance price fetch skipped: yfinance not installed or ticker missing.",
+        "Yahoo chart price fetch skipped: requests not installed or ticker missing.",
+        "Naver price fetch skipped: requests not installed or stock code missing.",
+        "Naver day-table fetch skipped: requests not installed or stock code missing.",
+        "All valuation price providers returned 0 rows for 유진테크 (/).",
+        "DART corp_code resolved from cache for 유진테크/.",
+        "Naver market snapshot skipped: requests not installed or stock code missing.",
+        "peer:nepes: price provider selected: yfinance, rows=730",
+        "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
+        "peer:hanmi: price provider selected: yfinance, rows=730",
+        "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
+        "peer:hansol: price provider selected: yfinance, rows=730",
+        "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
+        "peer:duksan: price provider selected: yfinance, rows=730",
+        "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
+        "peer:ltc: price provider selected: yfinance, rows=729",
+        "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
+        "Market snapshot enrichment produced no usable metrics; check DART/price/share-count intake."
+      ],
+      "as_of_date": "2025-01-31",
+      "eval_valuation_enhancer": {
+        "version": "v35",
+        "as_of_date": "2025-01-31",
+        "intake_files": [
+          "company_profile.json",
+          "financials_raw.csv",
+          "financials_normalized.csv",
+          "price_history.csv",
+          "shares_outstanding.csv",
+          "dilution_events.csv",
+          "valuation_assumptions.csv",
+          "peer_multiples.csv",
+          "dcf_inputs.json",
+          "relative_valuation_inputs.json",
+          "cross_agent_signals_for_valuation.json"
+        ],
+        "row_counts": {
+          "financials_normalized": 4,
+          "price_history": 0,
+          "shares_outstanding": 16,
+          "dilution_events": 1,
+          "peer_multiples": 5,
+          "valuation_assumptions": 1
+        },
+        "sector_common_dir": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\_sector_common\\valuation",
+        "notes": [
+          "All dated rows are filtered to VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE when provided.",
+          "No Buy/Hold/Sell thresholds are applied here; only continuous feature signals are prepared."
+        ]
+      }
+    }
+  ]
+}

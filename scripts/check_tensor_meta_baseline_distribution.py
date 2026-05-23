@@ -46,16 +46,16 @@ def normalize_recommendation(value: Any) -> str:
 
 
 def classify_existing_threshold(weighted_signal: float) -> str:
-    """
-    기존 baseline:
-    weighted_signal >= +0.25 → 매수
-    weighted_signal <= -0.25 → 매도
-    otherwise → 보유
+    """Backward-compatible no-threshold directional fallback.
+
+    This diagnostic script no longer recreates the old weighted_signal band.
+    When only a scalar diagnostic signal is available, the sign supplies
+    directional evidence; exact zero remains Hold as reject/no-trade.
     """
     x = safe_float(weighted_signal)
-    if x >= 0.25:
+    if x > 0:
         return "매수"
-    if x <= -0.25:
+    if x < 0:
         return "매도"
     return "보유"
 
@@ -109,7 +109,7 @@ def build_distribution_rows(
                 "count": count,
                 "pct": pct(count, total),
                 "total": total,
-                "threshold_rule": "매수: weighted_signal >= +0.25 / 매도: weighted_signal <= -0.25 / 보유: otherwise",
+                "decision_rule": "scalar sign fallback only when posterior is unavailable; Hold only for exact zero/missing",
             }
         )
 
@@ -289,7 +289,7 @@ def build_mismatch_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check baseline ±0.25 recommendation distribution for Tensor Meta-Learner evaluation."
+        description="Check DMA posterior / reject-option recommendation distribution for Tensor Meta-Learner evaluation."
     )
     parser.add_argument("--root", default=".", help="Project root. Default: current directory.")
     parser.add_argument("--sector", default="반도체", help="Sector folder under data/.")
@@ -498,10 +498,9 @@ def main() -> int:
         "created_at": datetime.now(timezone.utc).isoformat(),
         "input_csv": str(input_csv).replace("\\", "/"),
         "total_companies": len(rows),
-        "baseline_rule": {
-            "buy": "weighted_signal >= +0.25",
-            "sell": "weighted_signal <= -0.25",
-            "hold": "otherwise",
+        "decision_rule": {
+            "buy_sell": "larger posterior direction; scalar sign only when posterior fields are absent",
+            "hold": "reject/no-trade when direction is tied or unavailable",
         },
         "primary_distribution_source": "fixed_recommendation_from_recomputed",
         "primary_distribution": {
@@ -525,7 +524,7 @@ def main() -> int:
     write_json(summary_json, summary)
 
     print("=" * 80)
-    print("[Baseline ±0.25 Recommendation Distribution]")
+    print("[DMA Posterior Reject-Option Recommendation Distribution]")
     print(f"input_csv       : {input_csv}")
     print(f"total_companies : {len(rows)}")
     print()

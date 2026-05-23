@@ -1,0 +1,605 @@
+﻿run_id,field,frequency,as_of_date,company,company_dir,ticker,agent,status,returncode,elapsed_sec,command,cwd,eval_entrypoint,asof_env_applied,stdout_tail,stderr_tail
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,data-intake,OK,0,329.838,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py data-intake --field 반도체 --company-dir nepes --company 네패스,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}","\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\build_tech_ip_legal_features.py --field 반도체 --company-name 네패스 --company-slug nepes
+
+[Tech Intake] STEP: fetch_kipris_plus_claims
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\fetch_kipris_plus_claims.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber
+
+[Tech Intake] STEP: fetch_kipris_plus_citations
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\fetch_kipris_plus_citations.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60
+
+[Tech Intake] STEP: fetch_kipris_plus_family
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\fetch_kipris_plus_family.py --field 반도체 --company-name 네패스 --company-slug nepes --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber
+
+[Tech Intake] STEP: build_tech_ip_fallback_features
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\build_tech_ip_fallback_features.py --field 반도체 --company-name 네패스 --company-slug nepes
+
+[Tech Intake] STEP: build_tech_ip_evidence_composite
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\build_tech_ip_evidence_composite.py --field 반도체 --company-name 네패스 --company-slug nepes
+
+[Tech Intake] STEP: build_patent_semantic_fallback
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\build_patent_semantic_fallback.py --company-dir nepes --company 네패스
+
+[Tech Intake] STEP: run_tech_ip_ml
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\run_tech_ip_ml.py --company-dir nepes
+
+[Tech Intake] STEP: run_tech_ml_signal
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\run_tech_ml_signal.py --company-dir nepes --company 네패스
+
+[Tech Intake] STEP: check_ip_evidence_bridge_one
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\scripts\check_ip_evidence_bridge_one.py --tech C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\tech --slug nepes --company-name 네패스
+[Tech Intake] WARN: check_ip_evidence_bridge_one returncode=1
+
+[Tech Intake] STEP: main_py_tech_agent
+[Tech Intake] CMD : C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\main.py tech --company-dir nepes --company 네패스
+
+[Tech Intake] manifest saved: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\tech\tech_intake_manifest.json
+[Tech Intake] status: WARN_MISSING_REQUIRED_ARTIFACTS
+[Tech Intake] missing: ['tech_ip_evidence_composite.json', 'tech_to_value_bridge_ip_evidence_adjusted.json']
+[Data Intake] tech intake 완료
+
+[Data Intake] valuation intake 시작
+[Valuation Intake] 시작: 네패스 / nepes
+[Valuation Intake] output_dir=C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\valuation
+[Valuation Intake] skip_network=False, years=5
+[Valuation Intake] manifest 저장: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\valuation\intake\valuation_intake_manifest.json
+[Valuation Intake] status=OK, counts={'raw_dart_accounts': 1488, 'normalized_financial_years': 5, 'price_rows': 1221, 'share_count_rows': 20, 'market_snapshot_metric_count': 18, 'peer_rows': 5, 'reference_universe_rows': 208, 'reference_focus_rows': 40, 'template_archetypes': 9}
+[Data Intake] valuation intake 완료
+
+[Data Intake] manifest 저장: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\intake\data_intake_manifest.json
+[Data Intake] status: PARTIAL
+","C:\Agent_6.8\src_eval\data_intake\finance_intake\normalizer.py:204: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features=""xml""` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings(""ignore"", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(raw, ""html.parser"")
+C:\Agent_6.8\src_eval\data_intake\finance_intake\normalizer.py:204: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features=""xml""` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings(""ignore"", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(raw, ""html.parser"")
+C:\Agent_6.8\src_eval\data_intake\finance_intake\normalizer.py:204: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features=""xml""` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings(""ignore"", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(raw, ""html.parser"")
+"
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,finance,OK,0,11.798,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py finance --company 네패스,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}","[네패스] 재무 분석을 시작합니다...
+[finance] LLM provider=gemini model=gemini-2.5-flash-lite timeout=60
+
+[분석 결과 (Chair View)]
+{
+  ""agent"": ""finance"",
+  ""company_name"": ""네패스"",
+  ""industry_type"": ""deeptech_semiconductor"",
+  ""summary"": ""네패스는 2023년 기준 매출액은 4,801억원으로 집계되었으나, 영업이익과 순이익은 각각 -700억원, -1,094억원으로 큰 폭의 적자를 기록했습니다. 부채비율은 240%로 재무 건전성에 대한 우려가 존재하며, 영업이익률 또한 -14.58%로 수익성 개선이 시급한 상황입니다. 최근 1개월 주가 데이터는 변동성이 높은 가운데, 연초 대비 소폭 상승했으나 여전히 높은 수준의 드로다운을 기록하고 있습니다."",
+  ""finance_signal"": -0.236215,
+  ""finance_signal_components"": {
+    ""profitability_signal"": -0.94635,
+    ""growth_signal"": -0.625599,
+    ""cash_generation_signal"": 0.949908,
+    ""stability_liquidity_signal"": 0.016569,
+    ""price_risk_overlay"": -0.999836
+  },
+  ""finance_reliability"": 1.0,
+  ""finance_as_of_date"": ""2025-01-31"",
+  ""key_thesis"": [
+    ""2023년 매출액은 4,801억원으로, 딥테크 기업으로서의 사업 규모는 유지하고 있습니다."",
+    ""2023년 R&D 투자액은 753억원을 기록하여 기술 개발에 대한 의지를 보여줍니다."",
+    ""2023년 영업활동현금흐름(OCF)은 799억원, 잉여현금흐름(FCF)은 796억원으로 양수(+)를 기록하며 영업활동을 통한 현금 창출 능력은 유지하고 있습니다."",
+    ""2023년 자본총계는 2,831억원으로, 부채총계 6,799억원 대비 자기자본 비율이 낮아 재무 레버리지 부담이 있습니다.""
+  ],
+  ""key_risks"": [
+    ""2023년 영업이익이 -700억원으로 큰 폭의 적자를 기록하며 수익성 악화가 심각한 수준입니다."",
+    ""2023년 ROE가 -38.66%로 자본 대비 수익성이 매우 낮으며, 재무 구조 개선이 시급합니다."",
+    ""2023년 부채비율이 240.12%로 매우 높아 재무적 위험이 상당하며, 이자보상배율 또한 -2.91로 이자 지급 능력에 대한 우려가 있습니다."",
+    ""최근 1개월 주가 데이터에서 누적최고가 대비 드로다운이 -85% 이상으로 매우 높은 수준을 기록하고 있어, 투자 원금 손실 위험이 큽니다."",
+    ""2024년 연수익률이 -70.09%로 큰 폭의 하락을 기록했으며, 2025년에도 연초 대비 1.63% 상승에 그쳐 주가 반등 모멘텀이 약한 것으로 보입니다.""
+  ],
+  ""warning_note"": null
+}
+",
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,valuation,OK,0,13.858,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py valuation --field 반도체 --company-dir nepes --company 네패스,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}","[Valuation Agent] 시작: 네패스 / nepes
+[Valuation Agent] 완료: status=PASS
+[Valuation Agent] workbook=C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\valuation\nepes_valuation_workbook.xlsx
+",
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,tech,OK,0,56.189,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py tech --company-dir nepes --company-name 네패스,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}","[Tech Agent v12] 근거 수집 시작: 네패스 (nepes)
+[Tech Agent history] as_of=2025-01-31 signal=0.40182 status=OK_TECH_HISTORY_ASOF
+[Tech Agent v13] 완료: score=35/35, bridge=56.0/100, grade=COMMERCIALIZATION_WATCH, patents=30건
+[Tech Agent v13] Chair compact summary: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_chair_summary.md
+[Tech Agent v13] Tech full appendix: data/반도체/네패스/tech/nepes_tech_full_appendix.md
+  - report_md: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_high_quality_report.md
+  - packet_json: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_agent_packet.json
+  - chair_packet_json: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/tech.json
+  - tech_to_value_json: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_to_value_inputs.json
+  - formula_catalog_json: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_formula_rules.json
+  - formula_catalog_md: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_formula_rules.md
+  - evidence_harvest_json: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_evidence_harvest.json
+  - evidence_harvest_md: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_evidence_harvest.md
+  - patent_json: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_patent_evidence.json
+  - patent_md: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_patent_evidence.md
+  - patent_csv: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_patent_normalized.csv
+  - chair_summary_json: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/tech_chair_summary.json
+  - chair_summary_md: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_chair_summary.md
+  - tech_deep_dive_md: data/반도체/_sector_common/history_sheets_exports/monthly/backtest/20260522_034612/smoke_v38a/_runtime_project/2025-01/data/반도체/네패스/tech/nepes_tech_deep_dive.md
+  - tech_investor_scorecard_json: data/반도체/네패스/tech/tech_investor_scorecard.json
+  - tech_investor_scorecard_md: data/반도체/네패스/tech/nepes_tech_investor_scorecard.md
+  - tech_full_appendix_md: data/반도체/네패스/tech/nepes_tech_full_appendix.md
+  - tech_full_appendix_json: 
+  - tech_chair_summary_json: data/반도체/네패스/tech/tech_chair_summary.json
+  - tech_chair_summary_md: data/반도체/네패스/tech/nepes_tech_chair_summary.md
+",
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,market,OK,0,282.108,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py market --company-dir nepes --company 네패스,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}"," ""text"": ""stock_data.ma60_gap 값은 -0.02입니다."",
+        ""evidence_ids"": [
+          ""market.ev.010""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      }
+    ]
+  },
+  ""grounding_check"": {
+    ""score"": 1.0,
+    ""pass"": true,
+    ""pass_threshold"": 0.75,
+    ""claim_count"": 7,
+    ""supported_count"": 7,
+    ""unsupported_count"": 0,
+    ""supported_claims"": [
+      ""네패스 마켓 분석 total_score 값은 62점입니다."",
+      ""네패스 stock_data.current_price 값은 6860.0입니다."",
+      ""네패스 stock_data.return_20d 값은 0.0178041543026705입니다."",
+      ""네패스 stock_data.return_60d 값은 -0.0853333333333333입니다."",
+      ""네패스 stock_data.rsi_14 값은 43.17180616740088입니다."",
+      ""네패스 stock_data.ma20_gap 값은 -0.0468250659997221입니다."",
+      ""stock_data.ma60_gap 값은 -0.02입니다.""
+    ],
+    ""unsupported_claims"": [],
+    ""issues"": [],
+    ""claim_results"": [
+      {
+        ""claim_id"": ""market.cl.001"",
+        ""text"": ""네패스 마켓 분석 total_score 값은 62점입니다."",
+        ""evidence_ids"": [
+          ""market.ev.001""
+        ],
+        ""supported"": true,
+        ""score"": 0.8333,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.1667,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""market.cl.002"",
+        ""text"": ""네패스 stock_data.current_price 값은 6860.0입니다."",
+        ""evidence_ids"": [
+          ""market.ev.004""
+        ],
+        ""supported"": true,
+        ""score"": 0.85,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.25,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {
+          ""price"": [
+            ""market.ev.004""
+          ]
+        },
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""market.cl.003"",
+        ""text"": ""네패스 stock_data.return_20d 값은 0.0178041543026705입니다."",
+        ""evidence_ids"": [
+          ""market.ev.006""
+        ],
+        ""supported"": true,
+        ""score"": 0.85,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.25,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""market.cl.004"",
+        ""text"": ""네패스 stock_data.return_60d 값은 -0.0853333333333333입니다."",
+        ""evidence_ids"": [
+          ""market.ev.007""
+        ],
+        ""supported"": true,
+        ""score"": 0.85,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.25,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""market.cl.005"",
+        ""text"": ""네패스 stock_data.rsi_14 값은 43.17180616740088입니다."",
+        ""evidence_ids"": [
+          ""market.ev.008""
+        ],
+        ""supported"": true,
+        ""score"": 0.85,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.25,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""market.cl.006"",
+        ""text"": ""네패스 stock_data.ma20_gap 값은 -0.0468250659997221입니다."",
+        ""evidence_ids"": [
+          ""market.ev.009""
+        ],
+        ""supported"": true,
+        ""score"": 0.85,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.25,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""market.auto_cl.007"",
+        ""text"": ""stock_data.ma60_gap 값은 -0.02입니다."",
+        ""evidence_ids"": [
+          ""market.ev.010""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      }
+    ]
+  },
+  ""output_files"": {}
+}
+","C:\Agent_6.8\.venv\Lib\site-packages\langgraph\cache\base\__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+"
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,issue,OK,0,20.135,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py issue --company-dir nepes --company 네패스,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}","      ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""evidence와 claim 연결이 약합니다.""
+      },
+      {
+        ""claim_id"": ""issue.cl.004"",
+        ""text"": ""네패스 이슈 키워드 엑셀 행: 건수=33"",
+        ""evidence_ids"": [
+          ""issue.ev.004""
+        ],
+        ""supported"": false,
+        ""score"": 0.25,
+        ""number_ratio"": 0.0,
+        ""token_ratio"": 0.0,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""숫자 불일치 또는 누락(number_ratio=0.00)""
+      }
+    ]
+  },
+  ""post_atomic_grounding_check"": {
+    ""score"": 1.0,
+    ""pass"": true,
+    ""pass_threshold"": 0.75,
+    ""claim_count"": 3,
+    ""supported_count"": 3,
+    ""unsupported_count"": 0,
+    ""supported_claims"": [
+      ""news_count 값은 0count입니다."",
+      ""rss_count 값은 0count입니다."",
+      ""related_keyword_count 값은 1count입니다.""
+    ],
+    ""unsupported_claims"": [],
+    ""issues"": [],
+    ""claim_results"": [
+      {
+        ""claim_id"": ""issue.auto_cl.001"",
+        ""text"": ""news_count 값은 0count입니다."",
+        ""evidence_ids"": [
+          ""issue.ev.001""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""issue.auto_cl.003"",
+        ""text"": ""rss_count 값은 0count입니다."",
+        ""evidence_ids"": [
+          ""issue.ev.002""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""issue.auto_cl.005"",
+        ""text"": ""related_keyword_count 값은 1count입니다."",
+        ""evidence_ids"": [
+          ""issue.ev.003""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      }
+    ]
+  },
+  ""grounding_check"": {
+    ""score"": 1.0,
+    ""pass"": true,
+    ""pass_threshold"": 0.75,
+    ""claim_count"": 3,
+    ""supported_count"": 3,
+    ""unsupported_count"": 0,
+    ""supported_claims"": [
+      ""news_count 값은 0count입니다."",
+      ""rss_count 값은 0count입니다."",
+      ""related_keyword_count 값은 1count입니다.""
+    ],
+    ""unsupported_claims"": [],
+    ""issues"": [],
+    ""claim_results"": [
+      {
+        ""claim_id"": ""issue.auto_cl.001"",
+        ""text"": ""news_count 값은 0count입니다."",
+        ""evidence_ids"": [
+          ""issue.ev.001""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""issue.auto_cl.003"",
+        ""text"": ""rss_count 값은 0count입니다."",
+        ""evidence_ids"": [
+          ""issue.ev.002""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      },
+      {
+        ""claim_id"": ""issue.auto_cl.005"",
+        ""text"": ""related_keyword_count 값은 1count입니다."",
+        ""evidence_ids"": [
+          ""issue.ev.003""
+        ],
+        ""supported"": true,
+        ""score"": 0.8667,
+        ""number_ratio"": 1.0,
+        ""token_ratio"": 0.3333,
+        ""concept_ratio"": 1.0,
+        ""missing_concepts"": [],
+        ""concept_matches"": {},
+        ""reason"": ""supported""
+      }
+    ]
+  },
+  ""output_files"": {
+    ""issue_json"": ""data/반도체/네패스/issue/nepes_issue.json"",
+    ""issue_agent_packet_json"": ""data/반도체/네패스/issue/nepes_issue_agent_packet.json"",
+    ""issue_report_md"": ""data/반도체/네패스/issue/nepes_issue_report.md""
+  }
+}
+","C:\Agent_6.8\.venv\Lib\site-packages\langgraph\cache\base\__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+"
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,macro,OK,0,193.143,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py macro --company-dir nepes --company 네패스 --date 20250131,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}"," 평가되며, 리스크 레벨은 'medium'으로 나타났습니다. 전반적으로 금리 수준은 과거 대비 높은 편이나 급격한 변동은 관찰되지 않았으며, 환율은 상승 압력을 받고 있습니다. 이러한 환경은 반도체 딥테크 기업에 혼재된 영향을 미칠 수 있습니다."", 'macro_interpretation': '유동성 측면에서 국고채 10년물 금리(2.859%)와 3년물 금리(2.573%), 콜금리(3.074%), CD금리 91일물(3.03%) 모두 과거 평균 대비 높은 수준에 위치하고 있으나, 최근 변동성은 크지 않아 유동성 환경이 급격히 악화되지는 않은 것으로 판단됩니다. 이는 반도체 섹터의 자금 조달 환경에 큰 부담을 주지는 않으나, 성장주 투자 매력을 일부 제한할 수 있습니다.\n신용 리스크 측면에서 신용스프레드(BBB- 6.39%, AA- 0.631%)는 안정적인 수준을 유지하고 있어 신용 경색 우려는 낮습니다. 이는 반도체 기업들의 재무 건전성에 긍정적인 요인으로 작용할 수 있습니다.\n환율 측면에서 원달러 환율(1433.3원)은 과거 평균 대비 높은 수준이며, 달러 인덱스(108.37) 역시 상승세를 보이고 있습니다. 이는 수출 비중이 높은 반도체 기업들에게 단기적으로는 실적 개선 요인이 될 수 있으나, 과도한 원화 약세는 글로벌 수요 둔화 우려를 야기할 수 있습니다.\n인플레이션 측면에서 CPI 전년비 레벨(115.71)은 과거 평균 대비 높은 수준이나, 최근 유가 및 구리 가격의 하락세는 원자재 가격 상승 압력을 일부 완화시킬 수 있습니다. 이는 반도체 제조 원가에 간접적인 영향을 미칠 수 있습니다.\n투자심리 측면에서 BSI 전산업 전망(62.0) 및 OECD CLI 한국(99.585), 미국(99.9349), G20(100.0314) 지표들은 전반적으로 개선세를 보이지 않고 있어 투자 심리가 적극적으로 개선되기는 어려운 상황입니다. 이는 반도체 섹터의 밸류에이션에 부담으로 작용할 수 있습니다.\n규제 리스크 측면에서 관련 키워드 카운트가 없어 현재로서는 직접적인 규제 리스크는 부각되지 않고 있습니다. 이는 반도체 섹터의 사업 환경에 불확실성을 낮추는 요인입니다.', 'sector_impact': ""현재 중립적인 매크로 환경과 'medium' 리스크 레벨은 반도체 딥테크 기업에 혼재된 영향을 미칠 것으로 예상됩니다. 높은 원달러 환율은 수출 기업의 단기 실적에 긍정적일 수 있으나, 글로벌 수요 둔화 가능성을 내포하고 있습니다. 고금리 환경은 성장주 밸류에이션에 지속적인 할인 요인으로 작용할 수 있습니다."", 'key_risks': ['원달러 환율의 지속적인 상승 압력 (1433.3원)', '미국 국채 10년물 금리 레벨 (4.569%) 및 달러 인덱스 상승 (108.37)', '낮은 수준의 OECD CLI 지표로 인한 투자 심리 위축 가능성'], 'watch_points': [{'indicator': '원달러 환율', 'current': '1433.3원으로 높은 수준 유지', 'threshold': '1450원 이상 지속 시 수요 둔화 우려 심화', 'semiconductor_relevance': '수출 기업의 실적 및 가격 경쟁력에 직접적인 영향'}, {'indicator': '미국 국채 10년물 금리', 'current': '4.569%로 높은 수준 유지', 'threshold': '4.7% 이상 상승 시 성장주 밸류에이션 추가 할인 압력', 'semiconductor_relevance': '자금 조달 비용 증가 및 투자 매력 감소 요인'}, {'indicator': 'OECD CLI (한국)', 'current': '99.585로 기준선 하회', 'threshold': '99.0 이하 하락 시 경기 둔화 신호 강화', 'semiconductor_relevance': '반도체 수요 전망에 대한 부정적 신호'}], 'evidence_links': [{'evidence_id': 'macro_ev_1', 'claim': '원달러 환율이 과거 평균 대비 높은 수준을 유지하고 있습니다.', 'source_section': 'ecos_일별'}, {'evidence_id': 'macro_ev_2', 'claim': '달러 인덱스가 상승세를 보이고 있습니다.', 'source_section': 'ext_일별'}, {'evidence_id': 'macro_ev_3', 'claim': '미국 국채 10년물 금리가 높은 수준을 유지하고 있습니다.', 'source_section': 'ext_일별'}, {'evidence_id': 'macro_ev_4', 'claim': 'OECD CLI 한국 지표가 기준선 하회하고 있습니다.', 'source_section': 'ext_월별'}, {'evidence_id': 'macro_ev_5', 'claim': '고금리 환경이 지속되고 있습니다.', 'source_section': 'ecos_월별'}]}
+[5/6] BUY / SELL / HOLD 판단 중...
+[6/6] 리포트 저장 중...
+  ✅ JSON 저장 완료: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\macro_signal_20250131.json
+  ✅ CSV 저장 완료: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\macro_signal_20250131.csv
+  ✅ 리포트 저장 완료: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\macro_report_20250131.md
+  ✅ JSON 저장 완료: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\nepes_macro.json
+  ✅ JSON 저장 완료: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\nepes_macro_agent_packet.json
+
+✅ Macro Agent 실행 완료
+판단 결과: HOLD / opinion=보유
+점수: -0.839603
+JSON: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\macro_signal_20250131.json
+CSV: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\macro_signal_20250131.csv
+REPORT: C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01\data\반도체\네패스\macro\macro_report_20250131.md
+","C:\Agent_6.8\src_eval\macro_agent\feature_builder.py:81: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  frame[value_cols] = frame[value_cols].ffill().bfill()
+C:\Agent_6.8\src_eval\macro_agent\feature_builder.py:81: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  frame[value_cols] = frame[value_cols].ffill().bfill()
+C:\Agent_6.8\src_eval\macro_agent\feature_builder.py:81: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  frame[value_cols] = frame[value_cols].ffill().bfill()
+C:\Agent_6.8\src_eval\macro_agent\feature_builder.py:81: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  frame[value_cols] = frame[value_cols].ffill().bfill()
+"
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,auditor,OK,0,22.277,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py auditor --company-dir nepes --company 네패스,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}","[Auditor CLI] finance agent packet 수집 중...
+[Google Sheets History Replay] loaded from Google Sheets: field=반도체, as_of_date=2025-01-31, company_dir=nepes, company=네패스, agent=finance
+[Auditor CLI] finance 완료 → packet_keys=22
+[Auditor CLI] market agent packet 수집 중...
+[Google Sheets History Replay] loaded from Google Sheets: field=반도체, as_of_date=2025-01-31, company_dir=nepes, company=네패스, agent=market
+[Auditor CLI] market 완료 → packet_keys=24
+[Auditor CLI] tech agent packet 수집 중...
+[Google Sheets History Replay] loaded from Google Sheets: field=반도체, as_of_date=2025-01-31, company_dir=nepes, company=네패스, agent=tech
+[Auditor CLI] tech 완료 → packet_keys=20
+[Auditor CLI] valuation agent packet 수집 중...
+[Google Sheets History Replay] loaded from Google Sheets: field=반도체, as_of_date=2025-01-31, company_dir=nepes, company=네패스, agent=valuation
+[Auditor CLI] valuation 완료 → packet_keys=19
+[Auditor CLI] issue agent packet 수집 중...
+[Google Sheets History Replay] loaded from Google Sheets: field=반도체, as_of_date=2025-01-31, company_dir=nepes, company=네패스, agent=issue
+[Auditor CLI] issue 완료 → packet_keys=24
+[Auditor CLI] macro agent packet 수집 중...
+[Google Sheets History Replay] loaded from Google Sheets: field=반도체, as_of_date=2025-01-31, company_dir=nepes, company=네패스, agent=macro
+[Auditor CLI] macro 완료 → packet_keys=23
+[First Auditor] 설정: mode=FIXED_3STAGE_LOCAL, stage_count=3, web_verify=False, llm_judge=False, retry_rounds=disabled, fail_open=False
+[First Auditor] 3-stage PASS: min_actual_match=85.78%, avg_actual_match=90.49%, final_recommendation=보유
+[Auditor CLI] 완료: mode=fixed_3stage passed=True min_actual_match=0.8578 failed_agents=[] final_recommendation=보유 weighted_signal=0.2242 receipt=google_sheets_only_first_auditor_receipt.json
+","C:\Agent_6.8\.venv\Lib\site-packages\langgraph\cache\base\__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+"
+smoke_v38a,반도체,monthly,2025-01-31,네패스,nepes,033640,chair,OK,0,29.622,C:\Agent_6.8\.venv\Scripts\python.exe C:\Agent_6.8\src_eval\main.py chair --company-dir nepes --company 네패스 --no-intake,C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\monthly\backtest\20260522_034612\smoke_v38a\_runtime_project\2025-01,C:\Agent_6.8\src_eval\main.py,"{""ALPHAPROVE_DATA_CUTOFF_DATE"": ""2025-01-31"", ""FINANCE_AS_OF_DATE"": ""2025-01-31"", ""MARKET_AS_OF_DATE"": ""2025-01-31"", ""ISSUE_AS_OF_DATE"": ""2025-01-31"", ""MACRO_AS_OF_DATE"": ""2025-01-31"", ""VALUATION_AS_OF_DATE"": ""2025-01-31"", ""TECH_AS_OF_DATE"": ""2025-01-31""}",", 등록 311건, 최근 5년 60건.
+- **주요 risk:**
+  - 기술성은 확인되지만 고객 채택·양산·매출 전환·자유현금흐름 개선까지 이어지는 연결고리를 계속 추적해야 하는 상태
+  - 기술 점수는 동종기업 대비 우호적이어도 최종 가치평가 가산에는 고객 채택, 양산, 매출 전환, 자유현금흐름 개선의 직접 근거가 필요합니다.
+- **비고:**
+  - 영역별 방향성 신호(signal): 에이전트 가중평균 양(+) 방향
+  - 요약 판단: 보유
+  - 특허 품질 신호: 특허 품질은 중립적인 상태
+- **다음 확인 포인트:**
+  - 고객 채택, 양산, 매출 전환의 직접 근거가 나오는지
+  - 특허의 청구항, 인용, 패밀리, 존속 상태가 보강되는지
+  - 기술이 마진, 원가, 현금흐름 개선으로 이어지는지
+
+### 가치평가 분석
+- **투자자 관점:** 중립적입니다. 일부 저평가 신호는 있지만 강한 안전마진은 제한적입니다.
+- **요약:** 기존 가치평가 분석의 내부 참고 의견은 보유였고, 검증 로직 요약에서는 이를 참고 신호로만 사용합니다. 현금흐름 기반 가치평가 내재주가는 29,864원이고 현재가 35,450원 대비 괴리율은 -15.76%입니다. 동종기업 대비 매출 대비 주가 수준는 1.57배로 비교기업 중앙값 3.67배 대비 -57.33% 수준입니다. 넓은 반도체 비교군 안에서는 후공정·패키징 그룹에서 상대적 매력은 일부 확인됩니다.
+- **핵심 thesis:**
+  - 현금흐름 기반 가치평가: 내재주가 29,864원, 현재가 35,450원, 괴리율 -15.76%.
+  - 동종기업 대비 매출가치 지표는 낮아 상대적으로 싸 보이는 면이 있지만, 그 할인이 성장성·수익성 부담 때문인지 함께 확인해야 합니다.
+  - 넓은 반도체 비교군 안에서는 후공정·패키징 그룹에서 상대적 매력은 일부 확인됩니다.
+  - 가치평가는 일부 저평가 신호와 제한적인 안전마진 신호가 함께 있어, 단독으로 강한 매수 근거가 되기는 어렵습니다.
+- **주요 risk:**
+  - 자본비용이 10.70%로 높아 장기 현금흐름 가정 변화에 민감합니다.
+  - Reference universe의 credit proxy가 중간 수준의 위험로 나타나 가치 매력과 재무/신용 리스크를 함께 봐야 합니다.
+  - 가격 리스크: 최대 낙폭 -86.36%로 변동성/낙폭 리스크 확인이 필요합니다.
+  - 변동성: 연환산 변동성 57.61% 수준입니다.
+- **비고:**
+  - 영역별 방향성 신호(signal): 에이전트 가중평균 양(+) 방향
+  - 요약 판단: 보유
+  - 기존 에이전트 참고 의견: 보유
+- **다음 확인 포인트:**
+  - 동종기업 대비 낮은 가격 지표가 정당한 할인인지
+  - 현금흐름 기반 적정가와 기준 주가의 차이가 충분히 벌어지는지
+  - 자본비용과 장기 성장률 가정 변화에 얼마나 민감한지
+
+### 이슈 분석
+- **투자자 관점:** 우호적입니다. 다만 뉴스 기대감은 실제 공시와 실적으로 확인되어야 합니다.
+- **요약:** 검증 가능한 핵심 주장이 부족합니다.
+- **핵심 thesis:**
+  - AI 반도체와 업황 개선 기대는 투자심리에 우호적인 이슈입니다.
+- **주요 risk:**
+  - 뉴스 기대감은 실제 실적과 공시로 확인되기 전까지 보조 신호입니다.
+- **비고:**
+  - 영역별 방향성 신호(signal): 에이전트 가중평균 양(+) 방향
+  - 요약 판단: 매수
+- **다음 확인 포인트:**
+  - 뉴스 기대감이 실제 수주, 실적, 공시로 이어지는지
+  - 자회사·관계사 이슈가 본사 실적에 미치는 영향이 있는지
+  - 단기 과열 또는 부정 키워드가 확산되는지
+
+### 거시경제
+- **투자자 관점:** 우호적입니다. 다만 거시 변수는 빠르게 바뀔 수 있습니다.
+- **요약:** 검증 가능한 핵심 주장이 부족합니다.
+- **핵심 thesis:**
+  - 일부 유동성 완화 신호는 있지만 거시환경은 아직 엇갈립니다.
+- **주요 risk:**
+  - 환율, 금리, 신용환경은 성장주 밸류에이션에 부담이 될 수 있습니다.
+- **비고:**
+  - 영역별 방향성 신호(signal): 에이전트 가중평균 양(+) 방향
+  - 요약 판단: 매수
+- **다음 확인 포인트:**
+  - 원달러 환율과 금리 방향이 성장주 부담을 키우는지
+  - 신용스프레드와 위험선호가 자금조달 환경을 악화시키는지
+  - 반도체 수출 규제와 글로벌 수요 변화가 업황에 영향을 주는지
+
+## 6. 충돌 지점 및 해석
+- 뉴스·이슈 흐름은 우호적이지만, 재무 분석에서는 수익성 정상화와 부채 부담을 더 확인해야 한다는 신호가 남아 있습니다.
+- 따라서 최종 의견은 **보유**으로 정리하되, 이후 수주·양산·실적·현금흐름 확인 여부에 따라 판단이 달라질 수 있습니다.
+
+## 7. 동종기업 대비 해석
+- 동종 후공정·패키징 기업과 비교하면 기술의 사업화 연결 위치는 비교적 우호적입니다.
+- 현금흐름 기반 가치평가: 내재주가 29,864원, 현재가 35,450원, 괴리율 -15.76%.
+- 시스템 반도체 업종의 AI 수요 확대 기대감: 뉴스에서 시스템반도체 업종이 'AI 수요 확대'에 따른 긍정적인 전망을 받고 있음을 언급하고 있습니다. 네패스가 이 업종 내에서 어떤 역할을 하는지에 따라 수혜를 볼 가능성이 있습니다.
+- 동종기업 대비 싸 보이는 지표가 있더라도, 그 이유가 성장성 부족·수익성 부진·재무 리스크 때문인지 함께 봐야 합니다.
+- 기술 위치가 좋아도 실제 고객 채택, 양산, 매출, 현금흐름으로 이어질 때 투자 매력이 더 커집니다.
+
+## 8. 딥테크·IB 관점에서 꼭 봐야 할 점
+- 딥테크 기업은 기술검증, 파일럿, 첫 상업계약, 초기 상업화, 대규모 양산으로 이어질 때 가치평가 가산이 커집니다.
+- R&D는 노력 신호이고, 특허·청구항·인용·패밀리는 기술 산출물 신호입니다. 최종적으로는 고객 채택, 양산, 매출, 현금흐름 전환이 확인되어야 합니다.
+- 현금흐름 기반 가치평가와 동종기업 멀티플은 가격을 보는 도구입니다. 기술이 좋아도 현재 가격이 이미 기대를 많이 반영했다면 보수적으로 볼 수 있습니다.
+- CB/BW, 메자닌, 유상증자, 차입 확대는 성장자금일 수도 있지만 기존 주주에게는 희석과 오버행 리스크가 될 수 있습니다.
+- 정부과제나 정책 수혜는 긍정 신호지만, 실제 제품화·수주·매출로 이어지는지 확인해야 합니다.
+
+## 9. 투자 전 체크포인트
+- **가격:** 동종기업 대비 싸 보이는 이유가 성장성 부족, 수익성 부담, 재무 리스크 때문인지 확인해야 합니다.
+- **재무:** 매출 회복보다 영업수익성, 현금창출력, 부채 부담의 개선 여부를 우선 확인해야 합니다.
+- **기술:** 특허 수보다 고객 채택, 양산, 매출 전환, 현금흐름 개선이 확인되어야 합니다.
+- **자금조달:** CB/BW, 유상증자, 차입 확대는 성장자금인 동시에 주주가치 희석 위험이 될 수 있습니다.
+- **거시:** 환율, 금리, 신용환경이 나빠지면 반도체 성장주의 적정가치가 낮아질 수 있습니다.
+
+## 10. 성능평가용 라벨 요약
+- 성과평가용 최종 라벨은 **보유**입니다.
+- 종합 방향성 신호는 에이전트 가중평균 양(+) 방향로 해석하며, 임계값을 임의로 바꾸는 대신 보조 민감도 분석에 사용합니다.
+- 이번 종목은 최종 의견이 매수가 아니므로, 기본 성과평가 포트폴리오에는 편입하지 않고 관찰 대상으로 둡니다.
+- 실제 성과는 기준월 말 종가 대비 다음 달 말 종가의 1개월 보유수익률로 계산하고, 반도체 후보군 동일가중 평균 또는 자기 자신을 제외한 peer 평균 대비 초과수익률을 함께 확인합니다.
+
+## 11. 종합 의견
+네패스의 최종 의견은 **보유**입니다. 기술과 업황 기대는 분명히 존재하지만, 가격 안전마진과 재무·거시 부담을 함께 보면 아직은 관망이 더 적절합니다. 특히 딥테크 기업은 특허 수나 기술 키워드만으로 판단하기보다, 그 기술이 고객 채택·양산·매출·현금흐름으로 이어지는지를 확인해야 합니다. 동종기업 대비 싸 보이는 지표가 있더라도 그 이유가 성장성 부족이나 재무 부담 때문일 수 있으므로, 최신 공시와 수주·양산 근거, 자금조달 이력을 함께 확인하는 것이 좋습니다.
+","C:\Agent_6.8\.venv\Lib\site-packages\langgraph\cache\base\__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+"

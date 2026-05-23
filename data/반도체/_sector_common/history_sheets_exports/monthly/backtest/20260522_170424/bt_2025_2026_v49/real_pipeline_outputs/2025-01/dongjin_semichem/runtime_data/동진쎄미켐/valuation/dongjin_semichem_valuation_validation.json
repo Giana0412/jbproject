@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "issues": [
+    {
+      "severity": "MEDIUM",
+      "code": "MISSING_REVENUE",
+      "message": "최근 연도 revenue 값이 없습니다."
+    },
+    {
+      "severity": "LOW",
+      "code": "LIQUIDITY_PROXY_NOT_FILLED",
+      "message": "20일 평균 거래대금 proxy가 비어 있습니다. 가격 intake enrichment 로직을 확인하세요."
+    },
+    {
+      "severity": "HIGH",
+      "code": "DCF_NOT_OK",
+      "message": "DCF 상태가 OK가 아닙니다: WARN_NO_REVENUE"
+    }
+  ],
+  "audit_trail": [
+    {
+      "step": "normalized_financials",
+      "status": "OK",
+      "rows": 5
+    },
+    {
+      "step": "price_history",
+      "status": "OK",
+      "rows": 1221
+    },
+    {
+      "step": "share_count",
+      "status": "OK",
+      "shares_outstanding": 51414494.0
+    },
+    {
+      "step": "reference_universe",
+      "status": "OK",
+      "rows": 208
+    },
+    {
+      "step": "market_cap",
+      "status": "INFO_NOT_AVAILABLE",
+      "market_cap": null
+    },
+    {
+      "step": "workbook_created",
+      "status": "OK",
+      "path": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\동진쎄미켐\\valuation\\dongjin_semichem_valuation_workbook.xlsx"
+    }
+  ],
+  "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+}

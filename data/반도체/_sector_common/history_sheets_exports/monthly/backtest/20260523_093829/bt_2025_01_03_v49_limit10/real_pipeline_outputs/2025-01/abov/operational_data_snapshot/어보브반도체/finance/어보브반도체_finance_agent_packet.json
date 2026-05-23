@@ -1,0 +1,266 @@
+{
+  "agent_name": "finance",
+  "company_name": "어보브반도체",
+  "company_dir": "어보브반도체",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
+  "finance_signal": 0.087062,
+  "finance_signal_status": "OK_FINANCE_ASOF_CUTOFF",
+  "finance_signal_components": {
+    "profitability_signal": -0.77627,
+    "growth_signal": -0.16567,
+    "cash_generation_signal": 0.89242,
+    "stability_liquidity_signal": 0.397767
+  },
+  "finance_reliability": 1.0,
+  "finance_as_of_date": "2025-01-31",
+  "key_thesis": [
+    "FCF: 어보브반도체 2023 기준 FCF 값은 17,714,335,058원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 어보브반도체 2025 기준 연수익률 값은 8.17%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 어보브반도체 2025 기준 연간 MDD 값은 -10.99%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 어보브반도체 2025 기준 거래량 값은 427821.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다."
+  ],
+  "key_risks": [],
+  "report_core_points": [
+    "FCF: 어보브반도체 2023 기준 FCF 값은 17,714,335,058원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 어보브반도체 2025 기준 연수익률 값은 8.17%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 어보브반도체 2025 기준 연간 MDD 값은 -10.99%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 어보브반도체 2025 기준 거래량 값은 427821.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 어보브반도체 2025 기준 이동평균 대비 비율 값은 1.89배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율",
+    "변동성지수"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "어보브반도체_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": 17714335058.0,
+      "unit": "원",
+      "period": "2023",
+      "snippet": "어보브반도체 2023 기준 FCF 값은 17,714,335,058원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "어보브반도체_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 8.17,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "어보브반도체 2025 기준 연수익률 값은 8.17%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "어보브반도체_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -10.99,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "어보브반도체 2025 기준 연간 MDD 값은 -10.99%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "어보브반도체_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 427821.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "어보브반도체 2025 기준 거래량 값은 427821주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "어보브반도체_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 1.8863,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "어보브반도체 2025 기준 이동평균 대비 비율 값은 1.8863배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "어보브반도체_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 8189.865234375,
+      "unit": "원",
+      "period": "2025-01-31",
+      "snippet": "어보브반도체 2025-01-31 최근 종가 값은 8,190원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "어보브반도체 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "어보브반도체 2023 기준 FCF 값은 17,714,335,058원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "어보브반도체 2025 기준 연수익률 값은 8.17%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "어보브반도체 2025 기준 연간 MDD 값은 -10.99%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "어보브반도체 2025 기준 거래량 값은 427821주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "어보브반도체 2025 기준 이동평균 대비 비율 값은 1.8863배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=어보브반도체_재무.csv",
+    "stock_csv=어보브반도체_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "Finance signal is calculated from as-of-date filtered finance/stock CSVs in src_eval only; no fixed Buy/Hold/Sell threshold is used.",
+    "finance_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-01\\data\\반도체\\어보브반도체\\valuation\\intake\\financials_normalized.csv",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2023,
+      "sales": 232436389092.0,
+      "operating_income": -14643077325.0,
+      "net_income": -33443728959.0,
+      "total_assets": 288316792095.0,
+      "total_liabilities": 147690807918.0,
+      "total_equity": 140625984177.0,
+      "capex": 14699011050,
+      "ocf": 32413346108,
+      "fcf": 17714335058,
+      "interest": 11423635091.0,
+      "ROE": -23.782040818932717,
+      "영업이익률": -6.299821375733111,
+      "부채비율": 105.02383950046372,
+      "이자보상배율": -1.28182292311984
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 8.17,
+      "annual_mdd_%": -10.99
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 7571.21,
+      "close_end": 8189.87,
+      "close_high": 9201.32,
+      "close_low": 7571.21,
+      "volume_mean": 427821.0,
+      "volume_ma_ratio_mean": 1.8863
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-01-31",
+      "Open": 8445.184774055755,
+      "High": 8602.304490782375,
+      "Low": 8180.045252079587,
+      "Close": 8189.865234375,
+      "Volume": 393124,
+      "Change": -0.0639730925337584,
+      "VKOSPI": NaN,
+      "일수익률_%": -6.397309253375839,
+      "누적최고가": 21807.83984375,
+      "드로다운_%": -62.44531648684972,
+      "거래량_20일평균": 391040.85,
+      "거래량_이동평균대비비율": 1.0053271927983995
+    },
+    "eval_finance_signal_packet": {
+      "signal": 0.087062,
+      "status": "OK_FINANCE_ASOF_CUTOFF",
+      "components": {
+        "profitability_signal": -0.77627,
+        "growth_signal": -0.16567,
+        "cash_generation_signal": 0.89242,
+        "stability_liquidity_signal": 0.397767
+      },
+      "evidence": {
+        "operating_margin": -0.06299821375733111,
+        "roe": -0.23782040818932715,
+        "net_margin": -0.1438833613344541,
+        "ebitda_margin": -0.06299821375733111,
+        "revenue_growth": -0.04180287494039181,
+        "ocf_to_revenue": 0.139450394297644,
+        "fcf_to_revenue": 0.11806562974155463,
+        "liabilities_to_assets": 0.5122518423045442,
+        "cash_to_liabilities": 0.29397546334167246
+      },
+      "finance_reliability": 1.0,
+      "source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-01\\data\\반도체\\어보브반도체\\valuation\\intake\\financials_normalized.csv",
+      "stock_source": "",
+      "as_of_date": "2025-01-31",
+      "cutoff_meta": {
+        "cutoff_applied": true,
+        "cutoff_mode": "annual_year_conservative_lag",
+        "year_column": "fiscal_year",
+        "max_available_year": 2023,
+        "as_of_date": "2025-01-31"
+      },
+      "probabilities": {
+        "매도": 0.2613533506495881,
+        "보유": 0.32364925510716724,
+        "매수": 0.4149973942432447
+      },
+      "recommendation": "매수",
+      "weighted_signal": 0.087062
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv_asof_cutoff"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

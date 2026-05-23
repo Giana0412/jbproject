@@ -1,0 +1,271 @@
+{
+  "agent_name": "finance",
+  "company_name": "미코",
+  "company_dir": "미코",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "미코는 2023 년 기준 5.45% 의 영업이익률을 기록했으나 순손실과 음의 ROE(-0.56%) 로 인해 최종 수익성은 아직 개선이 필요한 상태다. 부채비율 127.79% 와 0.83 배의 이자보상배율은 재무적 레버리지 부담을 시사하며, 마이너스 자유현금흐름 (-70 억 원) 도 지속 모니터링이 필요하다. 주가는 2024 년 큰 폭의 조정 (-15.49%) 을 거친 후 2025 년 들어 소폭 반등 (6.18%) 하고 있으나, 누적 최고가 대비 50% 이상의 드로우다운 구간에서 등락이 반복되고 있다.",
+  "finance_signal": 0.290139,
+  "finance_signal_status": "OK_FINANCE_ASOF_CUTOFF",
+  "finance_signal_components": {
+    "profitability_signal": 0.218676,
+    "growth_signal": -0.259044,
+    "cash_generation_signal": 0.827938,
+    "stability_liquidity_signal": 0.372986
+  },
+  "finance_reliability": 1.0,
+  "finance_as_of_date": "2025-02-28",
+  "key_thesis": [
+    "2023 년 영업이익률이 5.45% 로 양호한 본업 마진을 유지하고 있어 사업 경쟁력은 일부 확인된다.",
+    "2025 년 들어 연초 대비 주가가 6.18% 상승하며 전년도 하락장에서 벗어나는 조정을 보이고 있다.",
+    "2025 년 2 월 말 기준 최근 거래량이 20 일 이동평균 대비 1.5 배 이상 (1.53 배) 급증하며 수급 변화 조짐이 포착된다.",
+    "2023 년 영업활동현금흐름 (OCF) 이 416 억 원으로 양수이나 설비투자 (CAPEX) 확대로 인해 자유현금흐름 (FCF) 은 -70 억 원을 기록했다."
+  ],
+  "key_risks": [
+    "2023 년 기준 ROE 가 -0.56% 이고 순이익이 약 20 억 원의 적자로, 자본 효율성과 최종 흑자 전환 여부가 불확실하다.",
+    "부채비율 127.79% 에 이자보상배율 0.83 배로 차입금 이자 지급조차 영업이익으로 완전히 커버되지 않는 재무 리스크가 있다.",
+    "2024 년 연간 MDD 가 -62.73% 에 달하는 등 주가 변동성이 극심하여 하락장에서의 손실폭 확대 가능성이 있다.",
+    "2025 년 2 월 말 기준 주가가 누적 최고가 (18,970 원) 대비 약 52.9% 하락한 구간에 있어 심리적 저항이 클 수 있다."
+  ],
+  "report_core_points": [
+    "FCF: 미코 2023 기준 FCF 값은 -7,021,091,329원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 미코 2025 기준 연수익률 값은 6.18%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 미코 2025 기준 연간 MDD 값은 -13.52%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 미코 2025 기준 거래량 값은 259363.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 미코 2025 기준 이동평균 대비 비율 값은 1.07배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율",
+    "변동성지수"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "미코_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": -7021091329.0,
+      "unit": "원",
+      "period": "2023",
+      "snippet": "미코 2023 기준 FCF 값은 -7,021,091,329원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "미코_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 6.18,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "미코 2025 기준 연수익률 값은 6.18%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "미코_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -13.52,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "미코 2025 기준 연간 MDD 값은 -13.52%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "미코_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 259363.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "미코 2025 기준 거래량 값은 259363주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "미코_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 1.0689,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "미코 2025 기준 이동평균 대비 비율 값은 1.0689배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "미코_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 8940.0,
+      "unit": "원",
+      "period": "2025-02-28",
+      "snippet": "미코 2025-02-28 최근 종가 값은 8,940원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "미코 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "미코 2023 기준 FCF 값은 -7,021,091,329원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "미코 2025 기준 연수익률 값은 6.18%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "미코 2025 기준 연간 MDD 값은 -13.52%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "미코 2025 기준 거래량 값은 259363주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "미코 2025 기준 이동평균 대비 비율 값은 1.0689배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=미코_재무.csv",
+    "stock_csv=미코_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "Finance signal is calculated from as-of-date filtered finance/stock CSVs in src_eval only; no fixed Buy/Hold/Sell threshold is used.",
+    "finance_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-02\\data\\반도체\\미코\\valuation\\intake\\financials_normalized.csv",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2023,
+      "sales": 387340942797.0,
+      "operating_income": 21111259627.0,
+      "net_income": -2036721583.0,
+      "total_assets": 833895121319.0,
+      "total_liabilities": 467811187649.0,
+      "total_equity": 366083933670.0,
+      "capex": 48667353361,
+      "ocf": 41646262032,
+      "fcf": -7021091329,
+      "interest": 25570915020.0,
+      "ROE": -0.5563537199193143,
+      "영업이익률": 5.45030418797326,
+      "부채비율": 127.7879591598522,
+      "이자보상배율": 0.8255965658830773
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 6.18,
+      "annual_mdd_%": -13.52
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 8420.0,
+      "close_end": 8940.0,
+      "close_high": 9910.0,
+      "close_low": 8420.0,
+      "volume_mean": 259363.0,
+      "volume_ma_ratio_mean": 1.0689
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-02-28",
+      "Open": 8970.0,
+      "High": 9020.0,
+      "Low": 8670.0,
+      "Close": 8940.0,
+      "Volume": 386768,
+      "Change": -0.0314192849404116,
+      "VKOSPI": NaN,
+      "일수익률_%": -3.14192849404116,
+      "누적최고가": 18970.0,
+      "드로다운_%": -52.87295730100159,
+      "거래량_20일평균": 251883.65,
+      "거래량_이동평균대비비율": 1.5355026020942606
+    },
+    "eval_finance_signal_packet": {
+      "signal": 0.290139,
+      "status": "OK_FINANCE_ASOF_CUTOFF",
+      "components": {
+        "profitability_signal": 0.218676,
+        "growth_signal": -0.259044,
+        "cash_generation_signal": 0.827938,
+        "stability_liquidity_signal": 0.372986
+      },
+      "evidence": {
+        "operating_margin": 0.0545030418797326,
+        "roe": -0.005563537199193142,
+        "net_margin": -0.00525821403823922,
+        "ebitda_margin": 0.0545030418797326,
+        "revenue_growth": -0.06627094489869811,
+        "ocf_to_revenue": 0.10751835768062926,
+        "fcf_to_revenue": 0.10486152340804027,
+        "liabilities_to_assets": 0.5609952327206895,
+        "cash_to_liabilities": 0.3645324567354103
+      },
+      "finance_reliability": 1.0,
+      "source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-02\\data\\반도체\\미코\\valuation\\intake\\financials_normalized.csv",
+      "stock_source": "",
+      "as_of_date": "2025-02-28",
+      "cutoff_meta": {
+        "cutoff_applied": true,
+        "cutoff_mode": "annual_year_conservative_lag",
+        "year_column": "fiscal_year",
+        "max_available_year": 2023,
+        "as_of_date": "2025-02-28"
+      },
+      "probabilities": {
+        "매도": 0.12973341559713347,
+        "보유": 0.26452587204445266,
+        "매수": 0.6057407123584139
+      },
+      "recommendation": "매수",
+      "weighted_signal": 0.290139
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv_asof_cutoff"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

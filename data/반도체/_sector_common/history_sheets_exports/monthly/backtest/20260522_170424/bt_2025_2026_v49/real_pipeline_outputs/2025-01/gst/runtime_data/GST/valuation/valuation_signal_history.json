@@ -1,0 +1,116 @@
+{
+  "company": "GST",
+  "ticker": "083450.KQ",
+  "as_of_date": "2025-01-31",
+  "valuation_signal": 0.1450113650272802,
+  "valuation_label": "FAIRLY_VALUED",
+  "current_price": 17960.0,
+  "method": "src_eval_v35_dcf_relative_dilution_quality_signal",
+  "status": "OK",
+  "sources": {
+    "financials": "C:\\Agent_6.8\\data\\반도체\\GST\\valuation\\intake\\valuation_normalized_financials.csv",
+    "prices": "C:\\Agent_6.8\\data\\반도체\\GST\\valuation\\intake\\valuation_price_history.csv",
+    "shares": "C:\\Agent_6.8\\data\\반도체\\GST\\valuation\\intake\\valuation_share_count.csv",
+    "dilution": "",
+    "peers": "C:\\Agent_6.8\\data\\반도체\\GST\\valuation\\intake\\valuation_peer_input.csv",
+    "assumptions": ""
+  },
+  "component_weights": {
+    "intrinsic_value_signal": 0.35,
+    "relative_value_signal": 0.25,
+    "financial_quality_signal": 0.15,
+    "price_position_signal": 0.1,
+    "cross_agent_assumption_signal": 0.1,
+    "dilution_penalty": -0.15,
+    "discount_rate_pressure": -0.1
+  },
+  "intrinsic_value_signal": 0.0,
+  "relative_value_signal": 0.0,
+  "financial_quality_signal": 0.9023885995077251,
+  "price_position_signal": 0.09653075101121458,
+  "cross_agent_assumption_signal": 0.0,
+  "dilution_penalty": 0.0,
+  "discount_rate_pressure": 0.0,
+  "fair_price_base": null,
+  "fair_price_diluted": null,
+  "valuation_gap": null,
+  "dilution_adjusted_gap": null,
+  "component_details": {
+    "profile": {
+      "slug": "gst",
+      "company_dir": "gst",
+      "corp_name": "GST",
+      "display_name": "GST",
+      "output_name": "GST",
+      "field": "반도체",
+      "industry_field": "반도체",
+      "sector": "반도체",
+      "peer_group": "장비",
+      "stock_code": "083450",
+      "ticker": "083450.KQ",
+      "market": "KOSDAQ",
+      "include_in_evaluation": "true",
+      "universe_name": "universe_30_semiconductor_20260514",
+      "locked_as_of": "2026-05-14",
+      "finance_file": "GST_재무.csv",
+      "stock_file": "GST_주식.csv",
+      "aliases": "",
+      "company_name": "GST",
+      "currency": "KRW"
+    },
+    "intrinsic": {
+      "signal": 0.0,
+      "valuation_gap": null,
+      "dilution_adjusted_gap": null,
+      "fair_price_base": null,
+      "fair_price_diluted": null
+    },
+    "relative": {
+      "signal": 0.0,
+      "relative_gap": null,
+      "company_psr": 0.9560264706681869,
+      "peer_median_psr": null,
+      "company_pbr": 1.2337337150131567,
+      "peer_median_pbr": null,
+      "company_ev_ebitda": null,
+      "peer_median_ev_ebitda": null
+    },
+    "financial_quality": {
+      "signal": 0.9023885995077251,
+      "revenue_growth": 0.24000201079170114,
+      "op_margin": 0.17064349150190758,
+      "ebitda_margin": null,
+      "fcf_margin": 0.15520841981948705,
+      "debt_ratio": 0.0,
+      "cash_to_debt": null
+    },
+    "price_position": {
+      "signal": 0.09653075101121458,
+      "price_52w_position": 0.3048913043478261,
+      "volatility_60d_ann": 0.5746723408565179,
+      "drawdown_from_52w_high": -0.41593495934959346
+    },
+    "dilution": {
+      "signal": 0.0,
+      "share_growth_1y": 0.0,
+      "explicit_dilution_ratio": 0.0
+    },
+    "discount_rate_pressure": {
+      "signal": 0.0,
+      "wacc": null,
+      "beta": null,
+      "cost_of_debt": null,
+      "risk_free_rate": null
+    },
+    "cross_agent_assumption": {
+      "signal": 0.0,
+      "used_weight": 0.0
+    }
+  },
+  "key_thesis": [
+    "정규화 재무제표 기준 재무품질 보정 신호가 우호적입니다."
+  ],
+  "key_risks": [
+    "핵심 리스크는 valuation_assumptions와 peer/DCF 입력의 최신성 및 as_of_date 컷오프 준수입니다."
+  ]
+}

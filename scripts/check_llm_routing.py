@@ -49,6 +49,10 @@ def is_nvidia(provider: str | None) -> bool:
     }
 
 
+def is_anthropic(provider: str | None) -> bool:
+    return str(provider or "").strip().lower() in {"anthropic", "claude"}
+
+
 def file_contains(path: Path, needles: list[str]) -> bool:
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -94,9 +98,32 @@ def print_env_block() -> None:
         default=nvidia_model,
     )
 
-    auditor_provider = env_first("AUDITOR_PROVIDER", default="nvidia")
+    auditor_provider = env_first("AUDITOR_LLM_PROVIDER", "AUDITOR_PROVIDER", default="anthropic")
+    auditor_gemini_model = env_first(
+        "AUDITOR_GEMINI_MODEL",
+        "GEMINI_AUDITOR_MODEL",
+        "AUDITOR_MODEL",
+        "GEMINI_PARALLEL_MODEL",
+        "GEMINI_MODEL",
+        default="gemini-2.5-flash-lite",
+    )
     anthropic_model = env_first("ANTHROPIC_AUDITOR_MODEL", default="(not set)")
     nvidia_auditor_model = env_first("NVIDIA_AUDITOR_MODEL", default="(not set)")
+    auditor_gemini_key = env_first(
+        "AUDITOR_GEMINI_API_KEY",
+        "GEMINI_AUDITOR_API_KEY",
+        "GEMINI_PARALLEL_API_KEY",
+        "GEMINI_API_KEY",
+    )
+    anthropic_key = env_first("ANTHROPIC_AUDITOR_API_KEY", "AUDITOR_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY")
+    nvidia_auditor_key = env_first(
+        "NVIDIA_WEB_VERIFY_KEY",
+        "WEB_VERIFY_API_KEY",
+        "NVIDIA_AUDITOR_API_KEY",
+        "AUDITOR_API_KEY",
+        "NVIDIA_API_KEY",
+        "OPENAI_API_KEY",
+    )
 
     print("=" * 88)
     print("AlphaProve LLM routing check")
@@ -125,11 +152,20 @@ def print_env_block() -> None:
     print(f"CHAIR/NVIDIA key      = {masked(chair_key)}")
 
     print("\n[First Auditor]")
-    print(f"AUDITOR_PROVIDER      = {auditor_provider}")
-    if auditor_provider.lower() == "anthropic":
+    print(f"AUDITOR_LLM_PROVIDER  = {auditor_provider}")
+    print(f"AUDITOR_PROVIDER      = {env_first('AUDITOR_PROVIDER', default='(not set)')}")
+    if is_anthropic(auditor_provider):
         print(f"ANTHROPIC_AUDITOR_MODEL = {anthropic_model}")
+        print(f"ANTHROPIC key           = {masked(anthropic_key)}")
+        print(f"Gemini fallback model   = {auditor_gemini_model}")
+    elif is_gemini(auditor_provider):
+        print(f"AUDITOR_GEMINI_MODEL    = {auditor_gemini_model}")
+        print(f"Gemini key              = {masked(auditor_gemini_key)}")
+        print(f"Anthropic fallback model = {anthropic_model}")
     else:
         print(f"NVIDIA_AUDITOR_MODEL    = {nvidia_auditor_model}")
+        print(f"NVIDIA/Auditor key      = {masked(nvidia_auditor_key)}")
+        print(f"Anthropic fallback model = {anthropic_model}")
 
     print("\n[Switch guide]")
     print("Use Gemini for lower 5 agents : PARALLEL_LLM_PROVIDER=gemini")
@@ -169,6 +205,11 @@ def print_code_block() -> int:
             ROOT / "src" / "chair_agent" / "graph.py",
             ["CHAIR_LLM_MODEL"],
         ),
+        (
+            "auditor LLM provider switch",
+            ROOT / "src" / "auditor_agent" / "web_verify.py",
+            ["AUDITOR_LLM_PROVIDER", "AUDITOR_PROVIDER", "anthropic", "gemini"],
+        ),
     ]
 
     print("\n[Code integration check]")
@@ -193,6 +234,7 @@ def main() -> int:
     nvidia_model = env_first("NVIDIA_PARALLEL_MODEL", default="")
     gemini_model = env_first("GEMINI_PARALLEL_MODEL", default="")
     chair_model = env_first("CHAIR_LLM_MODEL", default=nvidia_model)
+    auditor_provider = env_first("AUDITOR_LLM_PROVIDER", "AUDITOR_PROVIDER", default="anthropic")
 
     print("\n[Decision]")
     if failed:
@@ -217,6 +259,21 @@ def main() -> int:
         print("WARN: Chair and lower 5 agents use the same model.")
     else:
         print("OK: Chair model is separated from lower 5 agents.")
+
+    if is_gemini(auditor_provider):
+        if not env_first("AUDITOR_GEMINI_API_KEY", "GEMINI_AUDITOR_API_KEY", "GEMINI_PARALLEL_API_KEY", "GEMINI_API_KEY"):
+            print("WARN: Auditor provider is Gemini but no Gemini key was found; Auditor web-verify will fall back or disable LLM safely.")
+        else:
+            print("OK: Auditor can use Gemini via AUDITOR_LLM_PROVIDER/AUDITOR_PROVIDER.")
+    elif is_anthropic(auditor_provider):
+        if not env_first("ANTHROPIC_AUDITOR_API_KEY", "AUDITOR_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"):
+            print("WARN: Auditor provider is Anthropic but no Anthropic key was found; Auditor web-verify will fall back or disable LLM safely.")
+        else:
+            print("OK: Auditor can use Anthropic.")
+    elif is_nvidia(auditor_provider):
+        print("OK: Auditor can use NVIDIA/OpenAI-compatible route.")
+    else:
+        print(f"WARN: Unknown Auditor provider={auditor_provider!r}; web-verify will try configured fallbacks safely.")
 
     return 0
 

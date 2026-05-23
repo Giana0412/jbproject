@@ -1,0 +1,28 @@
+{
+  "run_id": "smoke_v38a",
+  "run_stamp": "20260522_034456",
+  "field": "반도체",
+  "frequency": "monthly",
+  "start": "2025-01",
+  "end": "2025-01",
+  "windows": [
+    "2025-01-31"
+  ],
+  "universe_csv": "data\\반도체\\_sector_common\\universe\\universe_30_semiconductor_20260514.csv",
+  "targets": 1,
+  "agents": [
+    "data-intake",
+    "finance",
+    "valuation",
+    "tech",
+    "market",
+    "issue",
+    "macro",
+    "auditor",
+    "chair"
+  ],
+  "output_root": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_034456\\smoke_v38a",
+  "hold_policy": "directional_argmax",
+  "schema_policy": "Main team output keeps only date..macro_weight columns. stock_return_1m and diagnostics are written to detail files, not the team schema.",
+  "decision_policy": "No numeric Buy/Hold/Sell threshold is used. Recommendation is generated from DMA/posterior probabilities and the selected hold policy."
+}

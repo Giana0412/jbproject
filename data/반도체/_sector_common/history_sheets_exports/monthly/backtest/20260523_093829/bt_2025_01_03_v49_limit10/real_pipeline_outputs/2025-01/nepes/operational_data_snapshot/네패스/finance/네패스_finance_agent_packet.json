@@ -1,0 +1,257 @@
+{
+  "agent_name": "finance",
+  "company_name": "네패스",
+  "company_dir": "네패스",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
+  "finance_signal": 0.0,
+  "finance_signal_status": "NO_FINANCE_SOURCE_ASOF",
+  "finance_signal_components": {},
+  "finance_reliability": 0.0,
+  "finance_as_of_date": "2025-01-31",
+  "key_thesis": [
+    "FCF: 네패스 2023 기준 FCF 값은 79,639,862,291원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 네패스 2025 기준 연수익률 값은 1.63%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 네패스 2025 기준 연간 MDD 값은 -10.56%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 네패스 2025 기준 거래량 값은 69005.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다."
+  ],
+  "key_risks": [],
+  "report_core_points": [
+    "FCF: 네패스 2023 기준 FCF 값은 79,639,862,291원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 네패스 2025 기준 연수익률 값은 1.63%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 네패스 2025 기준 연간 MDD 값은 -10.56%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 네패스 2025 기준 거래량 값은 69005.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 네패스 2025 기준 이동평균 대비 비율 값은 0.99배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다.",
+    "변동성지수: 네패스 2025 기준 변동성지수 값은 1223.15이며, 시장 변동성 환경을 함께 확인하기 위한 보조 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "네패스_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": 79639862291.0,
+      "unit": "원",
+      "period": "2023",
+      "snippet": "네패스 2023 기준 FCF 값은 79,639,862,291원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "네패스_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 1.63,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "네패스 2025 기준 연수익률 값은 1.63%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "네패스_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -10.56,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "네패스 2025 기준 연간 MDD 값은 -10.56%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "네패스_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 69005.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "네패스 2025 기준 거래량 값은 69005주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "네패스_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 0.9856,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "네패스 2025 기준 이동평균 대비 비율 값은 0.9856배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.011",
+      "source_type": "stock_csv",
+      "source": "네패스_주식.csv",
+      "metric": "vkospi_mean",
+      "label": "변동성지수",
+      "value": 1223.15,
+      "unit": null,
+      "period": "2025",
+      "snippet": "네패스 2025 기준 변동성지수 값은 1223.15입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "네패스_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 6860.0,
+      "unit": "원",
+      "period": "2025-01-31",
+      "snippet": "네패스 2025-01-31 최근 종가 값은 6,860원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "네패스 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "네패스 2023 기준 FCF 값은 79,639,862,291원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "네패스 2025 기준 연수익률 값은 1.63%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "네패스 2025 기준 연간 MDD 값은 -10.56%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "네패스 2025 기준 거래량 값은 69005주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "네패스 2025 기준 이동평균 대비 비율 값은 0.9856배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.011",
+      "text": "네패스 2025 기준 변동성지수 값은 1223.15입니다.",
+      "evidence_ids": [
+        "finance.ev.011"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=네패스_재무.csv",
+    "stock_csv=네패스_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "Finance signal is calculated from as-of-date filtered finance/stock CSVs in src_eval only; no fixed Buy/Hold/Sell threshold is used.",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2023,
+      "sales": 480111639417.0,
+      "operating_income": -70002734472.0,
+      "net_income": -109458165882.0,
+      "total_assets": 963118457710.0,
+      "total_liabilities": 679952137538.0,
+      "total_equity": 283166320172.0,
+      "rnd": 75371000000,
+      "capex": 320584700,
+      "ocf": 79960446991,
+      "fcf": 79639862291,
+      "interest": 24071802555.0,
+      "ROE": -38.65507939486351,
+      "영업이익률": -14.58051184866178,
+      "부채비율": 240.12465081475284,
+      "이자보상배율": -2.9080802865533477
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 1.63,
+      "annual_mdd_%": -10.56
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 6750.0,
+      "close_end": 6860.0,
+      "close_high": 7670.0,
+      "close_low": 6750.0,
+      "volume_mean": 69005.0,
+      "volume_ma_ratio_mean": 0.9856,
+      "vkospi_mean": 1223.15
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-01-31",
+      "Open": 7170,
+      "High": 7170,
+      "Low": 6840,
+      "Close": 6860,
+      "Volume": 73219,
+      "Change": -0.043235704,
+      "VKOSPI": 1222.59,
+      "일수익률_%": -4.323570432,
+      "누적최고가": 47150,
+      "드로다운_%": -85.45068929,
+      "거래량_20일평균": 65879.45,
+      "거래량_이동평균대비비율": 1.111408793
+    },
+    "eval_finance_signal_packet": {
+      "signal": 0.0,
+      "status": "NO_FINANCE_SOURCE_ASOF",
+      "source": "",
+      "as_of_date": "2025-01-31",
+      "finance_reliability": 0.0,
+      "probabilities": {
+        "매도": 0.30259611806742853,
+        "보유": 0.39480776386514294,
+        "매수": 0.30259611806742853
+      },
+      "recommendation": "보유",
+      "weighted_signal": 0.0
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv_asof_cutoff"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

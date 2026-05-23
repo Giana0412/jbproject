@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "issues": [
+    {
+      "severity": "LOW",
+      "code": "LIQUIDITY_PROXY_NOT_FILLED",
+      "message": "20일 평균 거래대금 proxy가 비어 있습니다. 가격 intake enrichment 로직을 확인하세요."
+    }
+  ],
+  "audit_trail": [
+    {
+      "step": "normalized_financials",
+      "status": "OK",
+      "rows": 5
+    },
+    {
+      "step": "price_history",
+      "status": "OK",
+      "rows": 1221
+    },
+    {
+      "step": "share_count",
+      "status": "OK",
+      "shares_outstanding": 33416778.0
+    },
+    {
+      "step": "reference_universe",
+      "status": "OK",
+      "rows": 208
+    },
+    {
+      "step": "market_cap",
+      "status": "INFO_NOT_AVAILABLE",
+      "market_cap": null
+    },
+    {
+      "step": "workbook_created",
+      "status": "OK",
+      "path": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-01\\data\\반도체\\미코\\valuation\\mico_valuation_workbook.xlsx"
+    }
+  ],
+  "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
+}

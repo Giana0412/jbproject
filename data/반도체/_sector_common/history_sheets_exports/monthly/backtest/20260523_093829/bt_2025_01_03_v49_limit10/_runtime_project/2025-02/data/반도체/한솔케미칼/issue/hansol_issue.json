@@ -1,0 +1,404 @@
+{
+  "agent": "issue",
+  "company_name": "한솔케미칼",
+  "company": "한솔케미칼",
+  "company_dir": "hansol",
+  "opinion": "보유",
+  "recommendation": "보유",
+  "signal": 0.0,
+  "weighted_signal": 0.0,
+  "auditor_signal": 0.0,
+  "confidence": 0.2,
+  "summary": "한솔케미칼에 대해 검증 가능한 핵심 근거는 다음과 같습니다. news_count 값은 0count입니다. rss_count 값은 0count입니다. related_keyword_count 값은 1count입니다.",
+  "key_points": [
+    "news_count 값은 0count입니다.",
+    "rss_count 값은 0count입니다.",
+    "related_keyword_count 값은 1count입니다."
+  ],
+  "risks": [],
+  "source": "issue_data_collection; issue_keywords_workbook",
+  "claims": [
+    {
+      "claim_id": "issue.auto_cl.001",
+      "text": "news_count 값은 0count입니다.",
+      "evidence_ids": [
+        "issue.ev.001"
+      ],
+      "claim_type": "point"
+    },
+    {
+      "claim_id": "issue.auto_cl.003",
+      "text": "rss_count 값은 0count입니다.",
+      "evidence_ids": [
+        "issue.ev.002"
+      ],
+      "claim_type": "point"
+    },
+    {
+      "claim_id": "issue.auto_cl.005",
+      "text": "related_keyword_count 값은 1count입니다.",
+      "evidence_ids": [
+        "issue.ev.003"
+      ],
+      "claim_type": "point"
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "issue.ev.001",
+      "source_type": "issue",
+      "source": "issue_data_collection",
+      "metric": "news_count",
+      "value": 0,
+      "unit": "count",
+      "period": null,
+      "snippet": "issue_data_collection | news_count | 값: 0count"
+    },
+    {
+      "evidence_id": "issue.ev.002",
+      "source_type": "issue",
+      "source": "issue_data_collection",
+      "metric": "rss_count",
+      "value": 0,
+      "unit": "count",
+      "period": null,
+      "snippet": "issue_data_collection | rss_count | 값: 0count"
+    },
+    {
+      "evidence_id": "issue.ev.003",
+      "source_type": "issue",
+      "source": "issue_keywords_workbook",
+      "metric": "related_keyword_count",
+      "value": 1,
+      "unit": "count",
+      "period": null,
+      "snippet": "issue_keywords_workbook | related_keyword_count | 값: 1count"
+    },
+    {
+      "evidence_id": "issue.ev.004",
+      "source_type": "issue_keyword",
+      "source": "issue_keywords_workbook",
+      "metric": "keyword_row",
+      "value": null,
+      "unit": "건",
+      "period": null,
+      "snippet": "issue_keywords_workbook | keyword_row | 값: 확인 불가"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "issue.ev.001",
+      "source_type": "issue",
+      "source": "issue_data_collection",
+      "metric": "news_count",
+      "value": 0,
+      "unit": "count",
+      "period": null,
+      "snippet": "issue_data_collection | news_count | 값: 0count"
+    },
+    {
+      "evidence_id": "issue.ev.002",
+      "source_type": "issue",
+      "source": "issue_data_collection",
+      "metric": "rss_count",
+      "value": 0,
+      "unit": "count",
+      "period": null,
+      "snippet": "issue_data_collection | rss_count | 값: 0count"
+    },
+    {
+      "evidence_id": "issue.ev.003",
+      "source_type": "issue",
+      "source": "issue_keywords_workbook",
+      "metric": "related_keyword_count",
+      "value": 1,
+      "unit": "count",
+      "period": null,
+      "snippet": "issue_keywords_workbook | related_keyword_count | 값: 1count"
+    },
+    {
+      "evidence_id": "issue.ev.004",
+      "source_type": "issue_keyword",
+      "source": "issue_keywords_workbook",
+      "metric": "keyword_row",
+      "value": null,
+      "unit": "건",
+      "period": null,
+      "snippet": "issue_keywords_workbook | keyword_row | 값: 확인 불가"
+    }
+  ],
+  "fallback_used": false,
+  "warning_note": "검증 불가 claim 4개를 제거한 뒤 grounding 기준을 재검증했습니다.",
+  "raw_payload": {
+    "analysis_text": "opinion: 보유\nconfidence: 0.10\n\n1. 핵심 이슈 요약\n제시된 내부 키워드 및 뉴스/RSS 문맥 데이터가 전무 (0 건) 하여, 한솔케미칼의 최근 특정 이벤트, 실적 변동, 혹은 시장 반응을 포착할 수 없는 상태입니다. 데이터 부재로 인해 투자 판단을 위한 실질적 근거가 확보되지 않았습니다.\n\n2. 기업에 미치는 영향\n현재 가용한 정보인 '수집된 뉴스/RSS 정보 없음'이라는 사실 자체는 기업의 가치에 직접적인 긍정 또는 부정적 영향을 미친다고 단정할 수 없습니다. 이는 정보원의 공백이거나, 해당 기간 중 공시된 주요 사안이 없었음을 의미할 뿐이며, 이를 바탕으로 기업 경영상의 변화를 추론하는 것은 제한 사항에 위배됩니다.\n\n3. 긍정 시그널\n- 확인된 긍정적 뉴스 또는 RSS 기반의 구체적 데이터가 존재하지 않음.\n\n4. 부정 시그널/리스크\n- 확인된 부정적 뉴스 또는 RSS 기반의 구체적 데이터가 존재하지 않음.\n- (참고) 정보의 부재 자체가 리스크는 아니나, 투자 판단을 위한 '근거 부재'라는 한계가 명확함.\n\n5. 향후 체크포인트\n- 한솔케미칼 관련 최신 뉴스, 공시, 산업 동향 등 외부 데이터의 실제 수집 여부 확인 필요.\n- 2 차 전지 소재 (양극재 바인더 등) 및 정밀화학 부문의 수급 상황과 원자재 가격 변동에 대한 최신 데이터 확보 필요.\n- 데이터가 확보될 때까지는 기존 재무제표 등 정적 (Static) 정보에 의존한 분석의 한계를 인지하고 추가 정보 유입을 대기해야 함.",
+    "markdown_report": "# 한솔케미칼 이슈 리포트\n\n## 내부 연관 키워드\n\n## 분석 결과\nopinion: 보유\nconfidence: 0.10\n\n1. 핵심 이슈 요약\n제시된 내부 키워드 및 뉴스/RSS 문맥 데이터가 전무 (0 건) 하여, 한솔케미칼의 최근 특정 이벤트, 실적 변동, 혹은 시장 반응을 포착할 수 없는 상태입니다. 데이터 부재로 인해 투자 판단을 위한 실질적 근거가 확보되지 않았습니다.\n\n2. 기업에 미치는 영향\n현재 가용한 정보인 '수집된 뉴스/RSS 정보 없음'이라는 사실 자체는 기업의 가치에 직접적인 긍정 또는 부정적 영향을 미친다고 단정할 수 없습니다. 이는 정보원의 공백이거나, 해당 기간 중 공시된 주요 사안이 없었음을 의미할 뿐이며, 이를 바탕으로 기업 경영상의 변화를 추론하는 것은 제한 사항에 위배됩니다.\n\n3. 긍정 시그널\n- 확인된 긍정적 뉴스 또는 RSS 기반의 구체적 데이터가 존재하지 않음.\n\n4. 부정 시그널/리스크\n- 확인된 부정적 뉴스 또는 RSS 기반의 구체적 데이터가 존재하지 않음.\n- (참고) 정보의 부재 자체가 리스크는 아니나, 투자 판단을 위한 '근거 부재'라는 한계가 명확함.\n\n5. 향후 체크포인트\n- 한솔케미칼 관련 최신 뉴스, 공시, 산업 동향 등 외부 데이터의 실제 수집 여부 확인 필요.\n- 2 차 전지 소재 (양극재 바인더 등) 및 정밀화학 부문의 수급 상황과 원자재 가격 변동에 대한 최신 데이터 확보 필요.\n- 데이터가 확보될 때까지는 기존 재무제표 등 정적 (Static) 정보에 의존한 분석의 한계를 인지하고 추가 정보 유입을 대기해야 함.\n",
+    "news_count": 0,
+    "rss_count": 0,
+    "related_keyword_count": 1,
+    "df_news_rows": 139,
+    "llm_error": null,
+    "graph_claims_original": [],
+    "issue_feature_result": {
+      "company": "한솔케미칼",
+      "ticker": "",
+      "stock_code": "",
+      "field": "반도체",
+      "as_of_date": "2025-02-28",
+      "frequency": "monthly",
+      "signal": 0.0,
+      "weighted_signal": 0.0,
+      "recommendation": "보유",
+      "probabilities": {
+        "매도": 0.0,
+        "보유": 1.0,
+        "매수": 0.0
+      },
+      "reliability": 0.0,
+      "status": "NO_ISSUE_ROWS_IN_WINDOW",
+      "source_files": [
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\issue\\issue_events_daily.csv",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\issue\\issue_events_monthly.csv",
+        "C:\\Agent_6.8\\data\\Issue_Integration.xlsx",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\issue\\company_issue_exposure.csv",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\issue\\issue_events_daily_v44.csv",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\issue\\issue_events_monthly_v44.csv",
+        "C:\\Agent_6.8\\data\\반도체\\_sector_common\\issue\\issue_feature_manifest.csv"
+      ],
+      "blocks": {
+        "meta": {
+          "status": "NO_ISSUE_ROWS_IN_WINDOW",
+          "undated_rows": 80
+        }
+      },
+      "event_count": 0,
+      "current_event_count": 0,
+      "lag_event_count": 0,
+      "positive_issue_count": 0,
+      "negative_issue_count": 0,
+      "material_issue_count": 0,
+      "evidence_note": "NO_ISSUE_ROWS_IN_WINDOW: dated issue rows were not available before 2025-02-28.",
+      "events": []
+    },
+    "issue_signal_formula": null,
+    "eval_history_mode": true,
+    "as_of_date": "2025-02-28",
+    "frequency": "monthly",
+    "removed_ungrounded_claims": [
+      "한솔케미칼 이슈 분석에서 수집된 RSS 항목 수는 0건입니다.",
+      "한솔케미칼 이슈 분석에서 수집된 공개 뉴스 항목 수는 0건입니다.",
+      "한솔케미칼 이슈 키워드 엑셀 행: 건수=8",
+      "한솔케미칼 이슈 키워드 엑셀에서 확인된 관련 행 수는 1건입니다."
+    ],
+    "removed_bad_evidence_ids": [
+      "issue.ev.unverified"
+    ]
+  },
+  "packet_version": "grounded_agent_v3",
+  "pre_sanitize_grounding_check": {
+    "score": 0.0,
+    "pass": false,
+    "pass_threshold": 0.75,
+    "claim_count": 4,
+    "supported_count": 0,
+    "unsupported_count": 4,
+    "supported_claims": [],
+    "unsupported_claims": [
+      "한솔케미칼 이슈 분석에서 수집된 공개 뉴스 항목 수는 0건입니다.",
+      "한솔케미칼 이슈 분석에서 수집된 RSS 항목 수는 0건입니다.",
+      "한솔케미칼 이슈 키워드 엑셀에서 확인된 관련 행 수는 1건입니다.",
+      "한솔케미칼 이슈 키워드 엑셀 행: 건수=8"
+    ],
+    "issues": [
+      "issue.cl.001: evidence와 claim 연결이 약합니다.",
+      "issue.cl.002: evidence와 claim 연결이 약합니다.",
+      "issue.cl.003: evidence와 claim 연결이 약합니다.",
+      "issue.cl.004: 숫자 불일치 또는 누락(number_ratio=0.00)"
+    ],
+    "claim_results": [
+      {
+        "claim_id": "issue.cl.001",
+        "text": "한솔케미칼 이슈 분석에서 수집된 공개 뉴스 항목 수는 0건입니다.",
+        "evidence_ids": [
+          "issue.ev.001"
+        ],
+        "supported": false,
+        "score": 0.8,
+        "number_ratio": 1.0,
+        "token_ratio": 0.0,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "evidence와 claim 연결이 약합니다."
+      },
+      {
+        "claim_id": "issue.cl.002",
+        "text": "한솔케미칼 이슈 분석에서 수집된 RSS 항목 수는 0건입니다.",
+        "evidence_ids": [
+          "issue.ev.002"
+        ],
+        "supported": false,
+        "score": 0.8,
+        "number_ratio": 1.0,
+        "token_ratio": 0.0,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "evidence와 claim 연결이 약합니다."
+      },
+      {
+        "claim_id": "issue.cl.003",
+        "text": "한솔케미칼 이슈 키워드 엑셀에서 확인된 관련 행 수는 1건입니다.",
+        "evidence_ids": [
+          "issue.ev.003"
+        ],
+        "supported": false,
+        "score": 0.8,
+        "number_ratio": 1.0,
+        "token_ratio": 0.0,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "evidence와 claim 연결이 약합니다."
+      },
+      {
+        "claim_id": "issue.cl.004",
+        "text": "한솔케미칼 이슈 키워드 엑셀 행: 건수=8",
+        "evidence_ids": [
+          "issue.ev.004"
+        ],
+        "supported": false,
+        "score": 0.25,
+        "number_ratio": 0.0,
+        "token_ratio": 0.0,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "숫자 불일치 또는 누락(number_ratio=0.00)"
+      }
+    ]
+  },
+  "post_atomic_grounding_check": {
+    "score": 1.0,
+    "pass": true,
+    "pass_threshold": 0.75,
+    "claim_count": 3,
+    "supported_count": 3,
+    "unsupported_count": 0,
+    "supported_claims": [
+      "news_count 값은 0count입니다.",
+      "rss_count 값은 0count입니다.",
+      "related_keyword_count 값은 1count입니다."
+    ],
+    "unsupported_claims": [],
+    "issues": [],
+    "claim_results": [
+      {
+        "claim_id": "issue.auto_cl.001",
+        "text": "news_count 값은 0count입니다.",
+        "evidence_ids": [
+          "issue.ev.001"
+        ],
+        "supported": true,
+        "score": 0.8667,
+        "number_ratio": 1.0,
+        "token_ratio": 0.3333,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "supported"
+      },
+      {
+        "claim_id": "issue.auto_cl.003",
+        "text": "rss_count 값은 0count입니다.",
+        "evidence_ids": [
+          "issue.ev.002"
+        ],
+        "supported": true,
+        "score": 0.8667,
+        "number_ratio": 1.0,
+        "token_ratio": 0.3333,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "supported"
+      },
+      {
+        "claim_id": "issue.auto_cl.005",
+        "text": "related_keyword_count 값은 1count입니다.",
+        "evidence_ids": [
+          "issue.ev.003"
+        ],
+        "supported": true,
+        "score": 0.8667,
+        "number_ratio": 1.0,
+        "token_ratio": 0.3333,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "supported"
+      }
+    ]
+  },
+  "grounding_check": {
+    "score": 1.0,
+    "pass": true,
+    "pass_threshold": 0.75,
+    "claim_count": 3,
+    "supported_count": 3,
+    "unsupported_count": 0,
+    "supported_claims": [
+      "news_count 값은 0count입니다.",
+      "rss_count 값은 0count입니다.",
+      "related_keyword_count 값은 1count입니다."
+    ],
+    "unsupported_claims": [],
+    "issues": [],
+    "claim_results": [
+      {
+        "claim_id": "issue.auto_cl.001",
+        "text": "news_count 값은 0count입니다.",
+        "evidence_ids": [
+          "issue.ev.001"
+        ],
+        "supported": true,
+        "score": 0.8667,
+        "number_ratio": 1.0,
+        "token_ratio": 0.3333,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "supported"
+      },
+      {
+        "claim_id": "issue.auto_cl.003",
+        "text": "rss_count 값은 0count입니다.",
+        "evidence_ids": [
+          "issue.ev.002"
+        ],
+        "supported": true,
+        "score": 0.8667,
+        "number_ratio": 1.0,
+        "token_ratio": 0.3333,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "supported"
+      },
+      {
+        "claim_id": "issue.auto_cl.005",
+        "text": "related_keyword_count 값은 1count입니다.",
+        "evidence_ids": [
+          "issue.ev.003"
+        ],
+        "supported": true,
+        "score": 0.8667,
+        "number_ratio": 1.0,
+        "token_ratio": 0.3333,
+        "concept_ratio": 1.0,
+        "missing_concepts": [],
+        "concept_matches": {},
+        "reason": "supported"
+      }
+    ]
+  }
+}

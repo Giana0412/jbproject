@@ -1,0 +1,249 @@
+{
+  "pipeline": "tech_intake",
+  "status": "WARN_MISSING_REQUIRED_ARTIFACTS",
+  "created_at": "2026-05-22T21:28:55",
+  "field": "반도체",
+  "company_dir": "woldex",
+  "company": "월덱스",
+  "tech_dir": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech",
+  "source_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech\\woldex_kipris_bibliographic_normalized.csv",
+  "template_inventory_status": "OK",
+  "nepes_reference_files": [
+    "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
+    "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
+    "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech\\_nepes_reference_schema\\tech_chair_summary.md",
+    "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech\\_nepes_reference_schema\\nepes_tech_chair_summary.md"
+  ],
+  "alias_files_created": [
+    "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech\\tech_chair_summary.md"
+  ],
+  "kipris_plus_network_enabled": true,
+  "kipris_plus_network_config": {
+    "has_key": true,
+    "has_biblio_endpoint": true,
+    "has_claims_endpoint": true,
+    "has_citation_endpoint": true,
+    "has_family_endpoint": true,
+    "mode": "plus_network"
+  },
+  "max_patents": 0,
+  "kipris_plus_components_requested": [
+    "bibliographic",
+    "citation",
+    "claims",
+    "family"
+  ],
+  "steps": [
+    {
+      "step": "build_tech_excel_quantified_metrics",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:24",
+      "ended_at": "2026-05-22T21:27:40",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir woldex"
+    },
+    {
+      "step": "fetch_kipris_plus_bibliographic",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:40",
+      "ended_at": "2026-05-22T21:27:43",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_bibliographic.py --field 반도체 --company-name 월덱스 --company-slug woldex --max-patents 0 --sleep-sec 0.6 --timeout 60"
+    },
+    {
+      "step": "prepare_kipris_bibliographic_normalized",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:43",
+      "ended_at": "2026-05-22T21:27:45",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 월덱스 --company-slug woldex"
+    },
+    {
+      "step": "build_kipris_tech_ml_features",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:45",
+      "ended_at": "2026-05-22T21:27:47",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 월덱스 --company-slug woldex"
+    },
+    {
+      "step": "build_tech_ip_legal_features",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:47",
+      "ended_at": "2026-05-22T21:27:48",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 월덱스 --company-slug woldex"
+    },
+    {
+      "step": "fetch_kipris_plus_claims",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:48",
+      "ended_at": "2026-05-22T21:27:49",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 월덱스 --company-slug woldex --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
+    },
+    {
+      "step": "fetch_kipris_plus_citations",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:49",
+      "ended_at": "2026-05-22T21:27:50",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 월덱스 --company-slug woldex --max-patents 0 --sleep-sec 0.6 --timeout 60"
+    },
+    {
+      "step": "fetch_kipris_plus_family",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:50",
+      "ended_at": "2026-05-22T21:27:52",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 월덱스 --company-slug woldex --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
+    },
+    {
+      "step": "build_tech_ip_fallback_features",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:52",
+      "ended_at": "2026-05-22T21:27:52",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 월덱스 --company-slug woldex"
+    },
+    {
+      "step": "build_tech_ip_evidence_composite",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:52",
+      "ended_at": "2026-05-22T21:27:52",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 월덱스 --company-slug woldex"
+    },
+    {
+      "step": "build_patent_semantic_fallback",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:52",
+      "ended_at": "2026-05-22T21:27:57",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir woldex --company 월덱스"
+    },
+    {
+      "step": "run_tech_ip_ml",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:27:57",
+      "ended_at": "2026-05-22T21:28:07",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir woldex"
+    },
+    {
+      "step": "run_tech_ml_signal",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:28:07",
+      "ended_at": "2026-05-22T21:28:25",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir woldex --company 월덱스"
+    },
+    {
+      "step": "check_ip_evidence_bridge_one",
+      "status": "FAILED",
+      "returncode": 1,
+      "started_at": "2026-05-22T21:28:25",
+      "ended_at": "2026-05-22T21:28:26",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\월덱스\\tech --slug woldex --company-name 월덱스"
+    },
+    {
+      "step": "main_py_tech_agent",
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-22T21:28:26",
+      "ended_at": "2026-05-22T21:28:55",
+      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir woldex --company 월덱스"
+    }
+  ],
+  "artifacts": {
+    "file_count": 65,
+    "required_missing": [
+      "tech_ip_evidence_composite.json",
+      "tech_to_value_bridge_ip_evidence_adjusted.json"
+    ],
+    "optional_exists": {
+      "source_csv": true,
+      "template_inventory": true,
+      "kipris_tech_ml": false,
+      "legal": false,
+      "claim": true,
+      "citation": true,
+      "family": true,
+      "composite": false,
+      "semantic": true,
+      "chair_summary_json": true,
+      "chair_summary_md": true
+    },
+    "files_sample": [
+      "quantified_metrics.csv",
+      "tech.json",
+      "tech_certification_features.json",
+      "tech_certification_features.md",
+      "tech_chair_summary.json",
+      "tech_chair_summary.md",
+      "tech_excel_quantified_metrics.csv",
+      "tech_excel_quantified_metrics.json",
+      "tech_extra_intake_packet.json",
+      "tech_history_features_2025-01-31.csv",
+      "tech_history_features_2025-01-31.json",
+      "tech_intake_value_evidence.json",
+      "tech_intake_value_evidence.md",
+      "tech_investor_scorecard.json",
+      "tech_ip_citation_features.json",
+      "tech_ip_claim_features.json",
+      "tech_ip_family_features.json",
+      "tech_ip_ml.json",
+      "tech_lifecycle_annual_trends.csv",
+      "tech_lifecycle_features.json",
+      "tech_lifecycle_features.md",
+      "tech_lifecycle_keyword_trends.csv",
+      "tech_ml_signal.json",
+      "tech_patent_semantic_features.json",
+      "tech_patent_semantic_features.md",
+      "tech_patent_similarity_top_pairs.csv",
+      "tech_template_inventory.json",
+      "tech_template_inventory.md",
+      "woldex_kipris_bibliographic_normalized.csv",
+      "woldex_kipris_bibliographic_normalized_summary.json",
+      "woldex_kipris_bibliographic_normalized_summary.md",
+      "woldex_kipris_patents_normalized.csv",
+      "woldex_kipris_plus_bibliographic_request_log.json",
+      "woldex_kipris_plus_bibliographic_summary.json",
+      "woldex_kipris_plus_bibliographic_summary.md",
+      "woldex_kipris_plus_request_targets.csv",
+      "woldex_tech.json",
+      "woldex_tech_agent_packet.json",
+      "woldex_tech_chair_summary.json",
+      "woldex_tech_chair_summary.md",
+      "woldex_tech_deep_dive.md",
+      "woldex_tech_evidence_harvest.json",
+      "woldex_tech_evidence_harvest.md",
+      "woldex_tech_excel_quantified_metrics.md",
+      "woldex_tech_formula_rules.json",
+      "woldex_tech_formula_rules.md",
+      "woldex_tech_high_quality_report.md",
+      "woldex_tech_intake_value_evidence.json",
+      "woldex_tech_intake_value_evidence.md",
+      "woldex_tech_investor_scorecard.md",
+      "woldex_tech_ip_citation_features.json",
+      "woldex_tech_ip_citation_features.md",
+      "woldex_tech_ip_claim_features.json",
+      "woldex_tech_ip_claim_features.md",
+      "woldex_tech_ip_family_features.json",
+      "woldex_tech_ip_family_features.md",
+      "woldex_tech_ip_ml.json",
+      "woldex_tech_ml_signal.json",
+      "woldex_tech_ml_signal.md",
+      "woldex_tech_patent_evidence.json",
+      "woldex_tech_patent_evidence.md",
+      "woldex_tech_patent_normalized.csv",
+      "woldex_tech_patent_semantic_features.json",
+      "woldex_tech_patent_semantic_features.md",
+      "woldex_tech_to_value_inputs.json"
+    ]
+  },
+  "reference_design": {
+    "korean_patent_mcp": "Search/detail/citing functions are mirrored through local KIPRIS Plus scripts when API credentials are available.",
+    "patent_sberta": "Offline TF-IDF cosine fallback is generated now; sentence-transformer PatentSBERTa can be added later without breaking intake."
+  }
+}
