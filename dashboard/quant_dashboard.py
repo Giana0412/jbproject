@@ -16,7 +16,7 @@ import plotly.graph_objects as go
 from dashboard.peer_comparison import render_peer_comparison
 from dashboard.state import get_chair_report_dir
 from dashboard.risk_tab import render_risk_tab
-
+from dashboard.valuation_tab import render_valuation_tab
 # ──────────────────────────────────────────────
 # 데이터 로딩
 # ──────────────────────────────────────────────
@@ -153,15 +153,11 @@ def render_quant_dashboard() -> None:
         st.warning("대시보드 데이터 파일(payload JSON)을 찾을 수 없습니다.")
         return
 
-    tabs = st.tabs(["요약", "시장성", "재무", "밸류에이션", "동종기업 비교", "리스크", "민감도"])
-    tab_summary, tab_market, tab_finance, tab_valuation, tab_peer, tab_risk, tab_sensitivity = tabs
+    tabs = st.tabs(["요약", "밸류에이션", "동종기업 비교", "리스크", "민감도"])
+    tab_summary, tab_valuation, tab_peer, tab_risk, tab_sensitivity = tabs
 
     with tab_summary:
         render_summary_tab(payload)
-    with tab_market:
-        render_market_tab(payload)
-    with tab_finance:
-        render_finance_tab(payload)
     with tab_valuation:
         render_valuation_tab(payload)
     with tab_peer:
@@ -511,194 +507,6 @@ def render_finance_tab(p: dict) -> None:
         st.metric("자산 성장률 (YoY)", _pct(lf.get("asset_growth")))
 
 
-# ──────────────────────────────────────────────
-# 탭 4: 밸류에이션
-# ──────────────────────────────────────────────
-
-def render_valuation_tab(p: dict) -> None:
-    sc = p.get("summary_cards", {})
-    dcf = p.get("dcf", {})
-    av = p.get("advanced_valuation", {})
-    oe = av.get("owner_earnings", {})
-    rdcf = av.get("reverse_dcf", {})
-    wacc_d = p.get("wacc", {})
-    vsc = p.get("valuation_scorecard", {})
-    ff = av.get("football_field", {})
-
-    # WACC
-    st.markdown("### 🔧 WACC 구성")
-    col1, col2, col3, col4, col5 = st.columns(5)
-    with col1:
-        st.metric("WACC", _pct(wacc_d.get("wacc")))
-    with col2:
-        st.metric("자기자본비용", _pct(wacc_d.get("cost_of_equity")))
-    with col3:
-        st.metric("타인자본비용(세후)", _pct(wacc_d.get("after_tax_cost_of_debt")))
-    with col4:
-        st.metric("베타", f"{wacc_d.get('beta', 0):.1f}")
-    with col5:
-        st.metric("무위험수익률", _pct(wacc_d.get("risk_free_rate")))
-
-    st.markdown("---")
-
-    # DCF 핵심 결과
-    st.markdown("### 📊 DCF 가치평가")
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.metric("현재가", f"{int(dcf.get('latest_close', 0)):,}원")
-    with col2:
-        st.metric("DCF 내재주가", f"{int(dcf.get('implied_price', 0)):,}원")
-    with col3:
-        upside = dcf.get("upside_downside_pct", 0)
-        color_str = "normal" if upside >= 0 else "inverse"
-        st.metric("현재가 대비 괴리율", f"{upside*100:.1f}%")
-    with col4:
-        st.metric("영구성장률 가정", _pct(dcf.get("terminal_growth_rate")))
-
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.metric("DCF 기업가치", _krw_억(dcf.get("enterprise_value")))
-    with col2:
-        st.metric("PV(FCF 5년)", _krw_억(dcf.get("pv_fcf")))
-    with col3:
-        st.metric("PV(Terminal Value)", _krw_억(dcf.get("pv_terminal_value")))
-    with col4:
-        st.metric("DCF 지분가치", _krw_억(dcf.get("equity_value")))
-
-    # DCF 가정
-    st.markdown("**DCF 주요 가정**")
-    dcf_col1, dcf_col2, dcf_col3 = st.columns(3)
-    with dcf_col1:
-        st.metric("매출 성장률 가정", _pct(dcf.get("assumed_revenue_growth")))
-    with dcf_col2:
-        st.metric("영업이익률 가정", _pct(dcf.get("assumed_op_margin")))
-    with dcf_col3:
-        st.metric("FCF Margin 가정", _pct(dcf.get("assumed_fcf_margin")))
-
-    # FCF 추정 테이블
-    fcf_proj = p.get("chart_series", {}).get("fcf_projection", [])
-    if fcf_proj:
-        st.markdown("**FCF 추정 (5개년)**")
-        df_fcf = pd.DataFrame(fcf_proj)
-        df_fcf_disp = df_fcf.copy()
-        for col in ["revenue", "fcf", "pv_fcf"]:
-            if col in df_fcf_disp.columns:
-                df_fcf_disp[col] = df_fcf_disp[col].apply(lambda x: f"{round(x/1e8):,}억원")
-        df_fcf_disp.columns = ["연도", "추정 매출액", "추정 FCF", "FCF 현재가치"]
-        st.dataframe(df_fcf_disp, use_container_width=True, hide_index=True)
-
-    st.markdown("---")
-
-    # 7가지 밸류에이션 방법 비교
-    methods = av.get("valuation_methods", [])
-    if methods:
-        st.markdown("### 📐 가치범위표 – 7가지 방법 비교")
-        rows = []
-        for m in methods:
-            rows.append({
-                "방법": m.get("method_kr", ""),
-                "하단 주가": f"{int(m.get('low_implied_price', 0)):,}원",
-                "중간 주가": f"{int(m.get('base_implied_price', 0)):,}원",
-                "상단 주가": f"{int(m.get('high_implied_price', 0)):,}원",
-            })
-        df_methods = pd.DataFrame(rows)
-        st.dataframe(df_methods, use_container_width=True, hide_index=True)
-
-        # 현재가 vs 가치범위 요약
-        curr = ff.get("current_price", 0)
-        low = ff.get("low_price", 0)
-        high = ff.get("high_price", 0)
-        base = ff.get("base_price", 0)
-        mos = ff.get("margin_of_safety_pct", 0)
-        mos_color = "#27ae60" if mos > 0 else "#e74c3c"
-        st.markdown(
-            f"""
-            <div style="margin-top:12px;padding:14px;border-radius:10px;background:#f8faff;border:1px solid #e2e8f0;">
-                현재가 <b>{int(curr):,}원</b> | 범위 하단 <b>{int(low):,}원</b> ~ 중앙 <b>{int(base):,}원</b> ~ 상단 <b>{int(high):,}원</b>
-                &nbsp;|&nbsp; 안전마진 <b style="color:{mos_color};">{mos*100:.1f}%</b>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("---")
-
-    # 역산 DCF
-    st.markdown("### 🔄 역산 DCF")
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        st.metric("현재가 요구 FCF 수익률", _pct(rdcf.get("required_fcf_yield_on_ev")))
-    with col2:
-        st.metric("역산 영구성장률", _pct(rdcf.get("implied_terminal_growth_rate")))
-    with col3:
-        gap = rdcf.get("market_vs_model_ev_gap_pct", 0)
-        st.metric("시장EV vs 모델EV 괴리", f"{gap*100:.1f}%")
-
-    interp = rdcf.get("interpretation_kr", "")
-    if interp:
-        st.caption(interp)
-
-    st.markdown("---")
-
-    # 오너 이익 / EPV / Graham
-    st.markdown("### 💡 오너 이익 · EPV · Graham Number")
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.metric("오너이익 주당가치", f"{int(oe.get('owner_earnings_value_per_share', 0)):,}원")
-    with col2:
-        st.metric("EPV 주당가치", f"{int(oe.get('epv_price', 0)):,}원")
-    with col3:
-        st.metric("Graham Number", f"{int(oe.get('graham_number', 0)):,}원")
-    with col4:
-        st.metric("EPS", f"{int(oe.get('eps', 0)):,}원")
-
-    note = oe.get("method_note_kr", "")
-    if note:
-        st.caption(note)
-
-    st.markdown("---")
-
-    # 종합 점수
-    st.markdown("### 🎯 종합 가치평가 점수")
-    adv_score = av.get("advanced_valuation_score", 0)
-    scorecard_score = vsc.get("score", 0)
-    ml_score = p.get("ml_overlay", {}).get("composite_score", 0)
-
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        color = _score_color(adv_score)
-        st.markdown(
-            f"""<div class="metric-card" style="text-align:center;">
-                <div class="metric-label">종합 가치평가 점수</div>
-                <div class="metric-value" style="color:{color};font-size:28px;">{adv_score:.1f}점</div>
-                <div class="metric-sub">{av.get("confidence_grade_kr","")}</div>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-    with col2:
-        color2 = _score_color(scorecard_score)
-        st.markdown(
-            f"""<div class="metric-card" style="text-align:center;">
-                <div class="metric-label">보조 가치평가 점수</div>
-                <div class="metric-value" style="color:{color2};font-size:28px;">{scorecard_score:.1f}점</div>
-                <div class="metric-sub">{vsc.get("label_kr","")}</div>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-    with col3:
-        color3 = _score_color(ml_score)
-        st.markdown(
-            f"""<div class="metric-card" style="text-align:center;">
-                <div class="metric-label">ML 보조 품질점수</div>
-                <div class="metric-value" style="color:{color3};font-size:28px;">{ml_score:.1f}점</div>
-                <div class="metric-sub">{p.get("ml_overlay", {}).get("label_kr","")}</div>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-
-    method_note = vsc.get("method_kr", "")
-    if method_note:
-        st.caption(f"산출 방식: {method_note}")
 
 
 # ──────────────────────────────────────────────
@@ -827,7 +635,7 @@ def render_peer_tab(p: dict) -> None:
 
 
 # ──────────────────────────────────────────────
-# 탭 6: 리스크
+# 탭 7: 민감도
 # ──────────────────────────────────────────────
 
 def render_sensitivity_tab(p: dict, vdir: Path) -> None:
