@@ -435,6 +435,59 @@ def _score_advanced(methods: list[dict[str, Any]], reverse_dcf: dict[str, Any], 
     return round(max(0.0, min(100.0, score)), 2)
 
 
+def _build_market_share_sensitivity(
+    base_revenue: float | None,
+    dcf: dict[str, Any],
+) -> dict[str, Any]:
+    """매출액 1% 변화가 적정가에 미치는 영향을 계산합니다.
+
+    시장 점유율 데이터 없이 base_revenue × 1% 를 매출 충격으로 근사합니다.
+    FCF margin, WACC, terminal growth, 발행주식 수는 DCF 기준값을 그대로 사용합니다.
+    """
+    if base_revenue is None:
+        return {"status": "NO_REVENUE", "price_impact_per_share": None, "note_kr": "매출액 데이터 없음"}
+
+    wacc_val = to_float(dcf.get("wacc")) or 0.095
+    tgr = to_float(dcf.get("terminal_growth_rate")) or 0.015
+    fcf_margin = to_float(dcf.get("assumed_fcf_margin")) or 0.10
+    shares = to_float(dcf.get("shares_outstanding"))
+    cash = to_float(dcf.get("cash")) or 0.0
+    liabilities = to_float(dcf.get("debt_proxy_liabilities")) or 0.0
+    projection_years = int(to_float(dcf.get("projection_years")) or 5)
+
+    if wacc_val <= tgr or shares in (None, 0):
+        return {"status": "INVALID_PARAMS", "price_impact_per_share": None, "note_kr": "WACC/TGR/발행주식 수 확인 필요"}
+
+    # 매출 1% 충격 → FCF 변화 → EV 변화 → 주당가치 변화
+    revenue_shock = base_revenue * 0.01
+    annual_fcf_delta = revenue_shock * fcf_margin
+
+    # 잔여가치 기준: 영구연금 근사 (projection 기간 중 평균 할인 + terminal)
+    # 간단하게 terminal value 방식으로 계산
+    # terminal: delta_fcf / (wacc - g), 현재가치로 할인
+    pv_terminal_delta = (annual_fcf_delta / (wacc_val - tgr)) / ((1 + wacc_val) ** projection_years)
+
+    # projection 기간 FCF 현재가치 합
+    pv_projection_delta = sum(
+        annual_fcf_delta / ((1 + wacc_val) ** t)
+        for t in range(1, projection_years + 1)
+    )
+
+    ev_delta = pv_projection_delta + pv_terminal_delta
+    price_impact = ev_delta / shares  # 주당 영향
+
+    return {
+        "status": "OK",
+        "revenue_shock_1pct": revenue_shock,
+        "annual_fcf_delta": annual_fcf_delta,
+        "ev_delta": ev_delta,
+        "price_impact_per_share": price_impact,
+        "price_impact_display": f"±{abs(price_impact):,.0f}원",
+        "basis_kr": "base_revenue × 1% 매출 변화 기준 (시장 점유율 1%p 근사)",
+        "note_kr": "assumptions.json에 addressable_market_size를 입력하면 실제 점유율 기준으로 개선됩니다.",
+    }
+
+
 def build_advanced_valuation(
     *,
     normalized: list[dict[str, Any]],
@@ -460,6 +513,8 @@ def build_advanced_valuation(
     source_plan = _build_source_completion_plan(latest, price_summary, peer, reference_summary or {}, market_snapshot)
     score = _score_advanced(methods, reverse_dcf, owner, price_summary, quality)
     confidence_grade = "높음" if score >= 70 and (price_summary.get("price_rows") or 0) >= 700 else ("보통" if score >= 45 else "낮음")
+    base_revenue = to_float(latest.get("revenue"))
+    sensitivity_breakeven = _build_market_share_sensitivity(base_revenue, dcf)
     return {
         "method_kr": "DCF + 피어 멀티플 가치범위표 + 역산 DCF + 오너 이익/EPV + 시장내재 배수 + 데이터 커버리지",
         "advanced_valuation_score": score,
@@ -480,5 +535,6 @@ def build_advanced_valuation(
         "valuation_quality_diagnostics": quality,
         "source_completion_plan": source_plan,
         "market_snapshot": market_snapshot or {},
+        "sensitivity_breakeven": sensitivity_breakeven,
         "dashboard_note_kr": "투자은행식 valuation pack에서 자주 쓰는 DCF·Comps·역산 DCF·오너 이익·시장내재배수 교차검증을 제공합니다.",
     }

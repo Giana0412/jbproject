@@ -765,7 +765,7 @@ def render_sensitivity_tab(p: dict, vdir: Path) -> None:
 
     with col_mon:
         st.markdown("**모니터링 포인트**")
-        _render_monitoring()
+        _render_monitoring(p.get("monitoring_points") or _calc_monitoring_points(p))
 
 
 # ──────────────────────────────────────────────
@@ -1069,28 +1069,165 @@ def _render_breakeven(
             """,
             unsafe_allow_html=True,
         )
-def _render_monitoring():
-    BADGE = {"확인": "#22c55e", "중요": "#f97316", "관찰": "#94a3b8"}
+def _to_float_mon(value) -> float | None:
+    if value is None:
+        return None
+    try:
+        import math
+        v = float(str(value).replace(",", ""))
+        return None if math.isnan(v) or math.isinf(v) else v
+    except Exception:
+        return None
 
-    items = [
-        ("📊", "분기 영업이익률 추이", "확인"),
-        ("🏗️", "고객사 CAPEX 집행 계획", "중요"),
-        ("💹", "금리 방향", "중요"),
-        ("💱", "환율 USD/KRW", "관찰"),
-        ("📦", "ASP 추이", "확인"),
-        ("👥", "신규 고객 점유율 변화", "관찰"),
-    ]
 
-    for icon, label, status in items:
-        color = BADGE[status]
+def _calc_monitoring_points(p: dict) -> list[dict]:
+    """payload에 monitoring_points 키가 없을 때 기존 데이터로 실시간 계산."""
+    latest       = p.get("latest_financials") or {}
+    dcf          = p.get("dcf") or {}
+    price_summary = p.get("price_summary") or {}
+    peer_comps   = p.get("peer_comps") or {}
+    advanced     = p.get("advanced_valuation") or {}
+    wacc         = p.get("wacc") or {}
+
+    op_margin    = _to_float_mon(latest.get("op_margin"))
+    fcf_margin   = _to_float_mon(latest.get("fcf_margin"))
+    rev_growth   = _to_float_mon(latest.get("revenue_growth"))
+    volatility   = _to_float_mon(price_summary.get("volatility_annualized"))
+    mdd          = _to_float_mon(price_summary.get("mdd"))
+    wacc_val     = _to_float_mon(wacc.get("wacc"))
+    upside       = _to_float_mon(dcf.get("upside_downside_pct"))
+    psr_gap      = _to_float_mon(peer_comps.get("psr_vs_peer_median_pct"))
+    ff           = advanced.get("football_field") or {}
+    mos          = _to_float_mon(ff.get("margin_of_safety_pct"))
+
+    points: list[dict] = []
+
+    # 1. 영업이익률
+    if op_margin is None:
+        badge, reason = "관찰", "데이터 없음"
+    elif op_margin >= 0.15:
+        badge, reason = "확인", f"{op_margin*100:.1f}% — 높은 수익성 유지 중"
+    elif op_margin >= 0.05:
+        badge, reason = "관찰", f"{op_margin*100:.1f}% — 수익성 모니터링 필요"
+    else:
+        badge, reason = "중요", f"{op_margin*100:.1f}% — 수익성 저하, 추이 확인 필요"
+    points.append({"icon": "📊", "label": "분기 영업이익률 추이", "badge": badge, "reason": reason})
+
+    # 2. 고객사 CAPEX (매출 성장률 간접 지표)
+    if rev_growth is None:
+        badge, reason = "관찰", "데이터 없음"
+    elif rev_growth >= 0.05:
+        badge, reason = "확인", f"전년 대비 +{rev_growth*100:.1f}% — 수요 회복 신호"
+    elif rev_growth >= 0:
+        badge, reason = "관찰", f"전년 대비 +{rev_growth*100:.1f}% — 성장 정체 구간"
+    else:
+        badge, reason = "중요", f"전년 대비 {rev_growth*100:.1f}% — 매출 감소, CAPEX 집행 확인 필요"
+    points.append({"icon": "🏗️", "label": "고객사 CAPEX 집행 계획", "badge": badge, "reason": reason})
+
+    # 3. 금리 방향 (WACC 기준)
+    if wacc_val is None:
+        badge, reason = "관찰", "데이터 없음"
+    elif wacc_val >= 0.13:
+        badge, reason = "중요", f"WACC {wacc_val*100:.1f}% — 고금리 구간, 할인율 부담"
+    elif wacc_val >= 0.10:
+        badge, reason = "관찰", f"WACC {wacc_val*100:.1f}% — 금리 방향 지속 모니터링"
+    else:
+        badge, reason = "확인", f"WACC {wacc_val*100:.1f}% — 할인율 안정 구간"
+    points.append({"icon": "💹", "label": "금리 방향", "badge": badge, "reason": reason})
+
+    # 4. 환율 (변동성 기준)
+    if volatility is None:
+        badge, reason = "관찰", "데이터 없음"
+    elif volatility >= 0.45:
+        badge, reason = "중요", f"연환산 변동성 {volatility*100:.1f}% — 고변동, 환리스크 확인 필요"
+    elif volatility >= 0.30:
+        badge, reason = "관찰", f"연환산 변동성 {volatility*100:.1f}% — 변동성 주시"
+    else:
+        badge, reason = "확인", f"연환산 변동성 {volatility*100:.1f}% — 안정적"
+    points.append({"icon": "💱", "label": "환율 USD/KRW", "badge": badge, "reason": reason})
+
+    # 5. ASP 추이 (FCF margin 기준)
+    if fcf_margin is None:
+        badge, reason = "관찰", "데이터 없음"
+    elif fcf_margin >= 0.10:
+        badge, reason = "확인", f"FCF margin {fcf_margin*100:.1f}% — 현금창출 양호"
+    elif fcf_margin >= 0:
+        badge, reason = "관찰", f"FCF margin {fcf_margin*100:.1f}% — ASP 유지 여부 확인"
+    else:
+        badge, reason = "중요", f"FCF margin {fcf_margin*100:.1f}% — ASP 하락 압력 가능성"
+    points.append({"icon": "📦", "label": "ASP 추이", "badge": badge, "reason": reason})
+
+    # 6. 신규 고객 점유율 (MDD 기준)
+    if mdd is None:
+        badge, reason = "관찰", "데이터 없음"
+    elif mdd >= -0.30:
+        badge, reason = "확인", f"MDD {mdd*100:.1f}% — 낙폭 제한적"
+    elif mdd >= -0.50:
+        badge, reason = "관찰", f"MDD {mdd*100:.1f}% — 고객 집중 리스크 모니터링"
+    else:
+        badge, reason = "중요", f"MDD {mdd*100:.1f}% — 대폭 낙폭, 고객 다변화 확인 필요"
+    points.append({"icon": "👥", "label": "신규 고객 점유율 변화", "badge": badge, "reason": reason})
+
+    # 7. DCF 괴리율
+    if upside is None:
+        badge, reason = "관찰", "계산 제한"
+    elif upside >= 0.20:
+        badge, reason = "확인", f"내재가치 대비 +{upside*100:.1f}% — 저평가 구간"
+    elif upside >= -0.10:
+        badge, reason = "관찰", f"내재가치 대비 {upside*100:+.1f}% — 적정 범위"
+    else:
+        badge, reason = "중요", f"내재가치 대비 {upside*100:+.1f}% — 고평가 가능성"
+    points.append({"icon": "🎯", "label": "DCF 괴리율", "badge": badge, "reason": reason})
+
+    # 8. 가치범위 대비 현재가
+    if mos is None:
+        badge, reason = "관찰", "계산 제한"
+    elif mos >= 0.15:
+        badge, reason = "확인", f"가치범위 중앙값 대비 +{mos*100:.1f}% — 안전마진 확보"
+    elif mos >= -0.15:
+        badge, reason = "관찰", f"가치범위 중앙값 대비 {mos*100:+.1f}% — 중립 구간"
+    else:
+        badge, reason = "중요", f"가치범위 중앙값 대비 {mos*100:+.1f}% — 현재가 상단 초과"
+    points.append({"icon": "📐", "label": "가치범위 대비 현재가", "badge": badge, "reason": reason})
+
+    # 9. Peer PSR 비교
+    if psr_gap is None:
+        badge, reason = "관찰", "데이터 없음"
+    elif psr_gap <= -0.20:
+        badge, reason = "확인", f"피어 중앙값 대비 {psr_gap*100:.1f}% — 상대 저평가"
+    elif psr_gap <= 0.20:
+        badge, reason = "관찰", f"피어 중앙값 대비 {psr_gap*100:+.1f}% — 중립"
+    else:
+        badge, reason = "중요", f"피어 중앙값 대비 +{psr_gap*100:.1f}% — PSR 프리미엄 부담"
+    points.append({"icon": "🏢", "label": "Peer PSR 비교", "badge": badge, "reason": reason})
+
+    return points
+
+
+def _render_monitoring(points: list[dict]) -> None:
+    BADGE_COLOR = {
+        "확인": "#22c55e",
+        "관찰": "#94a3b8",
+        "중요": "#f97316",
+        "위험": "#ef4444",
+    }
+
+    for item in points:
+        icon   = item.get("icon", "")
+        label  = item.get("label", "")
+        badge  = item.get("badge", "관찰")
+        reason = item.get("reason", "")
+        color  = BADGE_COLOR.get(badge, "#94a3b8")
         st.markdown(
             f"""
-            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;
-                        border-bottom:1px solid #f8fafc">
-                <span>{icon}</span>
-                <span style="flex:1;font-size:13px">{label}</span>
-                <span style="background:{color};color:white;padding:2px 8px;
-                             border-radius:12px;font-size:11px;font-weight:600">{status}</span>
+            <div style="padding:8px 0;border-bottom:1px solid #f1f5f9">
+                <div style="display:flex;align-items:center;gap:10px">
+                    <span>{icon}</span>
+                    <span style="flex:1;font-size:13px;font-weight:500">{label}</span>
+                    <span style="background:{color};color:white;padding:2px 8px;
+                                 border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap">{badge}</span>
+                </div>
+                <div style="font-size:11px;color:#64748b;margin-top:3px;padding-left:28px">{reason}</div>
             </div>
             """,
             unsafe_allow_html=True,
