@@ -227,6 +227,7 @@ CHAIR_REPORT_MAX_RETRIES=1
 First Auditor는 별도 모델을 사용합니다.
 
 ```env
+AUDITOR_LLM_PROVIDER=anthropic
 AUDITOR_PROVIDER=anthropic
 
 ANTHROPIC_API_KEY=sk-ant-여기에_실제키
@@ -236,7 +237,16 @@ ANTHROPIC_MAX_TOKENS=2048
 ANTHROPIC_TEMPERATURE=0
 ```
 
-NVIDIA Auditor 백업용 설정을 남겨둘 수 있습니다.
+Gemini로 임시 전환할 때는 아래 둘 중 하나만 `gemini`로 바꿔도 됩니다. 둘 다 있으면 `AUDITOR_LLM_PROVIDER`가 우선합니다.
+
+```env
+AUDITOR_LLM_PROVIDER=gemini
+AUDITOR_PROVIDER=gemini
+AUDITOR_GEMINI_MODEL=gemini-2.5-flash-lite
+GEMINI_API_KEY=AIza-여기에_실제키
+```
+
+NVIDIA/OpenAI-compatible Auditor 백업용 설정도 남겨둘 수 있습니다.
 
 ```env
 NVIDIA_API_KEY=nvapi-여기에_실제키
@@ -932,6 +942,7 @@ CHAIR_LLM_MODEL=deepseek-ai/deepseek-v4-pro
 Auditor:
 
 ```env
+AUDITOR_LLM_PROVIDER=anthropic
 AUDITOR_PROVIDER=anthropic
 ANTHROPIC_AUDITOR_MODEL=claude-sonnet-4-6
 ```
@@ -1137,12 +1148,18 @@ CHAIR_MIN_REPORT_CHARS=2000
 CHAIR_REPORT_MAX_RETRIES=1
 
 # Auditor 전용
+AUDITOR_LLM_PROVIDER=anthropic
 AUDITOR_PROVIDER=anthropic
 ANTHROPIC_API_KEY=
 ANTHROPIC_BASE_URL=https://api.anthropic.com
 ANTHROPIC_AUDITOR_MODEL=claude-sonnet-4-6
 ANTHROPIC_MAX_TOKENS=2048
 ANTHROPIC_TEMPERATURE=0
+
+# Auditor를 Gemini로 임시 전환할 때
+# AUDITOR_LLM_PROVIDER=gemini
+# AUDITOR_PROVIDER=gemini
+# AUDITOR_GEMINI_MODEL=gemini-2.5-flash-lite
 
 AUDITOR_FAST_MODE=0
 AUDITOR_FIRST_ENABLE_LLM_JUDGE=1

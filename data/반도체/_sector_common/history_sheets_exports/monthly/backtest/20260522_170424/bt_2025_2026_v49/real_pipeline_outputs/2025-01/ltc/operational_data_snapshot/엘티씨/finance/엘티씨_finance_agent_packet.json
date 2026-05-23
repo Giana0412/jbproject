@@ -1,0 +1,293 @@
+{
+  "agent_name": "finance",
+  "company_name": "엘티씨",
+  "company_dir": "엘티씨",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
+  "finance_signal": -0.518477,
+  "finance_signal_status": "OK_FINANCE_ASOF_CUTOFF",
+  "finance_signal_components": {
+    "profitability_signal": -0.939528,
+    "growth_signal": -0.95902,
+    "cash_generation_signal": -0.836794,
+    "stability_liquidity_signal": 0.25044,
+    "price_risk_overlay": 0.406253
+  },
+  "finance_reliability": 1.0,
+  "finance_as_of_date": "2025-01-31",
+  "key_thesis": [
+    "FCF: 엘티씨 2023 기준 FCF 값은 -21,236,489,693원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 엘티씨 2025 기준 연수익률 값은 12.88%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 엘티씨 2025 기준 연간 MDD 값은 -6.44%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 엘티씨 2025 기준 거래량 값은 38801.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다."
+  ],
+  "key_risks": [],
+  "report_core_points": [
+    "FCF: 엘티씨 2023 기준 FCF 값은 -21,236,489,693원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 엘티씨 2025 기준 연수익률 값은 12.88%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 엘티씨 2025 기준 연간 MDD 값은 -6.44%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 엘티씨 2025 기준 거래량 값은 38801.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 엘티씨 2025 기준 이동평균 대비 비율 값은 1.01배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다.",
+    "변동성지수: 엘티씨 2025 기준 변동성지수 값은 1223.15이며, 시장 변동성 환경을 함께 확인하기 위한 보조 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "엘티씨_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": -21236489693.0,
+      "unit": "원",
+      "period": "2023",
+      "snippet": "엘티씨 2023 기준 FCF 값은 -21,236,489,693원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "엘티씨_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 12.88,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "엘티씨 2025 기준 연수익률 값은 12.88%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "엘티씨_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -6.44,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "엘티씨 2025 기준 연간 MDD 값은 -6.44%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "엘티씨_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 38801.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "엘티씨 2025 기준 거래량 값은 38801주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "엘티씨_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 1.0074,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "엘티씨 2025 기준 이동평균 대비 비율 값은 1.0074배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.011",
+      "source_type": "stock_csv",
+      "source": "엘티씨_주식.csv",
+      "metric": "vkospi_mean",
+      "label": "변동성지수",
+      "value": 1223.15,
+      "unit": null,
+      "period": "2025",
+      "snippet": "엘티씨 2025 기준 변동성지수 값은 1223.15입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "엘티씨_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 9730.0,
+      "unit": "원",
+      "period": "2025-01-31",
+      "snippet": "엘티씨 2025-01-31 최근 종가 값은 9,730원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "엘티씨 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "엘티씨 2023 기준 FCF 값은 -21,236,489,693원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "엘티씨 2025 기준 연수익률 값은 12.88%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "엘티씨 2025 기준 연간 MDD 값은 -6.44%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "엘티씨 2025 기준 거래량 값은 38801주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "엘티씨 2025 기준 이동평균 대비 비율 값은 1.0074배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.011",
+      "text": "엘티씨 2025 기준 변동성지수 값은 1223.15입니다.",
+      "evidence_ids": [
+        "finance.ev.011"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=엘티씨_재무.csv",
+    "stock_csv=엘티씨_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "Finance signal is calculated from as-of-date filtered finance/stock CSVs in src_eval only; no fixed Buy/Hold/Sell threshold is used.",
+    "finance_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\엘티씨\\valuation\\intake\\financials_normalized.csv",
+    "finance_stock_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\엘티씨\\valuation\\intake\\price_history.csv",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2023,
+      "sales": 113358801071.0,
+      "operating_income": -16045371389.0,
+      "net_income": -27953305947.0,
+      "total_assets": 299357556444.0,
+      "total_liabilities": 189607366268.0,
+      "total_equity": 109750190176.0,
+      "rnd": 11716909000,
+      "capex": 9224182272,
+      "ocf": -12012307421,
+      "fcf": -21236489693,
+      "interest": 17553718681.0,
+      "ROE": -25.469938505047608,
+      "영업이익률": -14.154499904202677,
+      "부채비율": 172.76267673335025,
+      "이자보상배율": -0.914072492591976
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 12.88,
+      "annual_mdd_%": -6.44
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 8620.0,
+      "close_end": 9730.0,
+      "close_high": 10400.0,
+      "close_low": 8620.0,
+      "volume_mean": 38801.0,
+      "volume_ma_ratio_mean": 1.0074,
+      "vkospi_mean": 1223.15
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-01-31",
+      "Open": 10010,
+      "High": 10070,
+      "Low": 9510,
+      "Close": 9730,
+      "Volume": 54786,
+      "Change": -0.039486673,
+      "VIX": 16.43000031,
+      "VKOSPI": 1222.59,
+      "일수익률_%": -3.948667325,
+      "누적최고가": 19440,
+      "드로다운_%": -49.94855967,
+      "거래량_20일평균": 37823.35,
+      "거래량_이동평균대비비율": 1.448470323,
+      "기간MDD_%": -58.48765432
+    },
+    "eval_finance_signal_packet": {
+      "signal": -0.518477,
+      "status": "OK_FINANCE_ASOF_CUTOFF",
+      "components": {
+        "profitability_signal": -0.939528,
+        "growth_signal": -0.95902,
+        "cash_generation_signal": -0.836794,
+        "stability_liquidity_signal": 0.25044,
+        "price_risk_overlay": 0.406253
+      },
+      "evidence": {
+        "operating_margin": -0.14154499904202678,
+        "roe": -0.25469938505047607,
+        "net_margin": -0.24659140431003684,
+        "ebitda_margin": -0.14154499904202678,
+        "revenue_growth": -0.4833879893600771,
+        "ocf_to_revenue": -0.10596713539230478,
+        "fcf_to_revenue": -0.11300970610104027,
+        "liabilities_to_assets": 0.6333809258744044,
+        "cash_to_liabilities": 0.29112411106422276
+      },
+      "finance_reliability": 1.0,
+      "source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\엘티씨\\valuation\\intake\\financials_normalized.csv",
+      "stock_source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\엘티씨\\valuation\\intake\\price_history.csv",
+      "as_of_date": "2025-01-31",
+      "cutoff_meta": {
+        "cutoff_applied": true,
+        "cutoff_mode": "annual_year_conservative_lag",
+        "year_column": "fiscal_year",
+        "max_available_year": 2023,
+        "as_of_date": "2025-01-31"
+      },
+      "probabilities": {
+        "매도": 0.7744708595991497,
+        "보유": 0.1762020490398327,
+        "매수": 0.04932709136101749
+      },
+      "recommendation": "매도",
+      "weighted_signal": -0.518477
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv_asof_cutoff"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

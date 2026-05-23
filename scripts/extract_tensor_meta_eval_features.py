@@ -11,14 +11,13 @@ from typing import Any, Dict, List, Optional
 
 AGENTS = ["finance", "valuation", "tech", "market", "issue", "macro"]
 
-DEFAULT_FIXED_WEIGHTS = {
-    "finance": 0.25,
-    "valuation": 0.20,
-    "tech": 0.20,
-    "market": 0.15,
-    "issue": 0.10,
-    "macro": 0.10,
-}
+def equal_prior_weights(agents: List[str]) -> Dict[str, float]:
+    """Objective fallback when a DMA posterior is not available."""
+    available = [a for a in agents if a]
+    if not available:
+        return {}
+    w = 1.0 / len(available)
+    return {a: w for a in available}
 
 
 def safe_float(value: Any, default: float = 0.0) -> float:
@@ -78,19 +77,43 @@ def signal_to_probabilities(signal: float, reliability: Optional[float] = None) 
     }
 
 
-def classify_by_existing_threshold(weighted_signal: float) -> str:
+def recommendation_from_probabilities(probabilities: Dict[str, Any]) -> str:
+    """Posterior decision without a fixed weighted_signal band.
+
+    Hold is used as a reject/no-trade option when Buy and Sell posterior masses
+    are exactly tied or unavailable; otherwise the larger directional posterior
+    decides.  The tiny equality tolerance is floating-point protection only.
     """
-    기존 baseline 유지:
-    weighted_signal >= +0.25 → 매수
-    weighted_signal <= -0.25 → 매도
-    나머지 → 보유
-    """
-    x = safe_float(weighted_signal)
-    if x >= 0.25:
-        return "매수"
-    if x <= -0.25:
-        return "매도"
-    return "보유"
+    if not isinstance(probabilities, dict) or not probabilities:
+        return "보유"
+    p_buy = safe_float(probabilities.get("매수", probabilities.get("buy", probabilities.get("cal_buy_prob", 0.0))))
+    p_sell = safe_float(probabilities.get("매도", probabilities.get("sell", probabilities.get("cal_sell_prob", 0.0))))
+    if abs(p_buy - p_sell) <= 1e-12:
+        return "보유"
+    return "매수" if p_buy > p_sell else "매도"
+
+
+def posterior_from_signal(signal: float, reliability: Optional[float] = None) -> Dict[str, float]:
+    probs = signal_to_probabilities(signal, reliability=reliability)
+    return {
+        "매수": probs["cal_buy_prob"],
+        "보유": probs["cal_hold_prob"],
+        "매도": probs["cal_sell_prob"],
+    }
+
+
+def extract_qd_posterior(qd: Dict[str, Any]) -> Dict[str, Any]:
+    for key in (
+        "label_posterior",
+        "current_label_posterior",
+        "posterior_probabilities",
+        "probabilities",
+        "final_probabilities",
+    ):
+        value = qd.get(key)
+        if isinstance(value, dict) and value:
+            return value
+    return {}
 
 
 def read_json(path: Path) -> Dict[str, Any]:
@@ -220,15 +243,17 @@ def extract_one_company(company_dir: Path, sector: str) -> Optional[Dict[str, An
         "fixed_weighted_signal": safe_float(qd.get("weighted_signal")),
         "fixed_base_recommendation": qd.get("base_recommendation", ""),
         "fixed_final_recommendation": qd.get("final_recommendation", ""),
-        "fixed_recommendation_recomputed": classify_by_existing_threshold(
-            safe_float(qd.get("weighted_signal"))
+        "fixed_recommendation_recomputed": recommendation_from_probabilities(
+            extract_qd_posterior(qd) or posterior_from_signal(safe_float(qd.get("weighted_signal")))
         ),
-        "thresholds_json": compact_json(qd.get("thresholds", {})),
+        "thresholds_json": compact_json({}),
         "core_pillar_summary_json": compact_json(qd.get("core_pillar_summary", {})),
     }
 
-    # 혹시 packet 안의 weighted_signal이 없으면 직접 계산하기 위한 누적값
+    # 혹시 packet 안의 weighted_signal이 없으면 직접 계산하기 위한 누적값.
+    # 가중치는 packet의 DMA posterior를 우선하고, 없을 때만 사용 가능 agent 균등 prior를 쓴다.
     recomputed_fixed_signal = 0.0
+    fallback_weights = equal_prior_weights(AGENTS)
 
     for agent in AGENTS:
         decision = agent_decisions.get(agent, {}) or {}
@@ -239,8 +264,8 @@ def extract_one_company(company_dir: Path, sector: str) -> Optional[Dict[str, An
         )
 
         fixed_weight = safe_float(
-            decision.get("weight", weights.get(agent, DEFAULT_FIXED_WEIGHTS[agent])),
-            DEFAULT_FIXED_WEIGHTS[agent],
+            decision.get("weight", weights.get(agent, fallback_weights.get(agent, 0.0))),
+            fallback_weights.get(agent, 0.0),
         )
 
         weighted_contribution = safe_float(
@@ -295,8 +320,8 @@ def extract_one_company(company_dir: Path, sector: str) -> Optional[Dict[str, An
         row[f"{agent}_cal_sell_prob"] = probs["cal_sell_prob"]
 
     row["fixed_weighted_signal_recomputed"] = recomputed_fixed_signal
-    row["fixed_recommendation_from_recomputed"] = classify_by_existing_threshold(
-        recomputed_fixed_signal
+    row["fixed_recommendation_from_recomputed"] = recommendation_from_probabilities(
+        posterior_from_signal(recomputed_fixed_signal)
     )
 
     # 향후 수익률 라벨을 붙일 자리
@@ -532,12 +557,12 @@ def main() -> int:
             "missing_auditor_packets_csv": str(missing_csv).replace("\\", "/"),
             "extract_summary_json": str(summary_json).replace("\\", "/"),
         },
-        "baseline_threshold": {
-            "buy": "weighted_signal >= +0.25",
-            "sell": "weighted_signal <= -0.25",
-            "hold": "otherwise",
+        "decision_policy": {
+            "name": "dma_posterior_reject_option_v49",
+            "buy_sell_rule": "larger Buy-vs-Sell posterior mass; no fixed weighted_signal band",
+            "hold_rule": "reject/no-trade only when posterior direction is tied or unavailable",
         },
-        "fixed_weights": DEFAULT_FIXED_WEIGHTS,
+        "fallback_weight_policy": "equal prior over available agents only when packet DMA posterior is absent",
         "agents": AGENTS,
     }
 

@@ -1,0 +1,266 @@
+{
+  "agent_name": "finance",
+  "company_name": "테스",
+  "company_dir": "테스",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
+  "finance_signal": 0.186539,
+  "finance_signal_status": "OK_FINANCE_ASOF_CUTOFF",
+  "finance_signal_components": {
+    "profitability_signal": -0.138416,
+    "growth_signal": -0.982264,
+    "cash_generation_signal": 0.972435,
+    "stability_liquidity_signal": 0.894402
+  },
+  "finance_reliability": 1.0,
+  "finance_as_of_date": "2025-01-31",
+  "key_thesis": [
+    "FCF: 테스 2023 기준 FCF 값은 11,168,124,472원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 테스 2025 기준 연수익률 값은 16.54%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 테스 2025 기준 연간 MDD 값은 -6.77%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 테스 2025 기준 거래량 값은 144915.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다."
+  ],
+  "key_risks": [],
+  "report_core_points": [
+    "FCF: 테스 2023 기준 FCF 값은 11,168,124,472원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 테스 2025 기준 연수익률 값은 16.54%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 테스 2025 기준 연간 MDD 값은 -6.77%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 테스 2025 기준 거래량 값은 144915.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 테스 2025 기준 이동평균 대비 비율 값은 1.39배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율",
+    "변동성지수"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "테스_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": 11168124472.0,
+      "unit": "원",
+      "period": "2023",
+      "snippet": "테스 2023 기준 FCF 값은 11,168,124,472원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "테스_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 16.54,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "테스 2025 기준 연수익률 값은 16.54%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "테스_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -6.77,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "테스 2025 기준 연간 MDD 값은 -6.77%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "테스_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 144915.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "테스 2025 기준 거래량 값은 144915주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "테스_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 1.3899,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "테스 2025 기준 이동평균 대비 비율 값은 1.3899배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "테스_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 17555.76953125,
+      "unit": "원",
+      "period": "2025-01-31",
+      "snippet": "테스 2025-01-31 최근 종가 값은 17,556원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "테스 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "테스 2023 기준 FCF 값은 11,168,124,472원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "테스 2025 기준 연수익률 값은 16.54%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "테스 2025 기준 연간 MDD 값은 -6.77%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "테스 2025 기준 거래량 값은 144915주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "테스 2025 기준 이동평균 대비 비율 값은 1.3899배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=테스_재무.csv",
+    "stock_csv=테스_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "Finance signal is calculated from as-of-date filtered finance/stock CSVs in src_eval only; no fixed Buy/Hold/Sell threshold is used.",
+    "finance_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\테스\\valuation\\intake\\financials_normalized.csv",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2023,
+      "sales": 146938072263.0,
+      "operating_income": -5861866998.0,
+      "net_income": 1565979353.0,
+      "total_assets": 321829824257.0,
+      "total_liabilities": 22931149578.0,
+      "total_equity": 298898674679.0,
+      "capex": 17455343697,
+      "ocf": 28623468169,
+      "fcf": 11168124472,
+      "interest": 2650765945.0,
+      "ROE": 0.5239164592087173,
+      "영업이익률": -3.9893452443748014,
+      "부채비율": 7.671880647388864,
+      "이자보상배율": -2.211386112401561
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 16.54,
+      "annual_mdd_%": -6.77
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 15064.62,
+      "close_end": 17555.77,
+      "close_high": 18830.77,
+      "close_low": 15064.62,
+      "volume_mean": 144915.0,
+      "volume_ma_ratio_mean": 1.3899
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-01-31",
+      "Open": 17948.077230272345,
+      "High": 18144.23107978352,
+      "Low": 17506.731068872206,
+      "Close": 17555.76953125,
+      "Volume": 99690,
+      "Change": -0.0588853525392091,
+      "VKOSPI": NaN,
+      "일수익률_%": -5.88853525392091,
+      "누적최고가": 28083.712890625,
+      "드로다운_%": -37.48771895075694,
+      "거래량_20일평균": 135647.55,
+      "거래량_이동평균대비비율": 0.73491928162359
+    },
+    "eval_finance_signal_packet": {
+      "signal": 0.186539,
+      "status": "OK_FINANCE_ASOF_CUTOFF",
+      "components": {
+        "profitability_signal": -0.138416,
+        "growth_signal": -0.982264,
+        "cash_generation_signal": 0.972435,
+        "stability_liquidity_signal": 0.894402
+      },
+      "evidence": {
+        "operating_margin": -0.03989345244374801,
+        "roe": 0.005239164592087174,
+        "net_margin": 0.010657410491932282,
+        "ebitda_margin": -0.03989345244374801,
+        "revenue_growth": -0.5895489213411067,
+        "ocf_to_revenue": 0.19479953512502685,
+        "fcf_to_revenue": 0.194630235367538,
+        "liabilities_to_assets": 0.0712524068611122,
+        "cash_to_liabilities": 0.9116004489829507
+      },
+      "finance_reliability": 1.0,
+      "source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260522_170424\\bt_2025_2026_v49\\_runtime_project\\2025-01\\data\\반도체\\테스\\valuation\\intake\\financials_normalized.csv",
+      "stock_source": "",
+      "as_of_date": "2025-01-31",
+      "cutoff_meta": {
+        "cutoff_applied": true,
+        "cutoff_mode": "annual_year_conservative_lag",
+        "year_column": "fiscal_year",
+        "max_available_year": 2023,
+        "as_of_date": "2025-01-31"
+      },
+      "probabilities": {
+        "매도": 0.18960152886092016,
+        "보유": 0.29976076374415184,
+        "매수": 0.510637707394928
+      },
+      "recommendation": "매수",
+      "weighted_signal": 0.186539
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv_asof_cutoff"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

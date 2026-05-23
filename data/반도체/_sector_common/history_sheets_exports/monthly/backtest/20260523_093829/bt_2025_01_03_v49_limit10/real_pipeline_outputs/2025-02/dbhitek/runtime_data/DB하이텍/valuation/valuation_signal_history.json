@@ -1,0 +1,116 @@
+{
+  "company": "DB하이텍",
+  "ticker": "000990.KS",
+  "as_of_date": "2025-02-28",
+  "valuation_signal": -0.053041666369527576,
+  "valuation_label": "DILUTION_RISK",
+  "current_price": 43200.0,
+  "method": "src_eval_v35_dcf_relative_dilution_quality_signal",
+  "status": "OK",
+  "sources": {
+    "financials": "C:\\Agent_6.8\\data\\반도체\\DB하이텍\\valuation\\intake\\valuation_normalized_financials.csv",
+    "prices": "C:\\Agent_6.8\\data\\반도체\\DB하이텍\\valuation\\intake\\valuation_price_history.csv",
+    "shares": "C:\\Agent_6.8\\data\\반도체\\DB하이텍\\valuation\\intake\\valuation_share_count.csv",
+    "dilution": "",
+    "peers": "C:\\Agent_6.8\\data\\반도체\\DB하이텍\\valuation\\intake\\valuation_peer_input.csv",
+    "assumptions": ""
+  },
+  "component_weights": {
+    "intrinsic_value_signal": 0.35,
+    "relative_value_signal": 0.25,
+    "financial_quality_signal": 0.15,
+    "price_position_signal": 0.1,
+    "cross_agent_assumption_signal": 0.1,
+    "dilution_penalty": -0.15,
+    "discount_rate_pressure": -0.1
+  },
+  "intrinsic_value_signal": 0.0,
+  "relative_value_signal": 0.0,
+  "financial_quality_signal": 0.707921483164492,
+  "price_position_signal": -0.09229888844201378,
+  "cross_agent_assumption_signal": 0.0,
+  "dilution_penalty": 1.0,
+  "discount_rate_pressure": 0.0,
+  "fair_price_base": null,
+  "fair_price_diluted": null,
+  "valuation_gap": null,
+  "dilution_adjusted_gap": null,
+  "component_details": {
+    "profile": {
+      "slug": "dbhitek",
+      "company_dir": "dbhitek",
+      "corp_name": "DB하이텍",
+      "display_name": "DB하이텍",
+      "output_name": "DB하이텍",
+      "field": "반도체",
+      "industry_field": "반도체",
+      "sector": "반도체",
+      "peer_group": "파운드리/제조",
+      "stock_code": "000990",
+      "ticker": "000990.KS",
+      "market": "KOSPI",
+      "include_in_evaluation": "true",
+      "universe_name": "universe_30_semiconductor_20260514",
+      "locked_as_of": "2026-05-14",
+      "finance_file": "DB하이텍_재무.csv",
+      "stock_file": "DB하이텍_주식.csv",
+      "aliases": "",
+      "company_name": "DB하이텍",
+      "currency": "KRW"
+    },
+    "intrinsic": {
+      "signal": 0.0,
+      "valuation_gap": null,
+      "dilution_adjusted_gap": null,
+      "fair_price_base": null,
+      "fair_price_diluted": null
+    },
+    "relative": {
+      "signal": 0.0,
+      "relative_gap": null,
+      "company_psr": 1.6657667983879156,
+      "peer_median_psr": null,
+      "company_pbr": 0.9418064470267548,
+      "peer_median_pbr": null,
+      "company_ev_ebitda": null,
+      "peer_median_ev_ebitda": null
+    },
+    "financial_quality": {
+      "signal": 0.707921483164492,
+      "revenue_growth": -0.019975270266664902,
+      "op_margin": 0.16870945104688945,
+      "ebitda_margin": null,
+      "fcf_margin": 0.3322158035426191,
+      "debt_ratio": 0.0,
+      "cash_to_debt": null
+    },
+    "price_position": {
+      "signal": -0.09229888844201378,
+      "price_52w_position": 0.5017921146953405,
+      "volatility_60d_ann": 0.6589575516569757,
+      "drawdown_from_52w_high": -0.2434325744308231
+    },
+    "dilution": {
+      "signal": 1.0,
+      "share_growth_1y": 394.37717513923553,
+      "explicit_dilution_ratio": 0.0
+    },
+    "discount_rate_pressure": {
+      "signal": 0.0,
+      "wacc": null,
+      "beta": null,
+      "cost_of_debt": null,
+      "risk_free_rate": null
+    },
+    "cross_agent_assumption": {
+      "signal": 0.0,
+      "used_weight": 0.0
+    }
+  },
+  "key_thesis": [
+    "정규화 재무제표 기준 재무품질 보정 신호가 우호적입니다."
+  ],
+  "key_risks": [
+    "발행주식수 증가 또는 명시적 희석 이벤트가 주당가치에 부담입니다."
+  ]
+}

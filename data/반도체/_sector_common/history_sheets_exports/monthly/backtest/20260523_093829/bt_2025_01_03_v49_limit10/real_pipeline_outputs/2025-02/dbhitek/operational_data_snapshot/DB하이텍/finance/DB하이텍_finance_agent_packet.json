@@ -1,0 +1,273 @@
+{
+  "agent_name": "finance",
+  "company_name": "DB하이텍",
+  "company_dir": "DB하이텍",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "2023 년 기준 영업이익률 22.99% 와 ROE 15.18% 로 견조한 수익성을 시현했으나, 막대한 설비투자 (Capex) 영향으로 자유현금흐름 (FCF) 는 -11.1 조 원의 마이너스를 기록했다. 주가는 2024 년 -39.51% 의 큰 폭 조정 후 2025 년 들어 31.31% 상승하며 반등했으나, 직전 거래일 -10.28% 의 급락과 높은 변동성이 공존한다. 부채비율 17.43% 등 재무건전성은 양호한 수준이나, 막대한 투자 지속에 따른 현금흐름과 주가 등락폭 확대에 대한 주의가 필요하다.",
+  "finance_signal": 0.485196,
+  "finance_signal_status": "OK_FINANCE_ASOF_CUTOFF",
+  "finance_signal_components": {
+    "profitability_signal": 0.964663,
+    "growth_signal": -0.846626,
+    "cash_generation_signal": 0.971057,
+    "stability_liquidity_signal": 0.851689
+  },
+  "finance_reliability": 1.0,
+  "finance_as_of_date": "2025-02-28",
+  "key_thesis": [
+    "2023 년 영업이익률이 22.99% 에 달해 반도체 딥테크 기업으로서 탄탄한 본업 수익성을 유지하고 있다.",
+    "동일 기간 ROE 가 15.18% 를 기록하며 자본 효율성이 양호한 수준에서 관리되고 있다.",
+    "2024 년 -39.51% 의 주가 하락 이후 2025 년 연초부터 31.31% 의 연수익률을 보이며 모멘텀이 개선되는 흐름이다.",
+    "부채비율이 17.43% 로 매우 낮아 재무적 리스크는 제한적이며 이자보상배율도 24.96 배로 건전하다.",
+    "2025 년 2 월 중순 이후 거래량 이동평균대비비율이 1.0 을 상회하는 날이 많아 수급이 활성화되는 구간에 진입했다."
+  ],
+  "key_risks": [
+    "2023 년 기준 FCF 가 -11.1 조 원으로 막대한 설비투자 (Capex 33.6 조 원) 에 따른 현금 유출이 지속되고 있어 유동성 관리가 필요하다.",
+    "2025 년 2 월 28 일 기준 일수익률 -10.28% 급락을 포함해 최근 1 개월 간 등락폭이 매우 커 높은 변동성 리스크가 존재한다.",
+    "2024 년 연간 MDD 가 -48.86% 에 달했던 이력이 있어 하방 경직성이 약할 때 큰 낙폭이 발생할 수 있다.",
+    "2025 년 2 월 28 일 종가 기준 누적최고가 (59,079 원) 대비 드로다운이 -29.5% 수준으로 아직 전고점 회복에는 추가 동력이 필요하다.",
+    "제공된 데이터가 2023 년 재무제표에 기반하고 있어, 2024 년 이후의 구체적인 실적 변동성은 추가 확인이 필요하다."
+  ],
+  "report_core_points": [
+    "FCF: DB하이텍 2023 기준 FCF 값은 -111,340,386,903원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: DB하이텍 2025 기준 연수익률 값은 31.31%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: DB하이텍 2025 기준 연간 MDD 값은 -12.37%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: DB하이텍 2025 기준 거래량 값은 413495.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: DB하이텍 2025 기준 이동평균 대비 비율 값은 1.30배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율",
+    "변동성지수"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "DB하이텍_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": -111340386903.0,
+      "unit": "원",
+      "period": "2023",
+      "snippet": "DB하이텍 2023 기준 FCF 값은 -111,340,386,903원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "DB하이텍_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 31.31,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "DB하이텍 2025 기준 연수익률 값은 31.31%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "DB하이텍_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -12.37,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "DB하이텍 2025 기준 연간 MDD 값은 -12.37%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "DB하이텍_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 413495.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "DB하이텍 2025 기준 거래량 값은 413495주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "DB하이텍_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 1.3027,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "DB하이텍 2025 기준 이동평균 대비 비율 값은 1.3027배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "DB하이텍_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 41634.48828125,
+      "unit": "원",
+      "period": "2025-02-28",
+      "snippet": "DB하이텍 2025-02-28 최근 종가 값은 41,634원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "DB하이텍 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "DB하이텍 2023 기준 FCF 값은 -111,340,386,903원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "DB하이텍 2025 기준 연수익률 값은 31.31%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "DB하이텍 2025 기준 연간 MDD 값은 -12.37%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "DB하이텍 2025 기준 거래량 값은 413495주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "DB하이텍 2025 기준 이동평균 대비 비율 값은 1.3027배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=DB하이텍_재무.csv",
+    "stock_csv=DB하이텍_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "Finance signal is calculated from as-of-date filtered finance/stock CSVs in src_eval only; no fixed Buy/Hold/Sell threshold is used.",
+    "finance_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-02\\data\\반도체\\DB하이텍\\valuation\\intake\\financials_normalized.csv",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2023,
+      "sales": 1154223638940.0,
+      "operating_income": 265437456373.0,
+      "net_income": 264149250979.0,
+      "total_assets": 2043378694132.0,
+      "total_liabilities": 303296256385.0,
+      "total_equity": 1740082437747.0,
+      "capex": 335598542669,
+      "ocf": 224258155766,
+      "fcf": -111340386903,
+      "interest": 10636467274.0,
+      "ROE": 15.180272224401708,
+      "영업이익률": 22.99705597927008,
+      "부채비율": 17.42999353396715,
+      "이자보상배율": 24.955415133165577
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 31.31,
+      "annual_mdd_%": -12.37
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 31707.75,
+      "close_end": 41634.49,
+      "close_high": 46983.37,
+      "close_low": 29346.53,
+      "volume_mean": 413495.0,
+      "volume_ma_ratio_mean": 1.3027
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-02-28",
+      "Open": 45104.02897135417,
+      "High": 45248.59316677518,
+      "Low": 41634.48828125,
+      "Close": 41634.48828125,
+      "Volume": 690559,
+      "Change": -0.1028037139299815,
+      "VKOSPI": NaN,
+      "일수익률_%": -10.28037139299815,
+      "누적최고가": 59079.18359375,
+      "드로다운_%": -29.52765128315936,
+      "거래량_20일평균": 646267.05,
+      "거래량_이동평균대비비율": 1.0685350583787303
+    },
+    "eval_finance_signal_packet": {
+      "signal": 0.485196,
+      "status": "OK_FINANCE_ASOF_CUTOFF",
+      "components": {
+        "profitability_signal": 0.964663,
+        "growth_signal": -0.846626,
+        "cash_generation_signal": 0.971057,
+        "stability_liquidity_signal": 0.851689
+      },
+      "evidence": {
+        "operating_margin": 0.2299705597927008,
+        "roe": 0.15180272224401709,
+        "net_margin": 0.2288544802475071,
+        "ebitda_margin": 0.2299705597927008,
+        "revenue_growth": -0.31102953030741276,
+        "ocf_to_revenue": 0.19429350448232988,
+        "fcf_to_revenue": 0.1888461319646658,
+        "liabilities_to_assets": 0.14842880434056605,
+        "cash_to_liabilities": 0.8352551621389839
+      },
+      "finance_reliability": 1.0,
+      "source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-02\\data\\반도체\\DB하이텍\\valuation\\intake\\financials_normalized.csv",
+      "stock_source": "",
+      "as_of_date": "2025-02-28",
+      "cutoff_meta": {
+        "cutoff_applied": true,
+        "cutoff_mode": "annual_year_conservative_lag",
+        "year_column": "fiscal_year",
+        "max_available_year": 2023,
+        "as_of_date": "2025-02-28"
+      },
+      "probabilities": {
+        "매도": 0.05731086455156919,
+        "보유": 0.18865580092823872,
+        "매수": 0.7540333345201921
+      },
+      "recommendation": "매수",
+      "weighted_signal": 0.485196
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv_asof_cutoff"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}

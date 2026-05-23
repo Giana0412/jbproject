@@ -1,0 +1,293 @@
+{
+  "agent_name": "finance",
+  "company_name": "덕산테코피아",
+  "company_dir": "덕산테코피아",
+  "industry_type": "deeptech_semiconductor",
+  "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
+  "finance_signal": -0.421284,
+  "finance_signal_status": "OK_FINANCE_ASOF_CUTOFF",
+  "finance_signal_components": {
+    "profitability_signal": -0.739638,
+    "growth_signal": -0.54413,
+    "cash_generation_signal": -0.735562,
+    "stability_liquidity_signal": -0.029041,
+    "price_risk_overlay": 0.395996
+  },
+  "finance_reliability": 1.0,
+  "finance_as_of_date": "2025-01-31",
+  "key_thesis": [
+    "FCF: 덕산테코피아 2023 기준 FCF 값은 -157,217,595,936원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 덕산테코피아 2025 기준 연수익률 값은 13.39%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 덕산테코피아 2025 기준 연간 MDD 값은 -7.61%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 덕산테코피아 2025 기준 거래량 값은 198814.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다."
+  ],
+  "key_risks": [],
+  "report_core_points": [
+    "FCF: 덕산테코피아 2023 기준 FCF 값은 -157,217,595,936원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+    "연수익률: 덕산테코피아 2025 기준 연수익률 값은 13.39%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연간 MDD: 덕산테코피아 2025 기준 연간 MDD 값은 -7.61%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
+    "거래량: 덕산테코피아 2025 기준 거래량 값은 198814.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "이동평균 대비 비율: 덕산테코피아 2025 기준 이동평균 대비 비율 값은 0.97배이며, 거래량이 이동평균 대비 어느 수준인지 보여주는 수급 지표입니다.",
+    "변동성지수: 덕산테코피아 2025 기준 변동성지수 값은 1223.15이며, 시장 변동성 환경을 함께 확인하기 위한 보조 지표입니다."
+  ],
+  "missing_prompt_metrics": [
+    "매출성장률",
+    "영업이익률",
+    "ROE",
+    "부채비율"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "finance.ev.004",
+      "source_type": "financial_csv",
+      "source": "덕산테코피아_재무.csv",
+      "metric": "fcf",
+      "label": "FCF",
+      "value": -157217595936.0,
+      "unit": "원",
+      "period": "2023",
+      "snippet": "덕산테코피아 2023 기준 FCF 값은 -157,217,595,936원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.007",
+      "source_type": "stock_csv",
+      "source": "덕산테코피아_주식.csv",
+      "metric": "annual_return_%",
+      "label": "연수익률",
+      "value": 13.39,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "덕산테코피아 2025 기준 연수익률 값은 13.39%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.008",
+      "source_type": "stock_csv",
+      "source": "덕산테코피아_주식.csv",
+      "metric": "annual_mdd_%",
+      "label": "연간 MDD",
+      "value": -7.61,
+      "unit": "%",
+      "period": "2025",
+      "snippet": "덕산테코피아 2025 기준 연간 MDD 값은 -7.61%입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.009",
+      "source_type": "stock_csv",
+      "source": "덕산테코피아_주식.csv",
+      "metric": "volume_mean",
+      "label": "거래량",
+      "value": 198814.0,
+      "unit": "주",
+      "period": "2025",
+      "snippet": "덕산테코피아 2025 기준 거래량 값은 198814주입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.010",
+      "source_type": "stock_csv",
+      "source": "덕산테코피아_주식.csv",
+      "metric": "volume_ma_ratio_mean",
+      "label": "이동평균 대비 비율",
+      "value": 0.9651,
+      "unit": "배",
+      "period": "2025",
+      "snippet": "덕산테코피아 2025 기준 이동평균 대비 비율 값은 0.9651배입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.011",
+      "source_type": "stock_csv",
+      "source": "덕산테코피아_주식.csv",
+      "metric": "vkospi_mean",
+      "label": "변동성지수",
+      "value": 1223.15,
+      "unit": null,
+      "period": "2025",
+      "snippet": "덕산테코피아 2025 기준 변동성지수 값은 1223.15입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.012",
+      "source_type": "stock_csv",
+      "source": "덕산테코피아_주식.csv",
+      "metric": "latest_close",
+      "label": "최근 종가",
+      "value": 34300.0,
+      "unit": "원",
+      "period": "2025-01-31",
+      "snippet": "덕산테코피아 2025-01-31 최근 종가 값은 34,300원입니다.",
+      "prompt_rationale": null
+    },
+    {
+      "evidence_id": "finance.ev.013",
+      "source_type": "warning_stock_csv",
+      "source": "투자경고종목.csv",
+      "metric": "warning_stock",
+      "label": "투자경고 여부",
+      "value": 0.0,
+      "unit": null,
+      "period": "최근",
+      "snippet": "덕산테코피아 투자경고종목 해당 여부 값은 0입니다.",
+      "prompt_rationale": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "finance.safe_cl.004",
+      "text": "덕산테코피아 2023 기준 FCF 값은 -157,217,595,936원입니다.",
+      "evidence_ids": [
+        "finance.ev.004"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.007",
+      "text": "덕산테코피아 2025 기준 연수익률 값은 13.39%입니다.",
+      "evidence_ids": [
+        "finance.ev.007"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.008",
+      "text": "덕산테코피아 2025 기준 연간 MDD 값은 -7.61%입니다.",
+      "evidence_ids": [
+        "finance.ev.008"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.009",
+      "text": "덕산테코피아 2025 기준 거래량 값은 198814주입니다.",
+      "evidence_ids": [
+        "finance.ev.009"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.010",
+      "text": "덕산테코피아 2025 기준 이동평균 대비 비율 값은 0.9651배입니다.",
+      "evidence_ids": [
+        "finance.ev.010"
+      ],
+      "audit_safe": true
+    },
+    {
+      "claim_id": "finance.safe_cl.011",
+      "text": "덕산테코피아 2025 기준 변동성지수 값은 1223.15입니다.",
+      "evidence_ids": [
+        "finance.ev.011"
+      ],
+      "audit_safe": true
+    }
+  ],
+  "warning_note": null,
+  "source_contexts": [
+    "financial_csv=덕산테코피아_재무.csv",
+    "stock_csv=덕산테코피아_주식.csv",
+    "warning_stock_csv=투자경고종목.csv",
+    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
+    "Finance signal is calculated from as-of-date filtered finance/stock CSVs in src_eval only; no fixed Buy/Hold/Sell threshold is used.",
+    "finance_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-01\\data\\반도체\\덕산테코피아\\valuation\\intake\\financials_normalized.csv",
+    "finance_stock_signal_source=C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-01\\data\\반도체\\덕산테코피아\\valuation\\intake\\price_history.csv",
+    "필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율"
+  ],
+  "raw_payload": {
+    "latest_financial_row": {
+      "year": 2023,
+      "sales": 94076712274.0,
+      "operating_income": -6225474421.0,
+      "net_income": -19273669673.0,
+      "total_assets": 514367139681.0,
+      "total_liabilities": 330061600648.0,
+      "total_equity": 184305539033.0,
+      "rnd": 10757564000,
+      "capex": 149390493176,
+      "ocf": -7827102760,
+      "fcf": -157217595936,
+      "interest": 18109516105.0,
+      "ROE": -10.457455469935192,
+      "영업이익률": -6.617444711363,
+      "부채비율": 179.08392899081687,
+      "이자보상배율": -0.3437681263764502
+    },
+    "latest_stock_metric": {
+      "year": 2025,
+      "annual_return_%": 13.39,
+      "annual_mdd_%": -7.61
+    },
+    "latest_yearly_summary": {
+      "year": 2025,
+      "close_start": 30250.0,
+      "close_end": 34300.0,
+      "close_high": 36800.0,
+      "close_low": 30250.0,
+      "volume_mean": 198814.0,
+      "volume_ma_ratio_mean": 0.9651,
+      "vkospi_mean": 1223.15
+    },
+    "latest_recent_stock_row": {
+      "Date": "2025-01-31",
+      "Open": 33800,
+      "High": 34850,
+      "Low": 33000,
+      "Close": 34300,
+      "Volume": 135384,
+      "Change": 0.008823529,
+      "VIX": 16.43000031,
+      "VKOSPI": 1222.59,
+      "일수익률_%": 0.882352941,
+      "누적최고가": 61400,
+      "드로다운_%": -44.13680782,
+      "거래량_20일평균": 190886.55,
+      "거래량_이동평균대비비율": 0.709238026,
+      "기간MDD_%": -75.48859935
+    },
+    "eval_finance_signal_packet": {
+      "signal": -0.421284,
+      "status": "OK_FINANCE_ASOF_CUTOFF",
+      "components": {
+        "profitability_signal": -0.739638,
+        "growth_signal": -0.54413,
+        "cash_generation_signal": -0.735562,
+        "stability_liquidity_signal": -0.029041,
+        "price_risk_overlay": 0.395996
+      },
+      "evidence": {
+        "operating_margin": -0.06617444711363,
+        "roe": -0.10457455469935192,
+        "net_margin": -0.20487184561536456,
+        "ebitda_margin": -0.06617444711363,
+        "revenue_growth": -0.1525011515557685,
+        "ocf_to_revenue": -0.08319915280631228,
+        "fcf_to_revenue": -0.08562540236885234,
+        "liabilities_to_assets": 0.6416848495662019,
+        "cash_to_liabilities": 0.0724698874241642
+      },
+      "finance_reliability": 1.0,
+      "source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-01\\data\\반도체\\덕산테코피아\\valuation\\intake\\financials_normalized.csv",
+      "stock_source": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260523_093829\\bt_2025_01_03_v49_limit10\\_runtime_project\\2025-01\\data\\반도체\\덕산테코피아\\valuation\\intake\\price_history.csv",
+      "as_of_date": "2025-01-31",
+      "cutoff_meta": {
+        "cutoff_applied": true,
+        "cutoff_mode": "annual_year_conservative_lag",
+        "year_column": "fiscal_year",
+        "max_available_year": 2023,
+        "as_of_date": "2025-01-31"
+      },
+      "probabilities": {
+        "매도": 0.7107245742129988,
+        "보유": 0.21342339192075924,
+        "매수": 0.07585203386624204
+      },
+      "recommendation": "매도",
+      "weighted_signal": -0.421284
+    },
+    "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv_asof_cutoff"
+  },
+  "packet_version": "finance_prompts_grounded_v4_compact"
+}
