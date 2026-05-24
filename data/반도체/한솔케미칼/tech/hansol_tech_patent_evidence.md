@@ -58,7 +58,7 @@
 20. 2종의 실리콘 전구체 화합물을 이용하여 박막을 형성하는 방법 | 주식회사 한솔케미칼 | 등록 | 2023 | 출원번호 1020230093074; 등록번호 1028583920000 | IPC/CPC: C23C, H10P | 기술매칭: 전구체, ALD | 초록: 본원은 2종의 실리콘 전구체 화합물을 이용한 실리콘 박막 제조방법에 관한 것으로, 구체적으로는 저온에서도 원자층 증착법(Atomic Layer Deposition, ALD)을 통해, 우수한 박막 특성을 갖고, 전구체에 따른 모폴로지(morphology)를 조절할 수 있는 실리콘 박막의 제조방법에 관한 것이다.
 
 ## 4. 원천 파일
-- C:\Agent_6.8\data\반도체\한솔케미칼\tech\source\kipris_hansol_patents.csv
+- C:\Agent_6.9\data\반도체\한솔케미칼\tech\source\kipris_hansol_patents.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

@@ -8,7 +8,7 @@
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
 - **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
 - **루브릭 원천:** `src/tech_agent/prompts.py`
-- **최종 Tech 점수 정책:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
+- **최종 Tech 점수 정책:** 
 
 ## 2. Excel-frame 핵심 요약
 | 대분류 | 항목 | 정량화 | 근거 | 등급 | 비고 |
@@ -38,11 +38,11 @@
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 5,228건 |
-| 회사 출원인/권리자 매칭 | 3,248건 |
+| 정규화 특허 텍스트 레코드 | 6,788건 |
+| 회사 출원인/권리자 매칭 | 4,808건 |
 | 등록 특허 | 1,831건 |
-| 존속 가능 특허 | 2,505건 |
-| 최근 5년 특허 | 1,002건 |
+| 존속 가능 특허 | 4,065건 |
+| 최근 5년 특허 | 2,562건 |
 | IPC/CPC 다양성 | 217개 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
 | KIPRIS 등록률(추정) | 62.83% |
@@ -83,9 +83,9 @@
 - CB/BW·유상증자·정부과제·기술이전은 성장투자와 희석/오버행 리스크를 분리한 watch point로만 사용합니다.
 
 ## 8. prompts.py 루브릭 연동
-- **최종 점수 설명:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
-- **가중치:** {'tech_to_value_bridge': 0.4, 'ip_evidence_composite': 0.2, 'excel_quantified_evidence': 0.15, 'evidence_confidence': 0.15, 'commercialization_and_funding_signal': 0.1}
-- **판정 임계값:** {'INVESTOR_TECH_CONVICTION': 82, 'TECH_TO_VALUE_READY': 68, 'COMMERCIALIZATION_WATCH': 52, 'EVIDENCE_WEAK_OR_EARLY': 0}
+- **최종 점수 설명:** 
+- **가중치:** 확인 제한
+- **판정 임계값:** 확인 제한
 - **적용 원칙:** 특허 수보다 기술-사업화-가치평가 연결성을 우선하고, API/파일 권한 제한은 데이터 품질로 분리합니다.
 
 <!-- IP_EVIDENCE_COMPOSITE_START -->
@@ -124,7 +124,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - IP Evidence Adjustment Points: 0.0
 - Peer-adjusted Score Before IP Evidence: 84.0
 - Final Bridge Score After IP Evidence: 84.0
-- Source: `C:/Agent_6.8/data/반도체/한솔케미칼/tech/tech_ip_evidence_composite.json`
+- Source: `C:/Agent_6.9/data/반도체/한솔케미칼/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -135,21 +135,20 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** 한솔케미칼
-- **최종 Tech 점수:** 75.72/100
-- **최종 판정:** 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요 `TECH_TO_VALUE_READY`
+- **최종 Tech 점수:** 76.87/100
+- **최종 판정:** 사업화 연결성이 확인되는 준비형 `TECH_TO_VALUE_READY`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
 | 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
 |---|---:|---:|---:|---|
-| Tech-to-Value Bridge | 84.00 | 0.40 | 33.60 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
+| Tech-to-Value Bridge | 84.00 | 0.45 | 37.80 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
 | IP Evidence Composite | 48.83 | 0.20 | 9.77 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
-| Excel 기반 정량 근거 | 85.00 | 0.15 | 12.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| Excel 기반 정량 근거 | 85.00 | 0.20 | 17.00 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
 | 근거 직접성·충분성 | 82.00 | 0.15 | 12.30 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
-| 사업화·성장자금 지속성 | 73.00 | 0.10 | 7.30 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- 한솔케미칼의 개인투자자용 Tech 최종 점수는 75.72/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.
+- 한솔케미칼의 개인투자자용 Tech 최종 점수는 76.87/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다.
 - 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(84.0)와 IP Evidence(48.83) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
@@ -162,7 +161,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 0, 독립항 추정 0, claim defense score 28.94입니다. | 28.94점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
 | tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.8725, 감지 지역 None, global extension score 55.0입니다. | 55.0점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 한솔케미칼의 개인투자자용 Tech 최종 점수는 75.72/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다. | - | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 한솔케미칼의 개인투자자용 Tech 최종 점수는 76.87/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다. | - | 중 |
 | tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(84.0)와 IP Evidence(48.83) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다. | - | 중 |
 | tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
@@ -178,10 +177,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 한솔케미칼 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T10:49:15
+- 생성 시각: 2026-05-24T12:49:38
 - 종합 점수: 79.57/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 140개
+- 원천 문서 수: 148개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -279,7 +278,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

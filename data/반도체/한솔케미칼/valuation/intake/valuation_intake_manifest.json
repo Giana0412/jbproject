@@ -1,8 +1,8 @@
 {
   "pipeline": "valuation_intake",
   "status": "OK",
-  "created_at": "2026-05-20T10:42:37",
-  "started_at": "2026-05-20T10:40:45",
+  "created_at": "2026-05-24T12:49:44",
+  "started_at": "2026-05-24T12:47:45",
   "company": "한솔케미칼",
   "company_dir": "hansol",
   "skip_network": false,
@@ -37,25 +37,25 @@
     "template_archetypes": 9
   },
   "price_summary": {
-    "latest_close": 279500.0,
-    "first_close": 238000.0,
-    "return_total": 0.1743697478991597,
-    "return_1y": 1.2094861660079053,
-    "volatility_annualized": 0.46358585619414666,
+    "latest_close": 297500.0,
+    "first_close": 237000.0,
+    "return_total": 0.25527426160337563,
+    "return_1y": 1.3224043715846996,
+    "volatility_annualized": 0.4641278297863668,
     "mdd": -0.763758389261745,
     "high_52w": 338000.0,
-    "low_52w": 112100.0,
+    "low_52w": 116200.0,
     "shares_outstanding": 11335195.0,
-    "market_cap": 3168187002500.0,
-    "latest_volume": 31444.0,
-    "latest_trading_value": 8788598000.0,
-    "avg_trading_value_20d": 29423595425.0,
-    "avg_volume_20d": 96649.15,
-    "turnover_latest": 0.002774014915491088,
-    "turnover_20d": 0.008526465579110019,
+    "market_cap": 3372220512500.0,
+    "latest_volume": 47572.0,
+    "latest_trading_value": 14152670000.0,
+    "avg_trading_value_20d": 30611881700.0,
+    "avg_volume_20d": 100911.05,
+    "turnover_latest": 0.004196840019073338,
+    "turnover_20d": 0.008902453817512623,
     "price_rows": 1222,
-    "price_start": "2021-05-20",
-    "price_end": "2026-05-20"
+    "price_start": "2021-05-24",
+    "price_end": "2026-05-22"
   },
   "share_summary": {
     "shares_outstanding": 11335195.0,
@@ -65,10 +65,10 @@
   },
   "reference_universe_summary": {
     "status": "OK",
-    "created_at": "2026-05-20T10:40:45",
+    "created_at": "2026-05-24T12:47:45",
     "reference_universe_rows": 208,
     "focus_rows": 40,
-    "focal_5_rows": 5,
+    "focal_5_rows": 30,
     "target_company": "한솔케미칼",
     "target_peer_group": "소재",
     "target_peer_group_size": 26,
@@ -110,7 +110,7 @@
     },
     "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
     "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-    "exported_at": "2026-05-20T10:40:45"
+    "exported_at": "2026-05-24T12:47:45"
   },
   "diagnostics": [
     "DART API key detected for valuation intake.",
@@ -120,16 +120,47 @@
     "price provider selected: yfinance, rows=1222",
     "DART corp_code resolved from cache for 한솔케미칼/014680.",
     "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
-    "peer:nepes: price provider selected: yfinance, rows=728",
+    "peer:nepes: price provider selected: yfinance, rows=730",
     "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
-    "peer:hanmi: price provider selected: yfinance, rows=728",
+    "peer:hanmi: price provider selected: yfinance, rows=730",
     "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
-    "peer:hansol: price provider selected: yfinance, rows=728",
+    "peer:hansol: price provider selected: yfinance, rows=730",
     "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
-    "peer:duksan: price provider selected: yfinance, rows=728",
+    "peer:duksan: price provider selected: yfinance, rows=730",
     "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
-    "peer:ltc: price provider selected: yfinance, rows=727",
+    "peer:ltc: price provider selected: yfinance, rows=729",
     "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
     "Market snapshot enriched with live/derived metrics count=19."
-  ]
+  ],
+  "as_of_date": "",
+  "eval_valuation_enhancer": {
+    "version": "v35",
+    "as_of_date": "",
+    "intake_files": [
+      "company_profile.json",
+      "financials_raw.csv",
+      "financials_normalized.csv",
+      "price_history.csv",
+      "shares_outstanding.csv",
+      "dilution_events.csv",
+      "valuation_assumptions.csv",
+      "peer_multiples.csv",
+      "dcf_inputs.json",
+      "relative_valuation_inputs.json",
+      "cross_agent_signals_for_valuation.json"
+    ],
+    "row_counts": {
+      "financials_normalized": 5,
+      "price_history": 1222,
+      "shares_outstanding": 20,
+      "dilution_events": 1,
+      "peer_multiples": 5,
+      "valuation_assumptions": 1
+    },
+    "sector_common_dir": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\valuation",
+    "notes": [
+      "All dated rows are filtered to VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE when provided.",
+      "No Buy/Hold/Sell thresholds are applied here; only continuous feature signals are prepared."
+    ]
+  }
 }

@@ -1,9 +1,9 @@
 # Tech Intake Manifest - 한솔케미칼 (hansol)
 
 - status: OK
-- source_csv: C:\Agent_6.8\data\반도체\한솔케미칼\tech\hansol_kipris_bibliographic_normalized.csv
-- kipris_plus_network_enabled: True
-- kipris_mode: plus_network
+- source_csv: C:\Agent_6.9\data\반도체\한솔케미칼\tech\hansol_kipris_bibliographic_normalized.csv
+- kipris_plus_network_enabled: False
+- kipris_mode: free_local_fallback
 - required_missing: []
 
 ## Steps
@@ -11,9 +11,6 @@
 - prepare_kipris_bibliographic_normalized: DONE (0)
 - build_kipris_tech_ml_features: DONE (0)
 - build_tech_ip_legal_features: DONE (0)
-- fetch_kipris_plus_claims: DONE (0)
-- fetch_kipris_plus_citations: DONE (0)
-- fetch_kipris_plus_family: DONE (0)
 - build_tech_ip_fallback_features: DONE (0)
 - build_tech_ip_evidence_composite: DONE (0)
 - build_patent_semantic_fallback: DONE (0)
