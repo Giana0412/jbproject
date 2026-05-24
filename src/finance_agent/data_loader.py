@@ -5,6 +5,38 @@ from typing import Any
 import pandas as pd
 
 
+COLUMN_ALIASES = {
+    "날짜": "date",
+    "일자": "date",
+    "시가": "open",
+    "고가": "high",
+    "저가": "low",
+    "종가": "close",
+    "수정종가": "close",
+    "현재가": "close",
+    "거래량": "volume",
+    "시가총액": "market_cap",
+    "수익률": "return",
+    "시장수익률": "market_return",
+    "이상수익률": "abnormal_return",
+    "최대낙폭": "mdd",
+    "20일이동평균": "ma20",
+    "60일이동평균": "ma60",
+    "20일이평비율": "ma20_ratio",
+    "60일이평비율": "ma60_ratio",
+    "VIX": "vix",
+    "VKOSPI": "vkospi",
+    "EPS": "eps",
+    "PSR": "psr",
+    "누적이상수익률_3일": "car_3",
+    "누적이상수익률_5일": "car_5",
+    "기관_순매매": "inst_net_buy",
+    "외국인_순매매": "foreign_net_buy",
+    "보유주수": "foreign_holding_shares",
+    "보유율_%": "foreign_holding_pct",
+}
+
+
 def _read_csv_any(path: str | Path) -> pd.DataFrame:
     p = Path(path)
     last_error: Exception | None = None
@@ -24,6 +56,14 @@ def _read_csv_any(path: str | Path) -> pd.DataFrame:
 def _clean_columns(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     out.columns = [str(c).strip().lstrip("\ufeff") for c in out.columns]
+    existing = set(out.columns)
+    rename_map = {
+        col: alias
+        for col in out.columns
+        if (alias := COLUMN_ALIASES.get(col)) and alias not in existing
+    }
+    if rename_map:
+        out = out.rename(columns=rename_map)
     return out
 
 
@@ -32,6 +72,10 @@ def _infer_company_name_from_path(path: str | Path) -> str:
     stem = p.stem
 
     for suffix in (
+        "_재무데이터",
+        "_finance",
+        "_stock",
+        "_주가",
         "_재무",
         "_주식",
     ):

@@ -114,7 +114,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - IP Evidence Adjustment Points: 0.0
 - Peer-adjusted Score Before IP Evidence: 84.0
 - Final Bridge Score After IP Evidence: 84.0
-- Source: `C:/Agent_6.8/data/반도체/한솔케미칼/tech/tech_ip_evidence_composite.json`
+- Source: `C:/Agent_6.9/data/반도체/한솔케미칼/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -125,10 +125,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 한솔케미칼 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T10:49:15
+- 생성 시각: 2026-05-24T12:49:38
 - 종합 점수: 79.57/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 140개
+- 원천 문서 수: 148개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -226,7 +226,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

@@ -1,6 +1,6 @@
 # Tech/IP Strength Index + NMF Topic Modeling
 
-- 생성 시각: 2026-05-21T21:09:54
+- 생성 시각: 2026-05-24T12:46:22
 - 방법론: Tech/IP Strength Index + TF-IDF NMF Topic Modeling
 - 해석 원칙: 미래 수익률 예측이 아니라 딥테크 특허/IP 포트폴리오의 상대 강도와 기술 주제 집중도를 설명하는 ML 신호입니다.
 
@@ -8,7 +8,7 @@
 
 | 기업 | Tech/IP Strength | Percentile | Grade | Patent Momentum | Dominant NMF Topic |
 |---|---:|---:|---|---:|---|
-| 네패스 | 61.39 | 50.0 | MID_IP_POSITION | 29.37 | 확인 제한 |
+| 한솔케미칼 | 71.2 | 50.0 | ABOVE_AVERAGE_IP_POSITION | 64.96 | 확인 제한 |
 
 ## 2. NMF Topic Dictionary
 

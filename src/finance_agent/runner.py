@@ -46,6 +46,13 @@ def _safe_company_display(value: str, fallback: str | None = None) -> str:
     return (fallback or value or "").strip()
 
 
+def _first_existing_path(candidates: list[Path], default: Path) -> Path:
+    for path in candidates:
+        if path.exists():
+            return path
+    return default
+
+
 def resolve_company_files(company_name: str, display_name: str | None = None) -> tuple[Path, Path, str]:
     """Resolve the fixed finance-agent input files.
 
@@ -58,8 +65,23 @@ def resolve_company_files(company_name: str, display_name: str | None = None) ->
     slug = _safe_company_slug(raw or display, default=raw or display)
     canonical_display = _safe_company_display(slug, fallback=display or raw or slug)
     finance_dir = COMPANIES_DIR / canonical_display / "finance"
-    finance_path = finance_dir / f"{canonical_display}_재무.csv"
-    stock_path = finance_dir / f"{canonical_display}_주식.csv"
+    finance_candidates = [
+        finance_dir / f"{canonical_display}_재무.csv",
+        finance_dir / f"{canonical_display}_재무데이터.csv",
+        finance_dir / f"{canonical_display}_finance.csv",
+        finance_dir / f"{slug}_finance.csv",
+        finance_dir / f"{slug}_재무.csv",
+    ]
+    stock_candidates = [
+        finance_dir / f"{canonical_display}_주식.csv",
+        finance_dir / f"{canonical_display}_stock.csv",
+        finance_dir / f"{canonical_display}_주가.csv",
+        finance_dir / f"{slug}_stock.csv",
+        finance_dir / f"{slug}_주식.csv",
+        finance_dir / f"{slug}_주가.csv",
+    ]
+    finance_path = _first_existing_path(finance_candidates, finance_candidates[0])
+    stock_path = _first_existing_path(stock_candidates, stock_candidates[0])
 
     return finance_path, stock_path, slug
 
