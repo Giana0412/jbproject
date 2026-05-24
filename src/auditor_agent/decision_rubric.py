@@ -185,12 +185,20 @@ def _ratio_score(value: float | None, good: float, bad: float, *, higher_is_bett
 
 
 def _signal_to_label(signal: float) -> str:
-    """Legacy placeholder only.
+    """Direction-only fallback for old packets without categorical labels.
 
-    Current final recommendations are not derived from numeric signal cutoffs.
-    When no categorical label exists in an old packet, use neutral as a display
-    placeholder and let DMA label posterior calibrate from history/signal.
+    There is no fixed ±0.25 band here.  Positive continuous signal is a Buy
+    direction, negative continuous signal is a Sell direction, and only exact
+    zero/missing direction remains Hold as a reject/no-trade placeholder.
     """
+    try:
+        v = float(signal or 0.0)
+    except Exception:
+        v = 0.0
+    if v > 0:
+        return "매수"
+    if v < 0:
+        return "매도"
     return "보유"
 
 
@@ -641,12 +649,17 @@ def compute_agent_decision(agent: str, packet: dict[str, Any]) -> dict[str, Any]
         explicit_label = None
         original_label = None
     label = explicit_label or original_label or _signal_to_label(signal)
-    label_source = "explicit_packet_label" if explicit_label else ("original_agent_view" if original_label else "neutral_placeholder_no_categorical_label")
+    if explicit_label:
+        label_source = "explicit_packet_label"
+    elif original_label:
+        label_source = "original_agent_view"
+    else:
+        label_source = "signal_direction_no_fixed_band"
     if agent == "macro" and result.get("ignore_packet_categorical_label"):
         label_source = "macro_continuous_signal_no_categorical_cutoff"
     basis = list(result.get("basis") or result.get("reasons") or [])
-    if label_source == "neutral_placeholder_no_categorical_label":
-        basis.append("명시적 매수/보유/매도 label이 없어 보유 placeholder로 표시하고, 최종 판단은 DMA label posterior가 수행")
+    if label_source == "signal_direction_no_fixed_band":
+        basis.append("명시적 매수/보유/매도 label이 없어 continuous signal의 방향을 사용함: ±0.25 같은 고정 중립 구간은 사용하지 않음")
     return {
         "agent": agent,
         "agent_ko": AGENT_KO.get(agent, agent),
@@ -744,7 +757,7 @@ def compute_portfolio_decision(agent_packets: dict[str, dict[str, Any]]) -> dict
     base = str(label_posterior_model.get("final_recommendation") or "보유")
     final = base
     adjustment_reasons: list[str] = [
-        "Final recommendation uses DMA-weighted current label posterior, not weighted_signal numeric cutoffs",
+        "Final recommendation uses DMA-weighted signal/label posterior; Hold is reject/no-trade, not a fixed weighted_signal band",
         "weighted_signal is retained only as a continuous direction/diagnostic value",
         "realized history is retained as calibration diagnostics and does not override the current-label posterior final label",
     ]
@@ -770,7 +783,7 @@ def compute_portfolio_decision(agent_packets: dict[str, dict[str, Any]]) -> dict
     core_negative_count = sum(1 for v in core_signals.values() if v < 0.0)
 
     return {
-        "method": "auditor_stage3_dma_current_label_posterior_no_signal_cutoff_v10",
+        "method": "auditor_stage3_dma_signal_soft_posterior_reject_option_v50",
         "weight_policy_base": "removed: no fixed finance/tech/valuation/macro/market/issue base weights",
         "weight_rationale": {
             "policy": "각 전문 에이전트를 후보 모델로 보고 DMA posterior probability로 가중치를 계산",

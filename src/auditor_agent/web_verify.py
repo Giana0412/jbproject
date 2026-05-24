@@ -27,7 +27,9 @@ class WebVerifyLLM:
     api_key: str
     base_url: str
     model: str
+    provider: str = "openai_compatible"
     timeout: int = 60
+    max_tokens: int = 2048
 
 
 def _env_first(*names: str, default: str = "") -> str:
@@ -45,6 +47,160 @@ def _env_bool(name: str, default: bool = False) -> bool:
     return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
 
 
+def _env_int(*names: str, default: int = 2048) -> int:
+    value = _env_first(*names, default=str(default))
+    try:
+        return int(str(value).strip())
+    except Exception:
+        return default
+
+
+def _normalize_provider(value: str | None) -> str:
+    provider = str(value or "").strip().lower().replace("-", "_")
+    if provider in {"gemini", "google", "google_gemini"}:
+        return "gemini"
+    if provider in {"anthropic", "claude"}:
+        return "anthropic"
+    if provider in {"nvidia", "openai", "openai_compatible", "openai_compat", "web_verify", ""}:
+        return "openai_compatible"
+    return provider
+
+
+def _auditor_provider() -> str:
+    return _normalize_provider(
+        _env_first(
+            "AUDITOR_LLM_PROVIDER",
+            "AUDITOR_PROVIDER",
+            "WEB_VERIFY_PROVIDER",
+            default="anthropic",
+        )
+    )
+
+
+def _provider_candidates(preferred: str) -> list[str]:
+    order = [preferred, "anthropic", "gemini", "openai_compatible"]
+    out: list[str] = []
+    for provider in order:
+        normalized = _normalize_provider(provider)
+        if normalized and normalized not in out:
+            out.append(normalized)
+    return out
+
+
+def _build_llm_for_provider(provider: str) -> WebVerifyLLM | None:
+    provider = _normalize_provider(provider)
+    timeout = _env_int("AUDITOR_LLM_TIMEOUT", "WEB_VERIFY_TIMEOUT", "REQUEST_TIMEOUT", default=60)
+
+    if provider == "gemini":
+        api_key = _env_first(
+            "AUDITOR_GEMINI_API_KEY",
+            "GEMINI_AUDITOR_API_KEY",
+            "GEMINI_PARALLEL_API_KEY",
+            "GEMINI_API_KEY",
+        )
+        if not api_key:
+            return None
+        return WebVerifyLLM(
+            api_key=api_key,
+            base_url=_env_first(
+                "AUDITOR_GEMINI_BASE_URL",
+                "GEMINI_AUDITOR_BASE_URL",
+                "GEMINI_BASE_URL",
+                default="https://generativelanguage.googleapis.com/v1beta",
+            ).rstrip("/"),
+            model=_env_first(
+                "AUDITOR_GEMINI_MODEL",
+                "GEMINI_AUDITOR_MODEL",
+                "AUDITOR_MODEL",
+                "WEB_VERIFY_MODEL",
+                "GEMINI_PARALLEL_MODEL",
+                "GEMINI_MODEL",
+                default="gemini-2.5-flash-lite",
+            ),
+            provider="gemini",
+            timeout=timeout,
+            max_tokens=_env_int(
+                "AUDITOR_GEMINI_MAX_TOKENS",
+                "GEMINI_AUDITOR_MAX_TOKENS",
+                "AUDITOR_MAX_TOKENS",
+                "WEB_VERIFY_MAX_TOKENS",
+                "GEMINI_MAX_OUTPUT_TOKENS",
+                default=2048,
+            ),
+        )
+
+    if provider == "anthropic":
+        api_key = _env_first(
+            "ANTHROPIC_AUDITOR_API_KEY",
+            "AUDITOR_ANTHROPIC_API_KEY",
+            "ANTHROPIC_API_KEY",
+        )
+        if not api_key:
+            return None
+        return WebVerifyLLM(
+            api_key=api_key,
+            base_url=_env_first(
+                "ANTHROPIC_AUDITOR_BASE_URL",
+                "AUDITOR_ANTHROPIC_BASE_URL",
+                "ANTHROPIC_BASE_URL",
+                default="https://api.anthropic.com",
+            ).rstrip("/"),
+            model=_env_first(
+                "ANTHROPIC_AUDITOR_MODEL",
+                "AUDITOR_ANTHROPIC_MODEL",
+                "AUDITOR_MODEL",
+                "WEB_VERIFY_MODEL",
+                default="claude-sonnet-4-6",
+            ),
+            provider="anthropic",
+            timeout=timeout,
+            max_tokens=_env_int(
+                "ANTHROPIC_AUDITOR_MAX_TOKENS",
+                "AUDITOR_ANTHROPIC_MAX_TOKENS",
+                "AUDITOR_MAX_TOKENS",
+                "WEB_VERIFY_MAX_TOKENS",
+                default=2048,
+            ),
+        )
+
+    if provider == "openai_compatible":
+        api_key = _env_first(
+            "NVIDIA_WEB_VERIFY_KEY",
+            "WEB_VERIFY_API_KEY",
+            "NVIDIA_AUDITOR_API_KEY",
+            "AUDITOR_API_KEY",
+            "NVIDIA_API_KEY",
+            "OPENAI_API_KEY",
+        )
+        if not api_key:
+            return None
+        return WebVerifyLLM(
+            api_key=api_key,
+            base_url=_env_first(
+                "NVIDIA_WEB_VERIFY_BASE_URL",
+                "WEB_VERIFY_BASE_URL",
+                "NVIDIA_AUDITOR_BASE_URL",
+                "AUDITOR_BASE_URL",
+                "NVIDIA_BASE_URL",
+                "OPENAI_BASE_URL",
+                default="https://integrate.api.nvidia.com/v1",
+            ).rstrip("/"),
+            model=_env_first(
+                "NVIDIA_WEB_VERIFY_MODEL",
+                "WEB_VERIFY_MODEL",
+                "NVIDIA_AUDITOR_MODEL",
+                "AUDITOR_MODEL",
+                "OPENAI_MODEL",
+                default="deepseek-ai/deepseek-v4-pro",
+            ),
+            provider="openai_compatible",
+            timeout=timeout,
+            max_tokens=_env_int("AUDITOR_MAX_TOKENS", "WEB_VERIFY_MAX_TOKENS", default=2048),
+        )
+
+    return None
+
+
 def build_web_verify_llm() -> WebVerifyLLM | None:
     """
     웹 검증용 LLM 생성 정보입니다.
@@ -54,61 +210,25 @@ def build_web_verify_llm() -> WebVerifyLLM | None:
     - 네이버 뉴스 API 또는 Serper로 검색 결과를 수집한 뒤,
       이 LLM은 해당 검색 결과와 agent JSON의 claim을 대조합니다.
     """
-    api_key = _env_first(
-        "NVIDIA_WEB_VERIFY_KEY",
-        "WEB_VERIFY_API_KEY",
-        "NVIDIA_API_KEY",
-        "OPENAI_API_KEY",
-    )
-    if not api_key:
-        return None
-
-    base_url = _env_first(
-        "NVIDIA_WEB_VERIFY_BASE_URL",
-        "NVIDIA_BASE_URL",
-        "OPENAI_BASE_URL",
-        default="https://integrate.api.nvidia.com/v1",
-    )
-
-    model = _env_first(
-        "NVIDIA_WEB_VERIFY_MODEL",
-        "WEB_VERIFY_MODEL",
-        default="deepseek-ai/deepseek-v4-pro",
-    )
-
-    timeout = int(_env_first("REQUEST_TIMEOUT", default="60"))
-
-    return WebVerifyLLM(
-        api_key=api_key,
-        base_url=base_url.rstrip("/"),
-        model=model,
-        timeout=timeout,
-    )
+    preferred = _auditor_provider()
+    for provider in _provider_candidates(preferred):
+        llm = _build_llm_for_provider(provider)
+        if llm is not None:
+            return llm
+    return None
 
 
 def get_web_verify_receipt_info() -> dict:
+    preferred = _auditor_provider()
+    llm = build_web_verify_llm()
     return {
-        "web_verify_model": _env_first(
-            "NVIDIA_WEB_VERIFY_MODEL",
-            "WEB_VERIFY_MODEL",
-            default="deepseek-ai/deepseek-v4-pro",
-        ),
-        "web_verify_base_url": _env_first(
-            "NVIDIA_WEB_VERIFY_BASE_URL",
-            "NVIDIA_BASE_URL",
-            "OPENAI_BASE_URL",
-            default="https://integrate.api.nvidia.com/v1",
-        ),
+        "web_verify_provider_requested": preferred,
+        "web_verify_provider": llm.provider if llm else None,
+        "web_verify_model": llm.model if llm else None,
+        "web_verify_base_url": llm.base_url if llm else None,
         "naver_enabled": bool(_env_first("NAVER_CLIENT_ID") and _env_first("NAVER_CLIENT_SECRET")) and _env_bool("AUDITOR_WEB_ENABLE_NAVER", True),
         "serper_enabled": bool(_env_first("SERPER_API_KEY", "GOOGLE_SERPER_API_KEY")),
-        "web_verify_llm_enabled": bool(
-            _env_first(
-                "NVIDIA_WEB_VERIFY_KEY",
-                "WEB_VERIFY_API_KEY",
-                "NVIDIA_API_KEY",
-                "OPENAI_API_KEY",
-            )
-        ),
+        "web_verify_llm_enabled": llm is not None,
     }
 
 
@@ -144,30 +264,68 @@ def _safe_json_loads(text: str) -> dict:
 
 
 def _call_web_verify_llm(llm: WebVerifyLLM, system_prompt: str, user_prompt: str) -> dict:
-    url = f"{llm.base_url}/chat/completions"
-
-    payload = {
-        "model": llm.model,
-        "temperature": 0,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-        "response_format": {"type": "json_object"},
-    }
-
-    headers = {
-        "Authorization": f"Bearer {llm.api_key}",
-        "Content-Type": "application/json",
-    }
-
     try:
-        response = requests.post(
-            url,
-            headers=headers,
-            json=payload,
-            timeout=llm.timeout,
-        )
+        if llm.provider == "gemini":
+            url = f"{llm.base_url}/models/{llm.model}:generateContent"
+            payload = {
+                "contents": [
+                    {
+                        "role": "user",
+                        "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}],
+                    }
+                ],
+                "generationConfig": {
+                    "temperature": 0,
+                    "maxOutputTokens": llm.max_tokens,
+                    "responseMimeType": "application/json",
+                },
+            }
+            response = requests.post(url, params={"key": llm.api_key}, json=payload, timeout=llm.timeout)
+            response.raise_for_status()
+            body = response.json()
+            parts = ((body.get("candidates") or [{}])[0].get("content", {}).get("parts") or [])
+            content = "".join(str(part.get("text", "")) for part in parts if isinstance(part, dict))
+            return _safe_json_loads(content)
+
+        if llm.provider == "anthropic":
+            url = f"{llm.base_url}/v1/messages"
+            payload = {
+                "model": llm.model,
+                "max_tokens": llm.max_tokens,
+                "temperature": 0,
+                "system": system_prompt,
+                "messages": [{"role": "user", "content": user_prompt}],
+            }
+            headers = {
+                "x-api-key": llm.api_key,
+                "anthropic-version": _env_first("ANTHROPIC_VERSION", default="2023-06-01"),
+                "Content-Type": "application/json",
+            }
+            response = requests.post(url, headers=headers, json=payload, timeout=llm.timeout)
+            response.raise_for_status()
+            body = response.json()
+            content = "".join(
+                str(part.get("text", ""))
+                for part in (body.get("content") or [])
+                if isinstance(part, dict) and part.get("type") == "text"
+            )
+            return _safe_json_loads(content)
+
+        url = f"{llm.base_url}/chat/completions"
+        payload = {
+            "model": llm.model,
+            "temperature": 0,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "response_format": {"type": "json_object"},
+        }
+        headers = {
+            "Authorization": f"Bearer {llm.api_key}",
+            "Content-Type": "application/json",
+        }
+        response = requests.post(url, headers=headers, json=payload, timeout=llm.timeout)
         response.raise_for_status()
         body = response.json()
         content = body["choices"][0]["message"]["content"]
@@ -176,7 +334,7 @@ def _call_web_verify_llm(llm: WebVerifyLLM, system_prompt: str, user_prompt: str
         return {
             "verdict": "not_checked",
             "score": 0.0,
-            "reason": f"web verify LLM 호출 실패: {type(exc).__name__}: {exc}",
+            "reason": f"web verify LLM 호출 실패(provider={llm.provider}): {type(exc).__name__}: {exc}",
             "cited_sources": [],
         }
 
@@ -556,15 +714,15 @@ def _llm_verify_claim(
     search_results: list[dict],
 ) -> dict:
     system_prompt = """
-당신은 투자분석 결과를 검증하는 웹 검증 전용 감사자입니다.
-당신의 역할은 투자 추천이 아니라 사실 검증입니다.
+You are a web-verification auditor for investment-analysis outputs.
+Your role is factual verification, not investment recommendation.
 
-규칙:
-1. 제공된 local_evidence와 web_search_results 안에서만 판단하세요.
-2. 당신의 사전지식으로 보완하지 마세요.
-3. 검색 결과에 없는 고객사, 수주, 계약, 세계 최초, 전망은 unsupported 처리하세요.
-4. 수치·기간·단위가 다르면 contradicted 또는 unsupported 처리하세요.
-5. JSON만 반환하세요.
+Rules:
+1. Judge only from the provided local_evidence and web_search_results.
+2. Do not use your prior knowledge to fill gaps.
+3. Treat customers, orders, contracts, world-first claims, and outlook statements as unsupported when they are absent from the search results.
+4. If numbers, periods, or units differ, classify the claim as contradicted or unsupported.
+5. Return JSON only.
 """.strip()
 
     user_payload = {
@@ -575,8 +733,8 @@ def _llm_verify_claim(
         "return_schema": {
             "verdict": "supported | partial | unsupported | contradicted | not_enough",
             "score": "0.0~1.0",
-            "reason": "판단 이유",
-            "cited_sources": ["검색결과 title 또는 link"],
+            "reason": "judgment reason",
+            "cited_sources": ["search-result title or link"],
         },
     }
 
@@ -611,9 +769,9 @@ def run_web_crosscheck(
     5개 agent JSON의 claim을 실제 검색 결과와 대조합니다.
 
     핵심:
-    - DeepSeek/Nemotron은 직접 웹 검색하지 않습니다.
+    - Auditor LLM은 직접 웹 검색하지 않습니다.
     - 네이버 뉴스 API 또는 Serper로 검색 결과를 가져오고,
-      NVIDIA_WEB_VERIFY_MODEL이 그 검색 결과를 검증합니다.
+      AUDITOR_LLM_PROVIDER/AUDITOR_PROVIDER로 선택한 모델이 그 검색 결과를 검증합니다.
     """
     started_at = time.time()
 
@@ -772,6 +930,8 @@ def run_web_crosscheck(
         "serper_enabled": serper_enabled,
         "web_search_enabled": web_search_enabled,
         "web_verify_llm_enabled": llm_enabled,
+        "web_verify_provider_requested": _auditor_provider(),
+        "web_verify_provider": llm.provider if llm else None,
         "web_verify_model": llm.model if llm else None,
         "web_verify_base_url": llm.base_url if llm else None,
         "agent_results": agent_results,

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from common.data_paths import company_agent_dir, rel_project_path, write_json
+from data_intake.valuation_intake.eval_enhancer import enhance_valuation_intake_outputs
 
 from .blueprints import CANONICAL_WORKBOOK_TABS, archetype_catalog_records
 from .reference_universe import export_reference_universe
@@ -350,6 +351,25 @@ def run_valuation_intake(
         "reference_universe_summary": reference_summary,
         "diagnostics": diagnostics[-30:],
     }
+    try:
+        manifest = enhance_valuation_intake_outputs(
+            intake_dir=intake_dir,
+            valuation_dir=valuation_dir,
+            company=target.name,
+            company_dir=target.slug,
+            field=field,
+            target=target,
+            manifest=manifest,
+            price_summary=price_summary,
+            share_summary=share_summary,
+            assumptions=assumptions,
+            reference_summary=reference_summary,
+            diagnostics=diagnostics,
+        )
+    except Exception as exc:
+        diagnostics.append(f"[valuation-eval-v35] enhancer skipped: {exc}")
+        manifest["diagnostics"] = diagnostics[-30:]
+
     manifest_path = _json_dump(intake_dir / "valuation_intake_manifest.json", manifest)
     print(f"[Valuation Intake] manifest 저장: {manifest_path}")
     print(f"[Valuation Intake] status={manifest['status']}, counts={manifest['counts']}")

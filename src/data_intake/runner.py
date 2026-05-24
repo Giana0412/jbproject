@@ -288,6 +288,7 @@ def run_data_intake(
     tech_force_fetch: bool = False,
     tech_skip_network: bool = False,
     tech_skip_agent: bool = False,
+    tech_kipris_plus_components: str | None = None,
     finance_mode: str = "all",
     finance_years: list[int] | None = None,
 ) -> dict[str, Any]:
@@ -367,6 +368,7 @@ def run_data_intake(
                         force_fetch=tech_force_fetch,
                         skip_network=tech_skip_network,
                         skip_agent=tech_skip_agent,
+                        kipris_plus_components=tech_kipris_plus_components,
                         continue_on_error=continue_on_error,
                     )
                 )
@@ -437,6 +439,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--tech-force-fetch", action="store_true")
     parser.add_argument("--tech-skip-network", action="store_true")
     parser.add_argument("--tech-skip-agent", action="store_true")
+    parser.add_argument(
+        "--tech-kipris-plus-components",
+        default=None,
+        help="Tech KIPRIS Plus collectors: bibliographic,claims,citation,family or all",
+    )
 
     # Compatibility aliases from earlier patches.
     parser.add_argument("--skip-network", action="store_true")
@@ -456,6 +463,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         tech_force_fetch=args.tech_force_fetch or args.force_fetch,
         tech_skip_network=args.tech_skip_network or args.skip_network,
         tech_skip_agent=args.tech_skip_agent or args.skip_agent,
+        tech_kipris_plus_components=args.tech_kipris_plus_components,
         finance_mode=args.finance_mode,
         finance_years=args.finance_years,
     )

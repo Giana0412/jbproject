@@ -860,12 +860,12 @@ def _write_repair_requests(
             "stage_scores": item.get("stage_scores"),
             "issues": item.get("issues"),
             "required_fix": [
-                "원천 파일/해당 기업과 연결되지 않는 문장을 제거하세요.",
-                "숫자·단위·기간은 원천 CSV/JSON/공시/뉴스/RSS 값과 같은 스케일로 작성하세요.",
-                "589억을 5890억처럼 10배/100배 과장하는 단위 오류를 금지합니다.",
-                "Issue/Market/Macro 외부 API 결과는 기업명·섹터·투자 영향과 직접 관련된 것만 남기세요.",
-                "Tech는 특허 수 자체보다 등록/존속/청구항/인용/패밀리와 사업화 연결성을 분리하세요.",
-                "Finance/Valuation은 CB/BW·유상증자·희석·오버행 가능성이 있으면 별도 위험으로 표시하세요.",
+                "Remove sentences that are not connected to source files or the target company.",
+                "Keep numbers, units, and periods on the same scale as source CSV/JSON/disclosure/news/RSS values.",
+                "Do not create 10x or 100x unit-scale errors, such as overstating KRW 58.9 billion as KRW 589 billion.",
+                "For Issue/Market/Macro external API results, keep only items directly related to the company name, sector, and investment impact.",
+                "For Tech, separate registration, active-right status, claims, citations, family, and commercialization linkage from raw patent count.",
+                "For Finance/Valuation, separately disclose CB/BW, rights offerings, dilution, and overhang risks when applicable.",
             ],
             "current_packet_preview": _json_text(by_agent.get(agent, {}), limit=5000),
         }
@@ -980,19 +980,19 @@ def run_first_auditor(
     sequential 3-stage validation pass:
       1) numeric/unit/source-scope/internal-consistency guardrail,
       2) deep-tech/IB/literature framework validation,
-      3) quantitative 매수/보유/매도 Chair-handoff decision.
+      3) quantitative BUY/HOLD/SELL Chair-handoff decision.
     """
     company_dir = str(company_dir or "").strip()
     company = str(company or "").strip()
     current_opinions = [op for op in (opinions or []) if isinstance(op, dict)]
     if max_rounds not in (None, 1):
         print(
-            "[First Auditor] 안내: --max-rounds는 구버전 호환 인자입니다. "
-            "현재 Auditor는 재시도 라운드가 아니라 내부 3차 검증을 1회 수행합니다."
+            "[First Auditor] notice: --max-rounds is a legacy-compatible argument. "
+            "The current Auditor runs one internal 3-stage validation pass without retry rounds."
         )
 
     print(
-        "[First Auditor] 설정: "
+        "[First Auditor] config: "
         "mode=FIXED_3STAGE_LOCAL, stage_count=3, "
         "web_verify=False, llm_judge=False, retry_rounds=disabled, "
         f"fail_open={FAIL_OPEN}"

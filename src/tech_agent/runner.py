@@ -9,6 +9,7 @@ from .formula_rules import write_formula_catalog
 from .high_quality_report import build_sections, build_score_report, build_tech_to_value_bridge, build_claims_and_evidences, write_outputs
 from .chair_summary import build_tech_chair_summary
 from .tech_full_report import build_tech_full_report
+from .history_tech_features import build_and_save_history_tech_feature
 try:
     from .investor_tech_view import apply_investor_tech_view_saved_files
 except Exception:
@@ -202,6 +203,39 @@ def run(company_dir:str, company_name:str|None=None)->dict[str,Any]:
     cname=clean_text(company.get("corp_name") or company.get("name") or cdir)
     print(f"[Tech Agent v12] 근거 수집 시작: {cname} ({cdir})")
     tech_output_dir = agent_output_dir(cdir, "tech")
+
+    # Evaluation-only Tech history signal.  This is generated from src_eval data
+    # with strict as_of_date cutoff and is written next to Tech Agent outputs so
+    # the history/evaluation pipeline can read it without touching production src.
+    tech_history_feature = {}
+    try:
+        tech_as_of = (
+            os.environ.get("TECH_AS_OF_DATE")
+            or os.environ.get("ALPHAPROVE_DATA_CUTOFF_DATE")
+            or os.environ.get("EVAL_AS_OF_DATE")
+        )
+        if tech_as_of:
+            history_target = {
+                "company": cname,
+                "company_name": cname,
+                "company_dir": cdir,
+                "slug": cdir,
+                "ticker": str(company.get("ticker") or company.get("stock_code") or ""),
+                "stock_code": str(company.get("stock_code") or company.get("ticker") or ""),
+            }
+            history_field = str(company.get("field") or company.get("sector_field") or os.environ.get("ALPHAPROVE_FIELD") or "반도체")
+            tech_history_feature = build_and_save_history_tech_feature(
+                ROOT,
+                history_field,
+                history_target,
+                tech_as_of,
+                frequency=os.environ.get("ALPHAPROVE_EVAL_FREQUENCY", "monthly"),
+                output_dir=tech_output_dir,
+            )
+            print(f"[Tech Agent history] as_of={tech_as_of} signal={tech_history_feature.get('signal')} status={tech_history_feature.get('status')}")
+    except Exception as exc:
+        tech_history_feature = {"signal": 0.0, "status": f"TECH_HISTORY_FEATURE_ERROR:{type(exc).__name__}", "error": str(exc)}
+        print(f"[Tech Agent history] feature build skipped: {exc}")
     formula_files=write_formula_catalog(cdir,DEFAULT_TEMPLATE_PATH,tech_output_dir)
     harvest=harvest_all_tech_evidence(company,cdir,template_path=DEFAULT_TEMPLATE_PATH)
 
@@ -302,7 +336,7 @@ def run(company_dir:str, company_name:str|None=None)->dict[str,Any]:
             print(f"[Tech Agent] investor scorecard merge skipped: {exc}")
             files["tech_investor_scorecard_warning"] = f"investor scorecard merge failed: {exc}"
 
-    result={"agent":"tech","company":cname,"company_dir":cdir,"opinion":opinion,"claims":claims,"evidences":evidences,"source_contexts":[{"title":d.get("title"),"url":d.get("url"),"path":d.get("path"),"snippet":clean_text(d.get("text"))[:350],"relevance_score":d.get("relevance_score")} for d in (harvest.get("docs") or [])[:12]],"limitations":["기술 점수만으로 매수/매도 결론을 만들지 않고 Tech-to-Value Bridge로 고객 채택·양산·매출 전환·FCF 연결성을 확인한다.","회사 식별어 없는 일반 테마 뉴스/저관련 URL은 제외한다.","수식 정리 시트는 정량 표현 표준화용이며 목표주가나 확정 신용등급을 직접 산출하지 않는다.","상세 Excel-frame/KIPRIS/IP/Tech ML 풀버전은 Tech Agent 부록에 보관하고 Chair에는 compact summary만 전달한다."],"tech_score":score_report["total_score"],"score_report":score_report,"tech_to_value_inputs":bridge,"tech_chair_summary":chair_summary,"formula_catalog_summary":{"json":formula_files.get("json"),"md":formula_files.get("md"),"rule_count":harvest.get("formula_rule_count")},"evidence_harvest_summary":{"document_count":harvest.get("document_count"),"accepted_url_count":harvest.get("accepted_url_count"),"rejected_url_count":harvest.get("rejected_url_count"),"quality_flags":harvest.get("quality_flags"),"patent_record_count":patent_harvest.get("normalized_record_count"),"patent_company_matched_count":patent_harvest.get("company_matched_record_count")},"output_files":_relativize_dict_paths(files),"categories":sections}
+    result={"agent":"tech","company":cname,"company_dir":cdir,"opinion":opinion,"tech_signal":tech_history_feature.get("signal",0.0),"history_tech_feature":tech_history_feature,"claims":claims,"evidences":evidences,"source_contexts":[{"title":d.get("title"),"url":d.get("url"),"path":d.get("path"),"snippet":clean_text(d.get("text"))[:350],"relevance_score":d.get("relevance_score")} for d in (harvest.get("docs") or [])[:12]],"limitations":["기술 점수만으로 매수/매도 결론을 만들지 않고 Tech-to-Value Bridge로 고객 채택·양산·매출 전환·FCF 연결성을 확인한다.","회사 식별어 없는 일반 테마 뉴스/저관련 URL은 제외한다.","수식 정리 시트는 정량 표현 표준화용이며 목표주가나 확정 신용등급을 직접 산출하지 않는다.","상세 Excel-frame/KIPRIS/IP/Tech ML 풀버전은 Tech Agent 부록에 보관하고 Chair에는 compact summary만 전달한다."],"tech_score":score_report["total_score"],"score_report":score_report,"tech_to_value_inputs":bridge,"tech_chair_summary":chair_summary,"formula_catalog_summary":{"json":formula_files.get("json"),"md":formula_files.get("md"),"rule_count":harvest.get("formula_rule_count")},"evidence_harvest_summary":{"document_count":harvest.get("document_count"),"accepted_url_count":harvest.get("accepted_url_count"),"rejected_url_count":harvest.get("rejected_url_count"),"quality_flags":harvest.get("quality_flags"),"patent_record_count":patent_harvest.get("normalized_record_count"),"patent_company_matched_count":patent_harvest.get("company_matched_record_count")},"output_files":_relativize_dict_paths(files),"categories":sections}
 
     if kipris_features:
         result["kipris_tech_ml_features"] = kipris_features
@@ -324,6 +358,8 @@ def run(company_dir:str, company_name:str|None=None)->dict[str,Any]:
         tech_json_path = agent_output_path(cdir, "tech", f"{cdir}_tech.json")
         tech_packet_path = agent_output_path(cdir, "tech", f"{cdir}_tech_agent_packet.json")
         result.setdefault("output_files", {}).update({
+            "tech_history_feature_json": _rel_project_path(tech_history_feature.get("history_feature_json", "")),
+            "tech_history_feature_csv": _rel_project_path(tech_history_feature.get("history_feature_csv", "")),
             "tech_json": _rel_project_path(tech_json_path),
             "tech_agent_packet_json": _rel_project_path(tech_packet_path),
         })

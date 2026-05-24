@@ -17,6 +17,10 @@ from __future__ import annotations
 
 from typing import Final
 
+from common.decision_label_guidance import build_decision_label_prompt_block
+
+TECH_DECISION_LABEL_GUIDE: Final[str] = build_decision_label_prompt_block("Tech Agent")
+
 SYSTEM_INSTRUCTION: Final[str] = """
 당신은 딥테크/반도체 상장기업의 기술 경쟁력, 사업화 가능성, 투자자 관점의 가치전환 가능성을 평가하는 Tech Agent다.
 
@@ -360,6 +364,9 @@ PROMPT_TEMPLATE: Final[str] = """
 [논문·IB·사업타당성 해석축]
 {literature_application_policy}
 
+[Decision label framework]
+{decision_label_guide}
+
 [개인투자자용 출력 정책]
 {investor_output_policy}
 
@@ -401,6 +408,7 @@ def build_scoring_prompt(company_name: str, collected_data: str) -> str:
         scoring_prompt=SCORING_PROMPT,
         tech_to_value_bridge_prompt=TECH_TO_VALUE_BRIDGE_PROMPT,
         literature_application_policy=LITERATURE_APPLICATION_POLICY,
+        decision_label_guide=TECH_DECISION_LABEL_GUIDE,
         investor_output_policy=INVESTOR_OUTPUT_POLICY,
         evidence_source_priority="\n".join(f"- {item}" for item in EVIDENCE_SOURCE_PRIORITY),
         evidence_dedup_policy=EVIDENCE_DEDUP_POLICY,
