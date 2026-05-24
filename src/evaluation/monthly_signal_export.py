@@ -329,20 +329,47 @@ def _valuation_signal(payload: dict[str, Any]) -> tuple[float, str]:
 
 
 def _issue_signal(payload: dict[str, Any]) -> tuple[float, str]:
+    import re as _re
     metrics = payload.get("metrics") if isinstance(payload.get("metrics"), dict) else {}
 
-    news_count = _to_float(metrics.get("news_count")) or 0.0
+    news_count = _to_float(
+        metrics.get("monthly_issue_count") or metrics.get("news_count")
+    ) or 0.0
+
+    if news_count <= 0:
+        for ev in payload.get("evidences") or []:
+            val = ev.get("value") or {}
+            if isinstance(val, dict):
+                c = _to_float(val.get("news_count") or val.get("monthly_issue_count"))
+                if c and c > 0:
+                    news_count = c
+                    break
+            elif ev.get("metric") == "news_count":
+                c = _to_float(ev.get("value"))
+                if c and c > 0:
+                    news_count = c
+                    break
+
+    if news_count <= 0:
+        for claim in (payload.get("claims") or payload.get("key_points") or []):
+            text = str(claim.get("text") or claim) if isinstance(claim, dict) else str(claim)
+            m = _re.search(r"news_count.*?(\d+)", text)
+            if m:
+                news_count = float(m.group(1))
+                break
+
     pos = _to_float(metrics.get("positive_terms")) or 0.0
     neg = _to_float(metrics.get("negative_terms")) or 0.0
 
     if news_count <= 0 and pos <= 0 and neg <= 0:
         return 0.0, "해당 월 날짜 확인 이슈 없음"
 
+    if pos <= 0 and neg <= 0:
+        signal = min(0.1, news_count / 100.0)
+        return round(signal, 4), f"이슈 {news_count:.0f}건 (감성 미집계)"
+
     signal = _clamp((pos - neg) / max(pos + neg + 3.0, 3.0))
-
-    reason = f"월내 이슈 {news_count:.0f}건, 긍정 키워드 {pos:.0f}, 부정 키워드 {neg:.0f}"
-
-    return signal, reason
+    return signal, f"월내 이슈 {news_count:.0f}건, 긍정 {pos:.0f}, 부정 {neg:.0f}"
 
 
 def _macro_signal(payload: dict[str, Any]) -> tuple[float, str]:
