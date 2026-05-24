@@ -655,6 +655,38 @@ def _event_pressure(events: List[Dict[str, Any]]) -> Dict[str, Any]:
     return {"available": True, "pressure": int(pressure), "events": scored[:8]}
 
 
+
+
+def _join_recent_text_frame(df: pd.DataFrame, text_cols: list[str], *, tail_rows: int = 30) -> str:
+    if df is None or df.empty or not text_cols:
+        return ""
+    existing: list[str] = []
+    seen: set[str] = set()
+    for col in text_cols:
+        if col in df.columns and col not in seen:
+            existing.append(col)
+            seen.add(col)
+    if not existing:
+        return ""
+    try:
+        frame = df.tail(tail_rows).loc[:, existing].copy()
+        if getattr(frame.columns, "duplicated", None) is not None:
+            frame = frame.loc[:, ~frame.columns.duplicated()]
+        frame = frame.fillna("").astype(str)
+        row_text = frame.apply(lambda row: " ".join(x for x in row.tolist() if x), axis=1)
+        return " ".join(row_text.tolist()).lower()
+    except Exception:
+        pieces: list[str] = []
+        try:
+            for _, row in df.tail(tail_rows).iterrows():
+                for col in existing:
+                    value = row.get(col, "")
+                    if pd.notna(value):
+                        pieces.append(str(value))
+        except Exception:
+            return ""
+        return " ".join(pieces).lower()
+
 def _regulation_pressure(feature_data: Dict[str, pd.DataFrame]) -> Dict[str, Any]:
     df = feature_data.get("규제") if isinstance(feature_data, dict) else None
     if df is None or not isinstance(df, pd.DataFrame) or df.empty:
@@ -662,7 +694,9 @@ def _regulation_pressure(feature_data: Dict[str, pd.DataFrame]) -> Dict[str, Any
     text_cols = [c for c in df.columns if str(c).lower() in {"title", "summary", "description", "content"}]
     if not text_cols:
         return {"available": False, "pressure": 0, "keyword_count": 0, "method": "no_text_columns"}
-    recent = " ".join(df.tail(30)[text_cols].fillna("").astype(str).agg(" ".join, axis=1).tolist()).lower()
+    recent = _join_recent_text_frame(df, text_cols, tail_rows=30)
+    if not recent:
+        return {"available": False, "pressure": 0, "keyword_count": 0, "method": "empty_recent_regulation_text"}
     keywords = [
         "export control", "restriction", "sanction", "tariff", "ban", "entity list", "bis",
         "semiconductor manufacturing equipment", "advanced computing", "advanced semiconductor",

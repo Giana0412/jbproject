@@ -3,16 +3,24 @@ from __future__ import annotations
 """
 AlphaProve historical storage facade.
 
-기본 방향은 Google Sheets를 history backend로 사용하는 것입니다.
-기존 SQLite agent_history.db는 GitHub 50MB 제한 문제 때문에 더 이상 권장하지 않습니다.
-다만 기존 import 호환을 위해 같은 함수명(save_agent_snapshot/load_agent_snapshot/list_agent_snapshots)을 유지합니다.
+2026-05 local-output patch
+--------------------------
+Chair 실행은 기본적으로 Google Sheets에 의존하지 않고 로컬에 저장한다.
+기존 Google Sheets history 흐름은 완전히 제거하지 않고, 명시적으로 opt-in 한 경우에만 사용한다.
 
-권장 환경변수:
-    ALPHAPROVE_HISTORY_BACKEND=sheets
-    ALPHAPROVE_HISTORY_SPREADSHEET_ID=<spreadsheet id>
-    ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE=<service_account.json path>
+기본값:
+    - agent snapshot: data/agent_history.db(SQLite) 또는 각 agent의 로컬 JSON
+    - Chair/Auditor run result: data/agent_history.db(SQLite) + chair 폴더 JSON/MD
 
-SQLite fallback은 명시적으로 ALPHAPROVE_HISTORY_BACKEND=sqlite일 때만 사용합니다.
+Google Sheets를 꼭 써야 하는 경우:
+    - ALPHAPROVE_HISTORY_BACKEND=sheets
+    - ALPHAPROVE_CHAIR_OUTPUT_BACKEND=sheets 또는 CHAIR_USE_GOOGLE_SHEETS=1
+    - ALPHAPROVE_HISTORY_SPREADSHEET_ID=<spreadsheet id>
+    - ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE=<service_account.json path>
+
+강제 로컬 모드:
+    - CHAIR_FORCE_LOCAL_OUTPUT=1
+    - ALPHAPROVE_DISABLE_GOOGLE_SHEETS=1
 """
 
 import os
@@ -21,17 +29,52 @@ from typing import Any, Optional
 
 
 SHEETS_BACKEND_VALUES = {"sheets", "google_sheets", "gsheets", "google"}
-SQLITE_BACKEND_VALUES = {"sqlite", "db", "local_db"}
+SQLITE_BACKEND_VALUES = {"sqlite", "db", "local_db", "local", "file", "json"}
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
+
+
+def _explicit_chair_sheets_requested() -> bool:
+    backend = os.getenv("ALPHAPROVE_CHAIR_OUTPUT_BACKEND", "").strip().lower()
+    return backend in SHEETS_BACKEND_VALUES or _env_bool("CHAIR_USE_GOOGLE_SHEETS", False)
+
+
+def google_sheets_disabled() -> bool:
+    """
+    Chair local patch용 안전장치.
+
+    .env에 ALPHAPROVE_HISTORY_SPREADSHEET_ID가 남아 있어도
+    CHAIR_FORCE_LOCAL_OUTPUT=1 또는 ALPHAPROVE_DISABLE_GOOGLE_SHEETS=1이면
+    common.agent_history는 Google Sheets backend를 타지 않는다.
+
+    단, 사용자가 ALPHAPROVE_CHAIR_OUTPUT_BACKEND=sheets 또는
+    CHAIR_USE_GOOGLE_SHEETS=1로 명시 opt-in 하면 Google Sheets를 허용한다.
+    """
+    if _explicit_chair_sheets_requested():
+        return False
+    return _env_bool("ALPHAPROVE_DISABLE_GOOGLE_SHEETS", False) or _env_bool("CHAIR_FORCE_LOCAL_OUTPUT", False)
 
 
 def _backend() -> str:
     raw = os.getenv("ALPHAPROVE_HISTORY_BACKEND", "").strip().lower()
+
+    if google_sheets_disabled():
+        return "sqlite"
+
     if raw:
         return raw
-    # 스프레드시트 ID가 있으면 명시 backend가 없어도 Google Sheets로 간주합니다.
+
+    # 스프레드시트 ID가 있으면 기존 호환을 위해 Sheets로 간주한다.
+    # 단, Chair runner는 기본적으로 CHAIR_FORCE_LOCAL_OUTPUT=1을 설정하므로
+    # 일반 Chair 실행에서는 이 분기로 들어오지 않는다.
     if os.getenv("ALPHAPROVE_HISTORY_SPREADSHEET_ID") or os.getenv("GOOGLE_SHEETS_HISTORY_SPREADSHEET_ID"):
         return "sheets"
-    # 과거 코드 호환용 fallback. 신규 작업에서는 sheets를 설정하세요.
+
     return "sqlite"
 
 
@@ -42,11 +85,11 @@ def using_google_sheets_history() -> bool:
 def history_source_label() -> str:
     if using_google_sheets_history():
         return "Google Sheets"
-    return "data/agent_history.db"
+    return "local SQLite history: data/agent_history.db"
 
 
 def init_agent_history_db(*args: Any, **kwargs: Any) -> Any:
-    """호환용 이름입니다. Sheets backend에서는 워크시트와 헤더를 준비합니다."""
+    """호환용 이름입니다. Sheets backend에서는 워크시트와 헤더를 준비하고, 로컬 모드에서는 SQLite DB를 준비합니다."""
     if using_google_sheets_history():
         from common.google_sheets_history import ensure_history_sheets, get_spreadsheet_id
 
@@ -177,11 +220,13 @@ def save_run_result(
     output_kind: str,
     payload: Any,
     spreadsheet_id: str | None = None,
+    db_path: str | Path | None = None,
     **kwargs: Any,
 ) -> Any:
-    """Chair/Auditor 결과 JSON·MD를 Google Sheets에 저장합니다.
+    """Chair/Auditor 결과 JSON·MD를 저장한다.
 
-    SQLite fallback은 의도적으로 구현하지 않습니다. 방법 2에서는 결과를 로컬 DB가 아니라 Sheets에 저장합니다.
+    - Sheets backend: 기존처럼 Google Sheets에 append
+    - Local backend: data/agent_history.db의 run_results 테이블에 append
     """
     if using_google_sheets_history():
         from common.google_sheets_history import save_run_result as _save_sheets_result
@@ -199,9 +244,19 @@ def save_run_result(
             **kwargs,
         )
 
-    raise RuntimeError(
-        "save_run_result는 Google Sheets backend에서만 지원합니다. "
-        "ALPHAPROVE_HISTORY_BACKEND=sheets 를 설정하세요."
+    from common.agent_history_sqlite import save_run_result as _save_sqlite_result
+
+    return _save_sqlite_result(
+        run_id=run_id,
+        as_of_date=as_of_date,
+        field=field,
+        company_dir=company_dir,
+        company_name=company_name,
+        agent=agent,
+        output_kind=output_kind,
+        payload=payload,
+        db_path=db_path,
+        **kwargs,
     )
 
 
@@ -214,6 +269,7 @@ def list_run_results(
     agent: str | None = None,
     output_kind: str | None = None,
     spreadsheet_id: str | None = None,
+    db_path: str | Path | None = None,
     include_payload: bool = False,
     **kwargs: Any,
 ) -> list[dict[str, Any]]:
@@ -232,19 +288,32 @@ def list_run_results(
             **kwargs,
         )
 
-    raise RuntimeError(
-        "list_run_results는 Google Sheets backend에서만 지원합니다. "
-        "ALPHAPROVE_HISTORY_BACKEND=sheets 를 설정하세요."
+    from common.agent_history_sqlite import list_run_results as _list_sqlite_results
+
+    return _list_sqlite_results(
+        run_id=run_id,
+        as_of_date=as_of_date,
+        field=field,
+        company_dir=company_dir,
+        agent=agent,
+        output_kind=output_kind,
+        db_path=db_path,
+        include_payload=include_payload,
+        **kwargs,
     )
 
 
-def load_run_result_payload(*, record_key: str, spreadsheet_id: str | None = None) -> Any:
+def load_run_result_payload(
+    *,
+    record_key: str,
+    spreadsheet_id: str | None = None,
+    db_path: str | Path | None = None,
+) -> Any:
     if using_google_sheets_history():
         from common.google_sheets_history import load_run_result_payload as _load_sheets_result_payload
 
         return _load_sheets_result_payload(record_key=record_key, spreadsheet_id=spreadsheet_id)
 
-    raise RuntimeError(
-        "load_run_result_payload는 Google Sheets backend에서만 지원합니다. "
-        "ALPHAPROVE_HISTORY_BACKEND=sheets 를 설정하세요."
-    )
+    from common.agent_history_sqlite import load_run_result_payload as _load_sqlite_result_payload
+
+    return _load_sqlite_result_payload(record_key=record_key, db_path=db_path)

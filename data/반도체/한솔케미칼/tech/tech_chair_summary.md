@@ -125,10 +125,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 한솔케미칼 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-24T12:49:38
+- 생성 시각: 2026-05-24T20:42:09
 - 종합 점수: 79.57/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 148개
+- 원천 문서 수: 154개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -170,10 +170,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] <TE ENG="Cash flows from (used in) investing activities" VALIGN="MIDDLE" WIDTH="343" HEIGHT="23" AUPDATECONT="N">투자활동현금흐름</TE> (source=data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt, keywords=현금흐름, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.hansolchemical.com)
 
 ### IP 품질
-- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.6283, signal=None (source=data/반도체/한솔케미칼/tech/hansol_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.6286, signal=None (source=data/반도체/한솔케미칼/tech/hansol_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 - [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/한솔케미칼/tech/hansol_tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 - [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/한솔케미칼/tech/hansol_tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [DIRECT_EVIDENCE] family: status=COLLECTED, count=651, score=None, signal=None (source=data/반도체/한솔케미칼/tech/hansol_tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] family: status=COLLECTED, count=657, score=None, signal=None (source=data/반도체/한솔케미칼/tech/hansol_tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 - [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=48.83, signal=IP_EVIDENCE_NEUTRAL (source=data/반도체/한솔케미칼/tech/hansol_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 
 ## 4. 다음 확인 포인트
@@ -185,12 +185,12 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 
 ## 5. URL 인식 결과 및 대체 조회 URL
 - **KIPRIS**
-  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf70c18b34e498a1fc9e62a3c9f68eb59b682bc642f5f5191edd872e1238122119f200a2ed7410700587806ad50798a5f66388bb21438e3426
-  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bfac3372bda6b2e70178c089bffc729bcd450abaec20af8b30d0e683c17bb963155cf614a19262838ee2
-  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfe04ebefba53f35edbac00a0a291121402da6412ec2e33d2a46168f9e8723fc1927544acb5f790eb3584d01a9218f30aba97a542c9b1522d9
-  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfcb7e719508a7bbaf0ff4a8daed9b34cbe10781034a44c67be206d097f4f9563ff91748f807a0217d55af93365989cb3f24cb4a126f883d95
-  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bface53c02dde095b533acd47e1efd6104107252c838d5ae87a6f8169af41feac83f5beed2abed881a5c
-  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf6d11f9c78b1fe41a8dbe1b821a4f47f72106eb50df856d9ba38e814438c34ccc2f0a6b3bb8f33701088eacb687364db6ca6429e92712f583
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c939ef37838d7979f248b24efc013628b24b7b09404a5e389fa3943a6a4f0a33dc70d4a02708f67af3ce2db0c56a0f98ee85439b0efc12ed816
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=348aaf18c46825cf02d6c2de1c78338e7e8384424434c26bada1b947c35cdac4ce97784bd6e022fcaf4de52d58874543c52ee2075f956b6cb313d6330de999c716351798567d879b
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93ed40ad8e276e0201091b9a35720d37fa99e28a6b0956600d418c3fc95d3a73836d60025f4a0698677751a941d869a22e50ef3e9a75b7b9bb
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c933104015e29aa5af8ab0b9d910ba8d7804089a08c2ce72e99f4a302dc61f55c6a1d704b9db0fe7beb19f695c4c05ba4470e39822c82ea5b1d
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c937307e90534ec1c84b9f0427b2f78151ee0bd5b922ef6a2316aa7cc02712cdd79773b90a0335b9b8514dbd5a6529985b087499ea7f6d11b4b
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c934a677ec7646dfd8dd04e9e114dd36228087dbb33c236a452dc6729decd4fb05ed69c049055b2d982700bd905853a0cab856f97cc5217a3c7
   - fallback: https://www.kipris.or.kr/khome/main.jsp
   - fallback: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88

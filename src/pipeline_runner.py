@@ -6,8 +6,11 @@ import os
 import sys
 from typing import Any, Sequence
 
+from common.stdio import configure_utf8_stdio
 from data_intake.runner import run_data_intake
 from chair_agent.graph import build_chair_graph
+
+configure_utf8_stdio()
 
 
 DEFAULT_PIPELINE_AGENTS = "macro,market,issue,finance,tech,valuation"

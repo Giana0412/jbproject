@@ -5,8 +5,11 @@ import os
 from pathlib import Path
 
 from common.output_paths import agent_output_path
+from common.stdio import configure_utf8_stdio
 
 from .graph import build_chair_graph
+
+configure_utf8_stdio()
 
 
 def _chair_env_bool(name: str, default: bool = False) -> bool:
@@ -17,9 +20,43 @@ def _chair_env_bool(name: str, default: bool = False) -> bool:
 
 
 
+SHEETS_BACKEND_VALUES = {"sheets", "google_sheets", "gsheets", "google"}
+
+
+def _sheets_output_requested() -> bool:
+    backend = os.getenv("ALPHAPROVE_CHAIR_OUTPUT_BACKEND", "").strip().lower()
+    return backend in SHEETS_BACKEND_VALUES or _chair_env_bool("CHAIR_USE_GOOGLE_SHEETS", False)
+
+
+def _prepare_chair_output_env() -> None:
+    """Chair 실행 기본값을 로컬 저장으로 고정한다.
+
+    사용자가 .env에 Google Sheets history 변수를 남겨둔 상태에서 chair를 실행하면
+    기존 코드가 Google Sheets only 모드로 들어가 로컬 chair JSON/MD 저장을 건너뛰었다.
+    이 패치 이후에는 --sheets-output 또는 CHAIR_USE_GOOGLE_SHEETS=1을 명시하지 않는 한
+    항상 로컬 저장을 우선한다.
+    """
+    if _sheets_output_requested():
+        os.environ["CHAIR_FORCE_LOCAL_OUTPUT"] = "0"
+        os.environ["ALPHAPROVE_DISABLE_GOOGLE_SHEETS"] = "0"
+        os.environ.setdefault("ALPHAPROVE_SHEETS_DB_ONLY", "1")
+        return
+
+    os.environ.setdefault("ALPHAPROVE_CHAIR_OUTPUT_BACKEND", "local")
+    os.environ.setdefault("CHAIR_FORCE_LOCAL_OUTPUT", "1")
+    os.environ.setdefault("ALPHAPROVE_DISABLE_GOOGLE_SHEETS", "1")
+    os.environ["ALPHAPROVE_HISTORY_LOCAL_WRITE_DISABLED"] = "0"
+    os.environ["ALPHAPROVE_SHEETS_DB_ONLY"] = "0"
+    # 두 번째 기준 MD와 같은 템플릿 양식을 기본값으로 고정한다.
+    # LLM 자유생성 보고서가 필요할 때만 CHAIR_FORCE_TEMPLATE_REPORT=0으로 명시한다.
+    os.environ.setdefault("CHAIR_FORCE_TEMPLATE_REPORT", "1")
+
+
 def _history_local_write_disabled() -> bool:
+    if _chair_env_bool("CHAIR_FORCE_LOCAL_OUTPUT", True) and not _sheets_output_requested():
+        return False
     backend = os.getenv("ALPHAPROVE_HISTORY_BACKEND", "").strip().lower()
-    sheets_mode = backend in {"sheets", "google_sheets", "gsheets", "google"} or bool(os.getenv("ALPHAPROVE_HISTORY_SPREADSHEET_ID"))
+    sheets_mode = backend in SHEETS_BACKEND_VALUES or bool(os.getenv("ALPHAPROVE_HISTORY_SPREADSHEET_ID"))
     db_only = _chair_env_bool("ALPHAPROVE_SHEETS_DB_ONLY", False)
     disabled = _chair_env_bool("ALPHAPROVE_HISTORY_LOCAL_WRITE_DISABLED", True)
     return sheets_mode and db_only and disabled
@@ -69,6 +106,8 @@ def _invoke_graph_with_intake_guard(graph, initial_state: dict, *, run_intake: b
 
 
 def run_chair(company_dir: str, company: str, *, run_intake: bool | None = None) -> int:
+    _prepare_chair_output_env()
+
     # Chair standalone default remains backward-compatible: run Data Intake first.
     # Explicit --no-intake must override this default completely.
     if run_intake is None:
@@ -84,6 +123,7 @@ def run_chair(company_dir: str, company: str, *, run_intake: bool | None = None)
     print(f"{'='*60}")
     print(f" Chair Agent 실행: {company} ({company_dir})")
     print(f" Data Intake 선행 실행: {'ON' if run_intake else 'OFF'}")
+    print(f" 저장 방식: {'Google Sheets' if _sheets_output_requested() else 'LOCAL(data/<field>/<company>/chair)'}")
     print(f"{'='*60}")
 
     graph = build_chair_graph()
@@ -134,6 +174,27 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="이번 Chair 실행에서만 Data Intake 선행 실행을 끕니다.",
     )
+    parser.add_argument(
+        "--local-output",
+        action="store_true",
+        help="Google Sheets를 사용하지 않고 로컬 chair 폴더에 저장합니다. 기본값입니다.",
+    )
+    parser.add_argument(
+        "--sheets-output",
+        action="store_true",
+        help="기존 Google Sheets history 저장 방식을 명시적으로 사용합니다.",
+    )
     args = parser.parse_args(argv)
+
+    if getattr(args, "sheets_output", False):
+        os.environ["ALPHAPROVE_CHAIR_OUTPUT_BACKEND"] = "sheets"
+        os.environ["CHAIR_USE_GOOGLE_SHEETS"] = "1"
+        os.environ["CHAIR_FORCE_LOCAL_OUTPUT"] = "0"
+        os.environ["ALPHAPROVE_DISABLE_GOOGLE_SHEETS"] = "0"
+    elif getattr(args, "local_output", False):
+        os.environ["ALPHAPROVE_CHAIR_OUTPUT_BACKEND"] = "local"
+        os.environ["CHAIR_FORCE_LOCAL_OUTPUT"] = "1"
+        os.environ["ALPHAPROVE_DISABLE_GOOGLE_SHEETS"] = "1"
+
     run_intake = False if getattr(args, "no_intake", False) else (True if args.run_intake else None)
     return run_chair(args.company_dir, args.company, run_intake=run_intake)

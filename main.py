@@ -10,6 +10,10 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from common.stdio import configure_utf8_stdio
+
+configure_utf8_stdio()
+
 AGENT_MAP = {
     "intake": ("data_intake.runner", "main"),
     "data-intake": ("data_intake.runner", "main"),

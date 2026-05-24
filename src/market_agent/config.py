@@ -9,7 +9,9 @@ from common.data_paths import field_data_file
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-MARKET_WORKBOOK_PATH = field_data_file("Market_통합.xlsx")
+MARKET_EXCEL_DIR = Path(os.getenv("MARKET_EXCEL_DIR", "") or (BASE_DIR / "data" / "market_excel"))
+MARKET_EXCEL_DIR.mkdir(parents=True, exist_ok=True)
+MARKET_WORKBOOK_PATH = str(MARKET_EXCEL_DIR / "Market_통합.xlsx")
 
 def _env_first(*names: str, default: str = "") -> str:
     for name in names:

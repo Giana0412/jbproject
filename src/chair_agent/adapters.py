@@ -22,7 +22,7 @@ HISTORY_TRUE_VALUES = {"1", "true", "yes", "y", "on"}
 def _history_mode_enabled() -> bool:
     """
     Chair adapter가 각 agent를 새로 실행하지 않고
-    Google Sheets history에서 as_of_date snapshot을 읽도록 하는 모드.
+    저장된 agent history에서 as_of_date snapshot을 읽도록 하는 모드.
     """
     value = os.getenv("ALPHAPROVE_USE_AGENT_HISTORY", "")
     return str(value).strip().lower() in HISTORY_TRUE_VALUES
@@ -51,7 +51,7 @@ def _load_history_for_chair(
 ) -> dict | None:
     """
     history mode가 꺼져 있으면 None.
-    켜져 있으면 Google Sheets history에서 snapshot을 읽는다.
+    켜져 있으면 설정된 history backend(local SQLite 또는 Google Sheets)에서 snapshot을 읽는다.
 
     중요:
     history mode에서 snapshot이 없으면 최신 agent를 실행하지 않고 실패시킨다.
@@ -75,11 +75,11 @@ def _load_history_for_chair(
             "[Agent History Missing] "
             f"field={field}, as_of_date={as_of_date}, "
             f"company_dir={company_dir}, agent={agent_name} snapshot이 없습니다. "
-            "먼저 scripts/archive_agent_outputs_to_google_sheets.py로 저장하세요."
+            "먼저 scripts/archive_agent_outputs_to_history_db.py 또는 archive_agent_outputs_to_google_sheets.py로 저장하세요."
         )
 
     print(
-        f"[Google Sheets History Replay] loaded from {history_source_label()}: "
+        f"[Agent History Replay] loaded from {history_source_label()}: "
         f"field={field}, as_of_date={as_of_date}, "
         f"company_dir={company_dir}, company={company}, agent={agent_name}",
         flush=True,

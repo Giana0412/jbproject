@@ -1,7 +1,7 @@
 {
   "agent": "tech",
   "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
-  "created_at": "2026-05-24T12:49:12",
+  "created_at": "2026-05-24T20:41:34",
   "field": "반도체",
   "company": "한솔케미칼",
   "company_name": "한솔케미칼",
@@ -29,7 +29,7 @@
     "ip_evidence_bridge_adjustment_points": 0.0,
     "ip_evidence_bridge_signal": "IP_EVIDENCE_NEUTRAL",
     "rubric_source": "src/tech_agent/prompts.py",
-    "bridge_policy_summary": "",
+    "bridge_policy_summary": "Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다. 판단 순서는 다음과 같다. 1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가? 2. 양산성과 확장성이 확인되는가? 3. 고객 채택 또는 매출 전환 가능성을 설명할 수 있는가? 4. 특허/IP가 방어력, 협상력, 라이선스 가능성, 공급망 지위로 작동할 수 있는가? 5. R&D와 특허가 단순 투입/산출에 머무르지 않고 상업화 결과로 이어지는가? 6. CAPEX, 운",
     "ip_evidence_composite_bridge_signal": "IP_EVIDENCE_NEUTRAL",
     "ip_evidence_composite_adjustment_points": 0.0,
     "ip_evidence_composite_data_coverage_rate": 1.0,
@@ -39,10 +39,10 @@
     "ip_evidence_adjusted_score": 84.0,
     "ip_evidence_formula": "final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points",
     "ip_evidence_adjusted_grade": "COMMERCIALIZATION_WATCH",
-    "investor_final_tech_score": 76.87,
+    "investor_final_tech_score": 75.72,
     "investor_final_tech_grade": {
       "code": "TECH_TO_VALUE_READY",
-      "label": "사업화 연결성이 확인되는 준비형",
+      "label": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
       "threshold": 68.0
     },
     "value_evidence_score": 79.57,
@@ -107,14 +107,14 @@
     }
   ],
   "ip_quant_signals": {
-    "normalized_patent_text_records": 6788,
-    "company_matched_patents": 4808,
-    "registered_patents": 1831,
-    "alive_patents": 4065,
-    "recent_5y_patents": 2562,
+    "normalized_patent_text_records": 6860,
+    "company_matched_patents": 4880,
+    "registered_patents": 1869,
+    "alive_patents": 4143,
+    "recent_5y_patents": 2622,
     "ipc_cpc_classes": 217,
     "core_ipc_h01l_patents": null,
-    "keyword_matches": 10467
+    "keyword_matches": 10494
   },
   "selected_ml": {
     "peer_ml": {
@@ -124,9 +124,9 @@
       "cluster_name": "반도체 후공정/패키징 cluster"
     },
     "tech_ip_strength": {
-      "score": 71.2,
+      "score": 71.37,
       "percentile": 50.0,
-      "patent_momentum_score": 64.96,
+      "patent_momentum_score": 65.3,
       "dominant_topic": null
     },
     "technology_differentiation": {
@@ -146,20 +146,20 @@
       "direct_dimension_count": 4
     },
     "ip_legal_stability": {
-      "total_patents": 651,
-      "registered_patents_estimated": 409,
-      "alive_patents_estimated": 347,
-      "negative_disposal_patents_estimated": 166,
-      "registration_rate_estimated": 0.6283,
-      "alive_rate_among_registered_estimated": 0.8484,
-      "negative_disposal_rate_estimated": 0.255,
+      "total_patents": 657,
+      "registered_patents_estimated": 413,
+      "alive_patents_estimated": 351,
+      "negative_disposal_patents_estimated": 165,
+      "registration_rate_estimated": 0.6286,
+      "alive_rate_among_registered_estimated": 0.8499,
+      "negative_disposal_rate_estimated": 0.2511,
       "right_holder_coverage": 1.0,
       "right_transfer_history_coverage": 0.0,
       "fee_payment_status_coverage": 0.0,
       "abstract_coverage": 1.0,
-      "drawing_coverage": 0.8618,
-      "legal_stability_score_estimated": 71.58,
-      "kipris_tech_ml_score": 71.58,
+      "drawing_coverage": 0.8584,
+      "legal_stability_score_estimated": 71.72,
+      "kipris_tech_ml_score": 71.72,
       "bridge_adjustment_points": 1.0,
       "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
       "usage_rule": "KIPRIS normalized bibliographic/legal fields 기반 권리 안정성 추정치입니다. 등록률·존속률·부정 처분 비중·권리자/연차료 커버리지를 Tech-to-Value Bridge의 보조 조정 신호로만 사용합니다.",
@@ -167,14 +167,14 @@
     },
     "ip_claim_scope": {
       "status": "FALLBACK_ESTIMATED",
-      "target_patent_count": 651,
+      "target_patent_count": 657,
       "patents_with_claims": 0,
       "claim_collection_coverage": 0.0,
       "claim_count": 0,
       "independent_claim_count_estimated": 0,
       "avg_claims_per_patent": null,
       "independent_claim_ratio": null,
-      "claim_defense_score_estimated": 28.94,
+      "claim_defense_score_estimated": 28.83,
       "parse_error_count": null,
       "bridge_adjustment_points": -0.5,
       "bridge_signal": "IP_CLAIM_FALLBACK_ESTIMATED",
@@ -183,7 +183,7 @@
     },
     "ip_citation_impact": {
       "status": "FALLBACK_ESTIMATED",
-      "target_patent_count": 651,
+      "target_patent_count": 657,
       "patents_with_citation_data": null,
       "citation_collection_coverage": 0.0,
       "forward_citation_count_total": null,
@@ -206,13 +206,13 @@
     },
     "ip_global_extension": {
       "status": "FALLBACK_ESTIMATED",
-      "target_patent_count": 651,
+      "target_patent_count": 657,
       "family_record_count": 0,
       "patents_with_family": 0,
       "patents_with_overseas_family": null,
       "overseas_family_record_count": null,
       "family_collection_coverage": null,
-      "overseas_family_patent_rate": 0.8725,
+      "overseas_family_patent_rate": 0.8843,
       "pct_patents": null,
       "us_patents": null,
       "jp_patents": null,
@@ -241,8 +241,8 @@
           "feature_status": "OK",
           "source_file": "data\\반도체\\한솔케미칼\\tech\\tech_ip_legal_features.json",
           "weight": 0.25,
-          "score_estimated": 71.58,
-          "weighted_contribution_points": 17.89,
+          "score_estimated": 71.72,
+          "weighted_contribution_points": 17.93,
           "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
           "bridge_adjustment_points": 1.0
         },
@@ -253,8 +253,8 @@
           "feature_status": "FALLBACK_ESTIMATED",
           "source_file": "data\\반도체\\한솔케미칼\\tech\\tech_ip_claim_features.json",
           "weight": 0.3,
-          "score_estimated": 28.94,
-          "weighted_contribution_points": 8.68,
+          "score_estimated": 28.83,
+          "weighted_contribution_points": 8.65,
           "bridge_signal": "IP_CLAIM_FALLBACK_ESTIMATED",
           "bridge_adjustment_points": -0.5
         },
@@ -290,31 +290,31 @@
     "ip_evidence_bridge_signal": "IP_EVIDENCE_NEUTRAL",
     "ip_evidence_bridge_adjustment_points": 0.0,
     "final_bridge_score_after_ip_evidence": 84.0,
-    "investor_final_tech_score": 76.87,
+    "investor_final_tech_score": 75.72,
     "investor_final_tech_grade": {
       "code": "TECH_TO_VALUE_READY",
-      "label": "사업화 연결성이 확인되는 준비형",
+      "label": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
       "threshold": 68.0
     },
     "investor_evidence_count": 9,
     "excel_quantified_evidence_score": 85.0,
-    "commercialization_and_funding_signal_score": null
+    "commercialization_and_funding_signal_score": 73.0
   },
   "ip_legal_features": {
-    "total_patents": 651,
-    "registered_patents_estimated": 409,
-    "alive_patents_estimated": 347,
-    "negative_disposal_patents_estimated": 166,
-    "registration_rate_estimated": 0.6283,
-    "alive_rate_among_registered_estimated": 0.8484,
-    "negative_disposal_rate_estimated": 0.255,
+    "total_patents": 657,
+    "registered_patents_estimated": 413,
+    "alive_patents_estimated": 351,
+    "negative_disposal_patents_estimated": 165,
+    "registration_rate_estimated": 0.6286,
+    "alive_rate_among_registered_estimated": 0.8499,
+    "negative_disposal_rate_estimated": 0.2511,
     "right_holder_coverage": 1.0,
     "right_transfer_history_coverage": 0.0,
     "fee_payment_status_coverage": 0.0,
     "abstract_coverage": 1.0,
-    "drawing_coverage": 0.8618,
-    "legal_stability_score_estimated": 71.58,
-    "kipris_tech_ml_score": 71.58,
+    "drawing_coverage": 0.8584,
+    "legal_stability_score_estimated": 71.72,
+    "kipris_tech_ml_score": 71.72,
     "bridge_adjustment_points": 1.0,
     "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
     "usage_rule": "KIPRIS normalized bibliographic/legal fields 기반 권리 안정성 추정치입니다. 등록률·존속률·부정 처분 비중·권리자/연차료 커버리지를 Tech-to-Value Bridge의 보조 조정 신호로만 사용합니다.",
@@ -323,14 +323,14 @@
   "ip_legal_feature_merge_status": "MERGED",
   "ip_claim_features": {
     "status": "FALLBACK_ESTIMATED",
-    "target_patent_count": 651,
+    "target_patent_count": 657,
     "patents_with_claims": 0,
     "claim_collection_coverage": 0.0,
     "claim_count": 0,
     "independent_claim_count_estimated": 0,
     "avg_claims_per_patent": null,
     "independent_claim_ratio": null,
-    "claim_defense_score_estimated": 28.94,
+    "claim_defense_score_estimated": 28.83,
     "parse_error_count": null,
     "bridge_adjustment_points": -0.5,
     "bridge_signal": "IP_CLAIM_FALLBACK_ESTIMATED",
@@ -340,7 +340,7 @@
   "ip_claim_feature_merge_status": "MERGED",
   "ip_citation_features": {
     "status": "FALLBACK_ESTIMATED",
-    "target_patent_count": 651,
+    "target_patent_count": 657,
     "patents_with_citation_data": null,
     "citation_collection_coverage": 0.0,
     "forward_citation_count_total": null,
@@ -364,13 +364,13 @@
   "ip_citation_feature_merge_status": "MERGED",
   "ip_family_features": {
     "status": "FALLBACK_ESTIMATED",
-    "target_patent_count": 651,
+    "target_patent_count": 657,
     "family_record_count": 0,
     "patents_with_family": 0,
     "patents_with_overseas_family": null,
     "overseas_family_record_count": null,
     "family_collection_coverage": null,
-    "overseas_family_patent_rate": 0.8725,
+    "overseas_family_patent_rate": 0.8843,
     "pct_patents": null,
     "us_patents": null,
     "jp_patents": null,
@@ -396,17 +396,17 @@
     "components": {
       "legal_stability": {
         "status": "OK",
-        "score_estimated": 71.58,
+        "score_estimated": 71.72,
         "weight": 0.25,
-        "weighted_contribution_points": 17.89,
+        "weighted_contribution_points": 17.93,
         "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
         "bridge_adjustment_points": 1.0
       },
       "claim_defense": {
         "status": "OK",
-        "score_estimated": 28.94,
+        "score_estimated": 28.83,
         "weight": 0.3,
-        "weighted_contribution_points": 8.68,
+        "weighted_contribution_points": 8.65,
         "bridge_signal": "IP_CLAIM_FALLBACK_ESTIMATED",
         "bridge_adjustment_points": -0.5
       },
@@ -482,19 +482,69 @@
   ],
   "prompt_policy_alignment": {
     "final_tech_score_policy": {
-      "weights": {},
-      "grade_thresholds": {}
+      "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
+      "weights": {
+        "tech_to_value_bridge": 0.4,
+        "ip_evidence_composite": 0.2,
+        "excel_quantified_evidence": 0.15,
+        "evidence_confidence": 0.15,
+        "commercialization_and_funding_signal": 0.1
+      },
+      "grade_thresholds": {
+        "INVESTOR_TECH_CONVICTION": 82,
+        "TECH_TO_VALUE_READY": 68,
+        "COMMERCIALIZATION_WATCH": 52,
+        "EVIDENCE_WEAK_OR_EARLY": 0
+      },
+      "score_caps": {
+        "no_product_or_process_link": 65,
+        "no_customer_or_commercialization_evidence": 72,
+        "ip_quality_missing_or_api_limited": 78,
+        "mostly_unverified_sources": 60,
+        "high_dilution_without_growth_use": 70
+      },
+      "interpretation": {
+        "INVESTOR_TECH_CONVICTION": "기술/IP/양산/고객/수익성 근거가 다층적으로 확인되어 개인투자자용 기술 확신도가 높음",
+        "TECH_TO_VALUE_READY": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
+        "COMMERCIALIZATION_WATCH": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
+        "EVIDENCE_WEAK_OR_EARLY": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요"
+      }
     },
-    "tech_to_value_bridge_prompt": "",
-    "investor_output_policy": "",
-    "literature_application_policy": "",
-    "data_quality_policy": "",
-    "capital_and_dilution_policy": "",
-    "evidence_dedup_policy": ""
+    "tech_to_value_bridge_prompt": "Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다.\n판단 순서는 다음과 같다.\n1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가?\n2. 양산성과 확장성이 확인되는가?\n3. 고객 채택 또는 매출 전환 가능성을 설명할 수 있는가?\n4. 특허/IP가 방어력, 협상력, 라이선스 가능성, 공급망 지위로 작동할 수 있는가?\n5. R&D와 특허가 단순 투입/산출에 머무르지 않고 상업화 결과로 이어지는가?\n6. CAPEX, 운전자본, 원가율, ASP, 마진, FCFF 등 사업타당성/Valuation 변수와 연결되는가?\n7. CB/BW·유상증자·정부과제·기술이전 등 자금조달/성장투자 신호가 기술사업화와 연결되는가?\n8. 재무 성과와 아직 연결되지 않았다면 어떤 watch point를 추적해야 하는가?\n\n판정 라벨:\n- VALUE_CONVERSION_CONFIRMED: 기술/IP/양산/고객/매출 또는 마진 개선 근거가 다층적으로 확인됨\n- TECH_TO_VALUE_READY: 가치전환 준비도가 높지만 일부 재무성과 확인은 추가 필요\n- COMMERCIALIZATION_WATCH: 기술성은 있으나 고객 채택·양산·매출 전환을 계속 추적해야 함\n- TECH_FINANCE_GAP: 기술/R&D는 있으나 자금소요·희석·현금흐름 부담 대비 사업화 근거가 약함\n- TECH_EVIDENCE_WEAK: 핵심 근거가 부족하거나 특허/IP 품질·출처 신뢰도가 낮음",
+    "investor_output_policy": "개인투자자용 Tech 산출물 작성 원칙:\n- 최상단에는 하나의 최종 Tech 점수와 판정을 제시한다.\n- 보조 점수는 최종 점수의 구성요소로만 제시하고, 서로 다른 결론처럼 보이게 나열하지 않는다.\n- 모든 점수는 최소 1개 이상의 근거와 연결한다.\n- 근거는 Excel 기반 정량 근거, KIPRIS/IP 근거, DART/IR/공시 근거, Tech-to-Value Bridge 근거, Tech Agent 해석 근거로 구분한다.\n- 동일 문장, 동일 수치, 동일 출처에서 반복되는 근거는 1회만 사용한다.\n- 확인 제한이 발생하면 숨기지 말고, 어떤 수집/권한/파일/API가 부족한지 명시한다.\n- “좋다/나쁘다”보다 “무엇은 확인되었고, 무엇은 아직 가치전환 근거가 부족한지”를 분리한다.\n- 최종 결론은 매수/매도 직접 권유가 아니라 Chair Agent가 활용할 기술근거 기반 보조 판단으로 작성한다.",
+    "literature_application_policy": "논문·IB·사업타당성 자료 반영 원칙:\n- Financing Deep Tech / Deep Tech Revolution / Missing Middle 계열 자료의 핵심은 딥테크의 자금공백, 긴 개발주기, 높은 CAPEX, 정보비대칭이다.\n  따라서 기술이 “투자 가능한 기업가치”로 전환되려면 기술성뿐 아니라 양산·고객·자금조달·시장 수요가 함께 확인되어야 한다.\n- R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 intermediate result, 고객 채택·매출·마진은 commercial outcome이라는 구분이다.\n  따라서 R&D 비용이 높다는 이유만으로 높은 점수를 주지 않는다.\n- Market Value and Patent Citations, patent family/citation 계열 연구의 핵심은 특허 건수보다 인용, 패밀리, 권리 범위, 존속/등록 상태 등 특허 품질이 중요하다는 점이다.\n  따라서 KIPRIS/IP Evidence는 count보다 quality와 핵심 제품 연결성을 우선한다.\n- 기술 M&A spillover와 patent-text similarity 연구의 핵심은 기술 유사성/차별성이 시장가치 신호가 될 수 있다는 점이다.\n  따라서 peer similarity, cluster, reference universe 결과는 기술 포지션과 대체가능성 판단에 사용한다.\n- 사업타당성/Financial Modeling/IB 자료의 핵심은 기술 근거가 Sales, COGS, CAPEX, Working Capital, WACC, FCFF, IRR, Valuation narrative로 연결되어야 한다는 점이다.\n  따라서 수익성 기여 점수는 매출·마진·원가·CAPEX·FCF 연결 근거가 있을 때만 높인다.\n- Equity Issues and Offering Dilution, CB/BW/SEO 관련 자료의 핵심은 성장자금과 희석/오버행 리스크를 구분해야 한다는 점이다.\n  따라서 희석성 자금조달은 목적·규모·반복성·기술사업화 연결 근거를 함께 본다.\n- 정부 R&D funding 연구의 핵심은 정부지원 자체보다 기술혁신 역량을 매개로 경영성과 개선에 연결되는지 확인해야 한다는 점이다.\n  따라서 정부과제는 긍정 신호가 될 수 있으나, 제품화·매출화 근거 없이 과대평가하지 않는다.",
+    "data_quality_policy": "데이터 품질 판정 기준:\n- OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨\n- FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨\n- PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요\n- MISSING: 필수 원천 파일 또는 필수 수치가 없음\n- API_PERMISSION_LIMITED: KIPRIS Plus, 뉴스 API, 외부 API 권한/승인 문제로 미수집\n- UNVERIFIED: LLM 또는 2차 요약에는 있으나 원천 근거가 없음\n\n점수 산정 시 OK와 FALLBACK_LOCAL_PROXY는 구분해서 표시한다.\nFALLBACK_LOCAL_PROXY는 사용할 수 있으나, Plus API 기반 claim/citation/family가 없는 경우 IP 품질 점수 상한을 보수적으로 둔다.",
+    "capital_and_dilution_policy": "딥테크 자금조달·희석 리스크 해석 원칙:\n- CB/BW, 유상증자, 정부과제, 기술이전은 Tech Agent의 핵심 기술점수에 직접 과대 반영하지 않고 투자 지속성·사업화 가능성의 보조 신호로 사용한다.\n- CB/BW 발행잔액/시가총액, 전환가액/현재주가, 최근 1년 메자닌 발행, 최근 2년 유상증자 횟수, 증자규모/기존주식수, 3자배정/주주배정 여부는 희석·오버행 watch point로 분리한다.\n- 희석성 자금조달이라도 시설투자, R&D, 양산, 고객사 대응 CAPEX처럼 기술사업화 목적이 명확하면 GROWTH_FINANCING 후보로 본다.\n- 운영자금/채무상환 목적이 반복되고 기술사업화 근거가 약하면 DILUTION_WATCH, OVERHANG_RISK, CASH_BURN_RISK 후보로 본다.\n- 이 항목은 Chair/Finance/Valuation Agent와 연결될 보조 레이어이며, Tech 점수에서는 투자 지속성과 Tech-to-Value Bridge 조정 근거로만 사용한다.",
+    "evidence_dedup_policy": "중복 제거 기준:\n- 같은 파일/같은 지표/같은 숫자가 반복되면 한 번만 사용한다.\n- 특허 건수, 청구항 수, 등록률, 존속률, 인용, 패밀리처럼 같은 의미의 수치가 여러 파일에 있으면 최신 공통 feature json 또는 IP Evidence Composite를 우선한다.\n- Excel 템플릿 항목은 실제 기업별 content, metric_value, source_text, evidence가 있는 행만 근거로 사용한다.\n- 뉴스/설명 문장보다 CSV·JSON·KIPRIS·Excel·DART에서 직접 나온 수치를 우선한다.\n- agent_output_unverified, self_generated, 추정 문장은 핵심 점수 근거로 쓰지 않는다.\n- 동일 특허가 원천 CSV와 normalized CSV에 중복 존재하면 원천 CSV 1건으로 본다.\n- 고객사/수주/양산/정부과제/기술이전은 같은 사건을 여러 기사에서 반복 언급해도 1건으로 본다."
   },
   "final_tech_score_policy": {
-    "weights": {},
-    "grade_thresholds": {}
+    "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
+    "weights": {
+      "tech_to_value_bridge": 0.4,
+      "ip_evidence_composite": 0.2,
+      "excel_quantified_evidence": 0.15,
+      "evidence_confidence": 0.15,
+      "commercialization_and_funding_signal": 0.1
+    },
+    "grade_thresholds": {
+      "INVESTOR_TECH_CONVICTION": 82,
+      "TECH_TO_VALUE_READY": 68,
+      "COMMERCIALIZATION_WATCH": 52,
+      "EVIDENCE_WEAK_OR_EARLY": 0
+    },
+    "score_caps": {
+      "no_product_or_process_link": 65,
+      "no_customer_or_commercialization_evidence": 72,
+      "ip_quality_missing_or_api_limited": 78,
+      "mostly_unverified_sources": 60,
+      "high_dilution_without_growth_use": 70
+    },
+    "interpretation": {
+      "INVESTOR_TECH_CONVICTION": "기술/IP/양산/고객/수익성 근거가 다층적으로 확인되어 개인투자자용 기술 확신도가 높음",
+      "TECH_TO_VALUE_READY": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
+      "COMMERCIALIZATION_WATCH": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
+      "EVIDENCE_WEAK_OR_EARLY": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요"
+    }
   },
   "detail_files": {
     "report_md": "data/반도체/한솔케미칼/tech/hansol_tech_high_quality_report.md",
@@ -521,7 +571,7 @@
     "company_name": "한솔케미칼",
     "field": "반도체",
     "status": "OK",
-    "created_at": "2026-05-24T12:46:11",
+    "created_at": "2026-05-24T20:38:25",
     "weights": {
       "legal_stability": 0.25,
       "claim_defense": 0.3,
@@ -536,8 +586,8 @@
         "feature_status": "OK",
         "source_file": "data\\반도체\\한솔케미칼\\tech\\tech_ip_legal_features.json",
         "weight": 0.25,
-        "score_estimated": 71.58,
-        "weighted_contribution_points": 17.89,
+        "score_estimated": 71.72,
+        "weighted_contribution_points": 17.93,
         "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
         "bridge_adjustment_points": 1.0
       },
@@ -548,8 +598,8 @@
         "feature_status": "FALLBACK_ESTIMATED",
         "source_file": "data\\반도체\\한솔케미칼\\tech\\tech_ip_claim_features.json",
         "weight": 0.3,
-        "score_estimated": 28.94,
-        "weighted_contribution_points": 8.68,
+        "score_estimated": 28.83,
+        "weighted_contribution_points": 8.65,
         "bridge_signal": "IP_CLAIM_FALLBACK_ESTIMATED",
         "bridge_adjustment_points": -0.5
       },
@@ -617,25 +667,26 @@
     "tech_full_appendix_json": ""
   },
   "ip_evidence_bridge_adjustment_status": "APPLIED",
-  "ip_evidence_bridge_adjustment_applied_at": "2026-05-24T12:49:18",
+  "ip_evidence_bridge_adjustment_applied_at": "2026-05-24T20:41:50",
   "tech_investor_view": {
     "version": "tech-investor-scorecard-v2",
-    "generated_at": "2026-05-24T12:49:45",
+    "generated_at": "2026-05-24T20:42:25",
     "company_slug": "hansol",
     "company_name": "한솔케미칼",
-    "final_tech_investor_score": 76.87,
+    "final_tech_investor_score": 75.72,
     "final_tech_investor_grade": {
       "code": "TECH_TO_VALUE_READY",
-      "label": "사업화 연결성이 확인되는 준비형",
+      "label": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
       "threshold": 68.0
     },
     "score_policy": {
-      "description": "개인투자자용 최종 Tech 점수 정책을 불러오지 못해 기본 가중치를 사용합니다.",
+      "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
       "weights": {
-        "tech_to_value_bridge": 0.45,
+        "tech_to_value_bridge": 0.4,
         "ip_evidence_composite": 0.2,
-        "excel_quantified_evidence": 0.2,
-        "evidence_confidence": 0.15
+        "excel_quantified_evidence": 0.15,
+        "evidence_confidence": 0.15,
+        "commercialization_and_funding_signal": 0.1
       },
       "grade_thresholds": {
         "INVESTOR_TECH_CONVICTION": 82,
@@ -643,38 +694,75 @@
         "COMMERCIALIZATION_WATCH": 52,
         "EVIDENCE_WEAK_OR_EARLY": 0
       },
-      "score_caps": null
+      "score_caps": {
+        "no_product_or_process_link": 65,
+        "no_customer_or_commercialization_evidence": 72,
+        "ip_quality_missing_or_api_limited": 78,
+        "mostly_unverified_sources": 60,
+        "high_dilution_without_growth_use": 70
+      }
     },
     "prompt_policy_alignment": {
       "final_score_policy": {
-        "description": "개인투자자용 최종 Tech 점수 정책을 불러오지 못해 기본 가중치를 사용합니다.",
+        "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
         "weights": {
-          "tech_to_value_bridge": 0.45,
+          "tech_to_value_bridge": 0.4,
           "ip_evidence_composite": 0.2,
-          "excel_quantified_evidence": 0.2,
-          "evidence_confidence": 0.15
+          "excel_quantified_evidence": 0.15,
+          "evidence_confidence": 0.15,
+          "commercialization_and_funding_signal": 0.1
         },
         "grade_thresholds": {
           "INVESTOR_TECH_CONVICTION": 82,
           "TECH_TO_VALUE_READY": 68,
           "COMMERCIALIZATION_WATCH": 52,
           "EVIDENCE_WEAK_OR_EARLY": 0
+        },
+        "score_caps": {
+          "no_product_or_process_link": 65,
+          "no_customer_or_commercialization_evidence": 72,
+          "ip_quality_missing_or_api_limited": 78,
+          "mostly_unverified_sources": 60,
+          "high_dilution_without_growth_use": 70
+        },
+        "interpretation": {
+          "INVESTOR_TECH_CONVICTION": "기술/IP/양산/고객/수익성 근거가 다층적으로 확인되어 개인투자자용 기술 확신도가 높음",
+          "TECH_TO_VALUE_READY": "기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요",
+          "COMMERCIALIZATION_WATCH": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
+          "EVIDENCE_WEAK_OR_EARLY": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요"
         }
       },
-      "criteria_map": {},
-      "tech_to_value_bridge_prompt": "",
-      "investor_output_policy": "",
-      "literature_application_policy": "",
-      "data_quality_policy": "",
-      "capital_and_dilution_policy": "",
-      "evidence_dedup_policy": "",
-      "evidence_source_priority": []
+      "criteria_map": {
+        "technical_differentiation": "기술 차별성",
+        "manufacturability": "양산성",
+        "customer_adoption": "고객 채택도",
+        "profit_contribution": "수익성 기여",
+        "scalability": "확장성",
+        "entry_barrier": "진입장벽",
+        "investment_continuity": "투자 지속성"
+      },
+      "tech_to_value_bridge_prompt": "Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다.\n판단 순서는 다음과 같다.\n1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가?\n2. 양산성과 확장성이 확인되는가?\n3. 고객 채택 또는 매출 전환 가능성을 설명할 수 있는가?\n4. 특허/IP가 방어력, 협상력, 라이선스 가능성, 공급망 지위로 작동할 수 있는가?\n5. R&D와 특허가 단순 투입/산출에 머무르지 않고 상업화 결과로 이어지는가?\n6. CAPEX, 운전자본, 원가율, ASP, 마진, FCFF 등 사업타당성/Valuation 변수와 연결되는가?\n7. CB/BW·유상증자·정부과제·기술이전 등 자금조달/성장투자 신호가 기술사업화와 연결되는가?\n8. 재무 성과와 아직 연결되지 않았다면 어떤 watch point를 추적해야 하는가?\n\n판정 라벨:\n- VALUE_CONVERSION_CONFIRMED: 기술/IP/양산/고객/매출 또는 마진 개선 근거가 다층적으로 확인됨\n- TECH_TO_VALUE_READY: 가치전환 준비도가 높지만 일부 재무성과 확인은 추가 필요\n- COMMERCIALIZATION_WATCH: 기술성은 있으나 고객 채택·양산·매출 전환을 계속 추적해야 함\n- TECH_FINANCE_GAP: 기술/R&D는 있으나 자금소요·희석·현금흐름 부담 대비 사업화 근거가 약함\n- TECH_EVIDENCE_WEAK: 핵심 근거가 부족하거나 특허/IP 품질·출처 신뢰도가 낮음",
+      "investor_output_policy": "개인투자자용 Tech 산출물 작성 원칙:\n- 최상단에는 하나의 최종 Tech 점수와 판정을 제시한다.\n- 보조 점수는 최종 점수의 구성요소로만 제시하고, 서로 다른 결론처럼 보이게 나열하지 않는다.\n- 모든 점수는 최소 1개 이상의 근거와 연결한다.\n- 근거는 Excel 기반 정량 근거, KIPRIS/IP 근거, DART/IR/공시 근거, Tech-to-Value Bridge 근거, Tech Agent 해석 근거로 구분한다.\n- 동일 문장, 동일 수치, 동일 출처에서 반복되는 근거는 1회만 사용한다.\n- 확인 제한이 발생하면 숨기지 말고, 어떤 수집/권한/파일/API가 부족한지 명시한다.\n- “좋다/나쁘다”보다 “무엇은 확인되었고, 무엇은 아직 가치전환 근거가 부족한지”를 분리한다.\n- 최종 결론은 매수/매도 직접 권유가 아니라 Chair Agent가 활용할 기술근거 기반 보조 판단으로 작성한다.",
+      "literature_application_policy": "논문·IB·사업타당성 자료 반영 원칙:\n- Financing Deep Tech / Deep Tech Revolution / Missing Middle 계열 자료의 핵심은 딥테크의 자금공백, 긴 개발주기, 높은 CAPEX, 정보비대칭이다.\n  따라서 기술이 “투자 가능한 기업가치”로 전환되려면 기술성뿐 아니라 양산·고객·자금조달·시장 수요가 함께 확인되어야 한다.\n- R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 intermediate result, 고객 채택·매출·마진은 commercial outcome이라는 구분이다.\n  따라서 R&D 비용이 높다는 이유만으로 높은 점수를 주지 않는다.\n- Market Value and Patent Citations, patent family/citation 계열 연구의 핵심은 특허 건수보다 인용, 패밀리, 권리 범위, 존속/등록 상태 등 특허 품질이 중요하다는 점이다.\n  따라서 KIPRIS/IP Evidence는 count보다 quality와 핵심 제품 연결성을 우선한다.\n- 기술 M&A spillover와 patent-text similarity 연구의 핵심은 기술 유사성/차별성이 시장가치 신호가 될 수 있다는 점이다.\n  따라서 peer similarity, cluster, reference universe 결과는 기술 포지션과 대체가능성 판단에 사용한다.\n- 사업타당성/Financial Modeling/IB 자료의 핵심은 기술 근거가 Sales, COGS, CAPEX, Working Capital, WACC, FCFF, IRR, Valuation narrative로 연결되어야 한다는 점이다.\n  따라서 수익성 기여 점수는 매출·마진·원가·CAPEX·FCF 연결 근거가 있을 때만 높인다.\n- Equity Issues and Offering Dilution, CB/BW/SEO 관련 자료의 핵심은 성장자금과 희석/오버행 리스크를 구분해야 한다는 점이다.\n  따라서 희석성 자금조달은 목적·규모·반복성·기술사업화 연결 근거를 함께 본다.\n- 정부 R&D funding 연구의 핵심은 정부지원 자체보다 기술혁신 역량을 매개로 경영성과 개선에 연결되는지 확인해야 한다는 점이다.\n  따라서 정부과제는 긍정 신호가 될 수 있으나, 제품화·매출화 근거 없이 과대평가하지 않는다.",
+      "data_quality_policy": "데이터 품질 판정 기준:\n- OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨\n- FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨\n- PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요\n- MISSING: 필수 원천 파일 또는 필수 수치가 없음\n- API_PERMISSION_LIMITED: KIPRIS Plus, 뉴스 API, 외부 API 권한/승인 문제로 미수집\n- UNVERIFIED: LLM 또는 2차 요약에는 있으나 원천 근거가 없음\n\n점수 산정 시 OK와 FALLBACK_LOCAL_PROXY는 구분해서 표시한다.\nFALLBACK_LOCAL_PROXY는 사용할 수 있으나, Plus API 기반 claim/citation/family가 없는 경우 IP 품질 점수 상한을 보수적으로 둔다.",
+      "capital_and_dilution_policy": "딥테크 자금조달·희석 리스크 해석 원칙:\n- CB/BW, 유상증자, 정부과제, 기술이전은 Tech Agent의 핵심 기술점수에 직접 과대 반영하지 않고 투자 지속성·사업화 가능성의 보조 신호로 사용한다.\n- CB/BW 발행잔액/시가총액, 전환가액/현재주가, 최근 1년 메자닌 발행, 최근 2년 유상증자 횟수, 증자규모/기존주식수, 3자배정/주주배정 여부는 희석·오버행 watch point로 분리한다.\n- 희석성 자금조달이라도 시설투자, R&D, 양산, 고객사 대응 CAPEX처럼 기술사업화 목적이 명확하면 GROWTH_FINANCING 후보로 본다.\n- 운영자금/채무상환 목적이 반복되고 기술사업화 근거가 약하면 DILUTION_WATCH, OVERHANG_RISK, CASH_BURN_RISK 후보로 본다.\n- 이 항목은 Chair/Finance/Valuation Agent와 연결될 보조 레이어이며, Tech 점수에서는 투자 지속성과 Tech-to-Value Bridge 조정 근거로만 사용한다.",
+      "evidence_dedup_policy": "중복 제거 기준:\n- 같은 파일/같은 지표/같은 숫자가 반복되면 한 번만 사용한다.\n- 특허 건수, 청구항 수, 등록률, 존속률, 인용, 패밀리처럼 같은 의미의 수치가 여러 파일에 있으면 최신 공통 feature json 또는 IP Evidence Composite를 우선한다.\n- Excel 템플릿 항목은 실제 기업별 content, metric_value, source_text, evidence가 있는 행만 근거로 사용한다.\n- 뉴스/설명 문장보다 CSV·JSON·KIPRIS·Excel·DART에서 직접 나온 수치를 우선한다.\n- agent_output_unverified, self_generated, 추정 문장은 핵심 점수 근거로 쓰지 않는다.\n- 동일 특허가 원천 CSV와 normalized CSV에 중복 존재하면 원천 CSV 1건으로 본다.\n- 고객사/수주/양산/정부과제/기술이전은 같은 사건을 여러 기사에서 반복 언급해도 1건으로 본다.",
+      "evidence_source_priority": [
+        "기업별 공시/DART 사업보고서 원문",
+        "KIPRIS 원천 CSV·정규화 JSON·IP Evidence Composite",
+        "기업별 Excel 정량 근거 및 quantified_metrics",
+        "IR 자료·공식 홈페이지·보도자료",
+        "정부과제/기술이전/인증/수상/고객 채택 공식 근거",
+        "peer similarity·cluster·reference universe 등 Tech ML 산출물",
+        "뉴스/RSS/외부 요약 자료",
+        "LLM 해석 또는 agent-generated 요약"
+      ]
     },
     "score_components": {
       "tech_to_value_bridge": {
         "label": "Tech-to-Value Bridge",
         "score": 84.0,
-        "weight": 0.45,
+        "weight": 0.4,
         "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성",
         "meta": {
           "raw_value": 84.0,
@@ -703,8 +791,8 @@
               "feature_status": "OK",
               "source_file": "data\\반도체\\한솔케미칼\\tech\\tech_ip_legal_features.json",
               "weight": 0.25,
-              "score_estimated": 71.58,
-              "weighted_contribution_points": 17.89,
+              "score_estimated": 71.72,
+              "weighted_contribution_points": 17.93,
               "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
               "bridge_adjustment_points": 1.0
             },
@@ -715,8 +803,8 @@
               "feature_status": "FALLBACK_ESTIMATED",
               "source_file": "data\\반도체\\한솔케미칼\\tech\\tech_ip_claim_features.json",
               "weight": 0.3,
-              "score_estimated": 28.94,
-              "weighted_contribution_points": 8.68,
+              "score_estimated": 28.83,
+              "weighted_contribution_points": 8.65,
               "bridge_signal": "IP_CLAIM_FALLBACK_ESTIMATED",
               "bridge_adjustment_points": -0.5
             },
@@ -750,7 +838,7 @@
       "excel_quantified_evidence": {
         "label": "Excel 기반 정량 근거",
         "score": 85.0,
-        "weight": 0.2,
+        "weight": 0.15,
         "meaning": "템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지",
         "meta": {
           "score": 85.0,
@@ -774,8 +862,32 @@
           "score": 82.0,
           "evidence_count": 8,
           "claim_count": 4,
-          "patent_count": 651,
+          "patent_count": 661,
           "excel_coverage_ratio": 1.0
+        }
+      },
+      "commercialization_and_funding_signal": {
+        "label": "사업화·성장자금 지속성",
+        "score": 73.0,
+        "weight": 0.1,
+        "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도",
+        "meta": {
+          "score": 73.0,
+          "detected_signal_groups": [
+            "commercial",
+            "funding",
+            "rd"
+          ],
+          "detected_flags": {
+            "rd": true,
+            "commercial": true,
+            "government": false,
+            "transfer": false,
+            "funding": true
+          },
+          "recent_5y_patents": null,
+          "warnings": [],
+          "policy_reference": "CAPITAL_AND_DILUTION_POLICY + TECH_TO_VALUE_BRIDGE_PROMPT"
         }
       }
     },
@@ -784,8 +896,8 @@
         "component": "tech_to_value_bridge",
         "label": "Tech-to-Value Bridge",
         "score": 84.0,
-        "weight": 0.45,
-        "weighted_score": 37.8,
+        "weight": 0.4,
+        "weighted_score": 33.6,
         "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성"
       },
       {
@@ -800,8 +912,8 @@
         "component": "excel_quantified_evidence",
         "label": "Excel 기반 정량 근거",
         "score": 85.0,
-        "weight": 0.2,
-        "weighted_score": 17.0,
+        "weight": 0.15,
+        "weighted_score": 12.75,
         "meaning": "템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지"
       },
       {
@@ -811,10 +923,18 @@
         "weight": 0.15,
         "weighted_score": 12.3,
         "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성"
+      },
+      {
+        "component": "commercialization_and_funding_signal",
+        "label": "사업화·성장자금 지속성",
+        "score": 73.0,
+        "weight": 0.1,
+        "weighted_score": 7.3,
+        "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도"
       }
     ],
     "key_takeaways": [
-      "한솔케미칼의 개인투자자용 Tech 최종 점수는 76.87/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다.",
+      "한솔케미칼의 개인투자자용 Tech 최종 점수는 75.72/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
       "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(84.0)와 IP Evidence(48.83) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
       "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
     ],
@@ -842,8 +962,8 @@
       {
         "source": "kipris_legal",
         "title": "권리 안정성",
-        "detail": "등록률 0.6283, 존속률 0.8484, 권리 안정성 점수 71.58를 확인했습니다.",
-        "value": 71.58,
+        "detail": "등록률 0.6286, 존속률 0.8499, 권리 안정성 점수 71.72를 확인했습니다.",
+        "value": 71.72,
         "unit": "점",
         "path": null,
         "strength": "중",
@@ -852,8 +972,8 @@
       {
         "source": "kipris_claim",
         "title": "청구항 방어력",
-        "detail": "청구항 수 0, 독립항 추정 0, claim defense score 28.94입니다.",
-        "value": 28.94,
+        "detail": "청구항 수 0, 독립항 추정 0, claim defense score 28.83입니다.",
+        "value": 28.83,
         "unit": "점",
         "path": null,
         "strength": "중",
@@ -872,7 +992,7 @@
       {
         "source": "kipris_family",
         "title": "글로벌 패밀리 확장성",
-        "detail": "해외 패밀리 비중 0.8725, 감지 지역 None, global extension score 55.0입니다.",
+        "detail": "해외 패밀리 비중 0.8843, 감지 지역 None, global extension score 55.0입니다.",
         "value": 55.0,
         "unit": "점",
         "path": null,
@@ -882,7 +1002,7 @@
       {
         "source": "tech_summary",
         "title": "Tech Agent 핵심 해석",
-        "detail": "한솔케미칼의 개인투자자용 Tech 최종 점수는 76.87/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다.",
+        "detail": "한솔케미칼의 개인투자자용 Tech 최종 점수는 75.72/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
         "value": null,
         "unit": null,
         "path": null,
@@ -932,7 +1052,7 @@
     }
   },
   "key_takeaways": [
-    "한솔케미칼의 개인투자자용 Tech 최종 점수는 76.87/100이며, 판정은 사업화 연결성이 확인되는 준비형입니다.",
+    "한솔케미칼의 개인투자자용 Tech 최종 점수는 75.72/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.",
     "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(84.0)와 IP Evidence(48.83) 및 Excel 기반 정량 근거(85.0)를 함께 반영했습니다.",
     "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.",
     "투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
@@ -941,12 +1061,12 @@
     "agent": "tech_intake",
     "artifact": "tech_intake_value_evidence_bridge",
     "version": "value_evidence_bridge_v2_url_fallback_batch_ready",
-    "created_at": "2026-05-24T12:49:38",
+    "created_at": "2026-05-24T20:42:09",
     "field": "반도체",
     "company": "한솔케미칼",
     "company_dir": "hansol",
     "company_slug": "hansol",
-    "source_document_count": 148,
+    "source_document_count": 154,
     "source_documents": [
       {
         "source_group": "KIPRIS",
@@ -971,6 +1091,24 @@
         "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_patents_normalized.csv",
         "detected_url_count": 20,
         "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_plus_bibliographic_request_log.json",
+        "detected_url_count": 1,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_plus_bibliographic_summary.json",
+        "detected_url_count": 1,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/hansol_kipris_plus_bibliographic_summary.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
       },
       {
         "source_group": "KIPRIS",
@@ -1089,7 +1227,7 @@
       {
         "source_group": "TECH_OUTPUT",
         "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_intake_value_evidence.json",
-        "detected_url_count": 13,
+        "detected_url_count": 10,
         "fallback_url_count": 0
       },
       {
@@ -1365,7 +1503,7 @@
       {
         "source_group": "TECH_OUTPUT",
         "source_file": "data/반도체/한솔케미칼/tech/tech_intake_value_evidence.json",
-        "detected_url_count": 13,
+        "detected_url_count": 10,
         "fallback_url_count": 0
       },
       {
@@ -1516,6 +1654,18 @@
         "source_group": "DART",
         "source_file": "data/반도체/한솔케미칼/tech/source/dart_latest_business_report.txt",
         "detected_url_count": 3,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/source/hansol_kipris_plus_bibliographic_raw.csv",
+        "detected_url_count": 20,
+        "fallback_url_count": 0
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/한솔케미칼/tech/source/hansol_kipris_plus_bibliographic_raw.jsonl",
+        "detected_url_count": 20,
         "fallback_url_count": 0
       },
       {
@@ -1832,6 +1982,12 @@
       },
       {
         "source_group": "FINANCE",
+        "source_file": "data/반도체/한솔케미칼/finance/한솔케미칼_주식.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "FINANCE",
         "source_file": "data/반도체/한솔케미칼/finance/intake/finance_intake_manifest.json",
         "detected_url_count": 0,
         "fallback_url_count": 5
@@ -1840,26 +1996,27 @@
     "source_url_map": {
       "KIPRIS": {
         "detected_urls": [
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf70c18b34e498a1fc9e62a3c9f68eb59b682bc642f5f5191edd872e1238122119f200a2ed7410700587806ad50798a5f66388bb21438e3426",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bfac3372bda6b2e70178c089bffc729bcd450abaec20af8b30d0e683c17bb963155cf614a19262838ee2",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfe04ebefba53f35edbac00a0a291121402da6412ec2e33d2a46168f9e8723fc1927544acb5f790eb3584d01a9218f30aba97a542c9b1522d9",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfcb7e719508a7bbaf0ff4a8daed9b34cbe10781034a44c67be206d097f4f9563ff91748f807a0217d55af93365989cb3f24cb4a126f883d95",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bface53c02dde095b533acd47e1efd6104107252c838d5ae87a6f8169af41feac83f5beed2abed881a5c",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf6d11f9c78b1fe41a8dbe1b821a4f47f72106eb50df856d9ba38e814438c34ccc2f0a6b3bb8f33701088eacb687364db6ca6429e92712f583",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f5fa0005b611475e0184280daca5f490ae63074b402a4624856c50b816f6e5b5ff1daac62ccca32798ded7f988f33d545",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f316e410fc78eedd44521a8a3fa61367b28fae7370d1740fea1c181c22733c979dfc75a580209993fc2753c425e91fa56",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5fc2952209e5e84fad9ef4d7724ca6e3923235015c07c2bc4129451d5f493f72be9567a41000176061dfd2402469340e02",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa42bf03c92a6573b20a4361dc6739362b6df305d619c54aad6f296dd25e4612186acefad142e7941c10d5a44fd130b7bce6e346ca45c2d0d",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfdfc7ca85b2676c399988f0295622f67d3b897f3a50c736823df7567b4b223030a7fa840a7b3dcc159b8173b9b3bbb5f35e2d91e5b1f6ce1c",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf908c1cdbed7cf646bca9153754287cf9c515976cfc34da6681fcaec9a717162bbbedecfe8b1beaccddf95b1193a486cfa2b975ec38d848cd",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfb64526f5b1ad5d348dac7a596a503765102a846bab39c7d26cb5bf49b1a704b889d4ea14eae267306c71f63c379319efc5c1859d5bf19a6d",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf4f9bcdc9262a82c6b0b546e27af64b172898ff85347b29c167b74fbb7b3e942f49d2807ef2a47e26688caa35fd7859eab7f1bf74094c86b3",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf49e640728359644ecf3ee90478307068a6603ec841b4ea5266f9ab09266f9bdcf5e97249b502713afac925f722ef273e4d99d690c0261bdc",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf1de8065d03824b653f189d171bf7272cb31c84a90f9bdf7dd425e503b5cc294e99ee305b6f3cd2ee08bf8fc9c528ea677133edab21fd93c3",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cff0b851ef961ec9a7043fbec0edde559515f6c74b0867ebfb7fd0b35b6725f4adc4cf7532543b9b8fb0bc26e777836bc2506649f0df4bb717",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf3e946f524c211bf8c0a18bdd972e5701f7954c070010e86904daff9dfdd8083c533504a0f50d86ea325c7dfc4a98eb68cbb42b26b9410fe5",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa95f89e00b50a9bbde344c713960a452d94367fcbe1429b58a5d573f2e96163bf39b6001d079483f6c642ff847fe407e35c28ebb35950494",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf881899b93e5ec2c33a1844e629d9348bb63877412128a7f002bd89e2b1cc6d8665580adeec52cfd0eb970cd132bb128663aa84c3c83a6b28",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c939ef37838d7979f248b24efc013628b24b7b09404a5e389fa3943a6a4f0a33dc70d4a02708f67af3ce2db0c56a0f98ee85439b0efc12ed816",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=348aaf18c46825cf02d6c2de1c78338e7e8384424434c26bada1b947c35cdac4ce97784bd6e022fcaf4de52d58874543c52ee2075f956b6cb313d6330de999c716351798567d879b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93ed40ad8e276e0201091b9a35720d37fa99e28a6b0956600d418c3fc95d3a73836d60025f4a0698677751a941d869a22e50ef3e9a75b7b9bb",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c933104015e29aa5af8ab0b9d910ba8d7804089a08c2ce72e99f4a302dc61f55c6a1d704b9db0fe7beb19f695c4c05ba4470e39822c82ea5b1d",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c937307e90534ec1c84b9f0427b2f78151ee0bd5b922ef6a2316aa7cc02712cdd79773b90a0335b9b8514dbd5a6529985b087499ea7f6d11b4b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c934a677ec7646dfd8dd04e9e114dd36228087dbb33c236a452dc6729decd4fb05ed69c049055b2d982700bd905853a0cab856f97cc5217a3c7",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93983a0f4c690714d8bdd8b0ddb753bd0b97e257ab1b1894cf948816ddf0a081013de4a000c5112a13dba6244cdaf6c770c76c64a3e3235c45",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c931745e9cb461845bb7fdb522d285ef1eeb8560449be12a7fdda83d0c8ffe0eddde687f0139bb7a7b7e81e3f83b8f0a598938c61b38c44f6ad",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c931745e9cb461845bb2f63fb0c5064659a9d56bc4920cf69586d70df150d76e6ef69f402ece275b95bb9f0a0a5a9e5f91f6010e328035f49d0",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93fa5dada9953ba25e74af835992c35840bb7620e5255b674960931934e4e1d6980e4f48b9378557b97871b70d399d7248e18e9542a43ba8e4",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93134dde06f571014f6d1c16544865b5d7b70c2eca20c81d65526e2cf955017a36a29b2fb7eaf3fbb2f6bc597aecdbc0d79f91f55f4cb30fd9",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93c24520523a540c06504a1e9b21416a2eecb1f775fa3ebe27b4d8efd601369f52d2164781dbcf5ff8b7701120b706b0667cea3c45f870689b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=348aaf18c46825cf02d6c2de1c78338e2bd3a9276dafcb92462dda294ff40c81448544f02cb07defe9bf0ccceb22091d1ff346983e4db2058496c2f44424a34e1321c750f5ccfed1",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93b1bd11bec33dcd6cac554707b1b96cffa2365904ed14fb226eb97fe3af06ee0fde6adcc400f155e41e01c9516f2ef26c4362448bb548f8c5",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9306ccbc7e3469db21beffa0f911f0bae4103f6811461eed3b8f45161d6971f22d0a6bac6842326379f021b3c115e3c352fa0b2725ca136868",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c939a1e965003a7ac7002452fc88d03ed54cc85ecff767e2409c69df491fde0c2db3afb330b1cacbe19a0557b4a7ebb476c23ccfd63d9d7b722",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9306ccbc7e3469db21beffa0f911f0bae499d81752d59f12ba787c26eb6d3e490ca7285c676560992f8214579d88c6879d0dabbd7f1d70b3b4",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93ef63f0b613c7ca21d00c52ec7dbaa42f5559c93ee738b4c96f6d02677f06076e96a0cd249d792ff0f9c63f8c9810ca7e0e91274543be942c",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9377144f25b22699cd20275db820b84272d658082836979261ffc5b60fcd8f89ad7c79f7b9bb4f82d642db0110018388568b565f291d4a25ad",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93830b621b6ce0b3c34cfbc56d7ceedbe4e993f9a4e3ef665d80c83067b8fb74f2415573280d347b466662d5f89838edc0db683d4129e20344",
+          "http://plus.kipris.or.kr/openapi/rest/patUtiModInfoSearchSevice/applicantNameSearchInfo",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93a14cbc72e9fa6209c941a11475168ab2ce1dcce8d7650c64b6a78693eab7a127857908a027ce7152f6e1545bf8049dd1b4d62436a9d8b5fa",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c938826990045ec5c6d9adf90d2e82fe50f329631994d60b981a2e7792c25b067201b1cf696293b9b2d7c78468a0a44b9122b125d0b59d494ff",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e0040656bc5dd74a467f345e71d0fc7bf4c32e784481d5ffc1abd568f843e34e06abb2d4d93d50a15b223878d024f022b569bdb4b91d87f82ab",
@@ -1871,9 +2028,6 @@
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93a90cc6b6c887ebf5daa0d2a5f82a89ffbf6f353fdfd653252abc07fdad6e147759020d4b7b522bc75b39e6c21f30aee2a298fae8c4298d97",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e00afaa20a23a125d7c411b91f126ff5c6a0fe28205eaa0eaf3c389df14ed82b88e3e387633e4ebf56facd3e89fbc2ed78c820e647f900db8e7",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93447c36859efd00508f6f0d24d1df6778b9059ddd0577146abba5aaf7d039d7b404d34c76fcf2d0d85dc24668fada381229a03813cd576a69",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93d5e7e1f4f77ebfff2a563cf2590758351492d240154137561352d0cc17e729865d930644da57839f2f273a7167e49202cab6ac12217332d6",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93d5e7e1f4f77ebfff2a563cf259075835c0076577b678654ca8a19e06db2e9ca31385e48c26c7b825997d19297aceb76db5b70d409364e5ab",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c938f08177cd09eb52af803f8a109e5f67f2f8593e467b8224dc2a4acacf8bca4600b763a56479f1d91f447b31fc539e4cabbe0b361fcd2fe76",
           "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019880014997&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
           "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019930023227&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
           "http://plus.kipris.or.kr/openapi/rest/CitationService/citationInfoV3?applicationNumber=1019960010211&accessKey=7fhIrZ0g7smPbDV8BaGlM7b%2FFcjZVpk1bl2RcX9HDNo%3D",
@@ -1884,15 +2038,22 @@
           "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020230009473",
           "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020150018207",
           "http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch?ServiceKey=%2A%2A%2AKEY%2A%2A%2A&applicationNumber=1020170123967",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93134dde06f571014f6d1c16544865b5d7b70c2eca20c81d65526e2cf955017a36a29b2fb7eaf3fbb2f6bc597aecdbc0d79f91f55f4cb30fd9",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93b1bd11bec33dcd6cac554707b1b96cffa2365904ed14fb226eb97fe3af06ee0fde6adcc400f155e41e01c9516f2ef26c4362448bb548f8c5",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9377144f25b22699cd20275db820b84272d658082836979261ffc5b60fcd8f89ad7c79f7b9bb4f82d642db0110018388568b565f291d4a25ad",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf70c18b34e498a1fc9e62a3c9f68eb59b682bc642f5f5191edd872e1238122119f200a2ed7410700587806ad50798a5f66388bb21438e3426",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bfac3372bda6b2e70178c089bffc729bcd450abaec20af8b30d0e683c17bb963155cf614a19262838ee2",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfe04ebefba53f35edbac00a0a291121402da6412ec2e33d2a46168f9e8723fc1927544acb5f790eb3584d01a9218f30aba97a542c9b1522d9",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfcb7e719508a7bbaf0ff4a8daed9b34cbe10781034a44c67be206d097f4f9563ff91748f807a0217d55af93365989cb3f24cb4a126f883d95",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c934cb379fa631e1307a54f870eb7c8d700802d8ee3902e14fdfa546f2c761c86e18e802a370e591c0ada4d5844788769bc937f59171e548b82",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bface53c02dde095b533acd47e1efd6104107252c838d5ae87a6f8169af41feac83f5beed2abed881a5c",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93b1bd11bec33dcd6cac554707b1b96cffca8d38c1965a1406a1b948337f736c64ec23ecb22d82f5b91d61173d77ebc1d370ebc893a76ff385",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf6d11f9c78b1fe41a8dbe1b821a4f47f72106eb50df856d9ba38e814438c34ccc2f0a6b3bb8f33701088eacb687364db6ca6429e92712f583",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9372ec71bbcfe5c14b4ed6ce6d902c8c07506ed5a1adf0e6422af7b56a52954d2102e4bc6f28a969cf0644e54270e6323da142deea4747c22b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f5fa0005b611475e0184280daca5f490ae63074b402a4624856c50b816f6e5b5ff1daac62ccca32798ded7f988f33d545",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9398743ff941ee7d9e5c87a04d0ce74904b61fd188f8ea8b9b168191717fd02d21ca1f7c5f0a9d37bfa45ec466841827fb2c1c949afef9e702",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f316e410fc78eedd44521a8a3fa61367b28fae7370d1740fea1c181c22733c979dfc75a580209993fc2753c425e91fa56",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9398743ff941ee7d9eec8a17b05d1117cda4579115a6bd4c80eefd8fae04e748c756ed3428da10230a857361a6d957a4ca73ad9cf2c32d0b26",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5fc2952209e5e84fad9ef4d7724ca6e3923235015c07c2bc4129451d5f493f72be9567a41000176061dfd2402469340e02",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9398743ff941ee7d9e10cb8bbb9c9df09fdf4d8e704962a9a5bbe2b5b2f503ba641c04ac896976cd51053a451b9d00bbd5c7dbf6135f2638d0",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa42bf03c92a6573b20a4361dc6739362b6df305d619c54aad6f296dd25e4612186acefad142e7941c10d5a44fd130b7bce6e346ca45c2d0d",
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93113102e6bbcd0f98555fd26a10bde68656b4689d19907d46733a8f04e22403d94ede0bed1175277b2fe565e3405751ddf497990ba5c343bf"
         ],
         "fallback_urls": [
@@ -1914,19 +2075,16 @@
           "https://search.naver.com/search.naver?where=news&query=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EB%B0%98%EB%8F%84%EC%B2%B4",
           "https://ssl.pstatic.net/sstatic/fe/sfe/searchOption/Controller_230920.js",
           "https://search.naver.com/search.naver?where=news&query=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B3%BC%EC%82%B0%ED%99%94%EC%88%98%EC%86%8C",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf70c18b34e498a1fc9e62a3c9f68eb59b682bc642f5f5191edd872e1238122119f200a2ed7410700587806ad50798a5f66388bb21438e3426",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bfac3372bda6b2e70178c089bffc729bcd450abaec20af8b30d0e683c17bb963155cf614a19262838ee2",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfe04ebefba53f35edbac00a0a291121402da6412ec2e33d2a46168f9e8723fc1927544acb5f790eb3584d01a9218f30aba97a542c9b1522d9",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfcb7e719508a7bbaf0ff4a8daed9b34cbe10781034a44c67be206d097f4f9563ff91748f807a0217d55af93365989cb3f24cb4a126f883d95",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bface53c02dde095b533acd47e1efd6104107252c838d5ae87a6f8169af41feac83f5beed2abed881a5c",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf6d11f9c78b1fe41a8dbe1b821a4f47f72106eb50df856d9ba38e814438c34ccc2f0a6b3bb8f33701088eacb687364db6ca6429e92712f583",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f5fa0005b611475e0184280daca5f490ae63074b402a4624856c50b816f6e5b5ff1daac62ccca32798ded7f988f33d545",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5f316e410fc78eedd44521a8a3fa61367b28fae7370d1740fea1c181c22733c979dfc75a580209993fc2753c425e91fa56",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf5fdfd92b5b265a5fc2952209e5e84fad9ef4d7724ca6e3923235015c07c2bc4129451d5f493f72be9567a41000176061dfd2402469340e02",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfa42bf03c92a6573b20a4361dc6739362b6df305d619c54aad6f296dd25e4612186acefad142e7941c10d5a44fd130b7bce6e346ca45c2d0d",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfdfc7ca85b2676c399988f0295622f67d3b897f3a50c736823df7567b4b223030a7fa840a7b3dcc159b8173b9b3bbb5f35e2d91e5b1f6ce1c",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf908c1cdbed7cf646bca9153754287cf9c515976cfc34da6681fcaec9a717162bbbedecfe8b1beaccddf95b1193a486cfa2b975ec38d848cd",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfb64526f5b1ad5d348dac7a596a503765",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c939ef37838d7979f248b24efc013628b24b7b09404a5e389fa3943a6a4f0a33dc70d4a02708f67af3ce2db0c56a0f98ee85439b0efc12ed816",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=348aaf18c46825cf02d6c2de1c78338e7e8384424434c26bada1b947c35cdac4ce97784bd6e022fcaf4de52d58874543c52ee2075f956b6cb313d6330de999c716351798567d879b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93ed40ad8e276e0201091b9a35720d37fa99e28a6b0956600d418c3fc95d3a73836d60025f4a0698677751a941d869a22e50ef3e9a75b7b9bb",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c933104015e29aa5af8ab0b9d910ba8d7804089a08c2ce72e99f4a302dc61f55c6a1d704b9db0fe7beb19f695c4c05ba4470e39822c82ea5b1d",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c937307e90534ec1c84b9f0427b2f78151ee0bd5b922ef6a2316aa7cc02712cdd79773b90a0335b9b8514dbd5a6529985b087499ea7f6d11b4b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c934a677ec7646dfd8dd04e9e114dd36228087dbb33c236a452dc6729decd4fb05ed69c049055b2d982700bd905853a0cab856f97cc5217a3c7",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93983a0f4c690714d8bdd8b0ddb753bd0b97e257ab1b1894cf948816ddf0a081013de4a000c5112a13dba6244cdaf6c770c76c64a3e3235c45",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c931745e9cb461845bb7fdb522d285ef1eeb8560449be12a7fdda83d0c8ffe0eddde687f0139bb7a7b7e81e3f83b8f0a598938c61b38c44f6ad",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c931745e9cb461845bb2f63fb0c5064659a9d56bc4920cf69586d70df150d76e6ef69f402ece275b95bb9f0a0a5a9e5f91f6010e328035f49d0",
+          "http://plus.kipris.or.kr/openap",
           "http://www.w3.org/2001/XMLSchema-instance",
           "https://plus.kipris.or.kr/",
           "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
@@ -1977,12 +2135,12 @@
           "http://www.w3.org/2001/XMLSchema-instance",
           "http://www.hansolchemical.com",
           "https://plus.kipris.or.kr/",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf70c18b34e498a1fc9e62a3c9f68eb59b682bc642f5f5191edd872e1238122119f200a2ed7410700587806ad50798a5f66388bb21438e3426",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bfac3372bda6b2e70178c089bffc729bcd450abaec20af8b30d0e683c17bb963155cf614a19262838ee2",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfe04ebefba53f35edbac00a0a291121402da6412ec2e33d2a46168f9e8723fc1927544acb5f790eb3584d01a9218f30aba97a542c9b1522d9",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cfcb7e719508a7bbaf0ff4a8daed9b34cbe10781034a44c67be206d097f4f9563ff91748f807a0217d55af93365989cb3f24cb4a126f883d95",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf43b4c8f415defef6fc06b209e160bface53c02dde095b533acd47e1efd6104107252c838d5ae87a6f8169af41feac83f5beed2abed881a5c",
-          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=ed43a0609e94d6e22d01c5c32ba711cf6d11f9c78b1fe41a8dbe1b821a4f47f72106eb50df856d9ba38e814438c34ccc2f0a6b3bb8f33701088eacb687364db6ca6429e92712f583",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c939ef37838d7979f248b24efc013628b24b7b09404a5e389fa3943a6a4f0a33dc70d4a02708f67af3ce2db0c56a0f98ee85439b0efc12ed816",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=348aaf18c46825cf02d6c2de1c78338e7e8384424434c26bada1b947c35cdac4ce97784bd6e022fcaf4de52d58874543c52ee2075f956b6cb313d6330de999c716351798567d879b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93ed40ad8e276e0201091b9a35720d37fa99e28a6b0956600d418c3fc95d3a73836d60025f4a0698677751a941d869a22e50ef3e9a75b7b9bb",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c933104015e29aa5af8ab0b9d910ba8d7804089a08c2ce72e99f4a302dc61f55c6a1d704b9db0fe7beb19f695c4c05ba4470e39822c82ea5b1d",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c937307e90534ec1c84b9f0427b2f78151ee0bd5b922ef6a2316aa7cc02712cdd79773b90a0335b9b8514dbd5a6529985b087499ea7f6d11b4b",
+          "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c934a677ec7646dfd8dd04e9e114dd36228087dbb33c236a452dc6729decd4fb05ed69c049055b2d982700bd905853a0cab856f97cc5217a3c7",
           "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+KIPRIS+%ED%8A%B9%ED%97%88",
           "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC",
           "https://www.google.com/search?q=%ED%95%9C%EC%86%94%EC%BC%80%EB%AF%B8%EC%B9%BC+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95",
@@ -2607,7 +2765,7 @@
         "components": {
           "legal_status": {
             "status": "COLLECTED",
-            "score_or_rate": 0.6283,
+            "score_or_rate": 0.6286,
             "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_legal_features.json"
           },
           "claims": {
@@ -2622,7 +2780,7 @@
           },
           "family": {
             "status": "COLLECTED",
-            "count": 651,
+            "count": 657,
             "source_file": "data/반도체/한솔케미칼/tech/hansol_tech_ip_family_features.json"
           },
           "composite": {
@@ -2641,7 +2799,7 @@
               "legal_status",
               "COLLECTED"
             ],
-            "snippet": "legal_status: status=COLLECTED, count=None, score=0.6283, signal=None",
+            "snippet": "legal_status: status=COLLECTED, count=None, score=0.6286, signal=None",
             "urls": [],
             "fallback_urls": [
               "https://www.kipris.or.kr/khome/main.jsp",
@@ -2692,7 +2850,7 @@
               "family",
               "COLLECTED"
             ],
-            "snippet": "family: status=COLLECTED, count=651, score=None, signal=None",
+            "snippet": "family: status=COLLECTED, count=657, score=None, signal=None",
             "urls": [],
             "fallback_urls": [
               "https://www.kipris.or.kr/khome/main.jsp",

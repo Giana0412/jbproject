@@ -2,7 +2,7 @@
   "agent": "valuation",
   "company_dir": "nepes",
   "company": "네패스",
-  "created_at": "2026-05-20T10:21:21",
+  "created_at": "2026-05-25T00:26:40",
   "data_principle": "valuation_agent independent intake only; finance_agent outputs are not read",
   "wacc": {
     "risk_free_rate": 0.035,
@@ -2492,6 +2492,16 @@
       "bps_naver_source": "Naver Finance live display",
       "snapshot_status_kr": "실시간/보조 산출 혼합 확보",
       "derivation_note_kr": "Naver 원천값이 없으면 DART 재무제표와 Valuation 주가/발행주식 수로 PER/PBR/EPS/BPS/PSR 등을 자동 산출합니다."
+    },
+    "sensitivity_breakeven": {
+      "status": "OK",
+      "revenue_shock_1pct": 5214392870.08,
+      "annual_fcf_delta": 1037764205.122053,
+      "ev_delta": 11478709877.46629,
+      "price_impact_per_share": 497.79302325667163,
+      "price_impact_display": "±498원",
+      "basis_kr": "base_revenue × 1% 매출 변화 기준 (시장 점유율 1%p 근사)",
+      "note_kr": "assumptions.json에 addressable_market_size를 입력하면 실제 점유율 기준으로 개선됩니다."
     },
     "dashboard_note_kr": "투자은행식 valuation pack에서 자주 쓰는 DCF·Comps·역산 DCF·오너 이익·시장내재배수 교차검증을 제공합니다."
   },

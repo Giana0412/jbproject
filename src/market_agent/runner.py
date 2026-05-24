@@ -229,7 +229,7 @@ def run_market_report(company: str, company_dir: str | None = None) -> dict:
     company_dir = company_dir_from_name(company_dir or company)
     company_dir = company_dir_from_name(company_dir or company)
     company     = _display_name_from_company_dir(company_dir, company)
-    workbook    = load_workbook()
+    workbook    = load_workbook(company=company)
     llm         = build_llm()
     market_graph = build_market_graph(llm=llm, workbook=workbook)
     result = market_graph.invoke({

@@ -9,7 +9,7 @@ from typing import Any
 
 from common.llm_clients import build_gemini_chat_client
 
-from .config import MODEL_NAME, NVIDIA_API_KEY
+from .config import FINANCE_LLM_PROVIDER, GEMINI_MODEL_NAME, MODEL_NAME, NVIDIA_API_KEY
 from .schemas import Report
 
 warnings.filterwarnings(
@@ -30,6 +30,15 @@ def _env_first(*names: str, default: str = "") -> str:
     return default
 
 
+def _env_first_name(*names: str) -> str:
+    """Return the env var name that will be used, without exposing its value."""
+    for name in names:
+        value = os.getenv(name)
+        if value and value.strip():
+            return name
+    return "<missing>"
+
+
 def _safe_int(value: str | None, default: int) -> int:
     try:
         if value is None or str(value).strip() == "":
@@ -45,66 +54,153 @@ def _normalize_nvidia_base_url(base_url: str) -> str:
     return base_url.rstrip("/")
 
 
-def _build_chat_nvidia(*, api_key: str, model: str, base_url: str, temperature: float = 0) -> Any:
-    """Qwen 3.5 fallback용 ChatNVIDIA client 생성."""
-    from langchain_nvidia_ai_endpoints import ChatNVIDIA
 
-    kwargs: dict[str, Any] = {
-        "model": model,
-        "temperature": temperature,
-        "api_key": api_key,
-        "top_p": 0.8,
-        "max_tokens": _safe_int(os.getenv("FINANCE_MAX_TOKENS"), 4096),
-    }
+def _safe_error_message(exc: Exception, *, limit: int = 180) -> str:
+    """Return a short, key-safe error message for logs."""
 
-    if base_url:
-        kwargs["base_url"] = _normalize_nvidia_base_url(base_url)
+    raw = str(exc or "").strip()
+    raw = re.sub(r"AIza[0-9A-Za-z_\-]+", "***KEY***", raw)
+    raw = re.sub(r"Bearer\s+[0-9A-Za-z._\-]+", "Bearer ***", raw, flags=re.IGNORECASE)
+    raw = re.sub(r"api[_-]?key[=:]\s*[0-9A-Za-z._\-]+", "api_key=***", raw, flags=re.IGNORECASE)
+    raw = raw.replace("\r", " ").replace("\n", " ")
+    if len(raw) > limit:
+        raw = raw[:limit].rstrip() + "..."
+    return raw or exc.__class__.__name__
 
-    with warnings.catch_warnings():
-        warnings.filterwarnings(
-            "ignore",
-            message=r"Found .* in available_models, but type is unknown.*",
-            category=UserWarning,
-        )
-        try:
-            return ChatNVIDIA(**kwargs)
-        except TypeError:
-            # 일부 버전에서는 base_url 인자를 받지 못할 수 있다.
-            kwargs.pop("base_url", None)
-            return ChatNVIDIA(**kwargs)
+
+class _SimpleLLMResult:
+    def __init__(self, content: str) -> None:
+        self.content = content
+
+
+class _OpenAICompatibleChatClient:
+    """Minimal OpenAI-compatible chat client with explicit timeout control.
+
+    This is used for the NVIDIA fallback route to avoid long LangChain/ChatNVIDIA
+    retries hanging the Chair pipeline when Gemini fails.
+    """
+
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        model: str,
+        base_url: str,
+        temperature: float = 0.0,
+        max_tokens: int = 4096,
+        timeout: int = 60,
+    ) -> None:
+        self.api_key = (api_key or "").strip()
+        self.model = (model or MODEL_NAME).strip()
+        self.base_url = _normalize_nvidia_base_url(base_url or DEFAULT_NVIDIA_BASE_URL)
+        self.temperature = float(temperature)
+        self.max_tokens = int(max_tokens)
+        self.timeout = int(timeout)
+        if not self.api_key:
+            raise ValueError("NVIDIA-compatible fallback API key is missing.")
+
+    def _endpoint(self) -> str:
+        base = self.base_url.rstrip("/")
+        if base.endswith("/chat/completions"):
+            return base
+        return base + "/chat/completions"
+
+    @staticmethod
+    def _prompt_to_text(prompt: Any) -> str:
+        if isinstance(prompt, str):
+            return prompt
+        if hasattr(prompt, "to_string"):
+            return str(prompt.to_string())
+        if hasattr(prompt, "content"):
+            return str(getattr(prompt, "content"))
+        return str(prompt)
+
+    def invoke(self, prompt: Any) -> _SimpleLLMResult:
+        import requests
+
+        payload = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": self._prompt_to_text(prompt)}],
+            "temperature": self.temperature,
+            "max_tokens": self.max_tokens,
+        }
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+        }
+        resp = requests.post(self._endpoint(), headers=headers, json=payload, timeout=self.timeout)
+        if resp.status_code >= 400:
+            raise RuntimeError(f"NVIDIA-compatible API status={resp.status_code} reason={resp.reason}")
+        data = resp.json()
+        choices = data.get("choices") or []
+        if not choices:
+            raise RuntimeError("NVIDIA-compatible API returned no choices.")
+        message = choices[0].get("message") or {}
+        content = message.get("content")
+        if isinstance(content, list):
+            content = "".join(
+                str(part.get("text", "")) if isinstance(part, dict) else str(part)
+                for part in content
+            )
+        content = str(content or "").strip()
+        if not content:
+            raise RuntimeError("NVIDIA-compatible API returned empty content.")
+        return _SimpleLLMResult(content=content)
 
 
 def _build_gemini_primary() -> Any:
-    """Build the primary Gemini 2.5 Flash Lite client."""
+    """Build Finance Gemini client from PARALLEL/GEMINI env variables.
+
+    Default route:
+      PARALLEL_LLM_PROVIDER=gemini
+      GEMINI_PARALLEL_API_KEY or GEMINI_API_KEY
+      GEMINI_PARALLEL_MODEL
+      GEMINI_PARALLEL_MAX_TOKENS
+      GEMINI_TEMPERATURE
+      GEMINI_TIMEOUT
+    """
+
     llm = build_gemini_chat_client(
         agent_name="finance",
-        model_env_names=("FINANCE_GEMINI_MODEL",),
-        max_tokens_env_names=("FINANCE_MAX_TOKENS",),
-        temperature=0,
+        api_key_env_names=("GEMINI_PARALLEL_API_KEY", "FINANCE_GEMINI_API_KEY", "GEMINI_API_KEY"),
+        model_env_names=("FINANCE_GEMINI_MODEL", "GEMINI_PARALLEL_MODEL"),
+        max_tokens_env_names=("FINANCE_GEMINI_MAX_TOKENS", "GEMINI_PARALLEL_MAX_TOKENS", "FINANCE_MAX_TOKENS"),
+        temperature=float(_env_first("FINANCE_GEMINI_TEMPERATURE", "GEMINI_TEMPERATURE", default="0") or 0),
     )
-    print(f"[finance] LLM provider=gemini model={llm.model} timeout={llm.timeout}")
+    source = _env_first_name("GEMINI_PARALLEL_API_KEY", "FINANCE_GEMINI_API_KEY", "GEMINI_API_KEY")
+    print(f"[finance] LLM provider=gemini source={source} model={llm.model} base_url={llm.base_url} timeout={llm.timeout}")
     return llm
 
 
-def _build_qwen_fallback() -> Any:
-    """Build the Qwen 3.5 fallback through NVIDIA."""
+def _build_nvidia_fallback() -> Any:
+    """Build NVIDIA-compatible fallback.
+
+    The fallback is used when Gemini fails.  It reads explicit finance/NVIDIA
+    variables first, then CHAIR_LLM_* and DART_LLM_* because many local .env files
+    keep the NVIDIA-compatible route under those shared names.
+    """
+
     api_key = _env_first(
         "FINANCE_NVIDIA_API_KEY",
         "NVIDIA_PARALLEL_API_KEY",
         "NVIDIA_API_KEY",
+        "CHAIR_LLM_API_KEY",
+        "DART_LLM_API_KEY",
         default=NVIDIA_API_KEY,
     )
     if not api_key:
         raise ValueError(
-            "Finance LLM API 키가 없습니다. "
-            "FINANCE_NVIDIA_API_KEY, NVIDIA_PARALLEL_API_KEY, NVIDIA_API_KEY 중 하나를 확인하세요. "
-            "Gemini 기본 호출은 GEMINI_API_KEY 또는 FINANCE_GEMINI_API_KEY를 확인하세요."
+            "NVIDIA-compatible fallback key is missing. "
+            "Set FINANCE_NVIDIA_API_KEY/NVIDIA_PARALLEL_API_KEY/NVIDIA_API_KEY, "
+            "or provide CHAIR_LLM_API_KEY/DART_LLM_API_KEY."
         )
 
     model = _env_first(
         "FINANCE_NVIDIA_MODEL",
-        "FINANCE_MODEL",
         "NVIDIA_PARALLEL_MODEL",
+        "NVIDIA_MODEL",
+        "CHAIR_LLM_MODEL",
+        "DART_LLM_MODEL",
         default=MODEL_NAME,
     ) or MODEL_NAME
 
@@ -112,64 +208,97 @@ def _build_qwen_fallback() -> Any:
         "FINANCE_NVIDIA_BASE_URL",
         "NVIDIA_PARALLEL_BASE_URL",
         "NVIDIA_BASE_URL",
+        "CHAIR_LLM_BASE_URL",
+        "DART_LLM_BASE_URL",
         default=DEFAULT_NVIDIA_BASE_URL,
     )
 
-    llm = _build_chat_nvidia(
+    timeout = _safe_int(
+        _env_first("FINANCE_NVIDIA_TIMEOUT", "NVIDIA_TIMEOUT", "REQUEST_TIMEOUT", default="60"),
+        60,
+    )
+    max_tokens = _safe_int(
+        _env_first("FINANCE_NVIDIA_MAX_TOKENS", "NVIDIA_PARALLEL_MAX_TOKENS", "FINANCE_MAX_TOKENS", default="4096"),
+        4096,
+    )
+
+    print(f"[finance] LLM fallback provider=nvidia-compatible model={model} timeout={timeout}")
+    return _OpenAICompatibleChatClient(
         api_key=api_key,
         model=model,
         base_url=base_url,
         temperature=0,
+        max_tokens=max_tokens,
+        timeout=timeout,
     )
-    print(f"[finance] LLM provider=chatnvidia base_url={_normalize_nvidia_base_url(base_url)} model={model}")
-    return llm
 
 
-class _GeminiThenQwenLLM:
-    """LangChain-style wrapper: Gemini first, Qwen 3.5 after the first error.
+class _GeminiOnlyFinanceLLM:
+    """Finance LLM wrapper that uses Gemini only.
 
-    FINANCE_LLM_PROVIDER/PARALLEL_LLM_PROVIDER are intentionally not used for
-    Finance now; this agent should try gemini-2.5-flash-lite first and only
-    move to qwen/qwen3.5-122b-a10b when Gemini construction or invocation fails.
+    Previous code automatically switched to NVIDIA-compatible models when Gemini
+    returned a temporary error.  That made logs and results confusing because a
+    Gemini-capacity issue suddenly produced Qwen/DeepSeek output.  The default
+    route is now Gemini-only.  NVIDIA is used only when the user explicitly sets
+    FINANCE_LLM_PROVIDER=nvidia or PARALLEL_LLM_PROVIDER=nvidia.
     """
 
     def __init__(self) -> None:
         self._primary: Any | None = None
-        self._fallback: Any | None = None
-        self._using_fallback = False
 
     def _primary_llm(self) -> Any:
         if self._primary is None:
             self._primary = _build_gemini_primary()
         return self._primary
 
-    def _fallback_llm(self) -> Any:
-        if self._fallback is None:
-            self._fallback = _build_qwen_fallback()
-        return self._fallback
-
     def invoke(self, prompt: Any) -> Any:
-        if self._using_fallback:
-            return self._fallback_llm().invoke(prompt)
-
         try:
             return self._primary_llm().invoke(prompt)
         except Exception as exc:
-            print(f"[finance] Gemini 호출 실패 → Qwen 3.5 fallback 사용: {exc}")
-            self._using_fallback = True
-            return self._fallback_llm().invoke(prompt)
+            raise RuntimeError(
+                "Finance Gemini LLM failed. "
+                "Automatic NVIDIA fallback is disabled; "
+                "set FINANCE_LLM_PROVIDER=nvidia or PARALLEL_LLM_PROVIDER=nvidia only when you intentionally want NVIDIA. "
+                f"reason={_safe_error_message(exc)}"
+            ) from exc
 
-    def invoke_fallback(self, prompt: Any, reason: Exception) -> Any:
-        if self._using_fallback:
-            raise reason
-        print(f"[finance] Gemini 응답 처리 실패 → Qwen 3.5 fallback 사용: {reason}")
-        self._using_fallback = True
-        return self._fallback_llm().invoke(prompt)
+
+def _provider_is_nvidia(provider: str | None) -> bool:
+    value = str(provider or "").strip().lower()
+    return value in {
+        "nvidia",
+        "nvidia-compatible",
+        "nvidia_compatible",
+        "openai-compatible",
+        "openai_compatible",
+        "qwen",
+        "deepseek",
+    }
 
 
 def build_llm() -> Any:
-    """Finance Agent LLM 생성: Gemini 2.5 Flash Lite 우선, 오류 시 Qwen 3.5 fallback."""
-    return _GeminiThenQwenLLM()
+    """Finance Agent LLM 생성.
+
+    Default:
+        PARALLEL_LLM_PROVIDER=gemini
+        GEMINI_PARALLEL_API_KEY / GEMINI_API_KEY
+        GEMINI_PARALLEL_MODEL
+
+    Manual fallback/switch:
+        FINANCE_LLM_PROVIDER=nvidia 또는 PARALLEL_LLM_PROVIDER=nvidia 를 명시했을 때만
+        NVIDIA-compatible route를 사용한다. Gemini 오류만으로 자동 fallback하지 않는다.
+    """
+
+    provider = _env_first("FINANCE_LLM_PROVIDER", "PARALLEL_LLM_PROVIDER", default=FINANCE_LLM_PROVIDER or "gemini")
+    if _provider_is_nvidia(provider):
+        print("[finance] LLM provider=nvidia-compatible selected by env; Gemini route is not used.")
+        return _build_nvidia_fallback()
+
+    if str(provider or "").strip().lower() not in {"", "gemini", "google", "google_gemini", "google-gemini"}:
+        print(f"[finance] unknown LLM provider={provider!r}; using Gemini route by default.")
+
+    return _GeminiOnlyFinanceLLM()
+
 
 
 def _strip_think_blocks(text: str) -> str:

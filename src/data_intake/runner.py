@@ -13,20 +13,12 @@ from data_intake.tech_intake.runner import run_tech_intake
 # -----------------------------------------------------------------------------
 # AlphaProve unified Data Intake policy
 # -----------------------------------------------------------------------------
-# Finance / Macro / Tech / Valuation have explicit intake or pre-agent refresh
-# layers. Market and Issue do not need a separate data_intake stage in the current
-# team design:
-#   - market_agent loads its own workbook through src/market_agent/data_loader.py
-#     and then runs the agent directly.
-#   - issue_agent loads optional Issue_Integration.xlsx if present, then falls
-#     back to news/RSS/empty keyword data without requiring issue_intake.
-#
-# Therefore market/issue are intentionally excluded from DEFAULT_AGENTS and are
-# treated as DIRECT_AGENT_ONLY when someone still passes them in --agents. Chair
-# will run them through its normal market/issue nodes, not through data_intake.
+# Market and Issue now have explicit intake wrappers under data_intake/.
+# Chair must run those wrappers before specialist agents so that market/issue
+# inputs are refreshed consistently with macro/finance/tech/valuation.
 # -----------------------------------------------------------------------------
-DEFAULT_AGENTS = ["macro", "finance", "tech", "valuation"]
-DIRECT_AGENT_ONLY_AGENTS = {"market", "issue"}
+DEFAULT_AGENTS = ["macro", "market", "issue", "finance", "tech", "valuation"]
+DIRECT_AGENT_ONLY_AGENTS: set[str] = set()
 LEGACY_KNOWN_AGENTS = ["macro", "market", "issue", "finance", "tech", "valuation"]
 
 
@@ -217,7 +209,7 @@ def _run_finance_intake(
         return record
 
 
-def _call_optional_intake(agent: str, *, company_dir: str, company: str, continue_on_error: bool) -> dict[str, Any]:
+def _call_optional_intake(agent: str, *, company_dir: str, company: str, field: str, continue_on_error: bool) -> dict[str, Any]:
     started = datetime.now()
     module_names = [
         f"data_intake.{agent}_intake.runner",
@@ -244,7 +236,7 @@ def _call_optional_intake(agent: str, *, company_dir: str, company: str, continu
                         fn()
                 else:
                     try:
-                        fn(company_dir=company_dir, company=company)
+                        fn(company_dir=company_dir, company=company, field=field)
                     except TypeError:
                         try:
                             fn(company, company_dir=company_dir)
@@ -286,6 +278,7 @@ def run_data_intake(
     tech_sleep_sec: float | None = None,
     tech_timeout: int | None = None,
     tech_force_fetch: bool = False,
+    skip_network: bool = False,
     tech_skip_network: bool = False,
     tech_skip_agent: bool = False,
     tech_kipris_plus_components: str | None = None,
@@ -299,7 +292,7 @@ def run_data_intake(
     print("=" * 88)
     print(f"Data Intake 실행: {company} / {company_dir}")
     print(f"대상 intake: {selected}")
-    print(f"direct-agent-only: {sorted(DIRECT_AGENT_ONLY_AGENTS)}")
+    print(f"direct-agent-only: {sorted(DIRECT_AGENT_ONLY_AGENTS) if DIRECT_AGENT_ONLY_AGENTS else []}")
     print("=" * 88)
 
     records: list[dict[str, Any]] = []
@@ -310,7 +303,7 @@ def run_data_intake(
             print(f"[Data Intake] {agent} intake 생략 완료")
             continue
 
-        if agent == "macro" and tech_skip_network:
+        if agent == "macro" and skip_network:
             print("\n[Data Intake] macro intake 생략 → --skip-network")
             records.append(_network_skipped_record("macro", company_dir=company_dir, company=company, field=field))
             print("[Data Intake] macro intake 생략 완료")
@@ -323,7 +316,7 @@ def run_data_intake(
                     company_dir=company_dir,
                     company=company,
                     field=field,
-                    skip_network=tech_skip_network,
+                    skip_network=skip_network,
                     force_fetch=tech_force_fetch,
                     continue_on_error=continue_on_error,
                     mode=finance_mode,
@@ -341,7 +334,7 @@ def run_data_intake(
                         company_dir=company_dir,
                         company=company,
                         field=field,
-                        skip_network=tech_skip_network,
+                        skip_network=skip_network,
                         force_fetch=tech_force_fetch,
                         continue_on_error=continue_on_error,
                     )
@@ -389,7 +382,7 @@ def run_data_intake(
             print("[Data Intake] tech intake 완료")
         else:
             print(f"\n[Data Intake] {agent} intake 시작")
-            records.append(_call_optional_intake(agent, company_dir=company_dir, company=company, continue_on_error=continue_on_error))
+            records.append(_call_optional_intake(agent, company_dir=company_dir, company=company, field=field, continue_on_error=continue_on_error))
             print(f"[Data Intake] {agent} intake 완료")
 
     status = "OK"
@@ -424,8 +417,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--agents",
         default=",".join(DEFAULT_AGENTS),
         help=(
-            "Comma-separated intake agents. Default excludes market/issue because "
-            "those agents run directly without a separate data_intake stage. "
+            "Comma-separated intake agents. Default runs macro, market, issue, finance, tech, valuation intake when available. "
             f"Known legacy agents: {','.join(LEGACY_KNOWN_AGENTS)}"
         ),
     )
@@ -461,6 +453,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         tech_sleep_sec=args.tech_sleep_sec,
         tech_timeout=args.tech_timeout,
         tech_force_fetch=args.tech_force_fetch or args.force_fetch,
+        skip_network=args.skip_network,
         tech_skip_network=args.tech_skip_network or args.skip_network,
         tech_skip_agent=args.tech_skip_agent or args.skip_agent,
         tech_kipris_plus_components=args.tech_kipris_plus_components,

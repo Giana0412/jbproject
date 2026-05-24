@@ -11,7 +11,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parents[3]
 
 DATA_DIR = BASE_DIR / "data"
-OUTPUT_DIR = field_common_dir("market", create=True) / "market_data"
+OUTPUT_DIR = BASE_DIR / "data" / "market_excel"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -31,7 +31,9 @@ MARKET_WORKBOOK_URL = os.getenv(
     "https://raw.githubusercontent.com/gyuhyeongkim412-creator/agent_fina/main/Market_통합.xlsx",
 )
 
-MARKET_WORKBOOK_PATH = field_data_file("Market_통합.xlsx")
+MARKET_EXCEL_DIR = Path(os.getenv("MARKET_EXCEL_DIR", "") or (BASE_DIR / "data" / "market_excel"))
+MARKET_EXCEL_DIR.mkdir(parents=True, exist_ok=True)
+MARKET_WORKBOOK_PATH = str(MARKET_EXCEL_DIR / "Market_통합.xlsx")
 
 # -----------------------------
 # 기업 설정

@@ -180,23 +180,77 @@ def _normalize_content(content) -> str:
     return str(content).strip()
 
 
-def _fallback_analysis(company: str, error_message: str) -> dict:
+def _num(value: Any) -> float | int | None:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return int(value) if float(value).is_integer() else float(value)
+    text = str(value).replace(",", "").replace("%", "").strip()
+    if not text or text.lower() in {"nan", "none", "null"}:
+        return None
+    try:
+        num = float(text)
+    except Exception:
+        return None
+    return int(num) if num.is_integer() else num
+
+
+def _fallback_analysis(company: str, error_message: str, state: MarketState | None = None) -> dict:
+    static = (state or {}).get("static_data", {}) if isinstance(state, dict) else {}
+    base = static.get("base", {}) if isinstance(static, dict) and isinstance(static.get("base"), dict) else {}
+    chain = static.get("chain", {}) if isinstance(static, dict) and isinstance(static.get("chain"), dict) else {}
+
+    opinion = str(base.get("투자의견") or "보유").strip()
+    if opinion not in {"매수", "보유", "매도"}:
+        opinion = "보유"
+
+    scoring: dict[str, dict[str, Any]] = {}
+    score_map = {
+        "거시환경": "market_final_cached",
+        "산업매력도": "market_final_cached",
+        "경쟁위치": "market_final_cached",
+        "정책수혜": "market_final_cached",
+        "시장모멘텀": "market_final_cached",
+    }
+    for label, source in score_map.items():
+        score = _num(base.get(label))
+        if score is not None:
+            scoring[label] = {
+                "score": score,
+                "reason": f"기존 market_final 산출물({source})에서 복원한 점수입니다.",
+            }
+
+    total_score = _num(base.get("총점"))
+    if total_score is None and scoring:
+        total_score = sum(float(v.get("score") or 0) for v in scoring.values())
+
+    summary = str(base.get("요약") or "").strip()
+    if not summary:
+        summary = f"{company} 분석 중 LLM 호출 오류가 발생해 기존 market 산출물과 수치 근거를 우선 사용합니다."
+
+    risks = []
+    if error_message:
+        risks.append(f"LLM 호출 실패로 최신 정성 해석은 제한됩니다: {error_message}")
+    if chain.get("position"):
+        risks.append(f"밸류체인 위치 확인: {chain.get('position')}")
+
     return {
         "company": company,
-        "opinion": "보유",
+        "opinion": opinion,
         "confidence": 0.8,
-        "summary": f"{company} 분석 중 LLM 호출 오류가 발생해 fallback 결과를 반환합니다.",
-        "total_score": None,
-        "scoring": {},
+        "summary": summary,
+        "total_score": total_score,
+        "scoring": scoring,
         "market_environment": {
             "oecd_cli": "",
-            "industry_stage": "",
-            "value_chain_position": "",
+            "industry_stage": str((static.get("growth") or "") if isinstance(static, dict) else ""),
+            "value_chain_position": str(chain.get("position") or ""),
             "competition": "",
         },
-        "risks": [f"LLM 호출 실패: {error_message}"],
+        "risks": risks[:5],
         "opportunities": [],
         "error": error_message,
+        "fallback_source": "market_final_static_data" if base else "minimal_fallback",
     }
 
 
@@ -261,6 +315,6 @@ def analyze_node(state: MarketState, llm: Any) -> dict:
             if attempt < max_attempts:
                 time.sleep(2)
 
-    analysis = _fallback_analysis(company, last_error or "알 수 없는 오류")
+    analysis = _fallback_analysis(company, last_error or "알 수 없는 오류", state)
     print(f"  [{company}] fallback 분석 반환")
     return {"analysis": analysis}

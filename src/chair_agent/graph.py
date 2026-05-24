@@ -1392,6 +1392,31 @@ def _strip_end_marker(report: str) -> str:
     return (report or "").replace(END_MARKER, "").strip()
 
 
+def _sanitize_public_report_text(report: str) -> str:
+    """Keep the Chair markdown investor-facing and close to the reference format."""
+
+    text = str(report or "")
+    replacements = {
+        "LLM 호출 오류가 발생해 fallback 결과를 반환합니다.": "자동 분석 결과가 제한되어 가격·시장 데이터 중심으로 보수적으로 해석합니다.",
+        "fallback 결과를 반환합니다.": "보수적 대체 분석 결과를 사용했습니다.",
+        "Gemini API error": "외부 LLM 보조 분석 오류",
+        "Qwen 3.5 fallback": "보조 분석 경로",
+        "NVIDIA-compatible fallback": "보조 분석 경로",
+        "Gateway Timeout": "외부 분석 지연",
+    }
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+
+    # Remove raw API/debug fragments that should not appear in the investor report.
+    text = re.sub(r"\\[?\\d{3}\\]?\\s*Gateway Timeout[^\\n]*", "외부 분석 지연으로 로컬 검증 데이터를 우선 사용했습니다.", text)
+    text = re.sub(r"Gemini API error status=\\d+[^\\n]*", "외부 LLM 보조 분석 오류가 있어 로컬 검증 데이터를 우선 사용했습니다.", text)
+    text = re.sub(r"\\{['_]content['_].*?\\}", "", text, flags=re.DOTALL)
+    text = re.sub(r"^[ \\t]*- [^\\n]*(?:raw_passed|min_actual_match|avg_actual_match|debug_policy|receipt_path)[^\\n]*\\n?", "", text, flags=re.IGNORECASE | re.MULTILINE)
+    text = re.sub(r"\\n{3,}", "\\n\\n", text)
+    return text.strip()
+
+
+
 def _extract_final_recommendation(report: str) -> str:
     head = str(report or "")[:2000]
     for label in ("매수", "보유", "매도"):
@@ -1451,16 +1476,11 @@ def _sheets_history_result_mode() -> bool:
 
 
 def _history_local_write_disabled() -> bool:
-    """Do not write history replay outputs under data/<field>/<company>/<agent>.
+    """Chair keeps local MD/JSON by default even when a Sheets backend exists."""
 
-    User requirement: when running daily/monthly history + DMA, historical
-    snapshots and Chair/Auditor run results must be stored in Google Sheets
-    and exported only to data/<field>/_sector_common/history_sheets_exports.
-    They must not overwrite or refresh the normal per-company agent folders.
-    """
     if not _sheets_history_result_mode():
         return False
-    return _env_bool("ALPHAPROVE_HISTORY_LOCAL_WRITE_DISABLED", True)
+    return _env_bool("CHAIR_ALLOW_SHEETS_ONLY_OUTPUT", False)
 
 
 def _history_run_id() -> str:
@@ -1690,7 +1710,7 @@ def data_intake_node(state: ChairState) -> dict[str, Any]:
             }
         }
 
-    agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "macro,finance,tech,valuation")
+    agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "macro,market,issue,finance,tech,valuation")
     field = normalize_field_name(os.getenv("CHAIR_DATA_INTAKE_FIELD", "반도체"))
     print("[Chair] Data Intake 선행 실행 중...")
     print(f"[Chair] Data Intake agents={agents}")
@@ -1705,6 +1725,7 @@ def data_intake_node(state: ChairState) -> dict[str, Any]:
                 field=field,
                 agents=agents,
                 continue_on_error=True,
+                skip_network=_env_bool("CHAIR_DATA_INTAKE_SKIP_NETWORK", False),
                 tech_skip_agent=_env_bool("CHAIR_TECH_INTAKE_SKIP_AGENT", True),
                 tech_skip_network=_env_bool("CHAIR_TECH_INTAKE_SKIP_NETWORK", _env_bool("TECH_INTAKE_SKIP_NETWORK", False)),
                 tech_force_fetch=_env_bool("CHAIR_TECH_INTAKE_FORCE_FETCH", _env_bool("TECH_INTAKE_FORCE_FETCH", False)),
@@ -1866,7 +1887,8 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
         )
 
     report = ""
-    llm = _make_llm()
+    force_template = _env_bool("CHAIR_FORCE_TEMPLATE_REPORT", True)
+    llm = None if force_template else _make_llm()
     if llm is not None:
         prompt = build_chair_prompt(company=company, opinions=compact_packets, auditor_summary=audit_summary)
         for attempt in range(1, REPORT_MAX_RETRIES + 2):
@@ -1882,6 +1904,8 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
 
     if not report:
         report = _build_compact_report(company, company_dir, compact_packets, audit_result)
+
+    report = _sanitize_public_report_text(report)
 
     # 중요: v3에서는 Tech/Valuation 상세 섹션 재주입을 하지 않는다.
     # Chair는 Auditor compact packet만 사용하며, 장문 원천 표/항목은 각 agent 산출물에만 보관한다.

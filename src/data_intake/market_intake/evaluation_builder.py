@@ -395,16 +395,39 @@ def _yfinance_suffixes(market: str) -> list[str]:
 
 
 def _fetch_price_with_yfinance(code: str, market: str, start: pd.Timestamp, end: pd.Timestamp) -> tuple[pd.DataFrame, str]:
+    """Fetch a Korean stock price series through yfinance.
+
+    This is intentionally best-effort.  The evaluation builder must never fail
+    just because a provider is temporarily slow.  A timeout is applied so that
+    ``--fetch-missing-price`` does not appear to hang forever.
+    """
     try:
         import yfinance as yf  # type: ignore
     except Exception:
-        return pd.DataFrame(), ""
+        return pd.DataFrame(), "yfinance_unavailable"
+
     fetch_start = (start - pd.Timedelta(days=220)).strftime("%Y-%m-%d")
     fetch_end = (end + pd.Timedelta(days=5)).strftime("%Y-%m-%d")
+    timeout = int(os.getenv("MARKET_YFINANCE_TIMEOUT", "20") or "20")
+
     for suffix in _yfinance_suffixes(market):
         symbol = f"{str(code).zfill(6)}{suffix}"
         try:
-            df = yf.download(symbol, start=fetch_start, end=fetch_end, auto_adjust=False, progress=False, threads=False)
+            df = yf.download(
+                symbol,
+                start=fetch_start,
+                end=fetch_end,
+                auto_adjust=False,
+                progress=False,
+                threads=False,
+                timeout=timeout,
+            )
+        except TypeError:
+            # Older yfinance versions may not accept timeout=.
+            try:
+                df = yf.download(symbol, start=fetch_start, end=fetch_end, auto_adjust=False, progress=False, threads=False)
+            except Exception:
+                continue
         except Exception:
             continue
         if df is None or df.empty:
@@ -429,7 +452,34 @@ def _fetch_price_with_yfinance(code: str, market: str, start: pd.Timestamp, end:
             out["ticker"] = symbol
             out["source"] = "yfinance_eval_fetch"
             return out, f"yfinance:{symbol}"
-    return pd.DataFrame(), ""
+    return pd.DataFrame(), "yfinance_no_data"
+
+
+def _latest_price_date(px: pd.DataFrame) -> pd.Timestamp | None:
+    if px is None or px.empty or "date" not in px.columns:
+        return None
+    dates = pd.to_datetime(px["date"], errors="coerce").dropna()
+    if dates.empty:
+        return None
+    return pd.Timestamp(dates.max()).normalize()
+
+
+def _merge_price_frames(existing: pd.DataFrame, fetched: pd.DataFrame) -> pd.DataFrame:
+    frames = []
+    if existing is not None and not existing.empty:
+        frames.append(existing.copy())
+    if fetched is not None and not fetched.empty:
+        frames.append(fetched.copy())
+    if not frames:
+        return pd.DataFrame()
+    out = pd.concat(frames, ignore_index=True, sort=False)
+    out["date"] = pd.to_datetime(out["date"], errors="coerce")
+    out["close"] = pd.to_numeric(out.get("close"), errors="coerce")
+    out["volume"] = pd.to_numeric(out.get("volume", np.nan), errors="coerce")
+    out = out.dropna(subset=["date", "close"]).sort_values("date")
+    out = out.drop_duplicates(subset=["date"], keep="last").reset_index(drop=True)
+    keep = [c for c in ["date", "open", "high", "low", "close", "adj_close", "volume", "ticker", "source"] if c in out.columns]
+    return out[keep].copy()
 
 
 def _load_all_price_histories_with_optional_fetch(
@@ -439,21 +489,36 @@ def _load_all_price_histories_with_optional_fetch(
     start: pd.Timestamp,
     end: pd.Timestamp,
     fetch_missing_price: bool = False,
+    force_refresh_price_cache: bool = False,
+    price_stale_days: int = 5,
+    verbose: bool = True,
 ) -> dict[str, tuple[pd.DataFrame, str, dict[str, Any]]]:
     out = _load_all_price_histories(root, field, universe)
-    if not fetch_missing_price:
+    if not fetch_missing_price and not force_refresh_price_cache:
         return out
+
     cache_dir = root / "data" / field / "_sector_common" / "market" / "source_price_cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
-    for _, r in universe.iterrows():
+    stale_cutoff = (pd.Timestamp(end).normalize() - pd.Timedelta(days=max(0, int(price_stale_days or 0))))
+
+    total = len(universe)
+    fetched_count = 0
+    cached_count = 0
+    skipped_fresh_count = 0
+    failed_count = 0
+
+    for i, (_, r) in enumerate(universe.iterrows(), start=1):
         t = _target_dict(r)
         key = str(t["company"] or t["company_dir"] or t["stock_code"])
+        company = str(t.get("company") or key)
         px, src, target = out.get(key, (pd.DataFrame(), "", t))
-        if not px.empty:
-            continue
         code = str(t.get("stock_code") or t.get("ticker") or "").zfill(6)
         if not code or code == "000000":
+            failed_count += 1
+            if verbose:
+                print(f"[price-fetch] {i}/{total} {company}: skip(no stock_code)", flush=True)
             continue
+
         cached = cache_dir / f"{code}.csv"
         cached_df = _read_csv_any(cached)
         if not cached_df.empty:
@@ -463,13 +528,52 @@ def _load_all_price_histories_with_optional_fetch(
                 cached_df["close"] = pd.to_numeric(cached_df["close"], errors="coerce")
                 cached_df["volume"] = pd.to_numeric(cached_df.get("volume", np.nan), errors="coerce")
                 cached_df = cached_df.dropna(subset=["date", "close"]).sort_values("date")
-                if not cached_df.empty:
+                cached_latest = _latest_price_date(cached_df)
+                if cached_latest is not None and cached_latest >= stale_cutoff and not force_refresh_price_cache:
                     out[key] = (cached_df, str(cached), target)
+                    cached_count += 1
+                    if verbose:
+                        print(f"[price-fetch] {i}/{total} {company}: use cache latest={cached_latest.date()}", flush=True)
                     continue
+
+        latest = _latest_price_date(px)
+        needs_fetch = force_refresh_price_cache or px.empty or latest is None or latest < stale_cutoff
+        if not needs_fetch:
+            skipped_fresh_count += 1
+            if verbose:
+                print(f"[price-fetch] {i}/{total} {company}: local fresh latest={latest.date() if latest is not None else 'NA'}", flush=True)
+            continue
+
+        if verbose:
+            latest_text = latest.date() if latest is not None else "missing"
+            print(f"[price-fetch] {i}/{total} {company}({code}): fetch start local_latest={latest_text} cutoff={stale_cutoff.date()}", flush=True)
+
         fetched, fetched_src = _fetch_price_with_yfinance(code, str(r.get("market") or ""), start, end)
-        if not fetched.empty:
-            fetched.to_csv(cached, index=False, encoding="utf-8-sig")
-            out[key] = (fetched, str(cached) + f" ({fetched_src})", target)
+        if fetched.empty:
+            failed_count += 1
+            if verbose:
+                print(f"[price-fetch] {i}/{total} {company}({code}): fetch failed source={fetched_src}", flush=True)
+            continue
+
+        merged = _merge_price_frames(px, fetched)
+        if merged.empty:
+            failed_count += 1
+            if verbose:
+                print(f"[price-fetch] {i}/{total} {company}({code}): merge failed", flush=True)
+            continue
+        merged.to_csv(cached, index=False, encoding="utf-8-sig")
+        out[key] = (merged, str(cached) + f" ({fetched_src})", target)
+        fetched_count += 1
+        if verbose:
+            merged_latest = _latest_price_date(merged)
+            print(f"[price-fetch] {i}/{total} {company}({code}): saved cache latest={merged_latest.date() if merged_latest is not None else 'NA'} rows={len(merged)}", flush=True)
+
+    if verbose:
+        print(
+            f"[price-fetch] done fetched={fetched_count}, cache_used={cached_count}, "
+            f"fresh_skipped={skipped_fresh_count}, failed_or_skipped={failed_count}, cache_dir={cache_dir}",
+            flush=True,
+        )
     return out
 
 
@@ -829,6 +933,9 @@ def build_market_evaluation_inputs(
     universe_csv: str | Path | None = None,
     allow_workbook_url: bool = True,
     fetch_missing_price: bool = False,
+    force_refresh_price_cache: bool = False,
+    price_stale_days: int = 5,
+    verbose: bool = True,
 ) -> MarketEvalIntakeResult:
     root = _resolve_root(root)
     start_ts = pd.to_datetime(start, errors="raise").normalize()
@@ -839,7 +946,17 @@ def build_market_evaluation_inputs(
     universe = load_universe_for_eval(root, field, universe_csv)
     workbook, workbook_source = load_market_workbook_tables(root, field, allow_url=allow_workbook_url)
     db_tables, db_source = load_market_db_tables(root)
-    price_map = _load_all_price_histories_with_optional_fetch(root, field, universe, start_ts, end_ts, fetch_missing_price=fetch_missing_price)
+    price_map = _load_all_price_histories_with_optional_fetch(
+        root,
+        field,
+        universe,
+        start_ts,
+        end_ts,
+        fetch_missing_price=fetch_missing_price,
+        force_refresh_price_cache=force_refresh_price_cache,
+        price_stale_days=price_stale_days,
+        verbose=verbose,
+    )
 
     sens_df = build_company_sensitivity(root, field, universe, workbook, workbook_source, db_tables, db_source)
     cycle_daily, cycle_monthly = build_sector_cycle_tables(root, field, universe, price_map, start_ts, end_ts)
@@ -913,7 +1030,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--end", default="2026-01-31")
     parser.add_argument("--universe-csv", default="")
     parser.add_argument("--no-workbook-url", action="store_true", help="Do not read MARKET_WORKBOOK_URL when local workbook is absent")
-    parser.add_argument("--fetch-missing-price", action="store_true", help="If local price history is absent, fetch KRX stocks through yfinance and cache under _sector_common/market/source_price_cache")
+    parser.add_argument("--fetch-missing-price", action="store_true", help="If local price history is absent or stale, fetch KRX stocks through yfinance and cache under _sector_common/market/source_price_cache")
+    parser.add_argument("--force-refresh-price-cache", action="store_true", help="Fetch and rewrite source_price_cache even when local price history already exists")
+    parser.add_argument("--price-stale-days", type=int, default=int(os.getenv("MARKET_PRICE_STALE_DAYS", "5") or "5"), help="Treat local price history older than end-date minus this many days as stale")
+    parser.add_argument("--quiet", action="store_true", help="Suppress per-company price fetch progress logs")
     args = parser.parse_args(argv)
     result = build_market_evaluation_inputs(
         field=args.field,
@@ -922,6 +1042,9 @@ def main(argv: list[str] | None = None) -> int:
         universe_csv=args.universe_csv or None,
         allow_workbook_url=not args.no_workbook_url,
         fetch_missing_price=args.fetch_missing_price,
+        force_refresh_price_cache=args.force_refresh_price_cache,
+        price_stale_days=args.price_stale_days,
+        verbose=not args.quiet,
     )
     print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
     return 0
