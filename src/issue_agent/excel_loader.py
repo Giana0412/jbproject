@@ -55,3 +55,13 @@ def load_issue_frames():
 
 def load_issue_data():
     return load_issue_frames()
+def filter_by_cutoff(df: "pd.DataFrame", as_of_date: str, date_col: str = "date") -> "pd.DataFrame":
+    import os
+    import pandas as pd
+    cutoff_str = as_of_date or os.getenv("ISSUE_AS_OF_DATE", "")
+    if not cutoff_str:
+        return df
+    cutoff = pd.to_datetime(cutoff_str)
+    if date_col not in df.columns:
+        return df
+    return df[pd.to_datetime(df[date_col], errors="coerce") <= cutoff].copy()

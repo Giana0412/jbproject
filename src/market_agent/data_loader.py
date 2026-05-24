@@ -277,3 +277,13 @@ def fallback_oecd_from_excel(workbook: WorkbookData) -> dict[str, float]:
         "미국": float(last_row.iloc[3]),
         "중국": float(last_row.iloc[4]),
     }
+def filter_by_cutoff(df: "pd.DataFrame", as_of_date: str, date_col: str = "date") -> "pd.DataFrame":
+    import os
+    import pandas as pd
+    cutoff_str = as_of_date or os.getenv("MARKET_AS_OF_DATE", "")
+    if not cutoff_str:
+        return df
+    cutoff = pd.to_datetime(cutoff_str)
+    if date_col not in df.columns:
+        return df
+    return df[pd.to_datetime(df[date_col], errors="coerce") <= cutoff].copy()
