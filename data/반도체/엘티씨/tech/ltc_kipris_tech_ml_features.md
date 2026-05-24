@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\엘티씨\tech\ltc_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\엘티씨\tech\ltc_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T11:01:51
+- generated_at: 2026-05-20T20:35:51
 
 ## 2. Core Counts
 - total_patents: 506
@@ -46,8 +46,8 @@
 - G01N: 15
 - H01M: 15
 - G16H: 14
-- C10M: 13
 - G03F: 13
+- C10M: 13
 - H10P: 12
 - C30B: 12
 - C09K: 11

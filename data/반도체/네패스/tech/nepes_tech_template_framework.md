@@ -1,8 +1,8 @@
 # Tech Template Framework Catalog
 
 - 사용 방식: 기업별 예시 시트의 내용을 근거로 복사하지 않고, 베이스/수식 시트의 대분류·대출처·중출처·정량화 규칙만 추출 설계로 사용합니다.
-- template_path: C:\Agent_6.8\workspace\templates\tech_template.xlsx
-- base_template_path: C:\Agent_6.8\workspace\templates\tech_template_base.xlsx
+- template_path: workspace\templates\tech_template.xlsx
+- base_template_path: workspace\templates\tech_template_base.xlsx
 
 ## 대표 기술 (기술성)
 - 대 출처: 사업 보고서, 기업 홈페이지, 특허 사이트

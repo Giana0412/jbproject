@@ -146,6 +146,11 @@ def safe_name(value: Any, default: str = "output") -> str:
     return text or default
 
 
+def _company_lookup_key(value: Any) -> str:
+    text = decode_escaped_unicode(value).strip().strip('"').strip("'").lower()
+    return re.sub(r"[\s_\-./()]+", "", text)
+
+
 def _read_yaml(path: Path) -> dict[str, Any]:
     if not path.exists() or yaml is None:
         return {}
@@ -180,6 +185,43 @@ def _iter_company_yaml_paths() -> Iterable[Path]:
             yield path
 
 
+def _unique_company_slug_by_prefix(compact: str) -> str | None:
+    if len(compact) < 3:
+        return None
+
+    matches: set[str] = set()
+
+    for alias, slug in KNOWN_COMPANY_NAME_TO_DIR.items():
+        key = _company_lookup_key(alias)
+        if key and key.startswith(compact):
+            matches.add(slug)
+
+    for yp in _iter_company_yaml_paths():
+        data = _read_yaml(yp)
+        folder_name = decode_escaped_unicode(
+            yp.parent.parent.name if yp.parent.name in {COMPANY_COMMON_NAME, LEGACY_COMMON_NAME} else yp.parent.name
+        )
+        slug = str(data.get("slug") or KNOWN_COMPANY_NAME_TO_DIR.get(folder_name) or safe_name(folder_name))
+        aliases = {
+            yp.parent.name,
+            folder_name,
+            slug,
+            str(data.get("corp_name") or ""),
+            str(data.get("display_name") or ""),
+            str(data.get("output_name") or ""),
+            str(data.get("name") or ""),
+            str(data.get("corp_name_en") or ""),
+            str(data.get("stock_code") or ""),
+            *[str(x) for x in (data.get("aliases") or [])],
+        }
+        for alias in aliases:
+            key = _company_lookup_key(alias)
+            if key and key.startswith(compact):
+                matches.add(slug)
+
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 def company_slug(value: Any, default: str | None = None) -> str:
     raw = decode_escaped_unicode(value).strip().strip('"').strip("'")
     if not raw:
@@ -191,6 +233,11 @@ def company_slug(value: Any, default: str | None = None) -> str:
     lowered = raw.lower()
     if lowered in KNOWN_COMPANY_NAME_TO_DIR:
         return KNOWN_COMPANY_NAME_TO_DIR[lowered]
+
+    compact = _company_lookup_key(raw)
+    for alias, slug in KNOWN_COMPANY_NAME_TO_DIR.items():
+        if compact and compact == _company_lookup_key(alias):
+            return slug
 
     p = Path(raw.replace("\\", "/"))
     if p.name.lower() == "company.yaml" and len(p.parts) >= 2:
@@ -221,8 +268,12 @@ def company_slug(value: Any, default: str | None = None) -> str:
             *[str(x) for x in (data.get("aliases") or [])],
         }
         aliases = {decode_escaped_unicode(x).strip() for x in aliases if x and str(x).strip()}
-        if raw in aliases or lowered in {x.lower() for x in aliases}:
+        if raw in aliases or lowered in {x.lower() for x in aliases} or compact in {_company_lookup_key(x) for x in aliases}:
             return str(data.get("slug") or KNOWN_COMPANY_NAME_TO_DIR.get(folder_name) or safe_name(folder_name))
+
+    prefix_match = _unique_company_slug_by_prefix(compact)
+    if prefix_match:
+        return prefix_match
 
     return safe_name(default or raw, "unknown_company")
 
@@ -607,6 +658,10 @@ def ensure_standard_tree(
         "migration",
         "scripts",
         "tech",
+        "tech_intake",
+        "tech_lifecycle",
+        "tech_certifications",
+        "tech_value_evidence",
         "market",
         "issue",
         "macro",
@@ -623,6 +678,48 @@ def ensure_standard_tree(
         made.append(company_agent_dir(company, "tech", create=True) / "source")
 
     return made
+
+
+
+# ---------------------------------------------------------------------------
+# Tech-sector shared-data helpers.
+# ---------------------------------------------------------------------------
+
+def tech_sector_common_dir(subdir: str | None = None, *, field: str | None = None, create: bool = True) -> Path:
+    """Return the canonical sector-level Tech data directory.
+
+    Canonical examples:
+        data/반도체/_sector_common/tech
+        data/반도체/_sector_common/tech_intake
+        data/반도체/_sector_common/tech_lifecycle
+        data/반도체/_sector_common/tech_certifications
+        data/반도체/_sector_common/ml_universe
+        data/반도체/_sector_common/templates
+
+    This helper exists so migrated Agent_6.8 Tech assets are resolved from the
+    no-workspace Agent_6.9 layout without falling back to old absolute paths.
+    """
+    name = safe_name(subdir or "tech", subdir or "tech")
+    path = field_common_dir(name, field=field or DEFAULT_FIELD, create=create)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def tech_intake_common_dir(*, field: str | None = None, create: bool = True) -> Path:
+    return tech_sector_common_dir("tech_intake", field=field, create=create)
+
+
+def tech_lifecycle_common_dir(*, field: str | None = None, create: bool = True) -> Path:
+    return tech_sector_common_dir("tech_lifecycle", field=field, create=create)
+
+
+def tech_certifications_common_dir(*, field: str | None = None, create: bool = True) -> Path:
+    return tech_sector_common_dir("tech_certifications", field=field, create=create)
+
+
+def tech_value_evidence_common_dir(*, field: str | None = None, create: bool = True) -> Path:
+    return tech_sector_common_dir("tech_value_evidence", field=field, create=create)
 
 # ---------------------------------------------------------------------------
 # Compatibility helpers used by Tech Intake and Issue Agent.

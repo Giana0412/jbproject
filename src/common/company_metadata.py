@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -109,7 +110,7 @@ def _as_text(value: Any) -> str:
 
 
 def _norm(value: Any) -> str:
-    return _as_text(value).lower()
+    return re.sub(r"[\s_\-./()]+", "", _as_text(value).lower())
 
 
 def _row_to_meta(row: dict[str, Any]) -> CompanyMetadata | None:

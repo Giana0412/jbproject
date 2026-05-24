@@ -1,7 +1,7 @@
 # Tech Template Inventory - ISC (isc)
 
-- source: `C:\Agent_6.8\data\반도체\_sector_common\templates`
-- reference: `C:\Agent_6.8\data\반도체\ISC\tech\_template_refs`
+- source: `data\반도체\_sector_common\templates`
+- reference: `data\반도체\ISC\tech\_template_refs`
 - template_count: 2
 
 ## Templates

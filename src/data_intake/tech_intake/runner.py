@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Sequence
 
-from common.data_paths import company_agent_dir, normalize_field_name, templates_dir
+from common.data_paths import company_agent_dir, field_common_dir, normalize_field_name, rel_project_path, templates_dir
 from data_intake.tech_intake.template_bridge import prepare_template_references
 
 
@@ -25,6 +25,64 @@ DEFAULT_COMPANIES: dict[str, str] = {
     "hansol": "한솔케미칼",
     "duksan": "덕산테코피아",
     "ltc": "엘티씨",
+    "dbhitek": "DB하이텍",
+    "mico": "미코",
+    "lxsemicon": "LX세미콘",
+    "jeju_semicon": "제주반도체",
+    "abov": "어보브반도체",
+    "telechips": "텔레칩스",
+    "coasia": "코아시아",
+    "gaochips": "가온칩스",
+    "wonik_ips": "원익IPS",
+    "eugene_tech": "유진테크",
+    "psk": "피에스케이",
+    "tes": "테스",
+    "gst": "GST",
+    "sti": "에스티아이",
+    "nextin": "넥스틴",
+    "soulbrain": "솔브레인",
+    "dongjin_semichem": "동진쎄미켐",
+    "wonik_materials": "원익머트리얼즈",
+    "enf_tech": "이엔에프테크놀로지",
+    "tck": "티씨케이",
+    "woldex": "월덱스",
+    "isc": "ISC",
+    "sfa_semicon": "SFA반도체",
+    "doosan_tesna": "두산테스나",
+    "leeno": "리노공업",
+}
+
+TECH_COMPANY_ALIASES: dict[str, set[str]] = {
+    "nepes": {"네패스", "nepes", "NEPES", "033640"},
+    "hanmi": {"한미반도체", "hanmi", "Hanmi", "Hanmi Semiconductor", "HANMI", "042700"},
+    "hansol": {"한솔케미칼", "한솔", "hansol", "Hansol", "Hansol Chemical", "HANSOL", "014680"},
+    "duksan": {"덕산테코피아", "덕산", "duksan", "Duksan", "DS Techopia", "DUKSAN TECHOPIA", "317330"},
+    "ltc": {"엘티씨", "LTC", "ltc", "170920"},
+    "dbhitek": {"DB하이텍", "디비하이텍", "dbhitek", "DB HiTek", "000990"},
+    "mico": {"미코", "mico", "MiCo", "059090"},
+    "lxsemicon": {"LX세미콘", "엘엑스세미콘", "lxsemicon", "LX Semicon", "108320"},
+    "jeju_semicon": {"제주반도체", "jeju_semicon", "jeju semicon", "Jeju Semiconductor", "080220"},
+    "abov": {"어보브반도체", "abov", "ABOV", "ABOV Semiconductor", "102120"},
+    "telechips": {"텔레칩스", "telechips", "Telechips", "054450"},
+    "coasia": {"코아시아", "coasia", "CoAsia", "045970"},
+    "gaochips": {"가온칩스", "gaochips", "gaonchips", "Gaonchips", "399720"},
+    "wonik_ips": {"원익IPS", "원익아이피에스", "wonik_ips", "wonik ips", "Wonik IPS", "240810"},
+    "eugene_tech": {"유진테크", "eugene_tech", "eugene tech", "Eugene Technology", "084370"},
+    "psk": {"피에스케이", "psk", "PSK", "319660"},
+    "tes": {"테스", "tes", "TES", "095610"},
+    "gst": {"GST", "지에스티", "gst", "Global Standard Technology", "083450"},
+    "sti": {"에스티아이", "sti", "STI", "039440"},
+    "nextin": {"넥스틴", "nextin", "NEXTIN", "348210"},
+    "soulbrain": {"솔브레인", "soulbrain", "Soulbrain", "357780"},
+    "dongjin_semichem": {"동진쎄미켐", "dongjin_semichem", "dongjin semichem", "Dongjin Semichem", "005290"},
+    "wonik_materials": {"원익머트리얼즈", "wonik_materials", "wonik materials", "Wonik Materials", "104830"},
+    "enf_tech": {"이엔에프테크놀로지", "ENF테크놀로지", "enf", "enf_tech", "ENF Technology", "102710"},
+    "tck": {"티씨케이", "TCK", "tck", "064760"},
+    "woldex": {"월덱스", "woldex", "Woldex", "101160"},
+    "isc": {"ISC", "아이에스시", "isc", "095340"},
+    "sfa_semicon": {"SFA반도체", "SFA 반도체", "에스에프에이반도체", "sfa", "sfa_semicon", "SFA Semicon", "036540"},
+    "doosan_tesna": {"두산테스나", "doosan_tesna", "doosan tesna", "Doosan Tesna", "131970"},
+    "leeno": {"리노공업", "leeno", "Leeno", "Leeno Industrial", "058470"},
 }
 
 REQUIRED_AFTER_AGENT = [
@@ -113,6 +171,20 @@ def _parse_components(value: str | Sequence[str] | None) -> set[str]:
             + ". Use bibliographic,claims,citation,family or all."
         )
     return result or set(allowed)
+
+
+def _norm_alias(value: Any) -> str:
+    return "".join(ch for ch in str(value or "").strip().lower() if ch.isalnum())
+
+
+def _canonical_tech_slug(value: Any) -> str:
+    raw = str(value or "").strip()
+    raw_norm = _norm_alias(raw)
+    for slug, aliases in TECH_COMPANY_ALIASES.items():
+        if raw == slug or raw_norm in {_norm_alias(slug), *{_norm_alias(alias) for alias in aliases}}:
+            return slug
+    return raw
+
 
 def _script(name: str) -> Path:
     return ROOT / "scripts" / name
@@ -225,6 +297,52 @@ def _copy_if_missing(src: Path, dst: Path) -> bool:
         return False
 
 
+def _existing_kipris_data_status(*, tech_dir: Path, slug: str, field: str) -> dict[str, Any]:
+    paths: list[Path] = []
+    seen: set[Path] = set()
+
+    def add(path: Path | None) -> None:
+        if not path or not path.exists() or not path.is_file():
+            return
+        resolved = path.resolve()
+        if resolved in seen:
+            return
+        seen.add(resolved)
+        paths.append(path)
+
+    add(_find_source_csv(tech_dir, slug))
+    for root in [tech_dir, tech_dir / "source"]:
+        if not root.exists():
+            continue
+        for pattern in [
+            "*kipris*normalized*.csv",
+            "*kipris*features*.json",
+            "tech_ip_*features.json",
+        ]:
+            for path in root.glob(pattern):
+                name = path.name.lower()
+                if any(skip in name for skip in ["request_log", "request_targets"]):
+                    continue
+                add(path)
+
+    common_tech = field_common_dir("tech", field=field, create=False)
+    if common_tech.exists():
+        for pattern in [
+            "*kipris*.csv",
+            "*kipris*.json",
+            "daily/tech_patent_quality*.csv",
+            "monthly/tech_patent_quality*.csv",
+        ]:
+            for path in common_tech.glob(pattern):
+                add(path)
+
+    return {
+        "exists": bool(paths),
+        "sample_paths": [rel_project_path(path) for path in paths[:12]],
+        "count": len(paths),
+    }
+
+
 def _ensure_alias_files(tech_dir: Path, slug: str) -> list[str]:
     """Create common-name aliases from slug-name files.
 
@@ -240,7 +358,7 @@ def _ensure_alias_files(tech_dir: Path, slug: str) -> list[str]:
     ]
     for src, dst in alias_pairs:
         if _copy_if_missing(src, dst):
-            made.append(str(dst))
+            made.append(rel_project_path(dst))
 
     # If only JSON summary exists, create a small markdown summary so Chair/check never misses it.
     md = tech_dir / "tech_chair_summary.md"
@@ -259,7 +377,7 @@ def _ensure_alias_files(tech_dir: Path, slug: str) -> list[str]:
                 "",
             ]
             md.write_text("\n".join(lines), encoding="utf-8")
-            made.append(str(md))
+            made.append(rel_project_path(md))
         except Exception:
             pass
     return made
@@ -291,7 +409,7 @@ def _copy_reference_from_nepes_if_requested(tech_dir: Path, slug: str) -> list[s
                 dst = ref_dir / src.name
                 try:
                     shutil.copy2(src, dst)
-                    copied.append(str(dst))
+                    copied.append(rel_project_path(dst))
                 except Exception:
                     pass
     return copied
@@ -338,8 +456,9 @@ def run_tech_intake(
     continue_on_error: bool = True,
 ) -> dict[str, Any]:
     field = normalize_field_name(field)
-    slug = company_dir
-    display = company or DEFAULT_COMPANIES.get(slug, slug)
+    requested_company_dir = company_dir
+    slug = _canonical_tech_slug(company_dir)
+    display = DEFAULT_COMPANIES.get(slug) or company or slug
     max_patents = _env_int("TECH_INTAKE_MAX_PATENTS", 0) if max_patents is None else int(max_patents)
     sleep_sec = _env_float("TECH_INTAKE_SLEEP_SEC", 0.6) if sleep_sec is None else float(sleep_sec)
     timeout = _env_int("TECH_INTAKE_TIMEOUT", 60) if timeout is None else int(timeout)
@@ -356,6 +475,8 @@ def run_tech_intake(
     print(f"sleep_sec={sleep_sec}, timeout={timeout}, force_fetch={force_fetch}")
     print(f"skip_network={skip_network}, skip_agent={skip_agent}")
     print(f"kipris_plus_components={','.join(sorted(components))}")
+    if requested_company_dir != slug:
+        print(f"[Tech Intake] company_dir alias resolved: {requested_company_dir} -> {slug}")
 
     tech_dir = company_agent_dir(slug, "tech", create=True)
     (tech_dir / "source").mkdir(parents=True, exist_ok=True)
@@ -363,6 +484,14 @@ def run_tech_intake(
     source_csv = _find_source_csv(tech_dir, slug)
     if not source_csv:
         print(f"[Tech Intake] INFO: normalized KIPRIS CSV not found yet. Local/free KIPRIS normalizer will run first: {tech_dir}")
+
+    existing_kipris_data = _existing_kipris_data_status(tech_dir=tech_dir, slug=slug, field=field)
+    skip_kipris_network_for_existing_data = bool(existing_kipris_data.get("exists")) and not force_fetch
+    if skip_kipris_network_for_existing_data:
+        print(
+            "[Tech Intake] KIPRIS Plus network fetch skipped: existing tech/common KIPRIS data found "
+            f"(count={existing_kipris_data.get('count')}, sample={existing_kipris_data.get('sample_paths')})"
+        )
 
     try:
         tpl_dir = templates_dir(field=field, create=True)
@@ -415,13 +544,15 @@ def run_tech_intake(
     # Step 0-B-0. KIPRIS Plus public/register bibliographic collector.
     # For the 25 expanded companies, there may be no manual/free KIPRIS CSV yet.
     # This step creates the same normalized CSV schema that the original 5 companies already use.
-    if not skip_network and has_kipris_key and "bibliographic" in components and has_biblio_endpoint:
+    if not skip_network and not skip_kipris_network_for_existing_data and has_kipris_key and "bibliographic" in components and has_biblio_endpoint:
         biblio_args = base_args + ["--max-patents", str(max_patents), "--sleep-sec", str(sleep_sec), "--timeout", str(timeout)]
         if force_fetch:
             biblio_args.append("--force")
         _append_if_exists(steps, "fetch_kipris_plus_bibliographic.py", biblio_args)
     elif "bibliographic" not in components:
         print("[Tech Intake] KIPRIS Plus bibliographic skipped: component not requested")
+    elif skip_kipris_network_for_existing_data:
+        print("[Tech Intake] KIPRIS Plus bibliographic skipped: existing tech/common KIPRIS data")
     elif skip_network:
         print("[Tech Intake] KIPRIS Plus bibliographic skipped: skip_network=True")
     elif not has_kipris_key:
@@ -439,7 +570,7 @@ def run_tech_intake(
     _append_if_exists(steps, "build_kipris_tech_ml_features.py", base_args)
     _append_if_exists(steps, "build_tech_ip_legal_features.py", base_args)
 
-    if not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint):
+    if not skip_network and not skip_kipris_network_for_existing_data and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint):
         claims_key_param = os.getenv("KIPRIS_PLUS_CLAIMS_KEY_PARAM", "accessKey") or "accessKey"
         claims_app_param = os.getenv("KIPRIS_PLUS_CLAIMS_APP_PARAM", "applicationNumber") or "applicationNumber"
         citation_key_param = os.getenv("KIPRIS_PLUS_CITATION_KEY_PARAM", "accessKey") or "accessKey"
@@ -485,7 +616,9 @@ def run_tech_intake(
         else:
             print("[Tech Intake] KIPRIS Plus family skipped: KIPRIS_PLUS_FAMILY_URL not set")
     else:
-        if skip_network:
+        if skip_kipris_network_for_existing_data:
+            reason = "existing tech/common KIPRIS data"
+        elif skip_network:
             reason = "skip_network=True"
         elif not has_kipris_key:
             reason = "KIPRIS API key not set"
@@ -547,19 +680,31 @@ def run_tech_intake(
         "field": field,
         "company_dir": slug,
         "company": display,
-        "tech_dir": str(tech_dir),
-        "source_csv": str(source_csv) if source_csv else None,
+        "tech_dir": rel_project_path(tech_dir),
+        "source_csv": rel_project_path(source_csv) if source_csv else None,
         "template_inventory_status": template_inventory.get("status"),
         "nepes_reference_files": nepes_refs,
         "alias_files_created": aliases,
-        "kipris_plus_network_enabled": (not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint)),
+        "kipris_plus_network_enabled": (
+            not skip_network
+            and not skip_kipris_network_for_existing_data
+            and has_kipris_key
+            and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint)
+        ),
+        "existing_kipris_data": existing_kipris_data,
         "kipris_plus_network_config": {
             "has_key": has_kipris_key,
             "has_biblio_endpoint": has_biblio_endpoint,
             "has_claims_endpoint": has_claims_endpoint,
             "has_citation_endpoint": has_citation_endpoint,
             "has_family_endpoint": has_family_endpoint,
-            "mode": "plus_network" if (not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint)) else "free_local_fallback",
+            "mode": (
+                "existing_local_or_common_data"
+                if skip_kipris_network_for_existing_data
+                else "plus_network"
+                if (not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint))
+                else "free_local_fallback"
+            ),
         },
         "max_patents": max_patents,
         "kipris_plus_components_requested": sorted(components),

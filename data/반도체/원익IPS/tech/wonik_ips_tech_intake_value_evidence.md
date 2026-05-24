@@ -1,10 +1,10 @@
 # 원익IPS Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T12:21:23
-- 종합 점수: 73.0/100
-- 종합 라벨: VALUE_EVIDENCE_PARTIAL_POSITIVE
-- 원천 문서 수: 113개
+- 생성 시각: 2026-05-20T21:42:19
+- 종합 점수: 79.3/100
+- 종합 라벨: VALUE_EVIDENCE_STRONG
+- 원천 문서 수: 132개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -12,7 +12,7 @@
 | 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
-| IP 품질 | 부분 근거 확인 | 5.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| IP 품질 | 직접 근거 확인 | 47.02 | 4 | 0 | 0 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
 | 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 
 ## 3. 대표 근거
@@ -46,17 +46,17 @@
 - [DIRECT_EVIDENCE] key_risks: 2023년 영업이익률 -2.62%, ROE -1.56%로 큰 폭의 적자를 기록하며 수익성 변동성이 높았다. (source=data/반도체/원익IPS/finance/원익IPS_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
-- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/원익IPS/tech/tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] family: status=NO_FAMILY_COLLECTED, count=0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_family_features.json, keywords=family, NO_FAMILY_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=5.0, signal=IP_EVIDENCE_WEAK (source=data/반도체/원익IPS/tech/tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.4138, signal=None (source=data/반도체/원익IPS/tech/tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] claims: status=COLLECTED, count=1514.0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_claim_features.json, keywords=claims, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] citations: status=COLLECTED, count=116, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_citation_features.json, keywords=citations, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] family: status=COLLECTED, count=4.0, score=None, signal=None (source=data/반도체/원익IPS/tech/tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=47.02, signal=IP_EVIDENCE_NEUTRAL (source=data/반도체/원익IPS/tech/tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 
 ## 4. 다음 확인 포인트
 - 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
 - 양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인
 - 매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인
-- IP 품질: claims, citations, family 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화
+- IP 품질: 청구항·인용·패밀리·존속 상태가 수집된 상태이므로 IP Evidence Composite와 Bridge 조정값의 방향성을 점검
 - 마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인
 
 ## 5. URL 인식 결과 및 대체 조회 URL
@@ -82,6 +82,11 @@
   - fallback: https://www.google.com/search?q=%EC%9B%90%EC%9D%B5IPS+%EC%96%91%EC%82%B0+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EB%82%A9%ED%92%88
 - **KIPRIS**
   - detected: http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93261721ef0f99a135512a960198acac301d24fb155081630e1a56652192b388183acb36a0dea23d9b6882f1584bd0bc0231c714dd48a54437
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c938dac956462521541af8104b2621451286c7ee9143f001b7ea0386e94fd395aceb3c523db9e50c8f0cb80bd03c3bc2b36458f17d6f442fcff
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93c77104924888ba895126d1ad8b7485f82670d89bdd87b5b60b4de0718ac2baa878418b421f5632fa6b0a5bf904d762ff7d7c7b461a9257e6
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9311487273ec768278690a53314488bb045caa9077ae7a9beb6a7b42fdf15456cda8b1b63732d9d19b72ef166fb0179ffe9d3f2b034f9f19a5
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9372ec71bbcfe5c14bd16038dc7e12dd43b7c31595385a0d0f0206a459c844e42b8f1a38e5fabe7078afe9b5284004f369aba7174b85970c47
   - fallback: https://www.kipris.or.kr/khome/main.jsp
   - fallback: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%EC%9B%90%EC%9D%B5IPS+KIPRIS+%ED%8A%B9%ED%97%88

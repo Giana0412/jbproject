@@ -11,6 +11,7 @@ from .config import (
     NEWS_API_KEY,
     OECD_REGIONS,
     NEWS_KEYWORD,
+    resolve_company_key,
 )
 from .data_loader import WorkbookData, fallback_oecd_from_excel
 from .schemas import StockData, OecdData, DartData, NewsItem
@@ -22,7 +23,8 @@ logger = logging.getLogger(__name__)
 # 📈 주가 데이터
 # -----------------------------
 def fetch_stock(company: str) -> StockData:
-    ticker = TICKERS.get(company, "")
+    company_key = resolve_company_key(company)
+    ticker = TICKERS.get(company) or TICKERS.get(company_key, "")
 
     try:
         t = yf.Ticker(ticker)
@@ -88,7 +90,8 @@ def fetch_oecd(workbook: WorkbookData) -> OecdData:
 # -----------------------------
 def fetch_dart_subsidy(company: str) -> DartData:
     try:
-        code = CORP_CODES.get(company, "")
+        company_key = resolve_company_key(company)
+        code = CORP_CODES.get(company) or CORP_CODES.get(company_key, "")
 
         r = requests.get(
             "https://opendart.fss.or.kr/api/list.json",

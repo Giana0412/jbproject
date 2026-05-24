@@ -1,6 +1,6 @@
 # GST Tech Agent Full Appendix
 
-- **생성 시각:** 2026-05-20T12:44:10
+- **생성 시각:** 2026-05-20T22:05:33
 - **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.
 - **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.
 
@@ -29,33 +29,33 @@
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** GST
-- **최종 Tech 점수:** 43.16/100
+- **최종 Tech 점수:** 40.48/100
 - **최종 판정:** 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요 `EVIDENCE_WEAK_OR_EARLY`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
 | 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
 |---|---:|---:|---:|---|
-| Tech-to-Value Bridge | 60.00 | 0.40 | 24.00 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
-| IP Evidence Composite | 14.29 | 0.20 | 2.86 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
+| Tech-to-Value Bridge | 36.00 | 0.40 | 14.40 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
+| IP Evidence Composite | 43.67 | 0.20 | 8.73 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
 | Excel 기반 정량 근거 | 45.00 | 0.15 | 6.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
-| 근거 직접성·충분성 | 39.00 | 0.15 | 5.85 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
-| 사업화·성장자금 지속성 | 37.00 | 0.10 | 3.70 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
+| 근거 직접성·충분성 | 43.00 | 0.15 | 6.45 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| 사업화·성장자금 지속성 | 41.50 | 0.10 | 4.15 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- GST의 개인투자자용 Tech 최종 점수는 43.16/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(60.0)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
+- GST의 개인투자자용 Tech 최종 점수는 40.48/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(36.0)와 IP Evidence(43.67) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
 | ID | 출처 | 근거 | 값 | 강도 |
 |---|---|---|---:|---|
-| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: GST의 최종 기술-사업화 연결 점수는 21.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 21.0점 | 상 |
-| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 14.29입니다. | 14.29점 | 상 |
-| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.0, 존속률 0.0, 권리 안정성 점수 20.0를 확인했습니다. | 20.0점 | 중 |
-| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 0, 독립항 추정 0, claim defense score 0.0입니다. | 0.0점 | 중 |
-| tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_DATA_NOT_AVAILABLE입니다. | - | 중 |
-| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.0, 감지 지역 [], global extension score 0.0입니다. | 0.0점 | 중 |
+| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: GST의 최종 기술-사업화 연결 점수는 36.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 36.0점 | 상 |
+| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 43.67입니다. | 43.67점 | 상 |
+| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.4667, 존속률 0.1429, 권리 안정성 점수 27.67를 확인했습니다. | 27.67점 | 중 |
+| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 517, 독립항 추정 78, claim defense score 49.68입니다. | 49.68점 | 중 |
+| tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
+| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.7667, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 74.67입니다. | 74.67점 | 중 |
 
 ### 4) 한계와 보완 필요사항
 - 이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.
@@ -94,29 +94,35 @@
 - **산출물 상태:** 확인됨: `data/반도체/GST/tech/gst_tech_patent_evidence.json`
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 0건 |
-| 회사 출원인/권리자 매칭 | 0건 |
-| 등록 특허 | 0건 |
-| 존속 가능 특허 | 0건 |
-| 최근 5년 특허 | 0건 |
+| 정규화 특허 텍스트 레코드 | 1,027건 |
+| 회사 출원인/권리자 매칭 | 597건 |
+| 등록 특허 | 11건 |
+| 존속 가능 특허 | 31건 |
+| 최근 5년 특허 | 2건 |
 | IPC/CPC 다양성 | 0개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 0회 |
+| 핵심기술 키워드 매칭 | 44회 |
 
 | 대표 특허 예시 | 상태/연도 |
 |---|---|
-| 대표 특허 예시 | patent evidence JSON의 title/status 필드 확인 필요 |
+| 회전드럼 내에서 부순모래가 파쇄 분리되면서 회전드럼에 일체로 형성된 미분분리실에서 에어폭기를 통해 연속적으로 미분이 분리되는 미분 분리장치 | 등록 |
+| 전자부품용 핀프레임 절단장치 | 등록 |
+| 조절 가능한 셀 비트 형상을 가지는 비휘발성 메모리 | 소멸 |
+| 전기 도금된 상 변화 스위치 | 소멸 |
+| 자기 기록 매체 및 그 제조 방법 | 소멸 |
 ## Step 4. Patent KMeans clustering
 - **산출물 상태:** 확인됨: `data/반도체/GST/tech/tech_ml_signal.json`
 | 항목 | 값 |
 |---|---:|
-| 모델 | keyword_fallback |
-| 정규화 특허 텍스트 레코드 | 0건 |
-| 특허 클러스터 수 | 1개 |
+| 모델 | tfidf_kmeans |
+| 정규화 특허 텍스트 레코드 | 30건 |
+| 특허 클러스터 수 | 3개 |
 
 | Cluster | 특허 수 | 대표 키워드 | 해석 |
 |---:|---:|---|---|
-| 0 | 0건 | 기술 키워드 미확인 | 기술 텍스트 유사도 기반 클러스터 |
+| 2 | 14건 | 자기, 기록, 자성, 결정, 디스크, 자기 기록 | 기술 텍스트 유사도 기반 클러스터 |
+| 0 | 8건 | 자기, 강자성, 반강자성, 쓰기, afc, 기록, smr, 자기 기록 | 기술 텍스트 유사도 기반 클러스터 |
+| 1 | 8건 | 메모리, 엔진, 전극, 비트 | 기술 텍스트 유사도 기반 클러스터 |
 ## Step 5. Focal-company cosine similarity
 - **산출물 상태:** 원문 확인 필요: 산출물 파일을 찾지 못했습니다.
 - **분석 방법:** TF-IDF + Cosine Similarity
@@ -161,22 +167,22 @@
 ### 9-1. Tech/IP Strength Index
 | 항목 | 값 | 해석 |
 |---|---:|---|
-| Tech/IP Strength Index | 0.00/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
+| Tech/IP Strength Index | 13.84/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
 | Reference Universe Percentile | 50.00% | reference universe 안에서의 상대적 기술/IP 위치입니다. |
-| Patent Momentum Score | 0.00/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
+| Patent Momentum Score | 0.25/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
 
 ### 9-2. 특허/IP 원천 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 0건 |
-| 회사 출원인/권리자 매칭 | 0건 |
-| 등록 특허 | 0건 |
-| 존속 가능 특허 | 0건 |
-| 최근 5년 특허 | 0건 |
+| 정규화 특허 텍스트 레코드 | 1,027건 |
+| 회사 출원인/권리자 매칭 | 597건 |
+| 등록 특허 | 11건 |
+| 존속 가능 특허 | 31건 |
+| 최근 5년 특허 | 2건 |
 | IPC/CPC 다양성 | 0개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 0회 |
-| 핵심기술 키워드 밀도 점수 | 0.00/100 |
+| 핵심기술 키워드 매칭 | 44회 |
+| 핵심기술 키워드 밀도 점수 | 7.37/100 |
 
 ### 9-3. NMF Topic Modeling
 | Topic | 비중/점수 | 대표 키워드 |
@@ -184,7 +190,7 @@
 | Topic | 산출물 원문 참조 | `dominant_topics`/`topics` 구조 확인 필요 |
 
 ### 9-4. 해석
-- gst의 Tech/IP Strength Index는 0.0/100, percentile 50.0로 산출되어 근거 보강 필요 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
+- gst의 Tech/IP Strength Index는 13.84/100, percentile 50.0로 산출되어 근거 보강 필요 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
 ## Step 10. Technology Differentiation Score
 - **산출물 상태:** 원문 확인 필요: 산출물 파일을 찾지 못했습니다.
 ### 10-1. Technology Differentiation Score 요약
@@ -207,11 +213,11 @@
 ### 10-3. 차별화 근거 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 차별화 분석용 특허 텍스트 레코드 | 0건 |
-| 회사 출원인/권리자 매칭 | 0건 |
-| 등록 특허 | 0건 |
-| 존속 가능 특허 | 0건 |
-| 최근 5년 특허 | 0건 |
+| 차별화 분석용 특허 텍스트 레코드 | 1,027건 |
+| 회사 출원인/권리자 매칭 | 597건 |
+| 등록 특허 | 11건 |
+| 존속 가능 특허 | 31건 |
+| 최근 5년 특허 | 2건 |
 | IPC/CPC 다양성 | 0개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
 
@@ -267,22 +273,22 @@
 
 ## KIPRIS Tech ML Feature 반영 요약
 
-- kipris_tech_ml_score: 4.0
-- legal_stability_score_estimated: 10.0
-- portfolio_momentum_score: 0.0
-- ip_technology_fit_score: 0.0
+- kipris_tech_ml_score: 23.36
+- legal_stability_score_estimated: 28.1
+- portfolio_momentum_score: 23.23
+- ip_technology_fit_score: 17.17
 - bridge_adjustment_points: -2.0
 - bridge_signal: IP_QUALITY_WEAK
 
 ### 핵심 KIPRIS 정량 신호
 
-- total_patents: 0
-- registered_patents_estimated: 0
-- alive_patents_estimated: 0
-- recent_5y_application_patents: 0
-- semiconductor_related_ipc_patents: 0
-- registration_rate_estimated: None
-- alive_rate_among_registered_estimated: None
+- total_patents: 30
+- registered_patents_estimated: 14
+- alive_patents_estimated: 2
+- recent_5y_application_patents: 2
+- semiconductor_related_ipc_patents: 4
+- registration_rate_estimated: 0.4667
+- alive_rate_among_registered_estimated: 0.1429
 
 주의: 이 값은 기술/IP 포트폴리오 품질 보조 신호이며, 고객 채택·양산·매출 전환·FCF 개선의 직접 근거로 보지는 않는다.
 

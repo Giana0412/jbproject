@@ -9,7 +9,7 @@
 - **의견:** 매수
 - **Tech-to-Value:** base 72.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **Peer-adjusted:** 80.53/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
-- **IP Evidence Composite:** 53.56/100 / IP 근거 중립형(IP_EVIDENCE_NEUTRAL)
+- **IP Evidence Composite:** 54.05/100 / IP 근거 중립형(IP_EVIDENCE_NEUTRAL)
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
 - **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
 - **루브릭 원천:** `src/tech_agent/prompts.py`
@@ -32,44 +32,44 @@
 | Technology Differentiation Score | 57.59/100 / 50.00%ile | peer 대비 기술/IP 포트폴리오 차별성 |
 | Evidence Confidence | 79.70/100 | 고객 채택·양산·매출·FCF 근거의 직접성 |
 | Patent Momentum | 52.64/100 | 최근 특허 활동의 현재성·지속성 |
-| IP Legal Stability | 70.47/100 | 등록률·존속률·소멸/거절/취하 비중 기반 권리 안정성 |
+| IP Legal Stability | 70.50/100 | 등록률·존속률·소멸/거절/취하 비중 기반 권리 안정성 |
 | IP Claim Defense | 67.96/100 | 청구항 수·독립항 수·수집 커버리지 기반 특허 방어력 |
 | IP Citation Impact | 확인 제한 | 피인용·외부인용 기반 기술 영향력/시장 참조 가치 |
-| IP Global Extension | 33.67/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
-| IP Evidence Composite | 53.56/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
+| IP Global Extension | 35.82/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
+| IP Evidence Composite | 54.05/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
 | IP Evidence Bridge Signal | IP_EVIDENCE_NEUTRAL / 0.00점 | Tech-to-Value Bridge 보수적 보정 신호 |
 | Peer-adjusted Bridge | 80.53/100 | Reference Universe, KMeans, Cosine Similarity, UMAP, Peer Percentile 기반 보정 |
 
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 10,162건 |
-| 회사 출원인/권리자 매칭 | 9,665건 |
-| 등록 특허 | 4,809건 |
-| 존속 가능 특허 | 6,782건 |
-| 최근 5년 특허 | 2,007건 |
-| IPC/CPC 다양성 | 126개 |
+| 정규화 특허 텍스트 레코드 | 8,755건 |
+| 회사 출원인/권리자 매칭 | 8,194건 |
+| 등록 특허 | 4,843건 |
+| 존속 가능 특허 | 5,327건 |
+| 최근 5년 특허 | 477건 |
+| IPC/CPC 다양성 | 128개 |
 | H01L 등 핵심 IPC 특허 | 36건 |
-| KIPRIS 등록률(추정) | 73.81% |
-| 등록특허 중 존속률(추정) | 77.74% |
-| 소멸·거절·취하 등 부정 처분 비중(추정) | 37.86% |
+| KIPRIS 등록률(추정) | 73.52% |
+| 등록특허 중 존속률(추정) | 77.81% |
+| 소멸·거절·취하 등 부정 처분 비중(추정) | 37.35% |
 | 권리자 정보 반영률 | 100.00% |
-| 초록/도면 반영률 | 100.00% / 96.43% |
+| 초록/도면 반영률 | 100.00% / 96.45% |
 | 청구항 수집 커버리지 | 100.00% |
-| 수집 청구항 / 독립항(추정) | 4,785항 / 884항 |
-| 특허당 평균 청구항 / 독립항 비중 | 11.39항 / 18.47% |
+| 수집 청구항 / 독립항(추정) | 4,823항 / 890항 |
+| 특허당 평균 청구항 / 독립항 비중 | 11.40항 / 18.45% |
 | 피인용 총합 / 외부 피인용 | 확인 제한 / 확인 제한 |
 | 외부 피인용률 | 확인 제한 |
-| 해외 패밀리 보유율 | 17.14% |
-| PCT/WO / US / JP / EP / CN | 31건 / 55건 / 14건 / 5건 / 31건 |
+| 해외 패밀리 보유율 | 19.62% |
+| PCT/WO / US / JP / EP / CN | 40건 / 61건 / 21건 / 8건 / 39건 |
 
 ## 5. IP Evidence Composite 세부 구성
 | 구성 요소 | Weight | Score | Contribution | Status |
 |---|---:|---:|---:|---|
-| 등록·존속 안정성 | 0.25 | 70.47/100 | 17.62점 | OK |
+| 등록·존속 안정성 | 0.25 | 70.50/100 | 17.62점 | OK |
 | 청구항 방어 범위 | 0.3 | 67.96/100 | 20.39점 | OK |
-| 인용 기반 기술 영향력 | 0.25 | 35.29/100 | 8.82점 | OK |
-| 해외 패밀리 기반 글로벌 확장성 | 0.2 | 33.67/100 | 6.73점 | OK |
+| 인용 기반 기술 영향력 | 0.25 | 35.50/100 | 8.88점 | OK |
+| 해외 패밀리 기반 글로벌 확장성 | 0.2 | 35.82/100 | 7.16점 | OK |
 
 ## 6. 사업화 연결 체크
 | 연결 항목 | 상태 | 점수 | 직접 | 간접 | 확인 제한 |

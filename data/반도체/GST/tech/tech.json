@@ -118,15 +118,15 @@
       "DART 사업보고서 본문 미수집: DART_API_KEY 또는 stock_code 확인 필요",
       "공식 홈페이지/IR 본문 미수집: company.yaml URL 또는 네트워크 접근 확인 필요",
       "KIPRIS Tech ML features merged into Tech Agent runtime outputs.",
-      "특허/IP: 특허 원천 파일은 있으나 정규화 가능한 레코드가 없습니다."
+      "특허/IP: 특허 레코드는 있으나 출원인/권리자 회사명 매칭이 약합니다. applicant 검색어를 확인하세요."
     ]
   },
   "tech_to_value_inputs": {
-    "score": 22.0,
+    "score": 37.0,
     "tech_agent_raw_score": 60.0,
-    "base_signal_score": 41.0,
-    "auditor_adjusted_score": 24.0,
-    "auditor_conservative_adjustment": 36.0,
+    "base_signal_score": 49.0,
+    "auditor_adjusted_score": 39.0,
+    "auditor_conservative_adjustment": 21.0,
     "grade": "TECH_FINANCE_GAP",
     "policy": "기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다.",
     "interpretation": "기술·제품 근거가 가치평가 보조 근거로 쓰이려면 고객 적용, 양산, 매출/현금흐름 연결이 함께 확인되어야 합니다.",
@@ -135,12 +135,11 @@
       "production_hits": 3,
       "value_hits": 0,
       "ip_hits": 2,
-      "official_doc_count": 0,
+      "official_doc_count": 21,
       "quantitative_signal_count": 51
     },
     "penalties": [
-      "매출·수익성·FCF 연결 근거 부족",
-      "공식/DART/IR/특허 근거 부족"
+      "매출·수익성·FCF 연결 근거 부족"
     ],
     "evidence_samples": [
       {
@@ -177,55 +176,83 @@
         ]
       }
     ],
-    "score_before_kipris_tech_ml_adjustment": 24.0,
+    "score_before_kipris_tech_ml_adjustment": 39.0,
     "kipris_tech_ml_features": {
       "company_slug": "gst",
       "company_name": "GST",
       "field": "반도체",
       "source_csv": "data\\반도체\\GST\\tech\\gst_kipris_patents_normalized.csv",
       "enriched_csv": "data\\반도체\\GST\\tech\\gst_kipris_tech_ml_enriched.csv",
-      "generated_at": "2026-05-20T12:41:57",
+      "generated_at": "2026-05-20T22:03:38",
       "core_counts": {
-        "total_patents": 0,
-        "registered_patents_estimated": 0,
-        "alive_patents_estimated": 0,
-        "negative_disposal_patents_estimated": 0,
-        "recent_5y_application_patents": 0,
+        "total_patents": 30,
+        "registered_patents_estimated": 14,
+        "alive_patents_estimated": 2,
+        "negative_disposal_patents_estimated": 28,
+        "recent_5y_application_patents": 2,
         "h01l_core_patents": 0,
-        "semiconductor_related_ipc_patents": 0,
-        "ipc_subclass_count": 0,
-        "ipc_main_group_count": 0,
-        "tech_keyword_match_total": 0,
-        "tech_keyword_match_avg": 0.0
+        "semiconductor_related_ipc_patents": 4,
+        "ipc_subclass_count": 11,
+        "ipc_main_group_count": 15,
+        "tech_keyword_match_total": 10,
+        "tech_keyword_match_avg": 0.3333
       },
       "core_rates": {
-        "registration_rate_estimated": null,
-        "alive_rate_total_estimated": null,
-        "alive_rate_among_registered_estimated": null,
-        "negative_disposal_rate_estimated": null,
-        "recent_5y_application_rate": null,
-        "h01l_core_rate": null,
-        "semiconductor_related_ipc_rate": null
+        "registration_rate_estimated": 0.4667,
+        "alive_rate_total_estimated": 0.0667,
+        "alive_rate_among_registered_estimated": 0.1429,
+        "negative_disposal_rate_estimated": 0.9333,
+        "recent_5y_application_rate": 0.0667,
+        "h01l_core_rate": 0.0,
+        "semiconductor_related_ipc_rate": 0.1333
       },
       "year_features": {
-        "application_year_min": null,
-        "application_year_max": null,
-        "application_year_span": null,
+        "application_year_min": 2001,
+        "application_year_max": 2022,
+        "application_year_span": 22,
         "recent_5y_threshold": 2021
       },
       "scores": {
-        "legal_stability_score_estimated": 10.0,
-        "portfolio_momentum_score": 0.0,
-        "ip_technology_fit_score": 0.0,
-        "kipris_tech_ml_score": 4.0
+        "legal_stability_score_estimated": 28.1,
+        "portfolio_momentum_score": 23.23,
+        "ip_technology_fit_score": 17.17,
+        "kipris_tech_ml_score": 23.36
       },
       "tech_to_value_bridge_adjustment": {
         "bridge_adjustment_points": -2.0,
         "bridge_signal": "IP_QUALITY_WEAK",
         "usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence."
       },
-      "top_ipc_subclass": {},
-      "top_ipc_main_group": {},
+      "top_ipc_subclass": {
+        "G11B": 16,
+        "H10N": 3,
+        "G11C": 2,
+        "B21D": 2,
+        "E05F": 1,
+        "B03B": 1,
+        "F01M": 1,
+        "F16L": 1,
+        "C02F": 1,
+        "G06F": 1,
+        "G05F": 1
+      },
+      "top_ipc_main_group": {
+        "G11B 5": 15,
+        "H10N 70": 2,
+        "E05F 15": 1,
+        "B03B 9": 1,
+        "G11C 11": 1,
+        "F01M 11": 1,
+        "H10N 50": 1,
+        "F16L 41": 1,
+        "B21D 15": 1,
+        "C02F 3": 1,
+        "G11C 13": 1,
+        "B21D 28": 1,
+        "G06F 12": 1,
+        "G11B 33": 1,
+        "G05F 1": 1
+      },
       "top_applicants": {},
       "cautions": [
         "final_disposal is not present in the source CSV, so legal status is estimated from register_status/register_number/register_date.",
@@ -234,10 +261,10 @@
       ],
       "_source_file": "data/반도체/GST/tech/gst_kipris_tech_ml_features.json"
     },
-    "kipris_tech_ml_score": 4.0,
-    "legal_stability_score_estimated": 10.0,
-    "portfolio_momentum_score": 0.0,
-    "ip_technology_fit_score": 0.0,
+    "kipris_tech_ml_score": 23.36,
+    "legal_stability_score_estimated": 28.1,
+    "portfolio_momentum_score": 23.23,
+    "ip_technology_fit_score": 17.17,
     "bridge_adjustment_points": -2.0,
     "bridge_signal": "IP_QUALITY_WEAK",
     "kipris_bridge_usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence.",
@@ -246,7 +273,7 @@
   "claims": [
     {
       "claim_id": "tech.cl.000",
-      "text": "GST의 Tech-to-Value Bridge Score는 22.0/100이며 판정은 TECH_FINANCE_GAP이다.",
+      "text": "GST의 Tech-to-Value Bridge Score는 37.0/100이며 판정은 TECH_FINANCE_GAP이다.",
       "evidence_ids": [
         "tech.ev.000"
       ]
@@ -258,6 +285,13 @@
         "tech.ev.000",
         "tech.ev.001"
       ]
+    },
+    {
+      "claim_id": "tech.cl.002",
+      "text": "KIPRIS 정규화 데이터 기준 GST 관련 특허는 회사 매칭 0건, 등록 특허 14건, 최근 5년 특허 2건으로 집계된다.",
+      "evidence_ids": [
+        "tech.ev.002"
+      ]
     }
   ],
   "evidences": [
@@ -266,10 +300,10 @@
       "source_type": "tech_to_value_bridge",
       "source": "Tech Agent internal scoring with actual-source evidence and KIPRIS patent overlay",
       "metric": "Tech-to-Value Bridge Score",
-      "value": 22.0,
+      "value": 37.0,
       "unit": "/100",
       "period": null,
-      "snippet": "Tech-to-Value Bridge Score: 22.0 / 100; 판정: TECH_FINANCE_GAP; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
+      "snippet": "Tech-to-Value Bridge Score: 37.0 / 100; 판정: TECH_FINANCE_GAP; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
     },
     {
       "evidence_id": "tech.ev.001",
@@ -280,6 +314,16 @@
       "unit": null,
       "period": null,
       "snippet": "# GST Tech Local Proxy Evidence"
+    },
+    {
+      "evidence_id": "tech.ev.002",
+      "source_type": "kipris_patent",
+      "source": "data/반도체/GST/tech/source/KIPRIS patent file",
+      "metric": "KIPRIS 특허 정량 지표",
+      "value": 0,
+      "unit": "건",
+      "period": null,
+      "snippet": "KIPRIS 정규화 결과: 전체 정규화 30건, 회사 매칭 0건, 등록 특허 14건, 존속 가능 특허 2건, 최근 5년 특허 2건, H01L 반도체 핵심 IPC 0건, 주요 IPC/CPC: B02C, B03B, B04C, B07B, F26B. 대표 특허: 회전드럼 내에서 부순모래가 파쇄 분리되면서 회전드럼에 일체로 형성된 미분분리실에서 에어폭기를 통해 연속적으로 미분이 분리되는 미분 분리장치(2022, 등록, 기술매칭: 확인 필요); 전자부품용 핀프레임 절단장치(2022, 등록, 기술매칭: 확인 필요); 조절 가능한 셀 비트 형상을 가지는 비휘발성 메모리(2016, 소멸, 기술매칭: 확인 필요)"
     }
   ],
   "categories": [
@@ -1217,6 +1261,102 @@
       "path": "data\\반도체\\GST\\_company_common\\company.yaml",
       "snippet": "# Auto-generated by scripts/bootstrap_chair_25_universe.py # Keep this fixed once evaluation starts. slug: \"gst\" company_dir: \"gst\" corp_name: \"GST\" display_name: \"GST\" output_name: \"GST\" field: \"반도체\" industry_field: \"반도체\" sector: \"반도체\" peer_group: \"장비\" stock_code: \"083450\" ticker: \"083450.KQ\" market: \"KOSDAQ\" include_in_evaluation: true universe_name: \"universe_30_semiconductor_20260514\" locked_as_of: \"2026-05-14\" finance_file: \"GST_재무.csv\" stoc",
       "relevance_score": 13.9
+    },
+    {
+      "title": "GST KIPRIS/특허 정량화 요약",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "GST KIPRIS/특허 정량화 요약 본 특허 근거는 KIPRIS API/CSV/엑셀/TXT 원천 파일을 정규화해 산출했다. [정량 지표] - 특허 원천 파일 수: 1개 - 정규화 특허 레코드 수: 30건 - 출원인/권리자 회사 매칭 특허 수: 0건 - 등록 특허 수: 14건 - 존속 가능 특허 수: 2건 - 최근 5년 특허 수: 2건 - IPC/CPC 기술분류 수: 23개 - H01L 반도체 IPC 특허 수: 0건 - 반도체 핵심 IPC 특허 수: 7건 - 특허-기술 키워드 매칭 수: 9회 - 특허 포트폴리오 연도 범위: 2001~2022 - KIPRIS 총 특허 수: 30.0건 - KIPRIS 등록 특허 수(추정): 14.0건 - KIPRIS 존속 가능 특허 수(추정): 2.0건 - KIPRIS 등록률(추정): 46.67% - KIPRIS 존속률(전체 대비 추정): 6.67% - KIPRIS",
+      "relevance_score": 30
+    },
+    {
+      "title": "회전드럼 내에서 부순모래가 파쇄 분리되면서 회전드럼에 일체로 형성된 미분분리실에서 에어폭기를 통해 연속적으로 미분이 분리되는 미분 분리장치",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "회전드럼 내에서 부순모래가 파쇄 분리되면서 회전드럼에 일체로 형성된 미분분리실에서 에어폭기를 통해 연속적으로 미분이 분리되는 미분 분리장치 | (주)지에스티 | 등록 | 2022 | 출원번호 1020220168539; 등록번호 1025555430000 | IPC/CPC: B03B, B02C, B07B, B04C, F26B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 호퍼(90)에 공급되어 컨베이어(95)에 의해 수평회전드럼(100)의 유입구(109)로 유입된 부순모래는 회전드럼 내에 설치된 스프레이노즐(146)에 의해 물이 분사되어 수분이 25-35중량%로 형성되어, 수평회전드럼(100)에 의해 부순모래에 포함된 미분이 분리 제거된 후 모래는 배출구(169)로 배출되고, 미분은 덕트(240)를 통하여 싸이클론집진기(250)에서 1차 집진되고",
+      "relevance_score": 52.0
+    },
+    {
+      "title": "전자부품용 핀프레임 절단장치",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "전자부품용 핀프레임 절단장치 | (주)지에스티 | 등록 | 2022 | 출원번호 1020220050959; 등록번호 1024582590000 | IPC/CPC: B21D, H01R | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 전자부품용 핀프레임 절단장치에 관한 것으로서, 더욱 상세하게는 각종 전자부품에 통전을 위해 결합되는 핀이 가공된 핀프레임에서 불필요한 부분 제거하여 가공된 핀을 연속적으로 이동되어 순차적으로 전자부품에 설치하여 작업의 편의성 및 시간을 단축하고, 제조비용 절감 및 불량 발생을 최소화할 수 있는 전자부품용 핀프레임 절단장치에 관한 것이다.",
+      "relevance_score": 49.0
+    },
+    {
+      "title": "조절 가능한 셀 비트 형상을 가지는 비휘발성 메모리",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "조절 가능한 셀 비트 형상을 가지는 비휘발성 메모리 | 에이취지에스티 네덜란드 비.브이. | 소멸 | 2016 | 출원번호 1020160082886; 등록번호 1019046020000 | IPC/CPC: G11C, H10N | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명의 구현예는 일반적으로 비휘발성 메모리 및, 특히 조절 가능한 셀 비트 형상을 가지는 비휘발성 메모리에 관한 것이다. 일 구현예에서, 조절 가능한 메모리 셀이 제공된다. 메모리 셀은 일반적으로 게이트 전극, 적어도 하나의 기록 레이어 및 채널 레이어를 포함한다. 채널 레이어는 일반적으로 공핍 영역을 지원할 수 있고 게이트 전극 및 적어도 하나의 기록 레이어 사이에 배치될 수 있다. 본",
+      "relevance_score": 40.0
+    },
+    {
+      "title": "전기 도금된 상 변화 스위치",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "전기 도금된 상 변화 스위치 | 에이취지에스티 네덜란드 비.브이. | 소멸 | 2016 | 출원번호 1020160082752; 등록번호 1018840630000 | IPC/CPC: H10N | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 전반적으로 메모리 장치용 전기 부품을 제조하기 위한 구조, 시스템, 및 방법에 관한 것이다. 예컨대, 수직 스택이 형성되도록 에칭 정지 레이어 위에 도전 및 절연 물질로 이루어진 교번 레이어를 증착시키는 단계, 수직 스택을 관통하여 에칭 정지 레이어가 노출되도록 트렌치를 에칭하는 단계, 원하는 전기적 동작을 기본으로 하는 도금 물질을 이용하여 도전 레이어를 전기 도금하는 단계; 및",
+      "relevance_score": 38.5
+    },
+    {
+      "title": "자기 기록 매체 및 그 제조 방법",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "자기 기록 매체 및 그 제조 방법 | 에이취지에스티 네덜란드 비.브이. | 소멸 | 2001 | 출원번호 1020027017003; 등록번호 1004880340000 | IPC/CPC: G11B | 기술매칭: 기판 | 초록: 자기 기록 디스크는 자기 영역이 자기 기록 데이터 비트로 기능하는, 개별 자기 영역 및 개별 비자기 영역으로 패터닝된다. 자기 기록 층(20)은 비강자성 스페이서 막(26)에 의해 분리되는 두 개의 강자성 막(22,24)을 포함한다. 이 스페이서 막(26)의 물질 성분 및 두께는 상기 제 1 강자성 막(22) 및 상기 제 2 강자성 막(26)이 이 스페이서 막(26) 양단에서 반강자성적으로",
+      "relevance_score": 37.5
+    },
+    {
+      "title": "창문 자동개폐장치",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "창문 자동개폐장치 | (주)지에스티기술산업 | 소멸 | 2005 | 출원번호 1020050081538; 등록번호 1005384120000 | IPC/CPC: E05F, E05B, E06B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 모터와 감속부 및 구동,종동롤러가 내장된 구동박스를 창틀에 조립식으로 내장시킬 수 있도록 함으로써, 고장수리 및 분해조립이 편리하고 또한 조절손잡이를 회전시키면 캠의 볼록면이 이동되어 모터가 들리고 웜기어와 웜휠이 떨어져 연결이 끊어지므로 수동으로 문을 여닫을 때 모터를 보호할 수 있는 창문 자동개폐장치에 관한 것이다. 이를 위하여 본 발명은 창틀에 모터를 내장시켜 창문을 자동으로",
+      "relevance_score": 37.5
+    },
+    {
+      "title": "적층 자기 기록 매체",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "적층 자기 기록 매체 | 에이취지에스티 네덜란드 비.브이. | 소멸 | 2001 | 출원번호 1020037000803; 등록번호 1006110870000 | IPC/CPC: G11B, C23C | 기술매칭: 기술 키워드 미확인 | 초록: 데이터 기억 장치용 적층 자기 기록 매체는 비강자성 스페이서층에 의해 서로 떨어져 있는 적어도 2개의 반강자성 결합된(AFC) 층을 갖는 자기 기록층을 사용한다. 각각의 AFC층은 반강자성 결합막을 사이에 두고 서로 반강자성 결합된 2개의 강자성막으로 형성되어 있으며, 반강자성 결합막은 제2 박막을 제1 박막에 대해 반강자성 결합을 일으키도록 하는 조성 및 두께를 갖는다. 각각의 AFC층 내",
+      "relevance_score": 36.0
+    },
+    {
+      "title": "플라스마 용접기 및 이를 이용한 소형 용접형 벨로우즈제조방법",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "플라스마 용접기 및 이를 이용한 소형 용접형 벨로우즈제조방법 | (주)지에스티산업 | 소멸 | 2002 | 출원번호 1020020025992; 등록번호 1004902140000 | IPC/CPC: B21D, B23K | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명에 따른 플라스마 용접기는 토치(11)의 팁끝 길이(s)가 연장되고, 상기 팁끝에 형성된 화염배출구(13)의 화염분사각도(a)가 토치의 중심선(X)에 0°보다 크고 90°이하로 형성되는 것을 특징으로 한다.",
+      "relevance_score": 36.0
+    },
+    {
+      "title": "이온 조사에 의해 패터닝된 자성 비트 영역을 갖는 자기 기록 매체",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "이온 조사에 의해 패터닝된 자성 비트 영역을 갖는 자기 기록 매체 | 에이취지에스티 네덜란드 비.브이. | 소멸 | 2001 | 출원번호 1020010034451; 등록번호 1004707720000 | IPC/CPC: G11B | 기술매칭: 기술 키워드 미확인 | 초록: 패터닝된 자기 기록 디스크는 실질적으로 화학 조성이 동일한 불연속적인 자성 영역과 비자성 영역으로 패터닝된 자기 기록층을 갖는다. 비자성 영역은 화학적으로 정렬된 L1 2 결정 구조를 갖고, 자성 영역은 화학적으로 비정렬된 결정 구조를 갖는다. 비강자성인 화학적으로 정렬된 금속간 화합물 FePt 3 는 이온 조사에 의해 강자성이 부여된다. 이 FePt 3 물질은 마스크를 통한 국부 영역의 이",
+      "relevance_score": 34.5
+    },
+    {
+      "title": "엔진 오일 품질 모니터링 장치",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "엔진 오일 품질 모니터링 장치 | 호서대학교 산학협력단|태성지에스티 주식회사 | 소멸 | 2011 | 출원번호 1020110033130; 등록번호 1011871070000 | IPC/CPC: F01M | 기술매칭: 기술 키워드 미확인 | 초록: 엔진 내의 오일 필터 내에 설치되어 엔진 오일의 상태에 따라 전기 신호를 출력하는 필터 센서부; 상기 필터 센서부로부터 검출된 전압이 기준 전압과 동일해질 때까지 소요된 시간을 측정하기 위한 시간 측정부; 상기 측정된 시간에 따라 상기 엔진 오일의 정전 용량 값을 계산하고, 이를 이용하여 상기 엔진 오일의 유전 상수를 계산하기 위한 연산부; 및 상기 계산된 유전 상수에 따라 엔진 오일의 품질",
+      "relevance_score": 34.5
+    },
+    {
+      "title": "고착 고장을 갖는 메모리 셀에 비트를 저장하기 위한 기법",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\GST\\tech\\source\\gst_kipris_plus_bibliographic_raw.csv",
+      "snippet": "고착 고장을 갖는 메모리 셀에 비트를 저장하기 위한 기법 | 에이취지에스티 네덜란드 비.브이. | 소멸 | 2013 | 출원번호 1020130151235; 등록번호 1016189250000 | IPC/CPC: G11C | 기술매칭: 기술 키워드 미확인 | 초록: 데이터 저장 시스템은 메모리 셀을 포함하는 메모리 회로 및 제어 회로를 포함한다. 제어 회로는 메모리 셀 내의 고착 고장의 제1 비율이 제1 임계치보다 큰 경우 제1 쓰기 동작에 응답해서 고착 고장을 갖는 메모리 셀의 비트 위치를 나타내는 제1 중복 비트 세트를 생성한다. 제어 회로는 데이터 비트를 인코딩해서 인코딩된 데이터 비트 및 제2 중복 비트 세트를 생성하도록 동작할 수 있는데, 제2",
+      "relevance_score": 34.5
     }
   ],
   "limitations": [
@@ -1232,7 +1372,7 @@
       "DART 사업보고서 본문 미수집: DART_API_KEY 또는 stock_code 확인 필요",
       "공식 홈페이지/IR 본문 미수집: company.yaml URL 또는 네트워크 접근 확인 필요",
       "KIPRIS Tech ML features merged into Tech Agent runtime outputs.",
-      "특허/IP: 특허 원천 파일은 있으나 정규화 가능한 레코드가 없습니다."
+      "특허/IP: 특허 레코드는 있으나 출원인/권리자 회사명 매칭이 약합니다. applicant 검색어를 확인하세요."
     ],
     "template_usage": "framework_only: base/formula sheet source plan, no company-example content copied as evidence"
   }

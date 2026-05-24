@@ -15,6 +15,7 @@ from .config import (
     NEWS_API_KEY,
     OECD_REGIONS,
     REQUEST_TIMEOUT,
+    resolve_company_key,
     TICKERS,
 )
 from .data_loader import WorkbookData, fallback_oecd_from_excel
@@ -35,7 +36,8 @@ def _strip_html(text: Any) -> str:
 
 
 def fetch_stock(company: str) -> dict:
-    ticker = TICKERS.get(company, "")
+    company_key = resolve_company_key(company)
+    ticker = TICKERS.get(company) or TICKERS.get(company_key, "")
     try:
         quote = fetch_stock_quote(company, ticker, timeout=REQUEST_TIMEOUT)
         provider = quote.get("provider", "unknown")
@@ -117,7 +119,8 @@ def fetch_oecd(workbook: WorkbookData) -> dict:
 
 def fetch_dart_subsidy(company: str) -> dict:
     try:
-        code = CORP_CODES.get(company, "")
+        company_key = resolve_company_key(company)
+        code = CORP_CODES.get(company) or CORP_CODES.get(company_key, "")
         r = _safe_get(
             "https://opendart.fss.or.kr/api/list.json",
             params={

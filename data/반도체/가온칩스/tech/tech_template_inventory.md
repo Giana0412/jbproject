@@ -1,7 +1,7 @@
 # Tech Template Inventory - 가온칩스 (gaochips)
 
-- source: `C:\Agent_6.8\data\반도체\_sector_common\templates`
-- reference: `C:\Agent_6.8\data\반도체\가온칩스\tech\_template_refs`
+- source: `data\반도체\_sector_common\templates`
+- reference: `data\반도체\가온칩스\tech\_template_refs`
 - template_count: 2
 
 ## Templates

@@ -3,34 +3,34 @@
 ## 1. Source
 - source_csv: `data\반도체\한미반도체\tech\hanmi_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\한미반도체\tech\hanmi_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T10:27:35
+- generated_at: 2026-05-23T18:29:15
 
 ## 2. Core Counts
-- total_patents: 896
-- registered_patents_estimated: 511
-- alive_patents_estimated: 321
+- total_patents: 901
+- registered_patents_estimated: 516
+- alive_patents_estimated: 320
 - recent_5y_application_patents: 186
 - h01l_core_patents: 1
-- semiconductor_related_ipc_patents: 223
+- semiconductor_related_ipc_patents: 226
 - ipc_subclass_count: 77
-- tech_keyword_match_total: 904
+- tech_keyword_match_total: 910
 
 ## 3. Core Rates
-- registration_rate_estimated: 0.5703
-- alive_rate_among_registered_estimated: 0.6282
-- recent_5y_application_rate: 0.2076
+- registration_rate_estimated: 0.5727
+- alive_rate_among_registered_estimated: 0.6202
+- recent_5y_application_rate: 0.2064
 - h01l_core_rate: 0.0011
-- semiconductor_related_ipc_rate: 0.2489
+- semiconductor_related_ipc_rate: 0.2508
 
 ## 4. Year Features
-- application_year_range: 1985 ~ 2025
-- application_year_span: 41
+- application_year_range: 1983 ~ 2025
+- application_year_span: 43
 
 ## 5. Scores
-- legal_stability_score_estimated: 58.79
-- portfolio_momentum_score: 72.27
-- ip_technology_fit_score: 43.82
-- kipris_tech_ml_score: 58.34
+- legal_stability_score_estimated: 58.5
+- portfolio_momentum_score: 72.22
+- ip_technology_fit_score: 43.9
+- kipris_tech_ml_score: 58.24
 
 ## 6. Tech-to-Value Bridge Adjustment
 - bridge_signal: IP_QUALITY_MODERATE
@@ -38,9 +38,9 @@
 - usage_rule: Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence.
 
 ## 7. Top IPC Subclass
-- H10P: 358
+- H10P: 362
 - A61K: 128
-- H10W: 107
+- H10W: 108
 - C07D: 77
 - C07K: 50
 - C12N: 16

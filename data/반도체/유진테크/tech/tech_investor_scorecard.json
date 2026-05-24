@@ -1,9 +1,9 @@
 {
   "version": "tech-investor-scorecard-v2",
-  "generated_at": "2026-05-20T12:27:14",
+  "generated_at": "2026-05-20T21:44:10",
   "company_slug": "eugene_tech",
   "company_name": "유진테크",
-  "final_tech_investor_score": 43.16,
+  "final_tech_investor_score": 44.66,
   "final_tech_investor_grade": {
     "code": "EVIDENCE_WEAK_OR_EARLY",
     "label": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요",
@@ -91,27 +91,27 @@
   "score_components": {
     "tech_to_value_bridge": {
       "label": "Tech-to-Value Bridge",
-      "score": 60.0,
+      "score": 39.0,
       "weight": 0.4,
       "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성",
       "meta": {
-        "raw_value": 21.0,
-        "base_bridge_score": 22.0,
-        "peer_adjusted_bridge_score": 21.0,
-        "final_bridge_score_after_ip_evidence": 21.0,
+        "raw_value": 39.0,
+        "base_bridge_score": 39.0,
+        "peer_adjusted_bridge_score": 39.0,
+        "final_bridge_score_after_ip_evidence": 39.0,
         "grade": "TECH_EVIDENCE_WEAK",
-        "signal": "IP_EVIDENCE_WEAK"
+        "signal": "IP_EVIDENCE_NEUTRAL"
       }
     },
     "ip_evidence_composite": {
       "label": "IP Evidence Composite",
-      "score": 14.29,
+      "score": 55.01,
       "weight": 0.2,
       "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질",
       "meta": {
-        "score": 14.29,
-        "bridge_signal": "IP_EVIDENCE_WEAK",
-        "bridge_adjustment_points": -1.0,
+        "score": 55.01,
+        "bridge_signal": "IP_EVIDENCE_NEUTRAL",
+        "bridge_adjustment_points": 0.0,
         "data_coverage": null,
         "component_scores": {
           "legal_stability": {
@@ -121,45 +121,45 @@
             "feature_status": "OK",
             "source_file": "data\\반도체\\유진테크\\tech\\tech_ip_legal_features.json",
             "weight": 0.25,
-            "score_estimated": 20.0,
-            "weighted_contribution_points": 5.0,
-            "bridge_signal": "IP_LEGAL_STABILITY_WEAK",
-            "bridge_adjustment_points": -1.0
+            "score_estimated": 78.02,
+            "weighted_contribution_points": 19.5,
+            "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL_POSITIVE",
+            "bridge_adjustment_points": 1.0
           },
           "claim_defense": {
             "component": "claim_defense",
             "label_ko": "청구항 방어 범위",
             "status": "OK",
-            "feature_status": "NO_CLAIMS_COLLECTED",
+            "feature_status": "OK",
             "source_file": "data\\반도체\\유진테크\\tech\\tech_ip_claim_features.json",
             "weight": 0.3,
-            "score_estimated": 0.0,
-            "weighted_contribution_points": 0.0,
-            "bridge_signal": "IP_CLAIM_DATA_NOT_AVAILABLE",
+            "score_estimated": 58.31,
+            "weighted_contribution_points": 17.49,
+            "bridge_signal": "IP_CLAIM_SCOPE_NEUTRAL",
             "bridge_adjustment_points": 0.0
           },
           "citation_influence": {
             "component": "citation_influence",
             "label_ko": "인용 기반 기술 영향력",
             "status": "OK",
-            "feature_status": "NO_CITATIONS_COLLECTED",
+            "feature_status": "FALLBACK_ESTIMATED",
             "source_file": "data\\반도체\\유진테크\\tech\\tech_ip_citation_features.json",
             "weight": 0.25,
-            "score_estimated": 0.0,
-            "weighted_contribution_points": 0.0,
-            "bridge_signal": "IP_CITATION_DATA_NOT_AVAILABLE",
+            "score_estimated": 45.0,
+            "weighted_contribution_points": 11.25,
+            "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
             "bridge_adjustment_points": 0.0
           },
           "global_extension": {
             "component": "global_extension",
             "label_ko": "해외 패밀리 기반 글로벌 확장성",
             "status": "OK",
-            "feature_status": "NO_FAMILY_COLLECTED",
+            "feature_status": "OK",
             "source_file": "data\\반도체\\유진테크\\tech\\tech_ip_family_features.json",
             "weight": 0.2,
-            "score_estimated": 0.0,
-            "weighted_contribution_points": 0.0,
-            "bridge_signal": "IP_GLOBAL_EXTENSION_DATA_NOT_AVAILABLE",
+            "score_estimated": 33.81,
+            "weighted_contribution_points": 6.76,
+            "bridge_signal": "IP_GLOBAL_EXTENSION_WEAK",
             "bridge_adjustment_points": -1.0
           }
         }
@@ -185,24 +185,24 @@
     },
     "evidence_confidence": {
       "label": "근거 직접성·충분성",
-      "score": 39.0,
+      "score": 42.4,
       "weight": 0.15,
       "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성",
       "meta": {
-        "score": 39.0,
-        "evidence_count": 2,
-        "claim_count": 2,
-        "patent_count": 0,
+        "score": 42.4,
+        "evidence_count": 3,
+        "claim_count": 3,
+        "patent_count": 21,
         "excel_coverage_ratio": 0.0
       }
     },
     "commercialization_and_funding_signal": {
       "label": "사업화·성장자금 지속성",
-      "score": 37.0,
+      "score": 49.5,
       "weight": 0.1,
       "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도",
       "meta": {
-        "score": 37.0,
+        "score": 49.5,
         "detected_signal_groups": [],
         "detected_flags": {
           "rd": false,
@@ -225,17 +225,17 @@
     {
       "component": "tech_to_value_bridge",
       "label": "Tech-to-Value Bridge",
-      "score": 60.0,
+      "score": 39.0,
       "weight": 0.4,
-      "weighted_score": 24.0,
+      "weighted_score": 15.6,
       "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성"
     },
     {
       "component": "ip_evidence_composite",
       "label": "IP Evidence Composite",
-      "score": 14.29,
+      "score": 55.01,
       "weight": 0.2,
-      "weighted_score": 2.858,
+      "weighted_score": 11.002,
       "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질"
     },
     {
@@ -249,31 +249,31 @@
     {
       "component": "evidence_confidence",
       "label": "근거 직접성·충분성",
-      "score": 39.0,
+      "score": 42.4,
       "weight": 0.15,
-      "weighted_score": 5.85,
+      "weighted_score": 6.36,
       "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성"
     },
     {
       "component": "commercialization_and_funding_signal",
       "label": "사업화·성장자금 지속성",
-      "score": 37.0,
+      "score": 49.5,
       "weight": 0.1,
-      "weighted_score": 3.7,
+      "weighted_score": 4.95,
       "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도"
     }
   ],
   "key_takeaways": [
-    "유진테크의 개인투자자용 Tech 최종 점수는 43.16/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
-    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(60.0)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+    "유진테크의 개인투자자용 Tech 최종 점수는 44.66/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
+    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(55.01) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
     "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
   ],
   "investor_evidence": [
     {
       "source": "tech_to_value",
       "title": "최종 Tech-to-Value Bridge",
-      "detail": "유진테크의 최종 기술-사업화 연결 점수는 21.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다.",
-      "value": 21.0,
+      "detail": "유진테크의 최종 기술-사업화 연결 점수는 39.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다.",
+      "value": 39.0,
       "unit": "점",
       "path": null,
       "strength": "상",
@@ -282,8 +282,8 @@
     {
       "source": "kipris_ip_evidence",
       "title": "IP Evidence Composite",
-      "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 14.29입니다.",
-      "value": 14.29,
+      "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 55.01입니다.",
+      "value": 55.01,
       "unit": "점",
       "path": null,
       "strength": "상",
@@ -292,8 +292,8 @@
     {
       "source": "kipris_legal",
       "title": "권리 안정성",
-      "detail": "등록률 0.0, 존속률 0.0, 권리 안정성 점수 20.0를 확인했습니다.",
-      "value": 20.0,
+      "detail": "등록률 0.619, 존속률 0.9231, 권리 안정성 점수 78.02를 확인했습니다.",
+      "value": 78.02,
       "unit": "점",
       "path": null,
       "strength": "중",
@@ -302,8 +302,8 @@
     {
       "source": "kipris_claim",
       "title": "청구항 방어력",
-      "detail": "청구항 수 0, 독립항 추정 0, claim defense score 0.0입니다.",
-      "value": 0.0,
+      "detail": "청구항 수 193, 독립항 추정 28, claim defense score 58.31입니다.",
+      "value": 58.31,
       "unit": "점",
       "path": null,
       "strength": "중",
@@ -312,7 +312,7 @@
     {
       "source": "kipris_citation",
       "title": "인용 영향력",
-      "detail": "전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_DATA_NOT_AVAILABLE입니다.",
+      "detail": "전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다.",
       "value": null,
       "unit": "점",
       "path": null,
@@ -322,8 +322,8 @@
     {
       "source": "kipris_family",
       "title": "글로벌 패밀리 확장성",
-      "detail": "해외 패밀리 비중 0.0, 감지 지역 [], global extension score 0.0입니다.",
-      "value": 0.0,
+      "detail": "해외 패밀리 비중 0.1905, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 33.81입니다.",
+      "value": 33.81,
       "unit": "점",
       "path": null,
       "strength": "중",
@@ -332,7 +332,7 @@
     {
       "source": "tech_summary",
       "title": "Tech Agent 핵심 해석",
-      "detail": "유진테크의 개인투자자용 Tech 최종 점수는 43.16/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
+      "detail": "유진테크의 개인투자자용 Tech 최종 점수는 44.66/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
       "value": null,
       "unit": null,
       "path": null,
@@ -342,7 +342,7 @@
     {
       "source": "tech_summary",
       "title": "Tech Agent 핵심 해석",
-      "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(60.0)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+      "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(55.01) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
       "value": null,
       "unit": null,
       "path": null,

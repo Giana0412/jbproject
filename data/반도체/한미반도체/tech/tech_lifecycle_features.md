@@ -4,7 +4,7 @@
 - status: OK
 - overall_lifecycle_stage: DECLINE_OR_SHIFT
 - overall_lifecycle_score: 48.55
-- source_patent_csv: `C:\Agent_6.8\data\반도체\한미반도체\tech\hanmi_kipris_bibliographic_normalized.csv`
+- source_patent_csv: `data\반도체\한미반도체\tech\hanmi_kipris_bibliographic_normalized.csv`
 
 ## Summary
 power_thermal_efficiency, bump_rdl_interposer, semiconductor_test 관련 최근 출원 밀도가 약해져 쇠퇴 또는 차세대 기술 전환 가능성을 점검해야 합니다.

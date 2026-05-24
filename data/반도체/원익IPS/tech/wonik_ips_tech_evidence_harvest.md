@@ -10,7 +10,7 @@
 - DART 사업보고서 본문 미수집: DART_API_KEY 또는 stock_code 확인 필요
 - 공식 홈페이지/IR 본문 미수집: company.yaml URL 또는 네트워크 접근 확인 필요
 - KIPRIS Tech ML features merged into Tech Agent runtime outputs.
-- 특허/IP: 특허 원천 파일은 있으나 정규화 가능한 레코드가 없습니다.
+- 특허/IP: 특허 레코드는 있으나 출원인/권리자 회사명 매칭이 약합니다. applicant 검색어를 확인하세요.
 
 ## 엑셀 틀 기반 대분류/항목별 직접 추출 요약
 

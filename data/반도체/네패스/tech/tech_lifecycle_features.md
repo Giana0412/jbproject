@@ -4,7 +4,7 @@
 - status: OK
 - overall_lifecycle_stage: DECLINE_OR_SHIFT
 - overall_lifecycle_score: 30.24
-- source_patent_csv: `C:\Agent_6.8\data\반도체\네패스\tech\nepes_kipris_bibliographic_normalized.csv`
+- source_patent_csv: `data\반도체\네패스\tech\nepes_kipris_bibliographic_normalized.csv`
 
 ## Summary
 advanced_packaging, bump_rdl_interposer, power_thermal_efficiency 관련 최근 출원 밀도가 약해져 쇠퇴 또는 차세대 기술 전환 가능성을 점검해야 합니다.

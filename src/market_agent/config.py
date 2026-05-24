@@ -84,7 +84,7 @@ MARKET_WORKBOOK_URL = os.getenv("MARKET_WORKBOOK_URL", "")
 TICKERS = {
     # 기존 반도체
     "한미반도체":  "042700.KQ",
-    "덕산테코피아": "077560.KQ",
+    "덕산테코피아": "317330.KQ",
     "네패스":      "033640.KQ",
     "한솔케미칼":  "014680.KS",
     "엘티씨":      "170920.KQ",
@@ -204,3 +204,73 @@ except Exception:
     # Market Agent should still import even if optional universe metadata is unavailable.
     pass
 # === ALPHAPROVE_MARKET25_DYNAMIC_METADATA_END ===
+
+
+# === ALPHAPROVE_MARKET_COMPANY_ALIAS_START ===
+# Added to keep company-name variants such as "SFA 반도체" from producing
+# empty ticker/corp_code lookups.  This block is intentionally additive.
+import re as _re_alias
+
+COMPANY_ALIASES = globals().get("COMPANY_ALIASES", {}) | {
+    "nepes": "네패스", "hanmi": "한미반도체", "duksan": "덕산테코피아",
+    "hansol": "한솔케미칼", "ltc": "엘티씨", "db_hitek": "DB하이텍",
+    "dbhitek": "DB하이텍", "mico": "미코", "lxsemicon": "LX세미콘",
+    "lx_semicon": "LX세미콘", "jeju": "제주반도체", "abov": "어보브반도체",
+    "telechips": "텔레칩스", "coasia": "코아시아", "gaochips": "가온칩스",
+    "wonik_ips": "원익IPS", "wonikips": "원익IPS", "eugene": "유진테크",
+    "psk": "피에스케이", "tes": "테스", "gst": "GST", "sti": "에스티아이",
+    "nextin": "넥스틴", "soulbrain": "솔브레인", "dongjin": "동진쎄미켐",
+    "wonik_materials": "원익머트리얼즈", "wonikmaterials": "원익머트리얼즈",
+    "enf": "이엔에프테크놀로지", "enftech": "이엔에프테크놀로지",
+    "tck": "티씨케이", "worldex": "월덱스", "isc": "ISC",
+    "sfa": "SFA반도체", "SFA 반도체": "SFA반도체", "sfa 반도체": "SFA반도체",
+    "doosantesna": "두산테스나", "doosan_tesna": "두산테스나", "leeno": "리노공업",
+}
+
+# Keep known DART corp code for SFA반도체 even when old config did not have it.
+if "TICKERS" in globals():
+    TICKERS.setdefault("SFA반도체", "036540.KQ")
+if "CORP_CODES" in globals():
+    CORP_CODES.setdefault("SFA반도체", "00301246")
+
+
+def normalize_company_token(value: object) -> str:
+    text = "" if value is None else str(value).strip()
+    text = text.replace("㈜", "").replace("주식회사", "")
+    return _re_alias.sub(r"[^0-9A-Za-z가-힣]+", "", text).lower()
+
+
+def resolve_company_key(company: object) -> str:
+    raw = "" if company is None else str(company).strip()
+    if raw in COMPANY_ALIASES:
+        return COMPANY_ALIASES[raw]
+    token = normalize_company_token(raw)
+    if token in COMPANY_ALIASES:
+        return COMPANY_ALIASES[token]
+    if "TICKERS" in globals() and raw in TICKERS:
+        return raw
+    if "CORP_CODES" in globals() and raw in CORP_CODES:
+        return raw
+    for canonical in list(globals().get("TICKERS", {}).keys()):
+        if normalize_company_token(canonical) == token:
+            return canonical
+    return raw
+
+
+def _add_market_aliases(mapping: dict[str, str]) -> None:
+    for canonical, value in list(mapping.items()):
+        variants = {canonical, canonical.replace(" ", ""), normalize_company_token(canonical)}
+        for alias, target in COMPANY_ALIASES.items():
+            if target == canonical:
+                variants.add(alias)
+                variants.add(str(alias).replace(" ", ""))
+                variants.add(normalize_company_token(alias))
+        for variant in variants:
+            if variant and variant not in mapping:
+                mapping[variant] = value
+
+if "TICKERS" in globals():
+    _add_market_aliases(TICKERS)
+if "CORP_CODES" in globals():
+    _add_market_aliases(CORP_CODES)
+# === ALPHAPROVE_MARKET_COMPANY_ALIAS_END ===

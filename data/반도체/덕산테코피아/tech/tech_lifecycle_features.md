@@ -4,7 +4,7 @@
 - status: OK
 - overall_lifecycle_stage: DECLINE_OR_SHIFT
 - overall_lifecycle_score: 31.58
-- source_patent_csv: `C:\Agent_6.8\data\반도체\덕산테코피아\tech\duksan_kipris_bibliographic_normalized.csv`
+- source_patent_csv: `data\반도체\덕산테코피아\tech\duksan_kipris_bibliographic_normalized.csv`
 
 ## Summary
 power_thermal_efficiency, process_yield_quality, semiconductor_materials 관련 최근 출원 밀도가 약해져 쇠퇴 또는 차세대 기술 전환 가능성을 점검해야 합니다.

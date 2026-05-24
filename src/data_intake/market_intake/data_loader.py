@@ -10,7 +10,7 @@ from typing import Any, Iterable
 import pandas as pd
 import requests
 
-from .config import MARKET_WORKBOOK_PATH, MARKET_WORKBOOK_URL
+from .config import MARKET_WORKBOOK_PATH, MARKET_WORKBOOK_URL, resolve_company_key
 
 
 @dataclass
@@ -82,20 +82,62 @@ def _existing_file(path: Path | str | None) -> Path | None:
     return None
 
 
+def _normalize_company_token(value: object) -> str:
+    """Normalize Korean/English company names for workbook matching.
+
+    zip-extracted files may contain escaped unicode names such as
+    market_final_SFA#Ubc18#Ub3c4#Uccb4.xlsx.  Also, users may pass
+    "SFA 반도체" while the generated file is "SFA반도체".
+    This token removes whitespace and punctuation after decoding #Uxxxx.
+    """
+    text = _decode_escaped_unicode(value)
+    text = text.replace("㈜", "").replace("주식회사", "")
+    text = re.sub(r"[^0-9A-Za-z가-힣]+", "", text)
+    return text.lower()
+
+
 def _company_final_workbook(company: str | None = None) -> Path | None:
+    """Return the exact company workbook under data/market_excel.
+
+    Important: never fall back to the newest market_final_*.xlsx when the
+    requested company file is missing.  That caused SFA 반도체 runs to read
+    market_final_네패스.xlsx.  If no exact/normalized match exists, return
+    None so the caller can use the common Market_통합.xlsx or CSV sources.
+    """
     root = market_excel_dir()
-    if not root.exists():
+    if not root.exists() or not company:
         return None
 
-    if company:
-        exact = root / f"market_final_{company}.xlsx"
+    company_tokens = {
+        _normalize_company_token(company),
+        _normalize_company_token(resolve_company_key(company)),
+    }
+    company_tokens = {token for token in company_tokens if token}
+    if not company_tokens:
+        return None
+
+    # Fast exact attempts for normal Windows filenames.
+    direct_candidates = [
+        root / f"market_final_{company}.xlsx",
+        root / f"market_final_{str(company).replace(' ', '')}.xlsx",
+    ]
+    for exact in direct_candidates:
         if exact.exists() and exact.is_file():
             return exact
 
-    files = [p for p in root.glob("market_final_*.xlsx") if p.is_file()]
-    if not files:
-        return None
-    return max(files, key=lambda p: p.stat().st_mtime)
+    # Robust match for zip-escaped Korean filenames (#Uxxxx) and spacing variants.
+    for path in sorted(root.glob("market_final_*.xlsx")):
+        if not path.is_file():
+            continue
+        decoded_stem = _decode_escaped_unicode(path.stem)
+        if decoded_stem.startswith("market_final_"):
+            suffix = decoded_stem[len("market_final_"):]
+        else:
+            suffix = decoded_stem
+        if _normalize_company_token(suffix) in company_tokens:
+            return path
+
+    return None
 
 
 def _candidate_workbook_paths(company: str | None = None) -> list[Path]:

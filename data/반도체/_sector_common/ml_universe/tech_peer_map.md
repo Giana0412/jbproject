@@ -2,14 +2,14 @@
 
 ## 1. 생성 요약
 - 생성 시각: 2026-05-07T22:05:59
-- 입력 universe: `C:\Agent_6.8\data\반도체\_sector_common\ml_universe\deeptech_reference_universe.csv`
-- 입력 cluster: `C:\Agent_6.8\data\반도체\_sector_common\ml_universe\tech_peer_clusters.json`
+- 입력 universe: `data\반도체\_sector_common\ml_universe\deeptech_reference_universe.csv`
+- 입력 cluster: `data\반도체\_sector_common\ml_universe\tech_peer_clusters.json`
 - 분석 기업 수: **30개**
 - 차원축소 방법: **UMAP**
 - UMAP 사용 여부: **True**
 - 벡터화/임베딩: **TF-IDF + TruncatedSVD(20) + Normalizer**
 - TF-IDF 피처 수: **5000개**
-- PNG 저장: `C:\Agent_6.8\data\반도체\_sector_common\ml_universe\tech_peer_map.png`
+- PNG 저장: `data\반도체\_sector_common\ml_universe\tech_peer_map.png`
 
 ## 2. Cluster별 2D Map 요약
 | Cluster | 기업 수 | Focal | Reference | 중심 X | 중심 Y | 주요 분야 | 핵심 용어 |

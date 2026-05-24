@@ -2,9 +2,9 @@
 
 ## 1. Chair 반영용 핵심 판단
 - **의견:** 보유
-- **Tech-to-Value:** base 22.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
-- **Peer-adjusted:** 22.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
-- **IP Evidence Composite:** 5.00/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)
+- **Tech-to-Value:** base 39.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
+- **Peer-adjusted:** 39.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
+- **IP Evidence Composite:** 44.69/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)
 - **ML 우선 반영:** Technology Differentiation Score + Tech-to-Value Evidence Confidence + IP Evidence Composite Score
 - **해석:** prompts.py의 공통 루브릭에 맞춰 R&D는 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진·FCF는 commercial outcome으로 분리합니다. 차별화 점수는 peer 대비 기술/IP 포트폴리오의 구별성을, Evidence Confidence는 고객 채택·양산·매출·FCF 연결 근거의 직접성을, IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다.
 - **루브릭 원천:** `src/tech_agent/prompts.py`
@@ -27,44 +27,44 @@
 | Technology Differentiation Score | 확인 제한 / 확인 제한 | peer 대비 기술/IP 포트폴리오 차별성 |
 | Evidence Confidence | 확인 제한 | 고객 채택·양산·매출·FCF 근거의 직접성 |
 | Patent Momentum | 확인 제한 | 최근 특허 활동의 현재성·지속성 |
-| IP Legal Stability | 20.00/100 | 등록률·존속률·소멸/거절/취하 비중 기반 권리 안정성 |
-| IP Claim Defense | 0.00/100 | 청구항 수·독립항 수·수집 커버리지 기반 특허 방어력 |
-| IP Citation Impact | 0.00/100 | 피인용·외부인용 기반 기술 영향력/시장 참조 가치 |
-| IP Global Extension | 0.00/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
-| IP Evidence Composite | 5.00/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
+| IP Legal Stability | 51.94/100 | 등록률·존속률·소멸/거절/취하 비중 기반 권리 안정성 |
+| IP Claim Defense | 49.80/100 | 청구항 수·독립항 수·수집 커버리지 기반 특허 방어력 |
+| IP Citation Impact | 확인 제한 | 피인용·외부인용 기반 기술 영향력/시장 참조 가치 |
+| IP Global Extension | 35.33/100 | 해외 패밀리·PCT/WO·미국/일본/유럽/중국 확장성 |
+| IP Evidence Composite | 44.69/100 | 법적 안정성·청구항·인용·패밀리 특허를 통합한 종합 IP 근거 점수 |
 | IP Evidence Bridge Signal | IP_EVIDENCE_WEAK / -1.00점 | Tech-to-Value Bridge 보수적 보정 신호 |
 | Peer-adjusted Bridge | 확인 제한 | Reference Universe, KMeans, Cosine Similarity, UMAP, Peer Percentile 기반 보정 |
 
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 0건 |
-| 회사 출원인/권리자 매칭 | 0건 |
-| 등록 특허 | 확인 제한 |
-| 존속 가능 특허 | 확인 제한 |
-| 최근 5년 특허 | 확인 제한 |
-| IPC/CPC 다양성 | 확인 제한 |
+| 정규화 특허 텍스트 레코드 | 2,240건 |
+| 회사 출원인/권리자 매칭 | 1,280건 |
+| 등록 특허 | 233건 |
+| 존속 가능 특허 | 784건 |
+| 최근 5년 특허 | 31건 |
+| IPC/CPC 다양성 | 5개 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
-| KIPRIS 등록률(추정) | 0.00% |
-| 등록특허 중 존속률(추정) | 0.00% |
-| 소멸·거절·취하 등 부정 처분 비중(추정) | 0.00% |
-| 권리자 정보 반영률 | 0.00% |
-| 초록/도면 반영률 | 0.00% / 0.00% |
-| 청구항 수집 커버리지 | 0.00% |
-| 수집 청구항 / 독립항(추정) | 0항 / 0항 |
-| 특허당 평균 청구항 / 독립항 비중 | 확인 제한 / 확인 제한 |
-| 피인용 총합 / 외부 피인용 | 0건 / 0건 |
-| 외부 피인용률 | 0.00% |
-| 해외 패밀리 보유율 | 0.00% |
-| PCT/WO / US / JP / EP / CN | 0건 / 0건 / 0건 / 0건 / 0건 |
+| KIPRIS 등록률(추정) | 23.33% |
+| 등록특허 중 존속률(추정) | 80.95% |
+| 소멸·거절·취하 등 부정 처분 비중(추정) | 47.78% |
+| 권리자 정보 반영률 | 100.00% |
+| 초록/도면 반영률 | 100.00% / 85.56% |
+| 청구항 수집 커버리지 | 100.00% |
+| 수집 청구항 / 독립항(추정) | 1,080항 / 217항 |
+| 특허당 평균 청구항 / 독립항 비중 | 12.00항 / 20.09% |
+| 피인용 총합 / 외부 피인용 | 확인 제한 / 확인 제한 |
+| 외부 피인용률 | 확인 제한 |
+| 해외 패밀리 보유율 | 17.78% |
+| PCT/WO / US / JP / EP / CN | 11건 / 10건 / 7건 / 3건 / 7건 |
 
 ## 5. IP Evidence Composite 세부 구성
 | 구성 요소 | Weight | Score | Contribution | Status |
 |---|---:|---:|---:|---|
-| 등록·존속 안정성 | 0.25 | 20.00/100 | 5.00점 | OK |
-| 청구항 방어 범위 | 0.3 | 0.00/100 | 0.00점 | OK |
-| 인용 기반 기술 영향력 | 0.25 | 0.00/100 | 0.00점 | OK |
-| 해외 패밀리 기반 글로벌 확장성 | 0.2 | 0.00/100 | 0.00점 | OK |
+| 등록·존속 안정성 | 0.25 | 51.94/100 | 12.98점 | OK |
+| 청구항 방어 범위 | 0.3 | 49.80/100 | 14.94점 | OK |
+| 인용 기반 기술 영향력 | 0.25 | 38.78/100 | 9.70점 | OK |
+| 해외 패밀리 기반 글로벌 확장성 | 0.2 | 35.33/100 | 7.07점 | OK |
 
 ## 6. 사업화 연결 체크
 | 연결 항목 | 상태 | 점수 | 직접 | 간접 | 확인 제한 |
@@ -94,17 +94,17 @@
 
 KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근거를 평가했습니다. 이 점수는 특허 수량이 아니라 등록·존속 안정성, 청구항 방어 범위, 인용 기반 기술 영향력, 해외 패밀리 확장성을 종합한 Tech-to-Value Bridge 보조 지표입니다.
 
-- IP Evidence Composite Score: **5.0 / 100**
+- IP Evidence Composite Score: **44.69 / 100**
 - Data Coverage Rate: **1.0**
 - Bridge Signal: **IP_EVIDENCE_WEAK**
 - Bridge Adjustment Points: **-1.0**
 
 | Component | 의미 | Weight | Score | Contribution | Status |
 |---|---|---:|---:|---:|---|
-| legal_stability | 등록·존속 안정성 | 0.25 | 20.0 | 5.0 | OK |
-| claim_defense | 청구항 방어 범위 | 0.3 | 0.0 | 0.0 | OK |
-| citation_influence | 인용 기반 기술 영향력 | 0.25 | 0.0 | 0.0 | OK |
-| global_extension | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 0.0 | 0.0 | OK |
+| legal_stability | 등록·존속 안정성 | 0.25 | 51.94 | 12.98 | OK |
+| claim_defense | 청구항 방어 범위 | 0.3 | 49.8 | 14.94 | OK |
+| citation_influence | 인용 기반 기술 영향력 | 0.25 | 38.78 | 9.7 | OK |
+| global_extension | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 35.33 | 7.07 | OK |
 
 해석:
 - 법적 안정성과 청구항 방어력은 IP 포트폴리오의 방어력을 보여줍니다.
@@ -119,12 +119,12 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - 의미: KIPRIS 기반 IP Evidence Composite를 Tech-to-Value Bridge 최종 점수 산식에 정식 반영합니다.
 - 산식: final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points
 
-- IP Evidence Composite Score: 5.0
+- IP Evidence Composite Score: 44.69
 - IP Evidence Bridge Signal: IP_EVIDENCE_WEAK
 - IP Evidence Adjustment Points: -1.0
-- Peer-adjusted Score Before IP Evidence: 22.0
-- Final Bridge Score After IP Evidence: 21.0
-- Source: `C:/Agent_6.8/data/반도체/솔브레인/tech/tech_ip_evidence_composite.json`
+- Peer-adjusted Score Before IP Evidence: 39.0
+- Final Bridge Score After IP Evidence: 38.0
+- Source: `data/반도체/솔브레인/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -135,35 +135,35 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** 솔브레인
-- **최종 Tech 점수:** 43.91/100
+- **최종 Tech 점수:** 42.84/100
 - **최종 판정:** 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요 `EVIDENCE_WEAK_OR_EARLY`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
 | 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
 |---|---:|---:|---:|---|
-| Tech-to-Value Bridge | 60.00 | 0.40 | 24.00 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
-| IP Evidence Composite | 14.29 | 0.20 | 2.86 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
+| Tech-to-Value Bridge | 38.00 | 0.40 | 15.20 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
+| IP Evidence Composite | 44.69 | 0.20 | 8.94 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
 | Excel 기반 정량 근거 | 45.00 | 0.15 | 6.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
-| 근거 직접성·충분성 | 44.00 | 0.15 | 6.60 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
-| 사업화·성장자금 지속성 | 37.00 | 0.10 | 3.70 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
+| 근거 직접성·충분성 | 52.00 | 0.15 | 7.80 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| 사업화·성장자금 지속성 | 41.50 | 0.10 | 4.15 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- 솔브레인의 개인투자자용 Tech 최종 점수는 43.91/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(60.0)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
+- 솔브레인의 개인투자자용 Tech 최종 점수는 42.84/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(38.0)와 IP Evidence(44.69) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
 | ID | 출처 | 근거 | 값 | 강도 |
 |---|---|---|---:|---|
-| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 솔브레인의 최종 기술-사업화 연결 점수는 21.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 21.0점 | 상 |
-| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 14.29입니다. | 14.29점 | 상 |
-| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.0, 존속률 0.0, 권리 안정성 점수 20.0를 확인했습니다. | 20.0점 | 중 |
-| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 0, 독립항 추정 0, claim defense score 0.0입니다. | 0.0점 | 중 |
-| tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_DATA_NOT_AVAILABLE입니다. | - | 중 |
-| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.0, 감지 지역 [], global extension score 0.0입니다. | 0.0점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 솔브레인의 개인투자자용 Tech 최종 점수는 43.91/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다. | - | 중 |
-| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(60.0)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 솔브레인의 최종 기술-사업화 연결 점수는 38.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 38.0점 | 상 |
+| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 44.69입니다. | 44.69점 | 상 |
+| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.2333, 존속률 0.8095, 권리 안정성 점수 51.94를 확인했습니다. | 51.94점 | 중 |
+| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 1080, 독립항 추정 217, claim defense score 49.8입니다. | 49.8점 | 중 |
+| tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
+| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.1778, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 35.33입니다. | 35.33점 | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 솔브레인의 개인투자자용 Tech 최종 점수는 42.84/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(38.0)와 IP Evidence(44.69) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다. | - | 중 |
 | tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
 ### 4) 한계와 보완 필요사항
@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 솔브레인 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T13:03:04
-- 종합 점수: 73.0/100
-- 종합 라벨: VALUE_EVIDENCE_PARTIAL_POSITIVE
-- 원천 문서 수: 113개
+- 생성 시각: 2026-05-20T22:15:43
+- 종합 점수: 78.95/100
+- 종합 라벨: VALUE_EVIDENCE_STRONG
+- 원천 문서 수: 132개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -189,7 +189,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
-| IP 품질 | 부분 근거 확인 | 5.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| IP 품질 | 직접 근거 확인 | 44.69 | 4 | 0 | 0 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
 | 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 
 ## 3. 대표 근거
@@ -223,17 +223,17 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] key_risks: 2025년 잉여현금흐름(FCF)은 268억 원으로 크게 감소했으며, 이는 투자 및 운영 활동에 영향을 줄 수 있다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
-- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] family: status=NO_FAMILY_COLLECTED, count=0, score=None, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_family_features.json, keywords=family, NO_FAMILY_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=5.0, signal=IP_EVIDENCE_WEAK (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.2333, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] claims: status=COLLECTED, count=1080.0, score=None, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_claim_features.json, keywords=claims, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] citations: status=COLLECTED, count=90, score=None, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_citation_features.json, keywords=citations, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] family: status=COLLECTED, count=11.0, score=None, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=44.69, signal=IP_EVIDENCE_WEAK (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 
 ## 4. 다음 확인 포인트
 - 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
 - 양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인
 - 매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인
-- IP 품질: claims, citations, family 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화
+- IP 품질: 청구항·인용·패밀리·존속 상태가 수집된 상태이므로 IP Evidence Composite와 Bridge 조정값의 방향성을 점검
 - 마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인
 
 ## 5. URL 인식 결과 및 대체 조회 URL
@@ -247,7 +247,12 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://www.google.com/search?q=%EC%86%94%EB%B8%8C%EB%A0%88%EC%9D%B8+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95
   - fallback: https://www.google.com/search?q=%EC%86%94%EB%B8%8C%EB%A0%88%EC%9D%B8+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98
 - **KIPRIS**
-  - detected: http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93ed40ad8e276e0201091b9a35720d37fa083888374b650e77ead4cbbf62ff8e166eee037a943d5e48886b4f3529c267721a31576e870a84a9
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93a104a9a3f60ce7c65d60378c146a11701166e9ef5d116317874aecb3b2b5d0497cbd8f4229fbfb152165c228e15fc5e8bef79d7b875b8fbc
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93e6e145716681d841c7f10ea6aee5cf9742c2bab427cc2ead4fdd6de89e03e0148012a8f2bb193764daa4da5f82fe47d077eaf7c309f6f4c4
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c9374f15c8a0c717cba4c9acae95aec482c7193c0c04fb871fd65ae640de89ebd397440b5c5916ad81e23a28df9e938179cf0bfb93a627af722
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c937307e90534ec1c8469f688cc033fde1d9d0ceaef2271d00eda9f17959b6490988b65600c725b8505180d3e50206ff79efa46605cb14474df
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=348aaf18c46825cf02d6c2de1c78338eac833154c0a37dacc3b70644ce56eaf141dcfbf09c7f476f0b7e7fc119433885de3ad434b7c3e1eceb1795e9bc3ad5769eb1e6b1ee666628
   - fallback: https://www.kipris.or.kr/khome/main.jsp
   - fallback: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%EC%86%94%EB%B8%8C%EB%A0%88%EC%9D%B8+KIPRIS+%ED%8A%B9%ED%97%88
@@ -284,7 +289,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - status: EMPTY_PATENT_CSV
 - overall_lifecycle_stage: UNKNOWN
 - overall_lifecycle_score: 0.0
-- source_patent_csv: `C:\Agent_6.8\data\반도체\솔브레인\tech\soulbrain_kipris_bibliographic_normalized.csv`
+- source_patent_csv: `data\반도체\솔브레인\tech\soulbrain_kipris_bibliographic_normalized.csv`
 
 ## Summary
 특허 CSV는 존재하지만 행이 없어 기술 수명주기 추세를 계산하지 못했습니다.
