@@ -103,16 +103,29 @@ def _recursive_find_workbook(search_roots: Iterable[Path]) -> Path | None:
 
 
 def resolve_workbook_path(destination: str | Path | None = None) -> Path:
-    
-    explicit = _existing_file(destination)
-    if explicit:
-        return explicit
+    # 1) 명시적 destination
+    if destination:
+        explicit = _existing_file(destination)
+        if explicit:
+            return explicit
 
+    # 2) 새 경로: data/market_excel/market_final_*.xlsx 중 최신 파일
+    project_root = Path(__file__).resolve().parents[2]
+    market_excel_dir = project_root / "data" / "market_excel"
+    if market_excel_dir.exists():
+        files = list(market_excel_dir.glob("market_final_*.xlsx"))
+        if files:
+            latest = max(files, key=lambda f: f.stat().st_mtime)
+            print(f"[Market Agent] Using market_excel file: {latest.name}")
+            return latest
+
+    # 3) 기존 후보 경로 순회
     for candidate in _candidate_workbook_paths():
         found = _existing_file(candidate)
         if found:
             return found
 
+    # 4) 재귀 검색
     recursive = _recursive_find_workbook([
         ROOT_DIR / "data",
         ROOT_DIR / "workspace",
@@ -120,7 +133,7 @@ def resolve_workbook_path(destination: str | Path | None = None) -> Path:
     if recursive:
         return recursive
 
-    # Return preferred path only for compatibility/error messages.
+    # 5) 최종 fallback
     return Path(destination or MARKET_WORKBOOK_PATH)
 
 
