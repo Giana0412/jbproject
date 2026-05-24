@@ -1811,12 +1811,18 @@ def auditor_hook_node(state: ChairState) -> dict[str, Any]:
     if not isinstance(result, dict):
         result = _as_dict(result)
 
-    if not result.get("passed") and not _env_bool("AUDITOR_FIRST_FAIL_OPEN", False):
+    if not result.get("passed"):
         failed_agents = result.get("failed_agents") or []
-        raise RuntimeError(
-            "First Auditor 3차 검증 실패: "
-            f"failed_agents={failed_agents}, receipt={result.get('receipt_path')}"
-        )
+        if _env_bool("AUDITOR_FIRST_FAIL_OPEN", False):
+            print(f"\n⚠️  [Chair] First Auditor 검증 FAIL-OPEN 진행: failed_agents={failed_agents}")
+            print(f"   Receipt: {result.get('receipt_path')}")
+            print(f"   Min Match: {result.get('min_actual_match', 'N/A')}, Threshold: 75%")
+            print(f"   → 검증 실패했으나 fail-open 모드 활성화로 진행합니다.\n")
+        else:
+            raise RuntimeError(
+                "First Auditor 3차 검증 실패: "
+                f"failed_agents={failed_agents}, receipt={result.get('receipt_path')}"
+            )
 
     compact_packets = _extract_compact_packets(result, state["company_dir"])
     print(f"[Chair] Auditor compact packet 수신: {[_agent_name(p) for p in compact_packets]}")

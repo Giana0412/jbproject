@@ -59,12 +59,12 @@ def _env_float(name: str, default: float) -> float:
 def _parse_components(value: str | Sequence[str] | None) -> set[str]:
     """Parse KIPRIS Plus component selection.
 
-    Accepted component names: claims, citation/citations, family.
-    Empty value means all components.  This keeps the old default behavior while
-    allowing safe call-budget splitting such as claims,citation first and family
-    later.
+    Accepted component names: bibliographic/biblio, claims, citation/citations, family.
+    Empty value means all components. This keeps the old default behavior while
+    allowing safe call-budget splitting such as bibliographic first, claims/citation
+    second, and family later.
     """
-    allowed = {"claims", "citation", "family"}
+    allowed = {"bibliographic", "claims", "citation", "family"}
     if value is None:
         raw = os.getenv("TECH_INTAKE_KIPRIS_PLUS_COMPONENTS", "all")
     elif isinstance(value, str):
@@ -77,6 +77,14 @@ def _parse_components(value: str | Sequence[str] | None) -> set[str]:
         return set(allowed)
 
     aliases = {
+        "biblio": "bibliographic",
+        "bibliographic": "bibliographic",
+        "bibliography": "bibliographic",
+        "patent_search": "bibliographic",
+        "public": "bibliographic",
+        "publication": "bibliographic",
+        "register": "bibliographic",
+        "registered": "bibliographic",
         "claim": "claims",
         "claims": "claims",
         "citation": "citation",
@@ -102,10 +110,9 @@ def _parse_components(value: str | Sequence[str] | None) -> set[str]:
         raise ValueError(
             "Unknown --kipris-plus-components value(s): "
             + ", ".join(unknown)
-            + ". Use claims,citation,family or all."
+            + ". Use bibliographic,claims,citation,family or all."
         )
     return result or set(allowed)
-
 
 def _script(name: str) -> Path:
     return ROOT / "scripts" / name
@@ -115,6 +122,7 @@ def _mask_cmd(cmd: Sequence[str]) -> str:
     text = " ".join(str(x) for x in cmd)
     for key_name in (
         "KIPRIS_PLUS_API_KEY",
+        "KIPRIS_PLUS_BIBLIO_API_KEY",
         "KIPRIS_PLUS_CLAIMS_API_KEY",
         "KIPRIS_PLUS_CITATION_API_KEY",
         "KIPRIS_PLUS_FAMILY_API_KEY",
@@ -377,17 +385,8 @@ def run_tech_intake(
     # tech_chair_summary.json/MD can include investor-readable quantitative cards.
     _append_if_exists(steps, "build_tech_excel_quantified_metrics.py", ["--field", field, "--company-dir", slug])
 
-    # Step 0-B. KIPRIS free/manual fallback normalizer.
-    # It scans data/<field>/<company>/tech/source for KIPRIS CSV/XLSX exports and
-    # generates the normalized CSVs required by all IP feature scripts.
-    # This runs even before KIPRIS Plus approval, so Tech Intake can be automated now.
-    prepare_args = base_args + (["--force"] if force_fetch else [])
-    _append_if_exists(steps, "prepare_kipris_bibliographic_normalized.py", prepare_args)
-
-    _append_if_exists(steps, "build_kipris_tech_ml_features.py", base_args)
-    _append_if_exists(steps, "build_tech_ip_legal_features.py", base_args)
-
     kipris_key_envs = [
+        "KIPRIS_PLUS_BIBLIO_API_KEY",
         "KIPRIS_PLUS_API_KEY",
         "KIPRIS_PLUS_CLAIMS_API_KEY",
         "KIPRIS_PLUS_CITATION_API_KEY",
@@ -396,6 +395,15 @@ def run_tech_intake(
         "KIPRIS_ACCESS_KEY",
     ]
     has_kipris_key = any(bool(os.getenv(name)) for name in kipris_key_envs)
+    has_biblio_endpoint = bool(
+        os.getenv("KIPRIS_PLUS_BIBLIO_ENDPOINTS")
+        or os.getenv("KIPRIS_PLUS_BIBLIO_ENDPOINT")
+        or os.getenv("KIPRIS_PLUS_PUBLIC_REGISTER_ENDPOINTS")
+        or os.getenv("KIPRIS_PLUS_PUBLIC_REGISTER_ENDPOINT")
+        or os.getenv("KIPRIS_PLUS_PATENT_SEARCH_ENDPOINTS")
+        or os.getenv("KIPRIS_PLUS_PATENT_SEARCH_ENDPOINT")
+        or _env_bool("KIPRIS_PLUS_BIBLIO_USE_DEFAULT_ENDPOINTS", True)
+    )
     has_claims_endpoint = bool(os.getenv("KIPRIS_PLUS_CLAIMS_ENDPOINT"))
     has_citation_endpoint = bool(
         os.getenv("KIPRIS_PLUS_CITATION_ENDPOINT")
@@ -404,7 +412,34 @@ def run_tech_intake(
     )
     has_family_endpoint = bool(os.getenv("KIPRIS_PLUS_FAMILY_URL") or os.getenv("KIPRIS_FAMILY_URL"))
 
-    if not skip_network and has_kipris_key and (has_claims_endpoint or has_citation_endpoint or has_family_endpoint):
+    # Step 0-B-0. KIPRIS Plus public/register bibliographic collector.
+    # For the 25 expanded companies, there may be no manual/free KIPRIS CSV yet.
+    # This step creates the same normalized CSV schema that the original 5 companies already use.
+    if not skip_network and has_kipris_key and "bibliographic" in components and has_biblio_endpoint:
+        biblio_args = base_args + ["--max-patents", str(max_patents), "--sleep-sec", str(sleep_sec), "--timeout", str(timeout)]
+        if force_fetch:
+            biblio_args.append("--force")
+        _append_if_exists(steps, "fetch_kipris_plus_bibliographic.py", biblio_args)
+    elif "bibliographic" not in components:
+        print("[Tech Intake] KIPRIS Plus bibliographic skipped: component not requested")
+    elif skip_network:
+        print("[Tech Intake] KIPRIS Plus bibliographic skipped: skip_network=True")
+    elif not has_kipris_key:
+        print("[Tech Intake] KIPRIS Plus bibliographic skipped: KIPRIS API key not set")
+    else:
+        print("[Tech Intake] KIPRIS Plus bibliographic skipped: endpoint env/default not available")
+
+    # Step 0-B. KIPRIS free/manual fallback normalizer.
+    # It scans data/<field>/<company>/tech/source for KIPRIS CSV/XLSX exports and
+    # generates the normalized CSVs required by all IP feature scripts.
+    # This also normalizes the paid KIPRIS Plus bibliographic raw CSV generated above.
+    prepare_args = base_args + (["--force"] if force_fetch else [])
+    _append_if_exists(steps, "prepare_kipris_bibliographic_normalized.py", prepare_args)
+
+    _append_if_exists(steps, "build_kipris_tech_ml_features.py", base_args)
+    _append_if_exists(steps, "build_tech_ip_legal_features.py", base_args)
+
+    if not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint):
         claims_key_param = os.getenv("KIPRIS_PLUS_CLAIMS_KEY_PARAM", "accessKey") or "accessKey"
         claims_app_param = os.getenv("KIPRIS_PLUS_CLAIMS_APP_PARAM", "applicationNumber") or "applicationNumber"
         citation_key_param = os.getenv("KIPRIS_PLUS_CITATION_KEY_PARAM", "accessKey") or "accessKey"
@@ -517,13 +552,14 @@ def run_tech_intake(
         "template_inventory_status": template_inventory.get("status"),
         "nepes_reference_files": nepes_refs,
         "alias_files_created": aliases,
-        "kipris_plus_network_enabled": (not skip_network and has_kipris_key and (has_claims_endpoint or has_citation_endpoint or has_family_endpoint)),
+        "kipris_plus_network_enabled": (not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint)),
         "kipris_plus_network_config": {
             "has_key": has_kipris_key,
+            "has_biblio_endpoint": has_biblio_endpoint,
             "has_claims_endpoint": has_claims_endpoint,
             "has_citation_endpoint": has_citation_endpoint,
             "has_family_endpoint": has_family_endpoint,
-            "mode": "plus_network" if (not skip_network and has_kipris_key and (has_claims_endpoint or has_citation_endpoint or has_family_endpoint)) else "free_local_fallback",
+            "mode": "plus_network" if (not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint)) else "free_local_fallback",
         },
         "max_patents": max_patents,
         "kipris_plus_components_requested": sorted(components),
@@ -576,7 +612,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--kipris-plus-components",
         default=None,
-        help="Comma-separated KIPRIS Plus collectors to run: claims,citation,family or all. Example: claims,citation",
+        help="Comma-separated KIPRIS Plus collectors to run: bibliographic,claims,citation,family or all. Example: bibliographic,claims,citation",
     )
     parser.add_argument("--stop-on-error", action="store_true")
     parser.add_argument("--tech-force-fetch", action="store_true")

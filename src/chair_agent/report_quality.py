@@ -120,12 +120,18 @@ def parse_weighted_sum(text: str) -> Optional[float]:
         return None
 
 
-def expected_recommendation_from_weighted_sum(weighted_sum: Optional[float], buy_th: float = 0.25, sell_th: float = -0.25) -> Optional[str]:
+def expected_recommendation_from_weighted_sum(weighted_sum: Optional[float]) -> Optional[str]:
+    """Diagnostic direction from weighted signal without a fixed no-trade band.
+
+    The final report should use the Auditor/Chair probability recommendation.
+    This helper is retained only for quality diagnostics; it no longer recreates
+    Buy/Hold/Sell from arbitrary ±0.25 thresholds.
+    """
     if weighted_sum is None or not math.isfinite(weighted_sum):
         return None
-    if weighted_sum >= buy_th:
+    if weighted_sum > 0:
         return "매수"
-    if weighted_sum <= sell_th:
+    if weighted_sum < 0:
         return "매도"
     return "보유"
 

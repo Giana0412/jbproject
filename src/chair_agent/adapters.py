@@ -2525,7 +2525,13 @@ def _fmt_money(value: Any) -> str:
 
 
 def _infer_valuation(result: dict) -> tuple[str, float]:
-    """Valuation Agent 결과를 Chair용 매수/보유/매도 의견으로 보수 변환합니다."""
+    """Valuation Agent 결과를 Chair용 방향 신호로 변환합니다.
+
+    v50 evaluation mode removes the old ±20% valuation band from Chair fallback.
+    Upside/downside is used directionally; Hold is kept only when validation is
+    unavailable or upside itself is missing/zero.  The magnitude affects
+    confidence, not the Buy/Hold/Sell boundary.
+    """
     metrics = result.get("metrics") if isinstance(result.get("metrics"), dict) else result
     dcf = metrics.get("dcf") or {}
     validation_status = str(metrics.get("validation_status") or result.get("status") or "").upper()
@@ -2533,13 +2539,12 @@ def _infer_valuation(result: dict) -> tuple[str, float]:
 
     if validation_status not in {"PASS", "OK"}:
         return "보유", 0.45
-    if upside is None:
+    if upside is None or upside == 0:
         return "보유", 0.45
-    if upside >= 0.20:
-        return "매수", 0.55
-    if upside <= -0.20:
-        return "매도", 0.55
-    return "보유", 0.50
+    confidence = min(0.75, 0.50 + min(abs(upside), 0.50) * 0.40)
+    if upside > 0:
+        return "매수", confidence
+    return "매도", confidence
 
 
 def _normalize_for_chair(result: dict, *, agent_name: str) -> dict:

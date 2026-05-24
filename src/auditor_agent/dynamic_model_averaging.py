@@ -540,6 +540,68 @@ def _normalize_distribution(values: dict[str, float]) -> dict[str, float]:
     return {label: cleaned[label] / total for label in LABEL_ORDER}
 
 
+
+
+def _directional_label_from_signal(signal: float | None) -> str:
+    """Convert a signed signal to a direction without a fixed no-trade band.
+
+    This is used only when an old agent packet has no explicit categorical
+    recommendation.  Positive mass maps to Buy, negative mass maps to Sell,
+    and exact zero/missing remains Hold.  There is intentionally no fixed numeric Buy/Hold/Sell band or
+    other arbitrary middle band here.
+    """
+    v = _safe_float(signal)
+    if v is None or not math.isfinite(v):
+        return "보유"
+    if v > 0:
+        return "매수"
+    if v < 0:
+        return "매도"
+    return "보유"
+
+
+def _signal_label_distribution(signal: float | None) -> dict[str, float]:
+    """Soft Buy/Hold/Sell distribution from a signed signal.
+
+    The distribution is not a threshold classifier.  It keeps Hold as a
+    reject/no-trade option only when direction is unavailable or the Buy/Sell
+    direction is exactly tied.  Otherwise most probability mass follows the
+    sign of the continuous signal while the remaining mass expresses residual
+    uncertainty.
+    """
+    v = _safe_float(signal)
+    if v is None or not math.isfinite(v):
+        return {"매수": 0.0, "보유": 1.0, "매도": 0.0}
+    v = max(-1.0, min(1.0, float(v)))
+    mag = abs(v)
+    if mag == 0:
+        return {"매수": 0.0, "보유": 1.0, "매도": 0.0}
+    # Directional mass increases smoothly with magnitude.  The constants below
+    # are calibration parameters for probability shaping, not a decision band.
+    directional_mass = 0.50 + 0.45 * mag
+    hold_mass = max(0.0, 1.0 - directional_mass)
+    if v > 0:
+        return {"매수": directional_mass, "보유": hold_mass, "매도": 0.0}
+    return {"매수": 0.0, "보유": hold_mass, "매도": directional_mass}
+
+
+def _label_from_distribution(dist: dict[str, float], *, signal: float | None = None) -> str:
+    """Select a label from posterior probabilities without fixed thresholds.
+
+    If Buy and Sell posterior masses are tied, Hold is used as the
+    reject/no-trade class.  Otherwise the stronger directional mass wins even
+    when Hold is numerically large, so weak-but-directional signals are no
+    longer automatically absorbed into Hold.
+    """
+    buy = float(dist.get("매수", 0.0) or 0.0)
+    sell = float(dist.get("매도", 0.0) or 0.0)
+    if buy > sell:
+        return "매수"
+    if sell > buy:
+        return "매도"
+    return _directional_label_from_signal(signal)
+
+
 def _empirical_label_distribution(
     rows: list[dict[str, Any]],
     agent: str,
@@ -666,12 +728,17 @@ def compute_dma_label_posterior(
         w = float(norm_weights.get(agent, 0.0) or 0.0)
 
         current_dist = _empty_label_distribution()
-        if current_label in LABEL_ORDER:
+        if current_label in LABEL_ORDER and str(dec.get("recommendation_label_source") or "") != "neutral_placeholder_no_categorical_label":
             current_dist[current_label] = 1.0
             current_source = "current_label_one_hot"
         else:
-            current_dist = {label: 1.0 / len(LABEL_ORDER) for label in LABEL_ORDER}
-            current_source = "uniform_label_prior_no_current_label"
+            # Old packets often have no explicit Buy/Hold/Sell label.  The v49
+            # placeholder set those packets to Hold, which made Hold dominate.
+            # v50 instead converts the continuous agent signal into a soft
+            # directional probability distribution with Hold reserved for exact
+            # tie/missing direction.
+            current_dist = _signal_label_distribution(dec.get("signal"))
+            current_source = "signal_soft_directional_distribution_no_fixed_band"
 
         for label in LABEL_ORDER:
             current_posterior[label] += w * float(current_dist.get(label, 0.0) or 0.0)
@@ -711,18 +778,8 @@ def compute_dma_label_posterior(
     current_posterior = _normalize_distribution(current_posterior)
     calibrated_posterior = _normalize_distribution(calibrated_posterior)
 
-    # Stable tie-breaker: hold first when probabilities are effectively tied.
-    tie_order = {"보유": 0, "매수": 1, "매도": 2}
-    final_label = (
-        sorted(LABEL_ORDER, key=lambda lab: (-current_posterior.get(lab, 0.0), tie_order.get(lab, 99)))[0]
-        if current_posterior
-        else "보유"
-    )
-    calibrated_final_label = (
-        sorted(LABEL_ORDER, key=lambda lab: (-calibrated_posterior.get(lab, 0.0), tie_order.get(lab, 99)))[0]
-        if calibrated_posterior
-        else "보유"
-    )
+    final_label = _label_from_distribution(current_posterior) if current_posterior else "보유"
+    calibrated_final_label = _label_from_distribution(calibrated_posterior) if calibrated_posterior else "보유"
 
     rounded_current = {
         label: round(float(current_posterior.get(label, 0.0) or 0.0), 6)
@@ -734,9 +791,9 @@ def compute_dma_label_posterior(
     }
 
     return {
-        "method": "dma_current_label_posterior_no_signal_cutoff_v10",
+        "method": "dma_signal_soft_posterior_reject_option_no_fixed_band_v50",
         "formula": "P_current(y=c|F_t)=sum_i pi_i,t * I(label_i,t=c)",
-        "selection_policy": "final_recommendation is argmax of DMA-weighted current label posterior; weighted_signal is diagnostic only",
+        "selection_policy": "final_recommendation follows stronger Buy-vs-Sell posterior; Hold is reject/no-trade only for tied or unavailable direction; weighted_signal is diagnostic only",
         "history_csv": str(csv_path) if csv_path else None,
         "history_used": history_used,
         "history_observations": len(rows_with_target),

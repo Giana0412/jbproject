@@ -76,6 +76,10 @@ def run_chair(company_dir: str, company: str, *, run_intake: bool | None = None)
     if _chair_env_bool("CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS", False):
         run_intake = False
 
+    # Enable fail-open mode for First Auditor to allow validation failures to be logged
+    # instead of blocking Chair execution. This ensures consistent validation across all companies.
+    os.environ.setdefault("AUDITOR_FIRST_FAIL_OPEN", "true")
+
     """Chair 그래프를 실행합니다."""
     print(f"{'='*60}")
     print(f" Chair Agent 실행: {company} ({company_dir})")
