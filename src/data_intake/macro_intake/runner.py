@@ -880,6 +880,7 @@ def run():
     history_start_year = _env_int("MACRO_HISTORY_START_YEAR", 2018)
     start_date = datetime(history_start_year, 1, 1)
     D_START  = _env_str("MACRO_D_START", start_date.strftime("%Y%m%d"))
+    CUTOFF = datetime(2025, 6, 1)
     D_END    = TODAY.strftime("%Y%m%d")
     M_START  = _env_str("MACRO_M_START", start_date.strftime("%Y%m"))
     M_END    = TODAY.strftime("%Y%m")

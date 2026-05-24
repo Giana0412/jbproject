@@ -246,13 +246,7 @@ def _attach_frame(data_dict: Dict[str, pd.DataFrame], raw_key: str, df: pd.DataF
     return key
 
 
-def load_macro_data(input_dir: Path, date: str = "latest") -> Dict[str, pd.DataFrame]:
-    """Load macro raw CSV files from the canonical or compatible macro directory.
-
-    date="latest" uses the latest YYYYMMDD file for each raw macro bundle.
-    The loader only accepts raw macro input files, not macro_signal_*.csv outputs,
-    so company result directories are never accidentally re-used as source data.
-    """
+def load_macro_data(input_dir: Path, date: str = "latest", cutoff: str | None = None) -> Dict[str, pd.DataFrame]:
     requested_dir = Path(input_dir)
     actual_dir = resolve_macro_input_dir(requested_dir)
 
@@ -281,6 +275,10 @@ def load_macro_data(input_dir: Path, date: str = "latest") -> Dict[str, pd.DataF
             if "date" in df.columns:
                 df["date"] = pd.to_datetime(df["date"], errors="coerce")
                 df = df.sort_values("date")
+
+                if cutoff:
+                    cutoff_dt = pd.to_datetime(cutoff, format="%Y%m%d", errors="coerce")
+                    df = df[df["date"] < cutoff_dt]
 
             key = _attach_frame(data_dict, raw_key, df)
             alias_note = f" (alias: {raw_key} → {key})" if raw_key != key else ""
