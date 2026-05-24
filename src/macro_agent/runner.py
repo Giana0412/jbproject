@@ -105,7 +105,7 @@ def _run_macro_intake_once_if_missing(input_dir: Path) -> None:
     except Exception as exc:
         print(f"⚠️ macro_intake 자동 실행 실패: {exc}")
 
-def run(date: str = "latest", company_dir: str | None = None, company: str | None = None, use_llm: bool = True) -> dict[str, Any]:
+def run(date: str = "latest", cutoff: str | None = "20250601", company_dir: str | None = None, company: str | None = None, use_llm: bool = True) -> dict[str, Any]:
     """Macro Agent 실행.
 
     원천 CSV 입력은 data/_global_common/macro 하나만 사용한다.
@@ -131,13 +131,13 @@ def run(date: str = "latest", company_dir: str | None = None, company: str | Non
 
     print("\n[1/6] 데이터 로드 중...")
     try:
-        raw_data = load_macro_data(input_dir=input_dir, date=date)
+        raw_data = load_macro_data(input_dir=input_dir, date=date, cutoff=cutoff)
     except ValueError as exc:
         if "CSV 파일이 없습니다" not in str(exc) and "raw CSV" not in str(exc):
             raise
         print(f"⚠️ Macro raw CSV 로드 실패: {exc}")
         _run_macro_intake_once_if_missing(input_dir)
-        raw_data = load_macro_data(input_dir=input_dir, date=date)
+        raw_data = load_macro_data(input_dir=input_dir, date=date, cutoff=cutoff)
 
     print("[2/6] 데이터 전처리 중...")
     clean_data = preprocess_macro_data(raw_data)
