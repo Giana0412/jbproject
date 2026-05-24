@@ -185,7 +185,10 @@ def _summarize_stock_by_year(df: pd.DataFrame) -> list[dict]:
     return summaries
 
 
-def load_finance_data(path: str, year: int = 2023) -> dict[str, Any]:
+# 데이터 입력 기간 로직 추가
+# 기준 연도(year)까지만 재무 데이터 사용
+# 예: year=2024 -> 2024년 이하만 유지, 2025 이후 제거
+def load_finance_data(path: str, year: int = 2024) -> dict[str, Any]:
     df = _read_csv_any(path)
     df = _ensure_finance_agent_columns(df, path)
 
@@ -201,10 +204,10 @@ def load_finance_data(path: str, year: int = 2023) -> dict[str, Any]:
     df["year"] = pd.to_numeric(df["year"], errors="coerce")
     df = df.dropna(subset=["year"]).copy()
     df["year"] = df["year"].astype(int)
-    df = df[df["year"].between(year, 2025)]
+    df = df[df["year"] <= year]
 
     if df.empty:
-        raise ValueError(f"finance csv has no usable rows between {year} and 2025: {path}")
+        raise ValueError(f"finance csv has no usable rows up to {year}: {path}")
 
     meta = {
         "company_name": str(df.iloc[0].get("company") or _infer_company_name_from_path(path)),
@@ -220,7 +223,12 @@ def load_finance_data(path: str, year: int = 2023) -> dict[str, Any]:
     }
 
 
-def load_stock_data(path: str) -> dict[str, Any]:
+# 데이터 입력 기간 로직 추가
+# 기준 월(year_month) 이전 데이터만 사용
+# 예: year_month="2025-07"
+# -> 2025-06-30까지 유지
+# -> 2025-07-01 이후 데이터 제거
+def load_stock_data(path: str, year_month: str = "2025-06") -> dict[str, Any]:
     df = _read_csv_any(path)
     df = _clean_columns(df)
 
@@ -232,10 +240,15 @@ def load_stock_data(path: str) -> dict[str, Any]:
 
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
-    df = df[df["date"] >= "2023-01-01"].sort_values("date")
+    df = df[df["date"] >= "2023-01-01"]
+
+    month_start = pd.to_datetime(f"{year_month}-01", format="%Y-%m-%d", errors="raise")
+    df = df[df["date"] < month_start]
+
+    df = df.sort_values("date")
 
     if df.empty:
-        raise ValueError(f"stock csv has no usable rows after 2023-01-01: {path}")
+        raise ValueError(f"stock csv has no usable rows after 2023-01-01 before {year_month}: {path}")
 
     annual_metrics = calculate_annual_stock_metrics(df)
     yearly_summary = _summarize_stock_by_year(df)
