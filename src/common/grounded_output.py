@@ -6,11 +6,23 @@ import re
 from collections import Counter
 from typing import Any
 
-from src.common.evidence_contract import (
-    enforce_evidence_contract,
-    remove_unsupported_claims_from_packet,
-    score_claim_evidence_packet,
-)
+# Support both execution styles used in this project.
+# 1) PYTHONPATH=<project_root>      -> src.common.* works
+# 2) PYTHONPATH=<project_root>/src  -> common.* works
+# Chair/market evaluation scripts commonly use style (2), so importing only
+# src.common.* can break with ModuleNotFoundError: No module named 'src'.
+try:  # preferred when project root is on PYTHONPATH
+    from src.common.evidence_contract import (
+        enforce_evidence_contract,
+        remove_unsupported_claims_from_packet,
+        score_claim_evidence_packet,
+    )
+except ModuleNotFoundError:  # fallback when only project_root/src is on PYTHONPATH
+    from common.evidence_contract import (
+        enforce_evidence_contract,
+        remove_unsupported_claims_from_packet,
+        score_claim_evidence_packet,
+    )
 
 
 DEFAULT_PASS_THRESHOLD = 0.75

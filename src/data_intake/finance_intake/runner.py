@@ -11,6 +11,7 @@ collect → normalize → validate → save 순서로 실행합니다.
 """
 
 import argparse
+import importlib.util
 import json
 import os
 import traceback
@@ -268,6 +269,24 @@ def run_warning(cfg: WarningConfig) -> None:
     final_df.to_csv(cfg.csv_path,  index=False, encoding="utf-8-sig")
     final_df.to_json(cfg.json_path, orient="records", force_ascii=False, indent=2)
     print(f"[warning] 저장 완료 (총 {len(final_df)}건)")
+
+
+def run_warning_optional(cfg: WarningConfig) -> dict[str, str]:
+    """Run KIND warning collection only when Selenium is installed."""
+
+    if importlib.util.find_spec("selenium") is None:
+        message = (
+            "selenium 미설치로 KIND 투자경고 수집을 생략합니다. "
+            "기존 투자경고 CSV가 있으면 finance_agent 단계에서 그대로 사용합니다."
+        )
+        print(f"[warning] {message}")
+        return {
+            "status_detail": "SKIPPED_OPTIONAL_DEPENDENCY",
+            "skip_reason": message,
+        }
+
+    run_warning(cfg)
+    return {"status_detail": "DONE"}
 
 
 # =========================
@@ -673,13 +692,16 @@ def run_finance_intake(
     def _step(name: str, func):
         step_started = datetime.now()
         try:
-            func()
-            steps.append({
+            result = func()
+            record = {
                 "name": name,
                 "status": "OK",
                 "started_at": step_started.isoformat(timespec="seconds"),
                 "ended_at": datetime.now().isoformat(timespec="seconds"),
-            })
+            }
+            if isinstance(result, dict):
+                record.update({str(k): v for k, v in result.items() if k not in {"name", "started_at", "ended_at"}})
+            steps.append(record)
         except Exception as exc:
             tb = traceback.format_exc()
             print(f"[Finance Intake] {name} failed: {exc}")
@@ -695,7 +717,7 @@ def run_finance_intake(
             })
 
     if mode in ("warning", "all"):
-        _step("warning", lambda: run_warning(WarningConfig(mode="update", days=1)))
+        _step("warning", lambda: run_warning_optional(WarningConfig(mode="update", days=1)))
 
     if mode in ("financial", "all"):
         assert resolved_stock is not None

@@ -10,6 +10,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC_EVAL = ROOT / "src_eval"
 SRC = ROOT / "src"
+
+# Keep both import styles valid:
+#   - data_intake.* / common.* via ROOT/src
+#   - src.common.* via ROOT
+# Some operational modules still use src.common.* while CLI users often set
+# PYTHONPATH to ROOT/src only. Adding ROOT here prevents ModuleNotFoundError:
+# "No module named 'src'" without requiring users to change every command.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 if SRC_EVAL.exists() and str(SRC_EVAL) not in sys.path:
     sys.path.insert(0, str(SRC_EVAL))
 # operational src is fallback only; never let it shadow src_eval packages

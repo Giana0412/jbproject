@@ -1,6 +1,6 @@
 {
   "packet_version": "auditor_chair_compact_packets_v5_peer_aware",
-  "created_at": "2026-05-24T03:51:24.928219+00:00",
+  "created_at": "2026-05-24T11:43:58.890200+00:00",
   "company_dir": "hansol",
   "company": "한솔케미칼",
   "policy": "opinion/confidence/claims/evidence-heavy fields are removed from Chair-facing packets; Tech/Valuation include peer-aware summaries and original specialist view only as a reference signal, not as a Chair-facing opinion field.",
@@ -39,12 +39,12 @@
         "macro": 1.0
       },
       "current_signals": {
-        "finance": 0.729,
+        "finance": 0.6358,
         "valuation": -0.3239,
         "tech": 0.564,
-        "market": -0.0227,
-        "issue": 1.0,
-        "macro": 0.4483
+        "market": 0.1773,
+        "issue": 0.1818,
+        "macro": -0.1333
       },
       "weights": {
         "finance": 0.166667,
@@ -127,19 +127,19 @@
       "finance": {
         "agent": "finance",
         "agent_ko": "재무",
-        "signal": 0.729,
-        "auditor_signal": 0.729,
+        "signal": 0.6358,
+        "auditor_signal": 0.6358,
         "original_recommendation": "보유",
         "recommendation_label_source": "explicit_packet_label",
         "auditor_recommendation": "보유",
         "recommendation": "보유",
         "basis": [
-          "매출성장률 13.86%",
-          "영업이익률 17.67%",
-          "ROE 12.58%",
-          "FCF 116,537,517,564",
-          "부채비율 35.94%",
-          "MDD -24.60%"
+          "매출성장률 60.94%",
+          "영업이익률 16.59%",
+          "ROE 11.66%",
+          "FCF 51,207,050,483",
+          "부채비율 36.70%",
+          "MDD -32.81%"
         ],
         "components": {
           "sales_growth": 1.0,
@@ -147,8 +147,8 @@
           "roe": 1.0,
           "fcf": 1.0,
           "debt_ratio": 1.0,
-          "current_ratio": 1.0,
-          "mdd": -0.16800000000000015,
+          "current_ratio": 0.9113933384717585,
+          "mdd": -0.8248000000000002,
           "warning_stock": 0.0
         },
         "component_weights": {
@@ -195,8 +195,8 @@
             "roe": 1.0,
             "fcf": 1.0,
             "debt_ratio": 1.0,
-            "current_ratio": 1.0,
-            "mdd": -0.168,
+            "current_ratio": 0.911393,
+            "mdd": -0.8248,
             "warning_stock": 0.0
           },
           "weights": {
@@ -260,7 +260,7 @@
           "lower": 0.166667,
           "upper": 0.166667
         },
-        "weighted_contribution": 0.1215
+        "weighted_contribution": 0.105967
       },
       "valuation": {
         "agent": "valuation",
@@ -405,9 +405,9 @@
           "Tech 최종/Bridge 점수 84.00/100",
           "peer percentile 80.62",
           "IP Evidence Composite 48.83/100",
-          "특허 레코드 651건",
-          "등록특허 409건",
-          "존속 가능 특허 347건",
+          "특허 레코드 657건",
+          "등록특허 413건",
+          "존속 가능 특허 351건",
           "기존 Tech Agent 내부 판단 참고=보유"
         ],
         "components": {
@@ -512,19 +512,19 @@
       "market": {
         "agent": "market",
         "agent_ko": "시장",
-        "signal": -0.0227,
-        "auditor_signal": -0.0227,
+        "signal": 0.1773,
+        "auditor_signal": 0.1773,
         "original_recommendation": "매도",
         "recommendation_label_source": "explicit_packet_label",
         "auditor_recommendation": "매도",
         "recommendation": "매도",
         "basis": [
-          "market_score 1.00/100",
+          "market_score 55.00/100",
           "연수익률 1.65%",
           "MDD -25.30%"
         ],
         "components": {
-          "market_score": -1.0,
+          "market_score": 0.0,
           "annual_return": 0.11025869759143636,
           "mdd": -0.22366863905325463,
           "liquidity": 0.0,
@@ -560,7 +560,7 @@
             "volatility": 1.0
           },
           "current_signals": {
-            "market_score": -1.0,
+            "market_score": 0.0,
             "annual_return": 0.110259,
             "mdd": -0.223669,
             "liquidity": 0.0,
@@ -609,24 +609,24 @@
           "lower": 0.166667,
           "upper": 0.166667
         },
-        "weighted_contribution": -0.003783
+        "weighted_contribution": 0.02955
       },
       "issue": {
         "agent": "issue",
         "agent_ko": "이슈",
-        "signal": 1.0,
-        "auditor_signal": 1.0,
-        "original_recommendation": "매수",
+        "signal": 0.1818,
+        "auditor_signal": 0.1818,
+        "original_recommendation": "보유",
         "recommendation_label_source": "explicit_packet_label",
-        "auditor_recommendation": "매수",
-        "recommendation": "매수",
+        "auditor_recommendation": "보유",
+        "recommendation": "보유",
         "basis": [
-          "긍정 키워드 8회",
-          "부정/리스크 키워드 0회"
+          "긍정 키워드 26회",
+          "부정/리스크 키워드 18회"
         ],
         "components": {
-          "positive_terms": 8,
-          "negative_terms": 0
+          "positive_terms": 26,
+          "negative_terms": 18
         },
         "component_weights": {},
         "component_dma_model": {},
@@ -636,13 +636,13 @@
           "lower": 0.166667,
           "upper": 0.166667
         },
-        "weighted_contribution": 0.166667
+        "weighted_contribution": 0.0303
       },
       "macro": {
         "agent": "macro",
         "agent_ko": "거시",
-        "signal": 0.4483,
-        "auditor_signal": 0.4483,
+        "signal": -0.1333,
+        "auditor_signal": -0.1333,
         "original_recommendation": "매도",
         "recommendation_label_source": "explicit_packet_label",
         "auditor_recommendation": "매도",
@@ -651,8 +651,8 @@
           "raw_macro_label_seen_but_not_primary=SELL"
         ],
         "components": {
-          "positive_terms": 21,
-          "negative_terms": 8
+          "positive_terms": 13,
+          "negative_terms": 17
         },
         "component_weights": {},
         "component_dma_model": {},
@@ -662,10 +662,10 @@
           "lower": 0.166667,
           "upper": 0.166667
         },
-        "weighted_contribution": 0.074717
+        "weighted_contribution": -0.022217
       }
     },
-    "weighted_signal": 0.3991,
+    "weighted_signal": 0.1836,
     "base_recommendation": "매도",
     "final_recommendation": "매도",
     "adjustment_reasons": [
@@ -688,18 +688,18 @@
       "history_observations": 0,
       "smoothing": 0.5,
       "label_posterior": {
-        "매수": 0.166667,
-        "보유": 0.333333,
+        "매수": 0.0,
+        "보유": 0.5,
         "매도": 0.5
       },
       "current_label_posterior": {
-        "매수": 0.166667,
-        "보유": 0.333333,
+        "매수": 0.0,
+        "보유": 0.5,
         "매도": 0.5
       },
       "realized_calibrated_label_posterior": {
-        "매수": 0.166667,
-        "보유": 0.333333,
+        "매수": 0.0,
+        "보유": 0.5,
         "매도": 0.5
       },
       "final_recommendation": "매도",
@@ -774,19 +774,19 @@
           }
         },
         "issue": {
-          "current_label": "매수",
+          "current_label": "보유",
           "weight": 0.166667,
           "current_label_source": "current_label_one_hot",
           "current_label_distribution": {
-            "매수": 1.0,
-            "보유": 0.0,
+            "매수": 0.0,
+            "보유": 1.0,
             "매도": 0.0
           },
           "history_rows_used": 0,
           "calibration_source": "current_label_distribution_no_realized_history",
           "calibrated_label_distribution": {
-            "매수": 1.0,
-            "보유": 0.0,
+            "매수": 0.0,
+            "보유": 1.0,
             "매도": 0.0
           }
         },
@@ -810,12 +810,12 @@
       }
     },
     "core_pillar_summary": {
-      "finance_signal": 0.729,
+      "finance_signal": 0.6358,
       "valuation_signal": -0.3239,
       "tech_signal": 0.564,
-      "market_signal": -0.0227,
-      "macro_signal": 0.4483,
-      "issue_signal": 1.0,
+      "market_signal": 0.1773,
+      "macro_signal": -0.1333,
+      "issue_signal": 0.1818,
       "core_positive_count": 2,
       "core_negative_count": 1
     }
@@ -824,17 +824,23 @@
     {
       "agent": "finance",
       "company_name": "한솔케미칼",
-      "industry_type": "deeptech_semiconductor",
-      "summary": "제공된 로컬 재무·주가 데이터 기준으로 핵심 지표를 점검했습니다.",
+      "industry_type": "deeptech_chemical",
+      "summary": "한솔케미칼은 2024년 매출이 소폭 성장했으나, 2023년 대비 영업이익률과 ROE가 소폭 하락하며 수익성 지표에 일부 조정이 관찰되었다. 2024년에는 설비투자(CAPEX)가 감소하고 영업활동현금흐름(OCF)이 증가하며 잉여현금흐름(FCF)이 긍정적으로 전환된 점은 긍정적이다. 주가는 최근 1개월간 변동성이 확대되는 모습을 보였으며, 연간 수익률은 2024년 큰 폭의 하락 이후 2025년 들어 반등세를 나타내고 있다.",
       "key_thesis": [
-        "영업이익률: 한솔케미칼 2025 기준 영업이익률 값은 17.67%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
-        "ROE: 한솔케미칼 2025 기준 ROE 값은 12.58%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다.",
-        "FCF: 한솔케미칼 2025 기준 FCF 값은 116,537,517,564원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
-        "부채비율: 한솔케미칼 2025 기준 부채비율 값은 35.94%이며, 재무 레버리지와 안정성 부담을 확인하는 지표입니다."
+        "2024년 매출성장률은 0.61%로 소폭 증가하며 이전 연도 대비 성장세를 이어갔다.",
+        "2024년 영업이익률은 16.59%로 2023년(16.09%) 대비 소폭 상승하며 수익성이 개선되는 모습을 보였다.",
+        "2024년 잉여현금흐름(FCF)은 512억 원으로 전년도(-151억 원) 대비 흑자전환하며 현금 창출 능력이 개선되었다.",
+        "2024년 부채비율은 36.70%로 2023년(43.49%) 대비 하락하며 재무 건전성이 향상되었다."
+      ],
+      "key_risks": [
+        "2024년 ROE는 11.66%로 2023년(11.54%) 대비 소폭 상승했으나, 딥테크 기업의 성장성을 고려할 때 추가적인 개선 여부가 중요하다.",
+        "2024년 연구개발(R&D) 비용은 259억 원으로 2023년(234억 원) 대비 증가했으나, 투자 대비 성과를 지속적으로 확인해야 한다.",
+        "2024년 설비투자(CAPEX)는 1,111억 원으로 2023년(1,592억 원) 대비 감소하였으나, 향후 성장 동력 확보를 위한 투자 계획을 주시할 필요가 있다.",
+        "2025년 연간 최대 낙폭(MDD)은 -32.81%로, 주가 변동성이 높은 수준임을 나타내 투자 시 위험 관리가 요구된다."
       ],
       "audit_trace": {
-        "original_claim_count": 8,
-        "original_evidence_count": 28,
+        "original_claim_count": 9,
+        "original_evidence_count": 30,
         "removed_fields_for_chair": [
           "claims",
           "confidence",
@@ -855,18 +861,28 @@
         "stage3_decision_readiness": 1.0
       },
       "auditor_issues": [
-        "same-metric scale inconsistency suspected for mdd: ratio≈826.6 (raw_payload.latest_stock_metric.annual_mdd_%=-24.6; raw_payload.latest_recent_stock_row.mdd=-0.0297619047619048)",
+        "possible unit/scale mismatch: 0.61%",
+        "possible unit/scale mismatch: 512",
+        "possible unit/scale mismatch: -151",
+        "possible unit/scale mismatch: 20.74",
+        "possible unit/scale mismatch: 259",
+        "possible unit/scale mismatch: 234",
+        "possible unit/scale mismatch: 1,111",
+        "possible unit/scale mismatch: 1,592",
+        "possible unit/scale mismatch: 30일",
+        "unmatched numeric claim: 119,269",
+        "same-metric scale inconsistency suspected for mdd: ratio≈75.7 (raw_payload.latest_stock_metric.annual_mdd_%=-32.81; raw_payload.latest_recent_stock_row.mdd=-0.433237267399644)",
         "framework criterion not visible: capital_dilution"
       ],
       "auditor_recommendation": "보유",
-      "auditor_signal": 0.729,
+      "auditor_signal": 0.6358,
       "auditor_decision_basis": [
-        "매출성장률 13.86%",
-        "영업이익률 17.67%",
-        "ROE 12.58%",
-        "FCF 116,537,517,564",
-        "부채비율 35.94%",
-        "MDD -24.60%"
+        "매출성장률 60.94%",
+        "영업이익률 16.59%",
+        "ROE 11.66%",
+        "FCF 51,207,050,483",
+        "부채비율 36.70%",
+        "MDD -32.81%"
       ],
       "auditor_signal_components": {
         "sales_growth": 1.0,
@@ -874,8 +890,8 @@
         "roe": 1.0,
         "fcf": 1.0,
         "debt_ratio": 1.0,
-        "current_ratio": 1.0,
-        "mdd": -0.16800000000000015,
+        "current_ratio": 0.9113933384717585,
+        "mdd": -0.8248000000000002,
         "warning_stock": 0.0
       }
     },
@@ -883,9 +899,18 @@
       "agent": "market",
       "company_name": "한솔케미칼",
       "industry_type": "deeptech_semiconductor",
-      "summary": "한솔케미칼 분석 중 LLM 호출 오류가 발생해 fallback 결과를 반환합니다.",
+      "summary": "시장 측면에서는 한솔케미칼이 속한 전자재료 및 이차전지 재료 산업은 AI 수요 확대에 따른 반도체 업황 호조로 성장 단계에 있습니다. 한솔케미칼은 소재 부문에서 직접 생산하는 기업으로, 밸류체인 내에서 중요한 위치를 차지합니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
+      "key_thesis": [
+        "AI 수요 확대에 따른 반도체 업황 호조 근거는 전자재료 및 이차전지 재료 산업 성장 기대입니다.",
+        "산업 성장성: 한솔케미칼이 속한 전자재료 및 이차전지 재료 산업은 AI 수요 확대에 따른 반도체 업황 호조로 성장 단계에 있습니다. 이는 해당 산업의 높은 매력도를 보여줍니다.",
+        "밸류체인 포지션: 한솔케미칼은 소재 부문에서 직접 생산하는 기업으로, 밸류체인 내에서 중요한 위치를 차지합니다. 이는 수요 증가의 직접적인 수혜를 받을 수 있는 강점을 가집니다.",
+        "거시·경기 신호: OECD 경기선행지수가 98.99로 하락하며 거시 경제의 불확실성을 시사합니다. 이는 전반적인 경기 둔화 가능성을 나타내며 투자 심리에 부정적인 영향을 줄 수 있습니다."
+      ],
       "key_risks": [
-        "LLM 호출 실패: Gemini API error status=404:"
+        "거시 경제 불확실성 수준은 중이며, 근거는 OECD 경기선행지수 하락입니다.",
+        "데이터 제한으로 인한 분석 한계 수준은 중이며, 근거는 LLM 호출 오류로 인한 데이터 제한입니다.",
+        "주가·시장 모멘텀 리스크: 주가는 286,500원으로 상승세를 보이고 있으나, OECD 경기선행지수 하락은 시장 모멘텀에 대한 불확실성을 높입니다. 변동성 확대 가능성이 있습니다.",
+        "경쟁 구도 리스크: 한솔케미칼은 반도체용 테이프 등 특수 소재에서 경쟁력을 보유하고 있으나, 경쟁 강도에 대한 구체적인 데이터는 제한적입니다. 중간 수준의 경쟁 구도로 평가됩니다."
       ],
       "audit_trace": {
         "original_claim_count": 3,
@@ -909,18 +934,18 @@
         "stage3_decision_readiness": 1.0
       },
       "auditor_issues": [
-        "possible unit/scale mismatch: 404",
-        "possible unit/scale mismatch: 404"
+        "possible unit/scale mismatch: 286,500원",
+        "possible unit/scale mismatch: 286,500원"
       ],
       "auditor_recommendation": "매도",
-      "auditor_signal": -0.0227,
+      "auditor_signal": 0.1773,
       "auditor_decision_basis": [
-        "market_score 1.00/100",
+        "market_score 55.00/100",
         "연수익률 1.65%",
         "MDD -25.30%"
       ],
       "auditor_signal_components": {
-        "market_score": -1.0,
+        "market_score": 0.0,
         "annual_return": 0.11025869759143636,
         "mdd": -0.22366863905325463,
         "liquidity": 0.0,
@@ -935,9 +960,9 @@
       "key_thesis": [
         "Peer 대비 Tech-to-Value: 소재 기준 peer 상위권, peer percentile 80.62%, 보정 4.90점.",
         "Bridge 점수 흐름: base 67.00/100 → peer-adjusted 84.00/100 → IP 반영 후 84.00/100.",
-        "개인투자자용 최종 Tech 점수: 76.87/100, grade=TECH_TO_VALUE_READY.",
+        "개인투자자용 최종 Tech 점수: 75.72/100, grade=TECH_TO_VALUE_READY.",
         "IP 품질: IP Evidence Composite 48.83/100, signal=IP_EVIDENCE_NEUTRAL.",
-        "특허 정량 신호: 회사 매칭/정규화 특허 651건, 등록 409건, 최근 5년 2,562건."
+        "특허 정량 신호: 회사 매칭/정규화 특허 657건, 등록 413건, 최근 5년 2,622건."
       ],
       "key_risks": [
         "기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 이어지는 연결고리를 계속 추적해야 하는 상태",
@@ -945,7 +970,7 @@
       ],
       "metrics": {
         "original_agent_view_reference": "보유",
-        "final_tech_investor_score": 76.87,
+        "final_tech_investor_score": 75.72,
         "base_bridge_score": 67.0,
         "peer_adjusted_bridge_score": 84.0,
         "final_bridge_score_after_ip_evidence": 84.0,
@@ -956,9 +981,9 @@
         "cluster_name": "반도체 후공정/패키징 cluster",
         "ip_evidence_composite_score": 48.83,
         "ip_evidence_bridge_signal": "IP_EVIDENCE_NEUTRAL",
-        "patent_count": 651,
-        "registered_patent_count": 409,
-        "recent_5y_patent_count": 2562,
+        "patent_count": 657,
+        "registered_patent_count": 413,
+        "recent_5y_patent_count": 2622,
         "nearest_peers": "엘티씨, 덕산테코피아, 한미반도체, 네패스"
       },
       "audit_trace": {
@@ -1007,14 +1032,15 @@
         "tech_agent_packet_json": "data/반도체/한솔케미칼/tech/hansol_tech_agent_packet.json"
       },
       "auditor_status": "PASS",
-      "auditor_actual_match": 0.9078,
+      "auditor_actual_match": 0.8833,
       "auditor_stage_scores": {
-        "stage1_basic_consistency": 0.7233,
+        "stage1_basic_consistency": 0.65,
         "stage2_framework": 1.0,
         "stage3_decision_readiness": 1.0
       },
       "auditor_issues": [
-        "template/request/missing-context phrase detected"
+        "template/request/missing-context phrase detected",
+        "same-metric scale inconsistency suspected for tech_score: ratio≈840.0 (tech_chair_summary.tech_to_value.base_bridge_score=67.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=84.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=84.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=84.0; tech_chair_summary.tech_to_value.investor_final_tech_score=75.72)"
       ],
       "auditor_recommendation": "보유",
       "auditor_signal": 0.564,
@@ -1022,9 +1048,9 @@
         "Tech 최종/Bridge 점수 84.00/100",
         "peer percentile 80.62",
         "IP Evidence Composite 48.83/100",
-        "특허 레코드 651건",
-        "등록특허 409건",
-        "존속 가능 특허 347건",
+        "특허 레코드 657건",
+        "등록특허 413건",
+        "존속 가능 특허 351건",
         "기존 Tech Agent 내부 판단 참고=보유"
       ],
       "auditor_signal_components": {
@@ -1186,22 +1212,29 @@
       "agent": "issue",
       "company_name": "한솔케미칼",
       "industry_type": "deeptech_semiconductor",
-      "summary": "1. 핵심 이슈 요약 - 한솔케미칼 관련 수집 뉴스/RSS 8건을 기준으로 이슈를 확인했습니다. - 확인 근거: Chip Industry Week In Review. Taiwan, Europe packaging buildout; 2nm ramps; quantum big $; 2 new university hubs; agent honeypots; Samsung strike averted; extreme environment chip design; quantum-dot qubit device fabricated w/high-NA EUV; EU flagship power electronics project; CNTs. The post Chip Industry Week In Review appeared first on Semiconductor Engineering . - 확인 근거: Large-scale, SRAM-based LLM Inference Deployment (Groq).",
+      "summary": "한솔케미칼은 반도체 공정 소재 수요 증가 기대감과 2차전지 부품 이슈로 시장의 관심을 받고 있으나, 최근 주가 상승폭에 따른 고점 인식 확산 및 일부 사업 부문의 시황 회복 지연으로 인해 투자 심리가 위축되는 양상이다.",
       "key_thesis": [
-        "news_count 값은 0count입니다.",
-        "rss_count 값은 10count입니다.",
-        "related_keyword_count 값은 1count입니다."
+        "반도체 공정 소재 수요 증가 기대: HBM 시대 도래 및 첨단 패키징 기술 발전에 따른 반도체 공정 소재 수요 증가 기대감이 주가를 지지하는 요인으로 언급된다. (뉴스)",
+        "2차전지 부품 관련 이슈: 2차전지 부품 이슈와 엮이며 투자자들의 관심을 받고 있다. (뉴스)",
+        "소재·부품 기업 실적 가시성 개선: 빅테크의 투자 확대와 맞물려 소재·부품 기업들의 실적 가시성이 빠르게 개선되고 있다는 분석이 있다. (뉴스)",
+        "AI 반도체 소부장 기업 포함: 국내 AI 반도체 소부장 기업 가운데 핵심 경쟁력을 보유한 기업으로 분류되어 투자 상품에 포함되는 사례가 있다. (뉴스)"
+      ],
+      "key_risks": [
+        "고점 인식 확산 및 조정 국면: 최근 상승폭이 컸던 종목들을 중심으로 고점 인식이 확산되며 조정 국면을 보이고 있다. (뉴스)",
+        "반도체 소재 및 진공 증착 장비 시황 회복 지연: 일부 사업 부문(반도체 소재 및 진공 증착 장비)의 시황 회복 지연이 주가 하락 요인으로 작용하고 있다. (뉴스)",
+        "실적 정체 우려: 업종 전반의 실적 정체 우려가 투자 심리를 위축시키는 요인으로 작용하고 있다. (뉴스)",
+        "주가 하락세: 일부 뉴스에서 6.14% 하락한 26만 원에 거래되며 낙폭을 키우고 있다는 내용이 언급된다. (뉴스)"
       ],
       "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
       "metrics": {
-        "news_count": 0,
+        "news_count": 10,
         "rss_count": 10,
         "related_keyword_count": 1,
         "df_news_rows": 139
       },
       "audit_trace": {
         "original_claim_count": 3,
-        "original_evidence_count": 20,
+        "original_evidence_count": 30,
         "removed_fields_for_chair": [
           "claims",
           "confidence",
@@ -1216,6 +1249,12 @@
         "compact_source": "agent_specific_peer_aware_compact",
         "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
       },
+      "watch_points": [
+        "반도체 공정 소재 부문의 실제 실적 개선 가시성 확인.",
+        "2차전지 부품 사업의 구체적인 성과 및 시장 확대 가능성.",
+        "전반적인 반도체 및 2차전지 시장의 수급 상황 변화.",
+        "주가 하락세가 지속될 경우 추가적인 하방 압력 가능성."
+      ],
       "output_files": {
         "issue_json": "data/반도체/한솔케미칼/issue/hansol_issue.json",
         "issue_agent_packet_json": "data/반도체/한솔케미칼/issue/hansol_issue_agent_packet.json",
@@ -1228,171 +1267,165 @@
         "stage2_framework": 1.0,
         "stage3_decision_readiness": 0.7222
       },
-      "auditor_recommendation": "매수",
-      "auditor_signal": 1.0,
+      "auditor_recommendation": "보유",
+      "auditor_signal": 0.1818,
       "auditor_decision_basis": [
-        "긍정 키워드 8회",
-        "부정/리스크 키워드 0회"
+        "긍정 키워드 26회",
+        "부정/리스크 키워드 18회"
       ],
       "auditor_signal_components": {
-        "positive_terms": 8,
-        "negative_terms": 0
+        "positive_terms": 26,
+        "negative_terms": 18
       }
     },
     {
       "agent": "macro",
       "company_name": "한솔케미칼",
       "industry_type": "deeptech_semiconductor",
-      "summary": "LLM 보조 분석 실패로 rule-based macro score만 사용했습니다.",
+      "summary": "현재 매크로 환경은 중립 비우호적이며, 높은 리스크 레벨을 나타냅니다. 이는 고금리 환경 지속, 원달러 환율 상승 압력, 그리고 글로벌 경기 둔화 가능성 등 복합적인 요인에 기인합니다. 반도체 딥테크 기업들은 이러한 환경에서 투자 심리 위축 및 비용 부담 증가 등의 영향을 받을 수 있습니다.",
       "key_thesis": [
-        "국고채_10년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)",
-        "국고채_3년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)"
+        "전체 시장 20일 수익률 양수 → 시장/섹터 방향성 우호",
+        "한국 시장 20일 수익률 양수 → 시장/섹터 방향성 우호",
+        "미국 시장 20일 수익률 양수 → 시장/섹터 방향성 우호",
+        "반도체 섹터 20일 수익률 양수 → 시장/섹터 방향성 우호"
       ],
       "key_risks": [
-        "국고채_10년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)",
-        "국고채_3년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)",
-        "미국_국채_13주 상승 → 글로벌 금리 부담",
-        "달러인덱스 상승 → 달러 강세/위험자산 부담"
+        "높은 원달러 환율 수준 (과도한 강세 시 수요 둔화 우려)",
+        "경기 선행 지표 둔화에 따른 투자 심리 위축",
+        "고금리 환경 지속으로 인한 성장주 밸류에이션 할인 압력"
       ],
       "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
       "metrics": {
-        "macro_score": -6,
+        "macro_score": -4,
         "macro_signal": "SELL",
-        "risk_level": "HIGH",
+        "risk_level": "MEDIUM_HIGH",
         "ecos_daily": {
-          "국고채_10년_level": 4.21,
-          "국고채_10년_diff": -0.029,
-          "국고채_10년_zone": "high",
+          "국고채_10년_level": 2.786,
+          "국고채_10년_diff": 0.0,
+          "국고채_10년_zone": "neutral",
           "국고채_10년_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.43,
-            "low": 1.792,
+            "lookback_observations": 2708,
+            "high": 3.385,
+            "low": 1.706,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "국고채_3년_level": 3.751,
-          "국고채_3년_diff": -0.006,
-          "국고채_3년_zone": "high",
+          "국고채_3년_level": 2.347,
+          "국고채_3년_diff": 0.0,
+          "국고채_3년_zone": "neutral",
           "국고채_3년_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.306,
-            "low": 1.36,
+            "lookback_observations": 2708,
+            "high": 3.307,
+            "low": 1.281,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "콜금리_level": 2.524,
+          "콜금리_level": 2.582,
           "콜금리_diff": 0.0,
           "콜금리_zone": "neutral",
           "콜금리_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.394,
-            "low": 0.86,
+            "lookback_observations": 2708,
+            "high": 3.4512,
+            "low": 0.75,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "cd금리_91일_level": 2.81,
+          "cd금리_91일_level": 2.59,
           "cd금리_91일_diff": 0.0,
           "cd금리_91일_zone": "neutral",
           "cd금리_91일_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.53,
-            "low": 1.17,
+            "lookback_observations": 2708,
+            "high": 3.58,
+            "low": 1.09,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "국고채_10년_3년_스프레드": 0.459,
+          "국고채_10년_3년_스프레드": 0.439,
           "국고채_10년_3년_스프레드_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 0.4889999999999999,
-            "low": 0.0979999999999998,
+            "lookback_observations": 2708,
+            "high": 0.5059999999999999,
+            "low": 0.0889999999999999,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "원달러_level": 1503.4,
-          "원달러_diff": 3.6,
+          "원달러_level": 1381.4,
+          "원달러_diff": 0.0,
           "원달러_zone": "high",
           "원달러_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 1380.4,
-            "low": 1130.9,
+            "lookback_observations": 2708,
+            "high": 1338.7,
+            "low": 1127.6399999999999,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "신용스프레드_bbb-_level": 6.427,
-          "신용스프레드_bbb-_diff": 0.002,
+          "신용스프레드_bbb-_level": 6.322,
+          "신용스프레드_bbb-_diff": 0.0,
           "신용스프레드_bbb-_zone": "low",
-          "신용스프레드_aa-_level": 0.626,
-          "신용스프레드_aa-_diff": 0.002,
+          "신용스프레드_aa-_level": 0.57,
+          "신용스프레드_aa-_diff": 0.0,
           "신용스프레드_aa-_zone": "neutral"
         },
         "external_daily": {
-          "미국_국채_10년_2년_스프레드": 0.505,
+          "미국_국채_10년_2년_스프레드": 0.526,
           "미국_국채_10년_2년_스프레드_diff": 0.0,
           "미국_국채_10년_2년_스프레드_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 0.6040000176429748,
-            "low": -0.3149999046325682,
+            "lookback_observations": 2708,
+            "high": 0.5901999926567075,
+            "low": -0.3580001831054691,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "미국_국채_10년_level": 4.651,
-          "미국_국채_10년_diff": 0.028,
+          "미국_국채_10년_level": 4.416,
+          "미국_국채_10년_diff": 0.0,
           "미국_국채_10년_zone": "high",
           "미국_국채_10년_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 4.21999979019165,
-            "low": 1.5700000524520874,
+            "lookback_observations": 2708,
+            "high": 4.097200107574463,
+            "low": 1.5194000244140624,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "미국_국채_13주_level": 3.575,
-          "미국_국채_13주_diff": 0.007,
+          "미국_국채_13주_level": 4.232,
+          "미국_국채_13주_diff": 0.0,
           "미국_국채_13주_zone": "neutral",
           "미국_국채_13주_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 4.51800012588501,
-            "low": 0.1199999973177909,
+            "lookback_observations": 2708,
+            "high": 4.710000038146973,
+            "low": 0.0949999988079071,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "달러인덱스_dxy_level": 99.271,
-          "달러인덱스_dxy_diff": 0.301,
+          "달러인덱스_dxy_level": 99.33,
+          "달러인덱스_dxy_diff": 0.0,
           "달러인덱스_dxy_zone": "neutral",
           "달러인덱스_dxy_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 104.04000091552734,
-            "low": 94.11000061035156,
+            "lookback_observations": 2708,
+            "high": 104.26000213623048,
+            "low": 93.5740005493164,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "유가_평균_diff": -3.18,
-          "유가_wti_diff": -5.06,
-          "유가_brent_diff": -1.3,
-          "구리_diff": -0.075,
-          "미국_하이일드_스프레드_level": 2.83,
-          "미국_하이일드_스프레드_diff": 0.0
-        },
-        "news_signal": {
-          "positive_keyword_count": 3,
-          "negative_keyword_count": 3
-        },
-        "regulation_signal": {
-          "regulation_risk_keyword_count": 3
+          "유가_평균_diff": 0.0,
+          "유가_wti_diff": 0.0,
+          "유가_brent_diff": 0.0,
+          "구리_diff": 0.0,
+          "미국_하이일드_스프레드_level": 3.32,
+          "미국_하이일드_스프레드_diff": 0.01
         }
       },
       "audit_trace": {
         "original_claim_count": 1,
-        "original_evidence_count": 22,
+        "original_evidence_count": 18,
         "removed_fields_for_chair": [
           "claims",
           "confidence",
@@ -1407,6 +1440,11 @@
         "compact_source": "agent_specific_peer_aware_compact",
         "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
       },
+      "watch_points": [
+        "{\"indicator\": \"원달러 환율\", \"current\": \"1381.4 수준으로 과거 20% 분위수 상단에 근접\", \"threshold\": \"지속적인 상승 또는 1338.7 상회 시 수요 둔화 우려 증폭\", \"semiconductor_relevance\": \"수출 기업의 실적 및 경쟁력에 직접적인 영향\"}",
+        "{\"indicator\": \"OECD CLI (한국)\", \"current\": \"99.8951로 둔화 시그널\", \"threshold\": \"100 하회 지속 및 추가 하락 시 반도체 수요 둔화 가능성 확대\", \"semiconductor_relevance\": \"글로벌 경기 및 반도체 수요 예측의 중요한 지표\"}",
+        "{\"indicator\": \"국고채 10년 금리\", \"current\": \"2.786 수준으로 과거 20% 분위수 상단에 위치\", \"threshold\": \"추가 상승 시 고금리 장기화 우려 증폭 및 투자 심리 위축\", \"semiconductor_relevance\": \"자금 조달 비용 및 투자 매력도에 영향\"}"
+      ],
       "output_files": {
         "macro_signal_json": "data/반도체/한솔케미칼/macro/macro_signal_20260524.json",
         "macro_signal_csv": "data/반도체/한솔케미칼/macro/macro_signal_20260524.csv",
@@ -1422,13 +1460,13 @@
         "stage3_decision_readiness": 0.875
       },
       "auditor_recommendation": "매도",
-      "auditor_signal": 0.4483,
+      "auditor_signal": -0.1333,
       "auditor_decision_basis": [
         "raw_macro_label_seen_but_not_primary=SELL"
       ],
       "auditor_signal_components": {
-        "positive_terms": 21,
-        "negative_terms": 8
+        "positive_terms": 13,
+        "negative_terms": 17
       }
     }
   ]

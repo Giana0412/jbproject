@@ -552,7 +552,7 @@ def run_finance_agent(company_name: str, display_name: str | None = None) -> dic
     except Exception as exc:
         # API 장애나 네트워크 실패 시에도 파이프라인은 유지한다.
         # 단, 사용자-facing summary에는 긴 validation/traceback 문구를 넣지 않는다.
-        print(f"[finance] LLM 분석 실패 → 로컬 CSV 기반 검증 패킷으로 대체합니다: {exc}")
+        print(f"[finance] Gemini LLM 분석 실패 → NVIDIA 자동 fallback 없이 로컬 CSV 기반 검증 패킷으로 대체합니다: {exc}")
         llm_data = {
             "agent": "finance",
             "company_name": display_name,

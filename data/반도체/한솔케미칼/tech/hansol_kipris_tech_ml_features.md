@@ -3,34 +3,34 @@
 ## 1. Source
 - source_csv: `data\반도체\한솔케미칼\tech\hansol_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\한솔케미칼\tech\hansol_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-24T12:46:09
+- generated_at: 2026-05-24T20:38:23
 
 ## 2. Core Counts
-- total_patents: 651
-- registered_patents_estimated: 409
-- alive_patents_estimated: 347
-- recent_5y_application_patents: 353
+- total_patents: 657
+- registered_patents_estimated: 413
+- alive_patents_estimated: 351
+- recent_5y_application_patents: 359
 - h01l_core_patents: 0
 - semiconductor_related_ipc_patents: 40
 - ipc_subclass_count: 138
 - tech_keyword_match_total: 135
 
 ## 3. Core Rates
-- registration_rate_estimated: 0.6283
-- alive_rate_among_registered_estimated: 0.8484
-- recent_5y_application_rate: 0.5422
+- registration_rate_estimated: 0.6286
+- alive_rate_among_registered_estimated: 0.8499
+- recent_5y_application_rate: 0.5464
 - h01l_core_rate: 0.0
-- semiconductor_related_ipc_rate: 0.0614
+- semiconductor_related_ipc_rate: 0.0609
 
 ## 4. Year Features
 - application_year_range: 1987 ~ 2025
 - application_year_span: 39
 
 ## 5. Scores
-- legal_stability_score_estimated: 73.9
-- portfolio_momentum_score: 83.98
-- ip_technology_fit_score: 29.22
-- kipris_tech_ml_score: 63.52
+- legal_stability_score_estimated: 74.02
+- portfolio_momentum_score: 84.12
+- ip_technology_fit_score: 29.19
+- kipris_tech_ml_score: 63.6
 
 ## 6. Tech-to-Value Bridge Adjustment
 - bridge_signal: IP_QUALITY_MODERATE
@@ -38,19 +38,19 @@
 - usage_rule: Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence.
 
 ## 7. Top IPC Subclass
-- H01M: 55
-- C08F: 46
+- H01M: 56
+- C08F: 47
 - B60R: 41
 - B60N: 26
 - B32B: 24
-- C07F: 22
+- C07F: 23
 - C09K: 20
 - C23C: 18
-- B41M: 17
 - H10P: 17
+- B41M: 17
+- C08L: 14
 - C09D: 14
 - C08G: 13
-- C08L: 13
 - C03C: 11
 - B29C: 9
 

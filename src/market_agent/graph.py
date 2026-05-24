@@ -4,6 +4,7 @@ from .analyzer import analyze_node
 from .data_loader import WorkbookData, get_static_data
 from .schemas import MarketState
 from .sources import fetch_dart_subsidy, fetch_market_news, fetch_oecd, fetch_stock
+from .sector_semiconductor import load_market_semiconductor_snapshot
 
 
 def build_market_graph(llm, workbook: WorkbookData):
@@ -18,6 +19,12 @@ def build_market_graph(llm, workbook: WorkbookData):
         dart   = fetch_dart_subsidy(company)
         news   = fetch_market_news("반도체 업황")
         static = get_static_data(company, workbook)
+        try:
+            sector_snapshot = load_market_semiconductor_snapshot(company=company)
+            if sector_snapshot:
+                static["market_semiconductor_daily"] = sector_snapshot
+        except Exception as exc:
+            static.setdefault("market_semiconductor_daily", {"load_error": str(exc)})
 
         # DB에서 DART 파싱 결과 읽기
         try:

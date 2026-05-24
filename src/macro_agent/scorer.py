@@ -164,6 +164,53 @@ def _macro_criteria_snapshot(df: pd.DataFrame | None, columns: list[str]) -> dic
     return out
 
 
+
+
+def _join_recent_text(df: pd.DataFrame, text_cols: list[str], *, tail_rows: int = 30) -> str:
+    """Return robust recent text from news/regulation frames.
+
+    Some pandas versions return a DataFrame rather than a Series from
+    DataFrame.agg(..., axis=1) when the input has duplicate text columns or an
+    empty/irregular shape.  Calling .tolist() on that DataFrame raised
+    'DataFrame' object has no attribute 'tolist' and caused the macro news and
+    regulation sub-scores to be skipped.
+    """
+    if df is None or df.empty or not text_cols:
+        return ""
+
+    existing_cols: list[str] = []
+    seen: set[str] = set()
+    for col in text_cols:
+        if col in df.columns and col not in seen:
+            existing_cols.append(col)
+            seen.add(col)
+
+    if not existing_cols:
+        return ""
+
+    try:
+        frame = df.tail(tail_rows).loc[:, existing_cols].copy()
+        # Duplicate column names can still appear in externally prepared CSVs.
+        # Keep the first physical occurrence so row-wise joining stays stable.
+        if getattr(frame.columns, "duplicated", None) is not None:
+            frame = frame.loc[:, ~frame.columns.duplicated()]
+        frame = frame.fillna("").astype(str)
+        row_text = frame.apply(lambda row: " ".join(x for x in row.tolist() if x), axis=1)
+        return " ".join(row_text.tolist()).lower()
+    except Exception:
+        # Last-resort fallback: iterate row dictionaries without assuming pandas
+        # return types from agg/apply.  This keeps macro scoring fail-open.
+        pieces: list[str] = []
+        try:
+            for _, row in df.tail(tail_rows).iterrows():
+                for col in existing_cols:
+                    value = row.get(col, "")
+                    if pd.notna(value):
+                        pieces.append(str(value))
+        except Exception:
+            return ""
+        return " ".join(pieces).lower()
+
 def _finite_float(value: Any) -> float | None:
     """NaN/inf를 제외한 실수만 반환한다."""
     try:
@@ -1045,13 +1092,9 @@ def score_news(df: pd.DataFrame) -> Tuple[int, List[str], Dict]:
     if not text_cols:
         return 0, ["뉴스 텍스트 컬럼이 없어 뉴스 점수 계산 생략"], detail
 
-    recent_text = " ".join(
-        df.tail(30)[text_cols]
-        .fillna("")
-        .astype(str)
-        .agg(" ".join, axis=1)
-        .tolist()
-    ).lower()
+    recent_text = _join_recent_text(df, text_cols, tail_rows=30)
+    if not recent_text:
+        return 0, ["뉴스 텍스트가 비어 있어 뉴스 점수 계산 생략"], detail
 
     negative_keywords = [
         "tariff", "ban", "sanction", "export control",
@@ -1092,13 +1135,9 @@ def score_regulation(df: pd.DataFrame) -> Tuple[int, List[str], Dict]:
     if not text_cols:
         return 0, ["규제 텍스트 컬럼이 없어 규제 점수 계산 생략"], detail
 
-    recent_text = " ".join(
-        df.tail(30)[text_cols]
-        .fillna("")
-        .astype(str)
-        .agg(" ".join, axis=1)
-        .tolist()
-    ).lower()
+    recent_text = _join_recent_text(df, text_cols, tail_rows=30)
+    if not recent_text:
+        return 0, ["규제 텍스트가 비어 있어 규제 점수 계산 생략"], detail
 
     risk_keywords = [
         "export control", "restriction", "sanction",

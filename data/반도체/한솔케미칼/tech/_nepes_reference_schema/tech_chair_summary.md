@@ -114,7 +114,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - IP Evidence Adjustment Points: 0.0
 - Peer-adjusted Score Before IP Evidence: 80.53
 - Final Bridge Score After IP Evidence: 80.53
-- Source: `C:/Agent_6.8/data/반도체/네패스/tech/tech_ip_evidence_composite.json`
+- Source: `C:/Agent_6.9/data/반도체/네패스/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -166,10 +166,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 네패스 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T10:24:50
+- 생성 시각: 2026-05-24T16:08:46
 - 종합 점수: 80.28/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 151개
+- 원천 문서 수: 149개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |

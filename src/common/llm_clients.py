@@ -1,10 +1,50 @@
 from __future__ import annotations
 
 import os
+import time
 from dataclasses import dataclass
 from typing import Any
 
 import requests
+
+try:
+    from dotenv import find_dotenv, load_dotenv
+
+    _DOTENV_PATH = find_dotenv(usecwd=True)
+    if _DOTENV_PATH:
+        load_dotenv(_DOTENV_PATH, override=False)
+except Exception:
+    # dotenv is optional at runtime; agents can still receive env vars directly.
+    pass
+
+
+DEFAULT_GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def normalize_gemini_base_url(base_url: str | None) -> str:
+    """Return a safe Gemini REST base URL.
+
+    Some local .env files keep GEMINI_BASE_URL for OpenAI-compatible routes.
+    The Gemini generateContent API must use the Google Generative Language
+    endpoint, so non-Google URLs are ignored instead of causing 404 errors.
+    """
+
+    raw = (base_url or DEFAULT_GEMINI_BASE_URL).strip().rstrip("/")
+    if not raw:
+        return DEFAULT_GEMINI_BASE_URL
+    if "generativelanguage.googleapis.com" not in raw:
+        return DEFAULT_GEMINI_BASE_URL
+    raw = raw.split("/models", 1)[0].rstrip("/")
+    host_prefix, path_suffix = raw.split("generativelanguage.googleapis.com", 1)
+    host = host_prefix + "generativelanguage.googleapis.com"
+    path = path_suffix.rstrip("/")
+    if path in {"", "/"}:
+        return host + "/v1beta"
+    if path == "/v1beta" or path.startswith("/v1beta/"):
+        return host + "/v1beta"
+    if path == "/v1" or path.startswith("/v1/"):
+        return host + "/v1"
+    return DEFAULT_GEMINI_BASE_URL
 
 
 @dataclass
@@ -35,13 +75,17 @@ class GeminiChatClient:
     ) -> None:
         self.api_key = (api_key or "").strip()
         self.model = (model or "gemini-2.5-flash-lite").strip()
-        self.base_url = (base_url or "https://generativelanguage.googleapis.com/v1beta").strip().rstrip("/")
+        self.base_url = normalize_gemini_base_url(base_url)
         self.temperature = float(temperature)
         self.max_tokens = int(max_tokens)
         self.timeout = int(timeout)
+        try:
+            self.max_retries = max(0, int(os.getenv("GEMINI_MAX_RETRIES", "2")))
+        except Exception:
+            self.max_retries = 2
 
         if not self.api_key:
-            raise ValueError("GEMINI_API_KEY가 없습니다.")
+            raise ValueError("GEMINI_PARALLEL_API_KEY/GEMINI_API_KEY가 없습니다.")
 
     def invoke(self, prompt: Any) -> SimpleLLMResult:
         text = self._prompt_to_text(prompt)
@@ -49,6 +93,15 @@ class GeminiChatClient:
         return SimpleLLMResult(content=response_text)
 
     def generate(self, prompt: str) -> str:
+        """Call Gemini REST API with small retry for temporary capacity errors.
+
+        A 503 from Gemini means the model endpoint is reachable but currently
+        overloaded.  It is not an env/key routing error.  We retry briefly and
+        then raise a sanitized error so the caller can decide whether to use
+        local deterministic output.  This client never switches providers by
+        itself.
+        """
+
         url = f"{self.base_url}/models/{self.model}:generateContent"
         params = {"key": self.api_key}
         payload: dict[str, Any] = {
@@ -64,26 +117,51 @@ class GeminiChatClient:
             },
         }
 
-        resp = requests.post(url, params=params, json=payload, timeout=self.timeout)
-        if resp.status_code >= 400:
-            preview = (resp.text or "")[:700].replace(self.api_key, "***KEY***")
-            raise RuntimeError(f"Gemini API error status={resp.status_code}: {preview}")
+        retry_statuses = {429, 500, 502, 503, 504}
+        last_status: int | None = None
+        last_preview = ""
 
-        data = resp.json()
-        try:
-            candidates = data.get("candidates") or []
-            if not candidates:
-                raise ValueError("empty candidates")
-            parts = candidates[0].get("content", {}).get("parts") or []
-            texts = [str(part.get("text", "")) for part in parts if isinstance(part, dict) and part.get("text")]
-            content = "".join(texts).strip()
-            if not content:
-                finish_reason = candidates[0].get("finishReason")
-                raise ValueError(f"empty text; finishReason={finish_reason}")
-            return content
-        except Exception as exc:
-            preview = str(data)[:700]
-            raise RuntimeError(f"Gemini 응답 파싱 실패: {exc}; preview={preview}") from exc
+        for attempt in range(self.max_retries + 1):
+            try:
+                resp = requests.post(url, params=params, json=payload, timeout=self.timeout)
+            except requests.RequestException as exc:
+                if attempt < self.max_retries:
+                    time.sleep(min(1.5 * (attempt + 1), 5.0))
+                    continue
+                raise RuntimeError(f"Gemini API request failed: {exc.__class__.__name__}") from exc
+
+            last_status = resp.status_code
+            last_preview = (resp.text or "")[:300].replace(self.api_key, "***KEY***").replace("\n", " ")
+
+            if resp.status_code in retry_statuses and attempt < self.max_retries:
+                wait_sec = min(1.5 * (attempt + 1), 5.0)
+                print(
+                    f"[Gemini] temporary status={resp.status_code}; "
+                    f"retry {attempt + 1}/{self.max_retries} after {wait_sec:.1f}s"
+                )
+                time.sleep(wait_sec)
+                continue
+
+            if resp.status_code >= 400:
+                raise RuntimeError(f"Gemini API error status={resp.status_code}: {last_preview}")
+
+            data = resp.json()
+            try:
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    raise ValueError("empty candidates")
+                parts = candidates[0].get("content", {}).get("parts") or []
+                texts = [str(part.get("text", "")) for part in parts if isinstance(part, dict) and part.get("text")]
+                content = "".join(texts).strip()
+                if not content:
+                    finish_reason = candidates[0].get("finishReason")
+                    raise ValueError(f"empty text; finishReason={finish_reason}")
+                return content
+            except Exception as exc:
+                preview = str(data)[:500]
+                raise RuntimeError(f"Gemini 응답 파싱 실패: {exc}; preview={preview}") from exc
+
+        raise RuntimeError(f"Gemini API error status={last_status}: {last_preview}")
 
     @staticmethod
     def _prompt_to_text(prompt: Any) -> str:
@@ -127,6 +205,7 @@ def is_gemini_provider(provider: str | None) -> bool:
 def build_gemini_chat_client(
     *,
     agent_name: str,
+    api_key_env_names: tuple[str, ...] = (),
     model_env_names: tuple[str, ...] = (),
     max_tokens_env_names: tuple[str, ...] = (),
     temperature: float | None = None,
@@ -135,9 +214,11 @@ def build_gemini_chat_client(
 
     upper = agent_name.upper().replace("-", "_")
     api_key = env_first(
-        f"{upper}_GEMINI_API_KEY",
-        "GEMINI_PARALLEL_API_KEY",
-        "GEMINI_API_KEY",
+        *(api_key_env_names or (
+            f"{upper}_GEMINI_API_KEY",
+            "GEMINI_PARALLEL_API_KEY",
+            "GEMINI_API_KEY",
+        )),
     )
     model = env_first(
         *model_env_names,
@@ -146,10 +227,13 @@ def build_gemini_chat_client(
         "GEMINI_MODEL",
         default="gemini-2.5-flash-lite",
     )
-    base_url = env_first(
-        f"{upper}_GEMINI_BASE_URL",
-        "GEMINI_BASE_URL",
-        default="https://generativelanguage.googleapis.com/v1beta",
+    base_url = normalize_gemini_base_url(
+        env_first(
+            f"{upper}_GEMINI_BASE_URL",
+            "GEMINI_PARALLEL_BASE_URL",
+            "GEMINI_BASE_URL",
+            default=DEFAULT_GEMINI_BASE_URL,
+        )
     )
     max_tokens = env_int(
         *max_tokens_env_names,

@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 import os
-from src.common.data_paths import field_data_file
 from dataclasses import dataclass
+
+# Support both PYTHONPATH=<project_root> and PYTHONPATH=<project_root>/src.
+try:
+    from src.common.data_paths import field_data_file
+except ModuleNotFoundError:
+    from common.data_paths import field_data_file
 
 from dotenv import load_dotenv
 

@@ -1,4 +1,3 @@
-@'
 from __future__ import annotations
 
 import argparse
@@ -64,7 +63,7 @@ def safe_move(src: Path, dst: Path, *, move: bool, overwrite: bool) -> str:
 
 
 def migrate_macro_files(*, move: bool, overwrite: bool) -> list[dict[str, str]]:
-    target = DATA_DIR / "common" / "macro"
+    target = DATA_DIR / "_global_common" / "macro"
     target.mkdir(parents=True, exist_ok=True)
 
     changes: list[dict[str, str]] = []
@@ -89,7 +88,7 @@ def migrate_field_common(*, field: str, move: bool, overwrite: bool) -> list[dic
 
     field_root = DATA_DIR / field
     old_common = field_root / "common"
-    new_field_common = field_root / "field_common"
+    new_field_common = field_root / "_sector_common"
     source_data = new_field_common / "source_data"
 
     mapping = {
@@ -124,7 +123,7 @@ def migrate_company_common(*, field: str, move: bool, overwrite: bool) -> list[d
     for _slug, company_name in COMPANIES.items():
         company_root = field_root / company_name
         old_common = company_root / "common"
-        new_common = company_root / "company_common"
+        new_common = company_root / "_company_common"
 
         if old_common.exists():
             for src in old_common.iterdir():
@@ -172,4 +171,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-'@ | Set-Content -Path ".\scripts\migrate_common_layout.py" -Encoding UTF8

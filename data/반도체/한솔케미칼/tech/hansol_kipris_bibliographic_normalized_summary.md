@@ -1,14 +1,15 @@
 # KIPRIS Bibliographic Normalize Summary - 한솔케미칼 (hansol)
 
 - status: OK
-- source_file_count: 1
-- rows_before_dedupe: 651
-- rows_after_dedupe: 651
-- registered_patents_estimated: 409
-- alive_patents_estimated: 347
-- recent_5y_patents: 353
+- source_file_count: 2
+- rows_before_dedupe: 681
+- rows_after_dedupe: 657
+- registered_patents_estimated: 413
+- alive_patents_estimated: 351
+- recent_5y_patents: 359
 
 ## Source Files
+- C:\Agent_6.9\data\반도체\한솔케미칼\tech\source\hansol_kipris_plus_bibliographic_raw.csv
 - C:\Agent_6.9\data\반도체\한솔케미칼\tech\source\kipris_hansol_patents.csv
 
 ## Output Files
