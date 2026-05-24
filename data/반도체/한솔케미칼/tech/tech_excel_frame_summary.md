@@ -2,7 +2,7 @@
 
 - company_slug: hansol
 - generated_at: 2026-05-11T21:21:03
-- template_path: C:\Agent_6.8\data\반도체\_sector_common\templates\tech_template.xlsx
+- template_path: data\반도체\_sector_common\templates\tech_template.xlsx
 - company_sheet: 한솔
 - base_item_count: 23
 - company_item_count: 22

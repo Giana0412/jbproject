@@ -1,27 +1,28 @@
 {
   "pipeline": "tech_intake",
-  "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-  "created_at": "2026-05-20T13:00:34",
+  "status": "OK",
+  "created_at": "2026-05-20T22:15:46",
   "field": "반도체",
   "company_dir": "soulbrain",
   "company": "솔브레인",
-  "tech_dir": "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech",
-  "source_csv": "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\soulbrain_kipris_bibliographic_normalized.csv",
+  "tech_dir": "data\\반도체\\솔브레인\\tech",
+  "source_csv": "data\\반도체\\솔브레인\\tech\\soulbrain_kipris_bibliographic_normalized.csv",
   "template_inventory_status": "OK",
   "nepes_reference_files": [
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_chair_summary.md",
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\nepes_tech_chair_summary.md",
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_full_appendix.json",
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\nepes_tech_full_appendix.md",
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_ip_evidence_composite.json",
-    "C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_to_value_bridge_ip_evidence_adjusted.json"
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_chair_summary.md",
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\nepes_tech_chair_summary.md",
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_full_appendix.json",
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\nepes_tech_full_appendix.md",
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_ip_evidence_composite.json",
+    "data\\반도체\\솔브레인\\tech\\_nepes_reference_schema\\tech_to_value_bridge_ip_evidence_adjusted.json"
   ],
   "alias_files_created": [],
   "kipris_plus_network_enabled": true,
   "kipris_plus_network_config": {
     "has_key": true,
+    "has_biblio_endpoint": true,
     "has_claims_endpoint": true,
     "has_citation_endpoint": true,
     "has_family_endpoint": true,
@@ -38,117 +39,117 @@
       "step": "build_tech_excel_quantified_metrics",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T12:59:54",
-      "ended_at": "2026-05-20T12:59:56",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir soulbrain"
+      "started_at": "2026-05-20T22:10:58",
+      "ended_at": "2026-05-20T22:11:01",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir soulbrain"
     },
     {
       "step": "prepare_kipris_bibliographic_normalized",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-20T12:59:56",
-      "ended_at": "2026-05-20T12:59:58",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T22:11:01",
+      "ended_at": "2026-05-20T22:11:02",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain --force"
     },
     {
       "step": "build_kipris_tech_ml_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T12:59:58",
-      "ended_at": "2026-05-20T12:59:59",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
+      "started_at": "2026-05-20T22:11:02",
+      "ended_at": "2026-05-20T22:11:03",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
     },
     {
       "step": "build_tech_ip_legal_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T12:59:59",
-      "ended_at": "2026-05-20T13:00:00",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
+      "started_at": "2026-05-20T22:11:03",
+      "ended_at": "2026-05-20T22:11:04",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
     },
     {
       "step": "fetch_kipris_plus_claims",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:00",
-      "ended_at": "2026-05-20T13:00:01",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
+      "started_at": "2026-05-20T22:11:04",
+      "ended_at": "2026-05-20T22:12:22",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain --max-patents 0 --sleep-sec 0.8 --timeout 90 --force --key-param accessKey --app-param applicationNumber"
     },
     {
       "step": "fetch_kipris_plus_citations",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:01",
-      "ended_at": "2026-05-20T13:00:03",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain --max-patents 0 --sleep-sec 0.6 --timeout 60"
+      "started_at": "2026-05-20T22:12:22",
+      "ended_at": "2026-05-20T22:13:42",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain --max-patents 0 --sleep-sec 0.8 --timeout 90 --force"
     },
     {
       "step": "fetch_kipris_plus_family",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:03",
-      "ended_at": "2026-05-20T13:00:04",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
+      "started_at": "2026-05-20T22:13:42",
+      "ended_at": "2026-05-20T22:15:00",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain --max-patents 0 --sleep-sec 0.8 --timeout 90 --key-param ServiceKey --app-param applicationNumber --force"
     },
     {
       "step": "build_tech_ip_fallback_features",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-20T13:00:04",
-      "ended_at": "2026-05-20T13:00:04",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T22:15:00",
+      "ended_at": "2026-05-20T22:15:01",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
     },
     {
       "step": "build_tech_ip_evidence_composite",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:04",
-      "ended_at": "2026-05-20T13:00:05",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
+      "started_at": "2026-05-20T22:15:01",
+      "ended_at": "2026-05-20T22:15:01",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
     },
     {
       "step": "build_patent_semantic_fallback",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-20T13:00:05",
-      "ended_at": "2026-05-20T13:00:10",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir soulbrain --company 솔브레인"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-20T22:15:01",
+      "ended_at": "2026-05-20T22:15:05",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\build_patent_semantic_fallback.py --company-dir soulbrain --company 솔브레인"
     },
     {
       "step": "run_tech_ip_ml",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:10",
-      "ended_at": "2026-05-20T13:00:13",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir soulbrain"
+      "started_at": "2026-05-20T22:15:05",
+      "ended_at": "2026-05-20T22:15:09",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\run_tech_ip_ml.py --company-dir soulbrain"
     },
     {
       "step": "run_tech_ml_signal",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:13",
-      "ended_at": "2026-05-20T13:00:17",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir soulbrain --company 솔브레인"
+      "started_at": "2026-05-20T22:15:09",
+      "ended_at": "2026-05-20T22:15:24",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\run_tech_ml_signal.py --company-dir soulbrain --company 솔브레인"
     },
     {
       "step": "check_ip_evidence_bridge_one",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:17",
-      "ended_at": "2026-05-20T13:00:17",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\솔브레인\\tech --slug soulbrain --company-name 솔브레인"
+      "started_at": "2026-05-20T22:15:24",
+      "ended_at": "2026-05-20T22:15:24",
+      "cmd": ".venv\\Scripts\\python.exe scripts\\check_ip_evidence_bridge_one.py --tech data\\반도체\\솔브레인\\tech --slug soulbrain --company-name 솔브레인"
     },
     {
       "step": "main_py_tech_agent",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T13:00:17",
-      "ended_at": "2026-05-20T13:00:34",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir soulbrain --company 솔브레인"
+      "started_at": "2026-05-20T22:15:24",
+      "ended_at": "2026-05-20T22:15:46",
+      "cmd": ".venv\\Scripts\\python.exe main.py tech --company-dir soulbrain --company 솔브레인"
     }
   ],
   "artifacts": {
-    "file_count": 84,
+    "file_count": 87,
     "required_missing": [],
     "optional_exists": {
       "source_csv": true,
@@ -173,6 +174,9 @@
       "soulbrain_kipris_claims_normalized.csv",
       "soulbrain_kipris_family_normalized.csv",
       "soulbrain_kipris_patents_normalized.csv",
+      "soulbrain_kipris_plus_bibliographic_request_log.json",
+      "soulbrain_kipris_plus_bibliographic_summary.json",
+      "soulbrain_kipris_plus_bibliographic_summary.md",
       "soulbrain_kipris_plus_claim_request_targets.csv",
       "soulbrain_kipris_plus_family_request_targets.csv",
       "soulbrain_kipris_plus_request_targets.csv",

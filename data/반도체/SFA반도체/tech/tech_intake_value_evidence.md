@@ -1,10 +1,10 @@
 # SFA반도체 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T14:07:43
-- 종합 점수: 73.0/100
-- 종합 라벨: VALUE_EVIDENCE_PARTIAL_POSITIVE
-- 원천 문서 수: 113개
+- 생성 시각: 2026-05-25T04:08:37
+- 종합 점수: 78.32/100
+- 종합 라벨: VALUE_EVIDENCE_STRONG
+- 원천 문서 수: 136개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -12,7 +12,7 @@
 | 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
-| IP 품질 | 부분 근거 확인 | 5.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| IP 품질 | 직접 근거 확인 | 40.44 | 4 | 0 | 0 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
 | 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 
 ## 3. 대표 근거
@@ -32,31 +32,31 @@
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/SFA반도체/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
+- [DIRECT_EVIDENCE] 다만, 2024년 매출은 감소세를 기록했으며, 최근 1개월 주가 데이터에서는 변동성이 높은 흐름이 관찰됩니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2024년 매출성장률이 -8.48%로 감소세를 보였으며, 향후 매출 회복 여부가 중요합니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/SFA반도체/finance/SFA반도체_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/SFA반도체/finance/SFA반도체_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] sales: 367389147993.0 (source=data/반도체/SFA반도체/finance/SFA반도체_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] year: 2023 | sales: 437586077155.0 | operating_income: -16710120338.0 | net_income: -14043612067.0 | total_assets: 609910066598.0 | total_liabilities: 139749351905.0 | total_equity: 470160714693.0 | capex: 27199934255 | ocf: 36015764547 | fcf: 8815830292 | interest: 4233014760.0 | ROE: -2.986981180716052 | 영업이익률: -3.8187047555631 | 부채비율: 29.723740741769944 | 이자보상배율: -3.9475695893864544 (source=data/반도체/SFA반도체/finance/SFA반도체_재무.csv, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] year: 2024 | sales: 400482861805.0 | operating_income: -31004226.0 | net_income: 20458863208.0 | total_assets: 623485659906.0 | total_liabilities: 125578068973.0 | total_equity: 497907590933.0 | capex: 36625507913 | ocf: 53080396079 | fcf: 16454888166 | interest: 3969104809.0 | ROE: 4.10896792508492 | 영업이익률: -0.007741711058561187 | 부채비율: 25.221159761329726 | 이자보상배율: -0.007811390097257571 (source=data/반도체/SFA반도체/finance/SFA반도체_재무.csv, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률 (source=data/반도체/SFA반도체/finance/SFA반도체_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] sales: 400482861805.0 (source=data/반도체/SFA반도체/finance/SFA반도체_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] summary: SFA반도체는 2023년 큰 폭의 영업손실 이후 2024년 흑자전환에 성공했으나, 2025년 다시 영업손실을 기록하며 수익성 변동성이 큰 모습을 보이고 있습니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] 2023년 이후 자유현금흐름은 양수 값을 유지하고 있으나, 2025년에는 큰 폭의 마이너스를 기록하며 재무 상태에 대한 점검이 필요합니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률이 -0.0077%로 개선되며 2023년의 -3.81% 대비 수익성 회복 가능성을 시사했습니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년(88억 1583만) 및 2024년(164억 5488만)에 이어 2025년에도 긍정적인 영업활동현금흐름(54억 5632만)을 기록했습니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=현금흐름, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2025년 영업이익률이 -5.34%로 다시 악화되었으며, 이는 본업의 수익성 확보에 대한 불확실성을 높입니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: SFA반도체는 2023년 큰 폭의 영업손실 이후 2024년 영업이익이 흑자전환하며 수익성 개선 가능성을 보였습니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 ROE가 4.11%로 양수로 전환되며 자본 대비 수익성이 개선될 가능성을 시사합니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2023년과 2024년 모두 긍정적인 잉여현금흐름(FCF)을 기록하며 현금 창출 능력을 유지하고 있습니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2024년 영업이익률이 -0.01%로 여전히 마이너스에 가까워 수익성 개선 추세 확인이 필요합니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 영업이익률 -0.01%로 수익성 부담을 확인해야 합니다. (source=data/반도체/SFA반도체/finance/SFA반도체_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
-- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] family: status=NO_FAMILY_COLLECTED, count=0, score=None, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_family_features.json, keywords=family, NO_FAMILY_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=5.0, signal=IP_EVIDENCE_WEAK (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.6667, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] claims: status=COLLECTED, count=169.0, score=None, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_claim_features.json, keywords=claims, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] citations: status=COLLECTED, count=30, score=None, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_citation_features.json, keywords=citations, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] family: status=COLLECTED, count=33, score=None, signal=None (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=40.44, signal=IP_EVIDENCE_WEAK (source=data/반도체/SFA반도체/tech/sfa_semicon_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 
 ## 4. 다음 확인 포인트
 - 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
 - 양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인
 - 매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인
-- IP 품질: claims, citations, family 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화
+- IP 품질: 청구항·인용·패밀리·존속 상태가 수집된 상태이므로 IP Evidence Composite와 Bridge 조정값의 방향성을 점검
 - 마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인
 
 ## 5. URL 인식 결과 및 대체 조회 URL
@@ -70,7 +70,12 @@
   - fallback: https://www.google.com/search?q=SFA%EB%B0%98%EB%8F%84%EC%B2%B4+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95
   - fallback: https://www.google.com/search?q=SFA%EB%B0%98%EB%8F%84%EC%B2%B4+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98
 - **KIPRIS**
-  - detected: http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e002f08143e8edcc73d0bc366ffc4e917df890f8d28e71cd1f31c3a310019ffa28a533bab1ed7c0fdbff567cca3fcfd1b7fc3ca5cf360e1e796
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e0052397f0f904a674f0c7e8780fe701e73414e7143fc6a4a6719be5f41ef7558f7ad2cebc258cabb53ac7a7f90ebf7e0dbe4a2b3a7a31fdda7
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e00e5732dd050a0e8812a4ccd67b6b0029ce01742297b94f87cb6f762cddd8ad4b74e10fc62b72ad562e3a9bd37747d7923bae29b7ff8e1392f
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e00f4b8ccb3636543fa5d5ec5048936c1c3eb4da80dd87734172cbaddf81459549b070f99fd51d69e23fba52499cbc958a53b6685c04d2f634c
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e00928ba065f9eef27482cbed4dce5f4bea8c89192327ecd470dadcc1f82063133989642fe2d5c39d5ea893d23000290663dbd69cfe4991dac0
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=2ba38663aa11ff0f6ca91af6061a2e0053e3127069af059e748fb71a8f28f9ef623ed56eed866eeb9e9daf724cd514711ad70a183edc94126b4637b92dc67e61eca74f65ab617e3c
   - fallback: https://www.kipris.or.kr/khome/main.jsp
   - fallback: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=SFA%EB%B0%98%EB%8F%84%EC%B2%B4+KIPRIS+%ED%8A%B9%ED%97%88

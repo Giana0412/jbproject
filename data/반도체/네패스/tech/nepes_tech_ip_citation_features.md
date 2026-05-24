@@ -1,7 +1,7 @@
 # Tech IP Citation Fallback Features
 
 - status: FALLBACK_ESTIMATED
-- score: 35.29
+- score: 35.5
 - bridge_signal: IP_CITATION_FALLBACK_ESTIMATED
 - bridge_adjustment_points: 0.0
 

@@ -2,7 +2,7 @@
 
 ## 1. 분석 개요
 - 생성 시각: 2026-05-07T22:04:39
-- 입력 universe: `C:\Agent_6.8\data\반도체\_sector_common\ml_universe\deeptech_reference_universe.csv`
+- 입력 universe: `data\반도체\_sector_common\ml_universe\deeptech_reference_universe.csv`
 - 분석 기업 수: **30개**
 - 방법: **Company-level TF-IDF/LSA + KMeans**
 - 임베딩: **TF-IDF + TruncatedSVD(20) + Normalizer**

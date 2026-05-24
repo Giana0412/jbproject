@@ -1,10 +1,10 @@
 # 에스티아이 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T12:51:02
-- 종합 점수: 73.0/100
-- 종합 라벨: VALUE_EVIDENCE_PARTIAL_POSITIVE
-- 원천 문서 수: 113개
+- 생성 시각: 2026-05-20T22:08:51
+- 종합 점수: 78.13/100
+- 종합 라벨: VALUE_EVIDENCE_STRONG
+- 원천 문서 수: 132개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -12,7 +12,7 @@
 | 고객 채택 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 고객 채택 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 양산 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 양산 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 | 매출 전환 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 매출 전환 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
-| IP 품질 | 부분 근거 확인 | 5.0 | 1 | 0 | 3 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
+| IP 품질 | 직접 근거 확인 | 39.18 | 4 | 0 | 0 | KIPRIS 기반 법적 상태·청구항·인용·패밀리 산출물을 함께 반영합니다. 특허 수량만이 아니라 권리 안정성, 청구항 방어력, 인용 영향력, 해외 확장성을 분리해 Chair 판단에 전달합니다. |
 | 마진·원가·현금흐름 연결 | 직접 근거 확인 | 85.0 | 8 | 0 | 0 | 마진·원가·현금흐름 연결 관련 직접 근거가 8건 확인됩니다. Chair에서는 가치 전환 근거로 반영하되 원천 URL/파일을 함께 확인합니다. |
 
 ## 3. 대표 근거
@@ -46,17 +46,17 @@
 - [DIRECT_EVIDENCE] key_thesis: 2023년 잉여현금흐름(FCF)은 246억원을 기록하며 현금 창출 능력을 보여주었습니다. (source=data/반도체/에스티아이/finance/에스티아이_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
-- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.0, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] claims: status=NO_CLAIMS_COLLECTED, count=0, score=None, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_claim_features.json, keywords=claims, NO_CLAIMS_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] citations: status=NO_CITATION_COLLECTED, count=0, score=None, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_citation_features.json, keywords=citations, NO_CITATION_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [PARTIAL_EVIDENCE] family: status=NO_FAMILY_COLLECTED, count=0, score=None, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_family_features.json, keywords=family, NO_FAMILY_COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
-- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=5.0, signal=IP_EVIDENCE_WEAK (source=data/반도체/에스티아이/tech/sti_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.4483, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] claims: status=COLLECTED, count=471.0, score=None, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_claim_features.json, keywords=claims, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] citations: status=COLLECTED, count=58, score=None, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_citation_features.json, keywords=citations, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] family: status=COLLECTED, count=1.0, score=None, signal=None (source=data/반도체/에스티아이/tech/sti_tech_ip_family_features.json, keywords=family, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
+- [DIRECT_EVIDENCE] composite: status=COLLECTED, count=None, score=39.18, signal=IP_EVIDENCE_WEAK (source=data/반도체/에스티아이/tech/sti_tech_ip_evidence_composite.json, keywords=composite, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
 
 ## 4. 다음 확인 포인트
 - 고객 채택: 확인된 고객사·공급 근거가 실제 반복 매출로 이어지는지 후속 확인
 - 양산: 양산 근거가 제품별 매출·가동률·수율 개선으로 이어지는지 확인
 - 매출 전환: 기술 적용 제품군의 매출 지속성과 고객 concentration 리스크 확인
-- IP 품질: claims, citations, family 데이터 보강 후 청구항·인용·패밀리·존속 상태를 재점수화
+- IP 품질: 청구항·인용·패밀리·존속 상태가 수집된 상태이므로 IP Evidence Composite와 Bridge 조정값의 방향성을 점검
 - 마진·원가·현금흐름: 확인된 수익성/현금흐름 개선이 일회성이 아닌지 기간별 추세 확인
 
 ## 5. URL 인식 결과 및 대체 조회 URL
@@ -70,7 +70,12 @@
   - fallback: https://www.google.com/search?q=%EC%97%90%EC%8A%A4%ED%8B%B0%EC%95%84%EC%9D%B4+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95
   - fallback: https://www.google.com/search?q=%EC%97%90%EC%8A%A4%ED%8B%B0%EC%95%84%EC%9D%B4+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98
 - **KIPRIS**
-  - detected: http://plus.kipris.or.kr/kipo-api/kipi/patFamInfoSearchService/getAppNoPatFamInfoSearch
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93676b5d52850a81e56d72f7aa286445c123adf60f1c3d50bbd434568bac495d647bd4050793431257cac69cfadcc1632addd31d61e7b21911
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93eff3e94a9178e75ac4098e6fb3c2b9755db7c2c805278d60b0fb355608d967ed86fc10b6d5c289783064e903cbf25bc81d46a4a457f4f376
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93b144c06a58faaf7bd8db83f724310456e869e4cf23c21aaf9a7a3b1ba0d2198059d5111a81b9c1a3bdd7f16e574cb7e80978046bbba1637e
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93eff3e94a9178e75a46d1bf582d92098fef7321090734ec72d60c563de8709dd3d2301d34e6f05928569984833a09332458fae3abf39873d8
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c939ef37838d7979f248b24efc013628b2424ea7f49d72ea134a9b95f1f7d9871fe0036d4dff4d3063d4b598d43e4d53b8707c34151010b6ff9
+  - detected: http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93d3814478d4f451ce5b686d3c121f4dc5e3050ac28d94998209da89dc81bd91fabd8ce6c12987b39a8fa24e5bc702281983106c169d759f20
   - fallback: https://www.kipris.or.kr/khome/main.jsp
   - fallback: https://plus.kipris.or.kr/
   - fallback: https://www.google.com/search?q=%EC%97%90%EC%8A%A4%ED%8B%B0%EC%95%84%EC%9D%B4+KIPRIS+%ED%8A%B9%ED%97%88

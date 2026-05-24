@@ -7,6 +7,12 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from common.data_paths import rel_project_path
+except Exception:  # pragma: no cover
+    def rel_project_path(value):
+        return str(value).replace("\\", "/")
+
+try:
     from openpyxl import load_workbook  # type: ignore
 except Exception:  # pragma: no cover
     load_workbook = None  # type: ignore
@@ -70,8 +76,8 @@ def prepare_template_references(
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "company_slug": company_slug,
         "company_name": company_name,
-        "source_template_dir": str(template_dir),
-        "reference_dir": str(ref_dir),
+        "source_template_dir": rel_project_path(template_dir),
+        "reference_dir": rel_project_path(ref_dir),
         "templates": [],
         "usage_rule": (
             "Templates are references for Tech Agent output structure. "
@@ -90,7 +96,7 @@ def prepare_template_references(
                 "read_status": "COPIED_NON_EXCEL",
                 "sheets": [],
             }
-            item["copied_to"] = str(dst)
+            item["copied_to"] = rel_project_path(dst)
             copied.append(item)
         except Exception as exc:
             copied.append({"filename": src.name, "read_status": "COPY_FAILED", "error": str(exc)})
@@ -103,8 +109,8 @@ def prepare_template_references(
     md_lines = [
         f"# Tech Template Inventory - {company_name} ({company_slug})",
         "",
-        f"- source: `{template_dir}`",
-        f"- reference: `{ref_dir}`",
+        f"- source: `{rel_project_path(template_dir)}`",
+        f"- reference: `{rel_project_path(ref_dir)}`",
         f"- template_count: {len(copied)}",
         "",
         "## Templates",

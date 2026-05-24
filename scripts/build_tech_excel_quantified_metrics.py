@@ -63,11 +63,36 @@ CANONICAL_COLUMNS = [
 ]
 
 COMPANY_ALIASES = {
-    "nepes": {"네패스", "nepes", "033640", "NEPES"},
-    "hanmi": {"한미반도체", "hanmi", "042700", "Hanmi"},
-    "hansol": {"한솔케미칼", "hansol", "014680", "Hansol"},
-    "duksan": {"덕산테코피아", "duksan", "317330", "Duksan"},
+    "nepes": {"네패스", "nepes", "NEPES", "033640"},
+    "hanmi": {"한미반도체", "hanmi", "Hanmi", "Hanmi Semiconductor", "HANMI", "042700"},
+    "hansol": {"한솔케미칼", "한솔", "hansol", "Hansol", "Hansol Chemical", "HANSOL", "014680"},
+    "duksan": {"덕산테코피아", "덕산", "duksan", "Duksan", "DS Techopia", "DUKSAN TECHOPIA", "317330"},
     "ltc": {"엘티씨", "LTC", "ltc", "170920"},
+    "dbhitek": {"DB하이텍", "디비하이텍", "dbhitek", "DB HiTek", "000990"},
+    "mico": {"미코", "mico", "MiCo", "059090"},
+    "lxsemicon": {"LX세미콘", "엘엑스세미콘", "lxsemicon", "LX Semicon", "108320"},
+    "jeju_semicon": {"제주반도체", "jeju_semicon", "jeju semicon", "Jeju Semiconductor", "080220"},
+    "abov": {"어보브반도체", "abov", "ABOV", "ABOV Semiconductor", "102120"},
+    "telechips": {"텔레칩스", "telechips", "Telechips", "054450"},
+    "coasia": {"코아시아", "coasia", "CoAsia", "045970"},
+    "gaochips": {"가온칩스", "gaochips", "gaonchips", "Gaonchips", "399720"},
+    "wonik_ips": {"원익IPS", "원익아이피에스", "wonik_ips", "wonik ips", "Wonik IPS", "240810"},
+    "eugene_tech": {"유진테크", "eugene_tech", "eugene tech", "Eugene Technology", "084370"},
+    "psk": {"피에스케이", "psk", "PSK", "319660"},
+    "tes": {"테스", "tes", "TES", "095610"},
+    "gst": {"GST", "지에스티", "gst", "Global Standard Technology", "083450"},
+    "sti": {"에스티아이", "sti", "STI", "039440"},
+    "nextin": {"넥스틴", "nextin", "NEXTIN", "348210"},
+    "soulbrain": {"솔브레인", "soulbrain", "Soulbrain", "357780"},
+    "dongjin_semichem": {"동진쎄미켐", "dongjin_semichem", "dongjin semichem", "Dongjin Semichem", "005290"},
+    "wonik_materials": {"원익머트리얼즈", "wonik_materials", "wonik materials", "Wonik Materials", "104830"},
+    "enf_tech": {"이엔에프테크놀로지", "ENF테크놀로지", "enf", "enf_tech", "ENF Technology", "102710"},
+    "tck": {"티씨케이", "TCK", "tck", "064760"},
+    "woldex": {"월덱스", "woldex", "WONDEX", "Woldex", "101160"},
+    "isc": {"ISC", "아이에스시", "isc", "095340"},
+    "sfa_semicon": {"SFA반도체", "SFA 반도체", "에스에프에이반도체", "sfa", "sfa_semicon", "SFA Semicon", "036540"},
+    "doosan_tesna": {"두산테스나", "doosan_tesna", "doosan tesna", "Doosan Tesna", "131970"},
+    "leeno": {"리노공업", "leeno", "Leeno", "Leeno Industrial", "058470"},
 }
 
 HEADER_ALIASES = {
@@ -104,6 +129,19 @@ KEYWORD_SCORE_BOOSTS = {
 
 def _norm(value: Any) -> str:
     return re.sub(r"[\s_\-./()\[\]{}:：]+", "", str(value or "").strip().lower())
+
+
+def _canonical_company_slug(value: Any) -> str:
+    slug = company_slug(value)
+    if slug in KNOWN_COMPANY_DIRS:
+        return slug
+
+    value_norm = _norm(value)
+    for canonical, aliases in COMPANY_ALIASES.items():
+        alias_norms = {_norm(canonical), *{_norm(alias) for alias in aliases}}
+        if value_norm in alias_norms:
+            return canonical
+    return slug
 
 
 def _clean(value: Any, limit: int = 700) -> str:
@@ -319,7 +357,7 @@ def _find_template_workbooks(template_dir: Path | None = None) -> list[Path]:
 
 
 def extract_company_rows(slug: str, template_dir: Path | None = None) -> list[dict[str, Any]]:
-    slug = company_slug(slug)
+    slug = _canonical_company_slug(slug)
     tdir = template_dir or templates_dir(create=True)
     workbooks = _find_template_workbooks(tdir)
     records: list[dict[str, Any]] = []
@@ -400,7 +438,7 @@ def _write_outputs(slug: str, rows: list[dict[str, Any]]) -> dict[str, str]:
 
 
 def run(company_dirs: list[str] | None = None, field: str = "반도체") -> dict[str, Any]:
-    targets = [company_slug(x) for x in (company_dirs or KNOWN_COMPANY_DIRS)]
+    targets = [_canonical_company_slug(x) for x in (company_dirs or KNOWN_COMPANY_DIRS)]
     results: dict[str, Any] = {}
     tdir = templates_dir(field=field, create=True)
     for slug in targets:

@@ -119,16 +119,15 @@
     "quality_flags": [
       "DART 사업보고서 본문 미수집: DART_API_KEY 또는 stock_code 확인 필요",
       "공식 홈페이지/IR 본문 미수집: company.yaml URL 또는 네트워크 접근 확인 필요",
-      "KIPRIS Tech ML features merged into Tech Agent runtime outputs.",
-      "특허/IP: 특허 원천 파일은 있으나 정규화 가능한 레코드가 없습니다."
+      "KIPRIS Tech ML features merged into Tech Agent runtime outputs."
     ]
   },
   "tech_to_value_inputs": {
-    "score": 22.0,
+    "score": 39.0,
     "tech_agent_raw_score": 57.14,
-    "base_signal_score": 41.0,
-    "auditor_adjusted_score": 24.0,
-    "auditor_conservative_adjustment": 33.14,
+    "base_signal_score": 49.0,
+    "auditor_adjusted_score": 39.0,
+    "auditor_conservative_adjustment": 18.14,
     "grade": "TECH_FINANCE_GAP",
     "policy": "기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다.",
     "interpretation": "기술·제품 근거가 가치평가 보조 근거로 쓰이려면 고객 적용, 양산, 매출/현금흐름 연결이 함께 확인되어야 합니다.",
@@ -137,12 +136,11 @@
       "production_hits": 3,
       "value_hits": 0,
       "ip_hits": 2,
-      "official_doc_count": 0,
+      "official_doc_count": 21,
       "quantitative_signal_count": 45
     },
     "penalties": [
-      "매출·수익성·FCF 연결 근거 부족",
-      "공식/DART/IR/특허 근거 부족"
+      "매출·수익성·FCF 연결 근거 부족"
     ],
     "evidence_samples": [
       {
@@ -179,55 +177,77 @@
         ]
       }
     ],
-    "score_before_kipris_tech_ml_adjustment": 24.0,
     "kipris_tech_ml_features": {
       "company_slug": "coasia",
       "company_name": "코아시아",
       "field": "반도체",
       "source_csv": "data\\반도체\\코아시아\\tech\\coasia_kipris_patents_normalized.csv",
       "enriched_csv": "data\\반도체\\코아시아\\tech\\coasia_kipris_tech_ml_enriched.csv",
-      "generated_at": "2026-05-20T12:05:42",
+      "generated_at": "2026-05-20T21:33:44",
       "core_counts": {
-        "total_patents": 0,
-        "registered_patents_estimated": 0,
-        "alive_patents_estimated": 0,
-        "negative_disposal_patents_estimated": 0,
-        "recent_5y_application_patents": 0,
+        "total_patents": 30,
+        "registered_patents_estimated": 25,
+        "alive_patents_estimated": 25,
+        "negative_disposal_patents_estimated": 4,
+        "recent_5y_application_patents": 6,
         "h01l_core_patents": 0,
-        "semiconductor_related_ipc_patents": 0,
-        "ipc_subclass_count": 0,
-        "ipc_main_group_count": 0,
-        "tech_keyword_match_total": 0,
-        "tech_keyword_match_avg": 0.0
+        "semiconductor_related_ipc_patents": 5,
+        "ipc_subclass_count": 8,
+        "ipc_main_group_count": 13,
+        "tech_keyword_match_total": 16,
+        "tech_keyword_match_avg": 0.5333
       },
       "core_rates": {
-        "registration_rate_estimated": null,
-        "alive_rate_total_estimated": null,
-        "alive_rate_among_registered_estimated": null,
-        "negative_disposal_rate_estimated": null,
-        "recent_5y_application_rate": null,
-        "h01l_core_rate": null,
-        "semiconductor_related_ipc_rate": null
+        "registration_rate_estimated": 0.8333,
+        "alive_rate_total_estimated": 0.8333,
+        "alive_rate_among_registered_estimated": 1.0,
+        "negative_disposal_rate_estimated": 0.1333,
+        "recent_5y_application_rate": 0.2,
+        "h01l_core_rate": 0.0,
+        "semiconductor_related_ipc_rate": 0.1667
       },
       "year_features": {
-        "application_year_min": null,
-        "application_year_max": null,
-        "application_year_span": null,
+        "application_year_min": 2010,
+        "application_year_max": 2024,
+        "application_year_span": 15,
         "recent_5y_threshold": 2021
       },
       "scores": {
-        "legal_stability_score_estimated": 10.0,
-        "portfolio_momentum_score": 0.0,
-        "ip_technology_fit_score": 0.0,
-        "kipris_tech_ml_score": 4.0
+        "legal_stability_score_estimated": 91.17,
+        "portfolio_momentum_score": 24.7,
+        "ip_technology_fit_score": 17.83,
+        "kipris_tech_ml_score": 49.23
       },
       "tech_to_value_bridge_adjustment": {
-        "bridge_adjustment_points": -2.0,
-        "bridge_signal": "IP_QUALITY_WEAK",
+        "bridge_adjustment_points": 0.0,
+        "bridge_signal": "IP_QUALITY_NEUTRAL",
         "usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence."
       },
-      "top_ipc_subclass": {},
-      "top_ipc_main_group": {},
+      "top_ipc_subclass": {
+        "G02B": 13,
+        "G06T": 5,
+        "H10H": 4,
+        "H04N": 3,
+        "G06F": 2,
+        "A61B": 1,
+        "G07C": 1,
+        "H05B": 1
+      },
+      "top_ipc_main_group": {
+        "G02B 13": 12,
+        "H10H 20": 4,
+        "G06T 15": 3,
+        "H04N 21": 2,
+        "G02B 9": 1,
+        "A61B 3": 1,
+        "G06F 3": 1,
+        "G06T 3": 1,
+        "G07C 9": 1,
+        "H05B 45": 1,
+        "G06F 9": 1,
+        "G06T 1": 1,
+        "H04N 19": 1
+      },
       "top_applicants": {},
       "cautions": [
         "final_disposal is not present in the source CSV, so legal status is estimated from register_status/register_number/register_date.",
@@ -236,19 +256,19 @@
       ],
       "_source_file": "data/반도체/코아시아/tech/coasia_kipris_tech_ml_features.json"
     },
-    "kipris_tech_ml_score": 4.0,
-    "legal_stability_score_estimated": 10.0,
-    "portfolio_momentum_score": 0.0,
-    "ip_technology_fit_score": 0.0,
-    "bridge_adjustment_points": -2.0,
-    "bridge_signal": "IP_QUALITY_WEAK",
+    "kipris_tech_ml_score": 49.23,
+    "legal_stability_score_estimated": 91.17,
+    "portfolio_momentum_score": 24.7,
+    "ip_technology_fit_score": 17.83,
+    "bridge_adjustment_points": 0.0,
+    "bridge_signal": "IP_QUALITY_NEUTRAL",
     "kipris_bridge_usage_rule": "Add this as a conservative KIPRIS/IP feature adjustment to Tech-to-Value Bridge, but do not treat it as direct commercialization evidence.",
     "kipris_bridge_applied": true
   },
   "claims": [
     {
       "claim_id": "tech.cl.000",
-      "text": "코아시아의 Tech-to-Value Bridge Score는 22.0/100이며 판정은 TECH_FINANCE_GAP이다.",
+      "text": "코아시아의 Tech-to-Value Bridge Score는 39.0/100이며 판정은 TECH_FINANCE_GAP이다.",
       "evidence_ids": [
         "tech.ev.000"
       ]
@@ -260,6 +280,13 @@
         "tech.ev.000",
         "tech.ev.001"
       ]
+    },
+    {
+      "claim_id": "tech.cl.002",
+      "text": "KIPRIS 정규화 데이터 기준 코아시아 관련 특허는 회사 매칭 30건, 등록 특허 25건, 최근 5년 특허 6건으로 집계된다.",
+      "evidence_ids": [
+        "tech.ev.002"
+      ]
     }
   ],
   "evidences": [
@@ -268,10 +295,10 @@
       "source_type": "tech_to_value_bridge",
       "source": "Tech Agent internal scoring with actual-source evidence and KIPRIS patent overlay",
       "metric": "Tech-to-Value Bridge Score",
-      "value": 22.0,
+      "value": 39.0,
       "unit": "/100",
       "period": null,
-      "snippet": "Tech-to-Value Bridge Score: 22.0 / 100; 판정: TECH_FINANCE_GAP; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
+      "snippet": "Tech-to-Value Bridge Score: 39.0 / 100; 판정: TECH_FINANCE_GAP; 원칙: 기술 우위는 고객사 채택, 양산, 매출 전환, FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 반영한다."
     },
     {
       "evidence_id": "tech.ev.001",
@@ -282,6 +309,16 @@
       "unit": null,
       "period": null,
       "snippet": "# 코아시아 Tech Local Proxy Evidence"
+    },
+    {
+      "evidence_id": "tech.ev.002",
+      "source_type": "kipris_patent",
+      "source": "data/반도체/코아시아/tech/source/KIPRIS patent file",
+      "metric": "KIPRIS 특허 정량 지표",
+      "value": 30,
+      "unit": "건",
+      "period": null,
+      "snippet": "KIPRIS 정규화 결과: 전체 정규화 30건, 회사 매칭 30건, 등록 특허 25건, 존속 가능 특허 25건, 최근 5년 특허 6건, H01L 반도체 핵심 IPC 0건, 주요 IPC/CPC: H10H, G02B, B60W, G06T, H05B. 대표 특허: 발광 다이오드 패키지(2018, 등록, 기술매칭: 소자, 방열); 방열 기능이 구비된 엘이디 칩 스케일 패키지 및 방열 기능이 구비된 엘이디 패키지(2017, 등록, 기술매칭: 소자, 방열); 고화소 소형 매크로 광학계(2021, 등록, 기술매칭: 확인 필요)"
     }
   ],
   "categories": [
@@ -1135,6 +1172,102 @@
       "path": "data\\반도체\\코아시아\\_company_common\\company.yaml",
       "snippet": "# Auto-generated by scripts/bootstrap_chair_25_universe.py # Keep this fixed once evaluation starts. slug: \"coasia\" company_dir: \"coasia\" corp_name: \"코아시아\" display_name: \"코아시아\" output_name: \"코아시아\" field: \"반도체\" industry_field: \"반도체\" sector: \"반도체\" peer_group: \"디자인솔루션\" stock_code: \"045970\" ticker: \"045970.KQ\" market: \"KOSDAQ\" include_in_evaluation: true universe_name: \"universe_30_semiconductor_20260514\" locked_as_of: \"2026-05-14\" finance_file: \"코아시",
       "relevance_score": 13.9
+    },
+    {
+      "title": "코아시아 KIPRIS/특허 정량화 요약",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "코아시아 KIPRIS/특허 정량화 요약 본 특허 근거는 KIPRIS API/CSV/엑셀/TXT 원천 파일을 정규화해 산출했다. [정량 지표] - 특허 원천 파일 수: 1개 - 정규화 특허 레코드 수: 30건 - 출원인/권리자 회사 매칭 특허 수: 30건 - 등록 특허 수: 25건 - 존속 가능 특허 수: 25건 - 최근 5년 특허 수: 6건 - IPC/CPC 기술분류 수: 13개 - H01L 반도체 IPC 특허 수: 0건 - 반도체 핵심 IPC 특허 수: 10건 - 특허-기술 키워드 매칭 수: 6회 - 특허 포트폴리오 연도 범위: 2010~2024 - KIPRIS 총 특허 수: 30.0건 - KIPRIS 등록 특허 수(추정): 25.0건 - KIPRIS 존속 가능 특허 수(추정): 25.0건 - KIPRIS 등록률(추정): 83.33% - KIPRIS 존속률(전체 대비 추정): 83.33% -",
+      "relevance_score": 30
+    },
+    {
+      "title": "발광 다이오드 패키지",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "발광 다이오드 패키지 | (주)코아시아 | 등록 | 2018 | 출원번호 1020180028120; 등록번호 1020422280000 | IPC/CPC: H10H | 기술매칭: 소자, 방열 | 초록: 발광 다이오드 패키지가 제공된다. 본 발명의 실시예에 따른 발광 다이오드 패키지는 하나의 극성을 가지는 제 1 전극 리드; 상기 제 1 전극 리드와 다른 극성을 가지며 방열 기능을 포함하는 제 2 전극 리드; 및 상기 제 1 전극 리드 및 제 2 전극 리드에 연결되어 형성되는 발광 소자;를 포함하며, 상기 제 1 전극 리드와 상기 제 2 전극 리드 사이는 서로 일정 거리 이격되며, 상기 이격",
+      "relevance_score": 69.5
+    },
+    {
+      "title": "방열 기능이 구비된 엘이디 칩 스케일 패키지 및 방열 기능이 구비된 엘이디 패키지",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "방열 기능이 구비된 엘이디 칩 스케일 패키지 및 방열 기능이 구비된 엘이디 패키지 | (주)코아시아 | 등록 | 2017 | 출원번호 1020170027058; 등록번호 1020755470000 | IPC/CPC: H10H | 기술매칭: 소자, 방열 | 초록: 방열 기능이 구비된 엘이디 칩 스케일 패키지 및 방열 기능이 구비된 엘이디 패키지가 제공된다. 본 발명의 실시예에 따른 방열 기능이 구비된 엘이디 칩 스케일 패키지는, 제 1광을 획득하여 제 2광을 외부로 송출하는 광 변환층; 상기 광 변환층의 일 면에 접하도록 구비되며, 상기 제 1광을 발광하는 발광 소자; 및 상기 발광 소자의 일 면에 접하도록 구비되며, 상기 발광 소자에 일정한 전원을",
+      "relevance_score": 69.5
+    },
+    {
+      "title": "고화소 소형 매크로 광학계",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "고화소 소형 매크로 광학계 | (주)코아시아씨엠 | 등록 | 2021 | 출원번호 1020210033380; 등록번호 1025759360000 | IPC/CPC: G02B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 고화소 소형 매크로 광학계를 제공한다. 본 발명에 따른 소형 매크로 광학계는, 정의 굴절력을 가지는 제1 렌즈; 정의 굴절력을 가지는 제2 렌즈; 정 또는 부의 굴절력을 가지는 제3 렌즈를 포함하는 3매 렌즈 광학계이고, 상기 제1 렌즈, 제2 렌즈 및 제3렌즈는 물체 측에서부터 상 측으로 순서대로 배열되고, 조건식 35 003c# V1-V2 003c# 39 (V1: 제1 렌즈(L",
+      "relevance_score": 67.5
+    },
+    {
+      "title": "TOF 카메라용 광학계",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "TOF 카메라용 광학계 | (주)코아시아씨엠 | 등록 | 2022 | 출원번호 1020220107221; 등록번호 1028505960000 | IPC/CPC: G02B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 3D 센싱이 가능한 TOF(Time of Flight) 카메라에 사용되는 광학계를 제공한다. 본 발명에 따른 광학계는, 정의 굴절력을 가지는 제1 렌즈; 부의 굴절력을 가지는 제2 렌즈; 부의 굴절력을 가지는 제3 렌즈; 정의 굴절력을 가지는 제4 렌즈를 포함하고, 제1 렌즈, 제2 렌즈, 제3 렌즈 및 제4 렌즈는 물체 측에서부터 상 측으로 순서대로 배열되며, 조건식 2.0 00",
+      "relevance_score": 67.5
+    },
+    {
+      "title": "어라운드뷰 제공 방법 및 장치",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "어라운드뷰 제공 방법 및 장치 | 주식회사 코아시아넥셀 | 등록 | 2018 | 출원번호 1020180054393; 등록번호 1020774940000 | IPC/CPC: G06T, B60W | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 어라운드뷰 제공 방법 및 장치에 관한 것이다. 본 발명에 따른 어라운드뷰 제공 방법은, 기설정된 메시를 구성하는 폴리곤의 각 정점에 매핑될 텍스처 좌표값을 산출하는 파라메터화된 함수 F를 설정하는 과정, 함수 F를 이용하여 폴리곤의 각 정점에 대한 텍스처 좌표값을 산출하는 과정, 랜더링 과정에서 픽셀별로 텍스처 좌표값을 보정하기 위한 보정값이 저장된 보정 테이블을 생성하는 과정,",
+      "relevance_score": 65.0
+    },
+    {
+      "title": "발광 다이오드 및 발광 다이오드 패키지",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "발광 다이오드 및 발광 다이오드 패키지 | (주)코아시아 | 등록 | 2019 | 출원번호 1020190032944; 등록번호 1021618110000 | IPC/CPC: H05B, H10H | 기술매칭: 기술 키워드 미확인 | 초록: 발광 다이오드 및 발광 다이오드 패키지가 제공된다. 본 발명의 실시예에 따른 발광 다이오드는, 적어도 하나의 파장을 가지는 출력광을 일 방향으로 발광하는 발광부; 상기 발광부에서 발광하는 상기 출력광의 발광 품질을 제어하는 제어부; 상기 발광부 및 제어부에 전력 및 전기 신호를 전달하도록 상기 발광부 및 제어부가 결합하도록 형성되는 회로부; 및 상기 발광부, 제어부 및 회로부를 내포하도록 형",
+      "relevance_score": 65.0
+    },
+    {
+      "title": "그래픽 처리 장치 및 방법",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "그래픽 처리 장치 및 방법 | 주식회사 코아시아넥셀 | 등록 | 2016 | 출원번호 1020160104233; 등록번호 1018117740000 | IPC/CPC: H04N, G06T | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 그래픽 처리 장치 및 방법에 관한 것이다. 본 그래픽 처리 방법은, 영상 데이터를 입력받아, 영상 데이터를 손실 압축 방식 및 무손실 압축 방식 중 어느 하나의 방식으로 압축할 것인지 선택하고, 선택된 압축 방식으로 영상 데이터를 압축한다. 그리고, 압축된 데이터를 메모리에 할당된 프레임 버퍼에 저장한다. 본 발명에 따르면, 영상 데이터의 성질과 용도에 따라 무손실 압축하거나 손실",
+      "relevance_score": 65.0
+    },
+    {
+      "title": "소형 망원 광학계",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "소형 망원 광학계 | (주)코아시아씨엠 | 등록 | 2020 | 출원번호 1020200068001; 등록번호 1023394320000 | IPC/CPC: G02B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은, 정의 굴절력을 가지는 제1 렌즈; 부의 굴절력을 가지는 제2 렌즈; 정의 굴절력을 가지는 제3 렌즈; 부의 굴절력을 가지는 제4 렌즈; 정의 굴절력을 가지는 제5 렌즈; 부의 굴절력을 가지는 제6 렌즈를 포함하고, 상기 제1 렌즈, 제2 렌즈, 제3 렌즈, 제4 렌즈, 제5 렌즈 및 제6 렌즈는 물체 측에서부터 상 측으로 순서대로 배열되며, 조건식 0.6 003c# HFOV /",
+      "relevance_score": 63.5
+    },
+    {
+      "title": "초고화소 모바일 광학계",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "초고화소 모바일 광학계 | (주)코아시아씨엠 | 등록 | 2020 | 출원번호 1020200136656; 등록번호 1024484650000 | IPC/CPC: G02B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 초고화소 모바일 광학계를 제공한다. 본 발명에 따른 모바일 광학계는, 정의 굴절력을 가지는 제1 렌즈; 부의 굴절력을 가지는 제2 렌즈; 정의 굴절력을 가지는 제3 렌즈; 부의 굴절력을 가지는 제4 렌즈; 굴절력을 가지는 제5 렌즈; 굴절력을 가지는 제6 렌즈; 정의 굴절력을 가지는 제7 렌즈; 부의 굴절력을 가지는 제8 렌즈를 포함하고, 상기 제1 렌즈, 제2 렌즈, 제3 렌즈,",
+      "relevance_score": 63.5
+    },
+    {
+      "title": "고화소 초소형 이미지센서를 위한 모바일 소형 광학계",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "고화소 초소형 이미지센서를 위한 모바일 소형 광학계 | (주)코아시아씨엠 | 등록 | 2020 | 출원번호 1020200183231; 등록번호 1024958820000 | IPC/CPC: G02B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 고화소 초소형 이미지센서를 위한 모바일 소형 광학계를 제공한다. 본 발명에 따른 광학계는, 정의 굴절력을 가지는 제1 렌즈; 부의 굴절력을 가지는 제2 렌즈; 부의 굴절력을 가지는 제3 렌즈; 정의 굴절력을 가지는 제4 렌즈; 부의 굴절력을 가지는 제5 렌즈; 정의 굴절력을 가지는 제6 렌즈; 부의 굴절력을 가지는 제7 렌즈를 포함하고, 상기 제1 렌즈, 제2 렌즈, 제3 렌즈,",
+      "relevance_score": 63.5
+    },
+    {
+      "title": "광각 촬상 광학계",
+      "source_type": "patent",
+      "url": "",
+      "path": "data\\반도체\\코아시아\\tech\\source\\coasia_kipris_plus_bibliographic_raw.csv",
+      "snippet": "광각 촬상 광학계 | (주)코아시아씨엠 | 등록 | 2020 | 출원번호 1020200034939; 등록번호 1023681230000 | IPC/CPC: G02B | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은, 부의 굴절력을 가지며, 물체측면은 물체측으로 볼록하고 상측면은 물체측으로 오목한 면을 포함하는 제1 렌즈; 정의 굴절력을 가지며, 물체측면은 상측으로 오목하고 상측면은 상측으로 볼록한 제2 렌즈; 정의 굴절력을 가지며, 물체측과 상측 양방향으로 볼록한 제3 렌즈; 부의 굴절력을 가지는 제4 렌즈; 정의 굴절력을 가지며, 물체측과 상측 양방향으로 볼록한 제5 렌즈; 부의 굴절력을",
+      "relevance_score": 63.5
     }
   ],
   "limitations": [
@@ -1149,8 +1282,7 @@
     "quality_flags": [
       "DART 사업보고서 본문 미수집: DART_API_KEY 또는 stock_code 확인 필요",
       "공식 홈페이지/IR 본문 미수집: company.yaml URL 또는 네트워크 접근 확인 필요",
-      "KIPRIS Tech ML features merged into Tech Agent runtime outputs.",
-      "특허/IP: 특허 원천 파일은 있으나 정규화 가능한 레코드가 없습니다."
+      "KIPRIS Tech ML features merged into Tech Agent runtime outputs."
     ],
     "template_usage": "framework_only: base/formula sheet source plan, no company-example content copied as evidence"
   }

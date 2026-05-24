@@ -1,6 +1,6 @@
 # 테스 Tech Agent Full Appendix
 
-- **생성 시각:** 2026-05-20T12:38:51
+- **생성 시각:** 2026-05-20T22:03:28
 - **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.
 - **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.
 
@@ -58,29 +58,40 @@
 - **산출물 상태:** 확인됨: `data/반도체/테스/tech/tes_tech_patent_evidence.json`
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 0건 |
-| 회사 출원인/권리자 매칭 | 0건 |
-| 등록 특허 | 0건 |
-| 존속 가능 특허 | 0건 |
-| 최근 5년 특허 | 0건 |
-| IPC/CPC 다양성 | 0개 |
+| 정규화 특허 텍스트 레코드 | 10,146건 |
+| 회사 출원인/권리자 매칭 | 5,282건 |
+| 등록 특허 | 1,729건 |
+| 존속 가능 특허 | 1,991건 |
+| 최근 5년 특허 | 53건 |
+| IPC/CPC 다양성 | 17개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 0회 |
+| 핵심기술 키워드 매칭 | 982회 |
 
 | 대표 특허 예시 | 상태/연도 |
 |---|---|
-| 대표 특허 예시 | patent evidence JSON의 title/status 필드 확인 필요 |
+| 합성 그래핀의 도핑을 포함하는, 큰-면적/웨이퍼 스케일 CMOS-양립 가능 2D-재료 인터칼레이션 도핑 툴, 프로세스, 및 방법 | 등록 |
+| 적층 칩 및 적층 칩의 제조 방법 | 등록 |
+| 기판처리장치 및 기판처리방법 | 등록 |
+| 플레이트 기판 타입의 연속공정 방식 태양광 모듈의 전기적 특성 시험장치 | 등록 |
+| 기판지지유닛 | 등록 |
 ## Step 4. Patent KMeans clustering
 - **산출물 상태:** 확인됨: `data/반도체/테스/tech/tech_ml_signal.json`
 | 항목 | 값 |
 |---|---:|
-| 모델 | keyword_fallback |
-| 정규화 특허 텍스트 레코드 | 0건 |
-| 특허 클러스터 수 | 1개 |
+| 모델 | tfidf_kmeans |
+| 정규화 특허 텍스트 레코드 | 382건 |
+| 특허 클러스터 수 | 8개 |
 
 | Cluster | 특허 수 | 대표 키워드 | 해석 |
 |---:|---:|---|---|
-| 0 | 0건 | 기술 키워드 미확인 | 기술 텍스트 유사도 기반 클러스터 |
+| 6 | 131건 | 복수의, 프로브, 적어도, 기판 | 기술 텍스트 유사도 기반 클러스터 |
+| 0 | 55건 | 배터리, 제어, 변속, 충전 | 기술 텍스트 유사도 기반 클러스터 |
+| 5 | 44건 | 연료, 엔진, 진단, 제어, 차량의, 밸브 | 기술 텍스트 유사도 기반 클러스터 |
+| 2 | 42건 | 테스트, 데이터, 테스트 대상, 디바이스, 대상 | 기술 텍스트 유사도 기반 클러스터 |
+| 4 | 31건 | 기판을, 대한, 기판의, 기판, 챔버 | 기술 텍스트 유사도 기반 클러스터 |
+| 7 | 29건 | 신호, 지연, 회로, 출력, 타이밍, 복수의, 클럭, 신호를 | 기술 텍스트 유사도 기반 클러스터 |
+| 3 | 27건 | 시험, 피시험, 메모리, 불량, 패턴, 반도체, 복수의, 시험 장치 | 기술 텍스트 유사도 기반 클러스터 |
+| 1 | 23건 | 편조, 기어, 포함할, 17/00 | 기술 텍스트 유사도 기반 클러스터 |
 ## Step 5. Focal-company cosine similarity
 - **산출물 상태:** 원문 확인 필요: 산출물 파일을 찾지 못했습니다.
 - **분석 방법:** TF-IDF + Cosine Similarity
@@ -125,22 +136,22 @@
 ### 9-1. Tech/IP Strength Index
 | 항목 | 값 | 해석 |
 |---|---:|---|
-| Tech/IP Strength Index | 0.00/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
+| Tech/IP Strength Index | 41.56/100 | 특허 등록률·존속성·최근성·IPC/CPC 다양성·핵심기술 키워드 밀도 점수를 통합한 IP 강도 지표입니다. |
 | Reference Universe Percentile | 50.00% | reference universe 안에서의 상대적 기술/IP 위치입니다. |
-| Patent Momentum Score | 0.00/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
+| Patent Momentum Score | 0.75/100 | 최근 특허 활동과 기술 포트폴리오 지속성을 반영합니다. |
 
 ### 9-2. 특허/IP 원천 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 0건 |
-| 회사 출원인/권리자 매칭 | 0건 |
-| 등록 특허 | 0건 |
-| 존속 가능 특허 | 0건 |
-| 최근 5년 특허 | 0건 |
-| IPC/CPC 다양성 | 0개 |
+| 정규화 특허 텍스트 레코드 | 10,146건 |
+| 회사 출원인/권리자 매칭 | 5,282건 |
+| 등록 특허 | 1,729건 |
+| 존속 가능 특허 | 1,991건 |
+| 최근 5년 특허 | 53건 |
+| IPC/CPC 다양성 | 17개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
-| 핵심기술 키워드 매칭 | 0회 |
-| 핵심기술 키워드 밀도 점수 | 0.00/100 |
+| 핵심기술 키워드 매칭 | 982회 |
+| 핵심기술 키워드 밀도 점수 | 18.59/100 |
 
 ### 9-3. NMF Topic Modeling
 | Topic | 비중/점수 | 대표 키워드 |
@@ -148,7 +159,7 @@
 | Topic | 산출물 원문 참조 | `dominant_topics`/`topics` 구조 확인 필요 |
 
 ### 9-4. 해석
-- tes의 Tech/IP Strength Index는 0.0/100, percentile 50.0로 산출되어 근거 보강 필요 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
+- tes의 Tech/IP Strength Index는 41.56/100, percentile 50.0로 산출되어 근거 보강 필요 IP 포지션으로 해석됩니다. NMF 기준 주된 기술 주제는 '주요 topic 확인 제한'입니다. 단, 이 지표는 기술/IP 포트폴리오 상대 강도 신호이며 고객 채택·양산·매출 전환·FCF 개선 근거를 대체하지 않습니다.
 ## Step 10. Technology Differentiation Score
 - **산출물 상태:** 원문 확인 필요: 산출물 파일을 찾지 못했습니다.
 ### 10-1. Technology Differentiation Score 요약
@@ -171,12 +182,12 @@
 ### 10-3. 차별화 근거 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 차별화 분석용 특허 텍스트 레코드 | 0건 |
-| 회사 출원인/권리자 매칭 | 0건 |
-| 등록 특허 | 0건 |
-| 존속 가능 특허 | 0건 |
-| 최근 5년 특허 | 0건 |
-| IPC/CPC 다양성 | 0개 |
+| 차별화 분석용 특허 텍스트 레코드 | 10,146건 |
+| 회사 출원인/권리자 매칭 | 5,282건 |
+| 등록 특허 | 1,729건 |
+| 존속 가능 특허 | 1,991건 |
+| 최근 5년 특허 | 53건 |
+| IPC/CPC 다양성 | 17개 |
 | H01L 등 핵심 IPC 특허 | 0건 |
 
 ### 10-4. 고유 기술어 / 차별화 키워드
@@ -231,22 +242,22 @@
 
 ## KIPRIS Tech ML Feature 반영 요약
 
-- kipris_tech_ml_score: 4.0
-- legal_stability_score_estimated: 10.0
-- portfolio_momentum_score: 0.0
-- ip_technology_fit_score: 0.0
-- bridge_adjustment_points: -2.0
-- bridge_signal: IP_QUALITY_WEAK
+- kipris_tech_ml_score: 52.18
+- legal_stability_score_estimated: 60.81
+- portfolio_momentum_score: 48.7
+- ip_technology_fit_score: 44.14
+- bridge_adjustment_points: 0.0
+- bridge_signal: IP_QUALITY_NEUTRAL
 
 ### 핵심 KIPRIS 정량 신호
 
-- total_patents: 0
-- registered_patents_estimated: 0
-- alive_patents_estimated: 0
-- recent_5y_application_patents: 0
-- semiconductor_related_ipc_patents: 0
-- registration_rate_estimated: None
-- alive_rate_among_registered_estimated: None
+- total_patents: 382
+- registered_patents_estimated: 287
+- alive_patents_estimated: 146
+- recent_5y_application_patents: 53
+- semiconductor_related_ipc_patents: 122
+- registration_rate_estimated: 0.7513
+- alive_rate_among_registered_estimated: 0.5087
 
 주의: 이 값은 기술/IP 포트폴리오 품질 보조 신호이며, 고객 채택·양산·매출 전환·FCF 개선의 직접 근거로 보지는 않는다.
 

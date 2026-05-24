@@ -2,7 +2,7 @@
 
 ## 1. Summary
 - status: OK
-- ip_evidence_composite_score: 5.0
+- ip_evidence_composite_score: 44.69
 - ip_evidence_data_coverage_rate: 1.0
 - bridge_adjustment_points: -1.0
 - bridge_signal: IP_EVIDENCE_WEAK
@@ -11,10 +11,10 @@
 
 | Component | Korean Label | Weight | Score | Contribution | Source Status | Bridge Signal |
 |---|---:|---:|---:|---:|---|---|
-| legal_stability | 등록·존속 안정성 | 0.25 | 20.0 | 5.0 | OK | IP_LEGAL_STABILITY_WEAK |
-| claim_defense | 청구항 방어 범위 | 0.3 | 0.0 | 0.0 | OK | IP_CLAIM_DATA_NOT_AVAILABLE |
-| citation_influence | 인용 기반 기술 영향력 | 0.25 | 0.0 | 0.0 | OK | IP_CITATION_DATA_NOT_AVAILABLE |
-| global_extension | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 0.0 | 0.0 | OK | IP_GLOBAL_EXTENSION_DATA_NOT_AVAILABLE |
+| legal_stability | 등록·존속 안정성 | 0.25 | 51.94 | 12.98 | OK | IP_LEGAL_STABILITY_NEUTRAL |
+| claim_defense | 청구항 방어 범위 | 0.3 | 49.8 | 14.94 | OK | IP_CLAIM_SCOPE_NEUTRAL |
+| citation_influence | 인용 기반 기술 영향력 | 0.25 | 38.78 | 9.7 | OK | IP_CITATION_FALLBACK_ESTIMATED |
+| global_extension | 해외 패밀리 기반 글로벌 확장성 | 0.2 | 35.33 | 7.07 | OK | IP_GLOBAL_EXTENSION_NEUTRAL |
 
 ## 3. Formula
 

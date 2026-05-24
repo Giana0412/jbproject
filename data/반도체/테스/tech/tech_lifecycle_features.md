@@ -4,7 +4,7 @@
 - status: EMPTY_PATENT_CSV
 - overall_lifecycle_stage: UNKNOWN
 - overall_lifecycle_score: 0.0
-- source_patent_csv: `C:\Agent_6.8\data\반도체\테스\tech\tes_kipris_bibliographic_normalized.csv`
+- source_patent_csv: `data\반도체\테스\tech\tes_kipris_bibliographic_normalized.csv`
 
 ## Summary
 특허 CSV는 존재하지만 행이 없어 기술 수명주기 추세를 계산하지 못했습니다.

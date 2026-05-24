@@ -2,17 +2,17 @@
 
 - status: OK
 - method: TFIDF_COSINE_FALLBACK
-- patent_text_count: 420
-- semantic_similarity_avg: 0.0453
+- patent_text_count: 423
+- semantic_similarity_avg: 0.0454
 
 ## Top Similar Patent Pairs
-- source_index 105 ↔ 352: 1.0
-- source_index 197 ↔ 259: 1.0
-- source_index 229 ↔ 290: 1.0
-- source_index 245 ↔ 328: 1.0
-- source_index 247 ↔ 275: 1.0
-- source_index 41 ↔ 44: 0.9864
-- source_index 204 ↔ 325: 0.9812
-- source_index 112 ↔ 197: 0.9773
-- source_index 112 ↔ 259: 0.9773
-- source_index 105 ↔ 307: 0.977
+- source_index 27 ↔ 357: 1.0
+- source_index 204 ↔ 265: 1.0
+- source_index 236 ↔ 296: 1.0
+- source_index 252 ↔ 334: 1.0
+- source_index 254 ↔ 281: 1.0
+- source_index 67 ↔ 70: 0.9866
+- source_index 211 ↔ 331: 0.9808
+- source_index 119 ↔ 204: 0.9773
+- source_index 119 ↔ 265: 0.9773
+- source_index 27 ↔ 313: 0.977

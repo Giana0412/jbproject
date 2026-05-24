@@ -1,7 +1,7 @@
 # Tech Intake Manifest - 덕산테코피아 (duksan)
 
 - status: OK
-- source_csv: C:\Agent_6.8\data\반도체\덕산테코피아\tech\duksan_kipris_bibliographic_normalized.csv
+- source_csv: data\반도체\덕산테코피아\tech\duksan_kipris_bibliographic_normalized.csv
 - kipris_plus_network_enabled: True
 - kipris_mode: plus_network
 - required_missing: []

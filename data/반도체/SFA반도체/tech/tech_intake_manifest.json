@@ -1,34 +1,54 @@
 {
   "pipeline": "tech_intake",
-  "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
-  "created_at": "2026-05-20T14:05:14",
+  "status": "READY_WITHOUT_AGENT",
+  "created_at": "2026-05-25T04:07:19",
   "field": "반도체",
   "company_dir": "sfa_semicon",
   "company": "SFA반도체",
-  "tech_dir": "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech",
-  "source_csv": "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_kipris_bibliographic_normalized.csv",
+  "tech_dir": "data/반도체/SFA반도체/tech",
+  "source_csv": "data/반도체/SFA반도체/tech/sfa_semicon_kipris_bibliographic_normalized.csv",
   "template_inventory_status": "OK",
   "nepes_reference_files": [
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_template_inventory.json",
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_template_inventory.md",
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_chair_summary.md",
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\nepes_tech_chair_summary.md",
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_full_appendix.json",
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\nepes_tech_full_appendix.md",
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_ip_evidence_composite.json",
-    "C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech\\_nepes_reference_schema\\tech_to_value_bridge_ip_evidence_adjusted.json"
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/tech_template_inventory.json",
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/tech_template_inventory.md",
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/tech_chair_summary.md",
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/nepes_tech_chair_summary.md",
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/tech_full_appendix.json",
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/nepes_tech_full_appendix.md",
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/tech_ip_evidence_composite.json",
+    "data/반도체/SFA반도체/tech/_nepes_reference_schema/tech_to_value_bridge_ip_evidence_adjusted.json"
   ],
   "alias_files_created": [],
-  "kipris_plus_network_enabled": true,
+  "kipris_plus_network_enabled": false,
+  "existing_kipris_data": {
+    "exists": true,
+    "sample_paths": [
+      "data/반도체/SFA반도체/tech/sfa_semicon_kipris_bibliographic_normalized.csv",
+      "data/반도체/SFA반도체/tech/sfa_semicon_kipris_citations_normalized.csv",
+      "data/반도체/SFA반도체/tech/sfa_semicon_kipris_claims_normalized.csv",
+      "data/반도체/SFA반도체/tech/sfa_semicon_kipris_family_normalized.csv",
+      "data/반도체/SFA반도체/tech/sfa_semicon_kipris_patents_normalized.csv",
+      "data/반도체/SFA반도체/tech/sfa_semicon_kipris_tech_ml_features.json",
+      "data/반도체/SFA반도체/tech/tech_ip_citation_features.json",
+      "data/반도체/SFA반도체/tech/tech_ip_claim_features.json",
+      "data/반도체/SFA반도체/tech/tech_ip_family_features.json",
+      "data/반도체/SFA반도체/tech/tech_ip_legal_features.json",
+      "data/반도체/_sector_common/tech/kipris_build_summary.json",
+      "data/반도체/_sector_common/tech/kipris_plus_fetch_summary.json"
+    ],
+    "count": 16
+  },
   "kipris_plus_network_config": {
     "has_key": true,
+    "has_biblio_endpoint": true,
     "has_claims_endpoint": true,
     "has_citation_endpoint": true,
     "has_family_endpoint": true,
-    "mode": "plus_network"
+    "mode": "existing_local_or_common_data"
   },
   "max_patents": 0,
   "kipris_plus_components_requested": [
+    "bibliographic",
     "citation",
     "claims",
     "family"
@@ -38,117 +58,85 @@
       "step": "build_tech_excel_quantified_metrics",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T14:04:35",
-      "ended_at": "2026-05-20T14:04:38",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir sfa_semicon"
+      "started_at": "2026-05-25T04:06:44",
+      "ended_at": "2026-05-25T04:06:48",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir sfa_semicon"
     },
     {
       "step": "prepare_kipris_bibliographic_normalized",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-20T14:04:38",
-      "ended_at": "2026-05-20T14:04:40",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-25T04:06:48",
+      "ended_at": "2026-05-25T04:06:49",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
     },
     {
       "step": "build_kipris_tech_ml_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T14:04:40",
-      "ended_at": "2026-05-20T14:04:41",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+      "started_at": "2026-05-25T04:06:49",
+      "ended_at": "2026-05-25T04:06:51",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
     },
     {
       "step": "build_tech_ip_legal_features",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T14:04:41",
-      "ended_at": "2026-05-20T14:04:42",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
-    },
-    {
-      "step": "fetch_kipris_plus_claims",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T14:04:42",
-      "ended_at": "2026-05-20T14:04:43",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_claims.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param accessKey --app-param applicationNumber"
-    },
-    {
-      "step": "fetch_kipris_plus_citations",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T14:04:43",
-      "ended_at": "2026-05-20T14:04:45",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_citations.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon --max-patents 0 --sleep-sec 0.6 --timeout 60"
-    },
-    {
-      "step": "fetch_kipris_plus_family",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T14:04:45",
-      "ended_at": "2026-05-20T14:04:46",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\fetch_kipris_plus_family.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon --max-patents 0 --sleep-sec 0.6 --timeout 60 --key-param ServiceKey --app-param applicationNumber"
+      "started_at": "2026-05-25T04:06:51",
+      "ended_at": "2026-05-25T04:06:53",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
     },
     {
       "step": "build_tech_ip_fallback_features",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-20T14:04:46",
-      "ended_at": "2026-05-20T14:04:46",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-25T04:06:53",
+      "ended_at": "2026-05-25T04:06:53",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
     },
     {
       "step": "build_tech_ip_evidence_composite",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T14:04:46",
-      "ended_at": "2026-05-20T14:04:47",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+      "started_at": "2026-05-25T04:06:53",
+      "ended_at": "2026-05-25T04:06:53",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
     },
     {
       "step": "build_patent_semantic_fallback",
-      "status": "FAILED",
-      "returncode": 1,
-      "started_at": "2026-05-20T14:04:47",
-      "ended_at": "2026-05-20T14:04:51",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\build_patent_semantic_fallback.py --company-dir sfa_semicon --company SFA반도체"
+      "status": "DONE",
+      "returncode": 0,
+      "started_at": "2026-05-25T04:06:53",
+      "ended_at": "2026-05-25T04:07:01",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_patent_semantic_fallback.py --company-dir sfa_semicon --company SFA반도체"
     },
     {
       "step": "run_tech_ip_ml",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T14:04:51",
-      "ended_at": "2026-05-20T14:04:54",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ip_ml.py --company-dir sfa_semicon"
+      "started_at": "2026-05-25T04:07:01",
+      "ended_at": "2026-05-25T04:07:05",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ip_ml.py --company-dir sfa_semicon"
     },
     {
       "step": "run_tech_ml_signal",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T14:04:54",
-      "ended_at": "2026-05-20T14:04:57",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\run_tech_ml_signal.py --company-dir sfa_semicon --company SFA반도체"
+      "started_at": "2026-05-25T04:07:05",
+      "ended_at": "2026-05-25T04:07:19",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ml_signal.py --company-dir sfa_semicon --company SFA반도체"
     },
     {
       "step": "check_ip_evidence_bridge_one",
       "status": "DONE",
       "returncode": 0,
-      "started_at": "2026-05-20T14:04:57",
-      "ended_at": "2026-05-20T14:04:58",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.8\\data\\반도체\\SFA반도체\\tech --slug sfa_semicon --company-name SFA반도체"
-    },
-    {
-      "step": "main_py_tech_agent",
-      "status": "DONE",
-      "returncode": 0,
-      "started_at": "2026-05-20T14:04:58",
-      "ended_at": "2026-05-20T14:05:14",
-      "cmd": "C:\\Agent_6.8\\.venv\\Scripts\\python.exe C:\\Agent_6.8\\main.py tech --company-dir sfa_semicon --company SFA반도체"
+      "started_at": "2026-05-25T04:07:19",
+      "ended_at": "2026-05-25T04:07:19",
+      "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech --slug sfa_semicon --company-name SFA반도체"
     }
   ],
   "artifacts": {
-    "file_count": 84,
+    "file_count": 87,
     "required_missing": [],
     "optional_exists": {
       "source_csv": true,
@@ -173,6 +161,9 @@
       "sfa_semicon_kipris_claims_normalized.csv",
       "sfa_semicon_kipris_family_normalized.csv",
       "sfa_semicon_kipris_patents_normalized.csv",
+      "sfa_semicon_kipris_plus_bibliographic_request_log.json",
+      "sfa_semicon_kipris_plus_bibliographic_summary.json",
+      "sfa_semicon_kipris_plus_bibliographic_summary.md",
       "sfa_semicon_kipris_plus_claim_request_targets.csv",
       "sfa_semicon_kipris_plus_family_request_targets.csv",
       "sfa_semicon_kipris_plus_request_targets.csv",

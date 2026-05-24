@@ -1,16 +1,16 @@
 # DB하이텍 Tech Evidence Harvest v11
 
-- 문서: 3
+- 문서: 4
 - 통과 URL: 0
 - 제외 URL: 0
-- 정량 신호: 44
+- 정량 신호: 42
 - 템플릿 사용: framework_only: base/formula sheet source plan, no company-example content copied as evidence
 
 ## 품질 플래그
 - DART 사업보고서 본문 미수집: DART_API_KEY 또는 stock_code 확인 필요
 - 공식 홈페이지/IR 본문 미수집: company.yaml URL 또는 네트워크 접근 확인 필요
 - KIPRIS Tech ML features merged into Tech Agent runtime outputs.
-- 특허/IP: 특허 원천 파일은 있으나 정규화 가능한 레코드가 없습니다.
+- 특허/IP: 특허 레코드는 있으나 출원인/권리자 회사명 매칭이 약합니다. applicant 검색어를 확인하세요.
 
 ## 엑셀 틀 기반 대분류/항목별 직접 추출 요약
 
@@ -23,10 +23,10 @@
 - 정량화: 기술 키워드 등장 빈도: 130회 [공정 46회, 양산 31회, 수율 23회, AI 14회, EV 7회] / 확인 핵심 기술 수: 7개 [공정, 양산, 수율, AI, EV]
 
 #### 적용 방식
-- 정량화: 적용 제품/공정 수: 1개 [EMI] / 성능/공정 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 적용 제품/공정 수: 1개 [EMI] / 성능/공정 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 핵심 성능 요소
-- 정량화: 적용 제품/공정 수: 1개 [EMI] / 성능/공정 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 적용 제품/공정 수: 1개 [EMI] / 성능/공정 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 ### 핵심 제품/서비스 (수익성 기여)
 - 대 출처 기준: 사업 보고서 - 매출 구성 홈페이지 매출구성 IR 발표자료
@@ -48,13 +48,13 @@
 - 정량화 기준: 성능 개선율 %, 원가 절감률 %, 처리속도, 불량률 감소, 수명 증가, 고객사 수
 
 #### 고객 효익
-- 정량화: 고객 효익 키워드 수: 0개 / 효익 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock] / 수식 시트 매칭 지표 수: 1개 [고객사 수]
+- 정량화: 고객 효익 키워드 수: 0개 / 효익 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 경쟁 제품 대비 장점
-- 정량화: 고객 효익 키워드 수: 0개 / 효익 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock] / 수식 시트 매칭 지표 수: 1개 [고객사 수]
+- 정량화: 고객 효익 키워드 수: 0개 / 효익 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 실제 적용 사례
-- 정량화: 고객 효익 키워드 수: 0개 / 효익 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock] / 수식 시트 매칭 지표 수: 1개 [고객사 수]
+- 정량화: 고객 효익 키워드 수: 0개 / 효익 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 ### 경쟁 우위/대체가능성 (진입장벽)
 - 대 출처 기준: 사업보고서 / 특허 / 기사
@@ -62,18 +62,18 @@
 - 정량화 기준: 등록 특허 수, 인증 수, 주요 고객 승인 수, 고객 전환 기간, 레퍼런스 건수
 
 #### 등록 특허
-- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 0건 / 장벽 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 1건 [dbhitek_kipris_plus_bibliographic_raw.csv] / 장벽 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 제조 노하우
-- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 0건
-- 핵심 근거: DB하이텍은 Universe CSV에서 '파운드리/제조' peer_group으로 분류되어 있습니다.
-  - 출처: local_data: data\반도체\DB하이텍\tech\source\dbhitek_tech_local_proxy_evidence.md
+- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 1건 [dbhitek_kipris_plus_bibliographic_raw.csv] / 장벽 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
+- 핵심 근거: 1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000 | 1009963540000 | 소멸 | 소멸 | 소멸 | 커패시터 및 그 제조 방법 | 커패시터 및 그 제조 방법 | 주식회사 디비하이텍 | 주식회사 디비하이텍 | 20080630 | 2008 | 20100107 | 20
+  - 출처: patent: data\반도체\DB하이텍\tech\source\dbhitek_kipris_plus_bibliographic_raw.csv
 
 #### 고객사 레퍼런스
-- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 0건 / 장벽 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 1건 [dbhitek_kipris_plus_bibliographic_raw.csv] / 장벽 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 대체가능성
-- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 0건 / 장벽 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 특허/산업재산권 근거 문서 수: 1건 [dbhitek_kipris_plus_bibliographic_raw.csv] / 장벽 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 ### 활용 및 확장 산업 (확장성)
 - 대 출처 기준: 사업보고서, 공식 홈페이지, IR, 특허/공시
@@ -101,13 +101,13 @@
 - 정량화 기준: 키워드 빈도, 제품/공정 수, 매출/성장률, 특허/인증/고객 적용 건수
 
 #### 인증/승인
-- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 장벽 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 장벽 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 양산 난이도
-- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 장벽 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 장벽 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 전환 비용
-- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 장벽 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: 진입장벽/대체난이도 신호 수: 0개 / 장벽 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 ### R&D 강도 (투자 지속성)
 - 대 출처 기준: 사업보고서, 공식 홈페이지, IR, 특허/공시
@@ -115,10 +115,10 @@
 - 정량화 기준: 키워드 빈도, 제품/공정 수, 매출/성장률, 특허/인증/고객 적용 건수
 
 #### 연구개발비
-- 정량화: R&D/투자 신호 수: 0개 / R&D 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: R&D/투자 신호 수: 0개 / R&D 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 개발 과제
-- 정량화: R&D/투자 신호 수: 0개 / R&D 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: R&D/투자 신호 수: 0개 / R&D 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]
 
 #### 설비투자/인력
-- 정량화: R&D/투자 신호 수: 0개 / R&D 관련 정량 수치: 1건 [ame: DB하이텍 company_slug: dbhitek stock_code: 000990 peer_group: 파운드리/제조 evidence_status: FALLBACK_LOCAL_PROXY universe_lock]
+- 정량화: R&D/투자 신호 수: 0개 / R&D 관련 정량 수치: 1건 [1020080062672 | 1020080062672 | 1020100002694 | 1020100002694 | 1009963540000]

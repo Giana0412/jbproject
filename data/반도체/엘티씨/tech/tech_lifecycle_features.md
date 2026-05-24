@@ -4,7 +4,7 @@
 - status: OK
 - overall_lifecycle_stage: STABLE_MATURITY
 - overall_lifecycle_score: 54.12
-- source_patent_csv: `C:\Agent_6.8\data\반도체\엘티씨\tech\ltc_kipris_bibliographic_normalized.csv`
+- source_patent_csv: `data\반도체\엘티씨\tech\ltc_kipris_bibliographic_normalized.csv`
 
 ## Summary
 power_thermal_efficiency, semiconductor_test, semiconductor_materials 관련 출원이 장기간 누적되고 최근에도 유지되어 기술 수명주기는 성숙기 또는 안정화 단계로 해석됩니다. 차별화 강도는 제품 성능·고객 채택 근거와 함께 확인해야 합니다.

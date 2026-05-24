@@ -1,13 +1,13 @@
 {
   "version": "tech-investor-scorecard-v2",
-  "generated_at": "2026-05-20T11:14:50",
+  "generated_at": "2026-05-20T21:16:40",
   "company_slug": "dbhitek",
   "company_name": "DB하이텍",
-  "final_tech_investor_score": 43.31,
+  "final_tech_investor_score": 65.93,
   "final_tech_investor_grade": {
-    "code": "EVIDENCE_WEAK_OR_EARLY",
-    "label": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요",
-    "threshold": 0.0
+    "code": "COMMERCIALIZATION_WATCH",
+    "label": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
+    "threshold": 52.0
   },
   "score_policy": {
     "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
@@ -91,25 +91,25 @@
   "score_components": {
     "tech_to_value_bridge": {
       "label": "Tech-to-Value Bridge",
-      "score": 60.0,
+      "score": 92.86,
       "weight": 0.4,
       "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성",
       "meta": {
-        "raw_value": 21.0,
-        "base_bridge_score": 22.0,
-        "peer_adjusted_bridge_score": 21.0,
-        "final_bridge_score_after_ip_evidence": 21.0,
+        "raw_value": 32.5,
+        "base_bridge_score": 33.5,
+        "peer_adjusted_bridge_score": 32.5,
+        "final_bridge_score_after_ip_evidence": 32.5,
         "grade": "TECH_EVIDENCE_WEAK",
         "signal": "IP_EVIDENCE_WEAK"
       }
     },
     "ip_evidence_composite": {
       "label": "IP Evidence Composite",
-      "score": 14.29,
+      "score": 36.71,
       "weight": 0.2,
       "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질",
       "meta": {
-        "score": 14.29,
+        "score": 36.71,
         "bridge_signal": "IP_EVIDENCE_WEAK",
         "bridge_adjustment_points": -1.0,
         "data_coverage": null,
@@ -121,8 +121,8 @@
             "feature_status": "OK",
             "source_file": "data\\반도체\\DB하이텍\\tech\\tech_ip_legal_features.json",
             "weight": 0.25,
-            "score_estimated": 20.0,
-            "weighted_contribution_points": 5.0,
+            "score_estimated": 23.46,
+            "weighted_contribution_points": 5.87,
             "bridge_signal": "IP_LEGAL_STABILITY_WEAK",
             "bridge_adjustment_points": -1.0
           },
@@ -130,37 +130,37 @@
             "component": "claim_defense",
             "label_ko": "청구항 방어 범위",
             "status": "OK",
-            "feature_status": "NO_CLAIMS_COLLECTED",
+            "feature_status": "OK",
             "source_file": "data\\반도체\\DB하이텍\\tech\\tech_ip_claim_features.json",
             "weight": 0.3,
-            "score_estimated": 0.0,
-            "weighted_contribution_points": 0.0,
-            "bridge_signal": "IP_CLAIM_DATA_NOT_AVAILABLE",
+            "score_estimated": 47.57,
+            "weighted_contribution_points": 14.27,
+            "bridge_signal": "IP_CLAIM_SCOPE_NEUTRAL",
             "bridge_adjustment_points": 0.0
           },
           "citation_influence": {
             "component": "citation_influence",
             "label_ko": "인용 기반 기술 영향력",
             "status": "OK",
-            "feature_status": "NO_CITATIONS_COLLECTED",
+            "feature_status": "FALLBACK_ESTIMATED",
             "source_file": "data\\반도체\\DB하이텍\\tech\\tech_ip_citation_features.json",
             "weight": 0.25,
-            "score_estimated": 0.0,
-            "weighted_contribution_points": 0.0,
-            "bridge_signal": "IP_CITATION_DATA_NOT_AVAILABLE",
-            "bridge_adjustment_points": 0.0
+            "score_estimated": 28.12,
+            "weighted_contribution_points": 7.03,
+            "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED",
+            "bridge_adjustment_points": -0.5
           },
           "global_extension": {
             "component": "global_extension",
             "label_ko": "해외 패밀리 기반 글로벌 확장성",
             "status": "OK",
-            "feature_status": "NO_FAMILY_COLLECTED",
+            "feature_status": "OK",
             "source_file": "data\\반도체\\DB하이텍\\tech\\tech_ip_family_features.json",
             "weight": 0.2,
-            "score_estimated": 0.0,
-            "weighted_contribution_points": 0.0,
-            "bridge_signal": "IP_GLOBAL_EXTENSION_DATA_NOT_AVAILABLE",
-            "bridge_adjustment_points": -1.0
+            "score_estimated": 47.73,
+            "weighted_contribution_points": 9.55,
+            "bridge_signal": "IP_GLOBAL_EXTENSION_NEUTRAL",
+            "bridge_adjustment_points": 0.0
           }
         }
       }
@@ -185,35 +185,36 @@
     },
     "evidence_confidence": {
       "label": "근거 직접성·충분성",
-      "score": 40.0,
+      "score": 60.93,
       "weight": 0.15,
       "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성",
       "meta": {
-        "score": 40.0,
-        "evidence_count": 3,
-        "claim_count": 2,
-        "patent_count": 0,
+        "score": 60.93,
+        "evidence_count": 5,
+        "claim_count": 3,
+        "patent_count": 269,
         "excel_coverage_ratio": 0.0
       }
     },
     "commercialization_and_funding_signal": {
       "label": "사업화·성장자금 지속성",
-      "score": 37.0,
+      "score": 55.5,
       "weight": 0.1,
       "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도",
       "meta": {
-        "score": 37.0,
-        "detected_signal_groups": [],
+        "score": 55.5,
+        "detected_signal_groups": [
+          "commercial"
+        ],
         "detected_flags": {
           "rd": false,
-          "commercial": false,
+          "commercial": true,
           "government": false,
           "transfer": false,
           "funding": false
         },
         "recent_5y_patents": null,
         "warnings": [
-          "customer_mass_production_revenue_signal_limited",
           "rd_or_recent_patent_continuity_limited",
           "capital_raising_signal_not_explicitly_detected"
         ],
@@ -225,17 +226,17 @@
     {
       "component": "tech_to_value_bridge",
       "label": "Tech-to-Value Bridge",
-      "score": 60.0,
+      "score": 92.86,
       "weight": 0.4,
-      "weighted_score": 24.0,
+      "weighted_score": 37.144,
       "meaning": "기술이 고객 채택·양산·매출 전환으로 이어질 가능성"
     },
     {
       "component": "ip_evidence_composite",
       "label": "IP Evidence Composite",
-      "score": 14.29,
+      "score": 36.71,
       "weight": 0.2,
-      "weighted_score": 2.858,
+      "weighted_score": 7.342,
       "meaning": "권리 안정성·청구항·인용·패밀리 기반 특허 품질"
     },
     {
@@ -249,31 +250,31 @@
     {
       "component": "evidence_confidence",
       "label": "근거 직접성·충분성",
-      "score": 40.0,
+      "score": 60.93,
       "weight": 0.15,
-      "weighted_score": 6.0,
+      "weighted_score": 9.1395,
       "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성"
     },
     {
       "component": "commercialization_and_funding_signal",
       "label": "사업화·성장자금 지속성",
-      "score": 37.0,
+      "score": 55.5,
       "weight": 0.1,
-      "weighted_score": 3.7,
+      "weighted_score": 5.55,
       "meaning": "R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도"
     }
   ],
   "key_takeaways": [
-    "DB하이텍의 개인투자자용 Tech 최종 점수는 43.31/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
-    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(60.0)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+    "DB하이텍의 개인투자자용 Tech 최종 점수는 65.93/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.",
+    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(92.86)와 IP Evidence(36.71) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
     "투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
   ],
   "investor_evidence": [
     {
       "source": "tech_to_value",
       "title": "최종 Tech-to-Value Bridge",
-      "detail": "DB하이텍의 최종 기술-사업화 연결 점수는 21.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다.",
-      "value": 21.0,
+      "detail": "DB하이텍의 최종 기술-사업화 연결 점수는 32.5이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다.",
+      "value": 32.5,
       "unit": "점",
       "path": null,
       "strength": "상",
@@ -282,8 +283,8 @@
     {
       "source": "kipris_ip_evidence",
       "title": "IP Evidence Composite",
-      "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 14.29입니다.",
-      "value": 14.29,
+      "detail": "법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 36.71입니다.",
+      "value": 36.71,
       "unit": "점",
       "path": null,
       "strength": "상",
@@ -292,8 +293,8 @@
     {
       "source": "kipris_legal",
       "title": "권리 안정성",
-      "detail": "등록률 0.0, 존속률 0.0, 권리 안정성 점수 20.0를 확인했습니다.",
-      "value": 20.0,
+      "detail": "등록률 0.4238, 존속률 0.0526, 권리 안정성 점수 23.46를 확인했습니다.",
+      "value": 23.46,
       "unit": "점",
       "path": null,
       "strength": "중",
@@ -302,8 +303,8 @@
     {
       "source": "kipris_claim",
       "title": "청구항 방어력",
-      "detail": "청구항 수 0, 독립항 추정 0, claim defense score 0.0입니다.",
-      "value": 0.0,
+      "detail": "청구항 수 2136, 독립항 추정 475, claim defense score 47.57입니다.",
+      "value": 47.57,
       "unit": "점",
       "path": null,
       "strength": "중",
@@ -312,7 +313,7 @@
     {
       "source": "kipris_citation",
       "title": "인용 영향력",
-      "detail": "전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_DATA_NOT_AVAILABLE입니다.",
+      "detail": "전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다.",
       "value": null,
       "unit": "점",
       "path": null,
@@ -322,8 +323,8 @@
     {
       "source": "kipris_family",
       "title": "글로벌 패밀리 확장성",
-      "detail": "해외 패밀리 비중 0.0, 감지 지역 [], global extension score 0.0입니다.",
-      "value": 0.0,
+      "detail": "해외 패밀리 비중 0.3941, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 47.73입니다.",
+      "value": 47.73,
       "unit": "점",
       "path": null,
       "strength": "중",
@@ -332,7 +333,7 @@
     {
       "source": "tech_summary",
       "title": "Tech Agent 핵심 해석",
-      "detail": "DB하이텍의 개인투자자용 Tech 최종 점수는 43.31/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
+      "detail": "DB하이텍의 개인투자자용 Tech 최종 점수는 64.53/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.",
       "value": null,
       "unit": null,
       "path": null,
@@ -342,7 +343,7 @@
     {
       "source": "tech_summary",
       "title": "Tech Agent 핵심 해석",
-      "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(60.0)와 IP Evidence(14.29) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+      "detail": "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(92.86)와 IP Evidence(36.71) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
       "value": null,
       "unit": null,
       "path": null,

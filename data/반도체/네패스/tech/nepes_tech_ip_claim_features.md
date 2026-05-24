@@ -3,16 +3,16 @@
 ## 1. 핵심 지표
 
 - status: OK
-- target_patent_count: 420
-- patents_with_claims: 420
+- target_patent_count: 423
+- patents_with_claims: 423
 - claim_collection_coverage: 1.0
-- claim_count: 4785
-- independent_claim_count_estimated: 884
-- dependent_claim_count_estimated: 3901
-- avg_claim_chars: 172.15
-- avg_independent_claim_chars: 389.2
-- core_keyword_claim_rate: 0.585
-- registered_claim_patent_rate: 0.5738
+- claim_count: 4823
+- independent_claim_count_estimated: 890
+- dependent_claim_count_estimated: 3933
+- avg_claim_chars: 172.58
+- avg_independent_claim_chars: 389.34
+- core_keyword_claim_rate: 0.5859
+- registered_claim_patent_rate: 0.5721
 
 ## 2. Tech-to-Value Bridge 반영
 
