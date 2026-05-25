@@ -161,7 +161,14 @@ def clean_json(text: str) -> dict:
 
     cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", cleaned)
 
-    return json.loads(cleaned)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        import re as _re
+        cleaned = _re.sub(r',\s*}', '}', cleaned)
+        cleaned = _re.sub(r',\s*]', ']', cleaned)
+        cleaned = _re.sub(r':\s*"([^"]*?)\n([^"]*?)"', lambda m: ': "' + m.group(1) + ' ' + m.group(2) + '"', cleaned)
+        return json.loads(cleaned)
 
 
 def _normalize_content(content) -> str:
