@@ -151,32 +151,56 @@ def _find_date_column(df: pd.DataFrame) -> str | None:
     candidates = [
         "date",
         "Date",
+        "DATE",
         "날짜",
         "일자",
         "as_of_date",
+        "base_date",
+        "trade_date",
+        "trading_date",
+        "timestamp",
+        "datetime",
         "basDt",
         "basdt",
         "기준일",
     ]
-    for col in candidates:
-        if col in df.columns:
-            return col
+    if df is None or df.empty:
+        return None
 
+    lower_to_original = {str(c).lower().strip(): c for c in df.columns}
+    for col in candidates:
+        found = lower_to_original.get(str(col).lower().strip())
+        if found is None:
+            continue
+        parsed = pd.to_datetime(df[found], errors="coerce")
+        if parsed.notna().any():
+            return str(found)
+
+    # Do not infer numeric columns such as current_price as dates.  The old
+    # heuristic sometimes parsed a single numeric price as 1970-01-01 and made
+    # source_min_date wrong.  Only text/object columns with a date-like name or
+    # strong parse ratio are eligible for inference.
     best_col = None
     best_score = 0.0
     sample_size = min(len(df), 300)
     if sample_size <= 0:
         return None
-    for col in df.columns[:20]:
+    for col in df.columns[:30]:
+        series = df[col].head(sample_size)
+        if pd.api.types.is_numeric_dtype(series):
+            continue
         try:
-            parsed = pd.to_datetime(df[col].head(sample_size), errors="coerce")
+            parsed = pd.to_datetime(series, errors="coerce")
             score = float(parsed.notna().mean())
         except Exception:
             score = 0.0
-        if score > best_score:
-            best_score = score
+        col_text = str(col).lower()
+        name_hint = any(token in col_text for token in ("date", "time", "일자", "날짜", "기준"))
+        adjusted = score + (0.15 if name_hint else 0.0)
+        if adjusted > best_score:
+            best_score = adjusted
             best_col = str(col)
-    return best_col if best_score >= 0.5 else None
+    return best_col if best_col is not None and best_score >= 0.5 else None
 
 
 def _standardize_daily_frame(df: pd.DataFrame, *, source_name: str) -> tuple[pd.DataFrame, str | None, str | None]:
@@ -234,6 +258,113 @@ def _standardize_daily_frame(df: pd.DataFrame, *, source_name: str) -> tuple[pd.
     return grouped, source_min, source_max
 
 
+def _calendar_status_for_dates(dates: pd.Series, source_min: pd.Timestamp, source_max: pd.Timestamp) -> list[str]:
+    status: list[str] = []
+    for raw in dates:
+        ts = _parse_date(raw)
+        if ts is None:
+            status.append("calendar_unknown")
+        elif ts < source_min:
+            status.append("calendar_backfilled_from_first_available")
+        elif ts > source_max:
+            status.append("calendar_extended_ffill")
+        else:
+            status.append("source_or_merged")
+    return status
+
+
+def _calendar_extend_source_frame(
+    df: pd.DataFrame,
+    *,
+    start_date: str,
+    end_date: str,
+) -> tuple[pd.DataFrame, str | None, str | None, int]:
+    """Extend one market source CSV to a daily 2021~latest calendar.
+
+    This is intentionally limited to market_intake source CSVs.  It does not
+    create external facts; dates before the first source row are backfilled from
+    the first available row, and dates after the last source row are forward
+    filled.  The per-row status column records which rows are original/merged,
+    backfilled, or forward-filled.
+    """
+    if df is None or df.empty:
+        return pd.DataFrame(columns=["date"]), None, None, 0
+
+    date_col = _find_date_column(df)
+    if date_col is None:
+        return df.copy(), None, None, 0
+
+    start_ts = _parse_date(start_date) or pd.Timestamp(DEFAULT_START_DATE)
+    end_ts = _parse_date(end_date) or pd.Timestamp(_default_end_date())
+    if end_ts < start_ts:
+        end_ts = start_ts
+
+    work = df.copy()
+    work["date"] = pd.to_datetime(work[date_col], errors="coerce").dt.normalize()
+    work = work.dropna(subset=["date"])
+    if work.empty:
+        return pd.DataFrame(columns=["date"]), None, None, 0
+
+    source_min_ts = pd.Timestamp(work["date"].min()).normalize()
+    source_max_ts = pd.Timestamp(work["date"].max()).normalize()
+    source_min = source_min_ts.strftime("%Y-%m-%d")
+    source_max = source_max_ts.strftime("%Y-%m-%d")
+
+    drop_cols = []
+    for col in list(work.columns):
+        if col != "date" and str(col) == str(date_col):
+            drop_cols.append(col)
+    if drop_cols:
+        work = work.drop(columns=drop_cols, errors="ignore")
+
+    for col in list(work.columns):
+        if col == "date":
+            continue
+        if work[col].dtype == bool:
+            work[col] = work[col].astype(int)
+
+    numeric_cols = [c for c in work.columns if c != "date" and pd.api.types.is_numeric_dtype(work[c])]
+    non_numeric_cols = [c for c in work.columns if c != "date" and c not in numeric_cols]
+    aggregations: dict[str, str] = {c: "mean" for c in numeric_cols}
+    aggregations.update({c: "first" for c in non_numeric_cols})
+    if aggregations:
+        grouped = work.groupby("date", as_index=False).agg(aggregations)
+    else:
+        grouped = work[["date"]].drop_duplicates().copy()
+
+    calendar = pd.DataFrame({"date": pd.date_range(start_ts, end_ts, freq="D")})
+    merged = calendar.merge(grouped, on="date", how="left")
+    original_missing = int(merged.drop(columns=["date"], errors="ignore").isna().any(axis=1).sum()) if len(merged.columns) > 1 else 0
+
+    value_cols = [c for c in merged.columns if c != "date"]
+    if value_cols:
+        merged[value_cols] = merged[value_cols].ffill().bfill()
+        try:
+            merged[value_cols] = merged[value_cols].infer_objects(copy=False)
+        except Exception:
+            pass
+
+    merged["market_source_calendar_fill_status"] = _calendar_status_for_dates(merged["date"], source_min_ts, source_max_ts)
+    merged["market_source_original_min_date"] = source_min
+    merged["market_source_original_max_date"] = source_max
+    merged["market_source_calendar_start_date"] = start_ts.strftime("%Y-%m-%d")
+    merged["market_source_calendar_end_date"] = end_ts.strftime("%Y-%m-%d")
+    merged["market_source_calendar_generated_at"] = datetime.now().isoformat(timespec="seconds")
+    merged["date"] = merged["date"].dt.strftime("%Y-%m-%d")
+    return merged, source_min, source_max, original_missing
+
+
+def _write_market_source_csv(df: pd.DataFrame, *, filename: str, excel_dir: Path, sector_dir: Path) -> Path:
+    target = excel_dir / filename
+    target.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(target, index=False, encoding="utf-8-sig")
+
+    sector_target = sector_dir / filename
+    sector_target.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(sector_target, index=False, encoding="utf-8-sig")
+    return target
+
+
 def _copy_if_changed(src: Path, dst: Path) -> bool:
     try:
         if not src.exists() or not src.is_file():
@@ -277,10 +408,13 @@ def mirror_sector_market_sources_to_market_excel(field: str = "반도체") -> di
     for filename in CANONICAL_SOURCE_FILES:
         src = sector_dir / filename
         dst = excel_dir / filename
-        if src.exists():
-            _copy_if_changed(src, dst)
+        # data/market_excel is now the canonical working source for market_intake.
+        # If the user has already refreshed that file to a wider 2021~latest
+        # calendar, do not overwrite it with the older sector_common copy.
+        if dst.exists():
             copied_files.append(rel_project_path(dst))
-        elif dst.exists():
+        elif src.exists():
+            _copy_if_changed(src, dst)
             copied_files.append(rel_project_path(dst))
         else:
             missing.append(filename)
@@ -321,10 +455,19 @@ def _load_source_frames(field: str, *, network_update: bool, start_date: str, en
             if filename == "market_external_daily_v44.csv" and external_frame is not None and not external_frame.empty:
                 df = _combine_existing_and_network_external(df, external_frame)
                 notes.append("market_external_daily_v44.csv was refreshed with yfinance-compatible market indices where available.")
-                refreshed_path = excel_dir / filename
-                df.to_csv(refreshed_path, index=False, encoding="utf-8-sig")
-                (sector_dir / filename).parent.mkdir(parents=True, exist_ok=True)
-                df.to_csv(sector_dir / filename, index=False, encoding="utf-8-sig")
+
+            extended, original_min, original_max, filled_count = _calendar_extend_source_frame(
+                df,
+                start_date=start_date,
+                end_date=end_date,
+            )
+            if original_min and original_max:
+                df = extended
+                path = _write_market_source_csv(df, filename=filename, excel_dir=excel_dir, sector_dir=sector_dir)
+                notes.append(
+                    f"{filename} calendar-normalized to {start_date}~{end_date} "
+                    f"(original {original_min}~{original_max}, filled_rows={filled_count})."
+                )
         except Exception as exc:
             warnings.append(f"read failed {filename}: {exc}")
             continue
