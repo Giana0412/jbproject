@@ -1,12 +1,18 @@
 {
   "pipeline": "valuation_intake",
   "status": "OK",
-  "created_at": "2026-05-20T10:21:01",
-  "started_at": "2026-05-20T10:19:49",
+  "created_at": "2026-05-25T09:46:43",
+  "started_at": "2026-05-25T09:44:51",
   "company": "네패스",
   "company_dir": "nepes",
   "skip_network": false,
-  "years": 5,
+  "years": 6,
+  "start_date": "2021-01-01",
+  "end_date": "2026-05-25",
+  "collection_range": {
+    "start_date": "2021-01-01",
+    "end_date": "2026-05-25"
+  },
   "outputs": {
     "intake_dir": "data/반도체/네패스/valuation/intake",
     "valuation_source_map": "data/반도체/네패스/valuation/intake/valuation_source_map.json",
@@ -28,7 +34,7 @@
   "counts": {
     "raw_dart_accounts": 1488,
     "normalized_financial_years": 5,
-    "price_rows": 1221,
+    "price_rows": 1316,
     "share_count_rows": 20,
     "market_snapshot_metric_count": 18,
     "peer_rows": 5,
@@ -37,25 +43,25 @@
     "template_archetypes": 9
   },
   "price_summary": {
-    "latest_close": 26750.0,
-    "first_close": 37900.0,
-    "return_total": -0.2941952506596306,
-    "return_1y": 2.4383033419023135,
-    "volatility_annualized": 0.5684922785807935,
-    "mdd": -0.8636155606407323,
-    "high_52w": 34800.0,
-    "low_52w": 6890.0,
+    "latest_close": 36950.0,
+    "first_close": 43250.0,
+    "return_total": -0.1456647398843931,
+    "return_1y": 3.830065359477124,
+    "volatility_annualized": 0.5648120661684694,
+    "mdd": -0.873594909862142,
+    "high_52w": 36950.0,
+    "low_52w": 7140.0,
     "shares_outstanding": 23059202.0,
-    "market_cap": 616833653500.0,
-    "latest_volume": 82934.0,
-    "latest_trading_value": 2218484500.0,
-    "avg_trading_value_20d": 15656479022.5,
-    "avg_volume_20d": 492142.5,
-    "turnover_latest": 0.0035965685195871043,
-    "turnover_20d": 0.021342564239647147,
-    "price_rows": 1221,
-    "price_start": "2021-05-20",
-    "price_end": "2026-05-20"
+    "market_cap": 852037513900.0,
+    "latest_volume": 515660.0,
+    "latest_trading_value": 19053637000.0,
+    "avg_trading_value_20d": 18093980227.5,
+    "avg_volume_20d": 554088.6,
+    "turnover_latest": 0.022362439081803437,
+    "turnover_20d": 0.024028958157355142,
+    "price_rows": 1316,
+    "price_start": "2021-01-04",
+    "price_end": "2026-05-22"
   },
   "share_summary": {
     "shares_outstanding": 23059202.0,
@@ -65,10 +71,10 @@
   },
   "reference_universe_summary": {
     "status": "OK",
-    "created_at": "2026-05-20T10:19:49",
+    "created_at": "2026-05-25T09:44:52",
     "reference_universe_rows": 208,
     "focus_rows": 40,
-    "focal_5_rows": 5,
+    "focal_5_rows": 30,
     "target_company": "네패스",
     "target_peer_group": "후공정/패키징/테스트",
     "target_peer_group_size": 45,
@@ -110,26 +116,59 @@
     },
     "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
     "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-    "exported_at": "2026-05-20T10:19:49"
+    "exported_at": "2026-05-25T09:44:52"
   },
   "diagnostics": [
     "DART API key detected for valuation intake.",
     "DART corp_code resolved from cache for 네패스/033640.",
     "DART financial rows collected: 2021=283, 2022=316, 2023=303, 2024=275, 2025=311",
-    "yfinance price rows for 033640.KQ: 1221",
-    "price provider selected: yfinance, rows=1221",
+    "local financial fallback loaded rows=3 from C:\\Agent_6.9\\data\\반도체\\네패스\\finance\\네패스_재무.csv.",
+    "yfinance price rows for 033640.KQ: 1316",
+    "price provider selected: yfinance, rows=1316",
+    "local price fallback loaded rows=1316 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
     "DART corp_code resolved from cache for 네패스/033640.",
     "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, bps_naver",
-    "peer:nepes: price provider selected: yfinance, rows=728",
+    "peer:nepes: local price fallback loaded rows=1316 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
     "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
-    "peer:hanmi: price provider selected: yfinance, rows=728",
+    "peer:hanmi: local price fallback loaded rows=1317 from C:\\Agent_6.9\\data\\반도체\\한미반도체\\valuation\\intake\\valuation_price_history.csv.",
     "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
-    "peer:hansol: price provider selected: yfinance, rows=728",
+    "peer:hansol: local price fallback loaded rows=1222 from C:\\Agent_6.9\\data\\반도체\\한솔케미칼\\valuation\\intake\\valuation_price_history.csv.",
     "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
-    "peer:duksan: price provider selected: yfinance, rows=728",
+    "peer:duksan: local price fallback loaded rows=1221 from C:\\Agent_6.9\\data\\반도체\\덕산테코피아\\valuation\\intake\\valuation_price_history.csv.",
     "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
-    "peer:ltc: price provider selected: yfinance, rows=727",
+    "peer:ltc: local price fallback loaded rows=1220 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
     "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
     "Market snapshot enriched with live/derived metrics count=18."
-  ]
+  ],
+  "as_of_date": "",
+  "eval_valuation_enhancer": {
+    "version": "v35",
+    "as_of_date": "",
+    "intake_files": [
+      "company_profile.json",
+      "financials_raw.csv",
+      "financials_normalized.csv",
+      "price_history.csv",
+      "shares_outstanding.csv",
+      "dilution_events.csv",
+      "valuation_assumptions.csv",
+      "peer_multiples.csv",
+      "dcf_inputs.json",
+      "relative_valuation_inputs.json",
+      "cross_agent_signals_for_valuation.json"
+    ],
+    "row_counts": {
+      "financials_normalized": 5,
+      "price_history": 1316,
+      "shares_outstanding": 16,
+      "dilution_events": 1,
+      "peer_multiples": 5,
+      "valuation_assumptions": 1
+    },
+    "sector_common_dir": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\valuation",
+    "notes": [
+      "All dated rows are filtered to VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE when provided.",
+      "No Buy/Hold/Sell thresholds are applied here; only continuous feature signals are prepared."
+    ]
+  }
 }

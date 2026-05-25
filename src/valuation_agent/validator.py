@@ -86,7 +86,7 @@ def validate_valuation(context: Any, normalized: list[dict[str, Any]], wacc: dic
 
     if workbook_path is not None:
         if workbook_path.exists():
-            audit_trail.append({"step": "workbook_created", "status": "OK", "path": str(workbook_path)})
+            audit_trail.append({"step": "workbook_available", "status": "OK", "path": str(workbook_path)})
         else:
             add("HIGH", "WORKBOOK_MISSING", "valuation workbook 파일이 생성되지 않았습니다.")
 

@@ -3,7 +3,9 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from typing import Any, Sequence
 
@@ -20,6 +22,25 @@ from data_intake.tech_intake.runner import run_tech_intake
 DEFAULT_AGENTS = ["macro", "market", "issue", "finance", "tech", "valuation"]
 DIRECT_AGENT_ONLY_AGENTS: set[str] = set()
 LEGACY_KNOWN_AGENTS = ["macro", "market", "issue", "finance", "tech", "valuation"]
+AGENT_ALIASES = {
+    "macro-intake": "macro",
+    "macro_intake": "macro",
+    "market-intake": "market",
+    "market_intake": "market",
+    "issue-intake": "issue",
+    "issue_intake": "issue",
+    "finance-intake": "finance",
+    "finance_intake": "finance",
+    "tech-intake": "tech",
+    "tech_intake": "tech",
+    "valuation-intake": "valuation",
+    "valuation_intake": "valuation",
+}
+
+
+def _normalize_agent_name(value: str) -> str:
+    item = str(value or "").strip().lower().replace("_agent", "").replace("-agent", "")
+    return AGENT_ALIASES.get(item, item)
 
 
 def _split_agents(value: str | None) -> list[str]:
@@ -27,7 +48,7 @@ def _split_agents(value: str | None) -> list[str]:
         return DEFAULT_AGENTS[:]
     items: list[str] = []
     for chunk in value.replace(";", ",").split(","):
-        item = chunk.strip().lower().replace("_agent", "").replace("-agent", "")
+        item = _normalize_agent_name(chunk)
         if item:
             items.append(item)
     return items or DEFAULT_AGENTS[:]
@@ -35,6 +56,21 @@ def _split_agents(value: str | None) -> list[str]:
 
 def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        value = str(os.getenv(name, "")).strip()
+        return int(value) if value else default
+    except Exception:
+        return default
 
 
 def _direct_agent_only_record(agent: str) -> dict[str, Any]:
@@ -267,6 +303,117 @@ def _call_optional_intake(agent: str, *, company_dir: str, company: str, field: 
     }
 
 
+def _run_selected_intake_agent(
+    agent: str,
+    *,
+    company_dir: str,
+    company: str,
+    field: str,
+    continue_on_error: bool,
+    tech_max_patents: int | None,
+    tech_sleep_sec: float | None,
+    tech_timeout: int | None,
+    tech_force_fetch: bool,
+    skip_network: bool,
+    tech_skip_network: bool,
+    tech_skip_agent: bool,
+    tech_kipris_plus_components: str | None,
+    finance_mode: str,
+    finance_years: list[int] | None,
+) -> dict[str, Any]:
+    if agent in DIRECT_AGENT_ONLY_AGENTS:
+        print(f"\n[Data Intake] {agent} intake 생략 → {agent}_agent 직접 실행 대상")
+        record = _direct_agent_only_record(agent)
+        print(f"[Data Intake] {agent} intake 생략 완료")
+        return record
+
+    if agent == "macro" and skip_network:
+        print("\n[Data Intake] macro intake 생략 → --skip-network")
+        record = _network_skipped_record("macro", company_dir=company_dir, company=company, field=field)
+        print("[Data Intake] macro intake 생략 완료")
+        return record
+
+    if agent == "finance":
+        print("\n[Data Intake] finance intake 시작")
+        record = _run_finance_intake(
+            company_dir=company_dir,
+            company=company,
+            field=field,
+            skip_network=skip_network,
+            force_fetch=tech_force_fetch,
+            continue_on_error=continue_on_error,
+            mode=finance_mode,
+            years=finance_years,
+        )
+        print("[Data Intake] finance intake 완료")
+        return record
+
+    if agent == "valuation":
+        print("\n[Data Intake] valuation intake 시작")
+        try:
+            from data_intake.valuation_intake.runner import run_valuation_intake
+
+            record = run_valuation_intake(
+                company_dir=company_dir,
+                company=company,
+                field=field,
+                skip_network=skip_network,
+                force_fetch=tech_force_fetch,
+                continue_on_error=continue_on_error,
+            )
+        except Exception as exc:
+            tb = traceback.format_exc()
+            print(f"[Data Intake] valuation intake error: {exc}")
+            print(tb)
+            if not continue_on_error:
+                raise
+            record = {"agent": "valuation", "status": "FAILED_EXCEPTION", "error": str(exc), "traceback": tb}
+        print("[Data Intake] valuation intake 완료")
+        return record
+
+    if agent == "tech":
+        print("\n[Data Intake] tech intake 시작")
+        try:
+            record = run_tech_intake(
+                company_dir=company_dir,
+                company=company,
+                field=field,
+                max_patents=tech_max_patents,
+                sleep_sec=tech_sleep_sec,
+                timeout=tech_timeout,
+                force_fetch=tech_force_fetch,
+                skip_network=tech_skip_network,
+                skip_agent=tech_skip_agent,
+                kipris_plus_components=tech_kipris_plus_components,
+                continue_on_error=continue_on_error,
+            )
+        except Exception as exc:
+            tb = traceback.format_exc()
+            print(f"[Data Intake] tech intake error: {exc}")
+            print(tb)
+            if not continue_on_error:
+                raise
+            record = {
+                "agent": "tech",
+                "status": "FAILED_EXCEPTION",
+                "error": str(exc),
+                "traceback": tb,
+            }
+        print("[Data Intake] tech intake 완료")
+        return record
+
+    print(f"\n[Data Intake] {agent} intake 시작")
+    record = _call_optional_intake(
+        agent,
+        company_dir=company_dir,
+        company=company,
+        field=field,
+        continue_on_error=continue_on_error,
+    )
+    print(f"[Data Intake] {agent} intake 완료")
+    return record
+
+
 def run_data_intake(
     *,
     company_dir: str,
@@ -284,10 +431,12 @@ def run_data_intake(
     tech_kipris_plus_components: str | None = None,
     finance_mode: str = "all",
     finance_years: list[int] | None = None,
+    parallel: bool | None = None,
+    max_workers: int | None = None,
 ) -> dict[str, Any]:
     field = normalize_field_name(field)
     selected = agents or DEFAULT_AGENTS[:]
-    selected = [str(a).strip().lower() for a in selected if str(a).strip()]
+    selected = [_normalize_agent_name(str(a)) for a in selected if str(a).strip()]
 
     print("=" * 88)
     print(f"Data Intake 실행: {company} / {company_dir}")
@@ -296,94 +445,57 @@ def run_data_intake(
     print("=" * 88)
 
     records: list[dict[str, Any]] = []
-    for agent in selected:
-        if agent in DIRECT_AGENT_ONLY_AGENTS:
-            print(f"\n[Data Intake] {agent} intake 생략 → {agent}_agent 직접 실행 대상")
-            records.append(_direct_agent_only_record(agent))
-            print(f"[Data Intake] {agent} intake 생략 완료")
-            continue
+    use_parallel = _env_bool("DATA_INTAKE_PARALLEL", False) if parallel is None else bool(parallel)
+    worker_count = max_workers if max_workers is not None else _env_int("DATA_INTAKE_MAX_WORKERS", min(4, len(selected) or 1))
+    worker_count = max(1, min(int(worker_count), len(selected) or 1))
 
-        if agent == "macro" and skip_network:
-            print("\n[Data Intake] macro intake 생략 → --skip-network")
-            records.append(_network_skipped_record("macro", company_dir=company_dir, company=company, field=field))
-            print("[Data Intake] macro intake 생략 완료")
-            continue
+    common_kwargs = {
+        "company_dir": company_dir,
+        "company": company,
+        "field": field,
+        "continue_on_error": continue_on_error,
+        "tech_max_patents": tech_max_patents,
+        "tech_sleep_sec": tech_sleep_sec,
+        "tech_timeout": tech_timeout,
+        "tech_force_fetch": tech_force_fetch,
+        "skip_network": skip_network,
+        "tech_skip_network": tech_skip_network,
+        "tech_skip_agent": tech_skip_agent,
+        "tech_kipris_plus_components": tech_kipris_plus_components,
+        "finance_mode": finance_mode,
+        "finance_years": finance_years,
+    }
 
-        if agent == "finance":
-            print("\n[Data Intake] finance intake 시작")
-            records.append(
-                _run_finance_intake(
-                    company_dir=company_dir,
-                    company=company,
-                    field=field,
-                    skip_network=skip_network,
-                    force_fetch=tech_force_fetch,
-                    continue_on_error=continue_on_error,
-                    mode=finance_mode,
-                    years=finance_years,
-                )
-            )
-            print("[Data Intake] finance intake 완료")
-        elif agent == "valuation":
-            print("\n[Data Intake] valuation intake 시작")
-            try:
-                from data_intake.valuation_intake.runner import run_valuation_intake
-
-                records.append(
-                    run_valuation_intake(
-                        company_dir=company_dir,
-                        company=company,
-                        field=field,
-                        skip_network=skip_network,
-                        force_fetch=tech_force_fetch,
-                        continue_on_error=continue_on_error,
-                    )
-                )
-            except Exception as exc:
-                tb = traceback.format_exc()
-                print(f"[Data Intake] valuation intake error: {exc}")
-                print(tb)
-                if not continue_on_error:
-                    raise
-                records.append({"agent": "valuation", "status": "FAILED_EXCEPTION", "error": str(exc), "traceback": tb})
-            print("[Data Intake] valuation intake 완료")
-        elif agent == "tech":
-            print("\n[Data Intake] tech intake 시작")
-            try:
-                records.append(
-                    run_tech_intake(
-                        company_dir=company_dir,
-                        company=company,
-                        field=field,
-                        max_patents=tech_max_patents,
-                        sleep_sec=tech_sleep_sec,
-                        timeout=tech_timeout,
-                        force_fetch=tech_force_fetch,
-                        skip_network=tech_skip_network,
-                        skip_agent=tech_skip_agent,
-                        kipris_plus_components=tech_kipris_plus_components,
-                        continue_on_error=continue_on_error,
-                    )
-                )
-            except Exception as exc:
-                tb = traceback.format_exc()
-                print(f"[Data Intake] tech intake error: {exc}")
-                print(tb)
-                if not continue_on_error:
-                    raise
-                records.append(
-                    {
-                        "agent": "tech",
+    if use_parallel and len(selected) > 1 and worker_count > 1:
+        print(f"[Data Intake] 병렬 실행 활성화: max_workers={worker_count}")
+        ordered: list[dict[str, Any] | None] = [None] * len(selected)
+        with ThreadPoolExecutor(max_workers=worker_count) as executor:
+            future_map = {
+                executor.submit(_run_selected_intake_agent, agent, **common_kwargs): (idx, agent)
+                for idx, agent in enumerate(selected)
+            }
+            for future in as_completed(future_map):
+                idx, agent = future_map[future]
+                try:
+                    ordered[idx] = future.result()
+                except Exception as exc:
+                    if not continue_on_error:
+                        raise
+                    tb = traceback.format_exc()
+                    print(f"[Data Intake] {agent} intake unhandled error: {exc}")
+                    print(tb)
+                    ordered[idx] = {
+                        "agent": agent,
                         "status": "FAILED_EXCEPTION",
+                        "started_at": _now(),
+                        "ended_at": _now(),
                         "error": str(exc),
                         "traceback": tb,
                     }
-                )
-            print("[Data Intake] tech intake 완료")
-        else:
-            print(f"\n[Data Intake] {agent} intake 시작")
-            records.append(_call_optional_intake(agent, company_dir=company_dir, company=company, field=field, continue_on_error=continue_on_error))
-            print(f"[Data Intake] {agent} intake 완료")
+        records = [r for r in ordered if isinstance(r, dict)]
+    else:
+        for agent in selected:
+            records.append(_run_selected_intake_agent(agent, **common_kwargs))
 
     status = "OK"
     if any(str(r.get("status", "")).startswith("FAILED") or str(r.get("status", "")).startswith("WARN") for r in records):
@@ -436,6 +548,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=None,
         help="Tech KIPRIS Plus collectors: bibliographic,claims,citation,family or all",
     )
+    parser.add_argument("--parallel", action="store_true", help="선택된 intake agent들을 병렬 실행")
+    parser.add_argument("--max-workers", type=int, default=None, help="--parallel 사용 시 최대 병렬 worker 수")
 
     # Compatibility aliases from earlier patches.
     parser.add_argument("--skip-network", action="store_true")
@@ -459,6 +573,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         tech_kipris_plus_components=args.tech_kipris_plus_components,
         finance_mode=args.finance_mode,
         finance_years=args.finance_years,
+        parallel=args.parallel,
+        max_workers=args.max_workers,
     )
     return 0
 

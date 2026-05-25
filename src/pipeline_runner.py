@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from typing import Any, Sequence
 
 from common.stdio import configure_utf8_stdio
@@ -14,6 +15,14 @@ configure_utf8_stdio()
 
 
 DEFAULT_PIPELINE_AGENTS = "macro,market,issue,finance,tech,valuation"
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        value = str(os.getenv(name, "")).strip()
+        return int(value) if value else default
+    except Exception:
+        return default
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -32,6 +41,35 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--tech-max-patents", type=int, default=None)
     parser.add_argument("--tech-sleep-sec", type=float, default=None)
     parser.add_argument("--tech-timeout", type=int, default=None)
+    parser.add_argument(
+        "--intake-concurrency",
+        type=int,
+        default=_env_int("PIPELINE_INTAKE_CONCURRENCY", 4),
+        help="data_intake agent 병렬 실행 수. 1이면 순차 실행",
+    )
+    parser.add_argument(
+        "--agent-concurrency",
+        type=int,
+        default=_env_int("PIPELINE_AGENT_CONCURRENCY", 6),
+        help="Chair graph specialist agent 병렬 실행 수",
+    )
+    parser.add_argument(
+        "--market-llm-timeout",
+        type=int,
+        default=_env_int("PIPELINE_MARKET_LLM_TIMEOUT", 25),
+        help="pipeline 실행 중 Market Agent LLM 1회 요청 timeout",
+    )
+    parser.add_argument(
+        "--market-gemini-retries",
+        type=int,
+        default=_env_int("PIPELINE_MARKET_GEMINI_RETRIES", 0),
+        help="pipeline 실행 중 Market Agent Gemini 재시도 횟수",
+    )
+    parser.add_argument(
+        "--tech-intake-run-agent",
+        action="store_true",
+        help="호환용: data_intake의 tech_intake 안에서도 Tech Agent를 실행",
+    )
     parser.add_argument("--stop-on-intake-error", action="store_true")
     parser.add_argument("--fail-open", action="store_true", help="Auditor가 실패해도 Chair 보고서 생성을 시도")
     parser.add_argument("--json", action="store_true", help="최종 state 요약 JSON 출력")
@@ -43,8 +81,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     print("=" * 88)
     print(f"AlphaProve Full Pipeline 시작: {args.company} / {args.company_dir}")
     print("단계: data_intake -> 6 agents(finance/market/tech/valuation/issue/macro) -> auditor -> chair")
+    print(f"병렬 설정: data_intake={max(1, args.intake_concurrency)}, chair_agents={max(1, args.agent_concurrency)}")
+    print(f"Market LLM budget: timeout={max(1, args.market_llm_timeout)}s, retries={max(0, args.market_gemini_retries)}")
     print("=" * 88)
 
+    total_started = time.perf_counter()
+    intake_started = time.perf_counter()
     intake_result = run_data_intake(
         company_dir=args.company_dir,
         company=args.company,
@@ -55,9 +97,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         tech_sleep_sec=args.tech_sleep_sec,
         tech_timeout=args.tech_timeout,
         tech_force_fetch=args.force_fetch,
+        skip_network=args.skip_network,
         tech_skip_network=args.skip_network,
-        tech_skip_agent=False,
+        # The full pipeline runs Tech Agent in the Chair graph's tech node.
+        # Running it inside tech_intake as well doubles that specialist stage.
+        tech_skip_agent=not args.tech_intake_run_agent,
+        parallel=args.intake_concurrency != 1,
+        max_workers=max(1, args.intake_concurrency),
     )
+    intake_seconds = time.perf_counter() - intake_started
 
     graph = build_chair_graph()
 
@@ -68,6 +116,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     previous_run = os.environ.get("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS")
     os.environ["CHAIR_DISABLE_DATA_INTAKE_BEFORE_AGENTS"] = "1"
     os.environ["CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS"] = "0"
+    market_speed_defaults = {
+        "MARKET_AGENT_SKIP_LIVE_REFRESH": "1",
+        "MARKET_LLM_MAX_ATTEMPTS": "1",
+        "MARKET_GEMINI_TIMEOUT": str(max(1, args.market_llm_timeout)),
+        "MARKET_GEMINI_MAX_RETRIES": str(max(0, args.market_gemini_retries)),
+        "MARKET_MAX_TOKENS": "2048",
+    }
+    previous_market_speed = {key: os.environ.get(key) for key in market_speed_defaults}
+    for key, value in market_speed_defaults.items():
+        os.environ.setdefault(key, value)
+    chair_started = time.perf_counter()
     try:
         state = graph.invoke(
             {
@@ -76,7 +135,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "run_data_intake": False,
                 "data_intake_result": intake_result,
                 "pipeline_data_intake_already_ran": True,
-            }
+            },
+            config={"max_concurrency": max(1, args.agent_concurrency)},
         )
     finally:
         if previous_disable is None:
@@ -87,6 +147,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             os.environ.pop("CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS", None)
         else:
             os.environ["CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS"] = previous_run
+        for key, previous_value in previous_market_speed.items():
+            if previous_value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = previous_value
+    chair_seconds = time.perf_counter() - chair_started
+    total_seconds = time.perf_counter() - total_started
 
     report = state.get("chair_report") or ""
     print("=" * 88)
@@ -94,6 +161,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(f"[Pipeline] data_intake_status={intake_result.get('status')}")
     print(f"[Pipeline] opinions={len(state.get('opinions') or [])}")
     print(f"[Pipeline] report_chars={len(report)}")
+    print(
+        "[Pipeline] timings: "
+        f"data_intake={intake_seconds:.1f}s, chair_graph={chair_seconds:.1f}s, total={total_seconds:.1f}s"
+    )
     print("=" * 88)
 
     if args.json:
@@ -104,6 +175,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             "opinion_agents": [o.get("agent") for o in (state.get("opinions") or []) if isinstance(o, dict)],
             "auditor_result": state.get("auditor_result"),
             "report_chars": len(report),
+            "timings_sec": {
+                "data_intake": round(intake_seconds, 3),
+                "chair_graph": round(chair_seconds, 3),
+                "total": round(total_seconds, 3),
+            },
         }
         print(json.dumps(payload, ensure_ascii=False, indent=2))
 

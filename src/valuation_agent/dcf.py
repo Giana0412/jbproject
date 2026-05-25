@@ -35,8 +35,10 @@ def build_dcf(financials: list[dict[str, Any]], assumptions: dict[str, Any], wac
 
     hist_growth = historical_cagr(financials, "revenue")
     recent_growth = _avg([r.get("revenue_growth") for r in financials[-3:]], hist_growth if hist_growth is not None else 0.03)
-    growth = _clamp(recent_growth, -0.10, 0.20)
-    op_margin = _avg([r.get("op_margin") for r in financials[-3:]], 0.08)
+    explicit_growth = to_float(assumptions.get("forecast_revenue_growth"))
+    growth = _clamp(explicit_growth if explicit_growth is not None else recent_growth, -0.10, 0.20)
+    explicit_op_margin = to_float(assumptions.get("forecast_op_margin"))
+    op_margin = _clamp(explicit_op_margin if explicit_op_margin is not None else _avg([r.get("op_margin") for r in financials[-3:]], 0.08), -0.20, 0.35)
     fcf_margin_hist = _avg([r.get("fcf_margin") for r in financials[-3:]], max(0.02, op_margin * 0.55))
     fcf_margin = _clamp(fcf_margin_hist, -0.20, 0.25)
     tax = to_float(assumptions.get("tax_rate")) or 0.24
