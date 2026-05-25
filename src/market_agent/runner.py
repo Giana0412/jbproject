@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import datetime
 from typing import Any
 
@@ -21,6 +22,13 @@ from .config import DEFAULT_COMPANIES, TICKERS
 from .data_loader import load_workbook
 from .formatter import to_markdown
 from .graph import build_market_graph
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None or str(value).strip() == "":
+        return default
+    return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
 
 
 def _clean(value: Any, limit: int = 320) -> str:
@@ -186,45 +194,48 @@ def run_market_report(company: str, company_dir: str | None = None) -> dict:
     except Exception as e:
         print(f"[DB] 초기화 실패: {e}")
 
-    # DART 파싱
-    try:
-        from .dart_parser import get_corp_codes, run_dart_parser
-        from .db_manager import get_conn
-        import pandas as pd
+    if _env_bool("MARKET_AGENT_SKIP_LIVE_REFRESH", False):
+        print("[Market Agent] live DART/NTIS refresh skipped; using prepared market intake/workbook/cache data")
+    else:
+        # DART 파싱
+        try:
+            from .dart_parser import get_corp_codes, run_dart_parser
+            from .db_manager import get_conn
+            import pandas as pd
 
-        corp_code_map = get_corp_codes()
-        features = run_dart_parser({company: TICKERS.get(company, "")}, corp_code_map)
-        if features:
-            conn = get_conn()
-            pd.DataFrame(features).to_sql("value_chain", conn, if_exists="replace", index=False)
-            conn.commit()
-            conn.close()
-    except Exception as e:
-        print(f"[DART] 파싱 실패: {e}")
+            corp_code_map = get_corp_codes()
+            features = run_dart_parser({company: TICKERS.get(company, "")}, corp_code_map)
+            if features:
+                conn = get_conn()
+                pd.DataFrame(features).to_sql("value_chain", conn, if_exists="replace", index=False)
+                conn.commit()
+                conn.close()
+        except Exception as e:
+            print(f"[DART] 파싱 실패: {e}")
 
-    # NTIS 정책 트렌드 수집
-    try:
-        from .ntis_fetcher import run_ntis_fetcher
-        from .db_manager import get_conn
-        all_trends = run_ntis_fetcher()
-        policy_rows = []
-        for t in all_trends:
-            for year in ["2022","2023","2024","2025","2026"]:
-                policy_rows.append({
-                    "segment":    t["segment"],
-                    "keyword":    t["keyword"],
-                    "year":       year,
-                    "proj_count": t["year_counts"].get(year, 0),
-                    "gov_fund":   t["year_funds"].get(year, 0),
-                    "updated_at": datetime.now().isoformat(),
-                })
-        if policy_rows:
-            conn = get_conn()
-            pd.DataFrame(policy_rows).to_sql("policy_trend", conn, if_exists="replace", index=False)
-            conn.commit()
-            conn.close()
-    except Exception as e:
-        print(f"[NTIS] 수집 실패: {e}")
+        # NTIS 정책 트렌드 수집
+        try:
+            from .ntis_fetcher import run_ntis_fetcher
+            from .db_manager import get_conn
+            all_trends = run_ntis_fetcher()
+            policy_rows = []
+            for t in all_trends:
+                for year in ["2022","2023","2024","2025","2026"]:
+                    policy_rows.append({
+                        "segment":    t["segment"],
+                        "keyword":    t["keyword"],
+                        "year":       year,
+                        "proj_count": t["year_counts"].get(year, 0),
+                        "gov_fund":   t["year_funds"].get(year, 0),
+                        "updated_at": datetime.now().isoformat(),
+                    })
+            if policy_rows:
+                conn = get_conn()
+                pd.DataFrame(policy_rows).to_sql("policy_trend", conn, if_exists="replace", index=False)
+                conn.commit()
+                conn.close()
+        except Exception as e:
+            print(f"[NTIS] 수집 실패: {e}")
 
     company_dir = company_dir_from_name(company_dir or company)
     company_dir = company_dir_from_name(company_dir or company)

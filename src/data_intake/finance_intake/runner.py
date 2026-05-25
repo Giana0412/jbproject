@@ -15,6 +15,7 @@ import importlib.util
 import json
 import os
 import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -689,7 +690,7 @@ def run_finance_intake(
             raise ValueError(manifest["error"])
         return manifest
 
-    def _step(name: str, func):
+    def _step(name: str, func) -> dict[str, object]:
         step_started = datetime.now()
         try:
             result = func()
@@ -701,34 +702,69 @@ def run_finance_intake(
             }
             if isinstance(result, dict):
                 record.update({str(k): v for k, v in result.items() if k not in {"name", "started_at", "ended_at"}})
-            steps.append(record)
+            return record
         except Exception as exc:
             tb = traceback.format_exc()
             print(f"[Finance Intake] {name} failed: {exc}")
             if not continue_on_error:
                 raise
-            steps.append({
+            return {
                 "name": name,
                 "status": "FAILED",
                 "started_at": step_started.isoformat(timespec="seconds"),
                 "ended_at": datetime.now().isoformat(timespec="seconds"),
                 "error": str(exc),
                 "traceback": tb,
-            })
+            }
+
+    step_jobs: list[tuple[str, object]] = []
 
     if mode in ("warning", "all"):
-        _step("warning", lambda: run_warning_optional(WarningConfig(mode="update", days=1)))
+        step_jobs.append(("warning", lambda: run_warning_optional(WarningConfig(mode="update", days=1))))
 
     if mode in ("financial", "all"):
         assert resolved_stock is not None
-        _step("financial", lambda: run_financial(FinancialConfig(stock_code=resolved_stock, years=years), sector=field))
+        step_jobs.append(("financial", lambda: run_financial(FinancialConfig(stock_code=resolved_stock, years=years), sector=field)))
 
     if mode in ("stock", "all"):
         assert resolved_stock is not None
-        _step("stock", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field))
+        step_jobs.append(("stock", lambda: run_stock(StockConfig(stock_code=resolved_stock), sector=field)))
 
     if mode in ("vkospi",):
-        _step("vkospi", run_vkospi_update)
+        step_jobs.append(("vkospi", run_vkospi_update))
+
+    parallel_steps = (
+        mode == "all"
+        and len(step_jobs) > 1
+        and str(os.getenv("FINANCE_INTAKE_PARALLEL", "1")).strip().lower() in {"1", "true", "yes", "y", "on"}
+    )
+    if parallel_steps:
+        worker_count = min(len(step_jobs), int(os.getenv("FINANCE_INTAKE_MAX_WORKERS", "3") or "3"))
+        print(f"[Finance Intake] 병렬 실행 활성화: max_workers={worker_count}")
+        ordered: list[dict[str, object] | None] = [None] * len(step_jobs)
+        with ThreadPoolExecutor(max_workers=max(1, worker_count)) as executor:
+            future_map = {
+                executor.submit(_step, name, func): (idx, name)
+                for idx, (name, func) in enumerate(step_jobs)
+            }
+            for future in as_completed(future_map):
+                idx, name = future_map[future]
+                try:
+                    ordered[idx] = future.result()
+                except Exception:
+                    if not continue_on_error:
+                        raise
+                    ordered[idx] = {
+                        "name": name,
+                        "status": "FAILED",
+                        "started_at": datetime.now().isoformat(timespec="seconds"),
+                        "ended_at": datetime.now().isoformat(timespec="seconds"),
+                        "error": traceback.format_exc(),
+                    }
+        steps.extend([s for s in ordered if isinstance(s, dict)])
+    else:
+        for name, func in step_jobs:
+            steps.append(_step(name, func))
 
     status = "OK" if all(s.get("status") == "OK" for s in steps) else "PARTIAL"
     manifest = {

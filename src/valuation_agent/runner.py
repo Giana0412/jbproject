@@ -21,7 +21,6 @@ from .schemas import ValuationResult
 from .utils import read_json, write_json
 from .validator import validate_valuation
 from .wacc import compute_wacc
-from .workbook import create_workbook
 
 
 def _price_summary(price_rows: list[dict[str, Any]], shares_outstanding: Any = None) -> dict[str, Any]:
@@ -70,6 +69,7 @@ def _valuation_opinion(validation_status: str, dcf: dict[str, Any]) -> str:
         return "매도"
     return "보유"
 
+
 def run_valuation(
     *,
     company_dir: str,
@@ -78,10 +78,11 @@ def run_valuation(
     auto_intake: bool = True,
     skip_network: bool = False,
     years: int = 5,
+    as_of_date: str | None = None,
 ) -> dict[str, Any]:
     print(f"[Valuation Agent] 시작: {company} / {company_dir}")
     if auto_intake:
-        quality = intake_quality(company_dir)
+        quality = intake_quality(company_dir, as_of_date=as_of_date)
         needs_intake = (not has_required_intake(company_dir)) or quality.get("financial_rows", 0) == 0
         # 가격 CSV가 없거나 비어 있으면 valuation 자체 검증/대시보드 품질이 크게 떨어지므로
         # 기존 finance/market 산출물을 읽지 말고 valuation-intake를 한 번 더 실행해 자체 데이터를 복구합니다.
@@ -91,7 +92,7 @@ def run_valuation(
             print(f"[Valuation Agent] intake 보강 필요 → valuation-intake 자동 실행: {quality}")
             run_valuation_intake(company_dir=company_dir, company=company, field=field, years=years, skip_network=skip_network)
 
-    context = load_context(company_dir, company)
+    context = load_context(company_dir, company, as_of_date=as_of_date)
     # Keep DCF assumptions synchronized with valuation-intake price/share summary.
     if context.price_summary:
         for k in ("latest_close", "market_cap", "shares_outstanding"):
@@ -160,23 +161,18 @@ def run_valuation(
         scorecard=scorecard,
         advanced=advanced,
     )
-    workbook_path = create_workbook(
-        workbook_path,
-        company=company,
-        company_dir=company_dir,
-        context=context,
-        normalized_financials=normalized,
-        wacc=wacc,
-        dcf=dcf,
-        peer=peer,
-        ml=ml,
-        sensitivity=sensitivity,
-        validation=validation_pre,
-        dashboard_payload=dashboard,
-        scorecard=scorecard,
-        advanced=advanced,
+    workbook_existed_before = workbook_path.exists()
+    workbook_policy = {
+        "write_enabled": False,
+        "status": "PRESERVED_EXISTING_WORKBOOK" if workbook_existed_before else "SKIPPED_WORKBOOK_WRITE",
+        "note": "Valuation workbook xlsx files are never created, overwritten, or modified by the pipeline.",
+    }
+    print(
+        "[Valuation Agent] workbook write skipped: "
+        f"{workbook_policy['status']} ({workbook_path})"
     )
-    validation = validate_valuation(context, normalized, wacc, dcf, workbook_path=workbook_path)
+    validation_workbook_path = workbook_path if workbook_path.exists() else None
+    validation = validate_valuation(context, normalized, wacc, dcf, workbook_path=validation_workbook_path)
     scorecard = build_valuation_scorecard(
         dcf=dcf,
         peer=peer,
@@ -202,6 +198,7 @@ def run_valuation(
         "company_dir": company_dir,
         "company": company,
         "created_at": datetime.now().isoformat(timespec="seconds"),
+        "data_cutoff_applied": ((context.source_map.get("loader_diagnostics") or {}).get("data_cutoff_applied") if isinstance(context.source_map, dict) else None),
         "data_principle": "valuation_agent independent intake only; finance_agent outputs are not read",
         "wacc": wacc,
         "dcf": dcf,
@@ -211,6 +208,7 @@ def run_valuation(
         "ml_overlay": ml,
         "reference_universe_summary": getattr(context, "reference_summary", {}) or {},
         "reference_universe_focus_rows": getattr(context, "reference_focus", []) or [],
+        "workbook_write_policy": workbook_policy,
         "validation_status": validation.get("status"),
         "scorecard": scorecard,
         "advanced_valuation": advanced,
@@ -339,7 +337,9 @@ def run_valuation(
         "company_dir": company_dir,
         "company": company,
         "created_at": datetime.now().isoformat(timespec="seconds"),
+        "data_cutoff_applied": ((context.source_map.get("loader_diagnostics") or {}).get("data_cutoff_applied") if isinstance(context.source_map, dict) else None),
         "input_source_map": context.source_map,
+        "workbook_write_policy": workbook_policy,
         "output_files": {
             "workbook_xlsx": rel_project_path(workbook_path),
             "metrics_json": rel_project_path(metrics_path),
@@ -366,7 +366,7 @@ def run_valuation(
         output_files=output_files,
     )
     print(f"[Valuation Agent] 완료: status={result.status}")
-    print(f"[Valuation Agent] workbook={workbook_path}")
+    print(f"[Valuation Agent] workbook={workbook_path} ({workbook_policy['status']})")
     return {
         "agent": "valuation",
         "company_dir": company_dir,
@@ -388,6 +388,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--company", required=True)
     parser.add_argument("--field", default="반도체")
     parser.add_argument("--years", type=int, default=5)
+    parser.add_argument("--as-of-date", default=None, help="Use only valuation intake rows on or before this date/month/year, e.g. 2025-06-30 or 2025-06.")
     parser.add_argument("--skip-network", action="store_true")
     parser.add_argument("--no-auto-intake", action="store_true", help="Do not auto-run valuation-intake when intake files are missing.")
     args = parser.parse_args(argv)
@@ -396,6 +397,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         company=args.company,
         field=args.field,
         years=args.years,
+        as_of_date=args.as_of_date,
         skip_network=args.skip_network,
         auto_intake=not args.no_auto_intake,
     )

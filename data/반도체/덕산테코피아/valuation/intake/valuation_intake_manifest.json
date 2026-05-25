@@ -1,12 +1,18 @@
 {
   "pipeline": "valuation_intake",
   "status": "OK",
-  "created_at": "2026-05-20T10:56:14",
-  "started_at": "2026-05-20T10:54:41",
+  "created_at": "2026-05-25T09:52:22",
+  "started_at": "2026-05-25T09:50:25",
   "company": "덕산테코피아",
   "company_dir": "duksan",
   "skip_network": false,
-  "years": 5,
+  "years": 6,
+  "start_date": "2021-01-01",
+  "end_date": "2026-05-25",
+  "collection_range": {
+    "start_date": "2021-01-01",
+    "end_date": "2026-05-25"
+  },
   "outputs": {
     "intake_dir": "data/반도체/덕산테코피아/valuation/intake",
     "valuation_source_map": "data/반도체/덕산테코피아/valuation/intake/valuation_source_map.json",
@@ -28,7 +34,7 @@
   "counts": {
     "raw_dart_accounts": 741,
     "normalized_financial_years": 5,
-    "price_rows": 1221,
+    "price_rows": 1316,
     "share_count_rows": 20,
     "market_snapshot_metric_count": 15,
     "peer_rows": 5,
@@ -37,25 +43,25 @@
     "template_archetypes": 9
   },
   "price_summary": {
-    "latest_close": 20200.0,
-    "first_close": 19750.0,
-    "return_total": 0.022784810126582178,
-    "return_1y": 0.010505252626313188,
-    "volatility_annualized": 0.6804966551176381,
+    "latest_close": 22350.0,
+    "first_close": 18750.0,
+    "return_total": 0.19199999999999995,
+    "return_1y": 0.14850976361767732,
+    "volatility_annualized": 0.6685978185760346,
     "mdd": -0.7666123778501629,
     "high_52w": 31250.0,
     "low_52w": 14330.0,
     "shares_outstanding": 20476584.0,
-    "market_cap": 413626996800.0,
-    "latest_volume": 70979.0,
-    "latest_trading_value": 1433775800.0,
-    "avg_trading_value_20d": 11121560520.0,
-    "avg_volume_20d": 425445.1,
-    "turnover_latest": 0.0034663496606660562,
-    "turnover_20d": 0.020777152087477088,
-    "price_rows": 1221,
-    "price_start": "2021-05-20",
-    "price_end": "2026-05-20"
+    "market_cap": 457651652400.0,
+    "latest_volume": 348710.0,
+    "latest_trading_value": 7793668500.0,
+    "avg_trading_value_20d": 10703522090.0,
+    "avg_volume_20d": 414370.05,
+    "turnover_latest": 0.0170296959688198,
+    "turnover_20d": 0.02023628794724745,
+    "price_rows": 1316,
+    "price_start": "2021-01-04",
+    "price_end": "2026-05-22"
   },
   "share_summary": {
     "shares_outstanding": 20476584.0,
@@ -65,10 +71,10 @@
   },
   "reference_universe_summary": {
     "status": "OK",
-    "created_at": "2026-05-20T10:54:41",
+    "created_at": "2026-05-25T09:50:25",
     "reference_universe_rows": 208,
     "focus_rows": 40,
-    "focal_5_rows": 5,
+    "focal_5_rows": 30,
     "target_company": "덕산테코피아",
     "target_peer_group": "소재",
     "target_peer_group_size": 26,
@@ -110,26 +116,59 @@
     },
     "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
     "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-    "exported_at": "2026-05-20T10:54:41"
+    "exported_at": "2026-05-25T09:50:25"
   },
   "diagnostics": [
     "DART API key detected for valuation intake.",
     "DART corp_code resolved from cache for 덕산테코피아/317330.",
     "DART financial rows collected: 2021=135, 2022=137, 2023=146, 2024=157, 2025=166",
-    "yfinance price rows for 317330.KQ: 1221",
-    "price provider selected: yfinance, rows=1221",
+    "local financial fallback skipped: no finance CSV for 덕산테코피아.",
+    "yfinance price rows for 317330.KQ: 1316",
+    "price provider selected: yfinance, rows=1316",
+    "local price fallback loaded rows=1221 from C:\\Agent_6.9\\data\\반도체\\덕산테코피아\\valuation\\intake\\valuation_price_history.csv.",
     "DART corp_code resolved from cache for 덕산테코피아/317330.",
     "Naver market snapshot collected: pbr_naver, eps_naver, per_naver, bps_naver",
-    "peer:nepes: price provider selected: yfinance, rows=728",
+    "peer:nepes: local price fallback loaded rows=1316 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
     "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
-    "peer:hanmi: price provider selected: yfinance, rows=728",
+    "peer:hanmi: local price fallback loaded rows=1317 from C:\\Agent_6.9\\data\\반도체\\한미반도체\\valuation\\intake\\valuation_price_history.csv.",
     "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
-    "peer:hansol: price provider selected: yfinance, rows=728",
+    "peer:hansol: local price fallback loaded rows=1317 from C:\\Agent_6.9\\data\\반도체\\한솔케미칼\\valuation\\intake\\valuation_price_history.csv.",
     "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
-    "peer:duksan: price provider selected: yfinance, rows=728",
+    "peer:duksan: local price fallback loaded rows=1221 from C:\\Agent_6.9\\data\\반도체\\덕산테코피아\\valuation\\intake\\valuation_price_history.csv.",
     "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
-    "peer:ltc: price provider selected: yfinance, rows=727",
+    "peer:ltc: local price fallback loaded rows=1220 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
     "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
     "Market snapshot enriched with live/derived metrics count=15."
-  ]
+  ],
+  "as_of_date": "",
+  "eval_valuation_enhancer": {
+    "version": "v35",
+    "as_of_date": "",
+    "intake_files": [
+      "company_profile.json",
+      "financials_raw.csv",
+      "financials_normalized.csv",
+      "price_history.csv",
+      "shares_outstanding.csv",
+      "dilution_events.csv",
+      "valuation_assumptions.csv",
+      "peer_multiples.csv",
+      "dcf_inputs.json",
+      "relative_valuation_inputs.json",
+      "cross_agent_signals_for_valuation.json"
+    ],
+    "row_counts": {
+      "financials_normalized": 5,
+      "price_history": 1316,
+      "shares_outstanding": 20,
+      "dilution_events": 1,
+      "peer_multiples": 5,
+      "valuation_assumptions": 1
+    },
+    "sector_common_dir": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\valuation",
+    "notes": [
+      "All dated rows are filtered to VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE when provided.",
+      "No Buy/Hold/Sell thresholds are applied here; only continuous feature signals are prepared."
+    ]
+  }
 }

@@ -111,7 +111,7 @@ NEWS_API_KEY=...
 ### 4-1. 단일 기업 전체 파이프라인
 
 ```powershell
-python main.py pipeline --company-dir nepes --company "네패스"
+python main.py pipeline --company-dir sfa --company "SFA반도체"
 ```
 
 실행 순서:

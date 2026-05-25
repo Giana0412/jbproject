@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\SFA반도체\tech\sfa_semicon_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\SFA반도체\tech\sfa_semicon_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-25T04:06:51
+- generated_at: 2026-05-25T11:18:17
 
 ## 2. Core Counts
 - total_patents: 30

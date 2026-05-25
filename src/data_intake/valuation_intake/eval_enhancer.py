@@ -180,7 +180,7 @@ def _normalize_financials(intake_dir: Path, as_of: pd.Timestamp | None) -> pd.Da
 
 def _normalize_prices(intake_dir: Path, as_of: pd.Timestamp | None) -> pd.DataFrame:
     df = pd.DataFrame()
-    for name in ("price_history.csv", "valuation_price_history.csv", "valuation_stock_prices.csv"):
+    for name in ("valuation_price_history.csv", "eval_price_history_v45.csv", "price_history.csv", "valuation_stock_prices.csv"):
         df = _read_csv(intake_dir / name)
         if not df.empty:
             break

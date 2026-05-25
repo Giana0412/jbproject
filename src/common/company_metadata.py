@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import csv
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -110,7 +109,39 @@ def _as_text(value: Any) -> str:
 
 
 def _norm(value: Any) -> str:
-    return re.sub(r"[\s_\-./()]+", "", _as_text(value).lower())
+    """Normalize company lookup keys.
+
+    The project often receives Korean company names from CLI arguments with
+    spaces or punctuation variants, e.g. ``SFA 반도체`` vs ``SFA반도체``.
+    Keep matching permissive here while preserving original names in outputs.
+    """
+    text = _as_text(value).lower()
+    text = text.replace("㈜", "").replace("(주)", "").replace("주식회사", "")
+    return "".join(ch for ch in text if ch.isalnum())
+
+
+def _alias_values_from_yaml(data: dict[str, Any]) -> list[str]:
+    aliases: list[str] = []
+    for key in (
+        "aliases",
+        "alias",
+        "corp_name",
+        "display_name",
+        "output_name",
+        "name",
+        "company_name",
+        "company_dir",
+        "slug",
+        "ticker",
+        "yf_ticker",
+        "stock_code",
+    ):
+        value = data.get(key)
+        if isinstance(value, (list, tuple, set)):
+            aliases.extend(_as_text(x) for x in value if _as_text(x))
+        elif _as_text(value):
+            aliases.append(_as_text(value))
+    return aliases
 
 
 def _row_to_meta(row: dict[str, Any]) -> CompanyMetadata | None:
@@ -170,13 +201,13 @@ def _iter_company_yaml_meta() -> list[CompanyMetadata]:
             continue
 
         row = {
-            "company_name": data.get("display_name") or data.get("output_name") or data.get("corp_name"),
-            "company_dir": data.get("company_dir") or data.get("slug"),
-            "stock_code": data.get("stock_code"),
+            "company_name": data.get("display_name") or data.get("output_name") or data.get("corp_name") or data.get("name"),
+            "company_dir": data.get("company_dir") or data.get("slug") or path.parent.parent.name,
+            "stock_code": data.get("stock_code") or data.get("ticker6"),
             "market": data.get("market"),
-            "field": data.get("field") or data.get("industry_field"),
+            "field": data.get("field") or data.get("industry_field") or data.get("output_category"),
             "sector": data.get("sector"),
-            "peer_group": data.get("peer_group"),
+            "peer_group": data.get("peer_group") or data.get("selection_bucket"),
             "ticker": data.get("ticker") or data.get("yf_ticker"),
         }
         meta = _row_to_meta(row)
@@ -265,6 +296,16 @@ def get_company_metadata(value: str, fallback_name: str | None = None) -> Compan
     for nq in norm_queries:
         for meta in metas:
             if nq and nq == _norm(meta.name):
+                return meta
+
+    # Last pass: whitespace/punctuation-insensitive containment for CLI names
+    # such as "SFA 반도체" when the universe stores "SFA반도체".
+    for nq in norm_queries:
+        if not nq:
+            continue
+        for meta in metas:
+            candidates = {_norm(meta.slug), _norm(meta.name), _norm(meta.stock_code), _norm(meta.yf_ticker)}
+            if nq in candidates or any(nq and c and (nq in c or c in nq) for c in candidates):
                 return meta
 
     return None

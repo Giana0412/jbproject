@@ -29,7 +29,7 @@ try:
 except Exception:  # pragma: no cover
     pd = None  # type: ignore
 
-from common.data_paths import ROOT_DIR, company_slug
+from common.data_paths import ROOT_DIR, company_slug, company_agent_dir
 
 try:
     from dotenv import load_dotenv  # type: ignore
@@ -55,14 +55,59 @@ COMPANY_REGISTRY: dict[str, ListedCompany] = {
 }
 
 
+def _market_to_yf_suffix(market: str) -> str:
+    m = str(market or "").strip().upper()
+    if m == "KOSPI":
+        return ".KS"
+    if m == "KOSDAQ":
+        return ".KQ"
+    return ""
+
+
+def _make_yf_ticker(stock_code: str, market: str) -> str:
+    code = str(stock_code or "").strip().zfill(6)
+    if not code or not code.isdigit() or code == "000000":
+        return ""
+    return f"{code}{_market_to_yf_suffix(market)}" if _market_to_yf_suffix(market) else code
+
+
 def resolve_company(company_dir: str, company: str | None = None) -> ListedCompany:
-    slug = company_slug(company_dir or company or "")
+    """Resolve a company without hard-coding only the original 5-company set.
+
+    Priority:
+    1. common.company_metadata universe/company.yaml resolver
+    2. existing 5-company registry
+    3. valuation-specific environment variables
+
+    This makes Valuation Intake work for 30-company universe names such as
+    ``sfa`` + ``SFA 반도체`` as well as canonical slugs like ``sfa_semicon``.
+    """
+    raw_value = company_dir or company or ""
+    slug = company_slug(raw_value)
+
+    try:
+        from common.company_metadata import get_company_metadata
+
+        meta = get_company_metadata(raw_value, company) or get_company_metadata(slug, company)
+        if meta and meta.stock_code:
+            return ListedCompany(
+                slug=meta.slug,
+                name=meta.name,
+                stock_code=str(meta.stock_code).zfill(6),
+                market=meta.market or "KOSDAQ",
+                yf_ticker=meta.yf_ticker or _make_yf_ticker(str(meta.stock_code), meta.market),
+            )
+    except Exception:
+        pass
+
     if slug in COMPANY_REGISTRY:
         return COMPANY_REGISTRY[slug]
+
     name = company or company_dir or slug
-    stock_code = os.getenv(f"VALUATION_STOCK_CODE_{slug.upper()}", "").strip()
+    stock_code = os.getenv(f"VALUATION_STOCK_CODE_{slug.upper()}", "").strip().zfill(6)
+    stock_code = stock_code if stock_code != "000000" else ""
     market = os.getenv(f"VALUATION_MARKET_{slug.upper()}", "KOSDAQ").strip() or "KOSDAQ"
-    yf_ticker = os.getenv(f"VALUATION_YF_TICKER_{slug.upper()}", f"{stock_code}.KQ" if stock_code else "").strip()
+    yf_ticker = os.getenv(f"VALUATION_YF_TICKER_{slug.upper()}", _make_yf_ticker(stock_code, market)).strip()
     return ListedCompany(slug=slug, name=name, stock_code=stock_code, market=market, yf_ticker=yf_ticker)
 
 
@@ -85,6 +130,71 @@ def _to_float(value: Any) -> float | None:
 def _today_kst() -> date:
     # KST 기준 날짜. 외부 의존성(pytz)을 추가하지 않기 위해 UTC+9로 처리한다.
     return (datetime.utcnow() + timedelta(hours=9)).date()
+
+
+def _parse_date_like(value: Any) -> date | None:
+    text = str(value or "").strip().strip('"').strip("'")
+    if not text:
+        return None
+    text = text.replace(".", "-").replace("/", "-")
+    if "T" in text:
+        text = text.split("T", 1)[0]
+    if " " in text:
+        text = text.split(" ", 1)[0]
+    try:
+        if re.fullmatch(r"\d{8}", text):
+            return date(int(text[:4]), int(text[4:6]), int(text[6:8]))
+        if re.fullmatch(r"\d{6}", text):
+            y, m = int(text[:4]), int(text[4:6])
+            return date(y + (m // 12), (m % 12) + 1, 1) - timedelta(days=1)
+        if re.fullmatch(r"\d{4}", text):
+            return date(int(text), 12, 31)
+        if re.fullmatch(r"\d{4}-\d{1,2}", text):
+            y, m = [int(x) for x in text.split("-")]
+            return date(y + (m // 12), (m % 12) + 1, 1) - timedelta(days=1)
+        return datetime.fromisoformat(text).date()
+    except Exception:
+        return None
+
+
+def valuation_date_range(
+    *,
+    years: int = 5,
+    start_date: str | date | datetime | None = None,
+    end_date: str | date | datetime | None = None,
+) -> tuple[date, date]:
+    """Return valuation collection range.
+
+    Default is 2021-01-01 through today so Valuation Intake can rebuild the
+    historical panel used by evaluation/backtest/dashboard runs. Environment
+    variables are supported for scheduled runs:
+    - VALUATION_START_DATE
+    - VALUATION_END_DATE / VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE
+    """
+    end = (
+        _parse_date_like(end_date)
+        or _parse_date_like(os.getenv("VALUATION_END_DATE"))
+        or _parse_date_like(os.getenv("VALUATION_AS_OF_DATE"))
+        or _parse_date_like(os.getenv("ALPHAPROVE_DATA_CUTOFF_DATE"))
+        or _today_kst()
+    )
+    start = (
+        _parse_date_like(start_date)
+        or _parse_date_like(os.getenv("VALUATION_START_DATE"))
+        or date(2021, 1, 1)
+    )
+    if start > end:
+        start, end = end, start
+    return start, end
+
+
+def _year_range_from_dates(start: date, end: date) -> list[int]:
+    return list(range(start.year, end.year + 1))
+
+
+def _date_in_range(row_date: Any, start: date, end: date) -> bool:
+    parsed = _parse_date_like(row_date)
+    return bool(parsed and start <= parsed <= end)
 
 
 def _load_project_dotenv_once() -> None:
@@ -306,7 +416,7 @@ def _fetch_dart_major_accounts(
     return out
 
 
-def fetch_dart_financial_accounts(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
+def fetch_dart_financial_accounts(company: ListedCompany, years: int, diagnostics: list[str], start_date: str | date | datetime | None = None, end_date: str | date | datetime | None = None) -> list[dict[str, Any]]:
     api_key = _get_api_key()
     if not api_key or requests is None:
         diagnostics.append("DART financial statements skipped: missing API key or requests package. `.env` is now auto-loaded; check DART_API_KEY if this persists.")
@@ -318,8 +428,8 @@ def fetch_dart_financial_accounts(company: ListedCompany, years: int, diagnostic
         diagnostics.append(f"DART corp_code not resolved for {company.name} ({company.stock_code}).")
         return []
 
-    current_year = _today_kst().year
-    candidate_years = list(range(current_year - years, current_year + 1))
+    start, end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
+    candidate_years = _year_range_from_dates(start, end)
     output: list[dict[str, Any]] = []
     yearly_counts: dict[int, int] = {}
 
@@ -498,12 +608,13 @@ def _dedupe_price_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [by_date[k] for k in sorted(by_date)]
 
 
-def fetch_yfinance_prices(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
+def fetch_yfinance_prices(company: ListedCompany, years: int, diagnostics: list[str], start_date: str | date | datetime | None = None, end_date: str | date | datetime | None = None) -> list[dict[str, Any]]:
     if yf is None or not company.yf_ticker:
         diagnostics.append("yfinance price fetch skipped: yfinance not installed or ticker missing.")
         return []
     try:
-        df = yf.download(company.yf_ticker, period=f"{max(years, 1)}y", interval="1d", progress=False, auto_adjust=False, threads=False)
+        start, end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
+        df = yf.download(company.yf_ticker, start=start.isoformat(), end=(end + timedelta(days=1)).isoformat(), interval="1d", progress=False, auto_adjust=False, threads=False)
         if df is None or getattr(df, "empty", True):
             diagnostics.append(f"yfinance returned empty data for {company.yf_ticker}.")
             return []
@@ -541,14 +652,15 @@ def fetch_yfinance_prices(company: ListedCompany, years: int, diagnostics: list[
         return []
 
 
-def fetch_yahoo_chart_prices(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
+def fetch_yahoo_chart_prices(company: ListedCompany, years: int, diagnostics: list[str], start_date: str | date | datetime | None = None, end_date: str | date | datetime | None = None) -> list[dict[str, Any]]:
     """Fetch Yahoo chart JSON directly as a fallback when yfinance wrapper fails."""
     if requests is None or not company.yf_ticker:
         diagnostics.append("Yahoo chart price fetch skipped: requests not installed or ticker missing.")
         return []
     try:
+        start, end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{company.yf_ticker}"
-        params = {"range": f"{max(years, 1)}y", "interval": "1d", "events": "history"}
+        params = {"period1": int(datetime.combine(start, datetime.min.time()).timestamp()), "period2": int(datetime.combine(end + timedelta(days=1), datetime.min.time()).timestamp()), "interval": "1d", "events": "history"}
         resp = requests.get(url, params=params, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
         resp.raise_for_status()
         data = resp.json()
@@ -584,12 +696,11 @@ def fetch_yahoo_chart_prices(company: ListedCompany, years: int, diagnostics: li
         return []
 
 
-def fetch_naver_prices(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
+def fetch_naver_prices(company: ListedCompany, years: int, diagnostics: list[str], start_date: str | date | datetime | None = None, end_date: str | date | datetime | None = None) -> list[dict[str, Any]]:
     if requests is None or not company.stock_code:
         diagnostics.append("Naver price fetch skipped: requests not installed or stock code missing.")
         return []
-    end = _today_kst()
-    start = end - timedelta(days=max(years, 1) * 370)
+    start, end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
     params = {
         "symbol": company.stock_code,
         "requestType": "1",
@@ -639,13 +750,14 @@ def fetch_naver_prices(company: ListedCompany, years: int, diagnostics: list[str
         return []
 
 
-def fetch_naver_day_table_prices(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
+def fetch_naver_day_table_prices(company: ListedCompany, years: int, diagnostics: list[str], start_date: str | date | datetime | None = None, end_date: str | date | datetime | None = None) -> list[dict[str, Any]]:
   
     if requests is None or not company.stock_code:
         diagnostics.append("Naver day-table fetch skipped: requests not installed or stock code missing.")
         return []
-    max_rows = max(260, int(max(years, 1) * 260))
-    max_pages = min(220, (max_rows // 10) + 8)
+    start, end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
+    max_rows = max(260, int(((end - start).days + 1) / 365.25 * 260) + 80)
+    max_pages = min(260, (max_rows // 10) + 12)
     rows: list[dict[str, Any]] = []
     base_url = "https://finance.naver.com/item/sise_day.naver"
     for page in range(1, max_pages + 1):
@@ -705,13 +817,14 @@ def fetch_naver_day_table_prices(company: ListedCompany, years: int, diagnostics
             diagnostics.append(f"Naver day-table fetch failed page={page} for {company.stock_code}: {exc}")
             break
     rows = _dedupe_price_rows(rows)
+    rows = [r for r in rows if _date_in_range(r.get("date"), start, end)]
     if len(rows) > max_rows:
         rows = rows[-max_rows:]
     diagnostics.append(f"Naver day-table price rows for {company.stock_code}: {len(rows)}")
     return rows
 
 
-def fetch_price_history(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
+def fetch_price_history(company: ListedCompany, years: int, diagnostics: list[str], start_date: str | date | datetime | None = None, end_date: str | date | datetime | None = None) -> list[dict[str, Any]]:
     providers = [
         ("yfinance", fetch_yfinance_prices),
         ("yahoo_chart", fetch_yahoo_chart_prices),
@@ -719,7 +832,7 @@ def fetch_price_history(company: ListedCompany, years: int, diagnostics: list[st
         ("naver_day_table", fetch_naver_day_table_prices),
     ]
     for provider_name, provider in providers:
-        rows = provider(company, years, diagnostics)
+        rows = provider(company, years, diagnostics, start_date=start_date, end_date=end_date)
         if rows:
             diagnostics.append(f"price provider selected: {provider_name}, rows={len(rows)}")
             return rows
@@ -819,7 +932,7 @@ def enrich_price_history(price_rows: list[dict[str, Any]]) -> list[dict[str, Any
     return clean
 
 
-def fetch_dart_share_counts(company: ListedCompany, years: int, diagnostics: list[str]) -> list[dict[str, Any]]:
+def fetch_dart_share_counts(company: ListedCompany, years: int, diagnostics: list[str], start_date: str | date | datetime | None = None, end_date: str | date | datetime | None = None) -> list[dict[str, Any]]:
     """Collect share-count data from OpenDART stockTotqySttus endpoint.
 
     The endpoint can vary by year/company. The parser keeps both raw row fields
@@ -834,8 +947,8 @@ def fetch_dart_share_counts(company: ListedCompany, years: int, diagnostics: lis
     if not corp_code:
         diagnostics.append(f"DART share-count corp_code not resolved for {company.name} ({company.stock_code}).")
         return []
-    current_year = _today_kst().year
-    candidate_years = list(range(current_year - years, current_year + 1))
+    start, end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
+    candidate_years = _year_range_from_dates(start, end)
     rows_out: list[dict[str, Any]] = []
     endpoint = "https://opendart.fss.or.kr/api/stockTotqySttus.json"
     for y in candidate_years:
@@ -977,6 +1090,201 @@ def compute_price_summary(price_rows: list[dict[str, Any]], shares_outstanding: 
         "price_start": clean[0].get("date"),
         "price_end": clean[-1].get("date"),
     }
+
+
+def _read_csv_file(path: Path) -> list[dict[str, Any]]:
+    if not path.exists() or not path.is_file():
+        return []
+    for enc in ("utf-8-sig", "utf-8", "cp949"):
+        try:
+            with path.open("r", encoding=enc, newline="") as f:
+                return [dict(r) for r in csv.DictReader(f)]
+        except Exception:
+            continue
+    return []
+
+
+def _first_existing_csv(paths: list[Path]) -> tuple[list[dict[str, Any]], Path | None]:
+    for path in paths:
+        rows = _read_csv_file(path)
+        if rows:
+            return rows, path
+    return [], None
+
+
+def _local_finance_dir(company: ListedCompany) -> Path:
+    return company_agent_dir(company.slug, "finance", create=True)
+
+
+def _local_valuation_intake_dir(company: ListedCompany) -> Path:
+    return company_agent_dir(company.slug, "valuation", create=True) / "intake"
+
+
+def load_local_financial_fallback(
+    company: ListedCompany,
+    *,
+    start_date: str | date | datetime | None = None,
+    end_date: str | date | datetime | None = None,
+    diagnostics: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Load already-existing local finance CSVs and normalize them for Valuation.
+
+    This does not replace live DART collection; it fills missing annual rows when
+    OpenDART has no rows, rate-limits, or a company has not been mapped yet.
+    """
+    diagnostics = diagnostics if diagnostics is not None else []
+    start, end = valuation_date_range(start_date=start_date, end_date=end_date)
+    fdir = _local_finance_dir(company)
+    candidates = [
+        fdir / f"{company.name}_재무데이터.csv",
+        fdir / f"{company.name}_재무.csv",
+    ]
+    candidates.extend(sorted(fdir.glob("*재무데이터*.csv")))
+    candidates.extend(sorted(fdir.glob("*재무*.csv")))
+    rows, used = _first_existing_csv(candidates)
+    if not rows:
+        diagnostics.append(f"local financial fallback skipped: no finance CSV for {company.name}.")
+        return []
+
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        year_raw = r.get("year") or r.get("Year") or r.get("연도") or r.get("사업연도")
+        try:
+            year = int(float(str(year_raw).replace(",", "")))
+        except Exception:
+            continue
+        if year < start.year or year > end.year:
+            continue
+        revenue = _to_float(r.get("revenue") or r.get("sales") or r.get("매출액") or r.get("수익(매출액)"))
+        op = _to_float(r.get("operating_profit") or r.get("operating_income") or r.get("영업이익") or r.get("영업손익"))
+        ni = _to_float(r.get("net_income") or r.get("당기순이익") or r.get("순이익"))
+        assets = _to_float(r.get("assets") or r.get("total_assets") or r.get("자산총계"))
+        liabilities = _to_float(r.get("liabilities") or r.get("total_liabilities") or r.get("부채총계"))
+        equity = _to_float(r.get("equity") or r.get("total_equity") or r.get("자본총계"))
+        cfo = _to_float(r.get("cfo") or r.get("ocf") or r.get("영업활동현금흐름"))
+        capex = _to_float(r.get("capex") or r.get("CAPEX"))
+        fcf = _to_float(r.get("fcf") or r.get("FCF"))
+        if fcf is None and cfo is not None and capex is not None:
+            fcf = cfo - abs(capex)
+        cash = _to_float(r.get("cash") or r.get("현금및현금성자산"))
+        out.append({
+            "year": year,
+            "revenue": revenue,
+            "operating_profit": op,
+            "net_income": ni,
+            "assets": assets,
+            "liabilities": liabilities,
+            "equity": equity,
+            "cash": cash,
+            "cfo": cfo,
+            "capex": abs(capex) if capex is not None else None,
+            "fcf": fcf,
+            "investing_cf": _to_float(r.get("investing_cf") or r.get("투자활동현금흐름")),
+            "source_account_count": r.get("source_account_count") or "local_finance_csv",
+            "revenue_source_account": "local_finance_csv",
+            "operating_profit_source_account": "local_finance_csv",
+            "net_income_source_account": "local_finance_csv",
+            "assets_source_account": "local_finance_csv",
+            "liabilities_source_account": "local_finance_csv",
+            "equity_source_account": "local_finance_csv",
+            "cfo_source_account": "local_finance_csv",
+            "capex_source_account": "local_finance_csv",
+            "cash_source_account": "local_finance_csv",
+        })
+    if out:
+        diagnostics.append(f"local financial fallback loaded rows={len(out)} from {used}.")
+    return out
+
+
+def merge_financial_rows(primary: list[dict[str, Any]], fallback: list[dict[str, Any]], diagnostics: list[str] | None = None) -> list[dict[str, Any]]:
+    diagnostics = diagnostics if diagnostics is not None else []
+    by_year: dict[int, dict[str, Any]] = {}
+    for row in fallback:
+        try:
+            year = int(row.get("year"))
+        except Exception:
+            continue
+        by_year[year] = dict(row)
+    for row in primary:
+        try:
+            year = int(row.get("year"))
+        except Exception:
+            continue
+        base = by_year.setdefault(year, {})
+        base["year"] = year
+        for key, value in row.items():
+            if value not in (None, "", "nan"):
+                base[key] = value
+    merged = [by_year[y] for y in sorted(by_year)]
+    if fallback and len(merged) > len(primary):
+        diagnostics.append(f"financial rows merged with local fallback: primary={len(primary)}, fallback={len(fallback)}, merged={len(merged)}.")
+    return merged
+
+
+def load_local_price_fallback(
+    company: ListedCompany,
+    *,
+    start_date: str | date | datetime | None = None,
+    end_date: str | date | datetime | None = None,
+    diagnostics: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    diagnostics = diagnostics if diagnostics is not None else []
+    start, end = valuation_date_range(start_date=start_date, end_date=end_date)
+    fdir = _local_finance_dir(company)
+    idir = _local_valuation_intake_dir(company)
+    candidates = [
+        idir / "valuation_price_history.csv",
+        fdir / f"{company.name}_stock.csv",
+        fdir / f"{company.name}_주식.csv",
+    ]
+    candidates.extend(sorted(fdir.glob("*stock*.csv")))
+    candidates.extend(sorted(fdir.glob("*주식*.csv")))
+    candidates.extend(sorted(fdir.glob("*주가*.csv")))
+    rows, used = _first_existing_csv(candidates)
+    if not rows:
+        diagnostics.append(f"local price fallback skipped: no local stock/price CSV for {company.name}.")
+        return []
+    normalized: list[dict[str, Any]] = []
+    for r in rows:
+        dt = r.get("date") or r.get("Date") or r.get("날짜") or r.get("일자")
+        if not _date_in_range(dt, start, end):
+            continue
+        normalized.append({
+            "date": _coerce_date_text(dt),
+            "open": _to_float(r.get("open") or r.get("Open") or r.get("시가")),
+            "high": _to_float(r.get("high") or r.get("High") or r.get("고가")),
+            "low": _to_float(r.get("low") or r.get("Low") or r.get("저가")),
+            "close": _to_float(r.get("close") or r.get("Close") or r.get("종가") or r.get("현재가")),
+            "adj_close": _to_float(r.get("adj_close") or r.get("Adj Close") or r.get("수정종가") or r.get("close") or r.get("종가")),
+            "volume": _to_float(r.get("volume") or r.get("Volume") or r.get("거래량")),
+            "source": "local_price_csv_fallback",
+            "ticker": company.yf_ticker or company.stock_code,
+        })
+    normalized = _dedupe_price_rows(normalized)
+    if normalized:
+        diagnostics.append(f"local price fallback loaded rows={len(normalized)} from {used}.")
+    return normalized
+
+
+def merge_price_rows(primary: list[dict[str, Any]], fallback: list[dict[str, Any]], diagnostics: list[str] | None = None) -> list[dict[str, Any]]:
+    diagnostics = diagnostics if diagnostics is not None else []
+    by_date: dict[str, dict[str, Any]] = {}
+    for row in fallback:
+        d = str(row.get("date") or "").strip()
+        if d:
+            by_date[d] = dict(row)
+    for row in primary:
+        d = str(row.get("date") or "").strip()
+        if d:
+            base = by_date.setdefault(d, {})
+            for key, value in row.items():
+                if value not in (None, "", "nan"):
+                    base[key] = value
+    merged = _dedupe_price_rows(list(by_date.values()))
+    if fallback and len(merged) > len(primary):
+        diagnostics.append(f"price rows merged with local fallback: primary={len(primary)}, fallback={len(fallback)}, merged={len(merged)}.")
+    return merged
+
 
 def write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str] | None = None) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)

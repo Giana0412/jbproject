@@ -72,6 +72,7 @@ class GeminiChatClient:
         temperature: float = 0.0,
         max_tokens: int = 4096,
         timeout: int = 60,
+        max_retries: int | None = None,
     ) -> None:
         self.api_key = (api_key or "").strip()
         self.model = (model or "gemini-2.5-flash-lite").strip()
@@ -79,10 +80,13 @@ class GeminiChatClient:
         self.temperature = float(temperature)
         self.max_tokens = int(max_tokens)
         self.timeout = int(timeout)
-        try:
-            self.max_retries = max(0, int(os.getenv("GEMINI_MAX_RETRIES", "2")))
-        except Exception:
-            self.max_retries = 2
+        if max_retries is not None:
+            self.max_retries = max(0, int(max_retries))
+        else:
+            try:
+                self.max_retries = max(0, int(os.getenv("GEMINI_MAX_RETRIES", "2")))
+            except Exception:
+                self.max_retries = 2
 
         if not self.api_key:
             raise ValueError("GEMINI_PARALLEL_API_KEY/GEMINI_API_KEY가 없습니다.")
@@ -208,6 +212,7 @@ def build_gemini_chat_client(
     api_key_env_names: tuple[str, ...] = (),
     model_env_names: tuple[str, ...] = (),
     max_tokens_env_names: tuple[str, ...] = (),
+    max_retries_env_names: tuple[str, ...] = (),
     temperature: float | None = None,
 ) -> GeminiChatClient:
     """Build Gemini client using common and agent-specific env variables."""
@@ -248,6 +253,12 @@ def build_gemini_chat_client(
         "REQUEST_TIMEOUT",
         default=60,
     )
+    max_retries = env_int(
+        *max_retries_env_names,
+        f"{upper}_GEMINI_MAX_RETRIES",
+        "GEMINI_MAX_RETRIES",
+        default=2,
+    )
     temp = temperature if temperature is not None else env_float(
         f"{upper}_GEMINI_TEMPERATURE",
         "GEMINI_TEMPERATURE",
@@ -261,4 +272,5 @@ def build_gemini_chat_client(
         temperature=float(temp),
         max_tokens=max_tokens,
         timeout=timeout,
+        max_retries=max_retries,
     )

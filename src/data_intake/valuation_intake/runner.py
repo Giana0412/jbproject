@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Sequence
@@ -23,8 +24,13 @@ from .sources import (
     fetch_naver_market_snapshot,
     enrich_market_snapshot_with_derived_metrics,
     latest_share_count,
+    load_local_financial_fallback,
+    load_local_price_fallback,
+    merge_financial_rows,
+    merge_price_rows,
     normalize_dart_accounts,
     resolve_company,
+    valuation_date_range,
     write_csv,
 )
 
@@ -124,25 +130,37 @@ def _default_assumptions(company_dir: str, company: str, price_summary: dict[str
         "share_count_source": share_summary.get("share_count_source"),
         "notes": [
             "Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 intake 데이터만 사용합니다.",
-            "DART/가격/발행주식 수 데이터가 부족하면 workbook은 생성되며 validation에서 WARN을 표시합니다.",
+            "DART/가격/발행주식 수 데이터가 부족하면 validation에서 WARN을 표시합니다.",
+            "기업별 *_valuation_workbook.xlsx 파일은 intake/agent 실행 중 생성·수정·덮어쓰기 하지 않습니다.",
             "업로드한 파이낸셜 모델링 파일은 런타임 데이터 소스가 아니라 workbook archetype 설계로 코드화되었습니다.",
         ],
     }
 
 
-def _build_peer_rows(target: str, years: int, skip_network: bool, diagnostics: list[str]) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    for slug, item in COMPANY_REGISTRY.items():
+def _build_peer_rows(
+    target: str,
+    years: int,
+    skip_network: bool,
+    diagnostics: list[str],
+    start_date: str | None = None,
+    end_date: str | None = None,
+) -> list[dict[str, Any]]:
+    registry_items = list(COMPANY_REGISTRY.items())
+
+    def build_one(slug: str, item: Any) -> tuple[str, dict[str, Any], list[str]]:
         peer_diag: list[str] = []
         raw: list[dict[str, Any]] = []
         normalized: list[dict[str, Any]] = []
         prices: list[dict[str, Any]] = []
         share_rows: list[dict[str, Any]] = []
         if not skip_network:
-            raw = fetch_dart_financial_accounts(item, years=min(years, 3), diagnostics=peer_diag)
+            raw = fetch_dart_financial_accounts(item, years=min(years, 3), diagnostics=peer_diag, start_date=start_date, end_date=end_date)
             normalized = normalize_dart_accounts(raw)
-            prices = enrich_price_history(fetch_price_history(item, years=min(years, 3), diagnostics=peer_diag))
-            share_rows = fetch_dart_share_counts(item, years=min(years, 3), diagnostics=peer_diag)
+            fallback_financials = load_local_financial_fallback(item, start_date=start_date, end_date=end_date, diagnostics=peer_diag)
+            normalized = merge_financial_rows(normalized, fallback_financials, diagnostics=peer_diag)
+            prices_live = enrich_price_history(fetch_price_history(item, years=min(years, 3), diagnostics=peer_diag, start_date=start_date, end_date=end_date))
+            prices = merge_price_rows(prices_live, load_local_price_fallback(item, start_date=start_date, end_date=end_date, diagnostics=peer_diag), diagnostics=peer_diag)
+            share_rows = fetch_dart_share_counts(item, years=min(years, 3), diagnostics=peer_diag, start_date=start_date, end_date=end_date)
         share_summary = latest_share_count(share_rows)
         price_summary = compute_price_summary(prices, share_summary.get("shares_outstanding"))
         latest = normalized[-1] if normalized else {}
@@ -152,7 +170,7 @@ def _build_peer_rows(target: str, years: int, skip_network: bool, diagnostics: l
         revenue = latest.get("revenue")
         net_income = latest.get("net_income")
         equity = latest.get("equity")
-        rows.append({
+        row = {
             "company_dir": slug,
             "company": item.name,
             "stock_code": item.stock_code,
@@ -177,9 +195,60 @@ def _build_peer_rows(target: str, years: int, skip_network: bool, diagnostics: l
             "low_52w": price_summary.get("low_52w"),
             "data_status": "OK" if latest or latest_close is not None else "WARN_NO_LIVE_DATA",
             "diagnostics": " | ".join(peer_diag[-3:]),
-        })
+        }
+        return slug, row, peer_diag
+
+    if not registry_items:
+        return []
+
+    try:
+        worker_count = int(os.getenv("VALUATION_PEER_WORKERS", "4") or "4")
+    except Exception:
+        worker_count = 4
+    worker_count = max(1, min(worker_count, len(registry_items)))
+
+    if worker_count == 1 or len(registry_items) == 1:
+        rows: list[dict[str, Any]] = []
+        for slug, item in registry_items:
+            peer_slug, row, peer_diag = build_one(slug, item)
+            rows.append(row)
+            if peer_diag:
+                diagnostics.extend([f"peer:{peer_slug}: {x}" for x in peer_diag[-2:]])
+        return rows
+
+    print(f"[Valuation Intake] peer rows 병렬 수집: max_workers={worker_count}")
+    ordered: list[dict[str, Any] | None] = [None] * len(registry_items)
+    peer_logs: list[tuple[int, str, list[str]]] = []
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
+        future_map = {
+            executor.submit(build_one, slug, item): (idx, slug)
+            for idx, (slug, item) in enumerate(registry_items)
+        }
+        for future in as_completed(future_map):
+            idx, fallback_slug = future_map[future]
+            try:
+                peer_slug, row, peer_diag = future.result()
+            except Exception as exc:
+                item = registry_items[idx][1]
+                peer_slug = fallback_slug
+                peer_diag = [f"peer collection exception: {exc}"]
+                row = {
+                    "company_dir": fallback_slug,
+                    "company": item.name,
+                    "stock_code": item.stock_code,
+                    "market": item.market,
+                    "is_target": fallback_slug == target,
+                    "data_status": "WARN_PEER_COLLECTION_EXCEPTION",
+                    "diagnostics": peer_diag[-1],
+                }
+            ordered[idx] = row
+            peer_logs.append((idx, peer_slug or fallback_slug, peer_diag))
+
+    for _, peer_slug, peer_diag in sorted(peer_logs, key=lambda x: x[0]):
         if peer_diag:
-            diagnostics.extend([f"peer:{slug}: {x}" for x in peer_diag[-2:]])
+            diagnostics.extend([f"peer:{peer_slug}: {x}" for x in peer_diag[-2:]])
+
+    rows = [row for row in ordered if isinstance(row, dict)]
     return rows
 
 
@@ -192,6 +261,8 @@ def run_valuation_intake(
     skip_network: bool = False,
     force_fetch: bool = False,
     continue_on_error: bool = True,
+    start_date: str | None = None,
+    end_date: str | None = None,
 ) -> dict[str, Any]:
     del force_fetch
     target = resolve_company(company_dir, company)
@@ -201,7 +272,11 @@ def run_valuation_intake(
 
     print(f"[Valuation Intake] 시작: {target.name} / {target.slug}")
     print(f"[Valuation Intake] output_dir={valuation_dir}")
+    range_start, range_end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
+    start_date = range_start.isoformat()
+    end_date = range_end.isoformat()
     print(f"[Valuation Intake] skip_network={skip_network}, years={years}")
+    print(f"[Valuation Intake] collection_range={start_date} ~ {end_date}")
 
     template_records = archetype_catalog_records()
     template_csv = intake_dir / "valuation_modeling_template_catalog.csv"
@@ -227,15 +302,23 @@ def run_valuation_intake(
 
     try:
         if not skip_network:
-            raw_accounts = fetch_dart_financial_accounts(target, years=years, diagnostics=diagnostics)
+            raw_accounts = fetch_dart_financial_accounts(target, years=years, diagnostics=diagnostics, start_date=start_date, end_date=end_date)
             normalized = normalize_dart_accounts(raw_accounts)
-            prices = enrich_price_history(fetch_price_history(target, years=years, diagnostics=diagnostics))
-            share_rows = fetch_dart_share_counts(target, years=years, diagnostics=diagnostics)
+            fallback_financials = load_local_financial_fallback(target, start_date=start_date, end_date=end_date, diagnostics=diagnostics)
+            normalized = merge_financial_rows(normalized, fallback_financials, diagnostics=diagnostics)
+            live_prices = enrich_price_history(fetch_price_history(target, years=years, diagnostics=diagnostics, start_date=start_date, end_date=end_date))
+            local_prices = load_local_price_fallback(target, start_date=start_date, end_date=end_date, diagnostics=diagnostics)
+            prices = merge_price_rows(live_prices, local_prices, diagnostics=diagnostics)
+            share_rows = fetch_dart_share_counts(target, years=years, diagnostics=diagnostics, start_date=start_date, end_date=end_date)
             market_snapshot = fetch_naver_market_snapshot(target, diagnostics=diagnostics)
-            peer_rows = _build_peer_rows(target.slug, years=years, skip_network=False, diagnostics=diagnostics)
+            peer_rows = _build_peer_rows(target.slug, years=years, skip_network=False, diagnostics=diagnostics, start_date=start_date, end_date=end_date)
         else:
             diagnostics.append("skip_network=True: live DART/price collection skipped by user option.")
-            peer_rows = _build_peer_rows(target.slug, years=years, skip_network=True, diagnostics=diagnostics)
+            fallback_financials = load_local_financial_fallback(target, start_date=start_date, end_date=end_date, diagnostics=diagnostics)
+            normalized = merge_financial_rows(normalized, fallback_financials, diagnostics=diagnostics)
+            local_prices = load_local_price_fallback(target, start_date=start_date, end_date=end_date, diagnostics=diagnostics)
+            prices = merge_price_rows(prices, local_prices, diagnostics=diagnostics)
+            peer_rows = _build_peer_rows(target.slug, years=years, skip_network=True, diagnostics=diagnostics, start_date=start_date, end_date=end_date)
     except Exception as exc:
         diagnostics.append(f"valuation live intake exception: {exc}")
         if not continue_on_error:
@@ -305,6 +388,7 @@ def run_valuation_intake(
         "files": {
             "template_catalog_csv": rel_project_path(template_csv),
             "template_catalog_json": rel_project_path(template_json),
+            "eval_price_history_v45_csv": rel_project_path(intake_dir / "eval_price_history_v45.csv"),
             "raw_dart_accounts_csv": rel_project_path(raw_path),
             "normalized_financials_csv": rel_project_path(normalized_path),
             "price_history_csv": rel_project_path(price_path),
@@ -318,6 +402,21 @@ def run_valuation_intake(
             "reference_universe_focus_csv": rel_project_path(reference_pack.get("focus_path")),
             "reference_universe_summary_json": rel_project_path(reference_pack.get("summary_path")),
         },
+        "recognized_input_policy": {
+            "company_intake_files": [
+                "valuation/intake/eval_price_history_v45.csv",
+                "valuation/intake/valuation_market_snapshot.csv",
+                "valuation/intake/valuation_price_history.csv",
+                "valuation/intake/valuation_raw_dart_accounts.csv",
+                "valuation/intake/valuation_share_count.csv",
+            ],
+            "sector_common_files": [
+                "_sector_common/valuation/sector_growth_assumptions.csv",
+                "_sector_common/valuation/semiconductor_peer_multiples.csv",
+                "_sector_common/valuation/wacc_assumptions.csv",
+            ],
+            "workbook_xlsx_policy": "Do not create, overwrite, or modify *_valuation_workbook.xlsx during intake.",
+        },
         "diagnostics": diagnostics,
     }
     source_map_path = _json_dump(intake_dir / "valuation_source_map.json", source_map)
@@ -330,6 +429,9 @@ def run_valuation_intake(
         "company_dir": target.slug,
         "skip_network": skip_network,
         "years": years,
+        "start_date": start_date,
+        "end_date": end_date,
+        "collection_range": {"start_date": start_date, "end_date": end_date},
         "outputs": {
             "intake_dir": rel_project_path(intake_dir),
             "valuation_source_map": rel_project_path(source_map_path),
@@ -390,6 +492,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--company", required=True)
     parser.add_argument("--field", default="반도체")
     parser.add_argument("--years", type=int, default=5)
+    parser.add_argument("--start", dest="start_date", default=os.getenv("VALUATION_START_DATE", "2021-01-01"))
+    parser.add_argument("--end", dest="end_date", default=os.getenv("VALUATION_END_DATE") or os.getenv("VALUATION_AS_OF_DATE") or os.getenv("ALPHAPROVE_DATA_CUTOFF_DATE"))
     parser.add_argument("--skip-network", action="store_true")
     parser.add_argument("--force-fetch", action="store_true")
     parser.add_argument("--stop-on-error", action="store_true")
@@ -402,6 +506,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         skip_network=args.skip_network,
         force_fetch=args.force_fetch,
         continue_on_error=not args.stop_on_error,
+        start_date=args.start_date,
+        end_date=args.end_date,
     )
     return 0
 
