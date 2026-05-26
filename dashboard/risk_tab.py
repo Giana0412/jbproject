@@ -53,6 +53,160 @@ def _risk_level(vol: float, mdd: float) -> tuple[str, str, str]:
     return "낮음", "#22c55e", "✓"
 
 
+def _safe_float(v, default: float = 0.0) -> float:
+    try:
+        if v is None:
+            return default
+        return float(v)
+    except Exception:
+        return default
+
+
+def _clamp(v: float, lo: float = 1.0, hi: float = 3.0) -> float:
+    return max(lo, min(hi, v))
+
+
+def _summary_value(p: dict, key: str, default=None):
+    card = p.get("summary_cards", {}).get(key, {})
+    if isinstance(card, dict):
+        return card.get("value", default)
+    return default
+
+
+def _risk_profile(p: dict) -> dict:
+    """
+    기업별 risk_profile이 JSON에 있으면 그 값을 우선 사용하고,
+    없으면 payload의 재무/주가/DCF/WACC 데이터로 리스크 컨텐츠를 자동 생성합니다.
+    """
+    rp = p.get("risk_profile") or {}
+    auto = _auto_risk_profile(p)
+
+    # JSON에 일부만 들어와도 누락 섹션은 자동 생성값으로 보완
+    merged = dict(auto)
+    for key, value in rp.items():
+        if value not in (None, "", []):
+            merged[key] = value
+    return merged
+
+
+def _auto_risk_profile(p: dict) -> dict:
+    company = p.get("company", "해당 기업")
+    peer_group = _summary_value(p, "reference_peer_group", "비교군")
+
+    ps = p.get("price_summary", {})
+    lf = p.get("latest_financials", {})
+    dcf = p.get("dcf", {})
+    wacc = p.get("wacc", {})
+
+    vol = _safe_float(ps.get("volatility_annualized"))
+    mdd = _safe_float(ps.get("mdd"))
+    beta = _safe_float(wacc.get("beta"), 1.0)
+    wacc_rate = _safe_float(wacc.get("wacc"))
+    upside = _safe_float(dcf.get("upside_downside_pct"))
+    rev_g = _safe_float(lf.get("revenue_growth"))
+    op_g = _safe_float(lf.get("op_growth"))
+    op_m = _safe_float(lf.get("op_margin"))
+    fcf_m = _safe_float(lf.get("fcf_margin"))
+    debt_r = _safe_float(lf.get("debt_ratio"))
+    cfo_m = _safe_float(lf.get("cfo_margin"))
+    capex_sales = _safe_float(lf.get("capex_to_sales"))
+    psr_gap = _safe_float(_summary_value(p, "psr_gap", 0))
+    market_fcf_yield = _safe_float(_summary_value(p, "market_fcf_yield", 0))
+
+    risks = []
+
+    if beta >= 1.5:
+        risks.append({"name": "시장 민감도 확대", "prob": _clamp(1.2 + beta * 0.75), "impact": 2.6, "color": "#ef4444", "size": 22})
+    elif beta >= 1.1:
+        risks.append({"name": "시장 민감도", "prob": 2.0, "impact": 2.2, "color": "#f97316", "size": 18})
+
+    if vol >= 0.45 or mdd <= -0.45:
+        risks.append({"name": "주가 변동성 및 하방폭", "prob": _clamp(1.0 + vol * 3.2), "impact": _clamp(1.2 + abs(mdd) * 2.5), "color": "#ef4444", "size": 22})
+
+    if upside <= -0.35:
+        risks.append({"name": "DCF 기준 하방 압력", "prob": _clamp(1.5 + abs(upside) * 1.5), "impact": _clamp(1.6 + abs(upside) * 1.7), "color": "#ef4444", "size": 21})
+    elif upside < 0:
+        risks.append({"name": "밸류에이션 부담", "prob": 2.0, "impact": 2.0, "color": "#f59e0b", "size": 17})
+
+    if wacc_rate >= 0.12:
+        risks.append({"name": "할인율 부담", "prob": _clamp(1.3 + wacc_rate * 8), "impact": 2.3, "color": "#f97316", "size": 18})
+
+    if rev_g < 0:
+        risks.append({"name": "매출 성장 둔화", "prob": _clamp(1.8 + abs(rev_g) * 4), "impact": 2.4, "color": "#f97316", "size": 18})
+    elif rev_g > 0.2 and op_g < rev_g:
+        risks.append({"name": "성장 대비 수익성 민감도", "prob": 1.8, "impact": 1.9, "color": "#f59e0b", "size": 15})
+
+    if fcf_m < 0.05 or cfo_m < 0.08:
+        risks.append({"name": "현금흐름 방어력 약화", "prob": 2.3, "impact": 2.4, "color": "#ef4444", "size": 19})
+
+    if debt_r > 1.0:
+        risks.append({"name": "재무 레버리지 부담", "prob": _clamp(1.3 + debt_r), "impact": 2.5, "color": "#ef4444", "size": 19})
+    elif debt_r > 0.5:
+        risks.append({"name": "부채비율 관리 필요", "prob": 1.8, "impact": 1.8, "color": "#f59e0b", "size": 15})
+
+    if capex_sales > 0.12:
+        risks.append({"name": "CAPEX 집행 부담", "prob": _clamp(1.2 + capex_sales * 8), "impact": 2.1, "color": "#3b82f6", "size": 16})
+
+    if not risks:
+        risks.append({"name": "실적 변동성 점검", "prob": 1.6, "impact": 1.7, "color": "#3b82f6", "size": 15})
+
+    risks = sorted(risks, key=lambda x: x["prob"] * x["impact"], reverse=True)[:7]
+
+    core_items = []
+    if beta >= 1.5:
+        core_items.append({"icon": "📈", "color": "#ef4444", "text": f"베타가 {beta:.2f}로 높아 시장 변동성 확대 시 주가 민감도가 커질 수 있습니다."})
+    if vol >= 0.45 or mdd <= -0.45:
+        core_items.append({"icon": "📉", "color": "#ef4444", "text": f"연환산 변동성 {_pct(vol)} 및 MDD {_pct(mdd)}를 감안하면 단기 하방 변동성 관리가 필요합니다."})
+    if upside < 0:
+        core_items.append({"icon": "💸", "color": "#f97316", "text": f"DCF 내재가 기준 현재가 대비 괴리율이 {_pct(upside)}로 나타나 밸류에이션 하방 압력을 점검해야 합니다."})
+    if wacc_rate >= 0.12:
+        core_items.append({"icon": "🧮", "color": "#f59e0b", "text": f"WACC가 {_pct(wacc_rate)} 수준이라 할인율 변화에 따른 적정가 민감도가 큽니다."})
+    if fcf_m >= 0.15 and op_m >= 0.15:
+        core_items.append({"icon": "🛡", "color": "#22c55e", "text": f"영업이익률 {_pct(op_m)}와 FCF 마진 {_pct(fcf_m)}는 일부 완충 요인입니다."})
+    if not core_items:
+        core_items.append({"icon": "📋", "color": "#3b82f6", "text": f"{company}의 핵심 리스크는 실적, 현금흐름, 밸류에이션 지표의 동시 점검이 필요합니다."})
+
+    checklist = [
+        {"icon": "📉", "label": "주가 변동성/MDD", "status": "주의" if (vol >= 0.45 or mdd <= -0.45) else "관찰"},
+        {"icon": "🧮", "label": "WACC 및 베타 변화", "status": "주의" if beta >= 1.5 or wacc_rate >= 0.12 else "관찰"},
+        {"icon": "💸", "label": "DCF 괴리율", "status": "주의" if upside <= -0.35 else "관찰"},
+        {"icon": "📊", "label": "매출/영업이익 성장률", "status": "양호" if rev_g > 0.1 and op_g > 0 else "관찰"},
+        {"icon": "💵", "label": "FCF 및 CFO 마진", "status": "양호" if fcf_m >= 0.15 and cfo_m >= 0.15 else "관찰"},
+        {"icon": "🏦", "label": "부채비율/재무 안정성", "status": "양호" if debt_r < 0.5 else "관찰"},
+    ]
+
+    latest_year = int(_safe_float(lf.get("year"), 0)) or "최근"
+    events = [
+        {"label": "다음 실적 업데이트", "date": f"{latest_year} 이후", "desc": "매출, 영업이익률, FCF 갱신 확인", "icon": "📊"},
+        {"label": "밸류에이션 재점검", "date": "모델 갱신 시", "desc": "WACC, DCF 괴리율, 내재주가 민감도 확인", "icon": "🧮"},
+        {"label": "주가 리스크 점검", "date": "월간", "desc": "MDD, 변동성, 거래대금 변화 확인", "icon": "📉"},
+        {"label": "비교군 멀티플 점검", "date": "분기", "desc": f"{peer_group} 기준 P/S, P/B, FCF Yield 비교", "icon": "🧭"},
+        {"label": "재무 방어력 점검", "date": "분기", "desc": "현금, 부채비율, CFO/FCF 흐름 확인", "icon": "🛡"},
+    ]
+
+    exposure = [
+        {"label": "시장/베타", "value": min(35, max(10, beta * 15)), "color": "#ef4444"},
+        {"label": "주가 변동성", "value": min(30, max(10, vol * 45)), "color": "#f97316"},
+        {"label": "밸류에이션", "value": min(30, max(10, abs(upside) * 35)), "color": "#f59e0b"},
+        {"label": "수익성/현금흐름", "value": min(25, max(8, (1 - min(op_m, 0.3)) * 22)), "color": "#3b82f6"},
+        {"label": "재무구조", "value": min(20, max(5, debt_r * 20)), "color": "#8b5cf6"},
+    ]
+    total = sum(x["value"] for x in exposure) or 1
+    for x in exposure:
+        x["value"] = x["value"] / total * 100
+
+    interpretation = "핵심 해석: 정량 지표 기반으로 변동성·할인율·밸류에이션 민감도 관리가 중요"
+
+    return {
+        "heatmap_risks": risks,
+        "core_risk_descriptions": core_items,
+        "monitoring_checklist": checklist,
+        "event_calendar": events,
+        "exposure_breakdown": exposure,
+        "interpretation": interpretation,
+    }
+
+
 # ──────────────────────────────────────────────
 # 섹션 1: 상단 KPI 카드 6개
 # ──────────────────────────────────────────────
@@ -192,59 +346,9 @@ def _build_risk_heatmap(p: dict) -> go.Figure:
     fcf_m   = float(lf.get("fcf_margin", 0))
     rev_g   = float(lf.get("revenue_growth", 0))
 
-    # 각 리스크 항목: (이름, 발생가능성 1-3, 영향도 1-3, 색상)
-    # 발생가능성: 높음=3, 중간=2, 낮음=1  / 영향도: 동일
-    risks = [
-        {
-            "name": "고객사 투자 지연",
-            "prob": 2.7 if beta > 1.5 else 2.0,
-            "impact": 2.8,
-            "color": "#ef4444",
-            "size": 22,
-        },
-        {
-            "name": "반도체 업황 둔화",
-            "prob": 1.8,
-            "impact": 2.5,
-            "color": "#f97316",
-            "size": 18,
-        },
-        {
-            "name": "원가 상승",
-            "prob": 2.0,
-            "impact": 1.8,
-            "color": "#f59e0b",
-            "size": 16,
-        },
-        {
-            "name": "환율 변동",
-            "prob": 2.3,
-            "impact": 2.2,
-            "color": "#f97316",
-            "size": 17,
-        },
-        {
-            "name": "신제품 램프 지연",
-            "prob": 1.5,
-            "impact": 2.0,
-            "color": "#f59e0b",
-            "size": 15,
-        },
-        {
-            "name": "CAPEX 집행 부담",
-            "prob": 1.3,
-            "impact": 1.5,
-            "color": "#22c55e",
-            "size": 14,
-        },
-        {
-            "name": "재고 조정 장기화",
-            "prob": 2.0,
-            "impact": 1.7,
-            "color": "#3b82f6",
-            "size": 15,
-        },
-    ]
+    # JSON risk_profile 우선, 없으면 payload 기반 자동 생성
+    risks = _risk_profile(p).get("heatmap_risks", [])
+
 
     fig = go.Figure()
 
@@ -329,33 +433,8 @@ def _render_core_risk_desc(p: dict) -> None:
     op_m    = float(lf.get("op_margin", 0))
     rev_g   = float(lf.get("revenue_growth", 0))
 
-    items = [
-        {
-            "icon": "👥",
-            "color": "#ef4444",
-            "text": "고객사 설비투자 일정 지연 시 실적 변동성이 커질 수 있습니다.",
-        },
-        {
-            "icon": "⚙",
-            "color": "#f97316",
-            "text": "업황 회복이 늦어지면 테스트 수요 증가 속도가 둔화될 수 있습니다.",
-        },
-        {
-            "icon": "💱",
-            "color": "#f59e0b",
-            "text": "환율 및 원가 변동은 수익성에 단기 압력을 줄 수 있습니다.",
-        },
-        {
-            "icon": "🏗",
-            "color": "#3b82f6",
-            "text": "생산능력 확대 국면에서는 CAPEX 효율을 함께 확인해야 합니다.",
-        },
-        {
-            "icon": "🛡",
-            "color": "#22c55e",
-            "text": f"높은 영업이익률({op_m*100:.1f}%)과 FCF({fcf_m*100:.1f}%)가 일부 완충 역할을 합니다.",
-        },
-    ]
+    items = _risk_profile(p).get("core_risk_descriptions", [])
+
 
     for item in items:
         st.markdown(
@@ -370,14 +449,13 @@ def _render_core_risk_desc(p: dict) -> None:
         )
 
     # 핵심 해석 박스
-    ml = p.get("ml_overlay", {})
-    psr_sig = ml.get("psr_overlay", {}).get("psr_signal_kr", "")
+    interpretation = _risk_profile(p).get("interpretation", "핵심 해석: 주요 리스크 지표의 변화 추이를 함께 점검해야 합니다.")
     st.markdown(
         f"""
         <div style="margin-top:12px;padding:10px 14px;border-radius:8px;
                     background:#eff6ff;border-left:3px solid #3b82f6">
             <span style="font-size:12px;color:#1d4ed8;font-weight:600">
-                핵심 해석: 성장성은 유효하지만 실적 민감도 관리가 중요
+                {interpretation}
             </span>
         </div>
         """,
@@ -459,16 +537,17 @@ def _build_exposure_donut(p: dict) -> go.Figure:
     vol  = float(ps.get("volatility_annualized", 0))
     beta = float(wacc_d.get("beta", 1.0))
 
-    # 리스크 구성비 – 데이터 기반 proxy
-    customer_weight = min(35, max(20, beta * 18))
-    industry_weight = min(30, max(15, vol * 45))
-    profit_weight   = min(20, max(10, (1 - float(lf.get("op_margin", 0.15))) * 25))
-    fx_weight       = 10
-    production_weight = max(5, 100 - customer_weight - industry_weight - profit_weight - fx_weight)
+    # risk_profile 우선, 없으면 payload 기반 자동 생성
+    exposure = _risk_profile(p).get("exposure_breakdown", [])
+    labels = [x.get("label", "리스크") for x in exposure]
+    values = [float(x.get("value", 0)) for x in exposure]
+    colors = [x.get("color", "#64748b") for x in exposure]
 
-    labels = ["고객 집중도", "업황/수요", "수익성/원가", "환율/거시", "생산/실행"]
-    values = [customer_weight, industry_weight, profit_weight, fx_weight, production_weight]
-    colors = ["#ef4444", "#f97316", "#f59e0b", "#3b82f6", "#8b5cf6"]
+    if not labels or not any(values):
+        labels = ["시장/베타", "주가 변동성", "밸류에이션", "수익성/현금흐름", "재무구조"]
+        values = [20, 20, 20, 20, 20]
+        colors = ["#ef4444", "#f97316", "#f59e0b", "#3b82f6", "#8b5cf6"]
+
 
     fig = go.Figure(go.Pie(
         labels=labels,
@@ -586,38 +665,8 @@ def _render_monitoring_checklist(p: dict) -> None:
     STATUS_ICON = {"주의": "🔴", "관찰": "🟡", "양호": "🟢"}
     STATUS_COLOR = {"주의": "#ef4444", "관찰": "#f59e0b", "양호": "#22c55e"}
 
-    items = [
-        {
-            "icon": "🏗",
-            "label": "고객사 CAPEX 공시",
-            "status": "주의" if mdd < -0.5 else "관찰",
-        },
-        {
-            "icon": "📊",
-            "label": "일별 수주/가동률 추이",
-            "status": "관찰",
-        },
-        {
-            "icon": "💱",
-            "label": "환율 흐름",
-            "status": "양호" if op_m > 0.15 else "관찰",
-        },
-        {
-            "icon": "📦",
-            "label": "재고자산 증가율",
-            "status": "양호" if fcf_m > 0.15 else "관찰",
-        },
-        {
-            "icon": "🔬",
-            "label": "신제품 인증/양산 일정",
-            "status": "관찰",
-        },
-        {
-            "icon": "📋",
-            "label": "분기 실적 가이던스",
-            "status": "양호" if rev_g > 0.1 else "관찰",
-        },
-    ]
+    items = _risk_profile(p).get("monitoring_checklist", [])
+
 
     for item in items:
         status = item["status"]
@@ -639,13 +688,8 @@ def _render_monitoring_checklist(p: dict) -> None:
 def _render_event_calendar(p: dict) -> None:
     """이벤트 캘린더 타임라인"""
 
-    events = [
-        {"label": "2Q 실적 발표", "date": "2024.05", "desc": "실적 및 가이던스 확인", "icon": "📊"},
-        {"label": "고객사 투자 계획 업데이트", "date": "2024.06~07", "desc": "설비투자 일정 및 규모 파악", "icon": "🏗"},
-        {"label": "신제품 양산 개시", "date": "2024.08~09", "desc": "신규 제품의 양산 본격화", "icon": "🔬"},
-        {"label": "환율/금리 체크포인트", "date": "2024.10", "desc": "거시 변수 모니터링 강화", "icon": "💱"},
-        {"label": "업황 회복 업그레이드 구간", "date": "2024.11~12", "desc": "수요 회복 및 업황 모멘텀 확인", "icon": "⚙"},
-    ]
+    events = _risk_profile(p).get("event_calendar", [])
+
 
     items_html = ""
     for ev in events:

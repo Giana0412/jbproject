@@ -153,11 +153,13 @@ def render_quant_dashboard() -> None:
         st.warning("대시보드 데이터 파일(payload JSON)을 찾을 수 없습니다.")
         return
 
-    tabs = st.tabs(["요약", "밸류에이션", "동종기업 비교", "리스크", "민감도"])
-    tab_summary, tab_valuation, tab_peer, tab_risk, tab_sensitivity = tabs
+    tabs = st.tabs(["요약", "재무", "밸류에이션", "동종기업 비교", "리스크", "민감도"])
+    tab_summary, tab_finance, tab_valuation, tab_peer, tab_risk, tab_sensitivity = tabs
 
     with tab_summary:
         render_summary_tab(payload)
+    with tab_finance:
+        render_finance_tab(payload)
     with tab_valuation:
         render_valuation_tab(payload)
     with tab_peer:
@@ -173,13 +175,14 @@ def render_quant_dashboard() -> None:
 # ──────────────────────────────────────────────
 
 def render_summary_tab(p: dict) -> None:
-    sc = p.get("summary_cards", {})
+    sc  = p.get("summary_cards", {})
+    av  = p.get("advanced_valuation", {})
     company = p.get("company", "")
-    validation = p.get("validation", {})
 
-    # 검증 상태 뱃지
-    vstatus = validation.get("status", "–")
-    vcolor = "#27ae60" if vstatus == "PASS" else "#e74c3c"
+    # 검증 상태: p.validation 우선, 없으면 summary_cards.validation_status
+    validation  = p.get("validation", {})
+    vstatus     = validation.get("status") or sc.get("validation_status", {}).get("value", "–")
+    vcolor      = "#27ae60" if vstatus == "PASS" else "#e74c3c"
 
     st.markdown(
         f"""
@@ -192,45 +195,48 @@ def render_summary_tab(p: dict) -> None:
         unsafe_allow_html=True,
     )
 
-    # 핵심 지표 카드 – 2행 4열
-    cards_row1 = [
-        ("현재가", sc.get("latest_close", {})),
-        ("DCF 내재주가", sc.get("implied_price", {})),
-        ("괴리율", sc.get("upside_downside_pct", {})),
-        ("WACC", sc.get("wacc", {})),
-    ]
-    cards_row2 = [
-        ("종합 가치평가 점수", sc.get("advanced_valuation_score", {})),
-        ("ML 보조 품질점수", sc.get("ml_composite_score", {})),
-        ("가치범위 안전마진", sc.get("valuation_range_margin", {})),
-        ("가치범위 중앙값", sc.get("valuation_range_base_price", {})),
-    ]
+    # ── 핵심 지표 카드 – 2행 4열 ──────────────────────────
+    upside_val = float(sc.get("upside_downside_pct", {}).get("value", 0) or 0)
+    upside_color = "#27ae60" if upside_val >= 0 else "#e74c3c"
+    mos_val   = float(sc.get("valuation_range_margin", {}).get("value", 0) or 0)
+    mos_color = "#27ae60" if mos_val >= 0 else "#e74c3c"
 
-    def _render_card_row(cards):
-        cols = st.columns(len(cards))
-        for col, (label, card) in zip(cols, cards):
-            val_str = _fmt(card.get("value"), card.get("format", "text")) if card else "–"
-            with col:
-                st.markdown(
-                    f"""
-                    <div class="metric-card">
-                        <div class="metric-label">{label}</div>
-                        <div class="metric-value">{val_str}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+    def _card(label, card, color=None):
+        val_str = _fmt(card.get("value"), card.get("format", "text")) if card else "–"
+        c = color or "#17213a"
+        return f"""
+        <div class="metric-card">
+            <div class="metric-label">{label}</div>
+            <div class="metric-value" style="color:{c}">{val_str}</div>
+        </div>"""
 
-    _render_card_row(cards_row1)
+    cols1 = st.columns(4)
+    for col, (label, key, color) in zip(cols1, [
+        ("현재가",      "latest_close",        None),
+        ("DCF 내재주가", "implied_price",        None),
+        ("괴리율",      "upside_downside_pct",  upside_color),
+        ("WACC",        "wacc",                 None),
+    ]):
+        with col:
+            st.markdown(_card(label, sc.get(key, {}), color), unsafe_allow_html=True)
+
     st.markdown("<div style='margin-top:12px;'></div>", unsafe_allow_html=True)
-    _render_card_row(cards_row2)
 
-    # 가치평가 종합 서술
-    av = p.get("advanced_valuation", {})
+    cols2 = st.columns(4)
+    for col, (label, key, color) in zip(cols2, [
+        ("종합 가치평가 점수", "advanced_valuation_score", None),
+        ("ML 보조 품질점수",   "ml_composite_score",       None),
+        ("가치범위 안전마진",  "valuation_range_margin",   mos_color),
+        ("가치범위 중앙값",    "valuation_range_base_price", None),
+    ]):
+        with col:
+            st.markdown(_card(label, sc.get(key, {}), color), unsafe_allow_html=True)
+
+    # ── 가치평가 종합 의견 + ML 판단 ─────────────────────
     vscore_label = p.get("valuation_scorecard", {}).get("label_kr", "")
-    narrative = p.get("valuation_scorecard", {}).get("narrative_kr", "")
-    ml_label = p.get("ml_overlay", {}).get("label_kr", "")
-    conf_grade = av.get("confidence_grade_kr", "")
+    narrative    = p.get("valuation_scorecard", {}).get("narrative_kr", "")
+    ml_label     = p.get("ml_overlay", {}).get("label_kr", "")
+    conf_grade   = av.get("confidence_grade_kr", "")
 
     st.markdown("<div style='margin-top:20px;'></div>", unsafe_allow_html=True)
     col1, col2 = st.columns(2)
@@ -241,43 +247,103 @@ def render_summary_tab(p: dict) -> None:
         st.markdown("**🤖 ML 보조 판단**")
         st.info(f"**{ml_label}** (신뢰도: {conf_grade})")
 
-    # Football Field 요약
+    # ── Football Field 미니 차트 ──────────────────────────
     ff = av.get("football_field", {})
     if ff:
-        low_p = ff.get("low_price", 0)
-        base_p = ff.get("base_price", 0)
-        high_p = ff.get("high_price", 0)
-        curr_p = ff.get("current_price", 0)
-        mos = ff.get("margin_of_safety_pct", 0)
+        low_p  = float(ff.get("low_price",  0) or 0)
+        base_p = float(ff.get("base_price", 0) or 0)
+        high_p = float(ff.get("high_price", 0) or 0)
+        curr_p = float(ff.get("current_price", 0) or
+                       sc.get("latest_close", {}).get("value", 0) or 0)
+        mos    = float(ff.get("margin_of_safety_pct", 0) or 0)
+        method_count = ff.get("method_count", 0)
 
         st.markdown("<div style='margin-top:16px;'></div>", unsafe_allow_html=True)
-        st.markdown("**📐 가치범위표 (Football Field)**")
+        st.markdown("**📐 가치범위 (Football Field)**")
 
-        method_count = ff.get("method_count", 0)
-        mos_color = "#27ae60" if mos > 0 else "#e74c3c"
+        if low_p and high_p and low_p < high_p:
+            all_vals = [v for v in [low_p, high_p, curr_p, base_p] if v > 0]
+            span  = high_p - low_p
+            pad   = span * 0.18
+            x_min = min(all_vals) - pad
+            x_max = max(all_vals) + pad
+
+            curr_out_right = curr_p > high_p
+            curr_out_left  = curr_p > 0 and curr_p < low_p
+
+            fig = go.Figure()
+            # 구간 배경
+            fig.add_shape(type="rect", x0=low_p,  x1=base_p, y0=0.2, y1=0.8,
+                          fillcolor="#dbeafe", line=dict(width=0), layer="below")
+            fig.add_shape(type="rect", x0=base_p, x1=high_p, y0=0.2, y1=0.8,
+                          fillcolor="#dcfce7", line=dict(width=0), layer="below")
+            if curr_out_right:
+                fig.add_shape(type="rect", x0=high_p, x1=x_max, y0=0.2, y1=0.8,
+                              fillcolor="#fee2e2", line=dict(width=0), layer="below")
+            if curr_out_left:
+                fig.add_shape(type="rect", x0=x_min, x1=low_p, y0=0.2, y1=0.8,
+                              fillcolor="#dcfce7", line=dict(width=0), layer="below")
+            # 경계선
+            for bx in [low_p, high_p]:
+                fig.add_shape(type="line", x0=bx, x1=bx, y0=0.15, y1=0.85,
+                              line=dict(color="#cbd5e1", width=1, dash="dot"))
+            # 마커
+            for x, color, label in [
+                (base_p, "#6366f1", f"중앙<br>{int(base_p):,}원"),
+                (curr_p, "#ef4444", f"현재가<br>{int(curr_p):,}원"),
+            ]:
+                if x <= 0:
+                    continue
+                fig.add_shape(type="line", x0=x, x1=x, y0=0.1, y1=0.9,
+                              line=dict(color=color, width=2.5))
+                fig.add_annotation(x=x, y=1.0, text=label,
+                    showarrow=False, font=dict(size=9, color=color),
+                    yref="paper", align="center",
+                    bgcolor="rgba(255,255,255,0.88)", borderpad=2)
+            # 하단 레이블
+            fig.add_annotation(x=low_p,  y=-0.25, text=f"하단 {int(low_p):,}원",
+                showarrow=False, font=dict(size=9, color="#6b7280"), yref="paper")
+            fig.add_annotation(x=high_p, y=-0.25, text=f"상단 {int(high_p):,}원",
+                showarrow=False, font=dict(size=9, color="#6b7280"), yref="paper")
+
+            fig.update_layout(
+                height=130,
+                margin=dict(l=10, r=10, t=50, b=30),
+                xaxis=dict(range=[x_min, x_max], showgrid=False,
+                           zeroline=False, showticklabels=False),
+                yaxis=dict(visible=False, range=[-0.45, 1.2]),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                showlegend=False,
+            )
+            st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+
+        mos_c = "#27ae60" if mos >= 0 else "#e74c3c"
+        pos_text = (
+            f"⚠️ 현재가({int(curr_p):,}원)가 가치범위 상단({int(high_p):,}원) 초과"
+            if curr_out_right else (
+            f"✅ 현재가({int(curr_p):,}원)가 가치범위 하단({int(low_p):,}원) 미만 — 매력적 구간"
+            if curr_out_left else
+            f"현재가({int(curr_p):,}원)가 가치범위({int(low_p):,}원~{int(high_p):,}원) 내"
+        ))
         st.markdown(
             f"""
-            <div style="padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;">
-                <div style="display:flex;gap:24px;flex-wrap:wrap;">
-                    <div><span style="color:#667085;font-size:13px;">분석 방법 수</span><br>
-                         <b style="font-size:18px;">{method_count}가지</b></div>
-                    <div><span style="color:#667085;font-size:13px;">가치범위 하단</span><br>
-                         <b style="font-size:18px;">{int(low_p):,}원</b></div>
-                    <div><span style="color:#667085;font-size:13px;">가치범위 중앙</span><br>
-                         <b style="font-size:18px;">{int(base_p):,}원</b></div>
-                    <div><span style="color:#667085;font-size:13px;">가치범위 상단</span><br>
-                         <b style="font-size:18px;">{int(high_p):,}원</b></div>
-                    <div><span style="color:#667085;font-size:13px;">현재가</span><br>
-                         <b style="font-size:18px;">{int(curr_p):,}원</b></div>
-                    <div><span style="color:#667085;font-size:13px;">안전마진</span><br>
-                         <b style="font-size:18px;color:{mos_color};">{mos*100:.1f}%</b></div>
-                </div>
+            <div style="padding:10px 14px;border-radius:8px;background:#f8faff;
+                        border:1px solid #e2e8f0;font-size:13px;margin-top:4px">
+                {pos_text} &nbsp;|&nbsp; 분석 방법 {method_count}가지 &nbsp;|&nbsp;
+                안전마진 <b style="color:{mos_c}">{mos*100:.1f}%</b>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    # 검증 이슈
+    # ── 모니터링 포인트 ───────────────────────────────────
+    st.markdown("<div style='margin-top:20px;'></div>", unsafe_allow_html=True)
+    st.markdown("**🔍 주요 모니터링 포인트**")
+    mon_points = p.get("monitoring_points") or _calc_monitoring_points(p)
+    _render_monitoring(mon_points)
+
+    # ── 검증 이슈 ─────────────────────────────────────────
     issues = validation.get("issues", [])
     if issues:
         st.markdown("<div style='margin-top:16px;'></div>", unsafe_allow_html=True)
@@ -403,82 +469,190 @@ def render_market_tab(p: dict) -> None:
 # 탭 3: 재무
 # ──────────────────────────────────────────────
 
+# ── 재무탭 전용 헬퍼 ──────────────────────────────
+
+def _fin_card(label: str, value: str, sub: str = "", color: str = "#17213a") -> str:
+    """재무탭 전용 카드 컴포넌트."""
+    sub_html = f"<div style='font-size:11px;color:#94a3b8;margin-top:4px'>{sub}</div>" if sub else ""
+    return (
+        f"<div style='background:#ffffff;border:1px solid #e8edf5;border-radius:12px;"
+        f"padding:18px 20px 14px;box-shadow:0 1px 4px rgba(0,0,0,0.05);'>"
+        f"<div style='font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px'>{label}</div>"
+        f"<div style='font-size:22px;font-weight:800;color:{color};letter-spacing:-0.3px'>{value}</div>"
+        f"{sub_html}"
+        f"</div>"
+    )
+
+
+def _ratio_card(label: str, value: str, color: str = "#17213a", badge: str = "", badge_color: str = "#64748b") -> str:
+    """비율 지표 카드 – 우상단 평가 배지 포함."""
+    badge_html = (
+        f"<span style='position:absolute;top:12px;right:12px;font-size:10px;font-weight:600;"
+        f"padding:2px 8px;border-radius:20px;background:{badge_color}22;color:{badge_color}'>"
+        f"{badge}</span>"
+    ) if badge else ""
+    return (
+        f"<div style='position:relative;background:#f8faff;border:1px solid #e8edf5;border-radius:12px;"
+        f"padding:16px 18px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.04);'>"
+        f"{badge_html}"
+        f"<div style='font-size:11px;color:#64748b;font-weight:500;margin-bottom:6px'>{label}</div>"
+        f"<div style='font-size:20px;font-weight:800;color:{color}'>{value}</div>"
+        f"</div>"
+    )
+
+
+def _section_header(icon: str, title: str, year_badge: str = "") -> str:
+    badge_html = (
+        f"<span style='font-size:11px;font-weight:600;color:#6366f1;background:#eef2ff;"
+        f"padding:3px 10px;border-radius:20px;margin-left:10px'>{year_badge}</span>"
+    ) if year_badge else ""
+    return (
+        f"<div style='display:flex;align-items:center;margin:28px 0 14px;"
+        f"padding-bottom:10px;border-bottom:2px solid #e8edf5'>"
+        f"<span style='font-size:18px;margin-right:8px'>{icon}</span>"
+        f"<span style='font-size:15px;font-weight:700;color:#17213a'>{title}</span>"
+        f"{badge_html}"
+        f"</div>"
+    )
+
+
+def _growth_color(v) -> str:
+    try:
+        return "#16a34a" if float(v) >= 0 else "#dc2626"
+    except Exception:
+        return "#17213a"
+
+
+def _ratio_badge(label_key: str, value) -> tuple[str, str]:
+    """지표별 평가 배지 (텍스트, 컬러) 반환."""
+    try:
+        v = float(value)
+    except Exception:
+        return "", "#64748b"
+
+    thresholds = {
+        "op_margin":   [(0.15, "우수", "#16a34a"), (0.07, "양호", "#f59e0b"), (0, "보통", "#94a3b8")],
+        "net_margin":  [(0.10, "우수", "#16a34a"), (0.04, "양호", "#f59e0b"), (0, "보통", "#94a3b8")],
+        "roe":         [(0.15, "우수", "#16a34a"), (0.08, "양호", "#f59e0b"), (0, "보통", "#94a3b8")],
+        "roa":         [(0.08, "우수", "#16a34a"), (0.04, "양호", "#f59e0b"), (0, "보통", "#94a3b8")],
+        "fcf_margin":  [(0.10, "우수", "#16a34a"), (0.05, "양호", "#f59e0b"), (0, "보통", "#94a3b8")],
+        "equity_ratio":[(0.60, "안정", "#16a34a"), (0.40, "보통", "#f59e0b"), (0, "주의", "#ef4444")],
+        "liability_to_assets": [(0, "안정", "#16a34a")],  # 낮을수록 좋음 → 별도 처리
+    }
+    # 부채/자산은 낮을수록 좋음
+    if label_key == "liability_to_assets":
+        if v < 0.30:
+            return "안정", "#16a34a"
+        if v < 0.50:
+            return "보통", "#f59e0b"
+        return "주의", "#ef4444"
+
+    for threshold, badge, color in thresholds.get(label_key, []):
+        if v >= threshold:
+            return badge, color
+    return "", "#64748b"
+
+
 def render_finance_tab(p: dict) -> None:
-    lf = p.get("latest_financials", {})
+    lf   = p.get("latest_financials", {})
     hist = p.get("chart_series", {}).get("historical_financials", [])
-
-    st.markdown("### 📋 최신 연도 재무 요약")
     year = lf.get("year", "–")
-    st.caption(f"기준연도: {year}년")
 
-    # 손익
+    # ── 헤더 ──────────────────────────────────────────────
+    st.markdown(
+        f"""
+        <div style="display:flex;align-items:center;justify-content:space-between;
+                    margin-bottom:4px">
+            <span style="font-size:13px;color:#64748b">기준연도</span>
+            <span style="font-size:13px;font-weight:700;color:#6366f1;
+                         background:#eef2ff;padding:3px 12px;border-radius:20px">{year}년</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # ── 1. 손익계산서 ──────────────────────────────────────
+    st.markdown(_section_header("📋", "손익계산서"), unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.metric("매출액", _krw_억(lf.get("revenue")))
+        st.markdown(_fin_card("매출액", _krw_억(lf.get("revenue"))), unsafe_allow_html=True)
     with col2:
-        st.metric("영업이익", _krw_억(lf.get("operating_profit")))
+        op = lf.get("operating_profit")
+        op_color = _growth_color(op)
+        st.markdown(_fin_card("영업이익", _krw_억(op), color=op_color), unsafe_allow_html=True)
     with col3:
-        st.metric("당기순이익", _krw_억(lf.get("net_income")))
+        ni = lf.get("net_income")
+        ni_color = _growth_color(ni)
+        st.markdown(_fin_card("당기순이익", _krw_억(ni), color=ni_color), unsafe_allow_html=True)
 
-    st.markdown("---")
-
-    # 재무상태
-    st.markdown("### 🏦 재무상태표")
+    # ── 2. 재무상태표 ──────────────────────────────────────
+    st.markdown(_section_header("🏦", "재무상태표"), unsafe_allow_html=True)
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.metric("자산총계", _krw_억(lf.get("assets")))
+        st.markdown(_fin_card("자산총계",   _krw_억(lf.get("assets"))),       unsafe_allow_html=True)
     with col2:
-        st.metric("부채총계", _krw_억(lf.get("liabilities")))
+        st.markdown(_fin_card("부채총계",   _krw_억(lf.get("liabilities")),   color="#dc2626"), unsafe_allow_html=True)
     with col3:
-        st.metric("자본총계", _krw_억(lf.get("equity")))
+        st.markdown(_fin_card("자본총계",   _krw_억(lf.get("equity")),        color="#16a34a"), unsafe_allow_html=True)
     with col4:
-        st.metric("현금성자산", _krw_억(lf.get("cash")))
+        st.markdown(_fin_card("현금성자산", _krw_억(lf.get("cash"))),          unsafe_allow_html=True)
 
-    st.markdown("---")
-
-    # 현금흐름
-    st.markdown("### 💸 현금흐름")
+    # ── 3. 현금흐름 ───────────────────────────────────────
+    st.markdown(_section_header("💸", "현금흐름"), unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
+    cfo = lf.get("cfo")
+    fcf = lf.get("fcf")
     with col1:
-        st.metric("영업현금흐름 (CFO)", _krw_억(lf.get("cfo")))
+        st.markdown(_fin_card("영업현금흐름 (CFO)", _krw_억(cfo),
+                               color=_growth_color(cfo)), unsafe_allow_html=True)
     with col2:
-        st.metric("CAPEX", _krw_억(lf.get("capex")))
+        st.markdown(_fin_card("CAPEX", _krw_억(lf.get("capex"))), unsafe_allow_html=True)
     with col3:
-        st.metric("잉여현금흐름 (FCF)", _krw_억(lf.get("fcf")))
+        st.markdown(_fin_card("잉여현금흐름 (FCF)", _krw_억(fcf),
+                               color=_growth_color(fcf)), unsafe_allow_html=True)
 
-    st.markdown("---")
+    # ── 4. 핵심 수익성·안정성 지표 ────────────────────────
+    st.markdown(_section_header("📊", "핵심 수익성·안정성 지표"), unsafe_allow_html=True)
 
-    # 핵심 비율
-    st.markdown("### 📊 핵심 수익성·안정성 지표")
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.metric("영업이익률", _pct(lf.get("op_margin")))
-    with col2:
-        st.metric("순이익률", _pct(lf.get("net_margin")))
-    with col3:
-        st.metric("ROE", _pct(lf.get("roe")))
-    with col4:
-        st.metric("ROA", _pct(lf.get("roa")))
+    ratio_rows = [
+        [
+            ("영업이익률",  "op_margin",          _pct(lf.get("op_margin"))),
+            ("순이익률",    "net_margin",          _pct(lf.get("net_margin"))),
+            ("ROE",         "roe",                 _pct(lf.get("roe"))),
+            ("ROA",         "roa",                 _pct(lf.get("roa"))),
+        ],
+        [
+            ("부채/자산",   "liability_to_assets", _pct(lf.get("liability_to_assets"))),
+            ("자본비율",    "equity_ratio",        _pct(lf.get("equity_ratio"))),
+            ("FCF Margin",  "fcf_margin",          _pct(lf.get("fcf_margin"))),
+            ("FCF 전환율",  None,                  _num(lf.get("fcf_conversion"), 2) + "x"),
+        ],
+    ]
+    for row in ratio_rows:
+        cols = st.columns(4)
+        for col, (label, key, val) in zip(cols, row):
+            badge, badge_color = _ratio_badge(key, lf.get(key)) if key else ("", "#64748b")
+            # 비율 값 색상: 수익성은 높을수록 초록, 부채/자산은 낮을수록 초록
+            if key == "liability_to_assets":
+                val_color = badge_color
+            elif key in ("op_margin", "net_margin", "roe", "roa", "fcf_margin", "equity_ratio"):
+                val_color = badge_color if badge_color != "#64748b" else "#17213a"
+            else:
+                val_color = "#17213a"
+            with col:
+                st.markdown(
+                    _ratio_card(label, val, color=val_color, badge=badge, badge_color=badge_color),
+                    unsafe_allow_html=True,
+                )
 
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.metric("부채/자산", _pct(lf.get("liability_to_assets")))
-    with col2:
-        st.metric("자본비율", _pct(lf.get("equity_ratio")))
-    with col3:
-        st.metric("FCF Margin", _pct(lf.get("fcf_margin")))
-    with col4:
-        st.metric("FCF 전환율", _num(lf.get("fcf_conversion"), 2) + "x")
+    st.markdown("<div style='margin-top:8px'></div>", unsafe_allow_html=True)
 
-    st.markdown("---")
-
-    # 재무 추이 차트
+    # ── 5. 재무 추이 차트 ─────────────────────────────────
     if hist:
-        st.markdown("### 📈 재무 추이 (5개년)")
+        st.markdown(_section_header("📈", "재무 추이 (5개년)"), unsafe_allow_html=True)
         df_hist = pd.DataFrame(hist)
         df_hist = df_hist.set_index("year")
 
-        # 억원 단위 변환
         for col in ["revenue", "operating_profit", "fcf"]:
             if col in df_hist.columns:
                 df_hist[col] = df_hist[col] / 1e8
@@ -488,23 +662,31 @@ def render_finance_tab(p: dict) -> None:
 
         tab_rev, tab_op, tab_fcf = st.tabs(["매출액", "영업이익", "FCF"])
         with tab_rev:
-            st.bar_chart(df_hist[["매출액(억원)"]], height=200)
+            st.bar_chart(df_hist[["매출액(억원)"]], height=220)
         with tab_op:
-            st.bar_chart(df_hist[["영업이익(억원)"]], height=200)
+            st.bar_chart(df_hist[["영업이익(억원)"]], height=220)
         with tab_fcf:
-            st.bar_chart(df_hist[["FCF(억원)"]], height=200)
+            st.bar_chart(df_hist[["FCF(억원)"]], height=220)
 
-    st.markdown("---")
-
-    # 성장률
-    st.markdown("### 📐 성장률")
+    # ── 6. 성장률 ─────────────────────────────────────────
+    st.markdown(_section_header("📐", "성장률 (YoY)"), unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
-    with col1:
-        st.metric("매출성장률 (YoY)", _pct(lf.get("revenue_growth")))
-    with col2:
-        st.metric("영업이익 성장률 (YoY)", _pct(lf.get("op_growth")))
-    with col3:
-        st.metric("자산 성장률 (YoY)", _pct(lf.get("asset_growth")))
+    for col, (label, key) in zip(
+        [col1, col2, col3],
+        [("매출성장률", "revenue_growth"), ("영업이익 성장률", "op_growth"), ("자산 성장률", "asset_growth")],
+    ):
+        v = lf.get(key)
+        pct_str = _pct(v)
+        color = _growth_color(v)
+        try:
+            arrow = "▲" if float(v) >= 0 else "▼"
+        except Exception:
+            arrow = ""
+        with col:
+            st.markdown(
+                _fin_card(f"{label} (YoY)", f"{arrow} {pct_str}", color=color),
+                unsafe_allow_html=True,
+            )
 
 
 

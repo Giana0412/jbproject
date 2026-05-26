@@ -1,4 +1,3 @@
-
 """
 단독 실행 테스트:
     streamlit run valuation_tab.py
@@ -109,9 +108,16 @@ def _render_top_kpi(p: dict) -> None:
 
     margin_color = "#27ae60" if range_margin >= 0 else "#e74c3c"
 
+    # 날짜: price_summary.price_end → 없으면 market_snapshot.fetched_at_kst
+    _price_end = (
+        p.get("price_summary", {}).get("price_end", "")
+        or p.get("advanced_valuation", {}).get("market_snapshot", {}).get("fetched_at_kst", "")
+    )
+    _date_sub = f"({_price_end} 종가)" if _price_end else "(최근 종가)"
+
     cols = st.columns(6)
     cards = [
-        ("현재가",          _won(latest_close),               "(2024.05.17 종가)",  "#17213a"),
+        ("현재가",          _won(latest_close),               _date_sub,           "#17213a"),
         ("DCF 적정가",      _won(implied_price),               "(기준 시나리오)",    "#17213a"),
         ("상승여력",        f"{upside*100:+.1f}%",             "(적정가 대비)",      upside_color),
         ("가치범위 중앙값", _won(range_base),                  "(가치 범위 기준)",   "#17213a"),
@@ -157,56 +163,97 @@ def _render_football_field(p: dict) -> None:
         st.info("Football Field 데이터가 없습니다.")
         return
 
-    pad   = (high - low) * 0.12
-    x_min = low  - pad
-    x_max = high + pad
+    # 현재가가 범위 밖일 때 축을 확장해 반드시 표시
+    all_vals = [v for v in [low, high, curr, dcf_px, peer_px] if v > 0]
+    span     = high - low
+    pad      = span * 0.15
+    x_min    = min(all_vals) - pad
+    x_max    = max(all_vals) + pad
+
+    curr_out_left  = curr > 0 and curr < low
+    curr_out_right = curr > 0 and curr > high
 
     fig = go.Figure()
 
     # 저평가 구간 (low ~ peer_px)
     fig.add_shape(type="rect",
-        x0=low, x1=peer_px, y0=0.15, y1=0.85,
+        x0=low, x1=min(peer_px, high), y0=0.15, y1=0.85,
         fillcolor="#dbeafe", line=dict(width=0), layer="below")
 
     # 적정 구간 (peer_px ~ high)
-    fig.add_shape(type="rect",
-        x0=peer_px, x1=high, y0=0.15, y1=0.85,
-        fillcolor="#dcfce7", line=dict(width=0), layer="below")
+    if peer_px < high:
+        fig.add_shape(type="rect",
+            x0=peer_px, x1=high, y0=0.15, y1=0.85,
+            fillcolor="#dcfce7", line=dict(width=0), layer="below")
 
-    # 마커 3개: DCF 적정가 / Peer 기준가 / 현재가
+    # 고평가 구간 표시 — 현재가가 오른쪽 밖일 때 범위 밖 영역 음영
+    if curr_out_right:
+        fig.add_shape(type="rect",
+            x0=high, x1=x_max, y0=0.15, y1=0.85,
+            fillcolor="#fee2e2", line=dict(width=0), layer="below")
+    if curr_out_left:
+        fig.add_shape(type="rect",
+            x0=x_min, x1=low, y0=0.15, y1=0.85,
+            fillcolor="#dcfce7", line=dict(width=0), layer="below")
+
+    # 범위 경계선
+    for bx in [low, high]:
+        fig.add_shape(type="line",
+            x0=bx, x1=bx, y0=0.1, y1=0.9,
+            line=dict(color="#cbd5e1", width=1, dash="dot"))
+
+    # 마커: DCF 적정가 / Peer 기준가 / 현재가
     markers = [
-        (dcf_px,  "#3b82f6", f"DCF 적정가<br>{_won(dcf_px)}",   0.92),
-        (peer_px, "#6366f1", f"Peer 기준가<br>{_won(peer_px)}", 0.92),
-        (curr,    "#ef4444", f"현재가<br>{_won(curr)}",          0.92),
+        (dcf_px,  "#3b82f6", f"DCF 적정가<br>{_won(dcf_px)}"),
+        (peer_px, "#6366f1", f"Peer 기준가<br>{_won(peer_px)}"),
+        (curr,    "#ef4444", f"현재가<br>{_won(curr)}"),
     ]
-    for x, color, label, ya in markers:
+    for x, color, label in markers:
         if x <= 0:
             continue
         fig.add_shape(type="line",
             x0=x, x1=x, y0=0.1, y1=0.9,
             line=dict(color=color, width=2.5))
         fig.add_annotation(
-            x=x, y=ya, text=label,
+            x=x, y=0.97, text=label,
             showarrow=False, font=dict(size=9, color=color),
             yref="paper", align="center",
-            bgcolor="rgba(255,255,255,0.85)",
+            bgcolor="rgba(255,255,255,0.88)",
             borderpad=2,
         )
 
+    # 현재가 범위 이탈 시 화살표 + 안내 문구
+    if curr_out_right:
+        fig.add_annotation(
+            x=x_max * 0.98, y=0.5,
+            text=f"◀ 현재가 {_won(curr)}<br>가치범위 상단 초과",
+            showarrow=False, font=dict(size=9, color="#ef4444"),
+            yref="paper", align="right",
+            bgcolor="rgba(255,255,255,0.88)", borderpad=3,
+        )
+    if curr_out_left:
+        fig.add_annotation(
+            x=x_min, y=0.5,
+            text=f"현재가 {_won(curr)} ▶<br>가치범위 하단 미달",
+            showarrow=False, font=dict(size=9, color="#22c55e"),
+            yref="paper", align="left",
+            bgcolor="rgba(255,255,255,0.88)", borderpad=3,
+        )
+
     # 하단 범위값 레이블
-    fig.add_annotation(x=low,  y=-0.18, text=f"하단값<br>{_won(low)}",
+    fig.add_annotation(x=low,  y=-0.2, text=f"하단 {_won(low)}",
         showarrow=False, font=dict(size=9, color="#6b7280"), yref="paper")
-    fig.add_annotation(x=high, y=-0.18, text=f"상단값<br>{_won(high)}",
+    fig.add_annotation(x=high, y=-0.2, text=f"상단 {_won(high)}",
         showarrow=False, font=dict(size=9, color="#6b7280"), yref="paper")
 
     fig.update_layout(
-        height=160,
-        margin=dict(l=20, r=20, t=55, b=35),
+        height=170,
+        margin=dict(l=20, r=20, t=60, b=38),
         xaxis=dict(
             range=[x_min, x_max],
             showgrid=False, zeroline=False, showticklabels=False,
         ),
-        yaxis=dict(visible=False, range=[-0.35, 1.1]),
+        yaxis=dict(visible=False, range=[-0.4, 1.15]),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
@@ -214,19 +261,31 @@ def _render_football_field(p: dict) -> None:
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
-    # 구간 레이블 행
+    # 구간 레이블 행 — 현재가 위치에 따라 동적 강조
     c1, c2, c3 = st.columns(3)
-    c1.markdown('<div style="text-align:center;font-size:12px;color:#3b82f6;font-weight:600">저평가 구간</div>', unsafe_allow_html=True)
-    c2.markdown('<div style="text-align:center;font-size:12px;color:#6366f1;font-weight:600">적정 구간</div>',   unsafe_allow_html=True)
-    c3.markdown('<div style="text-align:center;font-size:12px;color:#ef4444;font-weight:600">고평가 구간</div>', unsafe_allow_html=True)
+    _ul = lambda active: "font-weight:700;text-decoration:underline" if active else "font-weight:600"
+    c1.markdown(f'<div style="text-align:center;font-size:12px;color:#3b82f6;{_ul(curr_out_left)}">저평가 구간</div>', unsafe_allow_html=True)
+    c2.markdown(f'<div style="text-align:center;font-size:12px;color:#6366f1;{_ul(not curr_out_left and not curr_out_right and curr > 0)}">적정 구간</div>', unsafe_allow_html=True)
+    c3.markdown(f'<div style="text-align:center;font-size:12px;color:#ef4444;{_ul(curr_out_right)}">고평가 구간</div>', unsafe_allow_html=True)
 
+    # 현재가 위치 설명 + 안전마진
     mos       = float(ff.get("margin_of_safety_pct", 0) or 0)
     mos_color = "#27ae60" if mos > 0 else "#e74c3c"
+    if curr_out_right:
+        pos_text = f"⚠️ 현재가({_won(curr)})가 가치 범위 <b>상단({_won(high)})을 초과</b>합니다."
+        pos_color = "#fef2f2"
+    elif curr_out_left:
+        pos_text = f"✅ 현재가({_won(curr)})가 가치 범위 <b>하단({_won(low)}) 미만</b>으로, 매력적인 구간입니다."
+        pos_color = "#f0fdf4"
+    else:
+        pos_text = f"현재가({_won(curr)})가 가치 범위({_won(low)}~{_won(high)}) <b>내</b>에 있습니다."
+        pos_color = "#f8faff"
+
     st.markdown(
         f"""
         <div style="margin-top:8px;padding:10px 14px;border-radius:8px;
-                    background:#f8faff;border:1px solid #e2e8f0;font-size:13px">
-            ⓘ 가치 범위는 DCF 민감도(보수~낙관) 기준이며, 중앙값은 전체 범위의 중간값입니다.&nbsp;
+                    background:{pos_color};border:1px solid #e2e8f0;font-size:13px">
+            {pos_text}&nbsp;&nbsp;
             안전마진: <b style="color:{mos_color}">{mos*100:.1f}%</b>
         </div>
         """,
@@ -318,8 +377,8 @@ def _render_peer_multiples_mini(p: dict) -> None:
     median_psr = float(sc.get("median_psr", {}).get("value", 0) or 0)
     per_tgt    = float(ms.get("per_auto",  0) or mim.get("per_market",  0) or 0)
     pbr_tgt    = float(ms.get("pbr_auto",  0) or mim.get("pbr_market",  0) or 0)
-    median_per = float(pc.get("median_per", 18.0) or 18.0)
-    median_pbr = float(pc.get("median_pbr",  3.0) or  3.0)
+    median_per = float(pc.get("median_per") or 0)
+    median_pbr = float(pc.get("median_pbr") or 0)
 
     metrics = [
         ("P/S", target_psr, median_psr),
@@ -360,11 +419,28 @@ def _render_peer_multiples_mini(p: dict) -> None:
 
     psr_gap   = (target_psr / median_psr - 1) * 100 if median_psr else 0
     gap_color = "#27ae60" if psr_gap < 0 else "#e74c3c"
+
+    # 해설 텍스트: JSON method_note_kr 우선 → 없으면 데이터 기반으로 동적 생성
+    _peer_note = pc.get("method_note_kr", "")
+    if not _peer_note:
+        per_gap_val = (per_tgt / median_per - 1) * 100 if (per_tgt and median_per) else None
+        if per_gap_val is not None and psr_gap:
+            if per_gap_val <= 0 and psr_gap > 0:
+                _peer_note = f"PER 기준 부담은 제한적이나 P/S 기준 프리미엄({psr_gap:+.1f}%)이 존재합니다."
+            elif per_gap_val > 0 and psr_gap > 0:
+                _peer_note = f"PER·P/S 모두 동종 평균 대비 프리미엄 구간입니다."
+            elif per_gap_val <= 0 and psr_gap <= 0:
+                _peer_note = f"PER·P/S 모두 동종 평균 대비 할인 구간입니다."
+            else:
+                _peer_note = f"PER 부담({per_gap_val:+.1f}%) 대비 P/S는 낮은 수준입니다."
+        else:
+            _peer_note = "Peer 멀티플 데이터를 확인 중입니다."
+
     st.markdown(
         f"""
         <div style="font-size:12px;padding:8px 12px;background:#f8faff;
                     border-radius:8px;border:1px solid #e2e8f0">
-            PER 기준 부담은 크지 않지만 P/S 기준 프리미엄이 존재합니다.
+            {_peer_note}
             &nbsp; P/S 갭: <b style="color:{gap_color}">{psr_gap:+.1f}%</b>
         </div>
         """,
@@ -389,10 +465,10 @@ def _render_reverse_dcf_and_sensitivity(p: dict) -> None:
         st.markdown("**역산 DCF**")
         impl_tg    = float(
             rdcf.get("implied_terminal_growth_rate")
-            or sc.get("reverse_dcf_growth", {}).get("value", 0.08)
-            or 0.08
+            or sc.get("reverse_dcf_growth", {}).get("value")
+            or 0
         )
-        model_grow = float(dcf.get("terminal_growth_rate", 0.015) or 0.015)
+        model_grow = float(dcf.get("terminal_growth_rate") or 0)
         interp     = rdcf.get("interpretation_kr", "")
 
         st.markdown(
@@ -420,43 +496,72 @@ def _render_reverse_dcf_and_sensitivity(p: dict) -> None:
     with col_sens:
         st.markdown("**민감도 요약 (DCF 기준)**")
 
-        latest     = float(dcf.get("latest_close", 0) or 0)
-        base_wacc  = float(dcf.get("wacc", 0.133) or 0.133)
-        base_tgr   = float(dcf.get("terminal_growth_rate", 0.015) or 0.015)
+        latest     = float(dcf.get("latest_close", 0) or sc.get("latest_close", {}).get("value", 0) or 0)
+        base_wacc  = float(dcf.get("wacc") or 0)
+        base_tgr   = float(dcf.get("terminal_growth_rate") or 0)
         base_rev   = float(dcf.get("base_revenue", 0) or 0)
-        fcf_margin = float(dcf.get("assumed_fcf_margin", 0.25) or 0.25)
-        rev_growth = float(dcf.get("assumed_revenue_growth", -0.032) or -0.032)
+        fcf_margin = float(dcf.get("assumed_fcf_margin") or 0)
+        rev_growth = float(dcf.get("assumed_revenue_growth") or 0)
         cash       = float(dcf.get("cash", 0) or 0)
         debt       = float(dcf.get("debt_proxy_liabilities", 0) or 0)
         shares     = float(dcf.get("shares_outstanding", 1) or 1)
 
+        # 기준 적정가: JSON 사전계산값 (Excel 로직과 완전 일치)
+        base_implied = float(
+            dcf.get("implied_price")
+            or sc.get("implied_price", {}).get("value", 0)
+            or 0
+        )
+
+        # 민감도 델타: JSON sensitivity_scenarios 우선 → 없으면 기본값
+        _sens = p.get("sensitivity_scenarios", {})
+        _cons = _sens.get("conservative", {})
+        _opti = _sens.get("optimistic",   {})
+        _dw_c = float(_cons.get("wacc_delta",       0.01))
+        _dg_c = float(_cons.get("tgr_delta",       -0.01))
+        _dm_c = float(_cons.get("fcf_margin_delta", -0.05))
+        _dw_o = float(_opti.get("wacc_delta",       -0.01))
+        _dg_o = float(_opti.get("tgr_delta",         0.01))
+        _dm_o = float(_opti.get("fcf_margin_delta",  0.03))
+
+        # 보수/낙관은 기준 대비 _calc_price 델타로 추정
+        # (_calc_price는 Excel과 절대값이 다르지만 델타 방향은 유효)
+        base_calc  = _calc_price(base_rev, rev_growth, fcf_margin,        base_wacc,        base_tgr,        cash, debt, shares)
+        cons_calc  = _calc_price(base_rev, rev_growth, fcf_margin + _dm_c, base_wacc + _dw_c, base_tgr + _dg_c, cash, debt, shares)
+        opti_calc  = _calc_price(base_rev, rev_growth, fcf_margin + _dm_o, base_wacc + _dw_o, base_tgr + _dg_o, cash, debt, shares)
+
+        # 기준 재계산값이 0이 아닐 때만 델타 적용, 아니면 그냥 재계산값 표시
+        if base_calc > 0 and base_implied > 0:
+            cons_px = base_implied + (cons_calc - base_calc)
+            opti_px = base_implied + (opti_calc - base_calc)
+        else:
+            cons_px = cons_calc
+            opti_px = opti_calc
+
         scenarios = [
-            ("보수", "#ef4444", base_wacc + 0.01, base_tgr - 0.01, fcf_margin - 0.05),
-            ("기준", "#3b82f6", base_wacc,         base_tgr,         fcf_margin),
-            ("낙관", "#22c55e", base_wacc - 0.01,  base_tgr + 0.01,  fcf_margin + 0.03),
+            ("보수", "#ef4444", base_wacc + _dw_c, base_tgr + _dg_c, fcf_margin + _dm_c, cons_px),
+            ("기준", "#3b82f6", base_wacc,          base_tgr,          fcf_margin,          base_implied),
+            ("낙관", "#22c55e", base_wacc + _dw_o,  base_tgr + _dg_o,  fcf_margin + _dm_o,  opti_px),
         ]
 
-        for name, color, w, g, m in scenarios:
-            px   = _calc_price(base_rev, rev_growth, m, w, g, cash, debt, shares)
-            ud   = (px / latest - 1) * 100 if latest else 0
-            sign = "▲" if ud > 0 else "▼"
-            is_base = name == "기준"
-            border  = f"2px solid {color}" if is_base else "1px solid #e2e8f0"
-            bg      = "#eff6ff" if is_base else "#f8fafc"
+        for name, color, w, g, m, px in scenarios:
+            ud     = (px / latest - 1) * 100 if (latest and px and px == px) else 0
+            sign   = "▲" if ud > 0 else "▼"
+            border = "2px solid " + color if name == "기준" else "1px solid #e2e8f0"
+            bg     = "#eff6ff" if name == "기준" else "#f8fafc"
+            note   = "JSON 기준값" if name == "기준" else f"기준 대비 {px - base_implied:+,.0f}원"
             st.markdown(
-                f"""
-                <div style="border:{border};border-radius:10px;padding:10px 14px;
+                f"""<div style="border:{border};border-radius:10px;padding:10px 14px;
                             margin-bottom:8px;background:{bg}">
                     <div style="display:flex;justify-content:space-between;align-items:center">
                         <span style="font-weight:700;color:{color};font-size:13px">{name}</span>
                         <span style="font-size:17px;font-weight:700;color:{color}">{_won(px)}</span>
                     </div>
                     <div style="font-size:11px;color:#64748b;margin-top:3px">
-                        상승여력 {sign}{abs(ud):.1f}% &nbsp;|&nbsp;
-                        WACC {w*100:.1f}% · 성장 {g*100:.1f}% · FCF {m*100:.1f}%
+                        상승여력 {sign}{abs(ud):.1f}%&nbsp;|&nbsp;WACC {w*100:.1f}%·성장 {g*100:.1f}%·FCF {m*100:.1f}%
+                        &nbsp;<span style="color:#94a3b8">({note})</span>
                     </div>
-                </div>
-                """,
+                </div>""",
                 unsafe_allow_html=True,
             )
 
@@ -802,12 +907,13 @@ if __name__ == "__main__":
     st.title("밸류에이션 탭 — 단독 테스트")
 
     uploaded = st.sidebar.file_uploader("dashboard_payload.json 업로드", type="json")
-    default_path = Path(__file__).parent / "dbhitek_dashboard_payload.json"
+    _matches = sorted(Path(__file__).parent.glob("*_dashboard_payload.json"))
+    default_path = _matches[0] if _matches else None
 
     if uploaded:
         payload = json.load(uploaded)
         st.sidebar.success(f"로드 완료: {uploaded.name}")
-    elif default_path.exists():
+    elif default_path and default_path.exists():
         with open(default_path, encoding="utf-8") as f:
             payload = json.load(f)
         st.sidebar.info(f"기본 파일 사용: {default_path.name}")
