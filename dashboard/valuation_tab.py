@@ -58,6 +58,254 @@ def _score_color(score: float) -> str:
     return "#e74c3c"
 
 
+
+# ──────────────────────────────────────────────────────────
+# 다운로드 헬퍼
+# ──────────────────────────────────────────────────────────
+
+def _json_bytes(p: dict, keys: list[str]) -> bytes:
+    """payload에서 지정 키만 추출해 JSON bytes로 반환."""
+    subset = {k: p[k] for k in keys if k in p}
+    return json.dumps(subset, ensure_ascii=False, indent=2).encode("utf-8")
+
+
+def _safe_float(v, default: float = 0.0) -> float:
+    try:
+        return float(v)
+    except Exception:
+        return default
+
+
+def _to_excel_bytes(sheets: dict[str, list[dict]]) -> bytes:
+    """sheets = {"시트명": [{"컬럼": 값, ...}, ...]} → xlsx bytes."""
+    import io
+    import openpyxl
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+
+    header_fill = PatternFill("solid", fgColor="17213A")
+    header_font = Font(color="FFFFFF", bold=True, size=10)
+    alt_fill = PatternFill("solid", fgColor="F8FAFF")
+    border_side = Side(style="thin", color="E2E8F0")
+    cell_border = Border(left=border_side, right=border_side, top=border_side, bottom=border_side)
+    center = Alignment(horizontal="center", vertical="center")
+    left = Alignment(horizontal="left", vertical="center", wrap_text=True)
+
+    for sheet_name, rows in sheets.items():
+        ws = wb.create_sheet(title=str(sheet_name)[:31])
+        if not rows:
+            ws.append(["데이터 없음"])
+            continue
+
+        headers = list(rows[0].keys())
+        ws.append(headers)
+        for ci, _ in enumerate(headers, 1):
+            cell = ws.cell(row=1, column=ci)
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = center
+            cell.border = cell_border
+
+        for ri, row in enumerate(rows, 2):
+            fill = alt_fill if ri % 2 == 0 else None
+            for ci, h in enumerate(headers, 1):
+                cell = ws.cell(row=ri, column=ci, value=row.get(h, ""))
+                cell.border = cell_border
+                cell.alignment = left
+                if fill:
+                    cell.fill = fill
+
+        for ci in range(1, len(headers) + 1):
+            col_letter = get_column_letter(ci)
+            max_len = max(len(str(ws.cell(r, ci).value or "")) for r in range(1, ws.max_row + 1))
+            ws.column_dimensions[col_letter].width = min(max(max_len + 3, 10), 45)
+        ws.row_dimensions[1].height = 20
+        ws.freeze_panes = "A2"
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def _render_download_buttons(p: dict) -> None:
+    """밸류에이션 탭 상단 다운로드 버튼."""
+    company = p.get("company") or "기업"
+    sc = p.get("summary_cards", {})
+    av = p.get("advanced_valuation", {})
+    dcf = p.get("dcf", {})
+    wacc_d = p.get("wacc", {})
+    ff = av.get("football_field", {})
+    rdcf = av.get("reverse_dcf", {})
+    oe = av.get("owner_earnings", {})
+    mim = av.get("market_implied_multiples", {}) or p.get("market_implied_multiples", {})
+    ms = av.get("market_snapshot", {})
+    pc = p.get("peer_comps", {})
+
+    xl_summary = [
+        {"항목": "현재가", "값": _won(sc.get("latest_close", {}).get("value") or dcf.get("latest_close"))},
+        {"항목": "DCF 적정가", "값": _won(sc.get("implied_price", {}).get("value") or dcf.get("implied_price"))},
+        {"항목": "DCF 상승여력", "값": _pct(sc.get("upside_downside_pct", {}).get("value") or dcf.get("upside_downside_pct"), 2)},
+        {"항목": "가치범위 하단", "값": _won(ff.get("low_price"))},
+        {"항목": "가치범위 중앙값", "값": _won(ff.get("base_price") or sc.get("valuation_range_base_price", {}).get("value"))},
+        {"항목": "가치범위 상단", "값": _won(ff.get("high_price"))},
+        {"항목": "가치범위 안전마진", "값": _pct(ff.get("margin_of_safety_pct") or sc.get("valuation_range_margin", {}).get("value"), 2)},
+        {"항목": "종합 가치평가 점수", "값": f"{_safe_float(av.get('advanced_valuation_score') or sc.get('advanced_valuation_score', {}).get('value')):.2f}점"},
+        {"항목": "신뢰도", "값": av.get("confidence_grade_kr", "")},
+    ]
+
+    xl_methods = []
+    for m in av.get("valuation_methods", []) or []:
+        xl_methods.append({
+            "방법론": m.get("method_kr", ""),
+            "신뢰도": m.get("reliability_kr", ""),
+            "하단(원)": round(_safe_float(m.get("low_implied_price"))),
+            "기준(원)": round(_safe_float(m.get("base_implied_price"))),
+            "상단(원)": round(_safe_float(m.get("high_implied_price"))),
+            "현재가대비": _pct(m.get("upside_downside_pct"), 2),
+            "판단": m.get("interpretation_kr", "") or m.get("verdict_kr", ""),
+            "출처": m.get("source", ""),
+        })
+
+    xl_wacc = [
+        {"항목": "무위험수익률(Rf)", "값": _pct(wacc_d.get("risk_free_rate"), 2)},
+        {"항목": "시장위험프리미엄(MRP)", "값": _pct(wacc_d.get("market_risk_premium"), 2)},
+        {"항목": "베타", "값": f"{_safe_float(wacc_d.get('beta')):.2f}"},
+        {"항목": "자기자본비용(Ke)", "값": _pct(wacc_d.get("cost_of_equity"), 2)},
+        {"항목": "세전부채비용", "값": _pct(wacc_d.get("pre_tax_cost_of_debt"), 2)},
+        {"항목": "세후부채비용(Kd)", "값": _pct(wacc_d.get("after_tax_cost_of_debt"), 2)},
+        {"항목": "자기자본 비중", "값": _pct(wacc_d.get("equity_weight"), 2)},
+        {"항목": "부채 비중", "값": _pct(wacc_d.get("debt_weight"), 2)},
+        {"항목": "WACC", "값": _pct(wacc_d.get("wacc") or dcf.get("wacc"), 2)},
+    ]
+
+    xl_dcf = [
+        {"항목": "기준연도", "값": dcf.get("base_year", "")},
+        {"항목": "기준매출(억원)", "값": round(_safe_float(dcf.get("base_revenue")) / 1e8)},
+        {"항목": "매출성장률 가정", "값": _pct(dcf.get("assumed_revenue_growth"), 2)},
+        {"항목": "영업이익률 가정", "값": _pct(dcf.get("assumed_op_margin"), 2)},
+        {"항목": "FCF Margin 가정", "값": _pct(dcf.get("assumed_fcf_margin"), 2)},
+        {"항목": "영구성장률", "값": _pct(dcf.get("terminal_growth_rate"), 2)},
+        {"항목": "예측연수", "값": dcf.get("projection_years", "")},
+        {"항목": "PV FCF(억원)", "값": round(_safe_float(dcf.get("pv_fcf")) / 1e8)},
+        {"항목": "PV Terminal(억원)", "값": round(_safe_float(dcf.get("pv_terminal_value")) / 1e8)},
+        {"항목": "기업가치 EV(억원)", "값": round(_safe_float(dcf.get("enterprise_value")) / 1e8)},
+        {"항목": "현금성자산(억원)", "값": round(_safe_float(dcf.get("cash")) / 1e8)},
+        {"항목": "부채 Proxy(억원)", "값": round(_safe_float(dcf.get("debt_proxy_liabilities")) / 1e8)},
+        {"항목": "지분가치(억원)", "값": round(_safe_float(dcf.get("equity_value")) / 1e8)},
+        {"항목": "발행주식수", "값": int(_safe_float(dcf.get("shares_outstanding")))},
+        {"항목": "DCF 내재주가(원)", "값": round(_safe_float(dcf.get("implied_price")))},
+    ]
+
+    xl_reverse = [
+        {"항목": "현재가(원)", "값": round(_safe_float(rdcf.get("current_price")))},
+        {"항목": "시장내재 EV(억원)", "값": round(_safe_float(rdcf.get("market_implied_enterprise_value")) / 1e8)},
+        {"항목": "모델 EV(억원)", "값": round(_safe_float(rdcf.get("model_enterprise_value")) / 1e8)},
+        {"항목": "시장 vs 모델 EV 괴리율", "값": _pct(rdcf.get("market_vs_model_ev_gap_pct"), 2)},
+        {"항목": "요구 FCF Yield", "값": _pct(rdcf.get("required_fcf_yield_on_ev"), 2)},
+        {"항목": "역산 영구성장률", "값": _pct(rdcf.get("implied_terminal_growth_rate"), 2)},
+        {"항목": "사용 WACC", "값": _pct(rdcf.get("wacc_used"), 2)},
+    ]
+
+    xl_owner = [
+        {"항목": "오너 이익", "값": round(_safe_float(oe.get("owner_earnings")) / 1e8), "단위": "억원"},
+        {"항목": "오너 이익 수익률", "값": _pct(oe.get("owner_earnings_yield"), 2), "단위": ""},
+        {"항목": "오너이익 주당가치", "값": round(_safe_float(oe.get("owner_earnings_value_per_share"))), "단위": "원"},
+        {"항목": "EPV 주당가치", "값": round(_safe_float(oe.get("epv_price"))), "단위": "원"},
+        {"항목": "EPS", "값": round(_safe_float(oe.get("eps"))), "단위": "원"},
+        {"항목": "BPS", "값": round(_safe_float(oe.get("bps"))), "단위": "원"},
+        {"항목": "Graham Number", "값": round(_safe_float(oe.get("graham_number"))), "단위": "원"},
+    ]
+
+    xl_multiples = [
+        {"지표": "P/S", "대상기업": f"{_safe_float(sc.get('target_psr', {}).get('value') or pc.get('target_psr')):.2f}x", "피어 중앙값/시장": f"{_safe_float(sc.get('median_psr', {}).get('value') or pc.get('median_psr')):.2f}x"},
+        {"지표": "PER", "대상기업": f"{_safe_float(ms.get('per_auto') or mim.get('per_market')):.2f}x", "피어 중앙값/시장": f"{_safe_float(pc.get('median_per')):.2f}x"},
+        {"지표": "P/B", "대상기업": f"{_safe_float(ms.get('pbr_auto') or mim.get('pbr_market')):.2f}x", "피어 중앙값/시장": f"{_safe_float(pc.get('median_pbr')):.2f}x"},
+        {"지표": "P/FCF", "대상기업": f"{_safe_float(mim.get('p_fcf_market')):.2f}x", "피어 중앙값/시장": f"{_safe_float(pc.get('median_p_fcf')):.2f}x"},
+        {"지표": "EV/Sales", "대상기업": f"{_safe_float(mim.get('ev_sales_market')):.2f}x", "피어 중앙값/시장": f"{_safe_float(pc.get('median_ev_sales')):.2f}x"},
+        {"지표": "EV/EBIT", "대상기업": f"{_safe_float(mim.get('ev_ebit_market')):.2f}x", "피어 중앙값/시장": f"{_safe_float(pc.get('median_ev_ebit')):.2f}x"},
+    ]
+
+    xl_diag = [
+        {"진단항목": d.get("진단항목", ""), "상태": d.get("상태", ""), "근거값": str(d.get("근거값", "")), "해석": d.get("해석", "")}
+        for d in av.get("valuation_quality_diagnostics", []) or []
+    ]
+
+    valuation_xlsx = _to_excel_bytes({
+        "밸류에이션요약": xl_summary,
+        "방법론별적정가": xl_methods,
+        "DCF가정및산출": xl_dcf,
+        "WACC구성": xl_wacc,
+        "역산DCF": xl_reverse,
+        "오너이익EPV": xl_owner,
+        "시장내재배수": xl_multiples,
+        "품질진단": xl_diag,
+    })
+    valuation_json = _json_bytes(p, [
+        "summary_cards", "dcf", "wacc", "advanced_valuation",
+        "valuation_scorecard", "ml_overlay", "peer_comps", "market_implied_multiples",
+    ])
+
+    col_title, col_xlsx, col_json = st.columns([5, 1.15, 1.0])
+    with col_title:
+        st.markdown(
+            "<div style='padding-top:6px;font-size:17px;font-weight:700;color:#17213a'>📊 밸류에이션</div>",
+            unsafe_allow_html=True,
+        )
+    with col_xlsx:
+        st.download_button(
+            label="⬇ 밸류 엑셀",
+            data=valuation_xlsx,
+            file_name=f"{company}_밸류에이션.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            key=f"dl_valuation_xlsx_{company}",
+            use_container_width=True,
+        )
+    with col_json:
+        st.download_button(
+            label="⬇ JSON",
+            data=valuation_json,
+            file_name=f"{company}_밸류에이션.json",
+            mime="application/json",
+            key=f"dl_valuation_json_{company}",
+            use_container_width=True,
+        )
+
+
+def _source_footer(sources: list) -> None:
+    """탭 하단 데이터 출처 박스. sources = [(파일명, 시트/키, 설명), ...]"""
+    rows_html = "".join(
+        f"<tr>"
+        f"<td style='padding:5px 10px;font-size:11px;color:#475569;font-weight:600'>{f}</td>"
+        f"<td style='padding:5px 10px;font-size:11px;color:#6366f1'>{sheet}</td>"
+        f"<td style='padding:5px 10px;font-size:11px;color:#64748b'>{desc}</td>"
+        f"</tr>"
+        for f, sheet, desc in sources
+    )
+    st.markdown(
+        f"""
+        <div style='margin-top:32px;border:1px solid #e2e8f0;border-radius:10px;
+                    background:#f8faff;overflow:hidden'>
+            <div style='padding:8px 14px;background:#eef2ff;border-bottom:1px solid #e2e8f0;
+                        font-size:12px;font-weight:700;color:#6366f1'>📂 데이터 출처</div>
+            <table style='width:100%;border-collapse:collapse'>
+                <thead>
+                    <tr style='background:#f1f5f9'>
+                        <th style='padding:5px 10px;font-size:11px;color:#94a3b8;text-align:left;font-weight:600'>파일</th>
+                        <th style='padding:5px 10px;font-size:11px;color:#94a3b8;text-align:left;font-weight:600'>시트 / 키</th>
+                        <th style='padding:5px 10px;font-size:11px;color:#94a3b8;text-align:left;font-weight:600'>사용 데이터</th>
+                    </tr>
+                </thead>
+                <tbody>{rows_html}</tbody>
+            </table>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 # ──────────────────────────────────────────────────────────
 # DCF 재계산 헬퍼
 # ──────────────────────────────────────────────────────────
@@ -924,6 +1172,9 @@ def render_valuation_tab(p: dict) -> None:
     p : dict
         *_dashboard_payload.json 을 json.load() 한 딕셔너리
     """
+    _render_download_buttons(p)
+
+    st.markdown("<div style='margin-top:12px'></div>", unsafe_allow_html=True)
     _render_top_kpi(p)
 
     st.markdown("<div style='margin-top:16px'></div>", unsafe_allow_html=True)
@@ -949,6 +1200,17 @@ def render_valuation_tab(p: dict) -> None:
 
     st.markdown("### 투자판단 해석")
     _render_investment_verdict(p)
+
+    _source_footer([
+        ("*_dashboard_payload.json", "dcf", "WACC·내재주가·매출/FCF 가정값"),
+        ("*_dashboard_payload.json", "advanced_valuation.football_field", "가치범위 보수/기준/낙관 시나리오"),
+        ("*_dashboard_payload.json", "advanced_valuation.valuation_methods", "DCF·P/S·P/B·PER·EV 멀티플별 적정가"),
+        ("*_dashboard_payload.json", "advanced_valuation.reverse_dcf", "역산 DCF 내재 영구성장률"),
+        ("*_dashboard_payload.json", "advanced_valuation.owner_earnings", "오너이익·EPV·Graham Number"),
+        ("*_dashboard_payload.json", "wacc", "WACC 구성요소 및 자본구조 가정"),
+        ("*_valuation_workbook.xlsx", "09_DCF_가치평가", "DCF 모델 원천"),
+        ("*_valuation_workbook.xlsx", "10_피어비교", "Peer 멀티플 비교 원천"),
+    ])
 
 
 # ──────────────────────────────────────────────────────────

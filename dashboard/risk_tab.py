@@ -14,6 +14,9 @@ risk_tab.py
 from __future__ import annotations
 
 import math
+import json
+
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -220,6 +223,212 @@ def _auto_risk_profile(p: dict) -> dict:
         "exposure_breakdown": exposure,
         "interpretation": interpretation,
     }
+
+
+
+
+# ──────────────────────────────────────────────
+# 다운로드 / 데이터 출처 헬퍼
+# ──────────────────────────────────────────────
+
+def _json_bytes(p: dict, keys: list[str]) -> bytes:
+    """payload에서 리스크 탭에 필요한 키만 추출해 JSON bytes로 반환합니다."""
+    subset = {k: p[k] for k in keys if k in p}
+    return json.dumps(subset, ensure_ascii=False, indent=2).encode("utf-8")
+
+
+def _to_excel_bytes(sheets: dict[str, list[dict]]) -> bytes:
+    """sheets = {시트명: [{컬럼: 값}]} 형태를 xlsx bytes로 변환합니다."""
+    import io
+    import openpyxl
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+
+    header_fill = PatternFill("solid", fgColor="17213A")
+    header_font = Font(color="FFFFFF", bold=True, size=10)
+    alt_fill = PatternFill("solid", fgColor="F8FAFF")
+    border_side = Side(style="thin", color="E2E8F0")
+    cell_border = Border(left=border_side, right=border_side, top=border_side, bottom=border_side)
+    center = Alignment(horizontal="center", vertical="center")
+    left = Alignment(horizontal="left", vertical="center", wrap_text=True)
+
+    for sheet_name, rows in sheets.items():
+        ws = wb.create_sheet(title=str(sheet_name)[:31])
+        if not rows:
+            ws.append(["데이터 없음"])
+            continue
+
+        headers = list(rows[0].keys())
+        ws.append(headers)
+        for ci in range(1, len(headers) + 1):
+            cell = ws.cell(row=1, column=ci)
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = center
+            cell.border = cell_border
+
+        for ri, row in enumerate(rows, 2):
+            fill = alt_fill if ri % 2 == 0 else None
+            for ci, h in enumerate(headers, 1):
+                cell = ws.cell(row=ri, column=ci, value=row.get(h, ""))
+                cell.border = cell_border
+                cell.alignment = left
+                if fill:
+                    cell.fill = fill
+
+        for ci in range(1, len(headers) + 1):
+            col_letter = get_column_letter(ci)
+            max_len = max(len(str(ws.cell(r, ci).value or "")) for r in range(1, ws.max_row + 1))
+            ws.column_dimensions[col_letter].width = min(max(max_len + 3, 10), 48)
+        ws.freeze_panes = "A2"
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def _render_download_buttons(p: dict) -> None:
+    """리스크 탭 상단 다운로드 버튼."""
+    company = p.get("company") or p.get("advanced_valuation", {}).get("market_snapshot", {}).get("company") or "기업"
+
+    st.markdown(
+        """
+        <style>
+        div.stDownloadButton > button {
+            border: 1px solid #dbe2ea;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #17213A;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 18px;
+            height: 46px;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+
+        div.stDownloadButton > button:hover {
+            border-color: #b8c2cc;
+            background: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        div.stDownloadButton > button:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.15rem rgba(59,130,246,.15);
+        }
+
+        div.stDownloadButton > button p {
+            font-size: 15px;
+            font-weight: 600;
+            color: #17213A;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    ps = p.get("price_summary", {})
+    lf = p.get("latest_financials", {})
+    dcf = p.get("dcf", {})
+    wacc_d = p.get("wacc", {})
+    rp = _risk_profile(p)
+
+    vol = _safe_float(ps.get("volatility_annualized"))
+    mdd = _safe_float(ps.get("mdd"))
+    risk_label, _, _ = _risk_level(vol, mdd)
+    upside = _safe_float(dcf.get("upside_downside_pct"))
+
+    summary_rows = [
+        {"항목": "종합 리스크 수준", "값": risk_label},
+        {"항목": "연환산 변동성", "값": _pct(vol, 2)},
+        {"항목": "MDD", "값": _pct(mdd, 2)},
+        {"항목": "DCF 괴리율", "값": _pct(upside, 2)},
+        {"항목": "베타", "값": f"{_safe_float(wacc_d.get('beta'), 1.0):.2f}"},
+        {"항목": "WACC", "값": _pct(wacc_d.get("wacc"), 2)},
+        {"항목": "부채비율", "값": _pct(lf.get("debt_ratio"), 2)},
+        {"항목": "영업이익률", "값": _pct(lf.get("op_margin"), 2)},
+        {"항목": "FCF 마진", "값": _pct(lf.get("fcf_margin"), 2)},
+        {"항목": "현금", "값": _krw_억(dcf.get("cash") or lf.get("cash"))},
+    ]
+
+    heatmap_rows = []
+    for r in rp.get("heatmap_risks", []) or []:
+        heatmap_rows.append({
+            "리스크": r.get("name", ""),
+            "발생가능성": round(_safe_float(r.get("prob")), 2),
+            "영향도": round(_safe_float(r.get("impact")), 2),
+            "버블크기": r.get("size", ""),
+        })
+
+    core_rows = [{"구분": "핵심 리스크", "내용": x.get("text", "")} for x in rp.get("core_risk_descriptions", []) or []]
+    checklist_rows = []
+    for x in rp.get("monitoring_checklist", []) or []:
+        checklist_rows.append({
+            "항목": str(x.get("label", "")).replace("<span", "<span"),
+            "상태": x.get("status", ""),
+        })
+
+    event_rows = []
+    for x in rp.get("event_calendar", []) or []:
+        event_rows.append({"이벤트": x.get("label", ""), "시점": x.get("date", ""), "설명": x.get("desc", "")})
+
+    exposure_rows = []
+    for x in rp.get("exposure_breakdown", []) or []:
+        exposure_rows.append({"리스크 축": x.get("label", ""), "비중": round(_safe_float(x.get("value")), 2)})
+
+    sheets = {
+        "01_요약": summary_rows,
+        "02_리스크히트맵": heatmap_rows,
+        "03_핵심리스크": core_rows,
+        "04_노출도": exposure_rows,
+        "05_모니터링": checklist_rows,
+        "06_이벤트": event_rows,
+    }
+
+    excel_bytes = _to_excel_bytes(sheets)
+    json_bytes = _json_bytes(p, [
+        "company", "summary_cards", "price_summary", "latest_financials", "dcf", "wacc",
+        "risk_profile", "advanced_valuation", "valuation_scorecard", "ml_overlay",
+    ])
+
+    _, _, _, col_xlsx, col_json = st.columns([3.2, 1.2, 1.2, 1, 1])
+
+    with col_xlsx:
+        st.download_button(
+            "⬇ 리스크 엑셀",
+            data=excel_bytes,
+            file_name=f"{company}_리스크.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            use_container_width=True,
+        )
+
+    with col_json:
+        st.download_button(
+            "⬇ JSON",
+            data=json_bytes,
+            file_name=f"{company}_리스크.json",
+            mime="application/json",
+            use_container_width=True,
+        )
+
+
+def _render_data_sources() -> None:
+    """리스크 탭 우측 하단 데이터 출처 표."""
+    rows = [
+        {"파일": "*_dashboard_payload.json", "시트 / 키": "price_summary", "사용 데이터": "변동성·MDD·수익률·거래대금"},
+        {"파일": "*_dashboard_payload.json", "시트 / 키": "latest_financials", "사용 데이터": "부채비율·영업이익률·FCF·CFO"},
+        {"파일": "*_dashboard_payload.json", "시트 / 키": "dcf", "사용 데이터": "현재가 대비 괴리율·현금·부채"},
+        {"파일": "*_dashboard_payload.json", "시트 / 키": "wacc", "사용 데이터": "WACC·베타·자본비중"},
+        {"파일": "*_dashboard_payload.json", "시트 / 키": "risk_profile", "사용 데이터": "사용자 정의 리스크 항목·노출도·체크리스트"},
+        {"파일": "자동 생성", "시트 / 키": "_auto_risk_profile", "사용 데이터": "risk_profile 누락 시 정량 지표 기반 보완"},
+    ]
+    df = pd.DataFrame(rows)
+    st.markdown("<div style='margin-top:20px'></div>", unsafe_allow_html=True)
+    st.markdown("📂 **데이터 출처**")
+    st.dataframe(df, use_container_width=True, hide_index=True)
 
 
 # ──────────────────────────────────────────────
@@ -755,6 +964,9 @@ def render_risk_tab(p: dict) -> None:
     ps  = p.get("price_summary", {})
     lf  = p.get("latest_financials", {})
 
+    _render_download_buttons(p)
+    st.markdown("<div style='margin-top:12px'></div>", unsafe_allow_html=True)
+
     # ── 1. 상단 KPI 카드
     _render_kpi_cards(p)
 
@@ -842,3 +1054,5 @@ def render_risk_tab(p: dict) -> None:
         """,
         unsafe_allow_html=True,
     )
+
+    _render_data_sources()

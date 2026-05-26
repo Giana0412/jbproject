@@ -3,6 +3,10 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 from typing import Any
+import io
+import json
+import re
+
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -15,6 +19,227 @@ SHEET_DASHBOARD = "00_대시보드"
 SHEET_PEERS = "10_피어비교"
 SHEET_UNIVERSE = "18_밸류에이션_유니버스"
 SHEET_COMPOSITE = "22_종합가치평가"
+
+
+def _clean_export_value(value: Any) -> Any:
+    """Excel/JSON export용 값 정리: NaN, Timestamp, HTML 라벨을 안전하게 변환."""
+    try:
+        if value is None or pd.isna(value):
+            return ""
+    except (TypeError, ValueError):
+        pass
+    if isinstance(value, pd.Timestamp):
+        return value.strftime("%Y-%m-%d")
+    if isinstance(value, (int, float, str, bool)):
+        return value
+    return str(value)
+
+
+def _strip_html(text: Any) -> str:
+    if text is None:
+        return ""
+    return re.sub(r"<[^>]+>", "", str(text)).strip()
+
+
+def _df_records(df: pd.DataFrame) -> list[dict[str, Any]]:
+    if df is None or df.empty:
+        return []
+    cleaned = df.copy()
+    cleaned = cleaned.where(pd.notna(cleaned), "")
+    return [
+        {str(k): _clean_export_value(v) for k, v in row.items()}
+        for row in cleaned.to_dict(orient="records")
+    ]
+
+
+def _json_bytes_peer(data: dict[str, Any]) -> bytes:
+    return json.dumps(data, ensure_ascii=False, indent=2, default=str).encode("utf-8")
+
+
+def _to_excel_bytes_peer(sheets: dict[str, list[dict[str, Any]]]) -> bytes:
+    import openpyxl
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+
+    header_fill = PatternFill("solid", fgColor="17213A")
+    header_font = Font(color="FFFFFF", bold=True, size=10)
+    alt_fill = PatternFill("solid", fgColor="F8FAFF")
+    border_side = Side(style="thin", color="E2E8F0")
+    cell_border = Border(left=border_side, right=border_side, top=border_side, bottom=border_side)
+    center = Alignment(horizontal="center", vertical="center")
+    left = Alignment(horizontal="left", vertical="center", wrap_text=True)
+
+    for sheet_name, rows in sheets.items():
+        ws = wb.create_sheet(title=str(sheet_name)[:31])
+        rows = rows or []
+        if not rows:
+            ws.append(["데이터 없음"])
+            continue
+
+        headers = list(rows[0].keys())
+        ws.append(headers)
+        for col_idx, _ in enumerate(headers, 1):
+            cell = ws.cell(row=1, column=col_idx)
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = center
+            cell.border = cell_border
+
+        for row_idx, row in enumerate(rows, 2):
+            fill = alt_fill if row_idx % 2 == 0 else None
+            for col_idx, header in enumerate(headers, 1):
+                cell = ws.cell(row=row_idx, column=col_idx, value=_clean_export_value(row.get(header, "")))
+                cell.alignment = left
+                cell.border = cell_border
+                if fill:
+                    cell.fill = fill
+
+        for col_idx in range(1, len(headers) + 1):
+            letter = get_column_letter(col_idx)
+            max_len = max(len(str(ws.cell(row_idx, col_idx).value or "")) for row_idx in range(1, ws.max_row + 1))
+            ws.column_dimensions[letter].width = min(max(max_len + 3, 10), 42)
+        ws.freeze_panes = "A2"
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def _render_peer_downloads(company_name: str, excel_bytes: bytes, json_bytes: bytes) -> None:
+    col_title, col_xlsx, col_json = st.columns([4, 1, 1])
+    with col_title:
+        st.markdown(
+            "<div style='padding-top:6px;font-size:17px;font-weight:700;color:#17213a'>👥 동종기업 비교</div>",
+            unsafe_allow_html=True,
+        )
+    with col_xlsx:
+        st.download_button(
+            label="⬇ 피어 엑셀",
+            data=excel_bytes,
+            file_name=f"{company_name}_동종기업비교.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            key="dl_peer_comparison_xlsx",
+            use_container_width=True,
+        )
+    with col_json:
+        st.download_button(
+            label="⬇ JSON",
+            data=json_bytes,
+            file_name=f"{company_name}_동종기업비교.json",
+            mime="application/json",
+            key="dl_peer_comparison_json",
+            use_container_width=True,
+        )
+
+
+def _render_peer_source_footer() -> None:
+    sources = [
+        ("*_valuation_workbook.xlsx", "00_대시보드", "현재 기업 핵심 지표 및 대시보드 요약값"),
+        ("*_valuation_workbook.xlsx", "10_피어비교", "동종기업 재무·멀티플 비교 원천"),
+        ("*_valuation_workbook.xlsx", "18_밸류에이션_유니버스", "208개 유니버스 상대 위치 및 신뢰도 산점도"),
+        ("*_valuation_workbook.xlsx", "22_종합가치평가", "투자자용 종합 결론 텍스트"),
+        ("*_dashboard_payload.json", "summary_cards / latest_financials / price_summary", "대상기업 현재가·실적·수익률 보완값"),
+    ]
+    rows_html = "".join(
+        f"<tr>"
+        f"<td style='padding:5px 10px;font-size:11px;color:#475569;font-weight:600'>{escape(f)}</td>"
+        f"<td style='padding:5px 10px;font-size:11px;color:#6366f1'>{escape(s)}</td>"
+        f"<td style='padding:5px 10px;font-size:11px;color:#64748b'>{escape(d)}</td>"
+        f"</tr>"
+        for f, s, d in sources
+    )
+    st.markdown(
+        f"""
+        <div style='margin-top:32px;border:1px solid #e2e8f0;border-radius:10px;
+                    background:#f8faff;overflow:hidden'>
+            <div style='padding:8px 14px;background:#eef2ff;border-bottom:1px solid #e2e8f0;
+                        font-size:12px;font-weight:700;color:#6366f1'>📂 데이터 출처</div>
+            <table style='width:100%;border-collapse:collapse'>
+                <thead>
+                    <tr style='background:#f1f5f9'>
+                        <th style='padding:5px 10px;font-size:11px;color:#94a3b8;text-align:left;font-weight:600'>파일</th>
+                        <th style='padding:5px 10px;font-size:11px;color:#94a3b8;text-align:left;font-weight:600'>시트 / 키</th>
+                        <th style='padding:5px 10px;font-size:11px;color:#94a3b8;text-align:left;font-weight:600'>사용 데이터</th>
+                    </tr>
+                </thead>
+                <tbody>{rows_html}</tbody>
+            </table>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _build_peer_export_payload(
+    company_name: str,
+    workbook_path: Path,
+    universe_count: int,
+    focus_count: int,
+    peer_group: str,
+    peer_group_size: int,
+    dashboard_map: dict[str, Any],
+    focus_df: pd.DataFrame,
+    peer_df: pd.DataFrame,
+    universe_unique: pd.DataFrame,
+    target_metrics: dict[str, Any],
+    conclusion: str,
+    payload: dict[str, Any] | None,
+) -> tuple[bytes, bytes]:
+    summary_rows = [
+        {"항목": "기업명", "값": company_name},
+        {"항목": "사용 워크북", "값": workbook_path.name},
+        {"항목": "Valuation Universe", "값": int(universe_count)},
+        {"항목": "Focus Group", "값": int(focus_count)},
+        {"항목": "Peer Group", "값": peer_group},
+        {"항목": "Peer Group Size", "값": int(peer_group_size)},
+        {"항목": "종합 결론", "값": conclusion},
+    ]
+
+    target_rows = [{k: _clean_export_value(v) for k, v in target_metrics.items()}]
+    dashboard_rows = [{"항목": str(k), "값": _clean_export_value(v)} for k, v in dashboard_map.items()]
+
+    universe_cols = [
+        col for col in ["Universe 순번", "기업명", "시장", "피어 그룹", "Valuation 신뢰도", "Credit 신뢰도", "가치평가 라벨", "신용위험 라벨"]
+        if col in universe_unique.columns
+    ]
+    universe_export = universe_unique[universe_cols].head(208) if universe_cols else universe_unique.head(208)
+
+    excel_bytes = _to_excel_bytes_peer({
+        "01_요약": summary_rows,
+        "02_대상기업": target_rows,
+        "03_주요동종기업": _df_records(focus_df),
+        "04_비교군_대상제외": _df_records(peer_df),
+        "05_유니버스": _df_records(universe_export),
+        "06_대시보드원천": dashboard_rows,
+    })
+
+    json_payload = {
+        "company": company_name,
+        "workbook": workbook_path.name,
+        "summary": {
+            "universe_count": int(universe_count),
+            "focus_count": int(focus_count),
+            "peer_group": peer_group,
+            "peer_group_size": int(peer_group_size),
+            "conclusion": conclusion,
+        },
+        "target_metrics": target_rows[0],
+        "dashboard_values": dashboard_rows,
+        "focus_peer_rows": _df_records(focus_df),
+        "peer_rows_excluding_target": _df_records(peer_df),
+        "universe_rows": _df_records(universe_export),
+    }
+    if isinstance(payload, dict):
+        json_payload["payload_refs"] = {
+            key: payload.get(key)
+            for key in ["company", "summary_cards", "latest_financials", "price_summary", "peer_comps", "ml_overlay"]
+            if key in payload
+        }
+
+    return excel_bytes, _json_bytes_peer(json_payload)
 
 
 def render_peer_comparison(payload: dict[str, Any] | None = None) -> None:
@@ -56,8 +281,26 @@ def render_peer_comparison(payload: dict[str, Any] | None = None) -> None:
     if universe_count is None:
         universe_count = len(universe_unique)
     peer_group_size = _peer_group_size(universe_unique, peer_group)
+    target_metrics = _build_target_metrics(dashboard_map, company_name, target_row, payload)
+
+    peer_xlsx, peer_json = _build_peer_export_payload(
+        company_name=company_name,
+        workbook_path=workbook_path,
+        universe_count=int(universe_count),
+        focus_count=len(focus_df),
+        peer_group=peer_group,
+        peer_group_size=peer_group_size,
+        dashboard_map=dashboard_map,
+        focus_df=focus_df,
+        peer_df=peer_df,
+        universe_unique=universe_unique,
+        target_metrics=target_metrics,
+        conclusion=conclusion,
+        payload=payload,
+    )
 
     _inject_peer_css()
+    _render_peer_downloads(company_name, peer_xlsx, peer_json)
     _render_top_cards(
         universe_count=int(universe_count),
         focus_count=len(focus_df),
@@ -86,7 +329,6 @@ def render_peer_comparison(payload: dict[str, Any] | None = None) -> None:
             _render_conclusion(conclusion)
 
     lower_left, lower_right = st.columns([1.22, 1.0], gap="medium")
-    target_metrics = _build_target_metrics(dashboard_map, company_name, target_row, payload)
     with lower_left:
         with st.container(border=True):
             st.markdown('<div class="peer-section-title">주요 동종기업 비교</div>', unsafe_allow_html=True)
@@ -108,6 +350,8 @@ def render_peer_comparison(payload: dict[str, Any] | None = None) -> None:
                 unsafe_allow_html=True,
             )
             _render_excel_linkage()
+
+    _render_peer_source_footer()
 
 
 def _find_workbook(valuation_dir: Path) -> Path | None:
