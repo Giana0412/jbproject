@@ -73,6 +73,21 @@ def _summary_value(p: dict, key: str, default=None):
     return default
 
 
+def _tip_label(label: str, tip: str) -> str:
+    """라벨 옆에 '!' 뱃지 툴팁을 붙여 반환합니다."""
+    return (
+        f'<span style="display:inline-flex;align-items:center;gap:4px">'
+        f'<span>{label}</span>'
+        f'<span title="{tip}" style="'
+        f"cursor:help;color:#94a3b8;font-size:10px;"
+        f"border:1px solid #cbd5e1;border-radius:50%;"
+        f"width:14px;height:14px;"
+        f"display:inline-flex;align-items:center;justify-content:center;"
+        f'font-weight:700">!</span>'
+        f"</span>"
+    )
+
+
 def _risk_profile(p: dict) -> dict:
     """
     기업별 risk_profile이 JSON에 있으면 그 값을 우선 사용하고,
@@ -167,12 +182,12 @@ def _auto_risk_profile(p: dict) -> dict:
         core_items.append({"icon": "📋", "color": "#3b82f6", "text": f"{company}의 핵심 리스크는 실적, 현금흐름, 밸류에이션 지표의 동시 점검이 필요합니다."})
 
     checklist = [
-        {"icon": "📉", "label": "주가 변동성/MDD", "status": "주의" if (vol >= 0.45 or mdd <= -0.45) else "관찰"},
-        {"icon": "🧮", "label": "WACC 및 베타 변화", "status": "주의" if beta >= 1.5 or wacc_rate >= 0.12 else "관찰"},
-        {"icon": "💸", "label": "DCF 괴리율", "status": "주의" if upside <= -0.35 else "관찰"},
-        {"icon": "📊", "label": "매출/영업이익 성장률", "status": "양호" if rev_g > 0.1 and op_g > 0 else "관찰"},
-        {"icon": "💵", "label": "FCF 및 CFO 마진", "status": "양호" if fcf_m >= 0.15 and cfo_m >= 0.15 else "관찰"},
-        {"icon": "🏦", "label": "부채비율/재무 안정성", "status": "양호" if debt_r < 0.5 else "관찰"},
+        {"icon": "📉", "label": _tip_label("주가 변동성/MDD", "연환산 변동성과 최대낙폭(MDD)을 기준으로 단기 하방 리스크를 점검합니다."), "status": "주의" if (vol >= 0.45 or mdd <= -0.45) else "관찰"},
+        {"icon": "🧮", "label": _tip_label("WACC 및 베타 변화", "할인율(WACC)과 시장 민감도(베타)의 변화는 DCF 적정가에 직접 영향을 미치므로 정기 점검이 필요합니다."), "status": "주의" if beta >= 1.5 or wacc_rate >= 0.12 else "관찰"},
+        {"icon": "💸", "label": _tip_label("DCF 괴리율", "현재가와 DCF 내재가치의 차이(%)입니다. 괴리율이 클수록 밸류에이션 하방 조정 압력이 커집니다."), "status": "주의" if upside <= -0.35 else "관찰"},
+        {"icon": "📊", "label": _tip_label("매출/영업이익 성장률", "매출과 영업이익의 전년 대비 증가율입니다. 성장 둔화는 밸류에이션 재평가의 주요 트리거가 됩니다."), "status": "양호" if rev_g > 0.1 and op_g > 0 else "관찰"},
+        {"icon": "💵", "label": _tip_label("FCF 및 CFO 마진", "잉여현금흐름(FCF) 및 영업현금흐름(CFO)의 매출 대비 비율입니다. 낮을수록 실질 현금창출력이 부족한 신호입니다."), "status": "양호" if fcf_m >= 0.15 and cfo_m >= 0.15 else "관찰"},
+        {"icon": "🏦", "label": _tip_label("부채비율/재무 안정성", "총부채 대비 자기자본 비율입니다. 높을수록 금리 상승·경기 악화 시 재무적 취약성이 커집니다."), "status": "양호" if debt_r < 0.5 else "관찰"},
     ]
 
     latest_year = int(_safe_float(lf.get("year"), 0)) or "최근"
@@ -257,7 +272,7 @@ def _render_kpi_cards(p: dict) -> None:
 
     cards = [
         {
-            "title": "종합 리스크 수준",
+            "title": _tip_label("종합 리스크 수준", "연환산 변동성과 MDD(최대낙폭)를 기반으로 산출한 종합 리스크 등급입니다."),
             "value": risk_label,
             "desc": f"({risk_label} 수준의 리스크)",
             "color": risk_color,
@@ -265,7 +280,7 @@ def _render_kpi_cards(p: dict) -> None:
             "icon_bg": "#fff7ed",
         },
         {
-            "title": "하방 압력",
+            "title": _tip_label("하방 압력", "DCF 내재가 대비 현재가의 괴리율 기준입니다. 현재가가 적정가보다 높을수록 하방 압력이 커집니다."),
             "value": down_label,
             "desc": f"({down_desc})",
             "color": down_color,
@@ -273,7 +288,7 @@ def _render_kpi_cards(p: dict) -> None:
             "icon_bg": "#fef2f2",
         },
         {
-            "title": "고객 집중 리스크",
+            "title": _tip_label("고객 집중 리스크", "P/S Peer 백분위 기반 프록시입니다. 매출 집중도가 높을수록 특정 고객 이탈 시 충격이 커질 수 있습니다."),
             "value": cust_label,
             "desc": "(상위 고객 비중 높음)" if cust_label == "높음" else "(분산된 고객 구조)",
             "color": cust_color,
@@ -281,7 +296,7 @@ def _render_kpi_cards(p: dict) -> None:
             "icon_bg": "#fef2f2",
         },
         {
-            "title": "업황 민감도",
+            "title": _tip_label("업황 민감도", "베타(β) 기반입니다. 베타가 1보다 높으면 시장 변동에 더 민감하게 반응하는 경기민감주 특성을 가집니다."),
             "value": sens_label,
             "desc": f"({sens_desc})",
             "color": "#a855f7",
@@ -289,7 +304,7 @@ def _render_kpi_cards(p: dict) -> None:
             "icon_bg": "#faf5ff",
         },
         {
-            "title": "재무 방어력",
+            "title": _tip_label("재무 방어력", "FCF 마진과 영업이익률의 평균으로 산출합니다. 높을수록 불황 시 자체 현금으로 방어할 수 있는 여력이 큽니다."),
             "value": def_label,
             "desc": "(재무 완충력 양호)" if def_label == "양호" else "(추가 개선 필요)",
             "color": "#3b82f6",
@@ -297,7 +312,7 @@ def _render_kpi_cards(p: dict) -> None:
             "icon_bg": "#eff6ff",
         },
         {
-            "title": "모니터링 우선순위",
+            "title": _tip_label("모니터링 우선순위", "가치평가 진단 항목 중 '보수적' 또는 '주의' 상태의 개수를 기준으로 산출한 점검 필요 항목 수입니다."),
             "value": mon_label,
             "desc": f"({mon_desc})",
             "color": "#64748b",
@@ -484,14 +499,14 @@ def _render_downside_scenarios(p: dict) -> None:
 
     # 헤더
     st.markdown(
-        """
+        f"""
         <div style="display:grid;grid-template-columns:80px 1fr 1fr 1fr 80px;
                     gap:4px;padding:6px 0;border-bottom:2px solid #e2e8f0;
                     font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px">
             <div></div>
-            <div style="text-align:center">매출 영향</div>
-            <div style="text-align:center">영업이익 영향</div>
-            <div style="text-align:center">적정가 영향</div>
+            <div style="text-align:center">{_tip_label("매출 영향", "해당 시나리오에서 예상되는 매출 성장률의 변동 범위입니다.")}</div>
+            <div style="text-align:center">{_tip_label("영업이익 영향", "매출 변화에 따른 영업이익률 변동 예상 범위입니다.")}</div>
+            <div style="text-align:center">{_tip_label("적정가 영향", "DCF 적정가에 미치는 예상 하방 영향도입니다.")}</div>
             <div style="text-align:center">판단</div>
         </div>
         """,
@@ -595,7 +610,7 @@ def _render_defense_factors(p: dict) -> None:
     factors = [
         {
             "icon": "📊",
-            "title": "높은 영업이익률",
+            "title": _tip_label("높은 영업이익률", "매출 대비 영업이익 비율입니다. 높을수록 원가·비용 통제력이 강하고 불황 시 흑자 유지 가능성이 높습니다."),
             "sub": f"{op_m*100:.1f}% 영업이익률",
             "desc": "건전한 재무구조의 수익성 유지",
             "color": "#22c55e",
@@ -603,7 +618,7 @@ def _render_defense_factors(p: dict) -> None:
         },
         {
             "icon": "💵",
-            "title": "순현금/양호한 유동성",
+            "title": _tip_label("순현금/양호한 유동성", "보유 현금 및 현금성 자산입니다. 충분한 현금은 투자 여력과 위기 대응력을 높여주는 핵심 완충재입니다."),
             "sub": f"현금 {round(cash/1e8):,}억원 보유",
             "desc": "충분한 유동성 확보",
             "color": "#3b82f6",
@@ -611,7 +626,7 @@ def _render_defense_factors(p: dict) -> None:
         },
         {
             "icon": "📦",
-            "title": "제품 포트폴리오 확장",
+            "title": _tip_label("제품 포트폴리오 확장", "응용 제품·시장 다각화로 특정 수요 부진 시 다른 부문이 상쇄할 수 있어 매출 변동성을 낮추는 요인입니다."),
             "sub": "다양한 응용처로 수요 변동성 완화",
             "desc": "단일 제품 의존도 축소",
             "color": "#f59e0b",
@@ -619,7 +634,7 @@ def _render_defense_factors(p: dict) -> None:
         },
         {
             "icon": "🏭",
-            "title": "CAPEX 대비 높은 현금창출",
+            "title": _tip_label("CAPEX 대비 높은 현금창출", "영업현금흐름(CFO)이 설비투자(CAPEX)를 충분히 커버하는 수준입니다. FCF가 플러스면 외부 자금 없이 성장을 유지할 수 있습니다."),
             "sub": f"FCF {fcf_m*100:.1f}% / CFO {round(cfo/1e8):,}억원",
             "desc": "운영 현금흐름이 투자 집행을 안정적으로 뒷받침",
             "color": "#22c55e",
@@ -750,8 +765,7 @@ def render_risk_tab(p: dict) -> None:
 
     with col_heat:
         st.markdown(
-            "**리스크 히트맵** "
-            "<span style='font-size:11px;color:#94a3b8'>ⓘ 발생가능성 × 영향도</span>",
+            f"**{_tip_label('리스크 히트맵', '발생가능성(X축)과 영향도(Y축)를 기준으로 주요 리스크 항목을 시각화합니다. 오른쪽 위일수록 우선 관리가 필요한 고위험 리스크입니다.')}**",
             unsafe_allow_html=True,
         )
         fig_heat = _build_risk_heatmap(p)
@@ -759,8 +773,7 @@ def render_risk_tab(p: dict) -> None:
 
     with col_desc:
         st.markdown(
-            "**핵심 리스크 설명** "
-            "<span style='font-size:11px;color:#94a3b8'>ⓘ</span>",
+            f"**{_tip_label('핵심 리스크 설명', '히트맵 상 주요 리스크 항목에 대한 정량 데이터 기반의 핵심 해석입니다.')}**",
             unsafe_allow_html=True,
         )
         _render_core_risk_desc(p)
@@ -772,16 +785,14 @@ def render_risk_tab(p: dict) -> None:
 
     with col_down:
         st.markdown(
-            "**다운사이드 시나리오 분석** "
-            "<span style='font-size:11px;color:#94a3b8'>ⓘ</span>",
+            f"**{_tip_label('다운사이드 시나리오 분석', '경미·기준·심화 3가지 시나리오에서 매출·영업이익·적정가에 미치는 하방 영향도를 정량화한 표입니다.')}**",
             unsafe_allow_html=True,
         )
         _render_downside_scenarios(p)
 
     with col_donut:
         st.markdown(
-            "**리스크 노출도 구성** "
-            "<span style='font-size:11px;color:#94a3b8'>ⓘ</span>",
+            f"**{_tip_label('리스크 노출도 구성', '시장/베타·변동성·밸류에이션·수익성·재무구조 5개 축으로 분해한 리스크 비중입니다. 넓은 영역일수록 해당 리스크 노출이 높습니다.')}**",
             unsafe_allow_html=True,
         )
         fig_donut = _build_exposure_donut(p)
@@ -789,8 +800,7 @@ def render_risk_tab(p: dict) -> None:
 
     with col_def:
         st.markdown(
-            "**방어 요인 / 완충 장치** "
-            "<span style='font-size:11px;color:#94a3b8'>ⓘ</span>",
+            f"**{_tip_label('방어 요인 / 완충 장치', '리스크를 상쇄할 수 있는 기업의 강점 요인입니다. 영업이익률·현금·포트폴리오 다각화·FCF 등을 기준으로 평가합니다.')}**",
             unsafe_allow_html=True,
         )
         _render_defense_factors(p)
@@ -802,16 +812,14 @@ def render_risk_tab(p: dict) -> None:
 
     with col_check:
         st.markdown(
-            "**모니터링 체크리스트** "
-            "<span style='font-size:11px;color:#94a3b8'>ⓘ</span>",
+            f"**{_tip_label('모니터링 체크리스트', '주요 리스크 지표별 현재 상태를 양호·관찰·주의로 구분해 표시합니다. 주의 항목이 많을수록 긴밀한 모니터링이 필요합니다.')}**",
             unsafe_allow_html=True,
         )
         _render_monitoring_checklist(p)
 
     with col_cal:
         st.markdown(
-            "**이벤트 캘린더** "
-            "<span style='font-size:11px;color:#94a3b8'>ⓘ</span>",
+            f"**{_tip_label('이벤트 캘린더', '실적 발표·밸류에이션 재점검·주가 리스크 점검 등 주기별로 확인해야 할 핵심 이벤트 일정입니다.')}**",
             unsafe_allow_html=True,
         )
         _render_event_calendar(p)

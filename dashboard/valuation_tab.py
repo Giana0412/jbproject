@@ -35,6 +35,21 @@ def _won(v) -> str:
     except Exception:
         return "–"
 
+def _tip_label(label: str, tip: str) -> str:
+    """라벨 옆에 '!' 뱃지 툴팁을 붙여 반환합니다."""
+    return (
+        f'<span style="display:inline-flex;align-items:center;gap:4px">'
+        f'<span>{label}</span>'
+        f'<span title="{tip}" style="'
+        f"cursor:help;color:#94a3b8;font-size:10px;"
+        f"border:1px solid #cbd5e1;border-radius:50%;"
+        f"width:14px;height:14px;"
+        f"display:inline-flex;align-items:center;justify-content:center;"
+        f'font-weight:700">!</span>'
+        f"</span>"
+    )
+
+
 def _score_color(score: float) -> str:
     if score >= 70:
         return "#27ae60"
@@ -117,12 +132,18 @@ def _render_top_kpi(p: dict) -> None:
 
     cols = st.columns(6)
     cards = [
-        ("현재가",          _won(latest_close),               _date_sub,           "#17213a"),
-        ("DCF 적정가",      _won(implied_price),               "(기준 시나리오)",    "#17213a"),
-        ("상승여력",        f"{upside*100:+.1f}%",             "(적정가 대비)",      upside_color),
-        ("가치범위 중앙값", _won(range_base),                  "(가치 범위 기준)",   "#17213a"),
-        ("종합 가치평가",   ff_label,                          "(적정가 대비)",      lbl_color),
-        ("밸류 부담도",     f"{adv_score:.1f}점",              "(위험도 기준)",      score_color),
+        (_tip_label("현재가",          "최근 거래일 종가 기준 주가입니다."),
+         _won(latest_close),  _date_sub,         "#17213a"),
+        (_tip_label("DCF 적정가",      "할인현금흐름(DCF) 모델로 산출한 기준 시나리오의 내재 주가입니다."),
+         _won(implied_price), "(기준 시나리오)", "#17213a"),
+        (_tip_label("상승여력",        "DCF 적정가 대비 현재가의 괴리율입니다. 양수면 저평가, 음수면 고평가를 의미합니다."),
+         f"{upside*100:+.1f}%", "(적정가 대비)", upside_color),
+        (_tip_label("가치범위 중앙값", "여러 가치평가 방법(DCF·Peer·오너이익 등)의 적정가 범위 중앙값입니다."),
+         _won(range_base),    "(가치 범위 기준)", "#17213a"),
+        (_tip_label("종합 가치평가",   "Football Field 가치 범위 기준으로 현재 주가의 위치를 판단한 종합 레이블입니다."),
+         ff_label,            "(적정가 대비)",   lbl_color),
+        (_tip_label("밸류 부담도",     "DCF·Peer·역산DCF 등 복합 지표를 종합해 산출한 밸류에이션 위험 점수입니다. 높을수록 고평가 부담이 큽니다."),
+         f"{adv_score:.1f}점", "(위험도 기준)",  score_color),
     ]
     for col, (label, value, sub, color) in zip(cols, cards):
         with col:
@@ -580,13 +601,20 @@ def _render_wacc_and_fcf(p: dict) -> None:
     with col_wacc:
         st.markdown("**WACC 구성**")
         wacc_items = [
-            ("WACC",              wacc_d.get("wacc"),                   "percent"),
-            ("자기자본비용",       wacc_d.get("cost_of_equity"),         "percent"),
-            ("타인자본비용(세후)", wacc_d.get("after_tax_cost_of_debt"), "percent"),
-            ("베타",              wacc_d.get("beta"),                   "num"),
-            ("무위험수익률",      wacc_d.get("risk_free_rate"),         "percent"),
-            ("자기자본 비중",     wacc_d.get("equity_weight"),          "percent"),
-            ("타인자본 비중",     wacc_d.get("debt_weight"),            "percent"),
+            (_tip_label("WACC",              "가중평균자본비용. 자기자본비용과 타인자본비용을 비중에 따라 가중평균한 할인율입니다."),
+             wacc_d.get("wacc"),                   "percent"),
+            (_tip_label("자기자본비용",       "CAPM 기준. 무위험수익률 + 베타 × 시장위험프리미엄으로 산출합니다."),
+             wacc_d.get("cost_of_equity"),         "percent"),
+            (_tip_label("타인자본비용(세후)", "차입금 이자율에 (1 - 법인세율)을 곱한 세후 부채비용입니다."),
+             wacc_d.get("after_tax_cost_of_debt"), "percent"),
+            (_tip_label("베타",              "시장 대비 주가 변동성. 1보다 크면 시장보다 더 크게 움직이는 고위험 주식입니다."),
+             wacc_d.get("beta"),                   "num"),
+            (_tip_label("무위험수익률",      "국채 수익률 등 리스크 없이 얻을 수 있는 기준 수익률입니다."),
+             wacc_d.get("risk_free_rate"),         "percent"),
+            (_tip_label("자기자본 비중",     "총자본(자기자본 + 부채) 중 자기자본이 차지하는 비율입니다."),
+             wacc_d.get("equity_weight"),          "percent"),
+            (_tip_label("타인자본 비중",     "총자본(자기자본 + 부채) 중 부채가 차지하는 비율입니다."),
+             wacc_d.get("debt_weight"),            "percent"),
         ]
         for label, val, fmt in wacc_items:
             if val is None:
@@ -610,10 +638,14 @@ def _render_wacc_and_fcf(p: dict) -> None:
         st.markdown("<br>", unsafe_allow_html=True)
         st.markdown("**DCF 주요 가정**")
         for label, val in [
-            ("매출 성장률 가정",  dcf.get("assumed_revenue_growth")),
-            ("영업이익률 가정",   dcf.get("assumed_op_margin")),
-            ("FCF Margin 가정",   dcf.get("assumed_fcf_margin")),
-            ("영구성장률 (TGR)", dcf.get("terminal_growth_rate")),
+            (_tip_label("매출 성장률 가정",  "DCF 모델에서 가정한 연간 매출 성장률입니다."),
+             dcf.get("assumed_revenue_growth")),
+            (_tip_label("영업이익률 가정",   "DCF 모델에서 사용한 EBIT 기준 영업이익률 가정치입니다."),
+             dcf.get("assumed_op_margin")),
+            (_tip_label("FCF Margin 가정",   "매출액 대비 잉여현금흐름(FCF) 비율 가정치입니다. 현금창출 효율을 나타냅니다."),
+             dcf.get("assumed_fcf_margin")),
+            (_tip_label("영구성장률 (TGR)", "5년 이후 영구적으로 성장한다고 가정하는 터미널 성장률(Terminal Growth Rate)입니다."),
+             dcf.get("terminal_growth_rate")),
         ]:
             if val is None:
                 continue
@@ -647,13 +679,20 @@ def _render_wacc_and_fcf(p: dict) -> None:
         st.markdown("<br>", unsafe_allow_html=True)
         st.markdown("**DCF 기업가치 구성**")
         for label, val in [
-            ("PV (FCF 5년)",         dcf.get("pv_fcf")),
-            ("PV (Terminal Value)",   dcf.get("pv_terminal_value")),
-            ("DCF 기업가치 (EV)",    dcf.get("enterprise_value")),
-            ("현금 (+)",             dcf.get("cash")),
-            ("부채 Proxy (-)",       dcf.get("debt_proxy_liabilities")),
-            ("DCF 지분가치",         dcf.get("equity_value")),
-            ("DCF 내재주가",         dcf.get("implied_price")),
+            (_tip_label("PV (FCF 5년)",         "향후 5년간 잉여현금흐름(FCF)을 WACC로 할인한 현재가치 합계입니다."),
+             dcf.get("pv_fcf")),
+            (_tip_label("PV (Terminal Value)",   "5년 이후 영구 현금흐름을 고든 성장 모형으로 산출한 터미널 가치의 현재가치입니다."),
+             dcf.get("pv_terminal_value")),
+            (_tip_label("DCF 기업가치 (EV)",    "PV(FCF) + PV(Terminal Value)의 합으로 산출한 기업 전체 가치입니다."),
+             dcf.get("enterprise_value")),
+            (_tip_label("현금 (+)",             "현금 및 현금성 자산. EV에 가산해 지분가치를 산출합니다."),
+             dcf.get("cash")),
+            (_tip_label("부채 Proxy (-)",       "금융부채 또는 총부채 프록시. EV에서 차감해 지분가치를 산출합니다."),
+             dcf.get("debt_proxy_liabilities")),
+            (_tip_label("DCF 지분가치",         "EV + 현금 - 부채로 산출한 주주에게 귀속되는 가치입니다."),
+             dcf.get("equity_value")),
+            (_tip_label("DCF 내재주가",         "DCF 지분가치를 발행주식수로 나눈 주당 내재가치입니다."),
+             dcf.get("implied_price")),
         ]:
             if val is None:
                 continue
@@ -695,15 +734,29 @@ def _render_owner_earnings(p: dict) -> None:
     eps    = float(oe.get("eps",           0) or 0)
     note   = oe.get("method_note_kr", "")
 
+    _oe_items = [
+        (_tip_label("오너이익 주당가치", "순이익 + 감가상각 - 유지보수 설비투자로 산출한 버핏식 오너이익을 주당으로 환산한 가치입니다."),
+         _won(oe_price)),
+        (_tip_label("EPV 주당가치",      "현재 이익이 영구적으로 지속된다고 가정할 때의 수익가치(Earnings Power Value)입니다."),
+         _won(epv)),
+        (_tip_label("Graham Number",     "√(22.5 × EPS × BPS) 공식으로 산출한 그레이엄의 보수적 적정가 기준입니다."),
+         _won(graham)),
+        (_tip_label("EPS",               "주당순이익(Earnings Per Share). 당기순이익을 발행주식수로 나눈 값입니다."),
+         _won(eps)),
+    ]
     cols = st.columns(4)
-    for col, (label, val) in zip(cols, [
-        ("오너이익 주당가치", _won(oe_price)),
-        ("EPV 주당가치",      _won(epv)),
-        ("Graham Number",     _won(graham)),
-        ("EPS",               _won(eps)),
-    ]):
+    for col, (label, val) in zip(cols, _oe_items):
         with col:
-            st.metric(label, val)
+            st.markdown(
+                f"""
+                <div style="background:#f8fafc;border-radius:8px;padding:12px 10px;
+                            border:1px solid #e2e8f0;text-align:center">
+                    <div style="font-size:11px;color:#64748b;margin-bottom:4px">{label}</div>
+                    <div style="font-size:16px;font-weight:700;color:#17213a">{val}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     if note:
         st.caption(note)

@@ -122,6 +122,18 @@ def _score_color(score: float) -> str:
     return "#e74c3c"
 
 
+def _tip_label(label: str, tip: str) -> str:
+    """툴팁 아이콘이 붙은 라벨 HTML. CSS는 render_quant_dashboard에서 한 번만 주입."""
+    safe_tip = escape(tip)
+    return (
+        f"<span class='qs-tooltip-wrap'>"
+        f"<span>{label}</span>"
+        f"<span class='qs-tooltip-icon'>!</span>"
+        f"<span class='qs-tooltip-box'>{safe_tip}</span>"
+        f"</span>"
+    )
+
+
 # ──────────────────────────────────────────────
 # 메인 렌더러
 # ──────────────────────────────────────────────
@@ -129,6 +141,76 @@ def _score_color(score: float) -> str:
 def render_quant_dashboard() -> None:
     selected_sector = escape(st.session_state.selected_sector or "선택된 분야 없음")
     company_name = escape(st.session_state.company_name or "선택된 기업 없음")
+
+    # ── 전역 툴팁 CSS ──────────────────────────────
+    st.markdown(
+        """
+        <style>
+        /* ── 커스텀 툴팁 ── */
+        .qs-tooltip-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            position: relative;
+        }
+        .qs-tooltip-icon {
+            cursor: help;
+            color: #94a3b8;
+            font-size: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            min-width: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            line-height: 1;
+            transition: border-color .15s, color .15s;
+        }
+        .qs-tooltip-wrap:hover .qs-tooltip-icon {
+            border-color: #6366f1;
+            color: #6366f1;
+        }
+        .qs-tooltip-box {
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: #f1f5f9;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            width: 220px;
+            text-align: left;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+            transition: opacity .18s ease, visibility .18s ease;
+            z-index: 9999;
+            white-space: normal;
+        }
+        .qs-tooltip-box::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #1e293b;
+        }
+        .qs-tooltip-wrap:hover .qs-tooltip-box {
+            visibility: visible;
+            opacity: 1;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown(
         f"""
@@ -575,27 +657,46 @@ def render_finance_tab(p: dict) -> None:
     st.markdown(_section_header("📋", "손익계산서"), unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.markdown(_fin_card("매출액", _krw_억(lf.get("revenue"))), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("매출액", "기업이 영업활동으로 벌어들인 총 수익. 성장성 판단의 기본 지표입니다."),
+            _krw_억(lf.get("revenue")),
+        ), unsafe_allow_html=True)
     with col2:
         op = lf.get("operating_profit")
-        op_color = _growth_color(op)
-        st.markdown(_fin_card("영업이익", _krw_억(op), color=op_color), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("영업이익", "매출에서 매출원가·판관비를 뺀 본업 수익. 영업이익률로 수익성을 판단합니다."),
+            _krw_억(op), color=_growth_color(op),
+        ), unsafe_allow_html=True)
     with col3:
         ni = lf.get("net_income")
-        ni_color = _growth_color(ni)
-        st.markdown(_fin_card("당기순이익", _krw_억(ni), color=ni_color), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("당기순이익", "영업이익에서 이자·세금·기타손익을 반영한 최종 순이익입니다."),
+            _krw_억(ni), color=_growth_color(ni),
+        ), unsafe_allow_html=True)
 
     # ── 2. 재무상태표 ──────────────────────────────────────
     st.markdown(_section_header("🏦", "재무상태표"), unsafe_allow_html=True)
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.markdown(_fin_card("자산총계",   _krw_억(lf.get("assets"))),       unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("자산총계", "기업이 보유한 모든 자산의 합계. 부채 + 자본으로 구성됩니다."),
+            _krw_억(lf.get("assets")),
+        ), unsafe_allow_html=True)
     with col2:
-        st.markdown(_fin_card("부채총계",   _krw_억(lf.get("liabilities")),   color="#dc2626"), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("부채총계", "갚아야 할 모든 채무의 합계. 자산 대비 비중이 낮을수록 재무 안정성이 높습니다."),
+            _krw_억(lf.get("liabilities")), color="#dc2626",
+        ), unsafe_allow_html=True)
     with col3:
-        st.markdown(_fin_card("자본총계",   _krw_억(lf.get("equity")),        color="#16a34a"), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("자본총계", "자산에서 부채를 뺀 순자산(주주지분). 클수록 재무 건전성이 양호합니다."),
+            _krw_억(lf.get("equity")), color="#16a34a",
+        ), unsafe_allow_html=True)
     with col4:
-        st.markdown(_fin_card("현금성자산", _krw_억(lf.get("cash"))),          unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("현금성자산", "즉시 사용 가능한 현금 및 단기 금융상품. 유동성·위기 대응력을 나타냅니다."),
+            _krw_억(lf.get("cash")),
+        ), unsafe_allow_html=True)
 
     # ── 3. 현금흐름 ───────────────────────────────────────
     st.markdown(_section_header("💸", "현금흐름"), unsafe_allow_html=True)
@@ -603,36 +704,59 @@ def render_finance_tab(p: dict) -> None:
     cfo = lf.get("cfo")
     fcf = lf.get("fcf")
     with col1:
-        st.markdown(_fin_card("영업현금흐름 (CFO)", _krw_억(cfo),
-                               color=_growth_color(cfo)), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("영업현금흐름 (CFO)", "본업에서 실제로 유입된 현금. 순이익보다 현금창출 실질을 잘 반영합니다."),
+            _krw_억(cfo), color=_growth_color(cfo),
+        ), unsafe_allow_html=True)
     with col2:
-        st.markdown(_fin_card("CAPEX", _krw_억(lf.get("capex"))), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("CAPEX", "설비·기계 등 고정자산 투자 지출. 성장투자이지만 단기 현금 소모 요인입니다."),
+            _krw_억(lf.get("capex")),
+        ), unsafe_allow_html=True)
     with col3:
-        st.markdown(_fin_card("잉여현금흐름 (FCF)", _krw_억(fcf),
-                               color=_growth_color(fcf)), unsafe_allow_html=True)
+        st.markdown(_fin_card(
+            _tip_label("잉여현금흐름 (FCF)", "CFO에서 CAPEX를 뺀 값. 배당·자사주매입·부채상환에 쓸 수 있는 진짜 현금입니다."),
+            _krw_억(fcf), color=_growth_color(fcf),
+        ), unsafe_allow_html=True)
 
     # ── 4. 핵심 수익성·안정성 지표 ────────────────────────
     st.markdown(_section_header("📊", "핵심 수익성·안정성 지표"), unsafe_allow_html=True)
 
+    # (라벨, json key, 표시값, 툴팁)
     ratio_rows = [
         [
-            ("영업이익률",  "op_margin",          _pct(lf.get("op_margin"))),
-            ("순이익률",    "net_margin",          _pct(lf.get("net_margin"))),
-            ("ROE",         "roe",                 _pct(lf.get("roe"))),
-            ("ROA",         "roa",                 _pct(lf.get("roa"))),
+            ("영업이익률",  "op_margin",
+             _pct(lf.get("op_margin")),
+             "영업이익 ÷ 매출액. 본업의 수익성. 15% 이상 우수, 7% 이상 양호로 평가합니다."),
+            ("순이익률",    "net_margin",
+             _pct(lf.get("net_margin")),
+             "당기순이익 ÷ 매출액. 세금·이자 포함 전체 수익성. 10% 이상이면 우수합니다."),
+            ("ROE",         "roe",
+             _pct(lf.get("roe")),
+             "당기순이익 ÷ 자기자본. 주주 자본으로 얼마나 벌었는지. 15% 이상이면 우수합니다."),
+            ("ROA",         "roa",
+             _pct(lf.get("roa")),
+             "당기순이익 ÷ 총자산. 보유 자산 대비 수익 효율성. 8% 이상이면 우수합니다."),
         ],
         [
-            ("부채/자산",   "liability_to_assets", _pct(lf.get("liability_to_assets"))),
-            ("자본비율",    "equity_ratio",        _pct(lf.get("equity_ratio"))),
-            ("FCF Margin",  "fcf_margin",          _pct(lf.get("fcf_margin"))),
-            ("FCF 전환율",  None,                  _num(lf.get("fcf_conversion"), 2) + "x"),
+            ("부채/자산",   "liability_to_assets",
+             _pct(lf.get("liability_to_assets")),
+             "부채총계 ÷ 자산총계. 낮을수록 재무가 안정적. 30% 미만이면 안정, 50% 초과면 주의입니다."),
+            ("자본비율",    "equity_ratio",
+             _pct(lf.get("equity_ratio")),
+             "자본총계 ÷ 자산총계. 높을수록 자기자본 의존도가 높아 안전합니다. 60% 이상이면 안정입니다."),
+            ("FCF Margin",  "fcf_margin",
+             _pct(lf.get("fcf_margin")),
+             "잉여현금흐름 ÷ 매출액. 매출 대비 현금창출 효율. 10% 이상이면 우수합니다."),
+            ("FCF 전환율",  None,
+             _num(lf.get("fcf_conversion"), 2) + "x",
+             "FCF ÷ 영업이익. 이익이 실제 현금으로 얼마나 전환되는지. 1.0x 이상이면 현금 품질이 양호합니다."),
         ],
     ]
     for row in ratio_rows:
         cols = st.columns(4)
-        for col, (label, key, val) in zip(cols, row):
+        for col, (label, key, val, tip) in zip(cols, row):
             badge, badge_color = _ratio_badge(key, lf.get(key)) if key else ("", "#64748b")
-            # 비율 값 색상: 수익성은 높을수록 초록, 부채/자산은 낮을수록 초록
             if key == "liability_to_assets":
                 val_color = badge_color
             elif key in ("op_margin", "net_margin", "roe", "roa", "fcf_margin", "equity_ratio"):
@@ -641,7 +765,8 @@ def render_finance_tab(p: dict) -> None:
                 val_color = "#17213a"
             with col:
                 st.markdown(
-                    _ratio_card(label, val, color=val_color, badge=badge, badge_color=badge_color),
+                    _ratio_card(_tip_label(label, tip), val, color=val_color,
+                                badge=badge, badge_color=badge_color),
                     unsafe_allow_html=True,
                 )
 
@@ -671,10 +796,12 @@ def render_finance_tab(p: dict) -> None:
     # ── 6. 성장률 ─────────────────────────────────────────
     st.markdown(_section_header("📐", "성장률 (YoY)"), unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
-    for col, (label, key) in zip(
-        [col1, col2, col3],
-        [("매출성장률", "revenue_growth"), ("영업이익 성장률", "op_growth"), ("자산 성장률", "asset_growth")],
-    ):
+    growth_items = [
+        ("매출성장률",    "revenue_growth", "전년 대비 매출액 증가율. 양수면 외형 성장 중. 지속 성장 여부를 추이로 확인하세요."),
+        ("영업이익 성장률", "op_growth",   "전년 대비 영업이익 증가율. 매출 성장보다 높으면 수익성 레버리지 효과가 있습니다."),
+        ("자산 성장률",   "asset_growth",  "전년 대비 총자산 증가율. 투자 확대를 의미하지만 부채 증가 여부도 함께 확인하세요."),
+    ]
+    for col, (label, key, tip) in zip([col1, col2, col3], growth_items):
         v = lf.get(key)
         pct_str = _pct(v)
         color = _growth_color(v)
@@ -684,7 +811,7 @@ def render_finance_tab(p: dict) -> None:
             arrow = ""
         with col:
             st.markdown(
-                _fin_card(f"{label} (YoY)", f"{arrow} {pct_str}", color=color),
+                _fin_card(_tip_label(f"{label} (YoY)", tip), f"{arrow} {pct_str}", color=color),
                 unsafe_allow_html=True,
             )
 
@@ -851,13 +978,19 @@ def render_sensitivity_tab(p: dict, vdir: Path) -> None:
     down_pct = (ff_low  / latest_close - 1) * 100 if latest_close else 0
 
     c1, c2, c3, c4, c5, c6 = st.columns(6)
-    _sens_card(c1, "기준 시나리오 적정가",  f"{ff_base:,.0f}원",           "종합 멀티플")
-    _sens_card(c2, "민감도 핵심 변수",       "WACC / 성장률",               "영업이익률")
-    _sens_card(c3, "가장 민감한 변수",       "WACC",                        "±1%p 영향 최대")
-    _sens_card(c4, "적정가 변동 폭",         f"{ff_low:,.0f}원~{ff_high:,.0f}원", "보수~낙관")
-    _sens_card(c5, "상향 여지",  f"{up_pct:+.1f}%",  "(낙관)",
-               color="#16a34a" if up_pct  > 0 else "#dc2626")
-    _sens_card(c6, "하방 리스크", f"{down_pct:+.1f}%", "(보수)",
+    _sens_card(c1, _tip_label("기준 시나리오 적정가",  "DCF 기준 시나리오 및 Peer 멀티플을 종합해 산출한 Football Field 중앙값 적정가입니다."),
+               f"{ff_base:,.0f}원", "종합 멀티플")
+    _sens_card(c2, _tip_label("민감도 핵심 변수",      "적정가에 가장 큰 영향을 미치는 가정 변수들입니다. WACC와 영구성장률 변화에 특히 민감합니다."),
+               "WACC / 성장률", "영업이익률")
+    _sens_card(c3, _tip_label("가장 민감한 변수",      "Tornado 차트 기준으로 적정가 변동 폭이 가장 큰 단일 변수입니다. WACC ±1%p 변화가 적정가에 미치는 영향이 가장 큽니다."),
+               "WACC", "±1%p 영향 최대")
+    _sens_card(c4, _tip_label("적정가 변동 폭",        "보수(WACC↑·성장↓) 시나리오부터 낙관(WACC↓·성장↑) 시나리오까지의 적정가 범위입니다."),
+               f"{ff_low:,.0f}원~{ff_high:,.0f}원", "보수~낙관")
+    _sens_card(c5, _tip_label("상향 여지",             "Football Field 상단 가치 기준으로 현재가 대비 상승 가능 폭입니다. 낙관 시나리오가 현실화될 경우의 상단 여력입니다."),
+               f"{up_pct:+.1f}%", "(낙관)",
+               color="#16a34a" if up_pct > 0 else "#dc2626")
+    _sens_card(c6, _tip_label("하방 리스크",           "Football Field 하단 가치 기준으로 현재가 대비 하락 가능 폭입니다. 보수 시나리오에서의 최대 손실 가능 수준입니다."),
+               f"{down_pct:+.1f}%", "(보수)",
                color="#dc2626" if down_pct < 0 else "#16a34a")
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -867,8 +1000,8 @@ def render_sensitivity_tab(p: dict, vdir: Path) -> None:
 
     with col_heat:
         st.markdown(
-            "**DCF 민감도 히트맵** "
-            "<span style='font-size:12px;color:#64748b'>(적정가: 원)</span>",
+            f"**{_tip_label('DCF 민감도 히트맵', 'WACC(가로축)와 영구성장률(세로축) 조합에 따른 DCF 적정가를 색상으로 표시합니다. 초록일수록 고평가, 빨강일수록 저평가 구간입니다.')}**"
+            "<span style='font-size:12px;color:#64748b'> (적정가: 원)</span>",
             unsafe_allow_html=True,
         )
         fig_heat = _build_heatmap(
@@ -879,8 +1012,8 @@ def render_sensitivity_tab(p: dict, vdir: Path) -> None:
 
     with col_torn:
         st.markdown(
-            "**변수별 영향도** "
-            "<span style='font-size:12px;color:#64748b'>(Tornado Chart)</span>",
+            f"**{_tip_label('변수별 영향도', '각 변수를 동일 폭으로 변화시켰을 때 DCF 적정가가 얼마나 달라지는지를 나타냅니다. 바가 길수록 해당 변수에 대한 민감도가 높습니다.')}**"
+            "<span style='font-size:12px;color:#64748b'> (Tornado Chart)</span>",
             unsafe_allow_html=True,
         )
         fig_torn = _build_tornado(
@@ -893,19 +1026,28 @@ def render_sensitivity_tab(p: dict, vdir: Path) -> None:
     col_sc, col_sl, col_be = st.columns([1, 1.1, 1], gap="large")
 
     with col_sc:
-        st.markdown("**시나리오 비교**")
+        st.markdown(
+            f"**{_tip_label('시나리오 비교', 'WACC·성장률·FCF Margin 가정을 보수/기준/낙관으로 나눠 각 시나리오별 DCF 적정가와 현재가 대비 상승여력을 비교합니다.')}**",
+            unsafe_allow_html=True,
+        )
         _render_scenarios(
             base_rev, rev_growth, fcf_margin,
             base_wacc, base_tgr, cash, debt, shares, latest_close,
         )
 
     with col_sl:
-        st.markdown("**가정값 조합 체크**")
+        st.markdown(
+            f"**{_tip_label('가정값 조합 체크', 'WACC·영구성장률·FCF Margin 슬라이더를 직접 조정해 해당 가정에서의 DCF 내재주가와 현재가 대비 상승/하락률을 실시간으로 확인합니다.')}**",
+            unsafe_allow_html=True,
+        )
         _render_sliders(base_rev, rev_growth, base_wacc, base_tgr, fcf_margin,
                         cash, debt, shares, latest_close)
 
     with col_be:
-        st.markdown("**브레이크이븐 포인트**")
+        st.markdown(
+            f"**{_tip_label('브레이크이븐 포인트', '현재 적정가 수준을 유지하거나 달성하기 위해 필요한 최소 조건을 역산해 보여줍니다. 어떤 변수가 얼마나 바뀌어야 하는지 한눈에 파악할 수 있습니다.')}**",
+            unsafe_allow_html=True,
+        )
         _render_breakeven(
             implied_px, ff_base, fcf_margin, base_wacc, base_tgr,
             base_rev, rev_growth, cash, debt, shares, impl_tg,
@@ -916,7 +1058,10 @@ def render_sensitivity_tab(p: dict, vdir: Path) -> None:
     col_int, col_mon = st.columns([1.1, 1], gap="large")
 
     with col_int:
-        st.markdown("**민감도 해석**")
+        st.markdown(
+            f"**{_tip_label('민감도 해석', '히트맵·Tornado·시나리오 분석을 종합해 현재 가정 구조에서 어떤 리스크가 가장 크고, 적정가가 어떤 방향으로 움직일 가능성이 높은지를 문장으로 요약합니다.')}**",
+            unsafe_allow_html=True,
+        )
         company_name = p.get("company", "해당 기업")
         ud_pct = (implied_px / latest_close - 1) * 100 if latest_close else 0
         wacc_pct = base_wacc * 100
@@ -946,7 +1091,10 @@ def render_sensitivity_tab(p: dict, vdir: Path) -> None:
         st.info(core_msg, icon="⭐")
 
     with col_mon:
-        st.markdown("**모니터링 포인트**")
+        st.markdown(
+            f"**{_tip_label('모니터링 포인트', '영업이익률·WACC·DCF 괴리율·FCF 마진 등 밸류에이션에 직결되는 핵심 지표들의 현재 상태와 점검 방향을 확인·관찰·중요 3단계로 표시합니다.')}**",
+            unsafe_allow_html=True,
+        )
         _render_monitoring(p.get("monitoring_points") or _calc_monitoring_points(p))
 
 
@@ -1175,7 +1323,7 @@ def _render_sliders(
     cash, debt, shares, latest_close,
 ):
     w = st.slider(
-        "WACC",
+        "WACC (가중평균자본비용 — 높을수록 DCF 적정가 하락)",
         0.08, 0.18,
         float(round(base_wacc, 4)),
         0.005,
@@ -1184,7 +1332,7 @@ def _render_sliders(
     )
 
     g = st.slider(
-        "Terminal Growth",
+        "Terminal Growth (영구성장률 — 높을수록 Terminal Value 증가)",
         0.00, 0.06,
         float(round(base_tgr, 3)),
         0.005,
@@ -1193,7 +1341,7 @@ def _render_sliders(
     )
 
     m = st.slider(
-        "FCF Margin",
+        "FCF Margin (잉여현금흐름 마진 — 높을수록 FCF 증가)",
         0.05, 0.50,
         float(round(fcf_margin, 3)),
         0.005,
@@ -1233,10 +1381,18 @@ def _render_breakeven(
     )
 
     items = [
-        ("📈", f"적정가 {ff_base:,.0f}원 유지\n최소 성장률", f"{impl_tg*100:.1f}%", "#2563eb"),
-        ("📊", "WACC 10% 시 적정가\n달성 FCF Margin", f"{(fcf_margin + 0.02)*100:.1f}%", "#7c3aed"),
-        ("📉", "FCF Margin 30% 하락 시\n적정가 수준", f"{stress_px:,.0f}원", "#dc2626"),
-        ("🎯", "목표 점유율 1%p 변화\n적정가 영향", "±6,000원", "#059669"),
+        ("📈", _tip_label(f"적정가 {ff_base:,.0f}원 유지 최소 성장률",
+                          "현재 WACC·FCF Margin 가정이 그대로 유지될 때, Football Field 기준 적정가를 달성하기 위해 DCF 모델이 요구하는 최소 영구성장률(역산 TGR)입니다."),
+         f"{impl_tg*100:.1f}%", "#2563eb"),
+        ("📊", _tip_label("WACC 10% 시 적정가 달성 FCF Margin",
+                          "WACC를 10%로 고정했을 때 현재 기준 적정가 수준을 유지하려면 필요한 최소 FCF Margin 수준입니다."),
+         f"{(fcf_margin + 0.02)*100:.1f}%", "#7c3aed"),
+        ("📉", _tip_label("FCF Margin 30% 하락 시 적정가 수준",
+                          "FCF Margin이 현재 대비 30% 하락하는 스트레스 시나리오에서 DCF로 산출한 적정가입니다. 하방 충격 흡수 능력을 가늠하는 지표입니다."),
+         f"{stress_px:,.0f}원", "#dc2626"),
+        ("🎯", _tip_label("목표 점유율 1%p 변화 적정가 영향",
+                          "시장 점유율 1%p 변화가 매출·FCF에 전파될 때 적정가에 미치는 영향을 추정한 값입니다. 시장 지위 변화의 가치 민감도를 나타냅니다."),
+         "±6,000원", "#059669"),
     ]
 
     for icon, desc, val, color in items:
