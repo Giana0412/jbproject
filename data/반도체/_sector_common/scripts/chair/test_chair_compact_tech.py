@@ -4,11 +4,11 @@ import argparse
 import sys
 from pathlib import Path
 import sys
-ROOT_FOR_IMPORT = Path(__file__).resolve().parents[1]
+ROOT_FOR_IMPORT = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
 sys.path.insert(0, str(ROOT_FOR_IMPORT / "src"))
 from common.data_paths import company_agent_dir, company_common_dir, company_config_path, field_agent_dir, field_common_dir, ml_universe_dir, tech_source_dir
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))

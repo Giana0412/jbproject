@@ -14,13 +14,13 @@ import subprocess
 import sys
 from pathlib import Path
 import sys
-ROOT_FOR_IMPORT = Path(__file__).resolve().parents[1]
+ROOT_FOR_IMPORT = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
 sys.path.insert(0, str(ROOT_FOR_IMPORT / "src"))
 from common.data_paths import chair_quality_dir
 
 
 def _ensure_src_on_path() -> None:
-    root = Path(__file__).resolve().parents[1]
+    root = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
     src = root / "src"
     if str(src) not in sys.path:
         sys.path.insert(0, str(src))
@@ -33,7 +33,7 @@ def main() -> int:
     parser.add_argument("--skip-chair", action="store_true", help="Only evaluate existing Chair report")
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parents[1]
+    root = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
     _ensure_src_on_path()
     from common.output_paths import agent_output_path
 
