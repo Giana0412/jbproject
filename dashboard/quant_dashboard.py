@@ -114,6 +114,22 @@ def _num(v, digits=1) -> str:
         return "–"
 
 
+def _safe_float(value, default: float = 0.0) -> float:
+    """Dashboard payload의 None/빈 문자열/NaN을 안전하게 숫자로 변환한다."""
+    if value is None or value == "":
+        return default
+    try:
+        import math
+        v = float(str(value).replace(",", ""))
+        return default if math.isnan(v) or math.isinf(v) else v
+    except Exception:
+        return default
+
+
+def _won_to_억(value) -> int:
+    return round(_safe_float(value) / 1e8)
+
+
 def _score_color(score: float) -> str:
     if score >= 70:
         return "#27ae60"
@@ -486,6 +502,8 @@ def render_summary_tab(p: dict) -> None:
                        sc.get("latest_close", {}).get("value", 0) or 0)
         mos    = float(ff.get("margin_of_safety_pct", 0) or 0)
         method_count = ff.get("method_count", 0)
+        curr_out_right = False
+        curr_out_left = False
 
         st.markdown("<div style='margin-top:16px;'></div>", unsafe_allow_html=True)
         st.markdown("**📐 가치범위 (Football Field)**")
@@ -829,16 +847,18 @@ def render_finance_tab(p: dict) -> None:
     company = p.get("company", "")
 
     # ── 엑셀 데이터 준비 ─────────────────────────
-    xl_income = [{"항목": "매출액", "값(억원)": round(float(lf.get("revenue",0))/1e8)},
-                 {"항목": "영업이익", "값(억원)": round(float(lf.get("operating_profit",0))/1e8)},
-                 {"항목": "당기순이익", "값(억원)": round(float(lf.get("net_income",0))/1e8)}]
-    xl_bs = [{"항목": "자산총계", "값(억원)": round(float(lf.get("assets",0))/1e8)},
-             {"항목": "부채총계", "값(억원)": round(float(lf.get("liabilities",0))/1e8)},
-             {"항목": "자본총계", "값(억원)": round(float(lf.get("equity",0))/1e8)},
-             {"항목": "현금성자산", "값(억원)": round(float(lf.get("cash",0))/1e8)}]
-    xl_cf = [{"항목": "영업현금흐름(CFO)", "값(억원)": round(float(lf.get("cfo",0))/1e8)},
-             {"항목": "CAPEX", "값(억원)": round(float(lf.get("capex",0))/1e8)},
-             {"항목": "잉여현금흐름(FCF)", "값(억원)": round(float(lf.get("fcf",0))/1e8)}]
+    # 구버전 dashboard 구조를 유지하되, valuation payload에 None이 들어와도
+    # float(None) 오류가 나지 않도록 숫자 변환만 안전하게 처리한다.
+    xl_income = [{"항목": "매출액", "값(억원)": _won_to_억(lf.get("revenue"))},
+                 {"항목": "영업이익", "값(억원)": _won_to_억(lf.get("operating_profit"))},
+                 {"항목": "당기순이익", "값(억원)": _won_to_억(lf.get("net_income"))}]
+    xl_bs = [{"항목": "자산총계", "값(억원)": _won_to_억(lf.get("assets"))},
+             {"항목": "부채총계", "값(억원)": _won_to_억(lf.get("liabilities"))},
+             {"항목": "자본총계", "값(억원)": _won_to_억(lf.get("equity"))},
+             {"항목": "현금성자산", "값(억원)": _won_to_억(lf.get("cash"))}]
+    xl_cf = [{"항목": "영업현금흐름(CFO)", "값(억원)": _won_to_억(lf.get("cfo"))},
+             {"항목": "CAPEX", "값(억원)": _won_to_억(lf.get("capex"))},
+             {"항목": "잉여현금흐름(FCF)", "값(억원)": _won_to_억(lf.get("fcf"))}]
     xl_ratios = [
         {"지표": "영업이익률", "값": _pct(lf.get("op_margin"))},
         {"지표": "순이익률",   "값": _pct(lf.get("net_margin"))},
@@ -854,9 +874,9 @@ def render_finance_tab(p: dict) -> None:
     ]
     xl_hist = [
         {"연도": str(r.get("year","")),
-         "매출액(억원)": round(float(r.get("revenue",0))/1e8),
-         "영업이익(억원)": round(float(r.get("operating_profit",0))/1e8),
-         "FCF(억원)": round(float(r.get("fcf",0))/1e8)}
+         "매출액(억원)": _won_to_억(r.get("revenue")),
+         "영업이익(억원)": _won_to_억(r.get("operating_profit")),
+         "FCF(억원)": _won_to_억(r.get("fcf"))}
         for r in hist
     ]
     _fin_xlsx = _to_excel_bytes({
@@ -1013,7 +1033,7 @@ def render_finance_tab(p: dict) -> None:
 
         for col in ["revenue", "operating_profit", "fcf"]:
             if col in df_hist.columns:
-                df_hist[col] = df_hist[col] / 1e8
+                df_hist[col] = pd.to_numeric(df_hist[col], errors="coerce").fillna(0) / 1e8
 
         df_hist.index = df_hist.index.astype(str)
         df_hist.columns = ["매출액(억원)", "영업이익(억원)", "FCF(억원)"]

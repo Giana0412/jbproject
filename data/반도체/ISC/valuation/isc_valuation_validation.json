@@ -2,21 +2,26 @@
   "status": "PASS",
   "issues": [
     {
-      "severity": "LOW",
-      "code": "NO_SHARE_COUNT",
-      "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+      "severity": "INFO",
+      "code": "NO_MAJOR_WARNINGS",
+      "message": "주요 validation warning 없음"
     }
   ],
   "audit_trail": [
     {
       "step": "normalized_financials",
       "status": "OK",
-      "rows": 4
+      "rows": 5
     },
     {
       "step": "price_history",
       "status": "OK",
-      "rows": 1162
+      "rows": 1221
+    },
+    {
+      "step": "share_count",
+      "status": "OK",
+      "shares_outstanding": 21197058.0
     },
     {
       "step": "reference_universe",
@@ -25,18 +30,18 @@
     },
     {
       "step": "market_cap",
-      "status": "INFO_NOT_AVAILABLE",
-      "market_cap": null
+      "status": "OK",
+      "market_cap": 4088912488200.0
     },
     {
       "step": "liquidity_proxy",
       "status": "OK",
-      "avg_trading_value_20d": 15870875095.0
+      "avg_trading_value_20d": 56922733830.0
     },
     {
-      "step": "workbook_available",
+      "step": "workbook_created",
       "status": "OK",
-      "path": "C:\\Agent_6.9\\data\\반도체\\ISC\\valuation\\isc_valuation_workbook.xlsx"
+      "path": "C:\\Agent_6.8\\data\\반도체\\ISC\\valuation\\isc_valuation_workbook.xlsx"
     }
   ],
   "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
