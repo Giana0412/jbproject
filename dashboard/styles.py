@@ -519,7 +519,7 @@ def apply_custom_css() -> None:
                 margin-top: 18px;
             }
             .investor-row-main {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.18fr);
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
             }
             .investor-row-wide {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -950,6 +950,7 @@ def apply_custom_css() -> None:
             }
             .investor-signal-card {
                 min-height: 306px;
+                container-type: inline-size;
             }
             .info-dot {
                 width: 18px;
@@ -965,19 +966,21 @@ def apply_custom_css() -> None:
             }
             .signal-layout {
                 display: grid;
-                grid-template-columns: 196px minmax(0, 1fr);
-                gap: 16px;
+                grid-template-columns: minmax(160px, 196px) minmax(174px, 1fr);
+                gap: 14px;
                 align-items: center;
                 margin-top: 18px;
             }
             .gauge-panel {
                 text-align: center;
+                min-width: 0;
             }
             .gauge {
-                width: 196px;
-                height: 98px;
+                width: min(196px, 100%);
+                height: auto;
+                aspect-ratio: 2 / 1;
                 margin: 0 auto 8px;
-                border-radius: 196px 196px 0 0;
+                border-radius: 999px 999px 0 0;
                 background: conic-gradient(from 270deg at 50% 100%, #ef3b2d 0deg, #f97316 36deg, #facc15 76deg, #22c55e 126deg, #0891b2 180deg, transparent 180deg);
                 position: relative;
                 overflow: hidden;
@@ -985,11 +988,11 @@ def apply_custom_css() -> None:
             .gauge::after {
                 content: "";
                 position: absolute;
-                left: 24px;
-                right: 24px;
+                left: 12%;
+                right: 12%;
                 bottom: 0;
-                height: 74px;
-                border-radius: 148px 148px 0 0;
+                height: 75%;
+                border-radius: 999px 999px 0 0;
                 background: #ffffff;
             }
             .gauge-needle {
@@ -997,7 +1000,7 @@ def apply_custom_css() -> None:
                 left: 50%;
                 bottom: 0;
                 width: 4px;
-                height: 78px;
+                height: 80%;
                 margin-left: -2px;
                 border-radius: 999px;
                 background: #17213a;
@@ -1042,7 +1045,7 @@ def apply_custom_css() -> None:
                 font-weight: 650;
             }
             .signal-factors {
-                padding: 18px 14px;
+                padding: 18px 12px;
                 border-radius: 12px;
                 background: #fbfcff;
                 box-sizing: border-box;
@@ -1054,12 +1057,13 @@ def apply_custom_css() -> None:
                 color: #17213a;
                 font-size: 13px;
                 font-weight: 850;
+                white-space: nowrap;
             }
             .signal-factor {
                 display: grid;
-                grid-template-columns: 58px minmax(0, 1fr) 38px;
+                grid-template-columns: minmax(46px, 52px) minmax(34px, 1fr) minmax(42px, auto);
                 align-items: center;
-                gap: 7px;
+                gap: 6px;
                 margin: 10px 0;
                 color: #475467;
                 font-size: 12px;
@@ -1103,6 +1107,7 @@ def apply_custom_css() -> None:
             .signal-factor em {
                 color: #344054;
                 font-style: normal;
+                min-width: 42px;
                 text-align: right;
             }
             .signal-range {
@@ -1125,6 +1130,27 @@ def apply_custom_css() -> None:
                 margin: 8px 0;
                 padding: 12px;
                 font-size: 12px;
+            }
+
+            @container (max-width: 430px) {
+                .investor-signal-card .signal-layout {
+                    grid-template-columns: 1fr;
+                    align-items: stretch;
+                    gap: 16px;
+                }
+
+                .investor-signal-card .gauge-panel {
+                    justify-self: center;
+                    width: min(100%, 230px);
+                }
+
+                .investor-signal-card .signal-factors {
+                    padding: 16px 14px;
+                }
+
+                .investor-signal-card .signal-factor {
+                    grid-template-columns: minmax(50px, 64px) minmax(52px, 1fr) minmax(44px, auto);
+                }
             }
 
             @media (max-width: 760px) {
