@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\솔브레인\tech\soulbrain_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\솔브레인\tech\soulbrain_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-27T02:27:59
+- generated_at: 2026-05-27T18:17:46
 
 ## 2. Core Counts
 - total_patents: 90

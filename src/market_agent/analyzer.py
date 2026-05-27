@@ -320,7 +320,7 @@ def analyze_node(state: MarketState, llm: Any) -> dict:
             print(f"  [{company}] LLM 호출/파싱 오류 (시도 {attempt}/{max_attempts}): {e}")
 
             if attempt < max_attempts:
-                time.sleep(2)
+                time.sleep(1.5)
 
     analysis = _fallback_analysis(company, last_error or "알 수 없는 오류", state)
     print(f"  [{company}] fallback 분석 반환")
