@@ -2,9 +2,14 @@
   "status": "PASS_WITH_WARNINGS",
   "issues": [
     {
+      "severity": "LOW",
+      "code": "NO_SHARE_COUNT",
+      "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+    },
+    {
       "severity": "MEDIUM",
-      "code": "NEGATIVE_FCF_MARGIN",
-      "message": "최근 연도 FCF margin이 음수입니다. DCF 결과 해석 시 보수적으로 봐야 합니다."
+      "code": "NEGATIVE_ENTERPRISE_VALUE",
+      "message": "DCF EV가 음수입니다. FCF margin/성장률/WACC 가정을 확인하세요."
     },
     {
       "severity": "MEDIUM",
@@ -16,17 +21,12 @@
     {
       "step": "normalized_financials",
       "status": "OK",
-      "rows": 4
+      "rows": 3
     },
     {
       "step": "price_history",
       "status": "OK",
-      "rows": 976
-    },
-    {
-      "step": "share_count",
-      "status": "OK",
-      "shares_outstanding": 11600420.0
+      "rows": 824
     },
     {
       "step": "reference_universe",
@@ -35,18 +35,18 @@
     },
     {
       "step": "market_cap",
-      "status": "OK",
-      "market_cap": 642663268000.0
+      "status": "INFO_NOT_AVAILABLE",
+      "market_cap": null
     },
     {
       "step": "liquidity_proxy",
       "status": "OK",
-      "avg_trading_value_20d": 15094698570.0
+      "avg_trading_value_20d": 5436421860.0
     },
     {
-      "step": "workbook_created",
+      "step": "workbook_available",
       "status": "OK",
-      "path": "C:\\Agent_6.8\\data\\반도체\\가온칩스\\valuation\\gaochips_valuation_workbook.xlsx"
+      "path": "C:\\Agent_6.9\\data\\반도체\\가온칩스\\valuation\\gaochips_valuation_workbook.xlsx"
     }
   ],
   "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"

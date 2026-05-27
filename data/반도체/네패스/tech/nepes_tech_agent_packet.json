@@ -3,6 +3,51 @@
   "company": "네패스",
   "company_dir": "nepes",
   "opinion": "매수",
+  "tech_signal": 0.430072,
+  "history_tech_feature": {
+    "signal": 0.430072,
+    "status": "OK_TECH_HISTORY_ASOF",
+    "source": "C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_history_features_2025-01-31.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_history_features_2025-06-30.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_history_features_2025-08-31.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_history_features_2025-09-30.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_history_features_2025-10-31.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\nepes_kipris_patents_normalized.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\source\\kipris_nepes_patents.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\nepes_tech_patent_normalized.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_patent_similarity_top_pairs.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\nepes_kipris_bibliographic_normalized.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\nepes_kipris_claims_normalized.csv;C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\nepes_kipris_plus_claim_request_targets.csv",
+    "as_of_date": "2025-11-30",
+    "company": "네패스",
+    "ticker": "033640",
+    "stock_code": "033640",
+    "base_signal": 0.470536,
+    "evidence_confidence": 0.791136,
+    "commercialization_gate_signal": 0.231257,
+    "technology_risk_penalty": 0.0,
+    "ip_quality_signal": 0.16042,
+    "lifecycle_signal": 0.400035,
+    "technology_differentiation_signal": 0.161612,
+    "commercialization_signal": 0.925027,
+    "rnd_sustainability_signal": 0.489822,
+    "peer_position_signal": 0.453766,
+    "tech_to_value_signal": 0.703071,
+    "certification_signal": 0.0,
+    "qualification_signal": 0.0,
+    "cost_yield_signal": 0.0,
+    "workforce_signal": 0.0,
+    "government_rd_signal": 0.0,
+    "licensing_signal": 0.0,
+    "dispute_risk_signal": 0.0,
+    "failure_delay_signal": 0.0,
+    "intangible_accounting_signal": 0.0,
+    "patent_records_asof": 8538,
+    "dated_records_asof": 3017,
+    "undated_records_used": 5800,
+    "files_used": 88,
+    "notes": "Tech history signal uses dated patent/IP, TRL/readiness, certification, qualification, commercialization, R&D/workforce, risk and accounting evidence before as_of_date; no Buy/Hold/Sell threshold is applied.",
+    "frequency": "monthly",
+    "formula": "final=base_signal*evidence_confidence + 0.25*commercialization_gate_signal - 0.35*technology_risk_penalty",
+    "research_basis": [
+      "Hall-Jaffe-Trajtenberg patent citations/value; Lanjouw-Schankerman patent quality; OECD patent quality composite indicators",
+      "DoD/NASA TRL and TRA maturity framework",
+      "IFC/Bpifrance deep-tech development-stage financing framework",
+      "Text-based industry/technology relatedness literature for peer/differentiation evidence"
+    ],
+    "history_feature_json": "C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_history_features_2025-11-30.json",
+    "history_feature_csv": "C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\tech_history_features_2025-11-30.csv"
+  },
   "claims": [
     {
       "claim_id": "tech.cl.000",
@@ -493,7 +538,7 @@
       "field": "반도체",
       "source_csv": "data\\반도체\\네패스\\tech\\nepes_kipris_patents_normalized.csv",
       "enriched_csv": "data\\반도체\\네패스\\tech\\nepes_kipris_tech_ml_enriched.csv",
-      "generated_at": "2026-05-21T21:09:37",
+      "generated_at": "2026-05-27T09:07:41",
       "core_counts": {
         "total_patents": 423,
         "registered_patents_estimated": 311,
@@ -587,7 +632,7 @@
   "tech_chair_summary": {
     "agent": "tech",
     "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
-    "created_at": "2026-05-21T21:11:21",
+    "created_at": "2026-05-27T09:11:18",
     "field": "반도체",
     "company": "네패스",
     "company_name": "네패스",
@@ -619,7 +664,7 @@
       "ip_evidence_composite_bridge_signal": "IP_EVIDENCE_NEUTRAL",
       "ip_evidence_composite_adjustment_points": 0.0,
       "ip_evidence_composite_data_coverage_rate": 1.0,
-      "ip_evidence_composite_source_file": "data/반도체/네패스/tech/tech_ip_evidence_composite.json",
+      "ip_evidence_composite_source_file": "C:/Agent_6.9/data/반도체/네패스/tech/tech_ip_evidence_composite.json",
       "peer_adjusted_bridge_score_before_ip_evidence": 80.53,
       "final_bridge_score_after_ip_evidence": 80.53,
       "ip_evidence_adjusted_score": 80.53,
@@ -693,14 +738,14 @@
       }
     ],
     "ip_quant_signals": {
-      "normalized_patent_text_records": 8755,
-      "company_matched_patents": 8194,
+      "normalized_patent_text_records": 10315,
+      "company_matched_patents": 9754,
       "registered_patents": 4843,
-      "alive_patents": 5327,
-      "recent_5y_patents": 477,
+      "alive_patents": 6887,
+      "recent_5y_patents": 2037,
       "ipc_cpc_classes": 128,
       "core_ipc_h01l_patents": 36,
-      "keyword_matches": 17157
+      "keyword_matches": 26517
     },
     "selected_ml": {
       "peer_ml": {
@@ -710,9 +755,9 @@
         "cluster_name": "반도체 후공정/패키징 cluster"
       },
       "tech_ip_strength": {
-        "score": 61.39,
+        "score": 64.05,
         "percentile": 50.0,
-        "patent_momentum_score": 29.37,
+        "patent_momentum_score": 40.66,
         "dominant_topic": null
       },
       "technology_differentiation": {
@@ -1531,7 +1576,7 @@
       "company_name": "네패스",
       "field": "반도체",
       "status": "OK",
-      "created_at": "2026-05-21T21:09:38",
+      "created_at": "2026-05-27T09:07:46",
       "weights": {
         "legal_stability": 0.25,
         "claim_defense": 0.3,
@@ -1627,10 +1672,10 @@
       "tech_full_appendix_json": ""
     },
     "ip_evidence_bridge_adjustment_status": "APPLIED",
-    "ip_evidence_bridge_adjustment_applied_at": "2026-05-21T21:11:23",
+    "ip_evidence_bridge_adjustment_applied_at": "2026-05-27T09:12:03",
     "tech_investor_view": {
       "version": "tech-investor-scorecard-v2",
-      "generated_at": "2026-05-21T21:12:37",
+      "generated_at": "2026-05-27T09:15:00",
       "company_slug": "nepes",
       "company_name": "네패스",
       "final_tech_investor_score": 75.52,
@@ -2021,12 +2066,12 @@
       "agent": "tech_intake",
       "artifact": "tech_intake_value_evidence_bridge",
       "version": "value_evidence_bridge_v2_url_fallback_batch_ready",
-      "created_at": "2026-05-21T21:12:32",
+      "created_at": "2026-05-27T09:14:49",
       "field": "반도체",
       "company": "네패스",
       "company_dir": "nepes",
       "company_slug": "nepes",
-      "source_document_count": 156,
+      "source_document_count": 182,
       "source_documents": [
         {
           "source_group": "KIPRIS",
@@ -2241,7 +2286,7 @@
         {
           "source_group": "TECH_OUTPUT",
           "source_file": "data/반도체/네패스/tech/nepes_tech_intake_value_evidence.json",
-          "detected_url_count": 12,
+          "detected_url_count": 9,
           "fallback_url_count": 0
         },
         {
@@ -2528,6 +2573,78 @@
         },
         {
           "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-01-31.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-01-31.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-06-30.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-06-30.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-08-31.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-08-31.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-09-30.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-09-30.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-10-31.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-10-31.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-11-30.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
+          "source_file": "data/반도체/네패스/tech/tech_history_features_2025-11-30.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 2
+        },
+        {
+          "source_group": "TECH_OUTPUT",
           "source_file": "data/반도체/네패스/tech/tech_intake_manifest.json",
           "detected_url_count": 0,
           "fallback_url_count": 2
@@ -2541,7 +2658,7 @@
         {
           "source_group": "TECH_OUTPUT",
           "source_file": "data/반도체/네패스/tech/tech_intake_value_evidence.json",
-          "detected_url_count": 12,
+          "detected_url_count": 9,
           "fallback_url_count": 0
         },
         {
@@ -2798,6 +2915,114 @@
         },
         {
           "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/company_profile.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/cross_agent_signals_for_valuation.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/dcf_inputs.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/dilution_events.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history_monthly.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history_monthly_v43.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history_monthly_v44.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history_monthly_v45.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history_v43.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history_v44.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/eval_price_history_v45.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/financials_normalized.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/peer_multiples.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/price_history.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/relative_valuation_inputs.json",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/shares_outstanding.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
+          "source_file": "data/반도체/네패스/valuation/intake/valuation_assumptions.csv",
+          "detected_url_count": 0,
+          "fallback_url_count": 5
+        },
+        {
+          "source_group": "VALUATION",
           "source_file": "data/반도체/네패스/valuation/intake/valuation_assumptions.json",
           "detected_url_count": 0,
           "fallback_url_count": 5
@@ -2805,162 +3030,6 @@
         {
           "source_group": "VALUATION",
           "source_file": "data/반도체/네패스/valuation/intake/valuation_intake_manifest.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_intake_source_map.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_market_snapshot.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_market_snapshot.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_modeling_template_catalog.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_modeling_template_catalog.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_normalized_financials.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_peer_input.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_price_history.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_price_summary.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_raw_dart_accounts.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_reference_universe_208.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_reference_universe_focus.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_reference_universe_summary.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_share_count.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_source_map.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_template_catalog.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/valuation_template_catalog.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/raw/naver_price_033640.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "VALUATION",
-          "source_file": "data/반도체/네패스/valuation/intake/raw/yfinance_033640_KQ.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "FINANCE",
-          "source_file": "data/반도체/네패스/finance/네패스_finance.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "FINANCE",
-          "source_file": "data/반도체/네패스/finance/네패스_finance_agent_packet.json",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "FINANCE",
-          "source_file": "data/반도체/네패스/finance/네패스_stock.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "FINANCE",
-          "source_file": "data/반도체/네패스/finance/네패스_재무.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "FINANCE",
-          "source_file": "data/반도체/네패스/finance/네패스_재무데이터.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "FINANCE",
-          "source_file": "data/반도체/네패스/finance/네패스_주식.csv",
-          "detected_url_count": 0,
-          "fallback_url_count": 5
-        },
-        {
-          "source_group": "FINANCE",
-          "source_file": "data/반도체/네패스/finance/intake/finance_intake_manifest.json",
           "detected_url_count": 0,
           "fallback_url_count": 5
         }
@@ -3150,9 +3219,6 @@
             "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93c70098fa0aab58140a0e16d010a9f179d02eb3f2c10183f36863fe3c5f30026605bf2fae037ce594753cd337fddd4e46e6f57c97a489942e",
             "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93a91394be486421580733c777b7f171761a5ba17ab915c5927b7466873448672523fa8eec400141fade58ddaa3acb1e08392abf724cb44e24",
             "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93dc2217b8f493de222b09ed0936f1677ac30cab7c5af9c55927b3db66a68cf88e24d29b09c2e69ed2b320539454ead7e0e38d4b7f90194780",
-            "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93ed40ad8e276e0201091b9a35720d37fa083888374b650e77187a99f2c03a79534125fb6791fa798c937cfc1e2b72be8265f34d426dc22e0f",
-            "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c933b8dcba8c2c799a34b8a70f489d466ff65c91aa37fc2fbdc4dece4cf2ccaf57c123f2fa1640289122aaac8cb2490d795f0915e97e7013664",
-            "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce412",
             "http://www.w3.org/2001/XMLSchema-instance",
             "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR",
             "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C",
@@ -4014,7 +4080,7 @@
       "field": "반도체",
       "source_csv": "data\\반도체\\네패스\\tech\\nepes_kipris_patents_normalized.csv",
       "enriched_csv": "data\\반도체\\네패스\\tech\\nepes_kipris_tech_ml_enriched.csv",
-      "generated_at": "2026-05-21T21:09:37",
+      "generated_at": "2026-05-27T09:07:41",
       "core_counts": {
         "total_patents": 423,
         "registered_patents_estimated": 311,
@@ -4102,8 +4168,8 @@
     "bridge_signal": "IP_QUALITY_POSITIVE"
   },
   "formula_catalog_summary": {
-    "json": "data\\반도체\\네패스\\tech\\nepes_tech_formula_rules.json",
-    "md": "data\\반도체\\네패스\\tech\\nepes_tech_formula_rules.md",
+    "json": "C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\nepes_tech_formula_rules.json",
+    "md": "C:\\Agent_6.9\\data\\반도체\\네패스\\tech\\nepes_tech_formula_rules.md",
     "rule_count": 34
   },
   "evidence_harvest_summary": {
@@ -4137,6 +4203,8 @@
     "tech_full_appendix_json": null,
     "tech_chair_summary_json": "data/반도체/네패스/tech/tech_chair_summary.json",
     "tech_chair_summary_md": "data/반도체/네패스/tech/nepes_tech_chair_summary.md",
+    "tech_history_feature_json": "data/반도체/네패스/tech/tech_history_features_2025-11-30.json",
+    "tech_history_feature_csv": "data/반도체/네패스/tech/tech_history_features_2025-11-30.csv",
     "tech_json": "data/반도체/네패스/tech/nepes_tech.json",
     "tech_agent_packet_json": "data/반도체/네패스/tech/nepes_tech_agent_packet.json"
   },
@@ -6220,7 +6288,7 @@
     "field": "반도체",
     "source_csv": "data\\반도체\\네패스\\tech\\nepes_kipris_patents_normalized.csv",
     "enriched_csv": "data\\반도체\\네패스\\tech\\nepes_kipris_tech_ml_enriched.csv",
-    "generated_at": "2026-05-21T21:09:37",
+    "generated_at": "2026-05-27T09:07:41",
     "core_counts": {
       "total_patents": 423,
       "registered_patents_estimated": 311,

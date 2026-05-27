@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\이엔에프테크놀로지\tech\enf_tech_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\이엔에프테크놀로지\tech\enf_tech_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T22:23:08
+- generated_at: 2026-05-27T06:09:29
 
 ## 2. Core Counts
 - total_patents: 30

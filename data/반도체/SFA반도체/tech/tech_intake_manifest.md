@@ -1,6 +1,6 @@
 # Tech Intake Manifest - SFA반도체 (sfa_semicon)
 
-- status: READY_WITHOUT_AGENT
+- status: WARN_STEP_FAILURE_WITH_FALLBACK
 - source_csv: data/반도체/SFA반도체/tech/sfa_semicon_kipris_bibliographic_normalized.csv
 - kipris_plus_network_enabled: False
 - kipris_mode: existing_local_or_common_data
@@ -16,4 +16,4 @@
 - build_patent_semantic_fallback: DONE (0)
 - run_tech_ip_ml: DONE (0)
 - run_tech_ml_signal: DONE (0)
-- check_ip_evidence_bridge_one: DONE (0)
+- check_ip_evidence_bridge_one: FAILED (1)

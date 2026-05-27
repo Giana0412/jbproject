@@ -38,11 +38,11 @@
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 4,867건 |
-| 회사 출원인/권리자 매칭 | 2,694건 |
+| 정규화 특허 텍스트 레코드 | 6,427건 |
+| 회사 출원인/권리자 매칭 | 4,254건 |
 | 등록 특허 | 82건 |
-| 존속 가능 특허 | 498건 |
-| 최근 5년 특허 | 21건 |
+| 존속 가능 특허 | 2,058건 |
+| 최근 5년 특허 | 1,560건 |
 | IPC/CPC 다양성 | 11개 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
 | KIPRIS 등록률(추정) | 42.38% |
@@ -124,7 +124,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - IP Evidence Adjustment Points: -1.0
 - Peer-adjusted Score Before IP Evidence: 33.5
 - Final Bridge Score After IP Evidence: 32.5
-- Source: `data/반도체/DB하이텍/tech/tech_ip_evidence_composite.json`
+- Source: `C:/Agent_6.9/data/반도체/DB하이텍/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -135,8 +135,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** DB하이텍
-- **최종 Tech 점수:** 65.93/100
-- **최종 판정:** 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함 `COMMERCIALIZATION_WATCH`
+- **최종 Tech 점수:** 74.93/100
+- **최종 판정:** 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요 `TECH_TO_VALUE_READY`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
@@ -144,13 +144,13 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 |---|---:|---:|---:|---|
 | Tech-to-Value Bridge | 92.86 | 0.40 | 37.14 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
 | IP Evidence Composite | 36.71 | 0.20 | 7.34 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
-| Excel 기반 정량 근거 | 45.00 | 0.15 | 6.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
-| 근거 직접성·충분성 | 60.93 | 0.15 | 9.14 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| Excel 기반 정량 근거 | 90.00 | 0.15 | 13.50 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| 근거 직접성·충분성 | 75.93 | 0.15 | 11.39 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
 | 사업화·성장자금 지속성 | 55.50 | 0.10 | 5.55 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- DB하이텍의 개인투자자용 Tech 최종 점수는 65.93/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(92.86)와 IP Evidence(36.71) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
+- DB하이텍의 개인투자자용 Tech 최종 점수는 74.93/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(92.86)와 IP Evidence(36.71) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
@@ -162,8 +162,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 2136, 독립항 추정 475, claim defense score 47.57입니다. | 47.57점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
 | tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.3941, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 47.73입니다. | 47.73점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: DB하이텍의 개인투자자용 Tech 최종 점수는 64.53/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다. | - | 중 |
-| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(92.86)와 IP Evidence(36.71) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: DB하이텍의 개인투자자용 Tech 최종 점수는 73.53/100이며, 판정은 기술의 가치전환 준비도는 높지만 일부 고객·매출·마진 근거는 추가 확인 필요입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(92.86)와 IP Evidence(36.71) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다. | - | 중 |
 | tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
 ### 4) 한계와 보완 필요사항
@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # DB하이텍 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T21:16:37
+- 생성 시각: 2026-05-26T18:28:55
 - 종합 점수: 77.76/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 132개
+- 원천 문서 수: 152개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -209,18 +209,18 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/DB하이텍/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: DB하이텍은 2023년 견조한 매출과 영업이익을 기록했으나, 2024년에는 매출과 영업이익이 소폭 감소할 것으로 전망된다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] 2025년에는 매출과 영업이익이 다시 성장세로 전환될 것으로 예상되나, 부채비율이 상승하는 점은 유의해야 한다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 매출액 1조 1,542억원, 영업이익 2,654억원을 기록하며 견조한 실적을 달성했다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 매출액, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2025년 매출액은 1조 3,972억원, 영업이익은 2,772억원으로 성장 전환이 예상된다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 매출액, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2024년 매출액 1조 1,311억원, 영업이익 1,908억원으로 전년 대비 감소가 예상된다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 매출액, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: DB하이텍은 2023년 매출이 전년 대비 31.1% 감소하며 역성장했으나, 2024년에는 소폭 감소세로 전환하며 안정화되는 모습을 보였다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2022년 37.9%의 높은 매출 성장률을 기록했으나, 2023년에는 31.1% 감소하며 역성장했다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 매출성장률은 -1.99%로 감소세가 둔화되었으며, 이는 시장 상황에 따른 것으로 보인다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 매출성장률이 2023년 큰 폭으로 감소한 점은 향후 성장성에 대한 불확실성을 내포한다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] key_thesis: 2024년 FCF(잉여현금흐름)는 2,491억원으로 양수 전환되며 현금 창출 능력이 개선될 전망이다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 영업이익률 22.99%, ROE 15.18%를 기록하며 높은 수익성을 보였다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] report_core_points: FCF: DB하이텍 2025 기준 FCF 값은 202,673,281,799원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] missing_prompt_metrics: 영업이익률 (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] metric: fcf (source=data/반도체/DB하이텍/finance/DB하이텍_finance_agent_packet.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] 영업이익률은 2022년 45.9%에서 2024년 16.9%로 하락했으나, 여전히 높은 수준을 유지하고 있다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 영업이익률은 2022년 45.9%에서 2023년 23.0%, 2024년 16.9%로 하락했으나 여전히 높은 수준을 유지하고 있다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: FCF는 2023년 -1113억 원으로 마이너스를 기록했으나, 2024년에는 2491억 원으로 흑자 전환했다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 영업이익률과 ROE가 하락 추세를 보이고 있어 수익성 개선 여부에 대한 면밀한 관찰이 필요하다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2023년 FCF가 마이너스를 기록했던 점은 현금 창출 능력에 대한 우려를 제기할 수 있다. (source=data/반도체/DB하이텍/finance/DB하이텍_finance.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.4238, signal=None (source=data/반도체/DB하이텍/tech/dbhitek_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -258,8 +258,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://www.google.com/search?q=DB%ED%95%98%EC%9D%B4%ED%85%8D+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88+%ED%8C%A8%ED%82%A4%EC%A7%95
   - fallback: https://www.google.com/search?q=DB%ED%95%98%EC%9D%B4%ED%85%8D+%EA%B3%A0%EA%B0%9D%EC%82%AC+%EC%96%91%EC%82%B0+%EB%A7%A4%EC%B6%9C+%EC%A0%84%ED%99%98
 - **IR_HOMEPAGE**
-  - detected: http://www.w3.org/2001/XMLSchema-instance
-  - detected: http://www.nepes.co.kr
+  - detected: https://www.google.com/search?q=DB%ED%95%98%EC%9D%B4%ED%85%8D+IR
+  - detected: https://www.google.com/search?q=DB%ED%95%98%EC%9D%B4%ED%85%8D+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C
   - detected: https://dart.fss.or.kr/
   - detected: https://opendart.fss.or.kr/
   - detected: https://www.kipris.or.kr/khome/main.jsp
@@ -275,7 +275,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=DB%ED%95%98%EC%9D%B4%ED%85%8D+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

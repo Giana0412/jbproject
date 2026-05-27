@@ -58,8 +58,8 @@
 20. 마이크로 LED 소자용 본딩장치 및 마이크로 LED 소자용 본딩 방법 | 한미반도체 주식회사 | 등록 | 2018 | 출원번호 1020180063002; 등록번호 1024580500000 | IPC/CPC: H10P, H10H | 기술매칭: 공정, 기판, 소자 | 초록: 본 발명은 기판에 안착된 마이크로 LED 소자를 PCB에 본딩시키는 마이크로 LED 소자용 본딩장치 및 마이크로 LED 소자용 본딩 방법에 관한 것으로서, 특히, 마이크로 LED 소자의 픽업시 발생되는 정렬 위치 오차를 방지하여, 정밀한 본딩 공정을 수행할 수 있는 마이크로 LED 소자용 본딩장치 및 마이크로 LED 소자용 본딩 방법에 관한 것이다.
 
 ## 4. 원천 파일
-- data\반도체\한미반도체\tech\source\hanmi_kipris_plus_bibliographic_raw.csv
-- data\반도체\한미반도체\tech\source\kipris_hanmi_patents.csv
+- C:\Agent_6.9\data\반도체\한미반도체\tech\source\hanmi_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\한미반도체\tech\source\kipris_hanmi_patents.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

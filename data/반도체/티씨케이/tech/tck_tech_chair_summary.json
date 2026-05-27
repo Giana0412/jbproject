@@ -1,7 +1,7 @@
 {
   "agent": "tech",
   "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
-  "created_at": "2026-05-20T22:27:05",
+  "created_at": "2026-05-27T06:42:31",
   "field": "반도체",
   "company": "티씨케이",
   "company_name": "티씨케이",
@@ -33,17 +33,17 @@
     "ip_evidence_composite_bridge_signal": "IP_EVIDENCE_NEUTRAL",
     "ip_evidence_composite_adjustment_points": 0.0,
     "ip_evidence_composite_data_coverage_rate": 1.0,
-    "ip_evidence_composite_source_file": "data/반도체/티씨케이/tech/tech_ip_evidence_composite.json",
+    "ip_evidence_composite_source_file": "C:/Agent_6.9/data/반도체/티씨케이/tech/tech_ip_evidence_composite.json",
     "peer_adjusted_bridge_score_before_ip_evidence": 39.0,
     "final_bridge_score_after_ip_evidence": 39.0,
     "ip_evidence_adjusted_score": 39.0,
     "ip_evidence_formula": "final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points",
     "ip_evidence_adjusted_grade": "TECH_EVIDENCE_WEAK",
-    "investor_final_tech_score": 45.03,
+    "investor_final_tech_score": 54.03,
     "investor_final_tech_grade": {
-      "code": "EVIDENCE_WEAK_OR_EARLY",
-      "label": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요",
-      "threshold": 0.0
+      "code": "COMMERCIALIZATION_WATCH",
+      "label": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
+      "threshold": 52.0
     },
     "value_evidence_score": 80.48,
     "value_evidence_label": "VALUE_EVIDENCE_STRONG"
@@ -107,14 +107,14 @@
     }
   ],
   "ip_quant_signals": {
-    "normalized_patent_text_records": 736,
-    "company_matched_patents": 422,
+    "normalized_patent_text_records": 2296,
+    "company_matched_patents": 1982,
     "registered_patents": 311,
-    "alive_patents": 370,
-    "recent_5y_patents": 7,
+    "alive_patents": 1930,
+    "recent_5y_patents": 1560,
     "ipc_cpc_classes": null,
     "core_ipc_h01l_patents": null,
-    "keyword_matches": 525
+    "keyword_matches": 9885
   },
   "selected_ml": {
     "peer_ml": {
@@ -124,9 +124,9 @@
       "cluster_name": null
     },
     "tech_ip_strength": {
-      "score": 45.2,
+      "score": 57.2,
       "percentile": 50.0,
-      "patent_momentum_score": 1.24,
+      "patent_momentum_score": 84.03,
       "dominant_topic": null
     },
     "technology_differentiation": {
@@ -474,14 +474,14 @@
     "ip_evidence_bridge_signal": "IP_EVIDENCE_NEUTRAL",
     "ip_evidence_bridge_adjustment_points": 0.0,
     "final_bridge_score_after_ip_evidence": 39.0,
-    "investor_final_tech_score": 45.03,
+    "investor_final_tech_score": 54.03,
     "investor_final_tech_grade": {
-      "code": "EVIDENCE_WEAK_OR_EARLY",
-      "label": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요",
-      "threshold": 0.0
+      "code": "COMMERCIALIZATION_WATCH",
+      "label": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
+      "threshold": 52.0
     },
     "investor_evidence_count": 6,
-    "excel_quantified_evidence_score": 45.0,
+    "excel_quantified_evidence_score": 90.0,
     "commercialization_and_funding_signal_score": 49.5
   },
   "ip_legal_features": {
@@ -932,7 +932,7 @@
     "company_name": "티씨케이",
     "field": "반도체",
     "status": "OK",
-    "created_at": "2026-05-20T22:26:35",
+    "created_at": "2026-05-27T06:41:51",
     "weights": {
       "legal_stability": 0.25,
       "claim_defense": 0.3,
@@ -1026,17 +1026,17 @@
     "tech_investor_scorecard_md": "data/반도체/티씨케이/tech/tck_tech_investor_scorecard.md"
   },
   "ip_evidence_bridge_adjustment_status": "APPLIED",
-  "ip_evidence_bridge_adjustment_applied_at": "2026-05-20T22:27:05",
+  "ip_evidence_bridge_adjustment_applied_at": "2026-05-27T06:42:44",
   "tech_investor_view": {
     "version": "tech-investor-scorecard-v2",
-    "generated_at": "2026-05-20T22:27:06",
+    "generated_at": "2026-05-27T06:43:55",
     "company_slug": "tck",
     "company_name": "티씨케이",
-    "final_tech_investor_score": 45.03,
+    "final_tech_investor_score": 54.03,
     "final_tech_investor_grade": {
-      "code": "EVIDENCE_WEAK_OR_EARLY",
-      "label": "기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요",
-      "threshold": 0.0
+      "code": "COMMERCIALIZATION_WATCH",
+      "label": "기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함",
+      "threshold": 52.0
     },
     "score_policy": {
       "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
@@ -1196,33 +1196,33 @@
       },
       "excel_quantified_evidence": {
         "label": "Excel 기반 정량 근거",
-        "score": 45.0,
+        "score": 90.0,
         "weight": 0.15,
         "meaning": "템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지",
         "meta": {
-          "score": 45.0,
-          "company_item_count": 8,
-          "filled_count": 0,
+          "score": 90.0,
+          "company_item_count": 22,
+          "filled_count": 22,
           "metric_row_count": 0,
-          "numeric_signal_count": 0,
-          "category_count": 7,
+          "numeric_signal_count": 120,
+          "category_count": 8,
           "unique_metric_count": 0,
           "formula_rule_count": 0,
-          "coverage_ratio": 0.0,
-          "numeric_density": 0.0
+          "coverage_ratio": 1.0,
+          "numeric_density": 5.4545
         }
       },
       "evidence_confidence": {
         "label": "근거 직접성·충분성",
-        "score": 45.0,
+        "score": 60.0,
         "weight": 0.15,
         "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성",
         "meta": {
-          "score": 45.0,
+          "score": 60.0,
           "evidence_count": 4,
           "claim_count": 4,
           "patent_count": 30,
-          "excel_coverage_ratio": 0.0
+          "excel_coverage_ratio": 1.0
         }
       },
       "commercialization_and_funding_signal": {
@@ -1270,17 +1270,17 @@
       {
         "component": "excel_quantified_evidence",
         "label": "Excel 기반 정량 근거",
-        "score": 45.0,
+        "score": 90.0,
         "weight": 0.15,
-        "weighted_score": 6.75,
+        "weighted_score": 13.5,
         "meaning": "템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지"
       },
       {
         "component": "evidence_confidence",
         "label": "근거 직접성·충분성",
-        "score": 45.0,
+        "score": 60.0,
         "weight": 0.15,
-        "weighted_score": 6.75,
+        "weighted_score": 9.0,
         "meaning": "Chair가 개인투자자에게 설명할 수 있는 근거의 직접성"
       },
       {
@@ -1293,8 +1293,8 @@
       }
     ],
     "key_takeaways": [
-      "티씨케이의 개인투자자용 Tech 최종 점수는 45.03/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
-      "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+      "티씨케이의 개인투자자용 Tech 최종 점수는 54.03/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.",
+      "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다.",
       "투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
     ],
     "investor_evidence": [
@@ -1381,20 +1381,20 @@
     }
   },
   "key_takeaways": [
-    "티씨케이의 개인투자자용 Tech 최종 점수는 45.03/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.",
-    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.",
+    "티씨케이의 개인투자자용 Tech 최종 점수는 54.03/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.",
+    "최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다.",
     "투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다."
   ],
   "value_evidence_bridge": {
     "agent": "tech_intake",
     "artifact": "tech_intake_value_evidence_bridge",
     "version": "value_evidence_bridge_v2_url_fallback_batch_ready",
-    "created_at": "2026-05-20T22:27:12",
+    "created_at": "2026-05-27T06:44:19",
     "field": "반도체",
     "company": "티씨케이",
     "company_dir": "tck",
     "company_slug": "tck",
-    "source_document_count": 132,
+    "source_document_count": 154,
     "source_documents": [
       {
         "source_group": "TECH_OUTPUT",
@@ -1519,8 +1519,8 @@
       {
         "source_group": "IR_HOMEPAGE",
         "source_file": "data/반도체/티씨케이/tech/tck_tech_chair_summary.md",
-        "detected_url_count": 0,
-        "fallback_url_count": 4
+        "detected_url_count": 20,
+        "fallback_url_count": 0
       },
       {
         "source_group": "TECH_OUTPUT",
@@ -1788,6 +1788,42 @@
       },
       {
         "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/티씨케이/tech/tech_history_features_2025-08-31.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/티씨케이/tech/tech_history_features_2025-08-31.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/티씨케이/tech/tech_history_features_2025-09-30.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/티씨케이/tech/tech_history_features_2025-09-30.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/티씨케이/tech/tech_history_features_2025-10-31.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/티씨케이/tech/tech_history_features_2025-10-31.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
         "source_file": "data/반도체/티씨케이/tech/tech_intake_manifest.json",
         "detected_url_count": 0,
         "fallback_url_count": 2
@@ -2046,6 +2082,114 @@
       },
       {
         "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/company_profile.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/cross_agent_signals_for_valuation.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/dcf_inputs.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/dilution_events.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history_monthly.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history_monthly_v43.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history_monthly_v44.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history_monthly_v45.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history_v43.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history_v44.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/eval_price_history_v45.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/financials_normalized.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/peer_multiples.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/price_history.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/relative_valuation_inputs.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/shares_outstanding.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
+        "source_file": "data/반도체/티씨케이/valuation/intake/valuation_assumptions.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 5
+      },
+      {
+        "source_group": "VALUATION",
         "source_file": "data/반도체/티씨케이/valuation/intake/valuation_assumptions.json",
         "detected_url_count": 0,
         "fallback_url_count": 5
@@ -2106,12 +2250,6 @@
       },
       {
         "source_group": "VALUATION",
-        "source_file": "data/반도체/티씨케이/valuation/intake/valuation_raw_dart_accounts.csv",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
         "source_file": "data/반도체/티씨케이/valuation/intake/valuation_reference_universe_208.csv",
         "detected_url_count": 0,
         "fallback_url_count": 5
@@ -2125,12 +2263,6 @@
       {
         "source_group": "VALUATION",
         "source_file": "data/반도체/티씨케이/valuation/intake/valuation_reference_universe_summary.json",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/티씨케이/valuation/intake/valuation_share_count.csv",
         "detected_url_count": 0,
         "fallback_url_count": 5
       },
@@ -2185,8 +2317,8 @@
       {
         "source_group": "FINANCE",
         "source_file": "data/반도체/티씨케이/finance/intake/finance_intake_manifest.json",
-        "detected_url_count": 1,
-        "fallback_url_count": 0
+        "detected_url_count": 0,
+        "fallback_url_count": 5
       }
     ],
     "source_url_map": {
@@ -2372,9 +2504,7 @@
         ]
       },
       "FINANCE": {
-        "detected_urls": [
-          "https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception"
-        ],
+        "detected_urls": [],
         "fallback_urls": [
           "https://dart.fss.or.kr/",
           "https://opendart.fss.or.kr/",
@@ -2721,7 +2851,43 @@
               "매출",
               "성장"
             ],
-            "snippet": "summary: 티씨케이는 2023년부터 2025년까지 꾸준한 매출 성장과 높은 영업이익률을 기록하며 견조한 수익성을 유지하고 있습니다.",
+            "snippet": "summary: 티씨케이는 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 21.65%의 매출 성장률을 기록하며 회복세를 보였다.",
+            "urls": [],
+            "fallback_urls": [
+              "https://dart.fss.or.kr/",
+              "https://opendart.fss.or.kr/",
+              "https://finance.naver.com/",
+              "https://comp.fnguide.com/",
+              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
+            ]
+          },
+          {
+            "source_group": "FINANCE",
+            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출",
+              "성장"
+            ],
+            "snippet": "key_thesis: 2024년 매출 성장률이 21.65%로 전년도 역성장에서 벗어나 긍정적인 흐름을 보였다.",
+            "urls": [],
+            "fallback_urls": [
+              "https://dart.fss.or.kr/",
+              "https://opendart.fss.or.kr/",
+              "https://finance.naver.com/",
+              "https://comp.fnguide.com/",
+              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
+            ]
+          },
+          {
+            "source_group": "FINANCE",
+            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "매출",
+              "성장"
+            ],
+            "snippet": "key_risks: 2023년 매출이 전년 대비 -29.07% 감소하며 큰 폭의 역성장을 기록한 점은 잠재적 리스크 요인이다.",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2757,7 +2923,7 @@
               "매출",
               "성장"
             ],
-            "snippet": "source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수",
+            "snippet": "source_contexts: 필수 지표 산출 한계: 매출성장률",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2774,7 +2940,24 @@
             "matched_keywords": [
               "sales"
             ],
-            "snippet": "sales: 301334302844.0",
+            "snippet": "sales: 275724843444.0",
+            "urls": [],
+            "fallback_urls": [
+              "https://dart.fss.or.kr/",
+              "https://opendart.fss.or.kr/",
+              "https://finance.naver.com/",
+              "https://comp.fnguide.com/",
+              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
+            ]
+          },
+          {
+            "source_group": "FINANCE",
+            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "sales"
+            ],
+            "snippet": "sales_growth: 21.65071168807897",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2791,58 +2974,7 @@
             "matched_keywords": [
               "sales"
             ],
-            "snippet": "year: 2023 | sales: 226652881531.0 | operating_income: 66702958305.0 | net_income: 61244566663.0 | total_assets: 495503750976.0 | total_liabilities: 37233039232.0 | total_equity: 458270711744.0 | fcf: 0 | interest: 27593519.0 | ROE: 13.364276855033353 | 영업이익률: 29.42956553405955 | 부채비율: 8.124682262653343 | 이자보상배율: 2417.341488956157",
-            "urls": [],
-            "fallback_urls": [
-              "https://dart.fss.or.kr/",
-              "https://opendart.fss.or.kr/",
-              "https://finance.naver.com/",
-              "https://comp.fnguide.com/",
-              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
-            ]
-          },
-          {
-            "source_group": "FINANCE",
-            "source_file": "data/반도체/티씨케이/finance/티씨케이_재무.csv",
-            "evidence_level": "DIRECT_EVIDENCE",
-            "matched_keywords": [
-              "sales"
-            ],
-            "snippet": "year: 2024 | sales: 275724843444.0 | operating_income: 80747924196.0 | net_income: 71994036570.0 | total_assets: 563519610069.0 | total_liabilities: 47264861755.0 | total_equity: 516254748314.0 | fcf: 0 | interest: 31971330.0 | ROE: 13.94544782495856 | 영업이익률: 29.285690468584846 | 부채비율: 9.155336955129028 | 이자보상배율: 2525.6354426293806",
-            "urls": [],
-            "fallback_urls": [
-              "https://dart.fss.or.kr/",
-              "https://opendart.fss.or.kr/",
-              "https://finance.naver.com/",
-              "https://comp.fnguide.com/",
-              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
-            ]
-          },
-          {
-            "source_group": "FINANCE",
-            "source_file": "data/반도체/티씨케이/finance/티씨케이_재무.csv",
-            "evidence_level": "DIRECT_EVIDENCE",
-            "matched_keywords": [
-              "sales"
-            ],
-            "snippet": "year: 2025 | sales: 301334302844.0 | operating_income: 83887319363.0 | net_income: 69902724552.0 | total_assets: 567616557963.0 | total_liabilities: 48313763573.0 | total_equity: 519302794390.0 | fcf: 0 | interest: 37081976.0 | ROE: 13.460879723189507 | 영업이익률: 27.838622609928432 | 부채비율: 9.303582436861687 | 이자보상배율: 2262.212762421291",
-            "urls": [],
-            "fallback_urls": [
-              "https://dart.fss.or.kr/",
-              "https://opendart.fss.or.kr/",
-              "https://finance.naver.com/",
-              "https://comp.fnguide.com/",
-              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
-            ]
-          },
-          {
-            "source_group": "FINANCE",
-            "source_file": "data/반도체/티씨케이/finance/티씨케이_재무데이터.csv",
-            "evidence_level": "DIRECT_EVIDENCE",
-            "matched_keywords": [
-              "sales"
-            ],
-            "snippet": "year: 2021 | sales: 270766567696.0 | operating_income: 103400361685.0 | net_income: 81890628054.0 | total_assets: 389705970637.0 | total_liabilities: 50193523554.0 | total_equity: 339512447083.0 | fcf: 0 | interest: 16635921.0 | ROE: 24.120066512312683 | 영업이익률: 38.18800916407506 | 부채비율: 14.784000994735042 | 이자보상배율: 6215.48765980555",
+            "snippet": "year: 2021 | sales: 270766567696.0 | operating_income: 103400361685.0 | net_income: 81890628054.0 | total_assets: 389705970637.0 | total_liabilities: 50193523554.0 | total_equity: 339512447083.0 | current_assets: 274927628093.0 | current_liabilities: 48768265224.0 | fcf: 0 | interest_expense: 16635921.0 | roe: 24.120066512312683 | operating_margin: 38.18800916407506 | current_ratio_%: 563.7428906486953 | debt_ratio: ",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2871,10 +3003,9 @@
             "source_file": "data/반도체/티씨케이/finance/티씨케이_finance.json",
             "evidence_level": "DIRECT_EVIDENCE",
             "matched_keywords": [
-              "영업이익률",
-              "수익성"
+              "영업이익률"
             ],
-            "snippet": "summary: 티씨케이는 2023년부터 2025년까지 꾸준한 매출 성장과 높은 영업이익률을 기록하며 견조한 수익성을 유지하고 있습니다.",
+            "snippet": "영업이익률은 2023년 29.43%에서 2024년 29.29%로 소폭 하락했으나 여전히 높은 수준을 유지하고 있다.",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2889,10 +3020,9 @@
             "source_file": "data/반도체/티씨케이/finance/티씨케이_finance.json",
             "evidence_level": "DIRECT_EVIDENCE",
             "matched_keywords": [
-              "영업이익률",
-              "수익성"
+              "영업이익률"
             ],
-            "snippet": "key_thesis: 2023년 29.43%, 2024년 29.29%, 2025년 27.84%의 높은 영업이익률을 지속적으로 유지하며 뛰어난 수익성을 보여주고 있습니다.",
+            "snippet": "key_thesis: 2021년부터 2024년까지 꾸준히 29% 이상의 높은 영업이익률을 유지하며 수익 창출 능력이 견고함을 보여준다.",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2907,10 +3037,61 @@
             "source_file": "data/반도체/티씨케이/finance/티씨케이_finance.json",
             "evidence_level": "DIRECT_EVIDENCE",
             "matched_keywords": [
-              "현금흐름",
-              "FCF"
+              "수익성"
             ],
-            "snippet": "key_risks: 2023년부터 2025년까지 FCF가 0으로 기록되어 있어, 현금흐름 창출 능력에 대한 추가적인 확인이 필요합니다.",
+            "snippet": "key_thesis: 2021년 24.12%였던 ROE는 2024년 13.95%로 하락했으나 여전히 자본 대비 수익성이 양호한 수준이다.",
+            "urls": [],
+            "fallback_urls": [
+              "https://dart.fss.or.kr/",
+              "https://opendart.fss.or.kr/",
+              "https://finance.naver.com/",
+              "https://comp.fnguide.com/",
+              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
+            ]
+          },
+          {
+            "source_group": "FINANCE",
+            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "영업이익률"
+            ],
+            "snippet": "key_risks: 2021년 38.19%에서 2023년 29.43%로 영업이익률이 하락하는 추세를 보였다.",
+            "urls": [],
+            "fallback_urls": [
+              "https://dart.fss.or.kr/",
+              "https://opendart.fss.or.kr/",
+              "https://finance.naver.com/",
+              "https://comp.fnguide.com/",
+              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
+            ]
+          },
+          {
+            "source_group": "FINANCE",
+            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "영업이익률",
+              "수익성"
+            ],
+            "snippet": "report_core_points: 영업이익률: 티씨케이 2024 기준 영업이익률 값은 29.29%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
+            "urls": [],
+            "fallback_urls": [
+              "https://dart.fss.or.kr/",
+              "https://opendart.fss.or.kr/",
+              "https://finance.naver.com/",
+              "https://comp.fnguide.com/",
+              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
+            ]
+          },
+          {
+            "source_group": "FINANCE",
+            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json",
+            "evidence_level": "DIRECT_EVIDENCE",
+            "matched_keywords": [
+              "수익성"
+            ],
+            "snippet": "report_core_points: ROE: 티씨케이 2024 기준 ROE 값은 13.95%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다.",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2927,7 +3108,7 @@
             "matched_keywords": [
               "FCF"
             ],
-            "snippet": "report_core_points: FCF: 티씨케이 2025 기준 FCF 값은 0원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
+            "snippet": "report_core_points: FCF: 티씨케이 2024 기준 FCF 값은 0원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",
@@ -2944,58 +3125,7 @@
             "matched_keywords": [
               "영업이익률"
             ],
-            "snippet": "missing_prompt_metrics: 영업이익률",
-            "urls": [],
-            "fallback_urls": [
-              "https://dart.fss.or.kr/",
-              "https://opendart.fss.or.kr/",
-              "https://finance.naver.com/",
-              "https://comp.fnguide.com/",
-              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
-            ]
-          },
-          {
-            "source_group": "FINANCE",
-            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json",
-            "evidence_level": "DIRECT_EVIDENCE",
-            "matched_keywords": [
-              "FCF"
-            ],
-            "snippet": "metric: fcf",
-            "urls": [],
-            "fallback_urls": [
-              "https://dart.fss.or.kr/",
-              "https://opendart.fss.or.kr/",
-              "https://finance.naver.com/",
-              "https://comp.fnguide.com/",
-              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
-            ]
-          },
-          {
-            "source_group": "FINANCE",
-            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json",
-            "evidence_level": "DIRECT_EVIDENCE",
-            "matched_keywords": [
-              "FCF"
-            ],
-            "snippet": "label: FCF",
-            "urls": [],
-            "fallback_urls": [
-              "https://dart.fss.or.kr/",
-              "https://opendart.fss.or.kr/",
-              "https://finance.naver.com/",
-              "https://comp.fnguide.com/",
-              "https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%EC%9B%90%EA%B0%80%EC%9C%A8+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84"
-            ]
-          },
-          {
-            "source_group": "FINANCE",
-            "source_file": "data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json",
-            "evidence_level": "DIRECT_EVIDENCE",
-            "matched_keywords": [
-              "FCF"
-            ],
-            "snippet": "snippet: 티씨케이 2025 기준 FCF 값은 0원입니다.",
+            "snippet": "label: 영업이익률",
             "urls": [],
             "fallback_urls": [
               "https://dart.fss.or.kr/",

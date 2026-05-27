@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\리노공업\tech\leeno_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\리노공업\tech\leeno_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T22:34:20
+- generated_at: 2026-05-27T08:37:29
 
 ## 2. Core Counts
 - total_patents: 30

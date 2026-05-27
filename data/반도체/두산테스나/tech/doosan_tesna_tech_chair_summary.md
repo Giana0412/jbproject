@@ -38,11 +38,11 @@
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 93건 |
-| 회사 출원인/권리자 매칭 | 51건 |
+| 정규화 특허 텍스트 레코드 | 1,653건 |
+| 회사 출원인/권리자 매칭 | 1,611건 |
 | 등록 특허 | 11건 |
-| 존속 가능 특허 | 26건 |
-| 최근 5년 특허 | 확인 제한 |
+| 존속 가능 특허 | 1,586건 |
+| 최근 5년 특허 | 1,560건 |
 | IPC/CPC 다양성 | 확인 제한 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
 | KIPRIS 등록률(추정) | 100.00% |
@@ -124,7 +124,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - IP Evidence Adjustment Points: 0.0
 - Peer-adjusted Score Before IP Evidence: 42.0
 - Final Bridge Score After IP Evidence: 42.0
-- Source: `data/반도체/두산테스나/tech/tech_ip_evidence_composite.json`
+- Source: `C:/Agent_6.9/data/반도체/두산테스나/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -135,8 +135,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** 두산테스나
-- **최종 Tech 점수:** 45.08/100
-- **최종 판정:** 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요 `EVIDENCE_WEAK_OR_EARLY`
+- **최종 Tech 점수:** 55.48/100
+- **최종 판정:** 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함 `COMMERCIALIZATION_WATCH`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
@@ -144,13 +144,13 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 |---|---:|---:|---:|---|
 | Tech-to-Value Bridge | 42.00 | 0.40 | 16.80 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
 | IP Evidence Composite | 50.37 | 0.20 | 10.07 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
-| Excel 기반 정량 근거 | 45.00 | 0.15 | 6.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
-| 근거 직접성·충분성 | 43.40 | 0.15 | 6.51 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
-| 사업화·성장자금 지속성 | 49.50 | 0.10 | 4.95 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
+| Excel 기반 정량 근거 | 90.00 | 0.15 | 13.50 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| 근거 직접성·충분성 | 58.40 | 0.15 | 8.76 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| 사업화·성장자금 지속성 | 63.50 | 0.10 | 6.35 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- 두산테스나의 개인투자자용 Tech 최종 점수는 45.08/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(42.0)와 IP Evidence(50.37) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
+- 두산테스나의 개인투자자용 Tech 최종 점수는 55.48/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(42.0)와 IP Evidence(50.37) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
@@ -162,8 +162,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 24, 독립항 추정 7, claim defense score 54.15입니다. | 54.15점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
 | tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 1.0, 감지 지역 None, global extension score 55.0입니다. | 55.0점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 두산테스나의 개인투자자용 Tech 최종 점수는 45.08/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다. | - | 중 |
-| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(42.0)와 IP Evidence(50.37) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 두산테스나의 개인투자자용 Tech 최종 점수는 54.08/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(42.0)와 IP Evidence(50.37) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다. | - | 중 |
 | tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
 ### 4) 한계와 보완 필요사항
@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 두산테스나 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T22:34:12
+- 생성 시각: 2026-05-27T08:16:31
 - 종합 점수: 79.81/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 131개
+- 원천 문서 수: 151개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -209,18 +209,18 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/두산테스나/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: 두산테스나는 2023년 견조한 매출과 영업이익을 기록했으나, 2024년에는 매출 성장에도 불구하고 영업이익률이 크게 하락하며 수익성이 악화되는 모습을 보였다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] 2025년에는 매출이 감소하고 영업이익이 적자 전환하며 재무 상태에 대한 우려가 제기된다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 매출액 3,386억원, 영업이익 607억원을 기록하며 견조한 실적을 달성했다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=매출, 매출액, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 두산테스나는 2023년까지 매출이 꾸준히 성장했으나, 2024년에는 영업이익률이 크게 하락하며 수익성이 악화되는 모습을 보였다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2021년 2075억에서 2023년 3386억으로 매출이 꾸준히 성장했으나, 2024년에는 3731억으로 성장률이 둔화되었다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/두산테스나/finance/두산테스나_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/두산테스나/finance/두산테스나_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률 (source=data/반도체/두산테스나/finance/두산테스나_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] sales: 373117930000.0 (source=data/반도체/두산테스나/finance/두산테스나_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] summary: 두산테스나는 2023년 견조한 매출과 영업이익을 기록했으나, 2024년에는 매출 성장에도 불구하고 영업이익률이 크게 하락하며 수익성이 악화되는 모습을 보였다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 영업이익률 17.95%, ROE 12.16%를 기록하며 수익성이 양호한 수준이었다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 FCF 356억원을 기록하며 긍정적인 현금흐름을 창출했다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2024년 영업이익률이 10.16%로 크게 하락했으며, 2025년에는 -0.31%로 적자 전환하며 수익성 악화가 심화되었다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2024년 ROE 8.40%, 2025년 ROE 0.35%로 자본 대비 수익성이 크게 감소했다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 두산테스나는 2023년까지 매출이 꾸준히 성장했으나, 2024년에는 영업이익률이 크게 하락하며 수익성이 악화되는 모습을 보였다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] 2024년 CAPEX 투자가 크게 증가했으며, 이에 따라 잉여현금흐름(FCF)은 양수로 전환되었다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=현금흐름, FCF, CAPEX, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 영업이익률은 2021년 26.04%에서 2023년 17.95%로 하락했으며, 2024년에는 10.16%로 크게 감소했다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 CAPEX 투자가 1835억으로 크게 증가했으며, 이에 따라 잉여현금흐름(FCF)은 356억으로 양수로 전환되었다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=현금흐름, FCF, CAPEX, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 영업이익률이 2024년 10.16%로 크게 하락하여 수익성 개선 여부가 불확실하다. (source=data/반도체/두산테스나/finance/두산테스나_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=1.0, signal=None (source=data/반도체/두산테스나/tech/doosan_tesna_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -275,7 +275,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EB%91%90%EC%82%B0%ED%85%8C%EC%8A%A4%EB%82%98+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

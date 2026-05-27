@@ -2,150 +2,152 @@
   "agent": "macro",
   "company_name": "리노공업",
   "industry_type": "deeptech_semiconductor",
-  "summary": "현재 매크로 환경은 중립 비우호적이며, 총점 -4점과 높은 리스크 레벨을 나타냅니다. 이는 고금리 지속, 원달러 환율 상승 압력, 부정적 뉴스 및 규제 리스크 증가 등 복합적인 요인에 기인하며, 반도체 딥테크 기업 투자에 있어 신중한 접근이 요구됩니다.",
+  "summary": "현재 매크로 환경은 '중립 우호'로 평가되며, 리스크 레벨은 'medium'입니다. 전반적으로 금리 하락세와 원달러 환율의 안정화는 긍정적이나, 글로벌 경기 둔화 가능성과 지정학적 불확실성은 여전히 잠재적 위험 요인으로 작용할 수 있습니다. 반도체 딥테크 기업의 경우, AI 관련 투자 확대는 긍정적이나 고금리 환경 지속은 밸류에이션에 부담을 줄 수 있습니다.",
   "key_thesis": [
-    "국고채_10년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)",
-    "국고채_3년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)"
+    "국고채_3년 하락 → 유동성 환경 개선",
+    "cd금리_91일 하락 → 유동성 환경 개선",
+    "원달러 고수준 구간 하락 → 환율 부담 완화",
+    "10년-2년 스프레드 확대 → 경기 정상화/수요 개선 신호"
   ],
   "key_risks": [
-    "고금리 장기화로 인한 성장주 밸류에이션 할인 압력",
-    "원달러 환율의 과도한 상승으로 인한 글로벌 수요 둔화 우려",
-    "미중 반도체 수출 규제 등 지정학적 리스크의 사업 영향"
+    "고금리 장기화 가능성으로 인한 성장주 밸류에이션 할인 압력",
+    "글로벌 경기 둔화 가능성으로 인한 반도체 수요 위축 우려",
+    "미중 반도체 수출 규제와 같은 지정학적 리스크의 잠재적 영향"
   ],
   "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
   "metrics": {
-    "macro_score": -4,
-    "macro_signal": "SELL",
-    "risk_level": "MEDIUM_HIGH",
+    "macro_score": 4,
+    "macro_signal": "BUY",
+    "risk_level": "MEDIUM_LOW",
     "ecos_daily": {
-      "국고채_10년_level": 4.21,
-      "국고채_10년_diff": -0.029,
-      "국고채_10년_zone": "high",
+      "국고채_10년_level": 3.061,
+      "국고채_10년_diff": 0.011,
+      "국고채_10년_zone": "neutral",
       "국고채_10년_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 3.43,
-        "low": 1.792,
+        "lookback_observations": 2861,
+        "high": 3.362,
+        "low": 1.731,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "국고채_3년_level": 3.751,
-      "국고채_3년_diff": -0.006,
-      "국고채_3년_zone": "high",
+      "국고채_3년_level": 2.716,
+      "국고채_3년_diff": -0.016,
+      "국고채_3년_zone": "neutral",
       "국고채_3년_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 3.306,
-        "low": 1.36,
+        "lookback_observations": 2861,
+        "high": 3.29,
+        "low": 1.308,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "콜금리_level": 2.524,
-      "콜금리_diff": 0.0,
+      "콜금리_level": 2.511,
+      "콜금리_diff": 0.004,
       "콜금리_zone": "neutral",
       "콜금리_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 3.394,
-        "low": 0.86,
+        "lookback_observations": 2861,
+        "high": 3.429,
+        "low": 0.76,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "cd금리_91일_level": 2.81,
-      "cd금리_91일_diff": 0.0,
+      "cd금리_91일_level": 2.55,
+      "cd금리_91일_diff": -0.01,
       "cd금리_91일_zone": "neutral",
       "cd금리_91일_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 3.53,
-        "low": 1.17,
+        "lookback_observations": 2861,
+        "high": 3.56,
+        "low": 1.1,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "국고채_10년_3년_스프레드": 0.459,
+      "국고채_10년_3년_스프레드": 0.345,
       "국고채_10년_3년_스프레드_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 0.4889999999999999,
-        "low": 0.0979999999999998,
+        "lookback_observations": 2861,
+        "high": 0.5,
+        "low": 0.0919999999999996,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "원달러_level": 1503.4,
-      "원달러_diff": 3.6,
+      "원달러_level": 1423.2,
+      "원달러_diff": -9.8,
       "원달러_zone": "high",
       "원달러_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 1380.4,
-        "low": 1130.9,
+        "lookback_observations": 2861,
+        "high": 1357.6,
+        "low": 1129.0,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "신용스프레드_bbb-_level": 6.427,
-      "신용스프레드_bbb-_diff": 0.002,
+      "신용스프레드_bbb-_level": 6.256,
+      "신용스프레드_bbb-_diff": 0.003,
       "신용스프레드_bbb-_zone": "low",
-      "신용스프레드_aa-_level": 0.626,
-      "신용스프레드_aa-_diff": 0.002,
-      "신용스프레드_aa-_zone": "neutral"
+      "신용스프레드_aa-_level": 0.406,
+      "신용스프레드_aa-_diff": 0.003,
+      "신용스프레드_aa-_zone": "low"
     },
     "external_daily": {
-      "미국_국채_10년_2년_스프레드": 0.505,
-      "미국_국채_10년_2년_스프레드_diff": 0.0,
+      "미국_국채_10년_2년_스프레드": 0.501,
+      "미국_국채_10년_2년_스프레드_diff": 0.018,
       "미국_국채_10년_2년_스프레드_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 0.6040000176429748,
-        "low": -0.3149999046325682,
+        "lookback_observations": 2861,
+        "high": 0.5780000686645508,
+        "low": -0.3449999237060543,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "미국_국채_10년_level": 4.651,
-      "미국_국채_10년_diff": 0.028,
-      "미국_국채_10년_zone": "high",
+      "미국_국채_10년_level": 4.101,
+      "미국_국채_10년_diff": 0.008,
+      "미국_국채_10년_zone": "neutral",
       "미국_국채_10년_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 4.21999979019165,
-        "low": 1.5700000524520874,
+        "lookback_observations": 2861,
+        "high": 4.186999797821045,
+        "low": 1.5390000343322754,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "미국_국채_13주_level": 3.575,
-      "미국_국채_13주_diff": 0.007,
+      "미국_국채_13주_level": 3.718,
+      "미국_국채_13주_diff": -0.039,
       "미국_국채_13주_zone": "neutral",
       "미국_국채_13주_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 4.51800012588501,
-        "low": 0.1199999973177909,
+        "lookback_observations": 2861,
+        "high": 4.5929999351501465,
+        "low": 0.1030000001192092,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "달러인덱스_dxy_level": 99.271,
-      "달러인덱스_dxy_diff": 0.301,
+      "달러인덱스_dxy_level": 99.8,
+      "달러인덱스_dxy_diff": 0.27,
       "달러인덱스_dxy_zone": "neutral",
       "달러인덱스_dxy_criteria": {
         "method": "empirical_percentile",
-        "lookback_observations": 3061,
-        "high": 104.04000091552734,
-        "low": 94.11000061035156,
+        "lookback_observations": 2861,
+        "high": 104.16000366210938,
+        "low": 93.83999633789062,
         "high_q": 0.8,
         "low_q": 0.2
       },
-      "유가_평균_diff": -3.18,
-      "유가_wti_diff": -5.06,
-      "유가_brent_diff": -1.3,
-      "구리_diff": -0.075,
-      "미국_하이일드_스프레드_level": 2.83,
-      "미국_하이일드_스프레드_diff": 0.0
+      "유가_평균_diff": 0.24,
+      "유가_wti_diff": 0.41,
+      "유가_brent_diff": 0.07,
+      "구리_diff": -0.0125,
+      "미국_하이일드_스프레드_level": 2.94,
+      "미국_하이일드_스프레드_diff": 0.09
     },
     "news_signal": {
       "positive_keyword_count": 0,
-      "negative_keyword_count": 9
+      "negative_keyword_count": 0
     },
     "regulation_signal": {
-      "regulation_risk_keyword_count": 1
+      "regulation_risk_keyword_count": 0
     }
   },
   "audit_trace": {
@@ -166,31 +168,31 @@
     "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
   },
   "watch_points": [
-    "{\"indicator\": \"국고채 10년물 금리\", \"current\": \"4.21% 수준으로 높은 편\", \"threshold\": \"추가 상승 시 성장주 투자 매력도 저하\", \"semiconductor_relevance\": \"고금리 환경 지속 시 딥테크 기업의 자금 조달 비용 증가 및 밸류에이션 부담 가중\"}",
-    "{\"indicator\": \"원달러 환율\", \"current\": \"1503.4원 수준으로 상승 압력\", \"threshold\": \"1500원대 상회 지속 시 글로벌 수요 둔화 우려 증폭\", \"semiconductor_relevance\": \"수출 비중 높은 기업의 실적 변동성 확대 및 경쟁력 약화 가능성\"}",
-    "{\"indicator\": \"뉴스 키워드 분석 (부정적)\", \"current\": \"부정적 키워드 9건 감지\", \"threshold\": \"부정적 뉴스 지속 시 투자 심리 위축 심화\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 매력도 하락 및 주가 변동성 확대 요인\"}"
+    "{\"indicator\": \"국고채 10년 금리\", \"current\": \"3.061%로 과거 2861일 기준 하위 20% 구간에 위치\", \"threshold\": \"금리 상승 전환 시 유동성 축소 및 밸류에이션 부담 증가\", \"semiconductor_relevance\": \"금리 상승은 성장주인 반도체 기업의 밸류에이션에 부정적 영향을 미칠 수 있습니다.\"}",
+    "{\"indicator\": \"원달러 환율\", \"current\": \"1423.2원으로 과거 2861일 기준 하위 20% 구간에 위치하며 하락세\", \"threshold\": \"급격한 환율 상승은 수출 기업 실적에 긍정적이나, 과도한 변동성은 투자 심리 위축 가능성\", \"semiconductor_relevance\": \"원화 약세는 수출 비중이 높은 반도체 기업의 단기 실적에 긍정적이나, 과도한 강세는 수요 둔화 우려를 야기할 수 있습니다.\"}",
+    "{\"indicator\": \"미국 국채 10년-2년 스프레드\", \"current\": \"0.501%로 과거 2861일 기준 상위 80% 구간에 근접\", \"threshold\": \"스프레드 축소 또는 역전 시 경기 침체 신호로 해석될 수 있음\", \"semiconductor_relevance\": \"경기 침체 신호는 반도체 수요 감소로 이어져 섹터 전반에 부정적인 영향을 미칠 수 있습니다.\"}"
   ],
   "output_files": {
-    "macro_signal_json": "data/반도체/리노공업/macro/macro_signal_20260520.json",
-    "macro_signal_csv": "data/반도체/리노공업/macro/macro_signal_20260520.csv",
-    "macro_report_md": "data/반도체/리노공업/macro/macro_report_20260520.md",
+    "macro_signal_json": "data/반도체/리노공업/macro/macro_signal_20260527.json",
+    "macro_signal_csv": "data/반도체/리노공업/macro/macro_signal_20260527.csv",
+    "macro_report_md": "data/반도체/리노공업/macro/macro_report_20260527.md",
     "macro_json": "data/반도체/리노공업/macro/leeno_macro.json",
     "macro_agent_packet_json": "data/반도체/리노공업/macro/leeno_macro_agent_packet.json"
   },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9583,
+  "auditor_actual_match": 1.0,
   "auditor_stage_scores": {
     "stage1_basic_consistency": 1.0,
     "stage2_framework": 1.0,
-    "stage3_decision_readiness": 0.875
+    "stage3_decision_readiness": 1.0
   },
   "auditor_recommendation": "매도",
-  "auditor_signal": 0.1364,
+  "auditor_signal": -1.0,
   "auditor_decision_basis": [
-    "raw_macro_label_seen_but_not_primary=SELL"
+    "macro_score 4.00/100",
+    "raw_macro_label_seen_but_not_primary=BUY"
   ],
   "auditor_signal_components": {
-    "positive_terms": 25,
-    "negative_terms": 19
+    "macro_score_signal": -1.0
   }
 }

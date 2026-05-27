@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\티씨케이\tech\tck_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\티씨케이\tech\tck_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T22:25:13
+- generated_at: 2026-05-27T06:41:48
 
 ## 2. Core Counts
 - total_patents: 30

@@ -2,31 +2,26 @@
   "agent": "valuation",
   "company_name": "제주반도체",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 375원이고 현재가 96,500원 대비 괴리율은 -99.61%입니다. peer 대비 P/S는 1.26배로 비교기업 중앙값 3.56배 대비 -64.68% 수준입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 59.17/100, label=ATTRACTIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 18,090원 대비 괴리율은 확인 제한입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 59.17/100, label=ATTRACTIVE입니다.",
   "key_thesis": [
-    "DCF: 내재주가 375원, 현재가 96,500원, 괴리율 -99.61%.",
-    "Peer P/S: 대상 1.26배 vs 비교기업 중앙값 3.56배, gap -64.68%.",
+    "DCF: 내재주가 확인 제한, 현재가 18,090원, 괴리율 확인 제한.",
+    "Peer P/S: 대상 확인 제한배 vs 비교기업 중앙값 확인 제한배, gap 확인 제한.",
     "Reference Universe: 208개 반도체 universe, 팹리스/설계 peer group 33개, valuation proxy 59.17/100(ATTRACTIVE).",
-    "Valuation scorecard: 49.17/100, label=VALUATION_NEUTRAL, validation=PASS.",
-    "할인율/가치: WACC 13.98%, DCF 기업가치 445.6억원, 지분가치 129.1억원."
+    "Valuation scorecard: 51.34/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
+    "할인율/가치: WACC 11.02%, DCF 기업가치 40.1억원, 지분가치 -1,048.7억원."
   ],
   "key_risks": [
-    "WACC가 13.98%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 11.02%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "가격 리스크: MDD -77.15%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 69.83% 수준입니다."
+    "변동성: 연환산 변동성 65.95% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "매도",
-    "implied_price_krw": 374.85657629747067,
-    "current_price_krw": 96500.0,
-    "upside_downside_pct": -0.9961154758932904,
-    "wacc": 0.13978990686417658,
-    "enterprise_value": 44564889905.36554,
-    "equity_value": 12911122456.36554,
-    "target_psr": 1.2592276671702456,
-    "peer_median_psr": 3.564814183716981,
-    "psr_gap": -0.6467620464140807,
-    "valuation_scorecard_score": 49.17,
+    "original_agent_view_reference": "보유",
+    "current_price_krw": 18090.0,
+    "wacc": 0.11020413587781133,
+    "enterprise_value": 4011516066.481286,
+    "equity_value": -104872082911.5187,
+    "valuation_scorecard_score": 51.34,
     "valuation_scorecard_label": "VALUATION_NEUTRAL",
     "reference_universe_rows": 208,
     "target_peer_group": "팹리스/설계",
@@ -34,7 +29,7 @@
     "valuation_proxy_score": 59.17171717171718,
     "valuation_proxy_label": "ATTRACTIVE",
     "credit_proxy_label": "LOW_RISK",
-    "validation_status": "PASS"
+    "validation_status": "PASS_WITH_WARNINGS"
   },
   "audit_trace": {
     "original_claim_count": 3,
@@ -64,12 +59,17 @@
     "source_map_json": "data/반도체/제주반도체/valuation/jeju_semicon_source_map.json"
   },
   "validation": {
-    "status": "PASS",
+    "status": "PASS_WITH_WARNINGS",
     "issues": [
       {
-        "severity": "INFO",
-        "code": "NO_MAJOR_WARNINGS",
-        "message": "주요 validation warning 없음"
+        "severity": "LOW",
+        "code": "NO_SHARE_COUNT",
+        "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+      },
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_EQUITY_VALUE",
+        "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
       }
     ],
     "audit_trail": [
@@ -81,12 +81,7 @@
       {
         "step": "price_history",
         "status": "OK",
-        "rows": 1221
-      },
-      {
-        "step": "share_count",
-        "status": "OK",
-        "shares_outstanding": 34442833.0
+        "rows": 1162
       },
       {
         "step": "reference_universe",
@@ -95,18 +90,18 @@
       },
       {
         "step": "market_cap",
-        "status": "OK",
-        "market_cap": 3323733384500.0
+        "status": "INFO_NOT_AVAILABLE",
+        "market_cap": null
       },
       {
         "step": "liquidity_proxy",
         "status": "OK",
-        "avg_trading_value_20d": 378504801585.0
+        "avg_trading_value_20d": 26049259262.0
       },
       {
-        "step": "workbook_created",
+        "step": "workbook_available",
         "status": "OK",
-        "path": "C:\\Agent_6.8\\data\\반도체\\제주반도체\\valuation\\jeju_semicon_valuation_workbook.xlsx"
+        "path": "C:\\Agent_6.9\\data\\반도체\\제주반도체\\valuation\\jeju_semicon_valuation_workbook.xlsx"
       }
     ],
     "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
@@ -119,28 +114,26 @@
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈104782573053015.4 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈13646205712073.1 (metrics.dcf.assumed_fcf_margin=0.013271428059528247; metrics.dcf.pv_fcf=18739531133.049717; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.367614657508676)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈6488700153171.4 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈1524015167690.9 (metrics.dcf.assumed_fcf_margin=0.0009048929504853571; metrics.dcf.pv_fcf=1379070581.676254)"
   ],
-  "auditor_recommendation": "매도",
-  "auditor_signal": -0.17,
+  "auditor_recommendation": "보유",
+  "auditor_signal": 0.1245,
   "auditor_decision_basis": [
-    "DCF 괴리율 -99.61%",
-    "Valuation scorecard 49.17/100",
-    "P/S 1.26배",
-    "peer median P/S 3.56배",
-    "peer P/S gap -64.68%",
+    "DCF 괴리율 25.00%",
+    "Valuation scorecard 51.34/100",
+    "P/S 0.00배",
     "reference universe score 59.17/100",
-    "WACC 13.98%",
-    "validation_status=PASS",
-    "기존 Valuation Agent 내부 판단 참고=매도"
+    "WACC 11.02%",
+    "validation_status=PASS_WITH_WARNINGS",
+    "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": -1.0,
-    "scorecard": -0.3094285714285714,
-    "peer_psr": 1.0,
+    "dcf_upside": 1.0,
+    "scorecard": -0.24742857142857133,
+    "peer_psr": 0.0,
     "reference_universe": 0.11919191919191933,
-    "original_agent_view_reference": -1.0,
+    "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0
   }

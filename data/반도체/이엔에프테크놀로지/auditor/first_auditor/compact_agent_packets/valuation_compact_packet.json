@@ -2,39 +2,34 @@
   "agent": "valuation",
   "company_name": "이엔에프테크놀로지",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 매수였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 53,125원이고 현재가 43,750원 대비 괴리율은 21.43%입니다. peer 대비 P/S는 1.24배로 비교기업 중앙값 3.46배 대비 -64.23% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 70.62/100, label=ATTRACTIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 55,500원 대비 괴리율은 확인 제한입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 70.62/100, label=ATTRACTIVE입니다.",
   "key_thesis": [
-    "DCF: 내재주가 53,125원, 현재가 43,750원, 괴리율 21.43%.",
-    "Peer P/S: 대상 1.24배 vs 비교기업 중앙값 3.46배, gap -64.23%.",
+    "DCF: 내재주가 확인 제한, 현재가 55,500원, 괴리율 확인 제한.",
+    "Peer P/S: 대상 확인 제한배 vs 비교기업 중앙값 확인 제한배, gap 확인 제한.",
     "Reference Universe: 208개 반도체 universe, 소재 peer group 26개, valuation proxy 70.62/100(ATTRACTIVE).",
-    "Valuation scorecard: 81.45/100, label=VALUATION_ATTRACTIVE, validation=PASS.",
-    "할인율/가치: WACC 11.02%, DCF 기업가치 9,795.8억원, 지분가치 7,590.4억원."
+    "Valuation scorecard: 53.08/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
+    "할인율/가치: WACC 10.26%, DCF 기업가치 2,152.9억원, 지분가치 -839.1억원."
   ],
   "key_risks": [
-    "WACC가 11.02%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
-    "가격 리스크: MDD -62.32%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 48.35% 수준입니다."
+    "WACC가 10.26%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "가격 리스크: MDD -72.44%로 변동성/낙폭 리스크 확인이 필요합니다.",
+    "변동성: 연환산 변동성 45.58% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "매수",
-    "implied_price_krw": 53124.98948015158,
-    "current_price_krw": 43750.0,
-    "upside_downside_pct": 0.2142854738320361,
-    "wacc": 0.11024058672428491,
-    "enterprise_value": 979576718371.131,
-    "equity_value": 759041137194.131,
-    "target_psr": 1.236011002542875,
-    "peer_median_psr": 3.4558180665889435,
-    "psr_gap": -0.6423390992446323,
-    "valuation_scorecard_score": 81.45,
-    "valuation_scorecard_label": "VALUATION_ATTRACTIVE",
+    "original_agent_view_reference": "보유",
+    "current_price_krw": 55500.0,
+    "wacc": 0.10258976487633925,
+    "enterprise_value": 215291674454.19583,
+    "equity_value": -83911987728.80417,
+    "valuation_scorecard_score": 53.08,
+    "valuation_scorecard_label": "VALUATION_NEUTRAL",
     "reference_universe_rows": 208,
     "target_peer_group": "소재",
     "target_peer_group_size": 26,
     "valuation_proxy_score": 70.61538461538463,
     "valuation_proxy_label": "ATTRACTIVE",
     "credit_proxy_label": "LOW_RISK",
-    "validation_status": "PASS"
+    "validation_status": "PASS_WITH_WARNINGS"
   },
   "audit_trace": {
     "original_claim_count": 3,
@@ -64,12 +59,17 @@
     "source_map_json": "data/반도체/이엔에프테크놀로지/valuation/enf_tech_source_map.json"
   },
   "validation": {
-    "status": "PASS",
+    "status": "PASS_WITH_WARNINGS",
     "issues": [
       {
-        "severity": "INFO",
-        "code": "NO_MAJOR_WARNINGS",
-        "message": "주요 validation warning 없음"
+        "severity": "LOW",
+        "code": "NO_SHARE_COUNT",
+        "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+      },
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_EQUITY_VALUE",
+        "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
       }
     ],
     "audit_trail": [
@@ -81,12 +81,7 @@
       {
         "step": "price_history",
         "status": "OK",
-        "rows": 1221
-      },
-      {
-        "step": "share_count",
-        "status": "OK",
-        "shares_outstanding": 14287836.0
+        "rows": 1162
       },
       {
         "step": "reference_universe",
@@ -95,18 +90,18 @@
       },
       {
         "step": "market_cap",
-        "status": "OK",
-        "market_cap": 625092825000.0
+        "status": "INFO_NOT_AVAILABLE",
+        "market_cap": null
       },
       {
         "step": "liquidity_proxy",
         "status": "OK",
-        "avg_trading_value_20d": 9463943875.0
+        "avg_trading_value_20d": 10978520622.5
       },
       {
-        "step": "workbook_created",
+        "step": "workbook_available",
         "status": "OK",
-        "path": "C:\\Agent_6.8\\data\\반도체\\이엔에프테크놀로지\\valuation\\enf_tech_valuation_workbook.xlsx"
+        "path": "C:\\Agent_6.9\\data\\반도체\\이엔에프테크놀로지\\valuation\\enf_tech_valuation_workbook.xlsx"
       }
     ],
     "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
@@ -119,28 +114,26 @@
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈17859795000000.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈3026730951263.9 (metrics.dcf.assumed_fcf_margin=0.13991858951897077; metrics.dcf.pv_fcf=355177606650.9939; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.250213509301756)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈12859910521314.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈2588463456577.8 (metrics.dcf.assumed_fcf_margin=0.028284839967194563; metrics.dcf.pv_fcf=73214274630.233)"
   ],
-  "auditor_recommendation": "매수",
-  "auditor_signal": 0.5595,
+  "auditor_recommendation": "보유",
+  "auditor_signal": 0.1783,
   "auditor_decision_basis": [
-    "DCF 괴리율 21.43%",
-    "Valuation scorecard 81.45/100",
-    "P/S 1.24배",
-    "peer median P/S 3.46배",
-    "peer P/S gap -64.23%",
+    "DCF 괴리율 25.00%",
+    "Valuation scorecard 53.08/100",
+    "P/S 0.00배",
     "reference universe score 70.62/100",
-    "WACC 11.02%",
-    "validation_status=PASS",
-    "기존 Valuation Agent 내부 판단 참고=매수"
+    "WACC 10.26%",
+    "validation_status=PASS_WITH_WARNINGS",
+    "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": 0.8571418953281442,
-    "scorecard": 0.612857142857143,
-    "peer_psr": 1.0,
+    "dcf_upside": 1.0,
+    "scorecard": -0.19771428571428576,
+    "peer_psr": 0.0,
     "reference_universe": 0.4461538461538465,
-    "original_agent_view_reference": 1.0,
+    "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0
   }

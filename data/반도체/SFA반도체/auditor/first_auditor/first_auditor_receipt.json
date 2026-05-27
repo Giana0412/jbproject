@@ -1,7 +1,7 @@
 {
   "packet_version": "first_auditor_fixed_3stage_local_v2",
-  "created_at": "2026-05-25T02:21:26.418459+00:00",
-  "company_dir": "sfa",
+  "created_at": "2026-05-26T23:14:03.012205+00:00",
+  "company_dir": "sfa_semicon",
   "company": "SFA반도체",
   "stage_count": 3,
   "retry_rounds_enabled": false,
@@ -19,7 +19,7 @@
     "passed": true,
     "pass_threshold": 0.75,
     "min_actual_match_ratio": 0.8685,
-    "avg_actual_match_ratio": 0.9228,
+    "avg_actual_match_ratio": 0.9297,
     "failed_agents": [],
     "agent_results": {
       "finance": {
@@ -44,7 +44,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": null,
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -104,19 +104,20 @@
             "score": 0.81,
             "numeric_guardrail": {
               "score": 0.65,
-              "checked_numbers": 54,
-              "matched_numbers": 51,
+              "checked_numbers": 50,
+              "matched_numbers": 46,
               "scale_mismatch_examples": [
                 "claim 2023년 ↔ source 002",
                 "claim 2024년 ↔ source 002",
-                "claim 2024년 ↔ source 002",
                 "claim 1 ↔ source -0.01%",
-                "claim 1 ↔ source 010"
+                "claim 1 ↔ source 010",
+                "claim 2023년 ↔ source 002"
               ],
               "issues": [
-                "possible unit/scale mismatch: -50.48%",
+                "possible unit/scale mismatch: -37.44%",
                 "possible unit/scale mismatch: -8.48%",
-                "possible unit/scale mismatch: -62.3%"
+                "unmatched numeric claim: -62.3%",
+                "possible unit/scale mismatch: -50.48%"
               ]
             },
             "source_scope_guardrail": {
@@ -126,12 +127,12 @@
             "consistency_guardrail": {
               "score": 0.78,
               "issues": [
-                "same-metric scale inconsistency suspected for mdd: ratio≈52.0 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5989304812834219)"
+                "same-metric scale inconsistency suspected for mdd: ratio≈53.7 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5804303278688528)"
               ],
               "warnings": [],
               "checked_company_fields": [
                 "SFA반도체",
-                "sfa",
+                "sfa_semicon",
                 "SFA반도체"
               ],
               "checked_decision_fields_count": 2,
@@ -156,7 +157,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -200,10 +201,11 @@
               }
             },
             "issues": [
-              "possible unit/scale mismatch: -50.48%",
+              "possible unit/scale mismatch: -37.44%",
               "possible unit/scale mismatch: -8.48%",
-              "possible unit/scale mismatch: -62.3%",
-              "same-metric scale inconsistency suspected for mdd: ratio≈52.0 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5989304812834219)"
+              "unmatched numeric claim: -62.3%",
+              "possible unit/scale mismatch: -50.48%",
+              "same-metric scale inconsistency suspected for mdd: ratio≈53.7 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5804303278688528)"
             ],
             "warnings": []
           },
@@ -272,7 +274,7 @@
                 "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
                 "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
                 "alpha": 0.99,
-                "history_csv": null,
+                "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
                 "history_used": false,
                 "history_observations": 0,
                 "available_models": [
@@ -371,7 +373,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -459,7 +461,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -549,27 +551,29 @@
           }
         },
         "issues": [
-          "possible unit/scale mismatch: -50.48%",
+          "possible unit/scale mismatch: -37.44%",
           "possible unit/scale mismatch: -8.48%",
-          "possible unit/scale mismatch: -62.3%",
-          "same-metric scale inconsistency suspected for mdd: ratio≈52.0 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5989304812834219)",
+          "unmatched numeric claim: -62.3%",
+          "possible unit/scale mismatch: -50.48%",
+          "same-metric scale inconsistency suspected for mdd: ratio≈53.7 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5804303278688528)",
           "framework criterion not visible: capital_dilution"
         ],
         "supported_claims": [
-          "SFA반도체는 2023년 큰 폭의 영업손실 이후 2024년 영업이익이 흑자전환하며 수익성 개선 가능성을 보였습니다. 다만, 2024년 매출은 감소세를 기록했으며, 최근 1개월 주가 데이터에서는 변동성이 높은 흐름이 관찰됩니다. 2023년과 2024년 연간 수익률은 각각 21.94%, -50.48%로 큰 폭의 등락을 보였으며, 2025년에도 연초 대비 마이너스 수익률을 기록하고 있습니다.",
-          "2024년 영업이익이 흑자전환하며 이전의 손실 구간에서 벗어나는 모습을 보였습니다.",
-          "2024년 ROE가 4.11%로 양수로 전환되며 자본 대비 수익성이 개선될 가능성을 시사합니다.",
-          "2023년과 2024년 모두 긍정적인 잉여현금흐름(FCF)을 기록하며 현금 창출 능력을 유지하고 있습니다.",
-          "2024년 부채비율이 25.22%로 낮아져 재무 건전성이 개선되었습니다.",
-          "2025년 5월 주가 데이터에서 이동평균선 대비 비율(ma20_ratio)이 1 이상인 구간이 관찰되어 단기적인 주가 상승 모멘텀이 나타나고 있습니다.",
-          "2024년 매출성장률이 -8.48%로 감소세를 보였으며, 향후 매출 회복 여부가 중요합니다.",
-          "2024년 영업이익률이 -0.01%로 여전히 마이너스에 가까워 수익성 개선 추세 확인이 필요합니다."
+          "SFA반도체는 2023년 매출이 큰 폭으로 감소하며 영업이익이 적자 전환되었으나, 2024년에는 매출 감소세가 둔화되고 순이익이 흑자 전환되는 등 수익성 개선 조짐을 보이고 있습니다. 다만, 영업이익률은 여전히 마이너스 수준으로 본업에서의 수익성 회복 여부는 추가 확인이 필요합니다. 주가는 최근 1개월간 변동성이 관찰되었으며, 연간 수익률은 2023년 반등 이후 2024년 큰 폭의 하락을 경험했습니다.",
+          "2024년 순이익이 흑자 전환되며 수익성 개선 가능성을 시사합니다.",
+          "2023년 매출 감소폭(-37.44%) 대비 2024년 매출 감소폭(-8.48%)이 둔화되었습니다.",
+          "2021년 이후 지속적으로 양의 값을 유지하고 있는 잉여현금흐름(FCF)은 현금 창출 능력을 보여줍니다.",
+          "2025년 9월 기준, 주가는 이동평균선(MA20) 대비 높은 수준(1.0115)을 유지하며 단기 모멘텀을 나타냅니다.",
+          "2023년 및 2024년 영업이익률이 마이너스(-)를 기록하며 본업에서의 수익성 확보가 여전히 과제입니다.",
+          "2024년 연간 MDD가 -62.3%로 매우 높아 주가 변동성에 따른 투자 위험이 큽니다.",
+          "2024년 연수익률이 -50.48%로 큰 폭의 하락을 기록하며 투자 성과에 부정적인 영향을 미쳤습니다."
         ],
         "unsupported_claims": [
-          "possible unit/scale mismatch: -50.48%",
+          "possible unit/scale mismatch: -37.44%",
           "possible unit/scale mismatch: -8.48%",
-          "possible unit/scale mismatch: -62.3%",
-          "same-metric scale inconsistency suspected for mdd: ratio≈52.0 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5989304812834219)",
+          "unmatched numeric claim: -62.3%",
+          "possible unit/scale mismatch: -50.48%",
+          "same-metric scale inconsistency suspected for mdd: ratio≈53.7 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5804303278688528)",
           "framework criterion not visible: capital_dilution"
         ]
       },
@@ -595,7 +599,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": null,
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -656,17 +660,19 @@
             "numeric_guardrail": {
               "score": 0.65,
               "checked_numbers": 13,
-              "matched_numbers": 11,
+              "matched_numbers": 9,
               "scale_mismatch_examples": [
-                "claim 152 ↔ source 15.33",
-                "claim 152 ↔ source 14.97",
-                "claim 152 ↔ source 14.86",
-                "claim 152 ↔ source 15.079999923706056",
-                "claim 152 ↔ source -15"
+                "claim 160 ↔ source -0.16086065573770508",
+                "claim 160 ↔ source -0.16290983606557397",
+                "claim 160 ↔ source -0.16393442622950827",
+                "claim 160 ↔ source -0.15676229508196732",
+                "claim 160 ↔ source -16"
               ],
               "issues": [
-                "unmatched numeric claim: 4489",
-                "unmatched numeric claim: 4489"
+                "possible unit/scale mismatch: 160",
+                "possible unit/scale mismatch: 4534",
+                "possible unit/scale mismatch: 160",
+                "possible unit/scale mismatch: 4534"
               ]
             },
             "source_scope_guardrail": {
@@ -679,7 +685,7 @@
               "warnings": [],
               "checked_company_fields": [
                 "SFA반도체",
-                "sfa",
+                "sfa_semicon",
                 "SFA반도체"
               ],
               "checked_decision_fields_count": 2,
@@ -698,7 +704,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -742,8 +748,10 @@
               }
             },
             "issues": [
-              "unmatched numeric claim: 4489",
-              "unmatched numeric claim: 4489"
+              "possible unit/scale mismatch: 160",
+              "possible unit/scale mismatch: 4534",
+              "possible unit/scale mismatch: 160",
+              "possible unit/scale mismatch: 4534"
             ],
             "warnings": []
           },
@@ -768,21 +776,21 @@
             "decision": {
               "agent": "market",
               "agent_ko": "시장",
-              "signal": 0.1684,
-              "auditor_signal": 0.1684,
+              "signal": 0.2902,
+              "auditor_signal": 0.2902,
               "original_recommendation": "보유",
               "recommendation_label_source": "explicit_packet_label",
               "auditor_recommendation": "보유",
               "recommendation": "보유",
               "basis": [
                 "market_score 60.00/100",
-                "연수익률 2.30%",
-                "MDD -28.18%"
+                "연수익률 17.77%",
+                "MDD -31.15%"
               ],
               "components": {
                 "market_score": 0.14285714285714285,
-                "annual_return": 0.1534084809447127,
-                "mdd": -0.4541966426858517,
+                "annual_return": 1.0,
+                "mdd": -0.6919786096256686,
                 "liquidity": 0.0,
                 "volatility": 1.0
               },
@@ -798,7 +806,7 @@
                 "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
                 "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
                 "alpha": 0.99,
-                "history_csv": null,
+                "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
                 "history_used": false,
                 "history_observations": 0,
                 "available_models": [
@@ -817,8 +825,8 @@
                 },
                 "current_signals": {
                   "market_score": 0.142857,
-                  "annual_return": 0.153408,
-                  "mdd": -0.454197,
+                  "annual_return": 1.0,
+                  "mdd": -0.691979,
                   "liquidity": 0.0,
                   "volatility": 1.0
                 },
@@ -871,7 +879,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -929,21 +937,21 @@
         "decision": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": 0.1684,
-          "auditor_signal": 0.1684,
+          "signal": 0.2902,
+          "auditor_signal": 0.2902,
           "original_recommendation": "보유",
           "recommendation_label_source": "explicit_packet_label",
           "auditor_recommendation": "보유",
           "recommendation": "보유",
           "basis": [
             "market_score 60.00/100",
-            "연수익률 2.30%",
-            "MDD -28.18%"
+            "연수익률 17.77%",
+            "MDD -31.15%"
           ],
           "components": {
             "market_score": 0.14285714285714285,
-            "annual_return": 0.1534084809447127,
-            "mdd": -0.4541966426858517,
+            "annual_return": 1.0,
+            "mdd": -0.6919786096256686,
             "liquidity": 0.0,
             "volatility": 1.0
           },
@@ -959,7 +967,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -978,8 +986,8 @@
             },
             "current_signals": {
               "market_score": 0.142857,
-              "annual_return": 0.153408,
-              "mdd": -0.454197,
+              "annual_return": 1.0,
+              "mdd": -0.691979,
               "liquidity": 0.0,
               "volatility": 1.0
             },
@@ -1022,22 +1030,26 @@
           }
         },
         "issues": [
-          "unmatched numeric claim: 4489",
-          "unmatched numeric claim: 4489"
+          "possible unit/scale mismatch: 160",
+          "possible unit/scale mismatch: 4534",
+          "possible unit/scale mismatch: 160",
+          "possible unit/scale mismatch: 4534"
         ],
         "supported_claims": [
-          "SFA반도체는 AI 투자 확대에 따른 반도체 후공정 산업의 높은 성장 잠재력과 최근 주가 상승 모멘텀을 바탕으로 긍정적인 전망을 보입니다. 그러나 불확실한 거시 경제 환경과 경쟁 심화 가능성은 보유 의견을 유지하는 주요 근거입니다.",
-          "LLM 호출 실패로 최신 정성 해석은 제한됩니다: Expecting ',' delimiter: line 152 column 6 (char 4489)",
+          "AI 반도체 후공정 산업의 높은 성장 잠재력과 최근 주가 모멘텀은 긍정적입니다. 그러나 거시 경제 불확실성과 경쟁 심화 가능성을 고려하여 '보유' 의견을 제시합니다.",
+          "LLM 호출 실패로 최신 정성 해석은 제한됩니다: Expecting ',' delimiter: line 160 column 6 (char 4534)",
           "밸류체인 위치 확인: 후공정/패키징/테스트",
-          "SFA반도체의 Market Agent는 return 지표로 annual_return=2.3011272141706924, recent_1m_return=0.3540290620871862을 제공합니다.",
-          "SFA반도체의 Market Agent는 drawdown 지표로 mdd=-0.28177458033573144, volatility=0.7184013175756535를 제공합니다.",
-          "SFA반도체의 Market Agent는 liquidity 지표로 avg_trading_value_20d=130416634941.0, turnover_proxy=None, liquidity_status=HIGH를 제공합니다.",
-          "LLM 호출 실패로 최신 정성 해석은 제한됩니다: Expecting ',' delimiter: line 152 column 6 (char 4489)",
+          "SFA반도체의 Market Agent는 return 지표로 annual_return=0.1776859504132231, recent_1m_return=0.03510895883777243을 제공합니다.",
+          "SFA반도체의 Market Agent는 drawdown 지표로 mdd=-0.3114973262032086, volatility=0.41939453392593934를 제공합니다.",
+          "SFA반도체의 Market Agent는 liquidity 지표로 avg_trading_value_20d=5500215731.15, turnover_proxy=None, liquidity_status=MEDIUM를 제공합니다.",
+          "LLM 호출 실패로 최신 정성 해석은 제한됩니다: Expecting ',' delimiter: line 160 column 6 (char 4534)",
           "밸류체인 위치 확인: 후공정/패키징/테스트"
         ],
         "unsupported_claims": [
-          "unmatched numeric claim: 4489",
-          "unmatched numeric claim: 4489"
+          "possible unit/scale mismatch: 160",
+          "possible unit/scale mismatch: 4534",
+          "possible unit/scale mismatch: 160",
+          "possible unit/scale mismatch: 4534"
         ]
       },
       "tech": {
@@ -1062,7 +1074,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": null,
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -1149,13 +1161,13 @@
                 "SFA반도체",
                 "sfa_semicon",
                 "SFA반도체",
+                "SFA반도체",
                 "sfa_semicon",
                 "SFA반도체",
                 "SFA반도체",
-                "SFA반도체",
-                "sfa_semicon"
+                "SFA반도체"
               ],
-              "checked_decision_fields_count": 95,
+              "checked_decision_fields_count": 114,
               "checked_metric_buckets": [
                 "patent_count",
                 "registered_patents",
@@ -1172,7 +1184,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -1284,7 +1296,7 @@
                 "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
                 "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
                 "alpha": 0.99,
-                "history_csv": null,
+                "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
                 "history_used": false,
                 "history_observations": 0,
                 "available_models": [
@@ -1365,7 +1377,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -1450,7 +1462,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -1556,7 +1568,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": null,
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -1616,8 +1628,8 @@
             "score": 0.8533,
             "numeric_guardrail": {
               "score": 1.0,
-              "checked_numbers": 10,
-              "matched_numbers": 10,
+              "checked_numbers": 5,
+              "matched_numbers": 5,
               "scale_mismatch_examples": [],
               "issues": []
             },
@@ -1629,13 +1641,13 @@
               "score": 0.56,
               "issues": [
                 "same-metric scale inconsistency suspected for wacc: ratio≈14225931169514.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-                "same-metric scale inconsistency suspected for fcf: ratio≈37659863549462.5 (metrics.dcf.assumed_fcf_margin=0.09085876556521817; metrics.dcf.pv_fcf=113543727887.34233; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=8.26280462142039)"
+                "same-metric scale inconsistency suspected for fcf: ratio≈1249220397157.1 (metrics.dcf.assumed_fcf_margin=0.039331254556694374; metrics.dcf.pv_fcf=49133405438.00146)"
               ],
               "warnings": [],
               "checked_company_fields": [
                 "SFA반도체",
-                "sfa",
-                "sfa",
+                "sfa_semicon",
+                "sfa_semicon",
                 "SFA반도체",
                 "nepes",
                 "네패스",
@@ -1644,11 +1656,8 @@
               ],
               "checked_decision_fields_count": 5,
               "checked_metric_buckets": [
-                "debt_ratio",
                 "fcf",
                 "mdd",
-                "roe",
-                "upside",
                 "wacc"
               ]
             },
@@ -1662,7 +1671,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -1707,7 +1716,7 @@
             },
             "issues": [
               "same-metric scale inconsistency suspected for wacc: ratio≈14225931169514.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-              "same-metric scale inconsistency suspected for fcf: ratio≈37659863549462.5 (metrics.dcf.assumed_fcf_margin=0.09085876556521817; metrics.dcf.pv_fcf=113543727887.34233; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=8.26280462142039)"
+              "same-metric scale inconsistency suspected for fcf: ratio≈1249220397157.1 (metrics.dcf.assumed_fcf_margin=0.039331254556694374; metrics.dcf.pv_fcf=49133405438.00146)"
             ],
             "warnings": []
           },
@@ -1732,29 +1741,27 @@
             "decision": {
               "agent": "valuation",
               "agent_ko": "가치평가",
-              "signal": -0.404,
-              "auditor_signal": -0.404,
-              "original_recommendation": "매도",
+              "signal": -0.1239,
+              "auditor_signal": -0.1239,
+              "original_recommendation": "보유",
               "recommendation_label_source": "explicit_packet_label",
-              "auditor_recommendation": "매도",
-              "recommendation": "매도",
+              "auditor_recommendation": "보유",
+              "recommendation": "보유",
               "basis": [
-                "DCF 괴리율 -49.79%",
-                "Valuation scorecard 48.76/100",
-                "P/S 1.63배",
-                "peer median P/S 3.81배",
-                "peer P/S gap -57.17%",
+                "DCF 괴리율 25.00%",
+                "Valuation scorecard 47.38/100",
+                "P/S 0.00배",
                 "reference universe score 37.26/100",
-                "WACC 12.25%",
-                "validation_status=PASS",
-                "기존 Valuation Agent 내부 판단 참고=매도"
+                "WACC 12.26%",
+                "validation_status=PASS_WITH_WARNINGS",
+                "기존 Valuation Agent 내부 판단 참고=보유"
               ],
               "components": {
-                "dcf_upside": -1.0,
-                "scorecard": -0.3211428571428572,
-                "peer_psr": 1.0,
+                "dcf_upside": 1.0,
+                "scorecard": -0.3605714285714285,
+                "peer_psr": 0.0,
                 "reference_universe": -0.5068783068783068,
-                "original_agent_view_reference": -1.0,
+                "original_agent_view_reference": 0.0,
                 "validation_penalty": 0.0,
                 "credit_risk_overlay": -1.0
               },
@@ -1772,7 +1779,7 @@
                 "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
                 "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
                 "alpha": 0.99,
-                "history_csv": null,
+                "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
                 "history_used": false,
                 "history_observations": 0,
                 "available_models": [
@@ -1794,11 +1801,11 @@
                   "credit_risk_overlay": 1.0
                 },
                 "current_signals": {
-                  "dcf_upside": -1.0,
-                  "scorecard": -0.321143,
-                  "peer_psr": 1.0,
+                  "dcf_upside": 1.0,
+                  "scorecard": -0.360571,
+                  "peer_psr": 0.0,
                   "reference_universe": -0.506878,
-                  "original_agent_view_reference": -1.0,
+                  "original_agent_view_reference": 0.0,
                   "validation_penalty": 0.0,
                   "credit_risk_overlay": -1.0
                 },
@@ -1862,7 +1869,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -1911,29 +1918,27 @@
         "decision": {
           "agent": "valuation",
           "agent_ko": "가치평가",
-          "signal": -0.404,
-          "auditor_signal": -0.404,
-          "original_recommendation": "매도",
+          "signal": -0.1239,
+          "auditor_signal": -0.1239,
+          "original_recommendation": "보유",
           "recommendation_label_source": "explicit_packet_label",
-          "auditor_recommendation": "매도",
-          "recommendation": "매도",
+          "auditor_recommendation": "보유",
+          "recommendation": "보유",
           "basis": [
-            "DCF 괴리율 -49.79%",
-            "Valuation scorecard 48.76/100",
-            "P/S 1.63배",
-            "peer median P/S 3.81배",
-            "peer P/S gap -57.17%",
+            "DCF 괴리율 25.00%",
+            "Valuation scorecard 47.38/100",
+            "P/S 0.00배",
             "reference universe score 37.26/100",
-            "WACC 12.25%",
-            "validation_status=PASS",
-            "기존 Valuation Agent 내부 판단 참고=매도"
+            "WACC 12.26%",
+            "validation_status=PASS_WITH_WARNINGS",
+            "기존 Valuation Agent 내부 판단 참고=보유"
           ],
           "components": {
-            "dcf_upside": -1.0,
-            "scorecard": -0.3211428571428572,
-            "peer_psr": 1.0,
+            "dcf_upside": 1.0,
+            "scorecard": -0.3605714285714285,
+            "peer_psr": 0.0,
             "reference_universe": -0.5068783068783068,
-            "original_agent_view_reference": -1.0,
+            "original_agent_view_reference": 0.0,
             "validation_penalty": 0.0,
             "credit_risk_overlay": -1.0
           },
@@ -1951,7 +1956,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -1973,11 +1978,11 @@
               "credit_risk_overlay": 1.0
             },
             "current_signals": {
-              "dcf_upside": -1.0,
-              "scorecard": -0.321143,
-              "peer_psr": 1.0,
+              "dcf_upside": 1.0,
+              "scorecard": -0.360571,
+              "peer_psr": 0.0,
               "reference_universe": -0.506878,
-              "original_agent_view_reference": -1.0,
+              "original_agent_view_reference": 0.0,
               "validation_penalty": 0.0,
               "credit_risk_overlay": -1.0
             },
@@ -2033,17 +2038,17 @@
         },
         "issues": [
           "same-metric scale inconsistency suspected for wacc: ratio≈14225931169514.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈37659863549462.5 (metrics.dcf.assumed_fcf_margin=0.09085876556521817; metrics.dcf.pv_fcf=113543727887.34233; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=8.26280462142039)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈1249220397157.1 (metrics.dcf.assumed_fcf_margin=0.039331254556694374; metrics.dcf.pv_fcf=49133405438.00146)"
         ],
         "supported_claims": [
-          "SFA반도체 Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 12.25%, DCF 내재주가 1,506원, 현재가 대비 괴리율 -49.79%를 산출했습니다. 검증 상태는 PASS이며 workbook과 dashboard payload가 생성되었습니다.",
-          "SFA반도체의 Valuation Agent DCF 내재주가는 1,506원이고 현재가 3,000원 대비 괴리율은 -49.79%입니다.",
-          "SFA반도체의 valuation 전용 주가 데이터는 1078행이며 시가총액은 493,380,909,000원, 20일 평균 거래대금은 659,705,900원입니다.",
-          "SFA반도체 Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 PASS입니다."
+          "SFA반도체 Valuation Agent는 finance_agent 산출물을 읽지 않고 자체 DART·주가·발행주식 수 intake를 사용해 WACC 12.26%, DCF 내재주가 확인 제한, 현재가 대비 괴리율 확인 제한를 산출했습니다. 검증 상태는 PASS_WITH_WARNINGS이며 workbook과 dashboard payload가 생성되었습니다.",
+          "SFA반도체의 Valuation Agent DCF 내재주가는 확인 제한이고 현재가 4,095원 대비 괴리율은 확인 제한입니다.",
+          "SFA반도체의 valuation 전용 주가 데이터는 1162행이며 시가총액은 확인 제한, 20일 평균 거래대금은 6,162,777,113원입니다.",
+          "SFA반도체 Valuation Agent는 자체 intake 기반으로 DCF·WACC·피어비교·대시보드 payload를 생성했고 검증 상태는 PASS_WITH_WARNINGS입니다."
         ],
         "unsupported_claims": [
           "same-metric scale inconsistency suspected for wacc: ratio≈14225931169514.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈37659863549462.5 (metrics.dcf.assumed_fcf_margin=0.09085876556521817; metrics.dcf.pv_fcf=113543727887.34233; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=8.26280462142039)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈1249220397157.1 (metrics.dcf.assumed_fcf_margin=0.039331254556694374; metrics.dcf.pv_fcf=49133405438.00146)"
         ]
       },
       "issue": {
@@ -2068,7 +2073,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": null,
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -2162,7 +2167,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -2228,19 +2233,19 @@
             "decision": {
               "agent": "issue",
               "agent_ko": "이슈",
-              "signal": 0.8947,
-              "auditor_signal": 0.8947,
+              "signal": 0.4286,
+              "auditor_signal": 0.4286,
               "original_recommendation": "보유",
               "recommendation_label_source": "explicit_packet_label",
               "auditor_recommendation": "보유",
               "recommendation": "보유",
               "basis": [
-                "긍정 키워드 36회",
-                "부정/리스크 키워드 2회"
+                "긍정 키워드 15회",
+                "부정/리스크 키워드 6회"
               ],
               "components": {
-                "positive_terms": 36,
-                "negative_terms": 2
+                "positive_terms": 15,
+                "negative_terms": 6
               },
               "component_weights": {},
               "component_dma_model": {}
@@ -2255,7 +2260,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -2304,19 +2309,19 @@
         "decision": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.8947,
-          "auditor_signal": 0.8947,
+          "signal": 0.4286,
+          "auditor_signal": 0.4286,
           "original_recommendation": "보유",
           "recommendation_label_source": "explicit_packet_label",
           "auditor_recommendation": "보유",
           "recommendation": "보유",
           "basis": [
-            "긍정 키워드 36회",
-            "부정/리스크 키워드 2회"
+            "긍정 키워드 15회",
+            "부정/리스크 키워드 6회"
           ],
           "components": {
-            "positive_terms": 36,
-            "negative_terms": 2
+            "positive_terms": 15,
+            "negative_terms": 6
           },
           "component_weights": {},
           "component_dma_model": {}
@@ -2334,13 +2339,13 @@
         "agent": "macro",
         "status": "PASS",
         "passed": true,
-        "actual_match": 0.9583,
-        "actual_match_ratio": 0.9583,
+        "actual_match": 1.0,
+        "actual_match_ratio": 1.0,
         "pass_threshold": 0.75,
         "stage_scores": {
           "stage1_basic_consistency": 1.0,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 0.875
+          "stage3_decision_readiness": 1.0
         },
         "audit_stage_weights": {
           "stage1_basic_consistency": 0.333333,
@@ -2352,7 +2357,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": null,
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -2368,7 +2373,7 @@
           "current_signals": {
             "stage1_basic_consistency": 1.0,
             "stage2_framework": 1.0,
-            "stage3_decision_readiness": 0.875
+            "stage3_decision_readiness": 1.0
           },
           "weights": {
             "stage1_basic_consistency": 0.333333,
@@ -2431,7 +2436,7 @@
                 "neutral",
                 "empirical_percentile",
                 "neutral",
-                "적자·FCF 음수 기업 + 금리 상승 압력 → 할인율·자금조달 민감도 부담",
+                "적자 기업 + 금리 상승 압력 → 할인율·자금조달 민감도 부담",
                 "SFA반도체"
               ],
               "checked_decision_fields_count": 6,
@@ -2451,7 +2456,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -2513,22 +2518,22 @@
           },
           "stage3": {
             "stage": "stage3_quantitative_recommendation_readiness",
-            "score": 0.875,
+            "score": 1.0,
             "decision": {
               "agent": "macro",
               "agent_ko": "거시",
-              "signal": 0.0244,
-              "auditor_signal": 0.0244,
-              "original_recommendation": "매도",
-              "recommendation_label_source": "explicit_packet_label",
+              "signal": -1.0,
+              "auditor_signal": -1.0,
+              "original_recommendation": "",
+              "recommendation_label_source": "macro_continuous_signal_no_categorical_cutoff",
               "auditor_recommendation": "매도",
               "recommendation": "매도",
               "basis": [
-                "raw_macro_label_seen_but_not_primary=SELL"
+                "macro_score 2.00/100",
+                "raw_macro_label_seen_but_not_primary=HOLD"
               ],
               "components": {
-                "positive_terms": 21,
-                "negative_terms": 20
+                "macro_score_signal": -1.0
               },
               "component_weights": {},
               "component_dma_model": {}
@@ -2544,7 +2549,7 @@
               "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
               "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
               "alpha": 0.99,
-              "history_csv": null,
+              "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
               "history_used": false,
               "history_observations": 0,
               "available_models": [
@@ -2560,7 +2565,7 @@
                 "evidence_coverage": 1.0
               },
               "current_signals": {
-                "basis_coverage": 0.5,
+                "basis_coverage": 1.0,
                 "component_coverage": 1.0,
                 "explicit_macro_signal_or_score": 1.0,
                 "evidence_coverage": 1.0
@@ -2602,18 +2607,18 @@
         "decision": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": 0.0244,
-          "auditor_signal": 0.0244,
-          "original_recommendation": "매도",
-          "recommendation_label_source": "explicit_packet_label",
+          "signal": -1.0,
+          "auditor_signal": -1.0,
+          "original_recommendation": "",
+          "recommendation_label_source": "macro_continuous_signal_no_categorical_cutoff",
           "auditor_recommendation": "매도",
           "recommendation": "매도",
           "basis": [
-            "raw_macro_label_seen_but_not_primary=SELL"
+            "macro_score 2.00/100",
+            "raw_macro_label_seen_but_not_primary=HOLD"
           ],
           "components": {
-            "positive_terms": 21,
-            "negative_terms": 20
+            "macro_score_signal": -1.0
           },
           "component_weights": {},
           "component_dma_model": {}
@@ -2641,7 +2646,7 @@
         "prior_policy": "uniform_prior_over_available_agents; no fixed finance/tech/valuation base weights",
         "update_formula": "pi_pred_i = pi_prev_i^alpha / sum_j(pi_prev_j^alpha); pi_post_i = pi_pred_i * predictive_likelihood_i / sum_j(pi_pred_j * predictive_likelihood_j)",
         "alpha": 0.99,
-        "history_csv": null,
+        "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
         "history_used": false,
         "history_observations": 0,
         "available_agents": [
@@ -2662,11 +2667,11 @@
         },
         "current_signals": {
           "finance": 0.1393,
-          "valuation": -0.404,
+          "valuation": -0.1239,
           "tech": 0.0069,
-          "market": 0.1684,
-          "issue": 0.8947,
-          "macro": 0.0244
+          "market": 0.2902,
+          "issue": 0.4286,
+          "macro": -1.0
         },
         "weights": {
           "finance": 0.166667,
@@ -2788,7 +2793,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -2887,29 +2892,27 @@
         "valuation": {
           "agent": "valuation",
           "agent_ko": "가치평가",
-          "signal": -0.404,
-          "auditor_signal": -0.404,
-          "original_recommendation": "매도",
+          "signal": -0.1239,
+          "auditor_signal": -0.1239,
+          "original_recommendation": "보유",
           "recommendation_label_source": "explicit_packet_label",
-          "auditor_recommendation": "매도",
-          "recommendation": "매도",
+          "auditor_recommendation": "보유",
+          "recommendation": "보유",
           "basis": [
-            "DCF 괴리율 -49.79%",
-            "Valuation scorecard 48.76/100",
-            "P/S 1.63배",
-            "peer median P/S 3.81배",
-            "peer P/S gap -57.17%",
+            "DCF 괴리율 25.00%",
+            "Valuation scorecard 47.38/100",
+            "P/S 0.00배",
             "reference universe score 37.26/100",
-            "WACC 12.25%",
-            "validation_status=PASS",
-            "기존 Valuation Agent 내부 판단 참고=매도"
+            "WACC 12.26%",
+            "validation_status=PASS_WITH_WARNINGS",
+            "기존 Valuation Agent 내부 판단 참고=보유"
           ],
           "components": {
-            "dcf_upside": -1.0,
-            "scorecard": -0.3211428571428572,
-            "peer_psr": 1.0,
+            "dcf_upside": 1.0,
+            "scorecard": -0.3605714285714285,
+            "peer_psr": 0.0,
             "reference_universe": -0.5068783068783068,
-            "original_agent_view_reference": -1.0,
+            "original_agent_view_reference": 0.0,
             "validation_penalty": 0.0,
             "credit_risk_overlay": -1.0
           },
@@ -2927,7 +2930,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -2949,11 +2952,11 @@
               "credit_risk_overlay": 1.0
             },
             "current_signals": {
-              "dcf_upside": -1.0,
-              "scorecard": -0.321143,
-              "peer_psr": 1.0,
+              "dcf_upside": 1.0,
+              "scorecard": -0.360571,
+              "peer_psr": 0.0,
               "reference_universe": -0.506878,
-              "original_agent_view_reference": -1.0,
+              "original_agent_view_reference": 0.0,
               "validation_penalty": 0.0,
               "credit_risk_overlay": -1.0
             },
@@ -3012,7 +3015,7 @@
             "lower": 0.166667,
             "upper": 0.166667
           },
-          "weighted_contribution": -0.067333
+          "weighted_contribution": -0.02065
         },
         "tech": {
           "agent": "tech",
@@ -3053,7 +3056,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -3134,21 +3137,21 @@
         "market": {
           "agent": "market",
           "agent_ko": "시장",
-          "signal": 0.1684,
-          "auditor_signal": 0.1684,
+          "signal": 0.2902,
+          "auditor_signal": 0.2902,
           "original_recommendation": "보유",
           "recommendation_label_source": "explicit_packet_label",
           "auditor_recommendation": "보유",
           "recommendation": "보유",
           "basis": [
             "market_score 60.00/100",
-            "연수익률 2.30%",
-            "MDD -28.18%"
+            "연수익률 17.77%",
+            "MDD -31.15%"
           ],
           "components": {
             "market_score": 0.14285714285714285,
-            "annual_return": 0.1534084809447127,
-            "mdd": -0.4541966426858517,
+            "annual_return": 1.0,
+            "mdd": -0.6919786096256686,
             "liquidity": 0.0,
             "volatility": 1.0
           },
@@ -3164,7 +3167,7 @@
             "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
             "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
             "alpha": 0.99,
-            "history_csv": null,
+            "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
             "history_used": false,
             "history_observations": 0,
             "available_models": [
@@ -3183,8 +3186,8 @@
             },
             "current_signals": {
               "market_score": 0.142857,
-              "annual_return": 0.153408,
-              "mdd": -0.454197,
+              "annual_return": 1.0,
+              "mdd": -0.691979,
               "liquidity": 0.0,
               "volatility": 1.0
             },
@@ -3231,24 +3234,24 @@
             "lower": 0.166667,
             "upper": 0.166667
           },
-          "weighted_contribution": 0.028067
+          "weighted_contribution": 0.048367
         },
         "issue": {
           "agent": "issue",
           "agent_ko": "이슈",
-          "signal": 0.8947,
-          "auditor_signal": 0.8947,
+          "signal": 0.4286,
+          "auditor_signal": 0.4286,
           "original_recommendation": "보유",
           "recommendation_label_source": "explicit_packet_label",
           "auditor_recommendation": "보유",
           "recommendation": "보유",
           "basis": [
-            "긍정 키워드 36회",
-            "부정/리스크 키워드 2회"
+            "긍정 키워드 15회",
+            "부정/리스크 키워드 6회"
           ],
           "components": {
-            "positive_terms": 36,
-            "negative_terms": 2
+            "positive_terms": 15,
+            "negative_terms": 6
           },
           "component_weights": {},
           "component_dma_model": {},
@@ -3258,23 +3261,23 @@
             "lower": 0.166667,
             "upper": 0.166667
           },
-          "weighted_contribution": 0.149117
+          "weighted_contribution": 0.071433
         },
         "macro": {
           "agent": "macro",
           "agent_ko": "거시",
-          "signal": 0.0244,
-          "auditor_signal": 0.0244,
-          "original_recommendation": "매도",
-          "recommendation_label_source": "explicit_packet_label",
+          "signal": -1.0,
+          "auditor_signal": -1.0,
+          "original_recommendation": "",
+          "recommendation_label_source": "macro_continuous_signal_no_categorical_cutoff",
           "auditor_recommendation": "매도",
           "recommendation": "매도",
           "basis": [
-            "raw_macro_label_seen_but_not_primary=SELL"
+            "macro_score 2.00/100",
+            "raw_macro_label_seen_but_not_primary=HOLD"
           ],
           "components": {
-            "positive_terms": 21,
-            "negative_terms": 20
+            "macro_score_signal": -1.0
           },
           "component_weights": {},
           "component_dma_model": {},
@@ -3284,10 +3287,10 @@
             "lower": 0.166667,
             "upper": 0.166667
           },
-          "weighted_contribution": 0.004067
+          "weighted_contribution": -0.166667
         }
       },
-      "weighted_signal": 0.1383,
+      "weighted_signal": -0.0431,
       "base_recommendation": "매도",
       "final_recommendation": "매도",
       "adjustment_reasons": [
@@ -3305,24 +3308,24 @@
         "method": "dma_signal_soft_posterior_reject_option_no_fixed_band_v50",
         "formula": "P_current(y=c|F_t)=sum_i pi_i,t * I(label_i,t=c)",
         "selection_policy": "final_recommendation follows stronger Buy-vs-Sell posterior; Hold is reject/no-trade only for tied or unavailable direction; weighted_signal is diagnostic only",
-        "history_csv": null,
+        "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_checkpoint.csv",
         "history_used": false,
         "history_observations": 0,
         "smoothing": 0.5,
         "label_posterior": {
           "매수": 0.0,
-          "보유": 0.666667,
-          "매도": 0.333333
+          "보유": 0.833333,
+          "매도": 0.166667
         },
         "current_label_posterior": {
           "매수": 0.0,
-          "보유": 0.666667,
-          "매도": 0.333333
+          "보유": 0.833333,
+          "매도": 0.166667
         },
         "realized_calibrated_label_posterior": {
           "매수": 0.0,
-          "보유": 0.666667,
-          "매도": 0.333333
+          "보유": 0.833333,
+          "매도": 0.166667
         },
         "final_recommendation": "매도",
         "realized_calibrated_final_recommendation": "매도",
@@ -3345,20 +3348,20 @@
             }
           },
           "valuation": {
-            "current_label": "매도",
+            "current_label": "보유",
             "weight": 0.166667,
             "current_label_source": "current_label_one_hot",
             "current_label_distribution": {
               "매수": 0.0,
-              "보유": 0.0,
-              "매도": 1.0
+              "보유": 1.0,
+              "매도": 0.0
             },
             "history_rows_used": 0,
             "calibration_source": "current_label_distribution_no_realized_history",
             "calibrated_label_distribution": {
               "매수": 0.0,
-              "보유": 0.0,
-              "매도": 1.0
+              "보유": 1.0,
+              "매도": 0.0
             }
           },
           "tech": {
@@ -3433,11 +3436,11 @@
       },
       "core_pillar_summary": {
         "finance_signal": 0.1393,
-        "valuation_signal": -0.404,
+        "valuation_signal": -0.1239,
         "tech_signal": 0.0069,
-        "market_signal": 0.1684,
-        "macro_signal": 0.0244,
-        "issue_signal": 0.8947,
+        "market_signal": 0.2902,
+        "macro_signal": -1.0,
+        "issue_signal": 0.4286,
         "core_positive_count": 2,
         "core_negative_count": 1
       }
@@ -3447,18 +3450,18 @@
         "agent": "finance",
         "company_name": "SFA반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "SFA반도체는 2023년 큰 폭의 영업손실 이후 2024년 영업이익이 흑자전환하며 수익성 개선 가능성을 보였습니다. 다만, 2024년 매출은 감소세를 기록했으며, 최근 1개월 주가 데이터에서는 변동성이 높은 흐름이 관찰됩니다. 2023년과 2024년 연간 수익률은 각각 21.94%, -50.48%로 큰 폭의 등락을 보였으며, 2025년에도 연초 대비 마이너스 수익률을 기록하고 있습니다.",
+        "summary": "SFA반도체는 2023년 매출이 큰 폭으로 감소하며 영업이익이 적자 전환되었으나, 2024년에는 매출 감소세가 둔화되고 순이익이 흑자 전환되는 등 수익성 개선 조짐을 보이고 있습니다. 다만, 영업이익률은 여전히 마이너스 수준으로 본업에서의 수익성 회복 여부는 추가 확인이 필요합니다. 주가는 최근 1개월간 변동성이 관찰되었으며, 연간 수익률은 2023년 반등 이후 2024년 큰 폭의 하락을 경험했습니다.",
         "key_thesis": [
-          "2024년 영업이익이 흑자전환하며 이전의 손실 구간에서 벗어나는 모습을 보였습니다.",
-          "2024년 ROE가 4.11%로 양수로 전환되며 자본 대비 수익성이 개선될 가능성을 시사합니다.",
-          "2023년과 2024년 모두 긍정적인 잉여현금흐름(FCF)을 기록하며 현금 창출 능력을 유지하고 있습니다.",
-          "2024년 부채비율이 25.22%로 낮아져 재무 건전성이 개선되었습니다."
+          "2024년 순이익이 흑자 전환되며 수익성 개선 가능성을 시사합니다.",
+          "2023년 매출 감소폭(-37.44%) 대비 2024년 매출 감소폭(-8.48%)이 둔화되었습니다.",
+          "2021년 이후 지속적으로 양의 값을 유지하고 있는 잉여현금흐름(FCF)은 현금 창출 능력을 보여줍니다.",
+          "2025년 9월 기준, 주가는 이동평균선(MA20) 대비 높은 수준(1.0115)을 유지하며 단기 모멘텀을 나타냅니다."
         ],
         "key_risks": [
-          "2024년 매출성장률이 -8.48%로 감소세를 보였으며, 향후 매출 회복 여부가 중요합니다.",
-          "2024년 영업이익률이 -0.01%로 여전히 마이너스에 가까워 수익성 개선 추세 확인이 필요합니다.",
+          "2023년 및 2024년 영업이익률이 마이너스(-)를 기록하며 본업에서의 수익성 확보가 여전히 과제입니다.",
           "2024년 연간 MDD가 -62.3%로 매우 높아 주가 변동성에 따른 투자 위험이 큽니다.",
-          "2025년 연초 대비 수익률이 -2.76%로 마이너스를 기록하고 있으며, 최근 1개월 주가 데이터에서도 하락세가 관찰됩니다."
+          "2024년 연수익률이 -50.48%로 큰 폭의 하락을 기록하며 투자 성과에 부정적인 영향을 미쳤습니다.",
+          "2023년 ROE가 -2.99%로 음수이며, 2024년에도 4.11%로 낮은 수준에 머물러 자본 효율성이 아직 미흡합니다."
         ],
         "audit_trace": {
           "original_claim_count": 9,
@@ -3483,10 +3486,11 @@
           "stage3_decision_readiness": 1.0
         },
         "auditor_issues": [
-          "possible unit/scale mismatch: -50.48%",
+          "possible unit/scale mismatch: -37.44%",
           "possible unit/scale mismatch: -8.48%",
-          "possible unit/scale mismatch: -62.3%",
-          "same-metric scale inconsistency suspected for mdd: ratio≈52.0 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5989304812834219)",
+          "unmatched numeric claim: -62.3%",
+          "possible unit/scale mismatch: -50.48%",
+          "same-metric scale inconsistency suspected for mdd: ratio≈53.7 (raw_payload.latest_stock_metric.annual_mdd_%=-31.15; raw_payload.latest_recent_stock_row.mdd=-0.5804303278688528)",
           "framework criterion not visible: capital_dilution"
         ],
         "auditor_recommendation": "보유",
@@ -3514,9 +3518,9 @@
         "agent": "market",
         "company_name": "SFA반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "SFA반도체는 AI 투자 확대에 따른 반도체 후공정 산업의 높은 성장 잠재력과 최근 주가 상승 모멘텀을 바탕으로 긍정적인 전망을 보입니다. 그러나 불확실한 거시 경제 환경과 경쟁 심화 가능성은 보유 의견을 유지하는 주요 근거입니다.",
+        "summary": "AI 반도체 후공정 산업의 높은 성장 잠재력과 최근 주가 모멘텀은 긍정적입니다. 그러나 거시 경제 불확실성과 경쟁 심화 가능성을 고려하여 '보유' 의견을 제시합니다.",
         "key_risks": [
-          "LLM 호출 실패로 최신 정성 해석은 제한됩니다: Expecting ',' delimiter: line 152 column 6 (char 4489)",
+          "LLM 호출 실패로 최신 정성 해석은 제한됩니다: Expecting ',' delimiter: line 160 column 6 (char 4534)",
           "밸류체인 위치 확인: 후공정/패키징/테스트"
         ],
         "audit_trace": {
@@ -3541,20 +3545,22 @@
           "stage3_decision_readiness": 1.0
         },
         "auditor_issues": [
-          "unmatched numeric claim: 4489",
-          "unmatched numeric claim: 4489"
+          "possible unit/scale mismatch: 160",
+          "possible unit/scale mismatch: 4534",
+          "possible unit/scale mismatch: 160",
+          "possible unit/scale mismatch: 4534"
         ],
         "auditor_recommendation": "보유",
-        "auditor_signal": 0.1684,
+        "auditor_signal": 0.2902,
         "auditor_decision_basis": [
           "market_score 60.00/100",
-          "연수익률 2.30%",
-          "MDD -28.18%"
+          "연수익률 17.77%",
+          "MDD -31.15%"
         ],
         "auditor_signal_components": {
           "market_score": 0.14285714285714285,
-          "annual_return": 0.1534084809447127,
-          "mdd": -0.4541966426858517,
+          "annual_return": 1.0,
+          "mdd": -0.6919786096256686,
           "liquidity": 0.0,
           "volatility": 1.0
         }
@@ -3629,8 +3635,8 @@
           "tech_full_appendix_json": null,
           "tech_chair_summary_json": "data/반도체/SFA반도체/tech/tech_chair_summary.json",
           "tech_chair_summary_md": "data/반도체/SFA반도체/tech/sfa_semicon_tech_chair_summary.md",
-          "tech_history_feature_json": "",
-          "tech_history_feature_csv": "",
+          "tech_history_feature_json": "data/반도체/SFA반도체/tech/tech_history_features_2025-10-31.json",
+          "tech_history_feature_csv": "data/반도체/SFA반도체/tech/tech_history_features_2025-10-31.csv",
           "tech_json": "data/반도체/SFA반도체/tech/sfa_semicon_tech.json",
           "tech_agent_packet_json": "data/반도체/SFA반도체/tech/sfa_semicon_tech_agent_packet.json"
         },
@@ -3668,32 +3674,27 @@
         "agent": "valuation",
         "company_name": "SFA반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 1,506원이고 현재가 3,000원 대비 괴리율은 -49.79%입니다. peer 대비 P/S는 1.63배로 비교기업 중앙값 3.81배 대비 -57.17% 수준입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 37.26/100, label=EXPENSIVE입니다.",
+        "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 4,095원 대비 괴리율은 확인 제한입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 37.26/100, label=EXPENSIVE입니다.",
         "key_thesis": [
-          "DCF: 내재주가 1,506원, 현재가 3,000원, 괴리율 -49.79%.",
-          "Peer P/S: 대상 1.63배 vs 비교기업 중앙값 3.81배, gap -57.17%.",
+          "DCF: 내재주가 확인 제한, 현재가 4,095원, 괴리율 확인 제한.",
+          "Peer P/S: 대상 확인 제한배 vs 비교기업 중앙값 확인 제한배, gap 확인 제한.",
           "Reference Universe: 208개 반도체 universe, 후공정/패키징/테스트 peer group 45개, valuation proxy 37.26/100(EXPENSIVE).",
-          "Valuation scorecard: 48.76/100, label=VALUATION_NEUTRAL, validation=PASS.",
-          "할인율/가치: WACC 12.25%, DCF 기업가치 2,778.5억원, 지분가치 2,477.4억원."
+          "Valuation scorecard: 47.38/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
+          "할인율/가치: WACC 12.26%, DCF 기업가치 1,201.1억원, 지분가치 -54.6억원."
         ],
         "key_risks": [
-          "WACC가 12.25%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+          "WACC가 12.26%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
           "Reference universe의 credit proxy가 MEDIUM_RISK로 나타나 가치 매력과 재무/신용 리스크를 함께 봐야 합니다.",
           "가격 리스크: MDD -73.62%로 변동성/낙폭 리스크 확인이 필요합니다.",
-          "변동성: 연환산 변동성 48.57% 수준입니다."
+          "변동성: 연환산 변동성 47.88% 수준입니다."
         ],
         "metrics": {
-          "original_agent_view_reference": "매도",
-          "implied_price_krw": 1506.3897957446104,
-          "current_price_krw": 3000.0,
-          "upside_downside_pct": -0.4978700680851299,
-          "wacc": 0.12246794370495107,
-          "enterprise_value": 277853148800.2667,
-          "equity_value": 247741322244.26672,
-          "target_psr": 1.6340109675835146,
-          "peer_median_psr": 3.8148640994813015,
-          "psr_gap": -0.5716725615977546,
-          "valuation_scorecard_score": 48.76,
+          "original_agent_view_reference": "보유",
+          "current_price_krw": 4095.0,
+          "wacc": 0.12261701223090907,
+          "enterprise_value": 120114563289.63129,
+          "equity_value": -5463505683.368713,
+          "valuation_scorecard_score": 47.38,
           "valuation_scorecard_label": "VALUATION_NEUTRAL",
           "reference_universe_rows": 208,
           "target_peer_group": "후공정/패키징/테스트",
@@ -3701,7 +3702,7 @@
           "valuation_proxy_score": 37.25925925925926,
           "valuation_proxy_label": "EXPENSIVE",
           "credit_proxy_label": "MEDIUM_RISK",
-          "validation_status": "PASS"
+          "validation_status": "PASS_WITH_WARNINGS"
         },
         "audit_trace": {
           "original_claim_count": 3,
@@ -3723,20 +3724,25 @@
           "Reference universe의 valuation proxy와 credit proxy 괴리"
         ],
         "output_files": {
-          "workbook_xlsx": "data/반도체/SFA반도체/valuation/sfa_valuation_workbook.xlsx",
-          "metrics_json": "data/반도체/SFA반도체/valuation/sfa_valuation_metrics.json",
-          "dashboard_payload_json": "data/반도체/SFA반도체/valuation/sfa_dashboard_payload.json",
-          "validation_json": "data/반도체/SFA반도체/valuation/sfa_valuation_validation.json",
-          "report_md": "data/반도체/SFA반도체/valuation/sfa_valuation_report.md",
-          "source_map_json": "data/반도체/SFA반도체/valuation/sfa_source_map.json"
+          "workbook_xlsx": "data/반도체/SFA반도체/valuation/sfa_semicon_valuation_workbook.xlsx",
+          "metrics_json": "data/반도체/SFA반도체/valuation/sfa_semicon_valuation_metrics.json",
+          "dashboard_payload_json": "data/반도체/SFA반도체/valuation/sfa_semicon_dashboard_payload.json",
+          "validation_json": "data/반도체/SFA반도체/valuation/sfa_semicon_valuation_validation.json",
+          "report_md": "data/반도체/SFA반도체/valuation/sfa_semicon_valuation_report.md",
+          "source_map_json": "data/반도체/SFA반도체/valuation/sfa_semicon_source_map.json"
         },
         "validation": {
-          "status": "PASS",
+          "status": "PASS_WITH_WARNINGS",
           "issues": [
             {
-              "severity": "INFO",
-              "code": "NO_MAJOR_WARNINGS",
-              "message": "주요 validation warning 없음"
+              "severity": "LOW",
+              "code": "NO_SHARE_COUNT",
+              "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+            },
+            {
+              "severity": "MEDIUM",
+              "code": "NEGATIVE_EQUITY_VALUE",
+              "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
             }
           ],
           "audit_trail": [
@@ -3748,12 +3754,7 @@
             {
               "step": "price_history",
               "status": "OK",
-              "rows": 1078
-            },
-            {
-              "step": "share_count",
-              "status": "OK",
-              "shares_outstanding": 164460303.0
+              "rows": 1162
             },
             {
               "step": "reference_universe",
@@ -3762,18 +3763,18 @@
             },
             {
               "step": "market_cap",
-              "status": "OK",
-              "market_cap": 1685718105750.0
+              "status": "INFO_NOT_AVAILABLE",
+              "market_cap": null
             },
             {
               "step": "liquidity_proxy",
               "status": "OK",
-              "avg_trading_value_20d": 130416634941.0
+              "avg_trading_value_20d": 6162777112.75
             },
             {
               "step": "workbook_available",
               "status": "OK",
-              "path": "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\valuation\\sfa_valuation_workbook.xlsx"
+              "path": "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\valuation\\sfa_semicon_valuation_workbook.xlsx"
             }
           ],
           "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
@@ -3787,27 +3788,25 @@
         },
         "auditor_issues": [
           "same-metric scale inconsistency suspected for wacc: ratio≈14225931169514.3 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-          "same-metric scale inconsistency suspected for fcf: ratio≈37659863549462.5 (metrics.dcf.assumed_fcf_margin=0.09085876556521817; metrics.dcf.pv_fcf=113543727887.34233; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=8.26280462142039)"
+          "same-metric scale inconsistency suspected for fcf: ratio≈1249220397157.1 (metrics.dcf.assumed_fcf_margin=0.039331254556694374; metrics.dcf.pv_fcf=49133405438.00146)"
         ],
-        "auditor_recommendation": "매도",
-        "auditor_signal": -0.404,
+        "auditor_recommendation": "보유",
+        "auditor_signal": -0.1239,
         "auditor_decision_basis": [
-          "DCF 괴리율 -49.79%",
-          "Valuation scorecard 48.76/100",
-          "P/S 1.63배",
-          "peer median P/S 3.81배",
-          "peer P/S gap -57.17%",
+          "DCF 괴리율 25.00%",
+          "Valuation scorecard 47.38/100",
+          "P/S 0.00배",
           "reference universe score 37.26/100",
-          "WACC 12.25%",
-          "validation_status=PASS",
-          "기존 Valuation Agent 내부 판단 참고=매도"
+          "WACC 12.26%",
+          "validation_status=PASS_WITH_WARNINGS",
+          "기존 Valuation Agent 내부 판단 참고=보유"
         ],
         "auditor_signal_components": {
-          "dcf_upside": -1.0,
-          "scorecard": -0.3211428571428572,
-          "peer_psr": 1.0,
+          "dcf_upside": 1.0,
+          "scorecard": -0.3605714285714285,
+          "peer_psr": 0.0,
           "reference_universe": -0.5068783068783068,
-          "original_agent_view_reference": -1.0,
+          "original_agent_view_reference": 0.0,
           "validation_penalty": 0.0,
           "credit_risk_overlay": -1.0
         }
@@ -3816,18 +3815,18 @@
         "agent": "issue",
         "company_name": "SFA반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "SFA반도체는 최근 반도체 장비 관련주로 분류되어 주가 상승세를 보였으며, 특히 HBM(고대역폭 메모리) 관련 시장의 성장과 AI 반도체 생태계 확장에 따른 후공정 장비 수요 증가가 주목받고 있다. 삼성전자가 2대 주주라는 점도 긍정적인 요소로 작용하고 있다. 그러나 일부 종목에서 단기 급등 부담과 실적 우려가 제기되고 있으며, 외국인 투자자금 이탈 종목으로도 언급되어 투자 심리 위축 가능성이 존재한다.",
+        "summary": "SFA반도체는 최근 반도체 장비 관련주로 분류되어 주가 상승세를 보이고 있으며, 특히 HBM(고대역폭 메모리) 관련주로 언급되기도 한다. 삼성전자가 2대 주주라는 점도 투자 포인트로 작용한다. 다만, 일부 종목의 단기 급등 부담과 실적 우려, 외국인 자금 이탈 등의 부정적 요인도 함께 나타나고 있다.",
         "key_thesis": [
-          "반도체 장비 관련주로서의 부각: 최근 여러 뉴스에서 SFA반도체가 반도체 장비 관련주로 언급되며 주가 상승률을 기록했다. (예: 9.73%, 9.38%, 8.46%, 14.29%, 15.60%)",
-          "AI 및 HBM 시장 성장 수혜 기대: AI 서버 수요 폭증으로 인한 엔터프라이즈 SSD 검사 장비 수주 가능성이 언급되었으며, 이는 HBM 관련 시장 성장과 연관될 수 있다.",
-          "삼성전자와의 전략적 관계: 삼성전자가 SFA반도체의 2대 주주라는 점은 안정적인 사업 기반 및 협력 가능성을 시사한다.",
-          "후공정 장비 시장 확대: 전기차부터 AI 서버까지 후공정 장비의 전방위적 영토 확장이 언급되며 관련 시장의 성장 가능성을 보여준다."
+          "반도체 장비 테마 강세: SFA반도체는 반도체 장비 관련주로 분류되어 주가 상승률이 높게 나타나는 뉴스가 다수 확인된다. (예: HPSP, 아이에스티이와 함께 주가 상승률 언급)",
+          "AI 반도체 생태계 성장: AI 반도체 수요 증가가 반도체 업종 전반에 긍정적인 영향을 미치고 있으며, SFA반도체 역시 이러한 흐름에 편승할 가능성이 있다.",
+          "삼성전자와의 관계: 삼성전자가 SFA반도체의 2대 주주라는 점은 안정적인 투자 기반을 제공할 수 있다.",
+          "정책 및 실적 이슈: 반도체, 제약·바이오, 2차전지 등 정책 및 실적, 글로벌 이슈가 맞물린 시장 상황에서 반도체 소부장 종목들이 강세를 보인다는 언급이 있다."
         ],
         "key_risks": [
-          "외국인 투자자금 이탈 종목으로 언급: 최근 외국인 투자자들이 이탈하는 종목 중 하나로 SFA반도체가 언급되어 수급 측면에서의 부담이 존재한다.",
-          "단기 급등 부담 및 실적 우려: 일부 반도체 관련 종목에서 단기 급등에 따른 부담과 실적 우려가 제기되고 있으며, 이는 SFA반도체에도 영향을 미칠 수 있다.",
-          "개별 이슈 및 수급 변화에 따른 변동성: 개별 이슈와 수급 변화에 따라 주가 변동성이 확대될 수 있다는 점이 명시되어 있다.",
-          "데이터 부족: 내부 키워드 정보가 전혀 없어 기업의 구체적인 사업 전략이나 강점에 대한 직접적인 분석이 어렵다."
+          "외국인 자금 이탈: 일부 종목에서 외국인 자금이 이탈하는 모습을 보였으며, SFA반도체도 개별 이슈와 수급 변화에 따라 외국인 자금이 이탈하는 종목으로 언급되었다.",
+          "단기 급등 부담 및 실적 우려: 일부 반도체 종목에서 단기 급등에 따른 부담과 실적 우려가 투자 심리를 위축시키는 요인으로 작용하고 있다. SFA반도체 역시 이러한 맥락에서 벗어나지 않을 수 있다.",
+          "개별 이슈에 따른 투자 심리 위축: 일부 종목은 개별 이슈에 따른 투자 심리 위축이 나타나고 있으며, 이는 SFA반도체에도 영향을 줄 수 있다.",
+          "수요 둔화 가능성: 자동차 센서 부문의 투자 축소 우려, 프로브카드 및 전구체 시장의 수요 둔화, 후공정 장비 및 유통 부문의 실적 우려 등이 언급되어, 반도체 산업 전반의 수요 변동 가능성을 시사한다."
         ],
         "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
         "metrics": {
@@ -3854,10 +3853,10 @@
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
         "watch_points": [
-          "외국인 투자자 수급 동향: 외국인 투자자들의 매수/매도 추이를 지속적으로 모니터링하여 수급 변화에 따른 주가 영향을 파악해야 한다.",
-          "실적 발표 및 가시성: 향후 발표될 실적과 실적 개선의 가시성을 면밀히 확인하여 투자 심리 위축 가능성을 점검해야 한다.",
-          "AI 및 HBM 관련 수주 현황: 엔터프라이즈 SSD 검사 장비 등 AI 및 HBM 관련 사업에서의 구체적인 수주 현황 및 전망을 파악하는 것이 중요하다.",
-          "반도체 장비 시장 전반의 투자 사이클: 글로벌 반도체 기업들의 투자 사이클과 연동되는 반도체 장비 시장의 전반적인 흐름을 주시해야 한다."
+          "외국인 투자자 수급 동향: 외국인 투자자들의 매수/매도 추이를 지속적으로 모니터링하여 수급 변화에 따른 주가 변동성을 파악해야 한다.",
+          "실적 발표 및 가시성: 향후 발표될 실적과 실적 가시성에 대한 시장의 평가를 주시해야 한다. 특히 AI 관련 수요 증가가 실제 실적으로 이어지는지 여부가 중요하다.",
+          "AI 반도체 시장 성장세 지속 여부: AI 반도체 시장의 성장세가 지속될 경우, 후공정 장비 업체인 SFA반도체에 긍정적인 영향을 미칠 수 있다.",
+          "경쟁사 동향 및 기술 발전: HBM 등 고성능 반도체 관련 기술 발전 및 경쟁사의 동향을 파악하여 SFA반도체의 경쟁력을 평가해야 한다."
         ],
         "output_files": {
           "issue_json": "data/반도체/SFA반도체/issue/sfa_semicon_issue.json",
@@ -3872,159 +3871,159 @@
           "stage3_decision_readiness": 0.7222
         },
         "auditor_recommendation": "보유",
-        "auditor_signal": 0.8947,
+        "auditor_signal": 0.4286,
         "auditor_decision_basis": [
-          "긍정 키워드 36회",
-          "부정/리스크 키워드 2회"
+          "긍정 키워드 15회",
+          "부정/리스크 키워드 6회"
         ],
         "auditor_signal_components": {
-          "positive_terms": 36,
-          "negative_terms": 2
+          "positive_terms": 15,
+          "negative_terms": 6
         }
       },
       {
         "agent": "macro",
         "company_name": "SFA반도체",
         "industry_type": "deeptech_semiconductor",
-        "summary": "현재 매크로 환경은 중립적인 수준으로, 금리 및 환율 변동성이 크지 않으나 고금리 장기화 가능성과 지정학적 리스크는 여전히 잠재적 부담 요인으로 작용합니다. 반도체 섹터는 AI 관련 수요 증가 기대감과 함께 원달러 환율 변동성에 주목할 필요가 있습니다.",
+        "summary": "현재 매크로 환경은 중립적인 수준으로 평가되며, 리스크 레벨은 'medium'으로 판단됩니다. 전반적으로 유동성 및 신용 환경은 안정적인 흐름을 보이고 있으나, 환율 변동성과 일부 금리 지표의 움직임은 주목할 필요가 있습니다. 이러한 환경은 반도체 딥테크 기업에 제한적인 영향을 미칠 것으로 예상됩니다.",
         "key_thesis": [
-          "전체 시장 20일 수익률 양수 → 시장/섹터 방향성 우호",
-          "한국 시장 20일 수익률 양수 → 시장/섹터 방향성 우호",
-          "미국 시장 20일 수익률 양수 → 시장/섹터 방향성 우호",
-          "반도체 섹터 20일 수익률 양수 → 시장/섹터 방향성 우호"
+          "국고채_3년 하락 → 유동성 환경 개선",
+          "cd금리_91일 하락 → 유동성 환경 개선",
+          "원달러 고수준 구간 하락 → 환율 부담 완화",
+          "10년-2년 스프레드 확대 → 경기 정상화/수요 개선 신호"
         ],
         "key_risks": [
-          "원달러 환율 레벨(1381.4)이 과거 분포 상단에 위치하여 과도한 환율 상승 시 글로벌 수요 둔화 우려 증폭 가능성",
-          "국고채 10년물 금리(2.786%) 및 미국 국채 10년물 금리(4.416%)가 과거 분포 상단에 위치하여 고금리 장기화 시 성장주 밸류에이션 할인 요인으로 작용 가능성",
-          "미국 국채 10년-2년 스프레드(0.526%)가 과거 분포 상단에 위치하여 경기 침체 가능성에 대한 잠재적 우려"
+          "원달러 환율 레벨 (1423.2원) 및 변동성",
+          "미국 국채 10년물 레벨 (4.101%) 및 상승 압력",
+          "글로벌 AI Capex 사이클의 불확실성"
         ],
         "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
         "metrics": {
-          "macro_score": -3,
-          "macro_signal": "SELL",
-          "risk_level": "MEDIUM_HIGH",
+          "macro_score": 2,
+          "macro_signal": "HOLD",
+          "risk_level": "NEUTRAL",
           "ecos_daily": {
-            "국고채_10년_level": 2.786,
-            "국고채_10년_diff": 0.0,
+            "국고채_10년_level": 3.061,
+            "국고채_10년_diff": 0.011,
             "국고채_10년_zone": "neutral",
             "국고채_10년_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 3.385,
-              "low": 1.706,
+              "lookback_observations": 2861,
+              "high": 3.362,
+              "low": 1.731,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "국고채_3년_level": 2.347,
-            "국고채_3년_diff": 0.0,
+            "국고채_3년_level": 2.716,
+            "국고채_3년_diff": -0.016,
             "국고채_3년_zone": "neutral",
             "국고채_3년_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 3.307,
-              "low": 1.281,
+              "lookback_observations": 2861,
+              "high": 3.29,
+              "low": 1.308,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "콜금리_level": 2.582,
-            "콜금리_diff": 0.0,
+            "콜금리_level": 2.511,
+            "콜금리_diff": 0.004,
             "콜금리_zone": "neutral",
             "콜금리_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 3.4512,
-              "low": 0.75,
+              "lookback_observations": 2861,
+              "high": 3.429,
+              "low": 0.76,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "cd금리_91일_level": 2.59,
-            "cd금리_91일_diff": 0.0,
+            "cd금리_91일_level": 2.55,
+            "cd금리_91일_diff": -0.01,
             "cd금리_91일_zone": "neutral",
             "cd금리_91일_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 3.58,
-              "low": 1.09,
+              "lookback_observations": 2861,
+              "high": 3.56,
+              "low": 1.1,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "국고채_10년_3년_스프레드": 0.439,
+            "국고채_10년_3년_스프레드": 0.345,
             "국고채_10년_3년_스프레드_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 0.5059999999999999,
-              "low": 0.0889999999999999,
+              "lookback_observations": 2861,
+              "high": 0.5,
+              "low": 0.0919999999999996,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "원달러_level": 1381.4,
-            "원달러_diff": 0.0,
+            "원달러_level": 1423.2,
+            "원달러_diff": -9.8,
             "원달러_zone": "high",
             "원달러_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 1338.7,
-              "low": 1127.6399999999999,
+              "lookback_observations": 2861,
+              "high": 1357.6,
+              "low": 1129.0,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "신용스프레드_bbb-_level": 6.322,
-            "신용스프레드_bbb-_diff": 0.0,
+            "신용스프레드_bbb-_level": 6.256,
+            "신용스프레드_bbb-_diff": 0.003,
             "신용스프레드_bbb-_zone": "low",
-            "신용스프레드_aa-_level": 0.57,
-            "신용스프레드_aa-_diff": 0.0,
-            "신용스프레드_aa-_zone": "neutral"
+            "신용스프레드_aa-_level": 0.406,
+            "신용스프레드_aa-_diff": 0.003,
+            "신용스프레드_aa-_zone": "low"
           },
           "external_daily": {
-            "미국_국채_10년_2년_스프레드": 0.526,
-            "미국_국채_10년_2년_스프레드_diff": 0.0,
+            "미국_국채_10년_2년_스프레드": 0.501,
+            "미국_국채_10년_2년_스프레드_diff": 0.018,
             "미국_국채_10년_2년_스프레드_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 0.5901999926567075,
-              "low": -0.3580001831054691,
+              "lookback_observations": 2861,
+              "high": 0.5780000686645508,
+              "low": -0.3449999237060543,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "미국_국채_10년_level": 4.416,
-            "미국_국채_10년_diff": 0.0,
-            "미국_국채_10년_zone": "high",
+            "미국_국채_10년_level": 4.101,
+            "미국_국채_10년_diff": 0.008,
+            "미국_국채_10년_zone": "neutral",
             "미국_국채_10년_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 4.097200107574463,
-              "low": 1.5194000244140624,
+              "lookback_observations": 2861,
+              "high": 4.186999797821045,
+              "low": 1.5390000343322754,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "미국_국채_13주_level": 4.232,
-            "미국_국채_13주_diff": 0.0,
+            "미국_국채_13주_level": 3.718,
+            "미국_국채_13주_diff": -0.039,
             "미국_국채_13주_zone": "neutral",
             "미국_국채_13주_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 4.710000038146973,
-              "low": 0.0949999988079071,
+              "lookback_observations": 2861,
+              "high": 4.5929999351501465,
+              "low": 0.1030000001192092,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "달러인덱스_dxy_level": 99.33,
-            "달러인덱스_dxy_diff": 0.0,
+            "달러인덱스_dxy_level": 99.8,
+            "달러인덱스_dxy_diff": 0.27,
             "달러인덱스_dxy_zone": "neutral",
             "달러인덱스_dxy_criteria": {
               "method": "empirical_percentile",
-              "lookback_observations": 2708,
-              "high": 104.26000213623048,
-              "low": 93.5740005493164,
+              "lookback_observations": 2861,
+              "high": 104.16000366210938,
+              "low": 93.83999633789062,
               "high_q": 0.8,
               "low_q": 0.2
             },
-            "유가_평균_diff": 0.0,
-            "유가_wti_diff": 0.0,
-            "유가_brent_diff": 0.0,
-            "구리_diff": 0.0,
-            "미국_하이일드_스프레드_level": 3.32,
-            "미국_하이일드_스프레드_diff": 0.01
+            "유가_평균_diff": 0.24,
+            "유가_wti_diff": 0.41,
+            "유가_brent_diff": 0.07,
+            "구리_diff": -0.0125,
+            "미국_하이일드_스프레드_level": 2.94,
+            "미국_하이일드_스프레드_diff": 0.09
           },
           "news_signal": {
             "positive_keyword_count": 0,
@@ -4052,32 +4051,32 @@
           "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
         },
         "watch_points": [
-          "{\"indicator\": \"원달러 환율\", \"current\": \"1381.4로 과거 분포 상단에 위치\", \"threshold\": \"지속적인 상승 또는 1400선 돌파 시 수요 둔화 우려 증폭\", \"semiconductor_relevance\": \"수출 비중 높은 반도체 기업의 실적 및 경쟁력에 직접적 영향\"}",
-          "{\"indicator\": \"미국 국채 10년물 금리\", \"current\": \"4.416%로 과거 분포 상단에 위치\", \"threshold\": \"4.5% 이상 지속 시 성장주 밸류에이션 부담 가중\", \"semiconductor_relevance\": \"고금리 환경은 반도체 딥테크 기업의 투자 및 자금 조달 비용 증가 요인\"}",
-          "{\"indicator\": \"AI Capex 사이클 (HBM/첨단패키징 수요)\", \"current\": \"글로벌 AI Capex 사이클에 따른 HBM/첨단패키징 수요 증가 기대감\", \"threshold\": \"수요 증가세 둔화 또는 예상치 하회 시 섹터 성장성 둔화 우려\", \"semiconductor_relevance\": \"반도체 딥테크 기업의 핵심 성장 동력으로 직접적인 영향\"}"
+          "{\"indicator\": \"원달러 환율\", \"current\": \"1423.2원으로 과거 분포 대비 높은 수준에 근접\", \"threshold\": \"1357.6원 초과 시 추가적인 원화 약세 및 수출 기업 실적 영향 확대 우려\", \"semiconductor_relevance\": \"수출 비중이 높은 반도체 기업의 수익성에 직접적인 영향\"}",
+          "{\"indicator\": \"미국 국채 10년물\", \"current\": \"4.101%로 과거 분포 대비 높은 수준\", \"threshold\": \"4.187% 초과 시 글로벌 유동성 축소 및 성장주 밸류에이션 할인 압력 증가\", \"semiconductor_relevance\": \"고금리 환경은 반도체 딥테크 기업의 투자 및 밸류에이션에 부정적 영향\"}",
+          "{\"indicator\": \"미국 국채 10년물 - 2년물 스프레드\", \"current\": \"0.501%로 과거 분포 대비 중간 수준\", \"threshold\": \"0.578% 초과 시 경기 침체 우려 완화 및 금리 인상 사이클 종료 기대감 상승\", \"semiconductor_relevance\": \"경기 전망 변화는 반도체 수요에 중요한 선행 지표\"}"
         ],
         "output_files": {
-          "macro_signal_json": "data/반도체/SFA반도체/macro/macro_signal_20260525.json",
-          "macro_signal_csv": "data/반도체/SFA반도체/macro/macro_signal_20260525.csv",
-          "macro_report_md": "data/반도체/SFA반도체/macro/macro_report_20260525.md",
+          "macro_signal_json": "data/반도체/SFA반도체/macro/macro_signal_20260527.json",
+          "macro_signal_csv": "data/반도체/SFA반도체/macro/macro_signal_20260527.csv",
+          "macro_report_md": "data/반도체/SFA반도체/macro/macro_report_20260527.md",
           "macro_json": "data/반도체/SFA반도체/macro/sfa_semicon_macro.json",
           "macro_agent_packet_json": "data/반도체/SFA반도체/macro/sfa_semicon_macro_agent_packet.json"
         },
         "auditor_status": "PASS",
-        "auditor_actual_match": 0.9583,
+        "auditor_actual_match": 1.0,
         "auditor_stage_scores": {
           "stage1_basic_consistency": 1.0,
           "stage2_framework": 1.0,
-          "stage3_decision_readiness": 0.875
+          "stage3_decision_readiness": 1.0
         },
         "auditor_recommendation": "매도",
-        "auditor_signal": 0.0244,
+        "auditor_signal": -1.0,
         "auditor_decision_basis": [
-          "raw_macro_label_seen_but_not_primary=SELL"
+          "macro_score 2.00/100",
+          "raw_macro_label_seen_but_not_primary=HOLD"
         ],
         "auditor_signal_components": {
-          "positive_terms": 21,
-          "negative_terms": 20
+          "macro_score_signal": -1.0
         }
       }
     ],
@@ -4104,7 +4103,7 @@
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_kipris_family_normalized.csv",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_kipris_patents_normalized.csv",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_kipris_plus_claim_request_targets.csv",
-      "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\macro_signal_20260525.csv",
+      "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\macro_signal_20260527.csv",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\finance\\finance_standardize_manifest.json",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\finance\\SFA반도체_finance.json",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\finance\\SFA반도체_finance_agent_packet.json",
@@ -4120,7 +4119,7 @@
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_tech_evidence_harvest.json",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\issue\\sfa_semicon_issue.json",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\issue\\sfa_semicon_issue_agent_packet.json",
-      "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\macro_signal_20260525.json",
+      "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\macro_signal_20260527.json",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\sfa_semicon_macro.json",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\sfa_semicon_macro_agent_packet.json",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_kipris_bibliographic_normalized_summary.md",
@@ -4132,7 +4131,7 @@
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_tech_excel_quantified_metrics.md",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech\\sfa_semicon_tech_formula_rules.md",
       "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\issue\\sfa_semicon_issue_report.md",
-      "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\macro_report_20260525.md",
+      "C:\\Agent_6.9\\data\\반도체\\SFA반도체\\macro\\macro_report_20260527.md",
       "C:\\Agent_6.9\\data\\반도체\\_sector_common\\data\\Issue_Integration.xlsx"
     ],
     "web_items": [],

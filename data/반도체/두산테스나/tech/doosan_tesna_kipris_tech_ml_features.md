@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\두산테스나\tech\doosan_tesna_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\두산테스나\tech\doosan_tesna_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T22:33:22
+- generated_at: 2026-05-27T08:14:22
 
 ## 2. Core Counts
 - total_patents: 6

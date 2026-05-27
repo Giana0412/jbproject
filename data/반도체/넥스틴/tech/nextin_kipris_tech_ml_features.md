@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\넥스틴\tech\nextin_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\넥스틴\tech\nextin_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T22:09:00
+- generated_at: 2026-05-27T00:50:10
 
 ## 2. Core Counts
 - total_patents: 30

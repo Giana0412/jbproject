@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\원익머트리얼즈\tech\wonik_materials_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\원익머트리얼즈\tech\wonik_materials_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T22:21:02
+- generated_at: 2026-05-27T03:57:18
 
 ## 2. Core Counts
 - total_patents: 30

@@ -2,31 +2,26 @@
   "agent": "valuation",
   "company_name": "리노공업",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 11,116원이고 현재가 96,800원 대비 괴리율은 -88.52%입니다. peer 대비 P/S는 1.26배로 비교기업 중앙값 3.44배 대비 -63.39% 수준입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 61.91/100, label=ATTRACTIVE입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 51,500원 대비 괴리율은 확인 제한입니다. 208개 반도체 reference universe에서는 후공정/패키징/테스트 기준 valuation proxy 61.91/100, label=ATTRACTIVE입니다.",
   "key_thesis": [
-    "DCF: 내재주가 11,116원, 현재가 96,800원, 괴리율 -88.52%.",
-    "Peer P/S: 대상 1.26배 vs 비교기업 중앙값 3.44배, gap -63.39%.",
+    "DCF: 내재주가 확인 제한, 현재가 51,500원, 괴리율 확인 제한.",
+    "Peer P/S: 대상 확인 제한배 vs 비교기업 중앙값 확인 제한배, gap 확인 제한.",
     "Reference Universe: 208개 반도체 universe, 후공정/패키징/테스트 peer group 45개, valuation proxy 61.91/100(ATTRACTIVE).",
-    "Valuation scorecard: 53.49/100, label=VALUATION_NEUTRAL, validation=PASS.",
-    "할인율/가치: WACC 14.22%, DCF 기업가치 8,227.0억원, 지분가치 8,471.9억원."
+    "Valuation scorecard: 53.62/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
+    "할인율/가치: WACC 13.24%, DCF 기업가치 0원, 지분가치 -348.1억원."
   ],
   "key_risks": [
-    "WACC가 14.22%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 13.24%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "가격 리스크: MDD -49.60%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 47.25% 수준입니다."
+    "변동성: 연환산 변동성 42.68% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "매도",
-    "implied_price_krw": 11116.23445656712,
-    "current_price_krw": 96800.0,
-    "upside_downside_pct": -0.885162867184224,
-    "wacc": 0.14217400391326582,
-    "enterprise_value": 822695193514.7249,
-    "equity_value": 847188792968.7249,
-    "target_psr": 1.2581221117117993,
-    "peer_median_psr": 3.4365834576839958,
-    "psr_gap": -0.6339032276667941,
-    "valuation_scorecard_score": 53.49,
+    "original_agent_view_reference": "보유",
+    "current_price_krw": 51500.0,
+    "wacc": 0.13237541881374626,
+    "enterprise_value": 0.0,
+    "equity_value": -34814668593.0,
+    "valuation_scorecard_score": 53.62,
     "valuation_scorecard_label": "VALUATION_NEUTRAL",
     "reference_universe_rows": 208,
     "target_peer_group": "후공정/패키징/테스트",
@@ -34,7 +29,7 @@
     "valuation_proxy_score": 61.91111111111112,
     "valuation_proxy_label": "ATTRACTIVE",
     "credit_proxy_label": "LOW_RISK",
-    "validation_status": "PASS"
+    "validation_status": "PASS_WITH_WARNINGS"
   },
   "audit_trace": {
     "original_claim_count": 3,
@@ -64,29 +59,29 @@
     "source_map_json": "data/반도체/리노공업/valuation/leeno_source_map.json"
   },
   "validation": {
-    "status": "PASS",
+    "status": "PASS_WITH_WARNINGS",
     "issues": [
       {
-        "severity": "INFO",
-        "code": "NO_MAJOR_WARNINGS",
-        "message": "주요 validation warning 없음"
+        "severity": "LOW",
+        "code": "NO_SHARE_COUNT",
+        "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+      },
+      {
+        "severity": "MEDIUM",
+        "code": "NEGATIVE_EQUITY_VALUE",
+        "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
       }
     ],
     "audit_trail": [
       {
         "step": "normalized_financials",
         "status": "OK",
-        "rows": 5
+        "rows": 4
       },
       {
         "step": "price_history",
         "status": "OK",
-        "rows": 1212
-      },
-      {
-        "step": "share_count",
-        "status": "OK",
-        "shares_outstanding": 76211850.0
+        "rows": 1153
       },
       {
         "step": "reference_universe",
@@ -95,52 +90,49 @@
       },
       {
         "step": "market_cap",
-        "status": "OK",
-        "market_cap": 7377307080000.0
+        "status": "INFO_NOT_AVAILABLE",
+        "market_cap": null
       },
       {
         "step": "liquidity_proxy",
         "status": "OK",
-        "avg_trading_value_20d": 131703750560.0
+        "avg_trading_value_20d": 27387198137.5
       },
       {
-        "step": "workbook_created",
+        "step": "workbook_available",
         "status": "OK",
-        "path": "C:\\Agent_6.8\\data\\반도체\\리노공업\\valuation\\leeno_valuation_workbook.xlsx"
+        "path": "C:\\Agent_6.9\\data\\반도체\\리노공업\\valuation\\leeno_valuation_workbook.xlsx"
       }
     ],
     "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
   },
   "auditor_status": "PASS",
-  "auditor_actual_match": 0.9511,
+  "auditor_actual_match": 0.9756,
   "auditor_stage_scores": {
-    "stage1_basic_consistency": 0.8533,
+    "stage1_basic_consistency": 0.9267,
     "stage2_framework": 1.0,
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈903858369895948.2 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈14878104929485.7 (metrics.dcf.assumed_fcf_margin=0.25; metrics.dcf.pv_fcf=361372954255.8904; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.36202412664168)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈17789403204657.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.7073332664448813; metrics.wacc.cost_of_equity=0.13743999598669288; metrics.wacc.pre_tax_cost_of_debt=0.055)"
   ],
-  "auditor_recommendation": "매도",
-  "auditor_signal": -0.1412,
+  "auditor_recommendation": "보유",
+  "auditor_signal": 0.145,
   "auditor_decision_basis": [
-    "DCF 괴리율 -88.52%",
-    "Valuation scorecard 53.49/100",
-    "P/S 1.26배",
-    "peer median P/S 3.44배",
-    "peer P/S gap -63.39%",
+    "DCF 괴리율 25.00%",
+    "Valuation scorecard 53.62/100",
+    "P/S 0.00배",
     "reference universe score 61.91/100",
-    "WACC 14.22%",
-    "validation_status=PASS",
-    "기존 Valuation Agent 내부 판단 참고=매도"
+    "WACC 13.24%",
+    "validation_status=PASS_WITH_WARNINGS",
+    "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": -1.0,
-    "scorecard": -0.18599999999999994,
-    "peer_psr": 1.0,
+    "dcf_upside": 1.0,
+    "scorecard": -0.18228571428571436,
+    "peer_psr": 0.0,
     "reference_universe": 0.19746031746031767,
-    "original_agent_view_reference": -1.0,
+    "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0
   }

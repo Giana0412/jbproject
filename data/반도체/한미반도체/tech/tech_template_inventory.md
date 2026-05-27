@@ -1,7 +1,7 @@
 # Tech Template Inventory - 한미반도체 (hanmi)
 
-- source: `data\반도체\_sector_common\templates`
-- reference: `data\반도체\한미반도체\tech\_template_refs`
+- source: `data/반도체/_sector_common/templates`
+- reference: `data/반도체/한미반도체/tech/_template_refs`
 - template_count: 2
 
 ## Templates
