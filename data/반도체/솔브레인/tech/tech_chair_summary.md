@@ -183,10 +183,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 솔브레인 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-27T02:29:50
+- 생성 시각: 2026-05-27T18:24:46
 - 종합 점수: 78.95/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 154개
+- 원천 문서 수: 155개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -214,17 +214,17 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/솔브레인/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: 솔브레인은 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 소폭 반등하며 회복세를 보이고 있습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 매출성장률이 2.3%로 반등하며 이전의 역성장에서 벗어나는 모습을 보였습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 솔브레인은 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 소폭 반등하며 회복세를 보였다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 매출성장률이 2.3%로 양수 전환되며 이전의 역성장에서 벗어나는 흐름을 보였다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] sales: 863356156458.0 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] 영업이익률은 2023년 15.8%에서 2024년 19.5%로 개선되었으며, ROE는 2023년 14.3%에서 2024년 11.5%로 하락했습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률이 19.5%로 2023년 15.8% 대비 개선되었습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 자유현금흐름(FCF)이 1,668억 원으로 2023년 916억 원 대비 크게 증가했습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2024년 ROE가 11.5%로 2023년 14.3% 대비 하락하여 자본 대비 수익성이 다소 둔화되었습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] 영업이익률은 2023년 15.8%에서 2024년 19.5%로 개선되었으나, ROE는 2023년 14.3%에서 2024년 11.5%로 하락했다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률이 19.5%로 전년 대비 개선되며 수익성 지표가 긍정적인 방향을 나타냈다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 자유현금흐름(FCF)이 1,668억 원으로 전년 대비 크게 증가하며 현금 창출 능력이 강화되었다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2024년 ROE가 11.5%로 전년 대비 하락하여 자본 대비 수익성이 둔화되는 모습을 보였다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] report_core_points: 영업이익률: 솔브레인 2024 기준 영업이익률 값은 19.45%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
@@ -280,7 +280,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EC%86%94%EB%B8%8C%EB%A0%88%EC%9D%B8+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: URL 확인 제한
+  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "OK",
-  "created_at": "2026-05-27T02:28:12",
+  "created_at": "2026-05-27T18:23:23",
   "company_dir": "soulbrain",
   "company": "솔브레인",
   "field": "반도체",
@@ -17,46 +17,76 @@
   "agents": [
     {
       "agent": "macro",
-      "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-27T02:27:51",
-      "ended_at": "2026-05-27T02:27:51",
-      "company_dir": "soulbrain",
-      "company": "솔브레인",
-      "field": "반도체",
-      "reason": "data_intake가 --skip-network로 실행되어 macro_intake 네트워크 수집을 생략했습니다."
+      "status": "DONE",
+      "module": "data_intake.macro_intake.runner",
+      "function": "run_macro_intake",
+      "started_at": "2026-05-27T18:17:34",
+      "ended_at": "2026-05-27T18:23:23"
     },
     {
       "agent": "market",
       "status": "DONE",
       "module": "data_intake.market_intake.runner",
       "function": "run_market_intake",
-      "started_at": "2026-05-27T02:27:51",
-      "ended_at": "2026-05-27T02:28:12"
+      "started_at": "2026-05-27T18:17:34",
+      "ended_at": "2026-05-27T18:17:55"
     },
     {
       "agent": "issue",
       "status": "DONE",
       "module": "data_intake.issue_intake.runner",
       "function": "run_issue_intake",
-      "started_at": "2026-05-27T02:27:51",
-      "ended_at": "2026-05-27T02:27:53"
+      "started_at": "2026-05-27T18:17:34",
+      "ended_at": "2026-05-27T18:17:36"
     },
     {
       "agent": "finance",
-      "status": "SKIPPED_NETWORK_DISABLED",
-      "started_at": "2026-05-27T02:27:51",
-      "ended_at": "2026-05-27T02:27:52",
+      "status": "PARTIAL",
+      "created_at": "2026-05-27T18:18:55",
+      "started_at": "2026-05-27T18:17:37",
+      "ended_at": "2026-05-27T18:18:55",
       "company_dir": "soulbrain",
       "company": "솔브레인",
       "field": "반도체",
       "stock_code": "357780",
-      "reason": "data_intake가 --skip-network로 실행되어 DART/주가/KIND 기반 finance_intake를 호출하지 않았습니다. 기존 finance 산출물이 있으면 finance_agent가 직접 읽습니다.",
-      "direct_command_example": "python -m data_intake.finance_intake.runner --mode all --stock 357780 --sector 반도체"
+      "mode": "all",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "start_date": null,
+      "end_date": null,
+      "force_fetch": false,
+      "steps": [
+        {
+          "name": "warning",
+          "status": "FAILED",
+          "started_at": "2026-05-27T18:17:38",
+          "ended_at": "2026-05-27T18:17:56",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x7ff63b74e415+77285]\n\tGetHandleVerifier [0x0x7ff63b74e470+77376]\n\t(No symbol) [0x0x7ff63b519a6a]\n\t(No symbol) [0x0x7ff63b554d50]\n\t(No symbol) [0x0x7ff63b55278e]\n\t(No symbol) [0x0x7ff63b5a602e]\n\t(No symbol) [0x0x7ff63b5a57c0]\n\t(No symbol) [0x0x7ff63b5983e3]\n\t(No symbol) [0x0x7ff63b561521]\n\t(No symbol) [0x0x7ff63b5622b3]\n\tGetHandleVerifier [0x0x7ff63ba31efd+3107021]\n\tGetHandleVerifier [0x0x7ff63ba2c29d+3083373]\n\tGetHandleVerifier [0x0x7ff63ba4bedd+3213485]\n\tGetHandleVerifier [0x0x7ff63b76884e+184862]\n\tGetHandleVerifier [0x0x7ff63b77055f+216879]\n\tGetHandleVerifier [0x0x7ff63b757084+113236]\n\tGetHandleVerifier [0x0x7ff63b757239+113673]\n\tGetHandleVerifier [0x0x7ff63b73e298+11368]\n\tBaseThreadInitThunk [0x0x7fffbb79259d+29]\n\tRtlUserThreadStart [0x0x7fffbd2caf78+40]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 753, in _step\n    result = func()\n             ^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 780, in <lambda>\n    step_jobs.append((\"warning\", lambda: run_warning_optional(WarningConfig(mode=\"update\", days=1))))\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 329, in run_warning_optional\n    run_warning(cfg)\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 271, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 276, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 372, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 468, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x7ff63b74e415+77285]\n\tGetHandleVerifier [0x0x7ff63b74e470+77376]\n\t(No symbol) [0x0x7ff63b519a6a]\n\t(No symbol) [0x0x7ff63b554d50]\n\t(No symbol) [0x0x7ff63b55278e]\n\t(No symbol) [0x0x7ff63b5a602e]\n\t(No symbol) [0x0x7ff63b5a57c0]\n\t(No symbol) [0x0x7ff63b5983e3]\n\t(No symbol) [0x0x7ff63b561521]\n\t(No symbol) [0x0x7ff63b5622b3]\n\tGetHandleVerifier [0x0x7ff63ba31efd+3107021]\n\tGetHandleVerifier [0x0x7ff63ba2c29d+3083373]\n\tGetHandleVerifier [0x0x7ff63ba4bedd+3213485]\n\tGetHandleVerifier [0x0x7ff63b76884e+184862]\n\tGetHandleVerifier [0x0x7ff63b77055f+216879]\n\tGetHandleVerifier [0x0x7ff63b757084+113236]\n\tGetHandleVerifier [0x0x7ff63b757239+113673]\n\tGetHandleVerifier [0x0x7ff63b73e298+11368]\n\tBaseThreadInitThunk [0x0x7fffbb79259d+29]\n\tRtlUserThreadStart [0x0x7fffbd2caf78+40]\n\n"
+        },
+        {
+          "name": "financial",
+          "status": "OK",
+          "started_at": "2026-05-27T18:17:38",
+          "ended_at": "2026-05-27T18:18:41"
+        },
+        {
+          "name": "stock",
+          "status": "OK",
+          "started_at": "2026-05-27T18:17:38",
+          "ended_at": "2026-05-27T18:18:55"
+        }
+      ]
     },
     {
       "pipeline": "tech_intake",
       "status": "READY_WITHOUT_AGENT",
-      "created_at": "2026-05-27T02:28:12",
+      "created_at": "2026-05-27T18:18:26",
       "field": "반도체",
       "company_dir": "soulbrain",
       "company": "솔브레인",
@@ -113,80 +143,80 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:27:52",
-          "ended_at": "2026-05-27T02:27:56",
+          "started_at": "2026-05-27T18:17:37",
+          "ended_at": "2026-05-27T18:17:43",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir soulbrain"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:27:56",
-          "ended_at": "2026-05-27T02:27:58",
+          "started_at": "2026-05-27T18:17:43",
+          "ended_at": "2026-05-27T18:17:44",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:27:58",
-          "ended_at": "2026-05-27T02:27:59",
+          "started_at": "2026-05-27T18:17:44",
+          "ended_at": "2026-05-27T18:17:46",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:27:59",
-          "ended_at": "2026-05-27T02:28:00",
+          "started_at": "2026-05-27T18:17:46",
+          "ended_at": "2026-05-27T18:17:48",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:28:00",
-          "ended_at": "2026-05-27T02:28:00",
+          "started_at": "2026-05-27T18:17:48",
+          "ended_at": "2026-05-27T18:17:49",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:28:00",
-          "ended_at": "2026-05-27T02:28:00",
+          "started_at": "2026-05-27T18:17:49",
+          "ended_at": "2026-05-27T18:17:49",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name 솔브레인 --company-slug soulbrain"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:28:00",
-          "ended_at": "2026-05-27T02:28:04",
+          "started_at": "2026-05-27T18:17:49",
+          "ended_at": "2026-05-27T18:18:04",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_patent_semantic_fallback.py --company-dir soulbrain --company 솔브레인"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:28:04",
-          "ended_at": "2026-05-27T02:28:08",
+          "started_at": "2026-05-27T18:18:04",
+          "ended_at": "2026-05-27T18:18:12",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ip_ml.py --company-dir soulbrain"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:28:08",
-          "ended_at": "2026-05-27T02:28:12",
+          "started_at": "2026-05-27T18:18:12",
+          "ended_at": "2026-05-27T18:18:23",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ml_signal.py --company-dir soulbrain --company 솔브레인"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T02:28:12",
-          "ended_at": "2026-05-27T02:28:12",
+          "started_at": "2026-05-27T18:18:23",
+          "ended_at": "2026-05-27T18:18:23",
           "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.9\\data\\반도체\\솔브레인\\tech --slug soulbrain --company-name 솔브레인"
         }
       ],
@@ -310,17 +340,17 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-27T02:27:55",
-      "started_at": "2026-05-27T02:27:53",
+      "created_at": "2026-05-27T18:19:03",
+      "started_at": "2026-05-27T18:17:55",
       "company": "솔브레인",
       "company_dir": "soulbrain",
-      "skip_network": true,
+      "skip_network": false,
       "years": 5,
       "start_date": "2021-01-01",
-      "end_date": "2025-10-31",
+      "end_date": "2026-05-27",
       "collection_range": {
         "start_date": "2021-01-01",
-        "end_date": "2025-10-31"
+        "end_date": "2026-05-27"
       },
       "outputs": {
         "intake_dir": "data/반도체/솔브레인/valuation/intake",
@@ -342,45 +372,46 @@
         "reference_universe_summary_json": "data/반도체/솔브레인/valuation/intake/valuation_reference_universe_summary.json"
       },
       "counts": {
-        "raw_dart_accounts": 0,
+        "raw_dart_accounts": 771,
         "normalized_financial_years": 5,
-        "price_rows": 1162,
-        "share_count_rows": 0,
-        "market_snapshot_metric_count": 1,
+        "price_rows": 1318,
+        "share_count_rows": 15,
+        "market_snapshot_metric_count": 19,
         "peer_rows": 5,
         "reference_universe_rows": 208,
         "reference_focus_rows": 40,
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 288500.0,
+        "latest_close": 412500.0,
         "first_close": 291400.0,
-        "return_total": -0.009951956074124912,
-        "return_1y": 0.2850779510022272,
-        "volatility_annualized": 0.41351831200603884,
+        "return_total": 0.41557995881949217,
+        "return_1y": 1.55259900990099,
+        "volatility_annualized": 0.4815312832091917,
         "mdd": -0.5757410932825673,
-        "high_52w": 293000.0,
+        "high_52w": 501000.0,
         "low_52w": 156000.0,
-        "shares_outstanding": null,
-        "market_cap": null,
-        "latest_volume": 16410.0,
-        "latest_trading_value": 4734285000.0,
-        "avg_trading_value_20d": 13621411500.0,
-        "avg_volume_20d": 52374.25,
-        "turnover_latest": null,
-        "turnover_20d": null,
-        "price_rows": 1162,
+        "shares_outstanding": 7778566.0,
+        "market_cap": 3208658475000.0,
+        "latest_volume": 102338.0,
+        "latest_trading_value": 42214425000.0,
+        "avg_trading_value_20d": 25889089275.0,
+        "avg_volume_20d": 58316.35,
+        "turnover_latest": 0.013156409549009419,
+        "turnover_20d": 0.007497056655429805,
+        "price_rows": 1318,
         "price_start": "2021-01-04",
-        "price_end": "2025-09-30"
+        "price_end": "2026-05-27"
       },
       "share_summary": {
-        "shares_outstanding": null,
-        "share_count_year": null,
-        "share_count_source": null
+        "shares_outstanding": 7778566.0,
+        "share_count_year": 2025,
+        "share_count_class": "합계",
+        "share_count_source": "OpenDART_stockTotqySttus"
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-27T02:27:53",
+        "created_at": "2026-05-27T18:17:55",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 30,
@@ -425,20 +456,34 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-27T02:27:53"
+        "exported_at": "2026-05-27T18:17:55"
       },
       "diagnostics": [
-        "skip_network=True: live DART/price collection skipped by user option.",
-        "local financial fallback loaded rows=5 from C:\\Agent_6.9\\data\\반도체\\솔브레인\\finance\\솔브레인_재무데이터.csv.",
-        "financial rows merged with local fallback: primary=0, fallback=5, merged=5.",
+        "DART API key detected for valuation intake.",
+        "DART corp_code resolved from cache for 솔브레인/357780.",
+        "DART financial rows collected: 2021=125, 2022=129, 2023=136, 2024=176, 2025=205",
+        "local financial fallback loaded rows=4 from C:\\Agent_6.9\\data\\반도체\\솔브레인\\finance\\솔브레인_재무.csv.",
+        "yfinance price rows for 357780.KQ: 1318",
+        "price provider selected: yfinance, rows=1318",
         "local price fallback loaded rows=1162 from C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_price_history.csv.",
-        "price rows merged with local fallback: primary=0, fallback=1162, merged=1162.",
-        "Market snapshot enriched with live/derived metrics count=1."
+        "DART corp_code resolved from cache for 솔브레인/357780.",
+        "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
+        "peer:nepes: local price fallback loaded rows=1097 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
+        "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
+        "peer:hanmi: local price fallback loaded rows=1163 from C:\\Agent_6.9\\data\\반도체\\한미반도체\\valuation\\intake\\valuation_price_history.csv.",
+        "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
+        "peer:hansol: local price fallback loaded rows=1163 from C:\\Agent_6.9\\data\\반도체\\한솔케미칼\\valuation\\intake\\valuation_price_history.csv.",
+        "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
+        "peer:duksan: local price fallback loaded rows=1162 from C:\\Agent_6.9\\data\\반도체\\덕산테코피아\\valuation\\intake\\valuation_price_history.csv.",
+        "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
+        "peer:ltc: local price fallback loaded rows=1161 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
+        "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
+        "Market snapshot enriched with live/derived metrics count=19."
       ],
-      "as_of_date": "2025-10-31",
+      "as_of_date": "",
       "eval_valuation_enhancer": {
         "version": "v35",
-        "as_of_date": "2025-10-31",
+        "as_of_date": "",
         "intake_files": [
           "company_profile.json",
           "financials_raw.csv",
@@ -453,8 +498,8 @@
           "cross_agent_signals_for_valuation.json"
         ],
         "row_counts": {
-          "financials_normalized": 4,
-          "price_history": 1162,
+          "financials_normalized": 5,
+          "price_history": 1318,
           "shares_outstanding": 12,
           "dilution_events": 1,
           "peer_multiples": 5,

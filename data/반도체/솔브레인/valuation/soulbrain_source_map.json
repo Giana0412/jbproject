@@ -1,10 +1,10 @@
 {
   "company_dir": "soulbrain",
   "company": "솔브레인",
-  "created_at": "2026-05-27T02:28:15",
-  "data_cutoff_applied": "2025-10-31",
+  "created_at": "2026-05-27T18:23:28",
+  "data_cutoff_applied": null,
   "input_source_map": {
-    "created_at": "2026-05-27T02:27:55",
+    "created_at": "2026-05-27T18:19:03",
     "company": "솔브레인",
     "company_dir": "soulbrain",
     "stock_code": "357780",
@@ -67,24 +67,38 @@
       "workbook_xlsx_policy": "Do not create, overwrite, or modify *_valuation_workbook.xlsx during intake."
     },
     "diagnostics": [
-      "skip_network=True: live DART/price collection skipped by user option.",
-      "local financial fallback loaded rows=5 from C:\\Agent_6.9\\data\\반도체\\솔브레인\\finance\\솔브레인_재무데이터.csv.",
-      "financial rows merged with local fallback: primary=0, fallback=5, merged=5.",
+      "DART API key detected for valuation intake.",
+      "DART corp_code resolved from cache for 솔브레인/357780.",
+      "DART financial rows collected: 2021=125, 2022=129, 2023=136, 2024=176, 2025=205",
+      "local financial fallback loaded rows=4 from C:\\Agent_6.9\\data\\반도체\\솔브레인\\finance\\솔브레인_재무.csv.",
+      "yfinance price rows for 357780.KQ: 1318",
+      "price provider selected: yfinance, rows=1318",
       "local price fallback loaded rows=1162 from C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_price_history.csv.",
-      "price rows merged with local fallback: primary=0, fallback=1162, merged=1162.",
-      "Market snapshot enriched with live/derived metrics count=1."
+      "DART corp_code resolved from cache for 솔브레인/357780.",
+      "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
+      "peer:nepes: local price fallback loaded rows=1097 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
+      "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
+      "peer:hanmi: local price fallback loaded rows=1163 from C:\\Agent_6.9\\data\\반도체\\한미반도체\\valuation\\intake\\valuation_price_history.csv.",
+      "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
+      "peer:hansol: local price fallback loaded rows=1163 from C:\\Agent_6.9\\data\\반도체\\한솔케미칼\\valuation\\intake\\valuation_price_history.csv.",
+      "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
+      "peer:duksan: local price fallback loaded rows=1162 from C:\\Agent_6.9\\data\\반도체\\덕산테코피아\\valuation\\intake\\valuation_price_history.csv.",
+      "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
+      "peer:ltc: local price fallback loaded rows=1161 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
+      "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
+      "Market snapshot enriched with live/derived metrics count=19."
     ],
     "loader_diagnostics": {
-      "price_history_loaded_rows": 1162,
-      "price_history_rows_before_cutoff": 1162,
+      "price_history_loaded_rows": 1078,
+      "price_history_rows_before_cutoff": 1318,
       "price_history_loaded_from": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_price_history.csv",
       "financial_rows_before_cutoff": 5,
-      "financial_rows_after_cutoff": 5,
-      "raw_account_rows_before_cutoff": 0,
-      "raw_account_rows_after_cutoff": 0,
-      "share_count_rows_before_cutoff": 0,
-      "share_count_rows_after_cutoff": 0,
-      "data_cutoff_applied": "2025-10-31",
+      "financial_rows_after_cutoff": 4,
+      "raw_account_rows_before_cutoff": 771,
+      "raw_account_rows_after_cutoff": 566,
+      "share_count_rows_before_cutoff": 15,
+      "share_count_rows_after_cutoff": 15,
+      "data_cutoff_applied": null,
       "market_snapshot_sources": {
         "market_snapshot_json": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_market_snapshot.json",
         "market_snapshot_csv": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_market_snapshot.csv"
@@ -93,7 +107,8 @@
         "company_peer_rows": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_peer_input.csv"
       },
       "assumption_sources": {
-        "company_assumptions_json": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_assumptions.json"
+        "company_assumptions_json": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_assumptions.json",
+        "company_valuation_assumptions_csv": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\valuation_assumptions.csv"
       },
       "recognized_company_intake_files": {
         "eval_price_history_v45.csv": "C:\\Agent_6.9\\data\\반도체\\솔브레인\\valuation\\intake\\eval_price_history_v45.csv",

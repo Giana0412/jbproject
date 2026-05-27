@@ -2,27 +2,32 @@
   "agent": "valuation",
   "company_name": "솔브레인",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 288,500원 대비 괴리율은 확인 제한입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 43.31/100, label=FAIR입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 매수였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 200,249원이고 현재가 159,600원 대비 괴리율은 25.47%입니다. peer 대비 P/S는 1.68배로 비교기업 중앙값 3.60배 대비 -53.28% 수준입니다. 208개 반도체 reference universe에서는 소재 기준 valuation proxy 43.31/100, label=FAIR입니다.",
   "key_thesis": [
-    "DCF: 내재주가 확인 제한, 현재가 288,500원, 괴리율 확인 제한.",
-    "Peer P/S: 대상 확인 제한배 vs 비교기업 중앙값 확인 제한배, gap 확인 제한.",
+    "DCF: 내재주가 200,249원, 현재가 159,600원, 괴리율 25.47%.",
+    "Peer P/S: 대상 1.68배 vs 비교기업 중앙값 3.60배, gap -53.28%.",
     "Reference Universe: 208개 반도체 universe, 소재 peer group 26개, valuation proxy 43.31/100(FAIR).",
-    "Valuation scorecard: 51.78/100, label=VALUATION_NEUTRAL, validation=PASS.",
-    "할인율/가치: WACC 11.28%, DCF 기업가치 9,474.1억원, 지분가치 6,122.4억원."
+    "Valuation scorecard: 77.44/100, label=VALUATION_ATTRACTIVE, validation=PASS.",
+    "할인율/가치: WACC 13.33%, DCF 기업가치 14,469.1억원, 지분가치 15,576.5억원."
   ],
   "key_risks": [
-    "WACC가 11.28%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "WACC가 13.33%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
     "가격 리스크: MDD -57.57%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 41.35% 수준입니다."
+    "변동성: 연환산 변동성 40.18% 수준입니다."
   ],
   "metrics": {
-    "original_agent_view_reference": "보유",
-    "current_price_krw": 288500.0,
-    "wacc": 0.11282742930976006,
-    "enterprise_value": 947411258465.4613,
-    "equity_value": 612236789158.4613,
-    "valuation_scorecard_score": 51.78,
-    "valuation_scorecard_label": "VALUATION_NEUTRAL",
+    "original_agent_view_reference": "매수",
+    "implied_price_krw": 200249.01280946867,
+    "current_price_krw": 159600.0,
+    "upside_downside_pct": 0.25469306271596914,
+    "wacc": 0.1333486691905885,
+    "enterprise_value": 1446913938990.2974,
+    "equity_value": 1557650162573.2974,
+    "target_psr": 1.6804442968382558,
+    "peer_median_psr": 3.596871865225227,
+    "psr_gap": -0.5328039586050056,
+    "valuation_scorecard_score": 77.44,
+    "valuation_scorecard_label": "VALUATION_ATTRACTIVE",
     "reference_universe_rows": 208,
     "target_peer_group": "소재",
     "target_peer_group_size": 26,
@@ -62,21 +67,26 @@
     "status": "PASS",
     "issues": [
       {
-        "severity": "LOW",
-        "code": "NO_SHARE_COUNT",
-        "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+        "severity": "INFO",
+        "code": "NO_MAJOR_WARNINGS",
+        "message": "주요 validation warning 없음"
       }
     ],
     "audit_trail": [
       {
         "step": "normalized_financials",
         "status": "OK",
-        "rows": 5
+        "rows": 4
       },
       {
         "step": "price_history",
         "status": "OK",
-        "rows": 1162
+        "rows": 1078
+      },
+      {
+        "step": "share_count",
+        "status": "OK",
+        "shares_outstanding": 7778566.0
       },
       {
         "step": "reference_universe",
@@ -85,13 +95,13 @@
       },
       {
         "step": "market_cap",
-        "status": "INFO_NOT_AVAILABLE",
-        "market_cap": null
+        "status": "OK",
+        "market_cap": 3208658475000.0
       },
       {
         "step": "liquidity_proxy",
         "status": "OK",
-        "avg_trading_value_20d": 13621411500.0
+        "avg_trading_value_20d": 25889089275.0
       },
       {
         "step": "workbook_available",
@@ -109,26 +119,28 @@
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈31759308953257.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.6540732480241553; metrics.wacc.cost_of_equity=0.13424439488144932; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈3222143063385.8 (metrics.dcf.assumed_fcf_margin=0.11031838447245539; metrics.dcf.pv_fcf=355461617291.8511)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈35470260960000.0 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈13639398812183.3 (metrics.dcf.assumed_fcf_margin=0.21815095526467124; metrics.dcf.pv_fcf=623538815821.232; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=8.49760691783423)"
   ],
-  "auditor_recommendation": "보유",
-  "auditor_signal": 0.0616,
+  "auditor_recommendation": "매수",
+  "auditor_signal": 0.452,
   "auditor_decision_basis": [
-    "DCF 괴리율 25.00%",
-    "Valuation scorecard 51.78/100",
-    "P/S 0.00배",
+    "DCF 괴리율 25.47%",
+    "Valuation scorecard 77.44/100",
+    "P/S 1.68배",
+    "peer median P/S 3.60배",
+    "peer P/S gap -53.28%",
     "reference universe score 43.31/100",
-    "WACC 11.28%",
+    "WACC 13.33%",
     "validation_status=PASS",
-    "기존 Valuation Agent 내부 판단 참고=보유"
+    "기존 Valuation Agent 내부 판단 참고=매수"
   ],
   "auditor_signal_components": {
     "dcf_upside": 1.0,
-    "scorecard": -0.23485714285714282,
-    "peer_psr": 0.0,
+    "scorecard": 0.4982857142857142,
+    "peer_psr": 1.0,
     "reference_universe": -0.3340659340659341,
-    "original_agent_view_reference": 0.0,
+    "original_agent_view_reference": 1.0,
     "validation_penalty": 0.0,
     "credit_risk_overlay": 0.0
   }

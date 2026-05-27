@@ -2,176 +2,66 @@
 
 ## 1. Overview
 
-개인투자자가 접근하기 어려운 딥테크 상장기업의 **재무 체력, 시장성, 기술/IP, 독립 가치평가, 이슈, 거시환경**을 6개 전문 에이전트가 분석하고, **First Auditor**와 **Chair Agent**가 검증·통합해 설명 가능한 투자 보고서와 대시보드용 산출물을 생성하는 프로젝트입니다.
+AlphaProve는 개인투자자가 직접 해석하기 어려운 딥테크 상장기업의 **재무/주가, 시장 경쟁력, 기술/IP 역량, 독립 가치평가, 뉴스·이슈, 거시환경**을 6개 전문 에이전트가 나누어 분석하고, **First Auditor**와 **Chair Agent**가 검증·통합해 설명 가능한 투자 판단과 대시보드 산출물을 생성하는 프로젝트입니다.
 
-이 README는 기존 실행 흐름을 유지하되, 최신 구조인 **6개 전문 에이전트 + 3단계 First Auditor + 개인투자자용 Chair 보고서** 기준으로 보완한 실행 안내입니다.
+핵심 산출물은 **BUY / HOLD / SELL**, **Weighted Signal**, **개인투자자용 설명 보고서**, **Audit Trail**, **Valuation Workbook / Dashboard Payload**, 그리고 **DMA 기반 성능평가 결과**입니다.  
+이 README는 최신 구조인 **6 Specialist Agents + First Auditor 3-Stage Validation + Chair Agent + Google Sheets History Store + Report Quality Evaluation** 기준으로 정리한 최종 실행 안내입니다.
+
+---
 
 ## 2. System Architecture
 
-<p align="center">
-  <img src="docs/images/alphaprove_system_architecture.png" width="950" alt="AlphaProve System Architecture" />
-</p>
-
-<details>
-<summary>Mermaid source</summary>
-
 ```mermaid
-flowchart TD
-    A["Data Intake<br/>Finance / Market / Tech·IP / Valuation / Issue / Macro Data"]
+flowchart TB
+    DI["Data Intake & Monthly Cutoff<br/>Finance / Market / Tech·IP / Valuation / Issue / Macro"]
 
-    subgraph B["6 Specialist Agents"]
+    subgraph AG["6 Specialist Agents"]
       direction LR
-      F["Finance Agent<br/>재무 안정성·수익성 분석"]
-      M["Market Agent<br/>주가·수급·시장 신호 분석"]
-      T["Tech Agent<br/>기술성·특허/IP 분석"]
-      V["Valuation Agent<br/>DCF·Peer·가치평가 분석"]
-      I["Issue Agent<br/>뉴스·이슈 해석"]
-      C["Macro Agent<br/>금리·환율·경기 환경 분석"]
+      F["Finance<br/>재무/주가·수익성·현금흐름"]
+      M["Market<br/>수급·피어·시장 신호"]
+      T["Tech<br/>기술성·특허/IP·Tech-to-Value"]
+      V["Valuation<br/>DCF·WACC·Peer·Football Field"]
+      I["Issue<br/>뉴스·공시·이슈 신호"]
+      C["Macro<br/>금리·환율·경기·정책 환경"]
     end
 
-    A --> F
-    A --> M
-    A --> T
-    A --> V
-    A --> I
-    A --> C
-
-    %% Valuation Agent side output
-    V --> D["Dashboard / Workbook<br/>Valuation Agent direct output"]
-
     subgraph AU["First Auditor (3-Stage Validation)"]
-      direction LR
-      AU1["1차<br/>숫자·단위·내부 일관성 검증"]
-      AU2["2차<br/>딥테크·가치평가·특허/IP 프레임워크 검증"]
-      AU3["3차<br/>최종 투자 방향성 신호 정리"]
+      direction TB
+      AU1["1단계<br/>숫자·단위·스케일·기업 범위 검증"]
+      AU2["2단계<br/>딥테크·가치평가·특허/IP 프레임워크 검증"]
+      AU3["3단계<br/>Chair 전달용 방향성 신호 정리"]
       AU1 --> AU2 --> AU3
     end
 
-    F --> AU1
-    M --> AU1
-    T --> AU1
-    V --> AU1
-    I --> AU1
-    C --> AU1
-
     CH["Chair Agent<br/>6개 에이전트 결과 통합<br/>가중 종합 판단"]
+    OUT["최종 산출물<br/>BUY / HOLD / SELL<br/>Weighted Signal<br/>개인투자자용 설명 보고서<br/>Audit Trail"]
+    PERF["성능지표<br/>DMA Backtest<br/>월별·누적 수익률<br/>초과수익률"]
+    DASH["Valuation Workbook<br/>Dashboard Payload"]
+    GS["Google Sheets History Store<br/>agent snapshots / run results / chunk payloads"]
+
+    DI --> AG
+    AG <--> AU
     AU3 --> CH
-
-    O["최종 산출물<br/>BUY / HOLD / SELL<br/>Weighted Signal<br/>개인투자자용 설명 보고서<br/>Audit Trail"]
-    CH --> O
+    CH --> OUT
+    V -. "독립 가치평가 산출물" .-> DASH
+    DASH --> OUT
+    OUT --> PERF
+    OUT --> GS
+    PERF --> GS
 ```
 
-</details>
-
-
-> AlphaProve는 Finance, Market, Tech, Valuation, Issue, Macro의 6개 전문 에이전트가 병렬 분석을 수행하고,  
-> First Auditor가 3단계 검증을 거친 뒤, Chair Agent가 최종 투자 의견을 통합하는 구조입니다.  
-> 특히 Valuation Agent는 의사결정 경로뿐 아니라 Dashboard/Workbook 산출물에도 직접 연결됩니다.
-
-## 3. Key Outputs
-
-BUY / HOLD / SELL, Weighted Signal, 보고서, Dashboard
-
-## 4. Performance Evaluation (DMA Backtest)S
-
-```mermaid
-flowchart LR
-    P1["6개 에이전트를<br/>독립 예측 모델로 간주"]
-    P2["DMA 동적 가중치 업데이트<br/>(α = 0.99)"]
-    P3["각 에이전트 signal 결합"]
-    P4["weighted_signal 산출"]
-    P5["30개 종목 cross-sectional rank"]
-    P6["상위 5개 매수<br/>하위 5개 공매도"]
-    P7["월별 백테스트 수익률 계산"]
-    P8["단순 모멘텀 / 바이앤홀드 비교"]
-    P9["평가 지표<br/>Balanced Acc / Macro F1 / Hit Close / 초과수익률"]
-
-    P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8 --> P9
-```
-
-> 성능평가에서는 6개 에이전트를 독립 모델로 간주하고,  
-> Dynamic Model Averaging(DMA)을 통해 매월 에이전트별 가중치를 동적으로 갱신합니다.  
-> 이렇게 계산된 weighted_signal을 기준으로 30개 종목을 순위화하여 상위 5개 매수 / 하위 5개 공매도 전략을 구성하고,  
-> 단순 모멘텀 및 바이앤홀드와 비교했습니다.
-
-## 5. Core Differentiators
-
-6개 전문 에이전트 / 3단계 Auditor / 설명 가능한 최종 판단 / DMA 평가
-
-## 6. Reference
-
-1. Raftery, A. E., Kárný, M., & Ettler, P. (2010).  
-   *Online Prediction Under Model Uncertainty via Dynamic Model Averaging: Application to a Cold Rolling Mill*.  
-   **Technometrics, 52**(1), 52–66.  
-   https://doi.org/10.1198/TECH.2009.08104
-
-2. Catania, L., & Nonejad, N. (2018).  
-   *Dynamic Model Averaging for Practitioners in Economics and Finance: The eDMA Package*.  
-   **Journal of Statistical Software, 84**(11), 1–39.  
-   https://doi.org/10.18637/jss.v084.i11
-
-3. Koop, G., & Korobilis, D. (2012).  
-   *Forecasting Inflation Using Dynamic Model Averaging*.  
-   **International Economic Review, 53**(3), 867–886.  
-   https://doi.org/10.1111/j.1468-2354.2012.00704.x
-
-4. Fama, E. F., & French, K. R. (1993).  
-   *Common Risk Factors in the Returns on Stocks and Bonds*.  
-   **Journal of Financial Economics, 33**(1), 3–56.  
-   https://doi.org/10.1016/0304-405X(93)90023-5
-
-5. Pesaran, M. H., & Timmermann, A. (1992).  
-   *A Simple Nonparametric Test of Predictive Performance*.  
-   **Journal of Business & Economic Statistics, 10**(4), 461–465.  
-   https://doi.org/10.1080/07350015.1992.10509922
-
-
-
-
-
-
-
-
-
+AlphaProve는 6개 전문 에이전트가 병렬로 분석한 결과를 First Auditor가 3단계로 검증하고, Chair Agent가 최종 투자 판단으로 통합하는 구조입니다.  
+Valuation Agent는 Chair 판단에 쓰이는 입력일 뿐 아니라, 별도의 **valuation workbook**과 **dashboard payload**를 만들어 최종 산출물과 대시보드에도 직접 연결됩니다.  
+Google Sheets History Store는 월별 백테스트와 품질평가에서 생성되는 snapshot, auditor/chair 결과, payload chunk를 누적 저장해 팀원 간 재현성과 공유성을 높입니다.
 
 ---
 
-## 1. 최신 전체 구조
-
-```text
-Data Intake
-  ├─ Finance Intake        : 재무 CSV/주가/변동성/투자경고 등 기초 데이터
-  ├─ Tech Intake           : KIPRIS/특허 CSV/Tech 템플릿/IP feature 수집
-  ├─ Valuation Intake      : DART/주가/발행주식 수/피어/208개 반도체 universe
-  ├─ Macro Intake          : 금리/환율/유가/거시 변수
-  ├─ Market                : 별도 intake 없이 에이전트가 직접 원천 호출 가능
-  └─ Issue                 : 별도 intake 없이 뉴스/RSS/API 기반 직접 실행 가능
-        ↓
-6 Specialist Agents
-  ├─ Finance Agent         : 재무 안정성·수익성·현금흐름·부채 부담
-  ├─ Market Agent          : 주가·시장·피어/시장 신호
-  ├─ Tech Agent            : 기술성·KIPRIS/IP·Tech-to-Value Bridge
-  ├─ Valuation Agent       : DCF/WACC/Peer/Football Field/Workbook/대시보드 payload
-  ├─ Issue Agent           : 뉴스·RSS·이슈 신호
-  └─ Macro Agent           : 금리·환율·경기·원자재·정책 환경
-        ↓
-First Auditor
-  ├─ 1차: 숫자·단위·스케일·기업 범위·내부 일관성 검증
-  ├─ 2차: 딥테크·IB·가치평가·특허/IP framework 검증
-  └─ 3차: Chair 전달 전 매수/보유/매도 방향성 신호 생성
-        ↓
-Chair Agent
-  └─ 각 에이전트 JSON 원본은 유지하고, 최종 보고서에서만 개인투자자용 쉬운 언어로 변환
-```
-
----
-
-## 2. 처음 실행 전 환경 설정
+## 3. 처음 실행 전 환경 설정
 
 PowerShell 기준입니다.
 
 ```powershell
-cd C:\Agent_6.8
+cd C:\path\to\team-a
 chcp 65001
 $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
@@ -219,18 +109,19 @@ KIPRIS_PLUS_API_KEY=...
 NEWS_API_KEY=...
 FRED_API_KEY=...
 MARKET_WORKBOOK_URL=...      # 필요한 경우 raw GitHub URL, 코드 하드코딩 금지
-NEWS_API_KEY=...
+
+ALPHAPROVE_HISTORY_BACKEND=sheets
+ALPHAPROVE_HISTORY_SPREADSHEET_ID=...
+ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE=C:\path\to\team-a\secrets\service_account.json
 ```
 
 ---
 
-## 3. Semiconductor Universe
+## 4. Semiconductor Universe
 
-AlphaProve는 초기 검증 단계에서 5개 대표 기업을 기준으로 파이프라인을 검증했지만,  
-최신 성능평가와 DMA 백테스트에서는 반도체 30개 기업 Universe를 기준으로 확장했습니다.
+AlphaProve는 초기 검증 단계에서 5개 대표 기업으로 파이프라인을 검증한 뒤, 최신 DMA 백테스트와 성능평가에서는 **반도체 30개 기업 Universe**로 평가 대상을 확장했습니다.
 
-30개 기업은 단순 종목 나열이 아니라, 반도체 밸류체인 내 역할에 따라  
-**종합반도체·파운드리, 팹리스·설계, 반도체 장비, 반도체 소재, 후공정·테스트** 영역으로 구분했습니다.
+30개 기업은 단순 종목 나열이 아니라 반도체 밸류체인 내 역할을 기준으로 **종합반도체·파운드리, 팹리스·설계, 반도체 장비, 반도체 소재·부품, 후공정·테스트** 영역으로 구분했습니다. 이 구조를 사용하면 특정 섹터나 기업군에 편향되지 않고, 각 에이전트의 투자 신호와 DMA 가중치가 다양한 반도체 세부 업종에서 어떻게 작동하는지 비교할 수 있습니다.
 
 ```mermaid
 flowchart TD
@@ -242,46 +133,61 @@ flowchart TD
     U --> D["반도체 소재·부품"]
     U --> E["후공정·테스트"]
 
-    A --> A1["DB하이텍<br/>(dbhitek)"]
+    A --> A1["DB하이텍<br/>dbhitek"]
 
-    B --> B1["LX세미콘<br/>(lxsemicon)"]
-    B --> B2["제주반도체<br/>(jeju_semicon)"]
-    B --> B3["어보브반도체<br/>(abov)"]
-    B --> B4["텔레칩스<br/>(telechips)"]
-    B --> B5["코아시아<br/>(coasia)"]
-    B --> B6["가온칩스<br/>(gaochips)"]
+    B --> B1["LX세미콘<br/>lxsemicon"]
+    B --> B2["제주반도체<br/>jeju_semicon"]
+    B --> B3["어보브반도체<br/>abov"]
+    B --> B4["텔레칩스<br/>telechips"]
+    B --> B5["코아시아<br/>coasia"]
+    B --> B6["가온칩스<br/>gaochips"]
 
-    C --> C1["한미반도체<br/>(hanmi)"]
-    C --> C2["원익IPS<br/>(wonik_ips)"]
-    C --> C3["유진테크<br/>(eugene_tech)"]
-    C --> C4["피에스케이<br/>(psk)"]
-    C --> C5["테스<br/>(tes)"]
-    C --> C6["GST<br/>(gst)"]
-    C --> C7["에스티아이<br/>(sti)"]
-    C --> C8["넥스틴<br/>(nextin)"]
+    C --> C1["한미반도체<br/>hanmi"]
+    C --> C2["원익IPS<br/>wonik_ips"]
+    C --> C3["유진테크<br/>eugene_tech"]
+    C --> C4["피에스케이<br/>psk"]
+    C --> C5["테스<br/>tes"]
+    C --> C6["GST<br/>gst"]
+    C --> C7["에스티아이<br/>sti"]
+    C --> C8["넥스틴<br/>nextin"]
 
-    D --> D1["한솔케미칼<br/>(hansol)"]
-    D --> D2["덕산테코피아<br/>(duksan)"]
-    D --> D3["엘티씨<br/>(ltc)"]
-    D --> D4["미코<br/>(mico)"]
-    D --> D5["솔브레인<br/>(soulbrain)"]
-    D --> D6["동진쎄미켐<br/>(dongjin_semichem)"]
-    D --> D7["원익머트리얼즈<br/>(wonik_materials)"]
-    D --> D8["이엔에프테크놀로지<br/>(enf_tech)"]
-    D --> D9["티씨케이<br/>(tck)"]
-    D --> D10["월덱스<br/>(woldex)"]
+    D --> D1["한솔케미칼<br/>hansol"]
+    D --> D2["덕산테코피아<br/>duksan"]
+    D --> D3["엘티씨<br/>ltc"]
+    D --> D4["미코<br/>mico"]
+    D --> D5["솔브레인<br/>soulbrain"]
+    D --> D6["동진쎄미켐<br/>dongjin_semichem"]
+    D --> D7["원익머트리얼즈<br/>wonik_materials"]
+    D --> D8["이엔에프테크놀로지<br/>enf_tech"]
+    D --> D9["티씨케이<br/>tck"]
+    D --> D10["월덱스<br/>woldex"]
 
-    E --> E1["네패스<br/>(nepes)"]
-    E --> E2["SFA반도체<br/>(sfa_semicon)"]
-    E --> E3["두산테스나<br/>(doosan_tesna)"]
-    E --> E4["ISC<br/>(isc)"]
-    E --> E5["리노공업<br/>(leeno)"]
+    E --> E1["네패스<br/>nepes"]
+    E --> E2["SFA반도체<br/>sfa_semicon"]
+    E --> E3["두산테스나<br/>doosan_tesna"]
+    E --> E4["ISC<br/>isc"]
+    E --> E5["리노공업<br/>leeno"]
+```
+
+| 구분 | 포함 기업 |
+|---|---|
+| 종합반도체·파운드리 | DB하이텍 |
+| 팹리스·설계 | LX세미콘, 제주반도체, 어보브반도체, 텔레칩스, 코아시아, 가온칩스 |
+| 반도체 장비 | 한미반도체, 원익IPS, 유진테크, 피에스케이, 테스, GST, 에스티아이, 넥스틴 |
+| 반도체 소재·부품 | 한솔케미칼, 덕산테코피아, 엘티씨, 미코, 솔브레인, 동진쎄미켐, 원익머트리얼즈, 이엔에프테크놀로지, 티씨케이, 월덱스 |
+| 후공정·테스트 | 네패스, SFA반도체, 두산테스나, ISC, 리노공업 |
+
+실행 기준 Universe 파일은 다음 경로를 사용합니다.
+
+```text
+data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv
+```
 
 ---
 
-## 4. 가장 권장되는 실행 방식
+## 5. 가장 권장되는 실행 방식
 
-### 4-1. 단일 기업 전체 파이프라인
+### 5-1. 단일 기업 전체 파이프라인
 
 ```powershell
 python main.py pipeline --company-dir sfa --company "SFA반도체"
@@ -299,7 +205,7 @@ Auditor가 아직 조정 중이라 Chair 보고서 생성을 우선 확인하고
 python main.py pipeline --company-dir nepes --company "네패스" --fail-open
 ```
 
-### 4-2. Chair 단독 실행
+### 5-2. Chair 단독 실행
 
 Chair는 내부적으로 필요 시 Data Intake와 6개 에이전트, Auditor를 호출합니다.
 
@@ -316,15 +222,15 @@ python main.py chair --company-dir nepes --company "네패스"
 
 ---
 
-## 5. Data Intake 단계별 실행
+## 6. Data Intake 단계별 실행
 
-### 5-1. Data Intake 전체
+### 6-1. Data Intake 전체
 
 ```powershell
 python main.py data-intake --company-dir nepes --company "네패스"
 ```
 
-### 5-2. 특정 intake만 실행
+### 6-2. 특정 intake만 실행
 
 ```powershell
 python main.py data-intake --company-dir nepes --company "네패스" --agents "finance"
@@ -343,14 +249,14 @@ python main.py issue --company-dir nepes --company "네패스"
 
 ---
 
-## 6. 6개 전문 에이전트 개별 실행
+## 7. 6개 전문 에이전트 개별 실행
 
-### 6-1. Finance Agent
+### 7-1. Finance Agent
 
 ```powershell
 python main.py finance --company "네패스"
-```
 python main.py finance --company "이엔에프테크놀로지"
+```
 
 주요 산출물:
 
@@ -358,7 +264,7 @@ python main.py finance --company "이엔에프테크놀로지"
 data\반도체\네패스\finance\
 ```
 
-### 6-2. Market Agent
+### 7-2. Market Agent
 
 ```powershell
 python main.py market --company-dir nepes --company "네패스"
@@ -366,7 +272,7 @@ python main.py market --company-dir nepes --company "네패스"
 
 Market Agent는 `MARKET_WORKBOOK_URL` 또는 로컬 공통 파일을 참조할 수 있습니다. URL은 `.env`에서 읽고, 코드에 직접 하드코딩하지 않습니다.
 
-### 6-3. Tech Intake + Tech Agent
+### 7-3. Tech Intake + Tech Agent
 
 KIPRIS Plus 승인이 아직 완료되지 않았거나 호출 제한이 있으면, 먼저 기존 특허 CSV/로컬 산출물 기반으로 실행하고, 승인 후 Plus components를 추가로 수집하는 방식이 안전합니다.
 
@@ -415,7 +321,7 @@ data\반도체\네패스\tech\tech_ip_evidence_composite.json
 data\반도체\네패스\tech\tech_to_value_bridge_ip_evidence_adjusted.json
 ```
 
-### 6-4. Valuation Intake + Valuation Agent
+### 7-4. Valuation Intake + Valuation Agent
 
 Valuation Agent는 finance_agent 결과를 재사용하지 않고, 자체 intake로 DART/주가/발행주식 수/피어/208개 반도체 reference universe를 구성합니다.
 
@@ -440,7 +346,7 @@ data\반도체\네패스\valuation\nepes_valuation_validation.json
 data\반도체\네패스\valuation\nepes_valuation_report.md
 ```
 
-### 6-5. Issue Agent
+### 7-5. Issue Agent
 
 ```powershell
 python main.py issue --company-dir nepes --company "네패스"
@@ -448,7 +354,7 @@ python main.py issue --company-dir nepes --company "네패스"
 
 주의: PowerShell에서 긴 대시 `—`가 아니라 일반 하이픈 `--`를 사용해야 합니다.
 
-### 6-6. Macro Agent
+### 7-6. Macro Agent
 
 ```powershell
 python main.py macro --company-dir nepes --company "네패스"
@@ -462,9 +368,9 @@ macro_intake는 공통 시장 벤치마크도 함께 적재합니다. KOSPI, KOS
 
 ---
 
-## 7. Auditor와 Chair 실행
+## 8. Auditor와 Chair 실행
 
-### 7-1. Auditor 단독
+### 8-1. Auditor 단독
 
 ```powershell
 python main.py auditor --company-dir nepes --company "네패스" --json
@@ -476,7 +382,7 @@ Fail-open으로 확인:
 python main.py auditor --company-dir nepes --company "네패스" --json --fail-open
 ```
 
-### 7-2. Chair 단독
+### 8-2. Chair 단독
 
 ```powershell
 python main.py chair --company-dir nepes --company "네패스"
@@ -500,7 +406,7 @@ notepad .\data\반도체\네패스\chair\nepes_chair_report.md
 
 ---
 
-## 8. 5개 반도체 기업 전체 파이프라인 실행
+## 9. 5개 반도체 기업 전체 파이프라인 실행
 
 가장 단순한 방식:
 
@@ -530,7 +436,7 @@ foreach ($c in $companies) {
 
 ---
 
-## 9. 5개 기업을 에이전트별로 일괄 실행
+## 10. 5개 기업을 에이전트별로 일괄 실행
 
 Data Intake만 일괄:
 
@@ -583,7 +489,7 @@ python .\scripts\check_valuation_5companies.py
 
 ---
 
-## 10. 산출물 경로 규칙
+## 11. 산출물 경로 규칙
 
 ```text
 data\
@@ -614,20 +520,102 @@ data\반도체\네패스\auditor\first_auditor\
 data\반도체\네패스\chair\nepes_chair_report.md
 ```
 
--
+---
+
+## 12. 자주 나는 오류와 확인 방법
+
+### 12-1. Finance Intake에서 `--mode` 오류
+
+Data Intake runner가 finance intake를 호출할 때 `--mode`가 필요할 수 있습니다. 최신 패치에서는 finance intake 기본 모드를 보완했지만, 단독 실행 시에는 아래처럼 명시할 수 있습니다.
+
+```powershell
+python main.py data-intake --company-dir nepes --company "네패스" --agents "finance"
+```
+
+### 12-2. Market workbook이 로컬에 생기는 문제
+
+`MARKET_WORKBOOK_URL`은 `.env`에 두고, 코드는 URL을 하드코딩하지 않습니다. 원격 xlsx는 가능하면 메모리에서 읽고 로컬 공통 폴더에 불필요하게 저장하지 않습니다.
+
+확인:
+
+```powershell
+Test-Path .\data\반도체\_sector_common\data\Market_통합.xlsx
+Test-Path .\data\반도체\_sector_common\source_data\Market_통합.xlsx
+Test-Path .\data\Market_통합.xlsx
+```
+
+### 12-3. KIPRIS Plus 승인 전 Tech Intake
+
+승인 전에는 `--skip-network` 또는 기존 특허 CSV 기반으로 실행하고, 승인 후 `claims,citation,family`를 단계적으로 추가 수집합니다.
+
+### 12-4. Auditor 실패로 Chair가 멈출 때
+
+개발 중에는 다음 옵션을 사용합니다.
+
+```powershell
+python main.py pipeline --company-dir nepes --company "네패스" --fail-open
+```
+
+또는:
+
+```powershell
+$env:AUDITOR_FIRST_FAIL_OPEN="1"
+python main.py chair --company-dir nepes --company "네패스"
+```
+
+제출용/최종 실행에서는 fail-open을 끄고 Auditor 기준을 통과시키는 것이 좋습니다.
 
 ---
 
+## 13. 정리해도 되는 런타임 파일
+
+정리 전 dry-run:
+
+```powershell
+python .\scripts\clean_runtime_artifacts.py
+```
+
+실제 삭제:
+
+```powershell
+python .\scripts\clean_runtime_artifacts.py --apply
+```
+
+삭제해도 되는 대표 항목:
+
+```text
+.venv\
+__pycache__\
+*.pyc
+.pytest_cache\
+.mypy_cache\
+.ruff_cache\
+```
+
+삭제하면 안 되는 항목:
+
+```text
+.env
+src\
+data\
+main.py
+README.md
+OPEN_FIRST.txt
+requirements.txt
+```
+
+`.env`는 절대 공유하거나 커밋하지 않습니다.
+
 ---
 
-## 13. 25개 기업 실행 업데이트
+## 14. 30개 기업 실행 업데이트
 
-기존 5개 기업 실행 방식은 그대로 유지하고, 25개 기업으로 확장할 때는 **기업 목록을 먼저 한 곳에 고정한 뒤 동일한 명령을 반복 실행**합니다.
+기존 5개 기업 실행 방식은 그대로 유지하고, 30개 기업으로 확장할 때는 **기업 목록을 먼저 한 곳에 고정한 뒤 동일한 명령을 반복 실행**합니다.
 
 권장 기업 목록 파일 형식은 다음과 같습니다.
 
 ```text
-data\반도체\_sector_common\universe\selected_25_companies.csv
+data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv
 ```
 
 CSV 컬럼은 최소한 아래 2개를 포함합니다.
@@ -641,17 +629,17 @@ duksan,덕산테코피아
 ltc,엘티씨
 ```
 
-25개 기업 전체를 돌릴 때는 위 CSV에 25개 기업을 모두 넣은 뒤 아래 스크립트를 사용합니다.  
+30개 기업 전체를 돌릴 때는 위 CSV에 30개 기업을 모두 넣은 뒤 아래 스크립트를 사용합니다.  
 `company_dir`은 폴더명, `company`는 실제 기업명입니다.
 
 ---
 
-### 13-1. 25개 기업 목록 불러오기
+### 14-1. 30개 기업 목록 불러오기
 
 PowerShell에서 실행합니다.
 
 ```powershell
-cd C:\Agent_6.8
+cd C:\path\to\team-a
 chcp 65001
 $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
@@ -667,11 +655,11 @@ $companies | Format-Table company_dir, company
 $companies.Count
 ```
 
-정상이라면 `25`가 출력되어야 합니다.
+정상이라면 `30`가 출력되어야 합니다.
 
 ---
 
-### 13-2. 25개 기업 전체 파이프라인 실행
+### 14-2. 30개 기업 전체 파이프라인 실행
 
 가장 단순한 실행 방식입니다.
 
@@ -696,7 +684,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 13-3. 25개 기업 Data Intake만 일괄 실행
+### 14-3. 30개 기업 Data Intake만 일괄 실행
 
 전체 agent 실행 전에 원천 데이터만 먼저 모으고 싶을 때 사용합니다.
 
@@ -732,13 +720,13 @@ foreach ($c in $companies) {
 
 ---
 
-## 14. 25개 기업 에이전트별 실행 코드
+## 15. 30개 기업 에이전트별 실행 코드
 
-25개 기업을 한 번에 돌릴 때도, 문제가 생긴 에이전트만 다시 돌릴 수 있도록 에이전트별 명령을 분리해 둡니다.
+30개 기업을 한 번에 돌릴 때도, 문제가 생긴 에이전트만 다시 돌릴 수 있도록 에이전트별 명령을 분리해 둡니다.
 
 ---
 
-### 14-1. Finance Agent 25개 기업 실행
+### 15-1. Finance Agent 30개 기업 실행
 
 Finance는 현재 명령 구조상 `--company` 중심으로 실행합니다.
 
@@ -762,7 +750,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 14-2. Market Agent 25개 기업 실행
+### 15-2. Market Agent 30개 기업 실행
 
 ```powershell
 foreach ($c in $companies) {
@@ -779,7 +767,7 @@ URL은 코드에 하드코딩하지 않고 `.env`에서 관리합니다.
 
 ---
 
-### 14-3. Tech Intake 25개 기업 실행
+### 15-3. Tech Intake 30개 기업 실행
 
 KIPRIS Plus 호출 전, 기존 파일 기반으로 빠르게 점검할 때는 아래처럼 실행합니다.
 
@@ -831,7 +819,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 14-4. Tech Agent 25개 기업 실행
+### 15-4. Tech Agent 30개 기업 실행
 
 ```powershell
 foreach ($c in $companies) {
@@ -857,7 +845,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 14-5. Valuation Intake 25개 기업 실행
+### 15-5. Valuation Intake 30개 기업 실행
 
 ```powershell
 foreach ($c in $companies) {
@@ -871,7 +859,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 14-6. Valuation Agent 25개 기업 실행
+### 15-6. Valuation Agent 30개 기업 실행
 
 ```powershell
 foreach ($c in $companies) {
@@ -897,7 +885,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 14-7. Issue Agent 25개 기업 실행
+### 15-7. Issue Agent 30개 기업 실행
 
 ```powershell
 foreach ($c in $companies) {
@@ -913,7 +901,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 14-8. Macro Agent 25개 기업 실행
+### 15-8. Macro Agent 30개 기업 실행
 
 ```powershell
 foreach ($c in $companies) {
@@ -929,7 +917,7 @@ FRED/OECD 등 외부 키가 없거나 제한되면 fallback 결과가 생성될 
 
 ---
 
-### 14-9. Auditor 25개 기업 실행
+### 15-9. Auditor 30개 기업 실행
 
 ```powershell
 foreach ($c in $companies) {
@@ -951,7 +939,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 14-10. Chair 25개 기업 실행
+### 15-10. Chair 30개 기업 실행
 
 이미 Data Intake와 각 에이전트, Auditor 결과가 존재하면 Chair에서 다시 오래 걸리는 intake를 돌리지 않도록 아래 환경변수를 사용합니다.
 
@@ -978,12 +966,12 @@ foreach ($c in $companies) {
 
 ---
 
-## 15. 25개 기업 권장 실행 순서
+## 16. 30개 기업 권장 실행 순서
 
-25개 기업 전체를 안정적으로 돌릴 때는 아래 순서를 권장합니다.
+30개 기업 전체를 안정적으로 돌릴 때는 아래 순서를 권장합니다.
 
 ```text
-1. selected_25_companies.csv 준비
+1. universe_30_semiconductor_20260514.csv 준비
 2. data-intake 전체 또는 agent별 intake 실행
 3. finance / market / tech / valuation / issue / macro 실행
 4. auditor 실행
@@ -994,13 +982,13 @@ foreach ($c in $companies) {
 PowerShell 전체 실행 예시는 아래와 같습니다.
 
 ```powershell
-cd C:\Agent_6.8
+cd C:\path\to\team-a
 chcp 65001
 $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
 .\.venv\Scripts\Activate.ps1
 
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 
 foreach ($c in $companies) {
   Write-Host "============================================================"
@@ -1063,12 +1051,12 @@ foreach ($c in $companies) {
 
 ---
 
-## 16. 25개 기업 실행 결과 빠른 점검
+## 17. 30개 기업 실행 결과 빠른 점검
 
-25개 기업 실행 후 누락된 Chair 보고서를 확인합니다.
+30개 기업 실행 후 누락된 Chair 보고서를 확인합니다.
 
 ```powershell
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 
 foreach ($c in $companies) {
   $report = ".\data\반도체\$($c.company)\chair\$($c.company_dir)_chair_report.md"
@@ -1097,9 +1085,9 @@ foreach ($c in $companies) {
 
 ---
 
-## 17. 성과평가용 weighted_signal 추출 준비
+## 18. 성과평가용 weighted_signal 추출 준비
 
-25개 기업 평가에서는 `final_recommendation`보다 `weighted_signal`을 성과평가 기준으로 사용합니다.  
+30개 기업 평가에서는 `final_recommendation`보다 `weighted_signal`을 성과평가 기준으로 사용합니다.  
 각 기업별 `auditor_chair_packet.json`에서 아래 값을 추출합니다.
 
 ```text
@@ -1120,7 +1108,7 @@ core_negative_count
 PowerShell에서 JSON 존재 여부만 먼저 확인합니다.
 
 ```powershell
-$companies = Import-Csv ".\data\반도체\_sector_common\universe\selected_25_companies.csv"
+$companies = Import-Csv ".\data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
 
 foreach ($c in $companies) {
   $packet = ".\data\반도체\$($c.company)\auditor\first_auditor\compact_agent_packets\auditor_chair_packet.json"
@@ -1144,85 +1132,211 @@ foreach ($c in $companies) {
 `created_at`은 실제 파일 생성일이고, `evaluation_asof_date`는 판단 기준일입니다.  
 과거 데이터로 성과평가를 할 때는 `created_at`이 오늘이어도, 입력 데이터와 프롬프트가 `evaluation_asof_date` 기준으로 고정되어 있어야 합니다.
 
-# 18. Google Sheets History Backend
+### 18-1. 월별 컷오프 백테스트 실행 예시
 
-이 패치는 기존 `data/agent_history.db` 방식 대신 Google Sheets를 history DB처럼 사용합니다.
-입력 agent snapshot JSON과 Chair/Auditor 결과 JSON은 로컬 파일로 새로 만들지 않고 Google Sheets에 저장합니다.
-로컬에는 특정 날짜의 auditor/chair 요약 CSV만 생성합니다.
-
-## 1. 설치
+월별 백테스트는 `as_of_date` 기준으로 finance, valuation, market, issue, macro 입력을 해당 월까지로 제한한 뒤 실행합니다. Tech는 특허/IP 데이터 특성상 사전 구축된 로컬 산출물을 재사용할 수 있으므로, 실행 로그와 cutoff audit을 함께 확인합니다.
 
 ```powershell
-cd C:\Agent_6.8
-.\.venv\Scripts\Activate.ps1
-pip install google-api-python-client google-auth google-auth-httplib2
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+$env:MONTHLY_CUTOFF_MIN_TIMEOUT_SEC="1800"
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+
+python .\scripts\run_monthly_cutoff_pipeline_30.py `
+  --field "반도체" `
+  --start "2025-10" `
+  --end "2025-12" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  --run-id "backtest_2025_10_2025_12_reliable_v2" `
+  --run-stamp "20260526_10_12_reliable_v2" `
+  --timeout-sec 1800 `
+  --retry-timeout-sec 2400 `
+  --max-retries 1 `
+  --checkpoint-every 1 `
+  --continue-on-error `
+  --resume `
+  --skip-network `
+  --skip-network-normal-first `
+  --no-auto-safe-after-timeout `
+  --market-gemini-retries 0
 ```
 
-## 2. Google Sheets 준비
+### 18-2. 실행 중 checkpoint 확인
 
-1. Google Cloud에서 Service Account를 만듭니다.
-2. Service Account JSON 키를 내려받습니다.
-3. Google Spreadsheet를 하나 만듭니다.
-4. 해당 Spreadsheet를 Service Account 이메일에 편집 권한으로 공유합니다.
-5. `.env` 또는 PowerShell에 아래 값을 설정합니다. 실제 키 파일은 절대 커밋하지 않습니다.
+한 기업·한 달이 완료될 때마다 `signal_df_latest_checkpoint.xlsx`와 `signal_df_latest_checkpoint.csv`가 갱신됩니다. 전체 기간이 끝나기 전에도 중간 결과를 확인할 수 있습니다.
+
+```powershell
+Get-ChildItem "data\반도체\_sector_common\history_sheets_exports\monthly\backtest" -Recurse -Filter "signal_df_latest_checkpoint.xlsx" |
+  Sort-Object LastWriteTime -Descending |
+  Select-Object -First 10 FullName, LastWriteTime, Length
+```
+
+### 18-3. 컷오프 원천 점검
+
+백테스트 실행 전에는 source audit으로 월별 cutoff가 적용 가능한 원천 파일을 확인합니다.
+
+```powershell
+python .\scripts\check_monthly_cutoff_sources.py `
+  --field "반도체" `
+  --start "2025-10" `
+  --end "2025-12" `
+  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
+```
+
+
+## 19. 성능평가 결과 요약
+
+아래 표는 DMA 모멘텀 백테스트 결과 이미지의 수치를 README용으로 정리한 것입니다. 최종 제출 전에는 `signal_df_latest_checkpoint.xlsx` 또는 최종 `signal_df_monthly_all_*.xlsx`에서 동일 표를 다시 산출해 확정값으로 교체하면 됩니다.
+
+### 19-1. 전략별 요약 성과
+
+| 구분 | 월평균 수익률 | 바이앤홀드 대비 월평균 초과수익률 | 해석 |
+|---|---:|---:|---|
+| DMA 모멘텀 | 4.01% | -1.56% | 단순 모멘텀보다 우수했지만, 2025-08~09 바이앤홀드 강세 구간 영향으로 평균 초과수익률은 음수 |
+| 단순 모멘텀 | 2.67% | -2.70% | DMA 대비 낮은 평균 수익률. 고정 신호보다 동적 가중치의 개선 효과 확인 |
+| 바이앤홀드 | 5.57% | 기준 | 일부 강세 월의 영향이 컸던 benchmark |
+
+### 19-2. 월별 수익률 비교
+
+| 월 | DMA 모멘텀 | 단순 모멘텀 | 바이앤홀드 | DMA - 바이앤홀드 |
+|---|---:|---:|---:|---:|
+| 2025-01 | -2.3% | - | 6.9% | -9.2% |
+| 2025-02 | 10.1% | 8.8% | -7.1% | 17.2% |
+| 2025-03 | -4.8% | -4.3% | 0.3% | -5.1% |
+| 2025-04 | 4.3% | 0.1% | 3.1% | 1.2% |
+| 2025-05 | 8.7% | 6.3% | 14.4% | -5.7% |
+| 2025-08 | 12.7% | 12.5% | 20.6% | -7.9% |
+| 2025-09 | -0.2% | -2.1% | 11.6% | -11.8% |
+| 2025-10 | 3.6% | -2.4% | -5.2% | 8.8% |
+
+### 19-3. README에 남길 성능지표 해석
+
+| 성능지표 | 활용 목적 |
+|---|---|
+| 월별 수익률 | 각 월에 실제 전략이 얼마나 벌었는지 확인 |
+| 누적 수익률 | 월별 결과가 누적되었을 때 전략 안정성이 유지되는지 확인 |
+| 초과수익률 | DMA 전략이 바이앤홀드 대비 추가 가치를 만들었는지 확인 |
+| DMA vs 단순 모멘텀 | 동적 가중치 업데이트가 단순 신호 조합보다 나은지 비교 |
+| Hit Close / Balanced Accuracy / Macro-F1 | 투자 의견을 매수·보유·매도 분류 문제로 볼 때 방향성 예측 성능을 확인 |
+| Audit Trail | 특정 월 성과가 어떤 에이전트 신호와 데이터 컷오프에서 나왔는지 추적 |
+
+현재 결과는 **DMA가 단순 모멘텀보다 높은 평균 수익률을 보였고**, 일부 강세 구간에서는 바이앤홀드가 더 유리했습니다. 따라서 발표에서는 “DMA가 항상 바이앤홀드를 이긴다”가 아니라, **에이전트별 판단을 동적으로 가중해 단순 모멘텀 대비 개선했고, 성능지표·Audit Trail·보고서 품질평가까지 함께 검증했다**는 방향으로 설명하는 것이 적절합니다.
+
+---
+
+## 20. 보고서 품질평가
+
+AlphaProve는 투자 의견의 방향성뿐 아니라, Chair Agent가 생성한 최종 보고서의 품질도 별도로 점검합니다.  
+보고서 품질평가는 개인투자자용 보고서가 충분한 구조, 핵심 근거, 수치 일관성, 가독성, 최종 판단 일관성을 갖추었는지 확인하는 제출 전 점검 단계입니다.
+
+```powershell
+python .\scripts\run_chair_report_quality.py --company-dir nepes --company "네패스"
+```
+
+평가 항목은 다음과 같습니다.
+
+| 항목 | 설명 |
+|---|---|
+| Section Completeness | 재무·시장·기술·가치평가·이슈·거시 분석이 누락 없이 포함되었는지 확인 |
+| Evidence Coverage | 주요 판단에 근거 데이터와 에이전트 결과가 반영되었는지 확인 |
+| Numeric Consistency | 수치·단위·스케일 표현 오류 여부 확인 |
+| Readability | 개인투자자가 이해할 수 있는 문장 구조와 설명 수준 확인 |
+| Final Decision Consistency | BUY / HOLD / SELL 및 weighted_signal 해석이 보고서 전체와 일관되는지 확인 |
+| Risk Disclosure | 투자 리스크, 데이터 한계, 확인 제한 항목이 보고서에 명확히 고지되었는지 확인 |
+
+예시 결과는 아래처럼 확인합니다.
+
+```text
+[Chair Quality] status=PASS score=98.29/100
+[Chair Quality] JSON: data\반도체\네패스\chair\quality\chair_report_quality.json
+[Chair Quality] MD:   data\반도체\네패스\chair\quality\chair_report_quality.md
+```
+
+품질평가 결과는 `PASS`, `REVIEW`, `FAIL` 형태로 확인하며, 최종 제출 전 Chair 보고서의 보완 우선순위를 정하는 데 사용합니다. 특히 `finance`, `tech_peer_ml`, `readability`, `numeric_consistency` 이슈는 발표 전 우선 보완 대상으로 봅니다.
+
+### 21-1. Google Sheets 기반 품질평가 흐름
+
+Google Sheets에 저장된 Chair/Auditor 결과를 기준으로 품질평가를 하려면, 먼저 Sheets에서 결과를 추출한 뒤 동일한 `report_quality.py` 평가기를 적용합니다.
 
 ```powershell
 $env:ALPHAPROVE_HISTORY_BACKEND="sheets"
 $env:ALPHAPROVE_HISTORY_SPREADSHEET_ID="구글스프레드시트_ID"
-$env:ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE="C:\\Agent_6.8\\secrets\\service_account.json"
+$env:ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE="C:\path\to\team-a\secrets\service_account.json"
+
+python .\scripts\export_google_sheets_history_date_to_csv.py `
+  --field "반도체" `
+  --as-of-date "2025-10-31" `
+  --run-id "backtest_2025_10_2025_12_reliable_v2" `
+  --include-payload-json
 ```
 
-## 3. 연결 확인
+그다음 `chair_report_md`, `chair_report`, `report`, `markdown` 중 하나로 저장된 Chair 보고서를 임시 Markdown 파일로 복원하고 아래처럼 평가합니다.
 
 ```powershell
+python .\scripts\run_chair_report_quality.py `
+  --company-dir nepes `
+  --company "네패스" `
+  --report "data\반도체\_sector_common\history_sheets_exports\2025-10-31_실행시각\nepes_chair_report_from_sheets.md"
+```
+
+정리하면, Google Sheets 기반 품질평가는 **Sheets 저장 결과 추출 → Chair 보고서 Markdown 복원 → report_quality.py 평가 → quality JSON/MD 보관** 순서로 진행합니다. 이 방식은 백테스트 재실행 없이도 이미 저장된 run_id의 보고서 품질을 다시 검증할 수 있다는 장점이 있습니다.
+
+---
+
+## 21. Google Sheets 기반 History Store
+
+AlphaProve는 월별 백테스트와 성과평가 과정에서 생성되는 Chair/Auditor 결과를 Google Sheets에 누적 저장합니다.  
+기존 로컬 SQLite 기반 `data/agent_history.db` 방식은 파일 크기와 협업 공유 측면에서 한계가 있어, 현재는 Google Sheets를 History Store처럼 활용합니다.
+
+Google Sheets에는 다음 4개 워크시트를 사용합니다.
+
+| 시트 | 역할 |
+|---|---|
+| `agent_snapshots` | agent 입력 snapshot의 메타데이터 저장 |
+| `agent_snapshot_chunks` | 큰 입력 snapshot payload를 chunk 단위로 분할 저장 |
+| `agent_run_results` | 월별 실행 결과의 메타데이터 저장. `run_id`, `as_of_date`, `field`, `company_dir`, `company_name`, `agent`, `output_kind`, `payload_hash`, `payload_bytes`, `chunk_count`, `created_at` 등을 관리 |
+| `agent_run_result_chunks` | 큰 결과 JSON/Markdown payload를 chunk 단위로 분할 저장 |
+
+주요 `output_kind`는 다음과 같습니다.
+
+| output_kind | 설명 |
+|---|---|
+| `chair_report_md` | Chair Agent가 생성한 개인투자자용 최종 보고서 Markdown |
+| `chair_agent_packet_json` | Chair 판단에 사용된 구조화 결과 JSON |
+| `auditor_chair_packet_json` | Auditor 검증을 거친 Chair 전달용 packet JSON |
+| `json` | DMA 성과평가, eval metrics 등 평가용 JSON 결과 |
+
+### 21-1. 설치 및 연결 확인
+
+```powershell
+cd C:\path\to\team-a
+.\.venv\Scripts\Activate.ps1
+pip install google-api-python-client google-auth google-auth-httplib2
+
+$env:ALPHAPROVE_HISTORY_BACKEND="sheets"
+$env:ALPHAPROVE_HISTORY_SPREADSHEET_ID="구글스프레드시트_ID"
+$env:ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE="C:\path\to\team-a\secrets\service_account.json"
+
 python .\scripts\check_google_sheets_history_setup.py
 ```
 
-성공하면 다음 4개 sheet가 자동 생성됩니다.
+성공하면 `agent_snapshots`, `agent_snapshot_chunks`, `agent_run_results`, `agent_run_result_chunks` 시트가 준비됩니다. JSON payload는 gzip+base64로 압축한 뒤 chunk로 나누어 저장하므로 Google Sheets의 셀 글자 수 제한을 피할 수 있습니다.
 
-- `agent_snapshots`
-- `agent_snapshot_chunks`
-- `agent_run_results`
-- `agent_run_result_chunks`
+### 21-2. 월별 백테스트 결과를 signal dataset으로 추출
 
-JSON payload는 gzip+base64로 압축한 뒤 30,000자 단위 chunk로 나누어 저장합니다. Google Sheets의 셀 글자 수 제한을 피하기 위한 구조입니다.
-
-## 4. 2025-05-01 입력 snapshot 저장
-
-단일 기업:
+Google Sheets History에 저장된 결과를 다시 실행하지 않고도 `weighted_signal`, `final_recommendation`, agent별 signal, Chair 보고서, Auditor 검증 결과를 재추출할 수 있습니다.
 
 ```powershell
-python .\scripts\archive_agent_outputs_to_google_sheets.py `
+python .\scripts\export_history_sheets_signal_dataset.py `
   --field "반도체" `
-  --company-dir nepes `
-  --company "네패스" `
-  --as-of-date "2025-05-01"
-```
-
-30개 기업:
-
-```powershell
-python .\scripts\archive_agent_outputs_to_google_sheets.py `
-  --field "반도체" `
-  --as-of-date "2025-05-01" `
-  --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv"
-```
-
-## 5. Sheets snapshot을 입력으로 Chair 재실행 후 결과도 Sheets에 저장
-
-```powershell
-python .\scripts\run_chair_google_sheets_only_all.py `
-  --field "반도체" `
-  --as-of-date "2025-05-01" `
+  --as-of-date "2025-01-31" `
+  --frequency monthly `
+  --run-id "backtest_2025_01_2025_07_all" `
   --universe-csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
-  --fail-open
+  --output-dir "data\반도체\_sector_common\history_sheets_exports\monthly"
 ```
 
-이 모드에서는 `ALPHAPROVE_SHEETS_DB_ONLY=1`이 자동 설정됩니다. Chair/Auditor 결과 JSON/MD를 로컬에 쓰지 않고 Google Sheets에 저장합니다.
-
-## 6. 해당 날짜의 auditor/chair CSV만 로컬로 추출
-
-실행 로그에 나온 run_id를 사용합니다.
+### 21-3. 특정 날짜의 auditor/chair CSV 추출
 
 ```powershell
 python .\scripts\export_google_sheets_history_date_to_csv.py `
@@ -1231,7 +1345,7 @@ python .\scripts\export_google_sheets_history_date_to_csv.py `
   --run-id "chair_sheets_2025-05-01_실행시각"
 ```
 
-생성 위치:
+생성 위치 예시:
 
 ```text
 data\반도체\_sector_common\history_sheets_exports\2025-05-01_실행시각\
@@ -1243,25 +1357,73 @@ data\반도체\_sector_common\history_sheets_exports\2025-05-01_실행시각\
 - `chair_results_2025-05-01.csv`
 - `auditor_chair_dataset_2025-05-01.csv`
 
-## 7. 기존 DB 방식에서 정리해도 되는 것
+### 21-4. 커밋 제외 대상
 
-아래는 더 이상 커밋하지 않습니다.
+아래 파일은 로컬 실행 산출물이거나 비밀 정보이므로 GitHub에 커밋하지 않습니다.
 
-- `data\agent_history.db`
-- `data\agent_history.db-*`
-- `data\반도체\_sector_common\history_db_exports\`
-- DB-only export 임시 CSV들
+```text
+.env
+.venv/
+.cache/
+__pycache__/
+*.pyc
+secrets/
+service_account.json
+data\agent_history.db
+data\agent_history.db-*
+data\반도체\_sector_common\history_db_exports\
+```
 
-기존 DB 관련 스크립트는 팀 히스토리 보존 목적이면 남겨도 되지만, 새 흐름에서는 사용하지 않습니다.
+`src\common\agent_history.py`는 삭제하지 않습니다. 기존 import 호환을 유지하면서 Google Sheets backend로 라우팅하는 facade입니다.
 
-- `scripts\archive_agent_outputs_to_history_db.py`
-- `scripts\export_single_date_history_db_readonly.py`
-- `scripts\export_auditor_chair_packets_to_csv.py`
-- `scripts\run_chair_history_db_only_all.py`
+---
 
-`src\common\agent_history.py`는 삭제하지 마세요. 기존 import 호환을 유지하면서 Google Sheets backend로 라우팅하는 facade입니다.
+## 22. 심사위원 관점 핵심 차별점
 
-# AlphaProve Exact Signal History Patch
+| 차별점 | 심사위원에게 어필되는 이유 |
+|---|---|
+| 6개 전문 에이전트 분업 | 재무·시장·기술/IP·가치평가·이슈·거시환경을 하나의 프롬프트가 아니라 역할별 모듈로 나누어 분석 |
+| First Auditor 3-Stage Validation | 숫자·단위·범위 오류, 딥테크/가치평가 프레임워크 오류, Chair 전달 전 방향성 신호를 단계적으로 점검 |
+| Valuation Agent 독립 산출물 | DCF, WACC, Peer Multiples, Football Field, Workbook, Dashboard Payload까지 연결되어 “진짜 가치평가” 산출물로 설명 가능 |
+| Google Sheets History Store | 로컬 SQLite 대용량 문제를 피하고 팀원들이 동일 run_id, as_of_date, payload_hash 기준으로 결과를 공유·재현 가능 |
+| 월별 Cutoff Backtest | 과거 월별 평가 시점 기준으로 입력 데이터를 제한해 look-ahead bias를 줄이는 구조 |
+| Incremental Checkpoint Excel | 전체 30개 기업·전체 월 실행이 끝나기 전에도 한 기업·한 달 완료 시점마다 중간 결과 확인 가능 |
+| DMA 기반 성능평가 | 고정 가중치가 아니라 에이전트별 최근 예측 성과를 반영하는 동적 가중치 기반 평가 흐름 |
+| Report Quality Evaluation | 수익률뿐 아니라 보고서 구조, 근거 반영, 수치 일관성, 가독성까지 제출 전 자동 점검 |
+| 개인투자자용 설명 보고서 | 복잡한 딥테크·특허·재무·가치평가 정보를 BUY/HOLD/SELL과 쉬운 설명으로 변환 |
+
+---
+
+## 23. Reference
+
+1. Raftery, A. E., Kárný, M., & Ettler, P. (2010).  
+   *Online Prediction Under Model Uncertainty via Dynamic Model Averaging: Application to a Cold Rolling Mill*.  
+   **Technometrics, 52**(1), 52–66.  
+   https://doi.org/10.1198/TECH.2009.08104
+
+2. Catania, L., & Nonejad, N. (2018).  
+   *Dynamic Model Averaging for Practitioners in Economics and Finance: The eDMA Package*.  
+   **Journal of Statistical Software, 84**(11), 1–39.  
+   https://doi.org/10.18637/jss.v084.i11
+
+3. Koop, G., & Korobilis, D. (2012).  
+   *Forecasting Inflation Using Dynamic Model Averaging*.  
+   **International Economic Review, 53**(3), 867–886.  
+   https://doi.org/10.1111/j.1468-2354.2012.00704.x
+
+4. Fama, E. F., & French, K. R. (1993).  
+   *Common Risk Factors in the Returns on Stocks and Bonds*.  
+   **Journal of Financial Economics, 33**(1), 3–56.  
+   https://doi.org/10.1016/0304-405X(93)90023-5
+
+5. Pesaran, M. H., & Timmermann, A. (1992).  
+   *A Simple Nonparametric Test of Predictive Performance*.  
+   **Journal of Business & Economic Statistics, 10**(4), 461–465.  
+   https://doi.org/10.1080/07350015.1992.10509922
+
+---
+
+## Appendix A. Exact Signal History Patch
 
 목표는 다음 순서입니다.
 
@@ -1289,13 +1451,13 @@ data\반도체\_sector_common\history_sheets_exports\2025-05-01_실행시각\
 ## 먼저 실행할 것
 
 ```powershell
-cd C:\Agent_6.8
+cd C:\path\to\team-a
 $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
 $env:PYTHONPATH=(Resolve-Path .\src).Path
 $env:ALPHAPROVE_HISTORY_BACKEND="sheets"
 $env:ALPHAPROVE_HISTORY_SPREADSHEET_ID="실제_스프레드시트_ID"
-$env:ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE="C:\Agent_6.8\secrets\service_account.json"
+$env:ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE="C:\path\to\team-a\secrets\service_account.json"
 ```
 
 ## 1단계: 현재 agent JSON 인식 확인
@@ -1371,7 +1533,7 @@ python .\scripts\run_date_range_chair_to_google_sheets.py `
 주의: 이 스크립트는 `FINANCE_AS_OF_DATE`, `MARKET_END_DATE`, `ISSUE_START_DATE`, `ISSUE_END_DATE`, `MACRO_AS_OF_DATE` 같은 공통 환경변수를 전달합니다. 각 agent 코드가 이 값을 실제로 읽도록 구현되어 있어야 완전한 과거 재계산입니다. 이 패치의 첫 목적은 기존 JSON 인식과 signal export를 먼저 안정화하는 것입니다.
 
 
-# AlphaProve Macro Fast/Dual-Save Patch
+## Appendix B. Macro Fast/Dual-Save Patch
 
 ## 적용 파일
 
@@ -1407,7 +1569,7 @@ python .\scripts\run_date_range_chair_to_google_sheets.py `
 ## 권장 실행 환경변수
 
 ```powershell
-cd C:\Agent_6.8
+cd C:\path\to\team-a
 chcp 65001
 $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
@@ -1432,7 +1594,7 @@ $env:MACRO_MATERIAL_READ_TIMEOUT="8"
 - 이 패치는 과정을 생략하지 않고 기본 기간, timeout, retry, sleep을 줄이는 방식이다.
 - full historical macro rebuild가 필요하면 `MACRO_HISTORY_START_YEAR=1900`으로 바꾸면 되지만 실행 시간은 크게 늘어난다.
 
-# AlphaProve Macro B Patch v2 — 변화율/rolling 기준 추가
+## Appendix C. Macro B Patch v2 — 변화율/rolling 기준 추가
 
 ## 적용 대상
 
@@ -1498,7 +1660,7 @@ $env:MACRO_ROLLING_FULL_HISTORY="1"
 ## 확인 명령
 
 ```powershell
-cd C:\Agent_6.8
+cd C:\path\to\team-a
 chcp 65001
 $env:PYTHONUTF8="1"
 $env:PYTHONIOENCODING="utf-8"
@@ -1510,238 +1672,33 @@ python -m py_compile .\src\macro_agent\scorer.py
 python .\scripts\check_macro_rolling_criteria_features.py
 ```
 
-# Auditor Agent 가중치 재설계 (DMA 기반) - 완료 보고
+## 속도 관련 권장값
 
-**작업 기간:** 2026-05-19  
-**목표:** 한솔케미칼 등 반도체 딥테크 기업의 투자 신호를 개선하기 위해 auditor의 가중치 체계를 객관적 수식 기반으로 전환
+3~4분 목표에서는 아래 기본값을 유지하세요.
 
----
-
-## 1. 변경 사항 요약
-
-### 1.1 가중치 재설정 (Old → New)
-| Agent | 기존 가중치 | 신 가중치 | 변경 사유 |
-|-------|----------|---------|---------|
-| **Finance** | 0.25 | 0.20 | 다른 축들의 역할 강화 |
-| **Tech** | 0.20 | 0.20 | 변경 없음 |
-| **Valuation** | 0.20 | 0.20 | 변경 없음 |
-| **Macro** | 0.10 | 0.15 | +0.05 (거시 할인율 영향 강조) |
-| **Market** | 0.15 | 0.15 | 변경 없음 |
-| **Issue** | 0.10 | 0.10 | 변경 없음 |
-| **합계** | 1.00 | 1.00 | ✓ 항상 1.0 |
-
-### 1.2 DMA (Dynamic Model Averaging) 도입
-기존: 고정 가중치 적용  
-**신규: 동적 가중치 조정**
-```
-w_adjusted_i = w_base_i × credibility_i / Σ(w_base_j × credibility_j)
+```powershell
+$env:MACRO_ROLLING_FULL_HISTORY="0"
 ```
 
-**신뢰도 구성 (Credibility Score):**
-- **Data Quality (60%)**: Validation status (PASS > PASS_WITH_WARNINGS > FAIL)
-- **Signal Stability (20%)**: Confidence score, 컴포넌트 수
-- **Evidence Depth (20%)**: Basis/증거 수, 출처 다양성
-- **Fallback 페널티 (-10%)**: 추정/폴백 데이터 사용 시
+과거 모든 row별 rolling cutoff가 필요한 백테스트 전용 실행에서만 `1`로 바꾸세요.
 
-**결과:**
-- 데이터 품질 낮은 에이전트 → 가중치 자동 감소
-- 데이터 품질 높은 에이전트 → 가중치 자동 증가
-- 참고: Raftery et al. (2010), Catania & Nonejad (2017)
+30개 CSV 기준 실행
 
----
+.\scripts\run_pipeline_companies.ps1 `
+  -Agent pipeline `
+  -Csv "data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv" `
+  -ContinueOnError
 
-## 2. 신호 기준 (매수/보유/매도)
+DMA를 실제 과거 성과 기반으로 돌리려면 history CSV
 
-### 2.1 신호 범위 및 해석
-```
-각 에이전트 신호: [-1.0, +1.0]
-  +1.0 ~ +0.25: 강한 긍정 (Positive)
-  +0.25 ~ -0.25: 중립 (Neutral)
-  -0.25 ~ -1.0: 강한 부정 (Negative)
-```
+$env:ALPHAPROVE_DMA_HISTORY_CSV="C:\Agent_6.8\data\반도체\_sector_common\history_sheets_exports\daily\signal_df_daily_2025-01.csv"
+$env:ALPHAPROVE_DMA_ALPHA="0.99"
 
-### 2.2 최종 추천 임계값
-```
-매수 (BUY):
-  ✓ weighted_signal >= +0.25
-  ✓ 핵심 3축(재무·가치평가·기술) 중 2개 이상 > 0.05
-  ✓ 재무 > -0.15 (현금흐름·부채 지속성)
-  ✓ 가치평가 > -0.25 (가격 매력)
-  ✓ 시장 > -0.30 (변동성 리스크)
+적용 후 기본실행
 
-매도 (SELL):
-  • weighted_signal <= -0.25 OR
-  • (재무 <= -0.35 AND 가치평가 <= -0.25) OR
-  • (핵심 3축 중 2개 이상 < -0.20 AND weighted_signal <= -0.15)
+cd C:\path\to\team-a
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
 
-보유 (HOLD):
-  - 기타 모든 경우 또는 매수/매도 신호 불충분
-```
-
-### 2.3 조정 규칙 (7가지 결정 룰)
-| Rule | 조건 | 동작 | 의도 |
-|------|------|------|------|
-| Rule 1 | 매수(기본) + 핵심 3축 미확인 | 매수→보유 | 기술/뉴스만 좋은 거품 방지 |
-| Rule 2 | 매수(기본) + 재무 악화 | 매수→보유 | 현금창출력 악화 포착 |
-| Rule 3 | 매수(기본) + 과대평가 | 매수→보유 | 가격 안전마진 확보 |
-| Rule 4 | 매수(기본) + 시장 약화 | 매수→보유 | 변동성 리스크 완화 |
-| Rule 5 | 매수(기본) + 거시 악화 | 매수→보유 | 할인율 급등 대비 |
-| Rule 6 | 기타 + 재무+가격 악화 | 기타→매도 | 생존성 위협 감지 |
-| Rule 7 | 기타 + 핵심 3축 다중 악화 | 기타→매도 | 구조적 악화 감지 |
-
----
-
-## 3. 테스트 결과 (한솔케미칼)
-
-### 3.1 이전 결과 (고정 가중치)
-```
-Weighted Signal: ~0.25
-Base Recommendation: 매수
-Final Recommendation: 보유  (Rule 적용으로 다운)
-문제: 매수/매도만 있고 보유 결과 → 신호 모호
-```
-
-### 3.2 신 결과 (DMA 동적 가중치)
-```
-Method: auditor_stage3_dma_balanced_deeptech_v4
-Weighted Signal: +0.3895 ✓ (기존보다 0.14 상향)
-
-에이전트별 신호 (신뢰도 조정 적용):
-  1) Finance      +0.5494 → w=0.2621 (credibility 0.75)
-  2) Tech         +0.5303 → w=0.2027 (credibility 0.58 - 낮음)
-  3) Market       +0.0800 → w=0.2142 (credibility 0.8175 - 높음)
-  4) Macro        +0.4500 → w=0.2031 (credibility 0.775)
-  5) Issue        +0.2500 → w=0.1179 (credibility 0.675)
-
-Base Recommendation: 매수
-Final Recommendation: 매수 (Rules 통과)
-근거: 재무·기술·거시 모두 양수, 핵심 3축 확인 완료
-```
-
-### 3.3 개선 분석
-**왜 신호가 +0.3895로 상향되었나?**
-
-1. **기본 가중치 변경의 영향:**
-   - Finance: 0.25→0.20 (-0.05)
-   - Macro: 0.10→0.15 (+0.05) ← 매크로 신호 +0.45가 더 반영됨
-
-2. **DMA 신뢰도 조정의 영향:**
-   - Market 신뢰도가 높음 (0.8175) → 가중치 상향 (0.15→0.2142)
-   - Tech 신뢰도가 낮음 (0.58) → 가중치 하향 (0.20→0.2027)
-   - 결과: 신뢰도 높은 데이터(Market, Finance)의 우호 신호가 더 강하게 반영
-
-3. **최종 효과:**
-   - 이전 임계값(0.25) 기반 보유 → 신 임계값(0.25) 기반 매수
-   - 더 객관적인 데이터 가중치 적용으로 신호 명확화
-
----
-
-## 4. 수정된 파일
-
-### 4.1 [decision_rubric.py](decision_rubric.py)
-**변경 내용:**
-1. `AGENT_WEIGHTS` 업데이트 (finance 0.25→0.20 등)
-2. 신 함수 추가: `_compute_agent_credibility(agent, packet)` 
-   - Data quality, signal stability, evidence depth 통합 계산
-   - 신뢰도 기반 가중치 동적 조정 (DMA)
-3. `compute_portfolio_decision()` 완전 재작성
-   - DMA 메커니즘 통합
-   - 7가지 조정 규칙 명확화
-   - 신뢰도, 조정된 가중치, 결정 근거 명시
-
-### 4.2 [prompts.py](prompts.py)
-**변경 내용:**
-1. `STAGE3_DECISION_RUBRIC` 대폭 확장
-   - DMA 개념 설명 (수식 포함)
-   - 신 가중치 체계 상세 기술
-   - 신호 해석 기준 시각화
-   - 7가지 조정 규칙 표로 정리
-   - 핵심 3축 정의 강화
-   - 딥테크·반도체 특수 고려사항 추가
-
----
-
-## 5. 딥테크 반도체 기업 적용 방법론
-
-### 5.1 객관성 강화 원칙
-1. **모든 기준은 정량화**: 신호 계산에 수식 적용
-2. **신뢰도 기반 가중치**: 데이터 품질에 따라 자동 조정
-3. **다중 축 확인 필수**: 단일 신호로 의사결정 금지 (Rule 1~7)
-
-### 5.2 반도체 딥테크 특수 체크리스트
-
-**매수 확정 전 필수 확인:**
-- [ ] 현금흐름 양수 (FCF > 0) 또는 성장투자 근거 명확
-- [ ] R&D 비용이 고객 채택·양산으로 연결되는 증거
-- [ ] 부채비율 < 200%, 유동비율 > 100%
-- [ ] 가격: P/S 할인율 > 15% 또는 동종기업 대비 우위
-- [ ] 특허: 등록율 > 50%, 유효특허 > 전체 특허의 60%
-
-**매도 주의 신호:**
-- [ ] FCF 적자 + 부채 상승 동시 발생
-- [ ] 부채비율 > 200% 또는 투자경고
-- [ ] 특허 수 많으나 등록/존속 비율 낮음 (< 40%)
-- [ ] P/S 고배수 (> 5배) + 성장성 미확인
-
----
-
-## 6. 참고 자료
-
-### 학술 배경
-- **DMA 기본 이론:** Raftery, A. E., et al. (2010). "Bayesian model averaging for linear regression models"
-- **금융 시계열 적용:** Catania, L., & Nonejad, N. (2017). "Dynamic Model Averaging in large model spaces"
-- **재무 신호 해석:**
-  - Novy-Marx (2013): 총이익률 vs EPS 
-  - Schwartz & Moon (2001): 성장기업 현금흐름 평가
-  - Pastor & Veronesi (2009): 불확실성과 위험선호
-
-### 반도체 산업 컨텍스트
-- AI·HBM 시대 전공정 소재 수요 확대
-- 부침이 큰 산업 → 현금창출력 중요도 상승
-- 기술 차별성과 사업화 연결도 동시 평가 필수
-
----
-
-## 7. 향후 개선 사항
-
-### 7.1 즉시 실행 가능
-- [ ] 모든 반도체 딥테크 기업 재평가 (새 DMA 로직 적용)
-- [ ] 한솔케미칼 최종 보고서 업데이트
-- [ ] 기타 업계 (배터리, 바이오 등) 적용 검토
-
-### 7.2 중기 개선 사항
-- [ ] 신뢰도 가중치 히스토리 관리 (시간 가변 추적)
-- [ ] 에이전트별 성과 평가 피드백 루프
-- [ ] 산업별 맞춤 조정 규칙 개발
-
-### 7.3 장기 전략
-- [ ] 기계학습 기반 신뢰도 예측
-- [ ] 포트폴리오 수준 최적화 (개별→전체)
-- [ ] 규제·거시 충격 시나리오 분석 통합
-
----
-
-## 8. 결론
-
-**Auditor 가중치 재설계 완료 (DMA 기반)**
-
-✅ **객관성 강화:**
-- 고정 가중치 → 데이터 기반 동적 가중치
-- 신뢰도 계산 수식화 (0.3~1.0 범위)
-
-✅ **신호 명확화:**
-- 한솔케미칼: weighted_signal 0.25→0.3895 (신호 강화)
-- 기술·현금흐름·거시 모두 긍정 신호 통합
-
-✅ **의사결정 투명성:**
-- 7가지 명시적 조정 규칙
-- 핵심 3축 확인 필수화
-- 결정 근거 명확히 제시
-
-**다음 단계:** 
-1. 현재 가중치 설정으로 평가 중인 모든 기업 재검증
-2. 한솔케미칼 최종 보고서 갱신
-3. 시스템 안정성 모니터링 (3~6개월)
-
----
-
+.\scripts\run_pipeline_companies.ps1 -Agent pipeline -DefaultFive -ContinueOnError

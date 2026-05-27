@@ -82,7 +82,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--market-llm-timeout",
         type=int,
-        default=_env_int("PIPELINE_MARKET_LLM_TIMEOUT", 25),
+        default=_env_int("PIPELINE_MARKET_LLM_TIMEOUT", 20),
         help="pipeline 실행 중 Market Agent LLM 1회 요청 timeout",
     )
     parser.add_argument(
@@ -146,7 +146,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     os.environ["CHAIR_RUN_DATA_INTAKE_BEFORE_AGENTS"] = "0"
     market_speed_defaults = {
         "MARKET_AGENT_SKIP_LIVE_REFRESH": "1",
-        "MARKET_LLM_MAX_ATTEMPTS": "1",
+        "MARKET_LLM_MAX_ATTEMPTS": "3",
         "MARKET_GEMINI_TIMEOUT": str(max(1, args.market_llm_timeout)),
         "MARKET_GEMINI_MAX_RETRIES": str(max(0, args.market_gemini_retries)),
         "MARKET_MAX_TOKENS": "2048",
