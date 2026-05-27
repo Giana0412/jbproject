@@ -16,7 +16,7 @@ History pipeline:
 
 The goal is to avoid slow full-pipeline reruns while still making the historical
 snapshot date-aware:
-- market: reads data/market_excel and filters rows by company/date/month;
+- market: reads data/반도체/_sector_common/market and filters rows by company/date/month;
 - issue: reads Issue_Integration / issue CSV/XLSX files and filters by company/date/month;
 - macro: reads data/_global_common*/macro/macro_일별/월별/공통 files and filters by date/month;
 - valuation: reads the existing valuation workbook and extracts as-of/month rows or formulas;
@@ -417,7 +417,7 @@ def _load_base_agent_payload(
 
 def _market_source_files(field: str, company: str, company_dir: str) -> list[Path]:
     roots = [
-        PROJECT_ROOT / "data" / "market_excel",
+        PROJECT_ROOT / "data" / field / "_sector_common" / "market",
         PROJECT_ROOT / "data" / field / "_sector_common",
         PROJECT_ROOT / "data" / field / "_sector_common" / "data",
         PROJECT_ROOT / "data" / field / company / "market",

@@ -368,6 +368,25 @@ def field_common_dir(subdir: str | None = None, *, field: str | None = None, cre
 
 
 
+
+
+def market_common_dir(*, field: str | None = None, create: bool = True) -> Path:
+    """Return the canonical sector-level Market data directory.
+
+    Canonical:
+        data/<field>/_sector_common/market
+
+    The old root-level ``data/market_excel`` folder was consolidated here so
+    market intake outputs, market final workbooks, CSV sources, and GDELT
+    cache files travel with the semiconductor sector-common data tree.
+    """
+    return field_common_dir("market", field=field or DEFAULT_FIELD, create=create)
+
+
+def market_excel_dir(*, field: str | None = None, create: bool = True) -> Path:
+    """Compatibility alias for the old market_excel working directory name."""
+    return market_common_dir(field=field or DEFAULT_FIELD, create=create)
+
 def scripts_dir(*, field: str | None = None, create: bool = True) -> Path:
     """Canonical location for project utility scripts after data-layout cleanup.
 

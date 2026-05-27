@@ -18,11 +18,11 @@ from .sources import fetch_dart_subsidy, fetch_market_news, fetch_oecd, fetch_st
 
 
 def run_collection(companies: list[str]) -> Path:
-    """Build legacy market_dataset.csv while preferring data/market_excel sources.
+    """Build legacy market_dataset.csv while preferring data/반도체/_sector_common/market sources.
 
     The previous implementation loaded one Market_통합.xlsx before the loop.
     After market_issues.db/exporter creates per-company market_final_<company>.xlsx
-    files under data/market_excel, we need to resolve the workbook per company so
+    files under data/반도체/_sector_common/market, we need to resolve the workbook per company so
     the intake does not fall back to data/반도체/_sector_common/source_data.
     """
 
@@ -65,7 +65,7 @@ def run_market_intake(
 
     This wrapper does two things:
     1. Builds the new sector-level daily file
-       data/market_excel/market_semiconductor_daily.csv from the four local
+       data/반도체/_sector_common/market/market_semiconductor_daily.csv from the local
        market source groups requested by the user.
     2. Keeps the existing workbook/company collection path alive so the old
        Market_통합.xlsx logic and market_dataset.csv are not broken.
@@ -120,7 +120,7 @@ def run_market_intake(
         "errors": errors,
         "principle": (
             "market_intake now runs before market_agent, mirrors sector market "
-            "sources to data/market_excel, and builds market_semiconductor_daily.csv."
+            "sources from data/반도체/_sector_common/market, and builds market_semiconductor_daily.csv."
         ),
     }
 

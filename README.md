@@ -270,33 +270,110 @@ python .\scripts\check_valuation_5companies.py
 
 ## 8. 산출물 경로 규칙
 
+AlphaProve의 `data` 폴더는 **공통 범위**에 따라 3단계로 나눕니다.  
+핵심 원칙은 “여러 산업·딥테크 기업에 공통인 것 → `_global_common`”, “반도체 섹터 전체에 공통인 것 → `_sector_common`”, “한 회사의 모든 에이전트가 같이 쓰는 것 → `_company_common`”입니다.
+
+| 구분 | 경로 | 의미 | 대표 내용 |
+|---|---|---|---|
+| Global Common | `data\_global_common\` | 딥테크 상장기업 전체에 공통으로 쓰는 데이터 | 거시경제 공통지표, VKOSPI, 투자경고종목, 공통 macro CSV |
+| Sector Common | `data\반도체\_sector_common\` | 반도체 분야 기업 전체에 공통으로 쓰는 데이터 | 30개 Universe, 섹터 공통 market CSV, issue/market 원천 엑셀, tech/valuation 템플릿, 공용 scripts |
+| Company Common | `data\반도체\<company_dir>\_company_common\` | 특정 회사의 모든 에이전트가 공유하는 회사 기준 정보 | `company.yaml`, 종목코드, DART 코드, 회사 메타데이터 |
+| Agent Output | `data\반도체\<company_dir>\<agent>\` | 개별 에이전트가 생성한 회사별 산출물 | finance, market, tech, valuation, issue, macro, auditor, chair 결과 |
+
+전체 권장 구조는 아래와 같습니다.
+
 ```text
 data\
-  반도체\
-    _sector_common\
-    네패스\
-      _company_common\
-      finance\
-      market\
-      tech\
-      valuation\
-      issue\
-      macro\
-      auditor\
-      chair\
+  _global_common\                         # 딥테크 기업 전체 통용 공통 데이터
+    macro\                                # 전체 기업 공통 거시경제 원천/가공 데이터
+      debug\
+      macro_공통_YYYYMMDD.csv
+      macro_월별_YYYYMMDD.csv
+      macro_일별_YYYYMMDD.csv
+    vkospi.csv
+    warning_data.csv
+    warning_data.json
+    투자경고종목.csv
+
+  반도체\                                 # 반도체 섹터 데이터 루트
+    _sector_common\                       # 반도체 기업 전체 통용 공통 데이터
+      data\                               # 섹터 공통 원천/보조 데이터
+        Issue_Integration.xlsx
+        Market_통합.xlsx
+      source_data\                        # 원천 파일 보관용 위치
+      templates\                          # Tech/Valuation 등 공통 템플릿
+      universe\                           # 5개/30개 기업 Universe 목록
+        universe_30_semiconductor_20260514.csv
+      market\                             # market_excel 이동 후 기준 위치
+        market_semiconductor_daily.csv
+        market_semiconductor_monthly.csv
+        market_external_daily_v44.csv
+        market_news_attention_daily.csv
+        semiconductor_cycle_daily.csv
+        semiconductor_cycle_monthly.csv
+        _gdelt_cache\
+      issue\                              # 이슈 에이전트 섹터 공통 보조 산출물
+      macro\                              # 반도체 섹터 공통 macro 보조 산출물
+      tech\                               # 특허/IP, 기술평가 섹터 공통 자료
+      valuation\                          # 가치평가 섹터 공통 peer/reference 자료
+      ml_universe\                        # ML/백테스트용 섹터 공통 Universe 자료
+      scripts\                            # 기존 루트 scripts 이동 후 기준 위치
+      migration\                          # 데이터 구조 전환/이관 보조 파일
+      history_sheets_exports\             # Google Sheets history export CSV
+
+    <company_dir>\                        # 예: nepes, hanmi, hansol 또는 회사명 폴더
+      _company_common\                    # 해당 회사의 모든 에이전트가 공유하는 기준 정보
+        company.yaml
+      intake\                             # Data Intake manifest와 원천 수집 결과
+        data_intake_manifest.json
+      finance\                            # 재무/주가/수익성/현금흐름 분석 결과
+      market\                             # 수급·시장·피어·모멘텀 분석 결과
+      tech\                               # 기술/IP/Tech-to-Value 분석 결과
+      valuation\                          # DCF/WACC/Peer/Football Field 가치평가 결과
+      issue\                              # 뉴스·공시·이슈 분석 결과
+      macro\                              # 금리·환율·경기·정책 환경 분석 결과
+      auditor\                            # First Auditor 검증 결과
+        first_auditor\
+      chair\                              # 최종 종합 판단과 개인투자자용 보고서
+      history_replay\                     # 과거 run/snapshot 재현용 보조 산출물
+      common\                             # 과거 호환용 공통 산출물 위치가 있으면 유지
 ```
 
-대표 산출물:
+대표 산출물 경로는 아래를 기준으로 확인합니다.
 
 ```text
+# 전역 공통 데이터
+data\_global_common\macro\macro_공통_YYYYMMDD.csv
+data\_global_common\vkospi.csv
+data\_global_common\warning_data.csv
+
+# 반도체 섹터 공통 데이터
+data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv
+data\반도체\_sector_common\market\market_semiconductor_daily.csv
+data\반도체\_sector_common\market\market_semiconductor_monthly.csv
+data\반도체\_sector_common\scripts\run_monthly_cutoff_pipeline_30.py
+
+# 회사별 공통 정보
+data\반도체\네패스\_company_common\company.yaml
+
+# 회사별 에이전트 산출물
+data\반도체\네패스\intake\data_intake_manifest.json
 data\반도체\네패스\finance\
 data\반도체\네패스\market\
-data\반도체\네패스\tech\
-data\반도체\네패스\valuation\
+data\반도체\네패스\tech\nepes_tech_chair_summary.md
+data\반도체\네패스\valuation\nepes_valuation_workbook.xlsx
+data\반도체\네패스\valuation\nepes_dashboard_payload.json
 data\반도체\네패스\issue\
 data\반도체\네패스\macro\
 data\반도체\네패스\auditor\first_auditor\
 data\반도체\네패스\chair\nepes_chair_report.md
+```
+
+정리 후에는 아래 예전 경로를 새로 만들지 않는 것을 원칙으로 합니다.
+
+```text
+scripts\                                  # 사용 중단 → data\반도체\_sector_common\scripts\ 사용
+data\market_excel\                       # 사용 중단 → data\반도체\_sector_common\market\ 사용
 ```
 
 ---
@@ -501,8 +578,7 @@ AlphaProve는 투자 의견의 방향성뿐 아니라, Chair Agent가 생성한 
 보고서 품질평가는 개인투자자용 보고서가 충분한 구조, 핵심 근거, 수치 일관성, 가독성, 최종 판단 일관성을 갖추었는지 확인하는 제출 전 점검 단계입니다.
 
 ```powershell
-python .\scripts\run_chair_report_quality.py --company-dir nepes --company "네패스"
-```
+python data\반도체\_sector_common\scripts\run_chair_report_quality.py --company-dir nepes --company "네패스"```
 
 평가 항목은 다음과 같습니다.
 
@@ -523,7 +599,7 @@ python .\scripts\run_chair_report_quality.py --company-dir nepes --company "네�
 [Chair Quality] MD:   data\반도체\네패스\chair\quality\chair_report_quality.md
 ```
 
-품질평가 결과는 `PASS`, `REVIEW`, `FAIL` 형태로 확인하며, 최종 제출 전 Chair 보고서의 보완 우선순위를 정하는 데 사용합니다. 특히 `finance`, `tech_peer_ml`, `readability`, `numeric_consistency` 이슈는 발표 전 우선 보완 대상으로 봅니다.
+품질평가 결과는 `PASS`, `REVIEW`, `FAIL` 형태로 확인하며, 최종 제출 전 Chair 보고서의 보완 우선순위를 정하는 데 사용합니다. 
 
 ---
 

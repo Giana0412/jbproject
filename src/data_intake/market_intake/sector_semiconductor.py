@@ -105,10 +105,8 @@ def _decode_escaped_unicode(text: Any) -> str:
 
 
 def _market_excel_dir(create: bool = True) -> Path:
-    path = ROOT_DIR / "data" / "market_excel"
-    if create:
-        path.mkdir(parents=True, exist_ok=True)
-    return path
+    """Compatibility name for the canonical sector-common market directory."""
+    return _sector_market_dir("반도체", create=create)
 
 
 def _sector_market_dir(field: str = "반도체", create: bool = True) -> Path:
@@ -393,11 +391,10 @@ def _mirror_market_data_folder(src_dir: Path, dst_dir: Path) -> int:
 
 
 def mirror_sector_market_sources_to_market_excel(field: str = "반도체") -> dict[str, Any]:
-    """Copy sector-common market intake sources into data/market_excel.
+    """Validate sector-common market intake sources in data/반도체/_sector_common/market.
 
     The function copies instead of deleting the source files. This keeps the
-    existing sector-common structure stable while making the new market_excel
-    layout available to market_intake and market_agent.
+    canonical sector-common market layout available to market_intake and market_agent.
     """
 
     sector_dir = _sector_market_dir(field, create=True)
@@ -408,7 +405,7 @@ def mirror_sector_market_sources_to_market_excel(field: str = "반도체") -> di
     for filename in CANONICAL_SOURCE_FILES:
         src = sector_dir / filename
         dst = excel_dir / filename
-        # data/market_excel is now the canonical working source for market_intake.
+        # data/반도체/_sector_common/market is now the canonical working source for market_intake.
         # If the user has already refreshed that file to a wider 2021~latest
         # calendar, do not overwrite it with the older sector_common copy.
         if dst.exists():
@@ -634,8 +631,7 @@ def build_market_semiconductor_daily(
       data/<field>/_sector_common/market/market_news_attention_daily.csv
       data/<field>/_sector_common/market/semiconductor_cycle_daily.csv
 
-    Outputs are written to both:
-      data/market_excel/market_semiconductor_daily.csv
+    Outputs are written to:
       data/<field>/_sector_common/market/market_semiconductor_daily.csv
     """
 
@@ -688,7 +684,7 @@ def build_market_semiconductor_daily(
 
     status = "OK" if source_files else "WARN_NO_SOURCE_FILES"
     all_notes = [
-        "Source files are copied, not deleted, from sector_common/market to data/market_excel.",
+        "Source files are read and refreshed in sector_common/market; root data/반도체/_sector_common/market is no longer used.",
         "Daily calendar is guaranteed from start_date to end_date. Rows after the latest actual source date are flagged as calendar_extended_ffill.",
         *notes,
         *[f"warning: {w}" for w in warnings],

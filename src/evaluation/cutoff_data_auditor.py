@@ -127,7 +127,7 @@ def validate_monthly_cutoff_sources(
     ]
     company_data = next((p for p in company_data_candidates if p.exists()), company_data_candidates[0])
 
-    market_dir = Path(os.getenv("MARKET_EXCEL_DIR", "")) if os.getenv("MARKET_EXCEL_DIR") else root / "data" / "market_excel"
+    market_dir = Path(os.getenv("MARKET_EXCEL_DIR", "")) if os.getenv("MARKET_EXCEL_DIR") else root / "data" / field / "_sector_common" / "market"
     valuation_intake = company_data / "valuation" / "intake"
     finance_intake = company_data / "finance" / "intake"
     issue_intake = company_data / "issue" / "intake"

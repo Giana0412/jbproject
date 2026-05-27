@@ -18,7 +18,7 @@ def main() -> int:
     as_of = sys.argv[1] if len(sys.argv) > 1 else os.getenv("MARKET_AS_OF_DATE", "")
     rows = summarize_market_excel_csv_dates(as_of_date=as_of)
     result = {
-        "market_excel_dir": str(PROJECT_ROOT / "data" / "market_excel"),
+        "market_excel_dir": str(PROJECT_ROOT / "data" / "반도체" / "_sector_common" / "market"),
         "as_of_date": as_of or None,
         "csv_count": len(rows),
         "date_detected_count": sum(1 for r in rows if r.get("date_column")),

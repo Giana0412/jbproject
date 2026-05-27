@@ -17,7 +17,7 @@ from data_intake.market_intake.sector_semiconductor import build_market_semicond
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Normalize market_intake CSV sources under data/market_excel to a "
+            "Normalize market_intake CSV sources under data/반도체/_sector_common/market to a "
             "daily calendar and rebuild market_semiconductor_daily/monthly."
         )
     )

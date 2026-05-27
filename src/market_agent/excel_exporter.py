@@ -7,8 +7,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from common.data_paths import market_common_dir
+
 DB_PATH    = Path(__file__).resolve().parents[2] / "data" / "market_issues.db"
-OUTPUT_DIR = Path(__file__).resolve().parents[2] / "data" / "market_excel"
+OUTPUT_DIR = market_common_dir(create=True)
 REPO_ROOT  = Path(__file__).resolve().parents[2]
 
 
