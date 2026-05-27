@@ -38,11 +38,11 @@
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 736건 |
-| 회사 출원인/권리자 매칭 | 422건 |
+| 정규화 특허 텍스트 레코드 | 2,296건 |
+| 회사 출원인/권리자 매칭 | 1,982건 |
 | 등록 특허 | 311건 |
-| 존속 가능 특허 | 370건 |
-| 최근 5년 특허 | 7건 |
+| 존속 가능 특허 | 1,930건 |
+| 최근 5년 특허 | 1,560건 |
 | IPC/CPC 다양성 | 확인 제한 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
 | KIPRIS 등록률(추정) | 73.33% |
@@ -113,75 +113,14 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 
 <!-- IP_EVIDENCE_COMPOSITE_END -->
 
-<!-- IP_EVIDENCE_BRIDGE_ADJUSTMENT_START -->
-## IP Evidence Composite → Tech-to-Value Bridge 반영
-
-- 의미: KIPRIS 기반 IP Evidence Composite를 Tech-to-Value Bridge 최종 점수 산식에 정식 반영합니다.
-- 산식: final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points
-
-- IP Evidence Composite Score: 54.9
-- IP Evidence Bridge Signal: IP_EVIDENCE_NEUTRAL
-- IP Evidence Adjustment Points: 0.0
-- Peer-adjusted Score Before IP Evidence: 39.0
-- Final Bridge Score After IP Evidence: 39.0
-- Source: `data/반도체/티씨케이/tech/tech_ip_evidence_composite.json`
-
-해석:
-- 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
-- 다른 기업에서 +1.0, +2.0, -1.0이 나오면 이 구간에서 Tech-to-Value Bridge 최종 점수가 자동 조정됩니다.
-<!-- IP_EVIDENCE_BRIDGE_ADJUSTMENT_END -->
-
-<!-- TECH_INVESTOR_SCORECARD_START -->
-## 개인투자자용 Tech 최종 점수판
-
-- **대상 기업:** 티씨케이
-- **최종 Tech 점수:** 45.03/100
-- **최종 판정:** 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요 `EVIDENCE_WEAK_OR_EARLY`
-- **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
-
-### 1) 최종 점수 구성
-| 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
-|---|---:|---:|---:|---|
-| Tech-to-Value Bridge | 39.00 | 0.40 | 15.60 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
-| IP Evidence Composite | 54.90 | 0.20 | 10.98 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
-| Excel 기반 정량 근거 | 45.00 | 0.15 | 6.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
-| 근거 직접성·충분성 | 45.00 | 0.15 | 6.75 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
-| 사업화·성장자금 지속성 | 49.50 | 0.10 | 4.95 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
-
-### 2) 핵심 해석
-- 티씨케이의 개인투자자용 Tech 최종 점수는 45.03/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
-- 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
-
-### 3) 개인투자자가 확인할 근거
-| ID | 출처 | 근거 | 값 | 강도 |
-|---|---|---|---:|---|
-| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 티씨케이의 최종 기술-사업화 연결 점수는 39.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 39.0점 | 상 |
-| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 54.9입니다. | 54.9점 | 상 |
-| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.7333, 존속률 0.9545, 권리 안정성 점수 79.41를 확인했습니다. | 79.41점 | 중 |
-| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 342, 독립항 추정 59, claim defense score 55.77입니다. | 55.77점 | 중 |
-| tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
-| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.4, 감지 지역 ['CN', 'JP', 'US', 'WO'], global extension score 48.67입니다. | 48.67점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 티씨케이의 개인투자자용 Tech 최종 점수는 45.03/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다. | - | 중 |
-| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다. | - | 중 |
-| tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
-
-### 4) 한계와 보완 필요사항
-- 이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.
-- KIPRIS Plus 유료 endpoint 접근 권한 또는 호출 제한으로 일부 청구항·패밀리·인용 데이터가 부족하면 보수적으로 반영합니다.
-- Excel 템플릿 값은 복사 근거가 아니라 정량화 프레임이며, 실제 기업별 자료가 채워진 항목만 점수화합니다.
-- CB/BW·유상증자·정부과제·기술이전 신호는 성장자금과 희석/오버행 리스크를 분리해 보조 레이어로만 해석합니다.
-- R&D 비용은 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진은 commercial outcome으로 구분합니다.
-<!-- TECH_INVESTOR_SCORECARD_END -->
-
 <!-- VALUE_EVIDENCE_BRIDGE_SUMMARY_START -->
 # 티씨케이 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T22:27:12
+- 생성 시각: 2026-05-27T06:44:19
 - 종합 점수: 80.48/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 132개
+- 원천 문서 수: 154개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -209,18 +148,18 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/티씨케이/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: 티씨케이는 2023년부터 2025년까지 꾸준한 매출 성장과 높은 영업이익률을 기록하며 견조한 수익성을 유지하고 있습니다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 티씨케이는 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 21.65%의 매출 성장률을 기록하며 회복세를 보였다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 매출 성장률이 21.65%로 전년도 역성장에서 벗어나 긍정적인 흐름을 보였다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2023년 매출이 전년 대비 -29.07% 감소하며 큰 폭의 역성장을 기록한 점은 잠재적 리스크 요인이다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] sales: 301334302844.0 (source=data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] year: 2023 | sales: 226652881531.0 | operating_income: 66702958305.0 | net_income: 61244566663.0 | total_assets: 495503750976.0 | total_liabilities: 37233039232.0 | total_equity: 458270711744.0 | fcf: 0 | interest: 27593519.0 | ROE: 13.364276855033353 | 영업이익률: 29.42956553405955 | 부채비율: 8.124682262653343 | 이자보상배율: 2417.341488956157 (source=data/반도체/티씨케이/finance/티씨케이_재무.csv, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률 (source=data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] summary: 티씨케이는 2023년부터 2025년까지 꾸준한 매출 성장과 높은 영업이익률을 기록하며 견조한 수익성을 유지하고 있습니다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 29.43%, 2024년 29.29%, 2025년 27.84%의 높은 영업이익률을 지속적으로 유지하며 뛰어난 수익성을 보여주고 있습니다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2023년부터 2025년까지 FCF가 0으로 기록되어 있어, 현금흐름 창출 능력에 대한 추가적인 확인이 필요합니다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] report_core_points: FCF: 티씨케이 2025 기준 FCF 값은 0원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다. (source=data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] missing_prompt_metrics: 영업이익률 (source=data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] 영업이익률은 2023년 29.43%에서 2024년 29.29%로 소폭 하락했으나 여전히 높은 수준을 유지하고 있다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2021년부터 2024년까지 꾸준히 29% 이상의 높은 영업이익률을 유지하며 수익 창출 능력이 견고함을 보여준다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2021년 24.12%였던 ROE는 2024년 13.95%로 하락했으나 여전히 자본 대비 수익성이 양호한 수준이다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2021년 38.19%에서 2023년 29.43%로 영업이익률이 하락하는 추세를 보였다. (source=data/반도체/티씨케이/finance/티씨케이_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] report_core_points: 영업이익률: 티씨케이 2024 기준 영업이익률 값은 29.29%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/티씨케이/finance/티씨케이_finance_agent_packet.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.7333, signal=None (source=data/반도체/티씨케이/tech/tck_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -275,7 +214,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/
@@ -323,3 +262,63 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | certification | status | confidence | source | evidence |
 |---|---:|---:|---|---|
 <!-- CERTIFICATION_STANDARDS_SUMMARY_END -->
+<!-- TECH_INVESTOR_SCORECARD_START -->
+## 개인투자자용 Tech 최종 점수판
+
+- **대상 기업:** 티씨케이
+- **최종 Tech 점수:** 55.43/100
+- **최종 판정:** 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함 `COMMERCIALIZATION_WATCH`
+- **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
+
+### 1) 최종 점수 구성
+| 구성요소 | 점수 | 가중치 | 가중 반영 | 의미 |
+|---|---:|---:|---:|---|
+| Tech-to-Value Bridge | 39.00 | 0.40 | 15.60 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
+| IP Evidence Composite | 54.90 | 0.20 | 10.98 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
+| Excel 기반 정량 근거 | 90.00 | 0.15 | 13.50 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| 근거 직접성·충분성 | 60.00 | 0.15 | 9.00 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| 사업화·성장자금 지속성 | 63.50 | 0.10 | 6.35 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
+
+### 2) 핵심 해석
+- 티씨케이의 개인투자자용 Tech 최종 점수는 55.43/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다.
+- 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
+
+### 3) 개인투자자가 확인할 근거
+| ID | 출처 | 근거 | 값 | 강도 |
+|---|---|---|---:|---|
+| tech.inv.ev.001 | tech_to_value | **최종 Tech-to-Value Bridge**: 티씨케이의 최종 기술-사업화 연결 점수는 39.0이며, Chair에는 기술성보다 고객 채택·양산·매출 전환 가능성을 우선 반영합니다. | 39.0점 | 상 |
+| tech.inv.ev.002 | kipris_ip_evidence | **IP Evidence Composite**: 법적 안정성·청구항 방어력·인용 영향력·해외 패밀리 확장성을 합성한 IP Evidence Composite Score는 54.9입니다. | 54.9점 | 상 |
+| tech.inv.ev.003 | kipris_legal | **권리 안정성**: 등록률 0.7333, 존속률 0.9545, 권리 안정성 점수 79.41를 확인했습니다. | 79.41점 | 중 |
+| tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 342, 독립항 추정 59, claim defense score 55.77입니다. | 55.77점 | 중 |
+| tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
+| tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.4, 감지 지역 ['CN', 'JP', 'US', 'WO'], global extension score 48.67입니다. | 48.67점 | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 티씨케이의 개인투자자용 Tech 최종 점수는 54.03/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(54.9) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
+
+### 4) 한계와 보완 필요사항
+- 이 점수는 투자수익률 예측값이 아니라 기술-사업화 근거의 설명 가능성 점수입니다.
+- KIPRIS Plus 유료 endpoint 접근 권한 또는 호출 제한으로 일부 청구항·패밀리·인용 데이터가 부족하면 보수적으로 반영합니다.
+- Excel 템플릿 값은 복사 근거가 아니라 정량화 프레임이며, 실제 기업별 자료가 채워진 항목만 점수화합니다.
+- CB/BW·유상증자·정부과제·기술이전 신호는 성장자금과 희석/오버행 리스크를 분리해 보조 레이어로만 해석합니다.
+- R&D 비용은 effort, 특허/IP는 intermediate output, 고객 채택·양산·매출·마진은 commercial outcome으로 구분합니다.
+<!-- TECH_INVESTOR_SCORECARD_END -->
+
+<!-- IP_EVIDENCE_BRIDGE_ADJUSTMENT_START -->
+## IP Evidence Composite → Tech-to-Value Bridge 반영
+
+- 의미: KIPRIS 기반 IP Evidence Composite를 Tech-to-Value Bridge 최종 점수 산식에 정식 반영합니다.
+- 산식: final_bridge_score_after_ip_evidence = peer_adjusted_bridge_score_before_ip_evidence + ip_evidence_composite_adjustment_points
+
+- IP Evidence Composite Score: 54.9
+- IP Evidence Bridge Signal: IP_EVIDENCE_NEUTRAL
+- IP Evidence Adjustment Points: 0.0
+- Peer-adjusted Score Before IP Evidence: 39.0
+- Final Bridge Score After IP Evidence: 39.0
+- Source: `C:/Agent_6.9/data/반도체/티씨케이/tech/tech_ip_evidence_composite.json`
+
+해석:
+- 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
+- 다른 기업에서 +1.0, +2.0, -1.0이 나오면 이 구간에서 Tech-to-Value Bridge 최종 점수가 자동 조정됩니다.
+<!-- IP_EVIDENCE_BRIDGE_ADJUSTMENT_END -->

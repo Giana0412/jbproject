@@ -38,11 +38,11 @@
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 3,382건 |
-| 회사 출원인/권리자 매칭 | 1,264건 |
+| 정규화 특허 텍스트 레코드 | 4,942건 |
+| 회사 출원인/권리자 매칭 | 2,824건 |
 | 등록 특허 | 515건 |
-| 존속 가능 특허 | 1,228건 |
-| 최근 5년 특허 | 61건 |
+| 존속 가능 특허 | 2,788건 |
+| 최근 5년 특허 | 1,560건 |
 | IPC/CPC 다양성 | 확인 제한 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
 | KIPRIS 등록률(추정) | 42.22% |
@@ -124,7 +124,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - IP Evidence Adjustment Points: 0.0
 - Peer-adjusted Score Before IP Evidence: 39.0
 - Final Bridge Score After IP Evidence: 39.0
-- Source: `data/반도체/LX세미콘/tech/tech_ip_evidence_composite.json`
+- Source: `C:/Agent_6.9/data/반도체/LX세미콘/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -135,8 +135,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** LX세미콘
-- **최종 Tech 점수:** 46.58/100
-- **최종 판정:** 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요 `EVIDENCE_WEAK_OR_EARLY`
+- **최종 Tech 점수:** 56.98/100
+- **최종 판정:** 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함 `COMMERCIALIZATION_WATCH`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
 ### 1) 최종 점수 구성
@@ -144,13 +144,13 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 |---|---:|---:|---:|---|
 | Tech-to-Value Bridge | 39.00 | 0.40 | 15.60 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
 | IP Evidence Composite | 61.14 | 0.20 | 12.23 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
-| Excel 기반 정량 근거 | 45.00 | 0.15 | 6.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
-| 근거 직접성·충분성 | 47.00 | 0.15 | 7.05 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
-| 사업화·성장자금 지속성 | 49.50 | 0.10 | 4.95 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
+| Excel 기반 정량 근거 | 90.00 | 0.15 | 13.50 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| 근거 직접성·충분성 | 62.00 | 0.15 | 9.30 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| 사업화·성장자금 지속성 | 63.50 | 0.10 | 6.35 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- LX세미콘의 개인투자자용 Tech 최종 점수는 46.58/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(61.14) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
+- LX세미콘의 개인투자자용 Tech 최종 점수는 56.98/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(61.14) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
@@ -162,8 +162,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 1064, 독립항 추정 219, claim defense score 53.16입니다. | 53.16점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
 | tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.7667, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 76.78입니다. | 76.78점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: LX세미콘의 개인투자자용 Tech 최종 점수는 46.58/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다. | - | 중 |
-| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(61.14) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: LX세미콘의 개인투자자용 Tech 최종 점수는 55.58/100이며, 판정은 기술성은 확인되나 양산·고객 채택·재무성과 전환을 계속 추적해야 함입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(39.0)와 IP Evidence(61.14) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다. | - | 중 |
 | tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
 ### 4) 한계와 보완 필요사항
@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # LX세미콘 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T21:27:19
+- 생성 시각: 2026-05-26T19:49:06
 - 종합 점수: 81.42/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 132개
+- 원천 문서 수: 152개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -209,18 +209,18 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/LX세미콘/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: LX세미콘은 2024년 매출이 소폭 감소했으나 영업이익률은 개선되었고, 2025년에는 매출과 영업이익 모두 감소할 것으로 전망된다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2025년 매출액이 1조 6,390억 원으로 2024년 대비 12.15% 감소할 것으로 전망되어 성장성에 대한 우려가 있다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=매출, 매출액, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: LX세미콘은 2023년 매출이 전년 대비 감소했으나, 2024년에는 소폭 반등하며 역성장에서 벗어나는 모습을 보였습니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 매출성장률이 -1.88%로 소폭 감소했으나, 2023년의 -10.28% 대비 역성장 폭이 줄어들며 안정화되는 흐름을 보입니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/LX세미콘/finance/LX세미콘_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/LX세미콘/finance/LX세미콘_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] sales: 1639070665791.0 (source=data/반도체/LX세미콘/finance/LX세미콘_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률 (source=data/반도체/LX세미콘/finance/LX세미콘_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] sales: 1865621538499.0 (source=data/반도체/LX세미콘/finance/LX세미콘_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] summary: LX세미콘은 2024년 매출이 소폭 감소했으나 영업이익률은 개선되었고, 2025년에는 매출과 영업이익 모두 감소할 것으로 전망된다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률이 8.96%로 전년 대비 2.17%p 상승하며 수익성이 개선되는 모습을 보였다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2025년 영업이익률이 6.64%로 2024년 대비 2.31%p 하락할 것으로 예상되어 수익성 둔화 가능성이 있다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] report_core_points: FCF: LX세미콘 2025 기준 FCF 값은 107,939,328,796원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance_agent_packet.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] missing_prompt_metrics: 영업이익률 (source=data/반도체/LX세미콘/finance/LX세미콘_finance_agent_packet.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] 다만, 영업이익률과 ROE는 하락세를 지속하며 수익성 개선이 필요한 상황입니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률은 8.96%로 2023년의 6.79% 대비 개선되었으나, 2021년(19.47%) 및 2022년(14.66%) 대비 낮은 수준입니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 FCF는 1268억 원으로 2023년의 497억 원 대비 크게 증가하며 현금 창출 능력이 개선되었습니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2024년 영업이익률 8.96%는 2021년(19.47%) 및 2022년(14.66%) 대비 현저히 낮은 수준으로, 수익성 회복 여부가 중요합니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2024년 ROE 12.09%는 2021년(37.04%) 및 2022년(24.59%) 대비 낮은 수준으로, 자본 대비 수익성 개선이 필요합니다. (source=data/반도체/LX세미콘/finance/LX세미콘_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.4222, signal=None (source=data/반도체/LX세미콘/tech/lxsemicon_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -275,7 +275,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=LX%EC%84%B8%EB%AF%B8%EC%BD%98+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

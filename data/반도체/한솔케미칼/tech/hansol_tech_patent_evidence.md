@@ -58,8 +58,8 @@
 20. 희토류 전구체, 이의 제조방법 및 이를 이용하여 박막을 형성하는 방법 | 주식회사 한솔케미칼 | 등록 | 2020 | 출원번호 1020200149843; 등록번호 1025572770000 | IPC/CPC: C07F, C23C | 기술매칭: 전구체, EMI, ALD, CVD | 초록: 본 발명은 기상 증착을 통하여 박막 증착할 수 있는 화합물에 관한 것으로서, 구체적으로는 원자층 증착법(Atomic Layer Deposition, ALD) 또는 화학 기상 증착법(Chemical Vapor Deposition, CVD)에 적용가능하고 열적 안정성 및 반응성이 우수한 희토류 화합물, 이를 포함하는 희토류 전구체, 이의 제조방법 및 이를 이용하여 박막을 형성하는 방법에 관한 것
 
 ## 4. 원천 파일
-- data\반도체\한솔케미칼\tech\source\hansol_kipris_plus_bibliographic_raw.csv
-- data\반도체\한솔케미칼\tech\source\kipris_hansol_patents.csv
+- C:\Agent_6.9\data\반도체\한솔케미칼\tech\source\hansol_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\한솔케미칼\tech\source\kipris_hansol_patents.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

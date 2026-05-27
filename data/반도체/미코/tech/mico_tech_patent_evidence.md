@@ -58,7 +58,7 @@
 20. 풀러렌을 포함하는 안티폴루션용 화장료 조성물 | 주식회사 아미코스메틱|한국세라믹기술원 | 등록 | 2020 | 출원번호 1020200017759; 등록번호 1021467860000 | IPC/CPC: A61K, A61Q | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 풀러렌(Fullerene)-고분자 복합체를 포함하는 화장료 조성물에 관한 것으로서, 상기 조성물은 안티폴루션 용도에 활용될 수 있다.
 
 ## 4. 원천 파일
-- data\반도체\미코\tech\source\mico_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\미코\tech\source\mico_kipris_plus_bibliographic_raw.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

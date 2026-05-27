@@ -1,10 +1,10 @@
 # 어보브반도체 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T21:31:22
+- 생성 시각: 2026-05-26T20:28:01
 - 종합 점수: 80.21/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 132개
+- 원천 문서 수: 154개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -32,18 +32,18 @@
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/어보브반도체/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
-- [DIRECT_EVIDENCE] summary: 어보브반도체는 2023년과 2024년 연속으로 영업이익 및 순이익 적자를 기록했으나, 2025년에는 흑자전환에 성공하며 매출도 소폭 성장세를 보였다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 어보브반도체는 2023년과 2024년에 걸쳐 매출이 감소하고 영업이익 및 순이익이 적자를 기록하며 수익성이 악화되었습니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2021년 매출액 1,674억, 영업이익 176억, 순이익 137억으로 견조한 실적을 기록했습니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=매출, 매출액, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2023년 매출액 2,324억, 영업이익 -146억, 순이익 -334억으로 적자 전환했습니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=매출, 매출액, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2024년 매출액 2,321억, 영업이익 -51억, 순이익 -180억으로 적자 지속 및 확대 추세를 보였습니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=매출, 매출액, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/어보브반도체/finance/어보브반도체_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/어보브반도체/finance/어보브반도체_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] sales: 244123643799.0 (source=data/반도체/어보브반도체/finance/어보브반도체_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] year: 2023 | sales: 232436389092.0 | operating_income: -14643077325.0 | net_income: -33443728959.0 | total_assets: 288316792095.0 | total_liabilities: 147690807918.0 | total_equity: 140625984177.0 | capex: 14699011050 | ocf: 32413346108 | fcf: 17714335058 | interest: 11423635091.0 | ROE: -23.782040818932714 | 영업이익률: -6.299821375733111 | 부채비율: 105.02383950046372 | 이자보상배율: -1.2818229231198401 (source=data/반도체/어보브반도체/finance/어보브반도체_재무.csv, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] 그러나 2025년 자유현금흐름(FCF)은 마이너스로 전환되었으며, 부채비율은 85% 수준으로 여전히 높은 편이다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2025년 영업이익률이 4.16%로 흑자전환에 성공하며 수익성 개선의 신호탄을 보였다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 177억, 2024년 83억의 양호한 잉여현금흐름(FCF)을 기록했으나 2025년에는 -5.2억으로 감소했다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2023년 -6.30%, 2024년 -2.20%의 영업이익률을 기록하며 수익성 확보에 어려움을 겪었다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2023년 -23.78%, 2024년 -11.71%의 ROE를 기록하며 자본 대비 수익성이 매우 낮은 수준이다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] summary: 어보브반도체는 2023년과 2024년에 걸쳐 매출이 감소하고 영업이익 및 순이익이 적자를 기록하며 수익성이 악화되었습니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2021년 ROE 12.26%, 영업이익률 10.52%, 부채비율 19.84%로 재무 건전성이 양호했습니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 영업이익률 -2.20%로 수익성 부담을 확인해야 합니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] report_core_points: 영업이익률: 어보브반도체 2024 기준 영업이익률 값은 -2.20%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance_agent_packet.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] report_core_points: ROE: 어보브반도체 2024 기준 ROE 값은 -11.71%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다. (source=data/반도체/어보브반도체/finance/어보브반도체_finance_agent_packet.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.8667, signal=None (source=data/반도체/어보브반도체/tech/abov_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -98,7 +98,7 @@
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EC%96%B4%EB%B3%B4%EB%B8%8C%EB%B0%98%EB%8F%84%EC%B2%B4+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

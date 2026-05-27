@@ -2,31 +2,26 @@
   "agent": "valuation",
   "company_name": "원익IPS",
   "industry_type": "deeptech_semiconductor",
-  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 9,419원이고 현재가 112,400원 대비 괴리율은 -91.62%입니다. peer 대비 P/S는 1.25배로 비교기업 중앙값 3.43배 대비 -63.64% 수준입니다. 208개 반도체 reference universe에서는 장비 기준 valuation proxy 46.35/100, label=FAIR입니다.",
+  "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 47,000원 대비 괴리율은 확인 제한입니다. 208개 반도체 reference universe에서는 장비 기준 valuation proxy 46.35/100, label=FAIR입니다.",
   "key_thesis": [
-    "DCF: 내재주가 9,419원, 현재가 112,400원, 괴리율 -91.62%.",
-    "Peer P/S: 대상 1.25배 vs 비교기업 중앙값 3.43배, gap -63.64%.",
+    "DCF: 내재주가 확인 제한, 현재가 47,000원, 괴리율 확인 제한.",
+    "Peer P/S: 대상 확인 제한배 vs 비교기업 중앙값 확인 제한배, gap 확인 제한.",
     "Reference Universe: 208개 반도체 universe, 장비 peer group 50개, valuation proxy 46.35/100(FAIR).",
-    "Valuation scorecard: 45.30/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
-    "할인율/가치: WACC 13.96%, DCF 기업가치 5,496.9억원, 지분가치 4,623.4억원."
+    "Valuation scorecard: 51.21/100, label=VALUATION_NEUTRAL, validation=PASS.",
+    "할인율/가치: WACC 12.61%, DCF 기업가치 2,342.5억원, 지분가치 396.3억원."
   ],
   "key_risks": [
-    "WACC가 13.96%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
-    "가격 리스크: MDD -59.63%로 변동성/낙폭 리스크 확인이 필요합니다.",
-    "변동성: 연환산 변동성 54.72% 수준입니다."
+    "WACC가 12.61%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+    "가격 리스크: MDD -64.07%로 변동성/낙폭 리스크 확인이 필요합니다.",
+    "변동성: 연환산 변동성 45.03% 수준입니다."
   ],
   "metrics": {
     "original_agent_view_reference": "보유",
-    "implied_price_krw": 9419.416555853386,
-    "current_price_krw": 112400.0,
-    "upside_downside_pct": -0.9161973616027279,
-    "wacc": 0.1395516781966545,
-    "enterprise_value": 549688626051.2685,
-    "equity_value": 462341709705.26855,
-    "target_psr": 1.2470665571273372,
-    "peer_median_psr": 3.4301719213823465,
-    "psr_gap": -0.6364419668432322,
-    "valuation_scorecard_score": 45.3,
+    "current_price_krw": 47000.0,
+    "wacc": 0.12608861529786874,
+    "enterprise_value": 234251284617.71545,
+    "equity_value": 39630621129.715454,
+    "valuation_scorecard_score": 51.21,
     "valuation_scorecard_label": "VALUATION_NEUTRAL",
     "reference_universe_rows": 208,
     "target_peer_group": "장비",
@@ -34,7 +29,7 @@
     "valuation_proxy_score": 46.34666666666667,
     "valuation_proxy_label": "FAIR",
     "credit_proxy_label": "LOW_RISK",
-    "validation_status": "PASS_WITH_WARNINGS"
+    "validation_status": "PASS"
   },
   "audit_trace": {
     "original_claim_count": 3,
@@ -64,12 +59,12 @@
     "source_map_json": "data/반도체/원익IPS/valuation/wonik_ips_source_map.json"
   },
   "validation": {
-    "status": "PASS_WITH_WARNINGS",
+    "status": "PASS",
     "issues": [
       {
-        "severity": "MEDIUM",
-        "code": "MISSING_OPERATING_PROFIT",
-        "message": "최근 연도 operating_profit 값이 없습니다."
+        "severity": "LOW",
+        "code": "NO_SHARE_COUNT",
+        "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
       }
     ],
     "audit_trail": [
@@ -81,12 +76,7 @@
       {
         "step": "price_history",
         "status": "OK",
-        "rows": 1221
-      },
-      {
-        "step": "share_count",
-        "status": "OK",
-        "shares_outstanding": 49083901.0
+        "rows": 1162
       },
       {
         "step": "reference_universe",
@@ -95,18 +85,18 @@
       },
       {
         "step": "market_cap",
-        "status": "OK",
-        "market_cap": 5517030472400.0
+        "status": "INFO_NOT_AVAILABLE",
+        "market_cap": null
       },
       {
         "step": "liquidity_proxy",
         "status": "OK",
-        "avg_trading_value_20d": 85839698835.0
+        "avg_trading_value_20d": 30388089440.0
       },
       {
-        "step": "workbook_created",
+        "step": "workbook_available",
         "status": "OK",
-        "path": "C:\\Agent_6.8\\data\\반도체\\원익IPS\\valuation\\wonik_ips_valuation_workbook.xlsx"
+        "path": "C:\\Agent_6.9\\data\\반도체\\원익IPS\\valuation\\wonik_ips_valuation_workbook.xlsx"
       }
     ],
     "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
@@ -119,26 +109,24 @@
     "stage3_decision_readiness": 1.0
   },
   "auditor_issues": [
-    "same-metric scale inconsistency suspected for wacc: ratio≈161911653159866.6 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-    "same-metric scale inconsistency suspected for fcf: ratio≈9057643396806.9 (metrics.dcf.assumed_fcf_margin=0.0769450523224746; metrics.dcf.pv_fcf=242853971700.39178; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.306118817971718)"
+    "same-metric scale inconsistency suspected for wacc: ratio≈27714730170057.1 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+    "same-metric scale inconsistency suspected for fcf: ratio≈3261781432783.8 (metrics.dcf.assumed_fcf_margin=0.02925761608620936; metrics.dcf.pv_fcf=95431948917.51332)"
   ],
   "auditor_recommendation": "보유",
-  "auditor_signal": -0.0953,
+  "auditor_signal": 0.0717,
   "auditor_decision_basis": [
-    "DCF 괴리율 -91.62%",
-    "Valuation scorecard 45.30/100",
-    "P/S 1.25배",
-    "peer median P/S 3.43배",
-    "peer P/S gap -63.64%",
+    "DCF 괴리율 25.00%",
+    "Valuation scorecard 51.21/100",
+    "P/S 0.00배",
     "reference universe score 46.35/100",
-    "WACC 13.96%",
-    "validation_status=PASS_WITH_WARNINGS",
+    "WACC 12.61%",
+    "validation_status=PASS",
     "기존 Valuation Agent 내부 판단 참고=보유"
   ],
   "auditor_signal_components": {
-    "dcf_upside": -1.0,
-    "scorecard": -0.4200000000000001,
-    "peer_psr": 1.0,
+    "dcf_upside": 1.0,
+    "scorecard": -0.2511428571428571,
+    "peer_psr": 0.0,
     "reference_universe": -0.24723809523809512,
     "original_agent_view_reference": 0.0,
     "validation_penalty": 0.0,

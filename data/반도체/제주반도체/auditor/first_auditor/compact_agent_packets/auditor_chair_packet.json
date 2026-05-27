@@ -1,11 +1,11 @@
 {
   "packet_version": "auditor_chair_compact_packets_v5_peer_aware",
-  "created_at": "2026-05-20T02:44:57.852049+00:00",
+  "created_at": "2026-05-26T11:26:05.485031+00:00",
   "company_dir": "jeju_semicon",
   "company": "제주반도체",
   "policy": "opinion/confidence/claims/evidence-heavy fields are removed from Chair-facing packets; Tech/Valuation include peer-aware summaries and original specialist view only as a reference signal, not as a Chair-facing opinion field.",
   "quantitative_decision": {
-    "method": "auditor_stage3_dma_current_label_posterior_no_signal_cutoff_v10",
+    "method": "auditor_stage3_dma_signal_soft_posterior_reject_option_v50",
     "weight_policy_base": "removed: no fixed finance/tech/valuation/macro/market/issue base weights",
     "weight_rationale": {
       "policy": "각 전문 에이전트를 후보 모델로 보고 DMA posterior probability로 가중치를 계산",
@@ -19,9 +19,9 @@
       "prior_policy": "uniform_prior_over_available_agents; no fixed finance/tech/valuation base weights",
       "update_formula": "pi_pred_i = pi_prev_i^alpha / sum_j(pi_prev_j^alpha); pi_post_i = pi_pred_i * predictive_likelihood_i / sum_j(pi_pred_j * predictive_likelihood_j)",
       "alpha": 0.99,
-      "history_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\signal_df_monthly_2025-01_history_monthly_20250131_20260520_031147.csv",
-      "history_used": true,
-      "history_observations": 30,
+      "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_live_checkpoint.csv",
+      "history_used": false,
+      "history_observations": 0,
       "available_agents": [
         "finance",
         "valuation",
@@ -31,123 +31,124 @@
         "macro"
       ],
       "agent_likelihoods": {
-        "finance": 0.309313,
-        "valuation": 0.249718,
-        "tech": 0.237799,
-        "market": 0.235764,
-        "issue": 0.230339,
-        "macro": 0.241811
+        "finance": 1.0,
+        "valuation": 1.0,
+        "tech": 1.0,
+        "market": 1.0,
+        "issue": 1.0,
+        "macro": 1.0
       },
       "current_signals": {
-        "finance": 0.4146,
-        "valuation": -0.17,
-        "tech": -0.1905,
-        "market": 0.278,
-        "issue": 0.0909,
-        "macro": 0.1364
+        "finance": 0.3541,
+        "valuation": 0.1245,
+        "tech": -0.0386,
+        "market": 0.3314,
+        "issue": 0.44,
+        "macro": -1.0
       },
       "weights": {
-        "finance": 0.538073,
-        "valuation": 0.193135,
-        "tech": 0.064158,
-        "market": 0.058311,
-        "issue": 0.002197,
-        "macro": 0.144126
+        "finance": 0.166667,
+        "valuation": 0.166667,
+        "tech": 0.166667,
+        "market": 0.166667,
+        "issue": 0.166667,
+        "macro": 0.166667
       },
       "weights_adjusted": {
-        "finance": 0.538073,
-        "valuation": 0.193135,
-        "tech": 0.064158,
-        "market": 0.058311,
-        "issue": 0.002197,
-        "macro": 0.144126
+        "finance": 0.166667,
+        "valuation": 0.166667,
+        "tech": 0.166667,
+        "market": 0.166667,
+        "issue": 0.166667,
+        "macro": 0.166667
       },
       "weight_ranges_95": {
         "finance": {
-          "lower": 0.35967,
-          "upper": 0.716476
+          "lower": 0.166667,
+          "upper": 0.166667
         },
         "valuation": {
-          "lower": 0.051873,
-          "upper": 0.334397
+          "lower": 0.166667,
+          "upper": 0.166667
         },
         "tech": {
-          "lower": 0.0,
-          "upper": 0.151843
+          "lower": 0.166667,
+          "upper": 0.166667
         },
         "market": {
-          "lower": 0.0,
-          "upper": 0.142164
+          "lower": 0.166667,
+          "upper": 0.166667
         },
         "issue": {
-          "lower": 0.0,
-          "upper": 0.018951
+          "lower": 0.166667,
+          "upper": 0.166667
         },
         "macro": {
-          "lower": 0.018445,
-          "upper": 0.269808
+          "lower": 0.166667,
+          "upper": 0.166667
         }
       }
     },
     "weights_adjusted": {
-      "finance": 0.538073,
-      "valuation": 0.193135,
-      "tech": 0.064158,
-      "market": 0.058311,
-      "issue": 0.002197,
-      "macro": 0.144126
+      "finance": 0.166667,
+      "valuation": 0.166667,
+      "tech": 0.166667,
+      "market": 0.166667,
+      "issue": 0.166667,
+      "macro": 0.166667
     },
     "weight_ranges_95": {
       "finance": {
-        "lower": 0.35967,
-        "upper": 0.716476
+        "lower": 0.166667,
+        "upper": 0.166667
       },
       "valuation": {
-        "lower": 0.051873,
-        "upper": 0.334397
+        "lower": 0.166667,
+        "upper": 0.166667
       },
       "tech": {
-        "lower": 0.0,
-        "upper": 0.151843
+        "lower": 0.166667,
+        "upper": 0.166667
       },
       "market": {
-        "lower": 0.0,
-        "upper": 0.142164
+        "lower": 0.166667,
+        "upper": 0.166667
       },
       "issue": {
-        "lower": 0.0,
-        "upper": 0.018951
+        "lower": 0.166667,
+        "upper": 0.166667
       },
       "macro": {
-        "lower": 0.018445,
-        "upper": 0.269808
+        "lower": 0.166667,
+        "upper": 0.166667
       }
     },
     "agent_decisions": {
       "finance": {
         "agent": "finance",
         "agent_ko": "재무",
-        "signal": 0.4146,
-        "auditor_signal": 0.4146,
+        "signal": 0.3541,
+        "auditor_signal": 0.3541,
         "original_recommendation": "보유",
         "recommendation_label_source": "explicit_packet_label",
         "auditor_recommendation": "보유",
         "recommendation": "보유",
         "basis": [
-          "영업이익률 11.87%",
-          "ROE 17.39%",
-          "FCF 22,830,145,551",
-          "부채비율 47.94%",
-          "MDD -31.04%"
+          "매출성장률 11.27%",
+          "영업이익률 5.90%",
+          "ROE 10.53%",
+          "FCF -12,535,903,389",
+          "부채비율 22.36%",
+          "MDD -39.75%"
         ],
         "components": {
-          "sales_growth": 0.0,
-          "operating_margin": 1.0,
+          "sales_growth": 0.9147018608750703,
+          "operating_margin": 0.6184857063097859,
           "roe": 1.0,
-          "fcf": 1.0,
+          "fcf": -0.7,
           "debt_ratio": 1.0,
-          "current_ratio": 0.0,
-          "mdd": -0.6831999999999999,
+          "current_ratio": 1.0,
+          "mdd": -1.0,
           "warning_stock": 0.0
         },
         "component_weights": {
@@ -165,7 +166,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\signal_df_monthly_2025-01_history_monthly_20250131_20260520_031147.csv",
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_live_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -189,13 +190,13 @@
             "warning_stock": 1.0
           },
           "current_signals": {
-            "sales_growth": 0.0,
-            "operating_margin": 1.0,
+            "sales_growth": 0.914702,
+            "operating_margin": 0.618486,
             "roe": 1.0,
-            "fcf": 1.0,
+            "fcf": -0.7,
             "debt_ratio": 1.0,
-            "current_ratio": 0.0,
-            "mdd": -0.6832,
+            "current_ratio": 1.0,
+            "mdd": -1.0,
             "warning_stock": 0.0
           },
           "weights": {
@@ -253,40 +254,38 @@
             }
           }
         },
-        "weight": 0.538073,
-        "dma_weight": 0.538073,
+        "weight": 0.166667,
+        "dma_weight": 0.166667,
         "weight_range_95": {
-          "lower": 0.35967,
-          "upper": 0.716476
+          "lower": 0.166667,
+          "upper": 0.166667
         },
-        "weighted_contribution": 0.223085
+        "weighted_contribution": 0.059017
       },
       "valuation": {
         "agent": "valuation",
         "agent_ko": "가치평가",
-        "signal": -0.17,
-        "auditor_signal": -0.17,
-        "original_recommendation": "매도",
+        "signal": 0.1245,
+        "auditor_signal": 0.1245,
+        "original_recommendation": "보유",
         "recommendation_label_source": "explicit_packet_label",
-        "auditor_recommendation": "매도",
-        "recommendation": "매도",
+        "auditor_recommendation": "보유",
+        "recommendation": "보유",
         "basis": [
-          "DCF 괴리율 -99.61%",
-          "Valuation scorecard 49.17/100",
-          "P/S 1.26배",
-          "peer median P/S 3.56배",
-          "peer P/S gap -64.68%",
+          "DCF 괴리율 25.00%",
+          "Valuation scorecard 51.34/100",
+          "P/S 0.00배",
           "reference universe score 59.17/100",
-          "WACC 13.98%",
-          "validation_status=PASS",
-          "기존 Valuation Agent 내부 판단 참고=매도"
+          "WACC 11.02%",
+          "validation_status=PASS_WITH_WARNINGS",
+          "기존 Valuation Agent 내부 판단 참고=보유"
         ],
         "components": {
-          "dcf_upside": -1.0,
-          "scorecard": -0.3094285714285714,
-          "peer_psr": 1.0,
+          "dcf_upside": 1.0,
+          "scorecard": -0.24742857142857133,
+          "peer_psr": 0.0,
           "reference_universe": 0.11919191919191933,
-          "original_agent_view_reference": -1.0,
+          "original_agent_view_reference": 0.0,
           "validation_penalty": 0.0,
           "credit_risk_overlay": 0.0
         },
@@ -304,7 +303,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\signal_df_monthly_2025-01_history_monthly_20250131_20260520_031147.csv",
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_live_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -326,11 +325,11 @@
             "credit_risk_overlay": 1.0
           },
           "current_signals": {
-            "dcf_upside": -1.0,
-            "scorecard": -0.309429,
-            "peer_psr": 1.0,
+            "dcf_upside": 1.0,
+            "scorecard": -0.247429,
+            "peer_psr": 0.0,
             "reference_universe": 0.119192,
-            "original_agent_view_reference": -1.0,
+            "original_agent_view_reference": 0.0,
             "validation_penalty": 0.0,
             "credit_risk_overlay": 0.0
           },
@@ -383,34 +382,36 @@
             }
           }
         },
-        "weight": 0.193135,
-        "dma_weight": 0.193135,
+        "weight": 0.166667,
+        "dma_weight": 0.166667,
         "weight_range_95": {
-          "lower": 0.051873,
-          "upper": 0.334397
+          "lower": 0.166667,
+          "upper": 0.166667
         },
-        "weighted_contribution": -0.032833
+        "weighted_contribution": 0.02075
       },
       "tech": {
         "agent": "tech",
         "agent_ko": "기술",
-        "signal": -0.1905,
-        "auditor_signal": -0.1905,
+        "signal": -0.0386,
+        "auditor_signal": -0.0386,
         "original_recommendation": "보유",
         "recommendation_label_source": "explicit_packet_label",
         "auditor_recommendation": "보유",
         "recommendation": "보유",
         "basis": [
-          "Tech 최종/Bridge 점수 21.00/100",
+          "Tech 최종/Bridge 점수 36.00/100",
           "peer percentile 50.00",
-          "IP Evidence Composite 5.00/100",
-          "특허 레코드 0건",
+          "IP Evidence Composite 35.90/100",
+          "특허 레코드 26건",
+          "등록특허 20건",
+          "존속 가능 특허 3건",
           "기존 Tech Agent 내부 판단 참고=보유"
         ],
         "components": {
-          "final_score": -1.0,
+          "final_score": -0.6857142857142857,
           "peer_percentile": -0.14285714285714285,
-          "ip_composite": -1.0,
+          "ip_composite": -0.4028571428571429,
           "ip_quality": 0.0,
           "commercialization": 1.0,
           "original_agent_view_reference": 0.0
@@ -428,7 +429,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\signal_df_monthly_2025-01_history_monthly_20250131_20260520_031147.csv",
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_live_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -448,9 +449,9 @@
             "original_agent_view_reference": 1.0
           },
           "current_signals": {
-            "final_score": -1.0,
+            "final_score": -0.685714,
             "peer_percentile": -0.142857,
-            "ip_composite": -1.0,
+            "ip_composite": -0.402857,
             "ip_quality": 0.0,
             "commercialization": 1.0,
             "original_agent_view_reference": 0.0
@@ -498,32 +499,32 @@
             }
           }
         },
-        "weight": 0.064158,
-        "dma_weight": 0.064158,
+        "weight": 0.166667,
+        "dma_weight": 0.166667,
         "weight_range_95": {
-          "lower": 0.0,
-          "upper": 0.151843
+          "lower": 0.166667,
+          "upper": 0.166667
         },
-        "weighted_contribution": -0.012222
+        "weighted_contribution": -0.006433
       },
       "market": {
         "agent": "market",
         "agent_ko": "시장",
-        "signal": 0.278,
-        "auditor_signal": 0.278,
-        "original_recommendation": "보유",
+        "signal": 0.3314,
+        "auditor_signal": 0.3314,
+        "original_recommendation": "매수",
         "recommendation_label_source": "explicit_packet_label",
-        "auditor_recommendation": "보유",
-        "recommendation": "보유",
+        "auditor_recommendation": "매수",
+        "recommendation": "매수",
         "basis": [
           "market_score 78.00/100",
-          "연수익률 6.24%",
-          "MDD -31.04%"
+          "연수익률 54.98%",
+          "MDD -42.44%"
         ],
         "components": {
           "market_score": 0.6571428571428571,
-          "annual_return": 0.4159539884971244,
-          "mdd": -0.6833005893909626,
+          "annual_return": 1.0,
+          "mdd": -1.0,
           "liquidity": 0.0,
           "volatility": 1.0
         },
@@ -539,7 +540,7 @@
           "reference": "Raftery et al. (2010); Catania & Nonejad (2018 eDMA)",
           "prior_policy": "uniform_prior_over_available_components; no fixed component weights",
           "alpha": 0.99,
-          "history_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\signal_df_monthly_2025-01_history_monthly_20250131_20260520_031147.csv",
+          "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_live_checkpoint.csv",
           "history_used": false,
           "history_observations": 0,
           "available_models": [
@@ -558,8 +559,8 @@
           },
           "current_signals": {
             "market_score": 0.657143,
-            "annual_return": 0.415954,
-            "mdd": -0.683301,
+            "annual_return": 1.0,
+            "mdd": -1.0,
             "liquidity": 0.0,
             "volatility": 1.0
           },
@@ -600,75 +601,76 @@
             }
           }
         },
-        "weight": 0.058311,
-        "dma_weight": 0.058311,
+        "weight": 0.166667,
+        "dma_weight": 0.166667,
         "weight_range_95": {
-          "lower": 0.0,
-          "upper": 0.142164
+          "lower": 0.166667,
+          "upper": 0.166667
         },
-        "weighted_contribution": 0.01621
+        "weighted_contribution": 0.055233
       },
       "issue": {
         "agent": "issue",
         "agent_ko": "이슈",
-        "signal": 0.0909,
-        "auditor_signal": 0.0909,
+        "signal": 0.44,
+        "auditor_signal": 0.44,
         "original_recommendation": "보유",
         "recommendation_label_source": "explicit_packet_label",
         "auditor_recommendation": "보유",
         "recommendation": "보유",
         "basis": [
-          "긍정 키워드 6회",
-          "부정/리스크 키워드 5회"
+          "긍정 키워드 18회",
+          "부정/리스크 키워드 7회"
         ],
         "components": {
-          "positive_terms": 6,
-          "negative_terms": 5
+          "positive_terms": 18,
+          "negative_terms": 7
         },
         "component_weights": {},
         "component_dma_model": {},
-        "weight": 0.002197,
-        "dma_weight": 0.002197,
+        "weight": 0.166667,
+        "dma_weight": 0.166667,
         "weight_range_95": {
-          "lower": 0.0,
-          "upper": 0.018951
+          "lower": 0.166667,
+          "upper": 0.166667
         },
-        "weighted_contribution": 0.0002
+        "weighted_contribution": 0.073333
       },
       "macro": {
         "agent": "macro",
         "agent_ko": "거시",
-        "signal": 0.1364,
-        "auditor_signal": 0.1364,
-        "original_recommendation": "매도",
-        "recommendation_label_source": "explicit_packet_label",
+        "signal": -1.0,
+        "auditor_signal": -1.0,
+        "original_recommendation": "",
+        "recommendation_label_source": "macro_continuous_signal_no_categorical_cutoff",
         "auditor_recommendation": "매도",
         "recommendation": "매도",
         "basis": [
-          "raw_macro_label_seen_but_not_primary=SELL"
+          "macro_score 2.00/100",
+          "raw_macro_label_seen_but_not_primary=HOLD"
         ],
         "components": {
-          "positive_terms": 25,
-          "negative_terms": 19
+          "macro_score_signal": -1.0
         },
         "component_weights": {},
         "component_dma_model": {},
-        "weight": 0.144126,
-        "dma_weight": 0.144126,
+        "weight": 0.166667,
+        "dma_weight": 0.166667,
         "weight_range_95": {
-          "lower": 0.018445,
-          "upper": 0.269808
+          "lower": 0.166667,
+          "upper": 0.166667
         },
-        "weighted_contribution": 0.019659
+        "weighted_contribution": -0.166667
       }
     },
-    "weighted_signal": 0.2141,
+    "weighted_signal": 0.0352,
     "base_recommendation": "보유",
     "final_recommendation": "보유",
     "adjustment_reasons": [
-      "Final recommendation uses DMA-weighted current label posterior, not weighted_signal numeric cutoffs",
+      "Final recommendation uses DMA-weighted signal/label posterior; Hold is reject/no-trade, not a fixed weighted_signal band",
       "weighted_signal is retained only as a continuous direction/diagnostic value",
-      "realized history is retained as calibration diagnostics and does not override the current-label posterior final label"
+      "realized history is retained as calibration diagnostics and does not override the current-label posterior final label",
+      "No realized target history was available; current-label posterior used DMA-weighted current agent labels"
     ],
     "decision_rule": {
       "type": "dma_current_label_posterior",
@@ -676,144 +678,144 @@
       "note": "No arbitrary weighted_signal buy/hold/sell cutoff is applied; realized history is calibration diagnostic only"
     },
     "label_posterior_model": {
-      "method": "dma_current_label_posterior_no_signal_cutoff_v10",
+      "method": "dma_signal_soft_posterior_reject_option_no_fixed_band_v50",
       "formula": "P_current(y=c|F_t)=sum_i pi_i,t * I(label_i,t=c)",
-      "selection_policy": "final_recommendation is argmax of DMA-weighted current label posterior; weighted_signal is diagnostic only",
-      "history_csv": "C:\\Agent_6.8\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\signal_df_monthly_2025-01_history_monthly_20250131_20260520_031147.csv",
-      "history_used": true,
-      "history_observations": 30,
+      "selection_policy": "final_recommendation follows stronger Buy-vs-Sell posterior; Hold is reject/no-trade only for tied or unavailable direction; weighted_signal is diagnostic only",
+      "history_csv": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\history_sheets_exports\\monthly\\backtest\\20260526_10_12_reliable_v2\\backtest_2025_10_2025_12_reliable_v2\\signal_df_latest_live_checkpoint.csv",
+      "history_used": false,
+      "history_observations": 0,
       "smoothing": 0.5,
       "label_posterior": {
-        "매수": 0.0,
-        "보유": 0.662739,
-        "매도": 0.337261
+        "매수": 0.166667,
+        "보유": 0.666667,
+        "매도": 0.166667
       },
       "current_label_posterior": {
-        "매수": 0.0,
-        "보유": 0.662739,
-        "매도": 0.337261
+        "매수": 0.166667,
+        "보유": 0.666667,
+        "매도": 0.166667
       },
       "realized_calibrated_label_posterior": {
-        "매수": 0.47694,
-        "보유": 0.029497,
-        "매도": 0.493563
+        "매수": 0.166667,
+        "보유": 0.666667,
+        "매도": 0.166667
       },
       "final_recommendation": "보유",
-      "realized_calibrated_final_recommendation": "매도",
+      "realized_calibrated_final_recommendation": "보유",
       "agent_label_models": {
         "finance": {
           "current_label": "보유",
-          "weight": 0.538073,
+          "weight": 0.166667,
           "current_label_source": "current_label_one_hot",
           "current_label_distribution": {
             "매수": 0.0,
             "보유": 1.0,
             "매도": 0.0
           },
-          "history_rows_used": 30,
-          "calibration_source": "conditional_realized_distribution_by_agent_label",
+          "history_rows_used": 0,
+          "calibration_source": "current_label_distribution_no_realized_history",
           "calibrated_label_distribution": {
-            "매수": 0.492063,
-            "보유": 0.015873,
-            "매도": 0.492063
+            "매수": 0.0,
+            "보유": 1.0,
+            "매도": 0.0
           }
         },
         "valuation": {
-          "current_label": "매도",
-          "weight": 0.193135,
+          "current_label": "보유",
+          "weight": 0.166667,
           "current_label_source": "current_label_one_hot",
           "current_label_distribution": {
             "매수": 0.0,
-            "보유": 0.0,
-            "매도": 1.0
+            "보유": 1.0,
+            "매도": 0.0
           },
-          "history_rows_used": 30,
-          "calibration_source": "kernel_calibrated_realized_distribution_by_agent_signal",
+          "history_rows_used": 0,
+          "calibration_source": "current_label_distribution_no_realized_history",
           "calibrated_label_distribution": {
-            "매수": 0.493321,
-            "보유": 0.023596,
-            "매도": 0.483083
+            "매수": 0.0,
+            "보유": 1.0,
+            "매도": 0.0
           }
         },
         "tech": {
           "current_label": "보유",
-          "weight": 0.064158,
+          "weight": 0.166667,
           "current_label_source": "current_label_one_hot",
           "current_label_distribution": {
             "매수": 0.0,
             "보유": 1.0,
             "매도": 0.0
           },
-          "history_rows_used": 1,
-          "calibration_source": "conditional_realized_distribution_by_agent_label",
+          "history_rows_used": 0,
+          "calibration_source": "current_label_distribution_no_realized_history",
           "calibrated_label_distribution": {
-            "매수": 0.2,
-            "보유": 0.2,
-            "매도": 0.6
+            "매수": 0.0,
+            "보유": 1.0,
+            "매도": 0.0
           }
         },
         "market": {
-          "current_label": "보유",
-          "weight": 0.058311,
+          "current_label": "매수",
+          "weight": 0.166667,
           "current_label_source": "current_label_one_hot",
           "current_label_distribution": {
-            "매수": 0.0,
-            "보유": 1.0,
+            "매수": 1.0,
+            "보유": 0.0,
             "매도": 0.0
           },
-          "history_rows_used": 23,
-          "calibration_source": "conditional_realized_distribution_by_agent_label",
+          "history_rows_used": 0,
+          "calibration_source": "current_label_distribution_no_realized_history",
           "calibrated_label_distribution": {
-            "매수": 0.55102,
-            "보유": 0.020408,
-            "매도": 0.428571
+            "매수": 1.0,
+            "보유": 0.0,
+            "매도": 0.0
           }
         },
         "issue": {
           "current_label": "보유",
-          "weight": 0.002197,
+          "weight": 0.166667,
           "current_label_source": "current_label_one_hot",
           "current_label_distribution": {
             "매수": 0.0,
             "보유": 1.0,
             "매도": 0.0
           },
-          "history_rows_used": 27,
-          "calibration_source": "conditional_realized_distribution_by_agent_label",
+          "history_rows_used": 0,
+          "calibration_source": "current_label_distribution_no_realized_history",
           "calibrated_label_distribution": {
-            "매수": 0.473684,
-            "보유": 0.017544,
-            "매도": 0.508772
+            "매수": 0.0,
+            "보유": 1.0,
+            "매도": 0.0
           }
         },
         "macro": {
           "current_label": "매도",
-          "weight": 0.144126,
+          "weight": 0.166667,
           "current_label_source": "current_label_one_hot",
           "current_label_distribution": {
             "매수": 0.0,
             "보유": 0.0,
             "매도": 1.0
           },
-          "history_rows_used": 30,
-          "calibration_source": "kernel_calibrated_realized_distribution_by_agent_signal",
+          "history_rows_used": 0,
+          "calibration_source": "current_label_distribution_no_realized_history",
           "calibrated_label_distribution": {
-            "매수": 0.491886,
-            "보유": 0.016229,
-            "매도": 0.491886
+            "매수": 0.0,
+            "보유": 0.0,
+            "매도": 1.0
           }
         }
       }
     },
     "core_pillar_summary": {
-      "finance_signal": 0.4146,
-      "valuation_signal": -0.17,
-      "tech_signal": -0.1905,
-      "market_signal": 0.278,
-      "macro_signal": 0.1364,
-      "issue_signal": 0.0909,
-      "core_positive_count": 1,
-      "core_negative_count": 2
+      "finance_signal": 0.3541,
+      "valuation_signal": 0.1245,
+      "tech_signal": -0.0386,
+      "market_signal": 0.3314,
+      "macro_signal": -1.0,
+      "issue_signal": 0.44,
+      "core_positive_count": 2,
+      "core_negative_count": 1
     }
   },
   "packets": [
@@ -821,22 +823,22 @@
       "agent": "finance",
       "company_name": "제주반도체",
       "industry_type": "deeptech_semiconductor",
-      "summary": "제주반도체는 2025년 매출이 전년 대비 약 86% 증가하며 가파른 성장세를 기록했으나, 2024년에는 영업이익률이 5.9%로 하락하며 수익성이 둔화되는 모습을 보였다. 2025년에는 영업이익률이 11.8%로 회복되었고 ROE 또한 17.39%로 상승하며 긍정적인 재무 성과를 나타냈다. 최근 1개월 주가 데이터에서는 큰 폭의 상승과 하락이 반복되며 높은 변동성을 보이고 있으며, 2026년 4월 24일에는 18.16%의 높은 일일 수익률을 기록했으나 이후 하락세를 보였다.",
+      "summary": "제주반도체는 2024년 매출이 11.3% 성장하며 역성장에서 벗어났으나, 영업이익률은 5.9%로 하락하며 수익성 개선 여부가 주목된다. 2024년 자유현금흐름(FCF)은 -12.5조 원으로 대폭 악화되었으며, ROE는 10.5% 수준을 유지하고 있다. 최근 1개월 주가는 변동성이 큰 가운데 기관 및 외국인 순매수가 유입되는 모습을 보였다.",
       "key_thesis": [
-        "2025년 매출액이 3,022억 원으로 전년 대비 86.17% 증가하며 가파른 성장세를 시현했다.",
-        "2025년 영업이익률이 11.87%로 전년 5.90% 대비 크게 개선되었으며, ROE 또한 17.39%로 상승했다.",
-        "2025년 잉여현금흐름(FCF)이 228억 원으로 흑자전환하며 현금 창출 능력이 회복되었다.",
-        "2026년 4월 24일 주가에서 18.16%의 높은 일일 수익률을 기록하며 단기적인 강한 매수세를 보여주었다."
+        "2024년 매출성장률이 11.3%로 전년 대비 역성장에서 벗어나며 성장 모멘텀이 회복되는 추세를 보였다.",
+        "2021년 10.9%, 2022년 17.3%, 2023년 10.7%, 2024년 10.5%의 ROE를 기록하며 일정 수준의 자본 수익성을 유지하고 있다.",
+        "2023년까지 긍정적인 수준을 유지했던 영업이익률이 2024년 5.9%로 하락했으나, 2021년(10.4%) 및 2022년(16.1%) 수준으로 회복할 가능성을 배제할 수 없다.",
+        "최근 1개월 주가 데이터에서 2025년 9월 8일 4.18%의 높은 일일 수익률과 함께 기관 및 외국인 순매수가 확인되었다."
       ],
       "key_risks": [
-        "2024년 영업이익률이 5.90%로 전년 12.23% 대비 절반 수준으로 하락하며 수익성 둔화 우려가 있었다.",
-        "2024년 잉여현금흐름(FCF)이 -125억 원으로 마이너스를 기록하며 현금 창출에 어려움을 겪었다.",
-        "2025년 부채비율이 47.94%로 전년 22.36% 대비 크게 상승하여 재무 건전성에 대한 점검이 필요하다.",
-        "최근 1개월 주가 데이터에서 2026년 4월 24일 이후 하락세를 보이며 변동성이 높은 모습을 나타내고 있다."
+        "2024년 자유현금흐름(FCF)이 -12.5조 원으로 크게 악화되어 현금 창출 능력에 대한 우려가 제기된다.",
+        "2024년 영업이익률이 5.9%로 전년 대비 큰 폭으로 하락하여 수익성 악화 가능성을 시사한다.",
+        "최근 1개월 주가 데이터에서 2025년 9월 26일 -3.36%의 일일 수익률과 함께 높은 변동성을 보이며, 연간 MDD가 2024년 -77.15%로 매우 높은 수준을 기록했다.",
+        "2024년 매출성장률이 11.3%로 회복되었으나, 2022년(-9.5%) 및 2023년(-16.6%)의 역성장 이력이 있어 매출 변동성에 대한 주의가 필요하다."
       ],
       "audit_trace": {
-        "original_claim_count": 5,
-        "original_evidence_count": 22,
+        "original_claim_count": 9,
+        "original_evidence_count": 30,
         "removed_fields_for_chair": [
           "claims",
           "confidence",
@@ -850,32 +852,44 @@
         "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
       },
       "auditor_status": "PASS",
-      "auditor_actual_match": 0.9055,
+      "auditor_actual_match": 0.8811,
       "auditor_stage_scores": {
-        "stage1_basic_consistency": 0.8833,
+        "stage1_basic_consistency": 0.81,
         "stage2_framework": 0.8333,
         "stage3_decision_readiness": 1.0
       },
       "auditor_issues": [
+        "possible unit/scale mismatch: 11.3%",
+        "possible unit/scale mismatch: -12.5",
+        "possible unit/scale mismatch: 11.3%",
+        "possible unit/scale mismatch: 4.18%",
+        "possible unit/scale mismatch: -12.5",
+        "possible unit/scale mismatch: 26일",
+        "possible unit/scale mismatch: -3.36%",
+        "possible unit/scale mismatch: -77.15%",
+        "possible unit/scale mismatch: 11.3%",
+        "possible unit/scale mismatch: -9.5%",
+        "same-metric scale inconsistency suspected for mdd: ratio≈84.9 (raw_payload.latest_stock_metric.annual_mdd_%=-39.75; raw_payload.latest_recent_stock_row.mdd=-0.4679411764705876)",
         "framework criterion not visible: capital_dilution"
       ],
       "auditor_recommendation": "보유",
-      "auditor_signal": 0.4146,
+      "auditor_signal": 0.3541,
       "auditor_decision_basis": [
-        "영업이익률 11.87%",
-        "ROE 17.39%",
-        "FCF 22,830,145,551",
-        "부채비율 47.94%",
-        "MDD -31.04%"
+        "매출성장률 11.27%",
+        "영업이익률 5.90%",
+        "ROE 10.53%",
+        "FCF -12,535,903,389",
+        "부채비율 22.36%",
+        "MDD -39.75%"
       ],
       "auditor_signal_components": {
-        "sales_growth": 0.0,
-        "operating_margin": 1.0,
+        "sales_growth": 0.9147018608750703,
+        "operating_margin": 0.6184857063097859,
         "roe": 1.0,
-        "fcf": 1.0,
+        "fcf": -0.7,
         "debt_ratio": 1.0,
-        "current_ratio": 0.0,
-        "mdd": -0.6831999999999999,
+        "current_ratio": 1.0,
+        "mdd": -1.0,
         "warning_stock": 0.0
       }
     },
@@ -883,18 +897,10 @@
       "agent": "market",
       "company_name": "제주반도체",
       "industry_type": "deeptech_semiconductor",
-      "summary": "시장 측면에서는 반도체 산업은 AI·HBM 부문은 성장기 초입이나, 메모리 반도체는 성숙기, 레거시 반도체는 쇠퇴기에 진입하는 등 세그먼트별로 상이한 라이프사이클을 보입니다. 제주반도체는 팹리스로서 메모리 반도체 설계 및 개발에 집중하며, 자체 설계 및 개발을 통한 차별화된 기술력을 보유하고 있습니다. 다만 거시·경기 신호는 반도체 업황 회복 가능성을 일부 뒷받침합니다. 최근 주가 흐름과 변동성은 단기 점검 요인입니다. 후공정 패키징 시장 내 경쟁 강도도 함께 확인할 필요가 있습니다.",
-      "key_thesis": [
-        "AI·HBM 등 성장하는 반도체 세그먼트 수요 증가 근거는 AI 확산에 따른 메모리 수요 증가 및 HBM 시장의 높은 성장률이 예상됨.입니다.",
-        "정부의 반도체 산업 육성 정책 수혜 근거는 R&D 지원 확대, 세액공제 검토 등 정부 정책이 반도체 산업 성장에 긍정적인 영향을 미칠 것으로 예상됨.입니다.",
-        "산업 성장성: 반도체 산업은 AI·HBM 부문은 성장기 초입이나, 메모리 반도체는 성숙기, 레거시 반도체는 쇠퇴기에 진입하는 등 세그먼트별로 상이한 라이프사이클을 보입니다.",
-        "밸류체인 포지션: 제주반도체는 팹리스로서 메모리 반도체 설계 및 개발에 집중하며, 자체 설계 및 개발을 통한 차별화된 기술력을 보유하고 있습니다. 이는 Nand MCP 제품의 주요 매출원으로서 밸류체인 내에서 중요한 역할을 합니다."
-      ],
+      "summary": "AI·HBM 등 성장하는 반도체 세그먼트의 높은 산업 매력도와 정부 정책 수혜는 긍정적입니다. 다만, 치열한 경쟁 구도와 경기 둔화 가능성은 잠재적 리스크 요인으로 작용하여 '보유' 의견을 제시합니다.",
       "key_risks": [
-        "반도체 산업 내 높은 경쟁 강도 수준은 중이며, 근거는 TSMC, 삼성, 인텔 3강 구도 및 중국의 추격으로 경쟁이 치열함.입니다.",
-        "경기 둔화 가능성 수준은 중이며, 근거는 OECD 경기선행지수가 기준선 하회하며 전반적인 경기 둔화 가능성을 시사함.입니다.",
-        "주가 과열 가능성 수준은 하이며, 근거는 최근 주가 상승률이 높고 52주 최고가에 근접하여 단기적인 과열 가능성이 존재함.입니다.",
-        "주가·시장 모멘텀 리스크: 제주반도체의 현재 주가는 95,900원으로, 최근 3.56% 상승하며 강한 모멘텀을 보이고 있습니다. 하지만 52주 최고가(101,000원)에 근접하며 과열 가능성도 존재합니다."
+        "LLM 호출 실패로 최신 정성 해석은 제한됩니다: Expecting ',' delimiter: line 133 column 6 (char 4109)",
+        "밸류체인 위치 확인: 후공정/패키징/테스트"
       ],
       "audit_trace": {
         "original_claim_count": 3,
@@ -918,26 +924,20 @@
         "stage3_decision_readiness": 1.0
       },
       "auditor_issues": [
-        "possible unit/scale mismatch: 98.01",
-        "possible unit/scale mismatch: 100",
-        "possible unit/scale mismatch: 52",
-        "possible unit/scale mismatch: 52",
-        "unmatched numeric claim: 101,000원",
-        "possible unit/scale mismatch: 52",
-        "possible unit/scale mismatch: 52",
-        "unmatched numeric claim: 101,000원"
+        "possible unit/scale mismatch: 133",
+        "possible unit/scale mismatch: 133"
       ],
-      "auditor_recommendation": "보유",
-      "auditor_signal": 0.278,
+      "auditor_recommendation": "매수",
+      "auditor_signal": 0.3314,
       "auditor_decision_basis": [
         "market_score 78.00/100",
-        "연수익률 6.24%",
-        "MDD -31.04%"
+        "연수익률 54.98%",
+        "MDD -42.44%"
       ],
       "auditor_signal_components": {
         "market_score": 0.6571428571428571,
-        "annual_return": 0.4159539884971244,
-        "mdd": -0.6833005893909626,
+        "annual_return": 1.0,
+        "mdd": -1.0,
         "liquidity": 0.0,
         "volatility": 1.0
       }
@@ -946,31 +946,35 @@
       "agent": "tech",
       "company_name": "제주반도체",
       "industry_type": "deeptech_semiconductor",
-      "summary": "기존 Tech Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 21.00/100 수준이며 판정은 TECH_EVIDENCE_WEAK입니다. peer 기준으로는 동종 기술군 내 상대 위치 확인이며, base 22.00점에서 peer 보정 후 21.00점으로 조정되었습니다. IP Evidence Composite는 5.00/100(IP_EVIDENCE_WEAK)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
+      "summary": "기존 Tech Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. 최종 Tech 점수는 36.00/100 수준이며 판정은 TECH_EVIDENCE_WEAK입니다. peer 기준으로는 동종 기술군 내 상대 위치 확인이며, base 37.00점에서 peer 보정 후 36.00점으로 조정되었습니다. IP Evidence Composite는 35.90/100(IP_EVIDENCE_WEAK)으로, 특허 수 자체보다 권리 안정성·청구항·인용·패밀리 품질을 보조 판단합니다.",
       "key_thesis": [
         "Peer 대비 Tech-to-Value: 동종 기술군 기준 상대 위치 확인, peer percentile 확인 제한%, 보정 확인 제한점.",
-        "Bridge 점수 흐름: base 22.00/100 → peer-adjusted 21.00/100 → IP 반영 후 21.00/100.",
-        "개인투자자용 최종 Tech 점수: 43.61/100, grade=EVIDENCE_WEAK_OR_EARLY.",
-        "IP 품질: IP Evidence Composite 5.00/100, signal=IP_EVIDENCE_WEAK."
+        "Bridge 점수 흐름: base 37.00/100 → peer-adjusted 36.00/100 → IP 반영 후 36.00/100.",
+        "개인투자자용 최종 Tech 점수: 48.34/100, grade=EVIDENCE_WEAK_OR_EARLY.",
+        "IP 품질: IP Evidence Composite 35.90/100, signal=IP_EVIDENCE_WEAK.",
+        "특허 정량 신호: 회사 매칭/정규화 특허 26건, 등록 20건, 최근 5년 1,560건."
       ],
       "key_risks": [
         "기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 이어지는 연결고리를 계속 추적해야 하는 상태",
         "기술 점수는 peer 대비 우호적이어도 최종 가치평가 가산에는 고객 채택, 양산, 매출 전환, FCF 개선의 직접 근거가 필요합니다.",
-        "IP 품질 신호가 IP_EVIDENCE_WEAK이므로 특허 방어력·글로벌 확장성은 보수적으로 해석해야 합니다."
+        "IP 품질 신호가 IP_EVIDENCE_WEAK이므로 특허 방어력·글로벌 확장성은 보수적으로 해석해야 합니다.",
+        "글로벌 패밀리/해외 확장 신호가 IP_GLOBAL_EXTENSION_WEAK로 약해 해외 방어력 확인이 필요합니다."
       ],
       "metrics": {
         "original_agent_view_reference": "보유",
-        "final_tech_investor_score": 43.61,
-        "base_bridge_score": 22.0,
-        "peer_adjusted_bridge_score": 21.0,
-        "final_bridge_score_after_ip_evidence": 21.0,
-        "ip_evidence_composite_score": 5.0,
+        "final_tech_investor_score": 48.34,
+        "base_bridge_score": 37.0,
+        "peer_adjusted_bridge_score": 36.0,
+        "final_bridge_score_after_ip_evidence": 36.0,
+        "ip_evidence_composite_score": 35.9,
         "ip_evidence_bridge_signal": "IP_EVIDENCE_WEAK",
-        "patent_count": 0
+        "patent_count": 26,
+        "registered_patent_count": 20,
+        "recent_5y_patent_count": 1560
       },
       "audit_trace": {
-        "original_claim_count": 3,
-        "original_evidence_count": 13,
+        "original_claim_count": 4,
+        "original_evidence_count": 24,
         "removed_fields_for_chair": [
           "claims",
           "confidence",
@@ -1008,32 +1012,36 @@
         "tech_full_appendix_json": null,
         "tech_chair_summary_json": "data/반도체/제주반도체/tech/tech_chair_summary.json",
         "tech_chair_summary_md": "data/반도체/제주반도체/tech/jeju_semicon_tech_chair_summary.md",
+        "tech_history_feature_json": "data/반도체/제주반도체/tech/tech_history_features_2025-10-31.json",
+        "tech_history_feature_csv": "data/반도체/제주반도체/tech/tech_history_features_2025-10-31.csv",
         "tech_json": "data/반도체/제주반도체/tech/jeju_semicon_tech.json",
         "tech_agent_packet_json": "data/반도체/제주반도체/tech/jeju_semicon_tech_agent_packet.json"
       },
       "auditor_status": "PASS",
-      "auditor_actual_match": 0.9622,
+      "auditor_actual_match": 0.9233,
       "auditor_stage_scores": {
-        "stage1_basic_consistency": 0.8867,
+        "stage1_basic_consistency": 0.77,
         "stage2_framework": 1.0,
         "stage3_decision_readiness": 1.0
       },
       "auditor_issues": [
-        "same-metric scale inconsistency suspected for tech_score: ratio≈780.0 (tech_chair_summary.tech_to_value.base_bridge_score=22.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=21.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=22.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=21.0; tech_chair_summary.tech_to_value.investor_final_tech_score=43.61)"
+        "same-metric scale inconsistency suspected for tech_score: ratio≈780.0 (tech_chair_summary.tech_to_value.base_bridge_score=37.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score=36.0; tech_chair_summary.tech_to_value.peer_adjusted_bridge_score_before_ip_evidence=37.0; tech_chair_summary.tech_to_value.final_bridge_score_after_ip_evidence=36.0; tech_chair_summary.tech_to_value.investor_final_tech_score=48.34)"
       ],
       "auditor_recommendation": "보유",
-      "auditor_signal": -0.1905,
+      "auditor_signal": -0.0386,
       "auditor_decision_basis": [
-        "Tech 최종/Bridge 점수 21.00/100",
+        "Tech 최종/Bridge 점수 36.00/100",
         "peer percentile 50.00",
-        "IP Evidence Composite 5.00/100",
-        "특허 레코드 0건",
+        "IP Evidence Composite 35.90/100",
+        "특허 레코드 26건",
+        "등록특허 20건",
+        "존속 가능 특허 3건",
         "기존 Tech Agent 내부 판단 참고=보유"
       ],
       "auditor_signal_components": {
-        "final_score": -1.0,
+        "final_score": -0.6857142857142857,
         "peer_percentile": -0.14285714285714285,
-        "ip_composite": -1.0,
+        "ip_composite": -0.4028571428571429,
         "ip_quality": 0.0,
         "commercialization": 1.0,
         "original_agent_view_reference": 0.0
@@ -1043,31 +1051,26 @@
       "agent": "valuation",
       "company_name": "제주반도체",
       "industry_type": "deeptech_semiconductor",
-      "summary": "기존 Valuation Agent 내부 판단은 매도였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 375원이고 현재가 96,500원 대비 괴리율은 -99.61%입니다. peer 대비 P/S는 1.26배로 비교기업 중앙값 3.56배 대비 -64.68% 수준입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 59.17/100, label=ATTRACTIVE입니다.",
+      "summary": "기존 Valuation Agent 내부 판단은 보유였고, Auditor compact에서는 이를 참고 신호로만 사용합니다. DCF 내재주가는 확인 제한이고 현재가 18,090원 대비 괴리율은 확인 제한입니다. 208개 반도체 reference universe에서는 팹리스/설계 기준 valuation proxy 59.17/100, label=ATTRACTIVE입니다.",
       "key_thesis": [
-        "DCF: 내재주가 375원, 현재가 96,500원, 괴리율 -99.61%.",
-        "Peer P/S: 대상 1.26배 vs 비교기업 중앙값 3.56배, gap -64.68%.",
+        "DCF: 내재주가 확인 제한, 현재가 18,090원, 괴리율 확인 제한.",
+        "Peer P/S: 대상 확인 제한배 vs 비교기업 중앙값 확인 제한배, gap 확인 제한.",
         "Reference Universe: 208개 반도체 universe, 팹리스/설계 peer group 33개, valuation proxy 59.17/100(ATTRACTIVE).",
-        "Valuation scorecard: 49.17/100, label=VALUATION_NEUTRAL, validation=PASS.",
-        "할인율/가치: WACC 13.98%, DCF 기업가치 445.6억원, 지분가치 129.1억원."
+        "Valuation scorecard: 51.34/100, label=VALUATION_NEUTRAL, validation=PASS_WITH_WARNINGS.",
+        "할인율/가치: WACC 11.02%, DCF 기업가치 40.1억원, 지분가치 -1,048.7억원."
       ],
       "key_risks": [
-        "WACC가 13.98%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
+        "WACC가 11.02%로 높아 장기 현금흐름 가정 변화에 민감합니다.",
         "가격 리스크: MDD -77.15%로 변동성/낙폭 리스크 확인이 필요합니다.",
-        "변동성: 연환산 변동성 69.83% 수준입니다."
+        "변동성: 연환산 변동성 65.95% 수준입니다."
       ],
       "metrics": {
-        "original_agent_view_reference": "매도",
-        "implied_price_krw": 374.85657629747067,
-        "current_price_krw": 96500.0,
-        "upside_downside_pct": -0.9961154758932904,
-        "wacc": 0.13978990686417658,
-        "enterprise_value": 44564889905.36554,
-        "equity_value": 12911122456.36554,
-        "target_psr": 1.2592276671702456,
-        "peer_median_psr": 3.564814183716981,
-        "psr_gap": -0.6467620464140807,
-        "valuation_scorecard_score": 49.17,
+        "original_agent_view_reference": "보유",
+        "current_price_krw": 18090.0,
+        "wacc": 0.11020413587781133,
+        "enterprise_value": 4011516066.481286,
+        "equity_value": -104872082911.5187,
+        "valuation_scorecard_score": 51.34,
         "valuation_scorecard_label": "VALUATION_NEUTRAL",
         "reference_universe_rows": 208,
         "target_peer_group": "팹리스/설계",
@@ -1075,7 +1078,7 @@
         "valuation_proxy_score": 59.17171717171718,
         "valuation_proxy_label": "ATTRACTIVE",
         "credit_proxy_label": "LOW_RISK",
-        "validation_status": "PASS"
+        "validation_status": "PASS_WITH_WARNINGS"
       },
       "audit_trace": {
         "original_claim_count": 3,
@@ -1105,12 +1108,17 @@
         "source_map_json": "data/반도체/제주반도체/valuation/jeju_semicon_source_map.json"
       },
       "validation": {
-        "status": "PASS",
+        "status": "PASS_WITH_WARNINGS",
         "issues": [
           {
-            "severity": "INFO",
-            "code": "NO_MAJOR_WARNINGS",
-            "message": "주요 validation warning 없음"
+            "severity": "LOW",
+            "code": "NO_SHARE_COUNT",
+            "message": "발행주식 수를 확인하지 못해 내재주가/시가총액 기반 지표 일부가 제한될 수 있습니다."
+          },
+          {
+            "severity": "MEDIUM",
+            "code": "NEGATIVE_EQUITY_VALUE",
+            "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
           }
         ],
         "audit_trail": [
@@ -1122,12 +1130,7 @@
           {
             "step": "price_history",
             "status": "OK",
-            "rows": 1221
-          },
-          {
-            "step": "share_count",
-            "status": "OK",
-            "shares_outstanding": 34442833.0
+            "rows": 1162
           },
           {
             "step": "reference_universe",
@@ -1136,18 +1139,18 @@
           },
           {
             "step": "market_cap",
-            "status": "OK",
-            "market_cap": 3323733384500.0
+            "status": "INFO_NOT_AVAILABLE",
+            "market_cap": null
           },
           {
             "step": "liquidity_proxy",
             "status": "OK",
-            "avg_trading_value_20d": 378504801585.0
+            "avg_trading_value_20d": 26049259262.0
           },
           {
-            "step": "workbook_created",
+            "step": "workbook_available",
             "status": "OK",
-            "path": "C:\\Agent_6.8\\data\\반도체\\제주반도체\\valuation\\jeju_semicon_valuation_workbook.xlsx"
+            "path": "C:\\Agent_6.9\\data\\반도체\\제주반도체\\valuation\\jeju_semicon_valuation_workbook.xlsx"
           }
         ],
         "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"
@@ -1160,28 +1163,26 @@
         "stage3_decision_readiness": 1.0
       },
       "auditor_issues": [
-        "same-metric scale inconsistency suspected for wacc: ratio≈104782573053015.4 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
-        "same-metric scale inconsistency suspected for fcf: ratio≈13646205712073.1 (metrics.dcf.assumed_fcf_margin=0.013271428059528247; metrics.dcf.pv_fcf=18739531133.049717; metrics.peer_comps.target_row.fcf=103117228706.0; metrics.peer_comps.target_row.fcf_margin=0.19775500480158098; metrics.peer_comps.target_row.p_fcf=6.367614657508676)"
+        "same-metric scale inconsistency suspected for wacc: ratio≈6488700153171.4 (metrics.wacc.risk_free_rate=0.035; metrics.wacc.market_risk_premium=0.06; metrics.wacc.beta=1.8; metrics.wacc.cost_of_equity=0.14300000000000002; metrics.wacc.pre_tax_cost_of_debt=0.055)",
+        "same-metric scale inconsistency suspected for fcf: ratio≈1524015167690.9 (metrics.dcf.assumed_fcf_margin=0.0009048929504853571; metrics.dcf.pv_fcf=1379070581.676254)"
       ],
-      "auditor_recommendation": "매도",
-      "auditor_signal": -0.17,
+      "auditor_recommendation": "보유",
+      "auditor_signal": 0.1245,
       "auditor_decision_basis": [
-        "DCF 괴리율 -99.61%",
-        "Valuation scorecard 49.17/100",
-        "P/S 1.26배",
-        "peer median P/S 3.56배",
-        "peer P/S gap -64.68%",
+        "DCF 괴리율 25.00%",
+        "Valuation scorecard 51.34/100",
+        "P/S 0.00배",
         "reference universe score 59.17/100",
-        "WACC 13.98%",
-        "validation_status=PASS",
-        "기존 Valuation Agent 내부 판단 참고=매도"
+        "WACC 11.02%",
+        "validation_status=PASS_WITH_WARNINGS",
+        "기존 Valuation Agent 내부 판단 참고=보유"
       ],
       "auditor_signal_components": {
-        "dcf_upside": -1.0,
-        "scorecard": -0.3094285714285714,
-        "peer_psr": 1.0,
+        "dcf_upside": 1.0,
+        "scorecard": -0.24742857142857133,
+        "peer_psr": 0.0,
         "reference_universe": 0.11919191919191933,
-        "original_agent_view_reference": -1.0,
+        "original_agent_view_reference": 0.0,
         "validation_penalty": 0.0,
         "credit_risk_overlay": 0.0
       }
@@ -1190,21 +1191,21 @@
       "agent": "issue",
       "company_name": "제주반도체",
       "industry_type": "deeptech_semiconductor",
-      "summary": "제주반도체는 최근 반도체 업종 전반의 강세와 함께 주가 상승세를 보였으나, 기관 투자자들의 순매도 대상에 포함되기도 했다. 글로벌 반도체 시장의 변동성, 메모리 시장 동향, AI 반도체 관련 투자 심리 등이 복합적으로 작용하고 있다.",
+      "summary": "제주반도체는 최근 국내 증시에서 반도체 업종 전반의 강세와 함께 주가 상승 흐름을 보였으나, 기관 투자자들의 순매도 대상에 포함되기도 했다. 반도체 시장은 글로벌 훈풍과 함께 메모리 ASP 상승 분석, 삼성전자 노사 협상 이슈, 중국 반도체 강세 등 다양한 요인으로 변동성을 보이고 있다. 또한, AI 반도체 관련 기대감과 실적 기반 성장주 중심으로 포트폴리오를 재편하려는 기관 투자자들의 움직임도 관찰된다.",
       "key_thesis": [
-        "반도체 업종 전반의 강세: 최근 뉴스에서 제주반도체를 포함한 반도체 소부장 종목들이 주가 상승을 이끌었다는 언급이 있다. 이는 업종 전반의 긍정적인 투자 심리가 반영된 결과로 해석될 수 있다.",
-        "글로벌 반도체 훈풍 확산: 글로벌 반도체 시장의 긍정적인 흐름이 국내 시장으로 확산되는 추세가 나타나고 있다.",
-        "반도체 업종 전반의 훈풍은 제주반도체 주가에 긍정적인 영향을 미쳤으나, 기관의 차익실현 매물 출회는 단기적인 주가 변동성을 야기할 수 있다. 거시적인 반도체 시장의 흐름과 개별 기업의 실적 및 밸류에이션 부담이 중요한 변수로 작용할 전망이다."
+        "반도체 업종 전반의 강세: 최근 국내 증시에서 반도체 소부장 종목들이 강세를 보이며 제주반도체 역시 주가 상승률을 기록했다. (근거: 뉴스 - \"[테크M 이슈 ] 국내 증시 시총 사상 첫 6000조 돌파…중동 전쟁에도 제 갈...\")",
+        "글로벌 반도체 훈풍 확산: 글로벌 반도체 시장의 긍정적인 흐름이 국내 시장으로 확산되며 관련 종목들의 주가 상승을 견인했다. (근거: 뉴스 - '\"옆집은 130만인데 우리집은 왜\"… 반도체 불장에 삼성전자 개미 '속앓이...')",
+        "제주반도체는 반도체 업종 전반의 투자 심리 변화에 영향을 받을 것으로 예상된다. 최근 주가 상승은 업종 전반의 훈풍에 힘입은 측면이 있으나, 기관의 순매도 움직임은 단기적인 변동성을 야기할 수 있다. AI 반도체 등 특정 분야의 성장 기대감은 긍정적 요인이 될 수 있으나, 실적 기반 성장주 선호 현상은 제주반도체의 실적 가시성에 대한 평가를 중요하게 만들 것이다."
       ],
       "key_risks": [
-        "기관 투자자의 순매도: 최근 주간 코스닥 기관 매매 동향에서 제주반도체가 기관의 순매도 종목에 포함되었다. 이는 단기적인 차익실현 또는 포트폴리오 재편 움직임으로 해석될 수 있으며, 투자 심리에 부담을 줄 수 있다.",
-        "밸류에이션 및 실적 부담: 일부 뉴스에서 반도체 소재 및 장비주의 경우 실적과 밸류에이션 부담이 여전히 중요한 변수임을 시사하고 있다. 제주반도체 역시 이러한 거시적인 요인에서 자유롭지 않을 수 있다.",
-        "시장 변동성: 반도체 주가 이틀째 흔들림, 변동성이 큰 시장 환경 등은 투자 심리를 위축시킬 수 있는 요인이다."
+        "기관 투자자의 순매도: 최근 기관 투자자들이 제주반도체에서 순매도를 나타낸 바 있다. (근거: 뉴스 - \"[주간 코스닥 외국인] 파두 로보티즈 비츠로셀 담고 에이비엘바이오 제...\")",
+        "시장 변동성 및 실적 불확실성: 반도체 시장은 메모리 ASP 급등 분석, 노사 협상 이슈 등 다양한 변수로 인해 변동성을 보이고 있으며, 이는 실적 불확실성으로 이어질 수 있다. (근거: 뉴스 - \"[칩칩폭폭] 마이크론 5.95%·TSMC 2.10% 하락… 반도체 주 이틀째 흔들\", '\"옆집은 130만인데 우리집은 왜\"… 반도체 불장에 삼성전자 개미 '속앓이...')",
+        "실적 기반 성장주 선호: 기관 투자자들이 단기 급등주보다는 실적 기반 성장주 중심으로 포트폴리오를 재편하려는 움직임은 제주반도체의 실적 가시성에 대한 평가를 중요하게 만든다. (근거: 뉴스 - \"[코스닥 기관] 반도체 ·우주항공 집중 매수…바이오는 차익실현\")"
       ],
       "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다.",
       "metrics": {
         "news_count": 10,
-        "rss_count": 18,
+        "rss_count": 13,
         "related_keyword_count": 0,
         "df_news_rows": 139
       },
@@ -1226,10 +1227,10 @@
         "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
       },
       "watch_points": [
-        "기관 투자자 수급 동향: 기관 투자자들의 제주반도체에 대한 매매 동향을 지속적으로 모니터링할 필요가 있다.",
-        "반도체 업종 및 메모리 시장 동향: 글로벌 반도체 시장의 전반적인 흐름, 특히 메모리 시장의 ASP 변화 및 중국 반도체 시장 동향을 주시해야 한다.",
-        "개별 기업 실적 및 밸류에이션: 제주반도체의 향후 실적 발표 및 현재 밸류에이션 수준에 대한 분석이 필요하다.",
-        "AI 반도체 관련 투자 심리: AI 반도체 관련 투자 기대감과 밸류에이션 부담이 공존하는 시장 상황을 고려해야 한다."
+        "기관 투자자들의 매매 동향 변화 및 순매수 전환 여부",
+        "반도체 업종 전반의 투자 심리 지속 여부 및 글로벌 시장 동향",
+        "제주반도체의 구체적인 실적 발표 및 향후 실적 전망",
+        "AI 반도체 등 신규 성장 동력 관련 구체적인 사업 진행 상황 및 성과"
       ],
       "output_files": {
         "issue_json": "data/반도체/제주반도체/issue/jeju_semicon_issue.json",
@@ -1244,164 +1245,166 @@
         "stage3_decision_readiness": 0.7222
       },
       "auditor_recommendation": "보유",
-      "auditor_signal": 0.0909,
+      "auditor_signal": 0.44,
       "auditor_decision_basis": [
-        "긍정 키워드 6회",
-        "부정/리스크 키워드 5회"
+        "긍정 키워드 18회",
+        "부정/리스크 키워드 7회"
       ],
       "auditor_signal_components": {
-        "positive_terms": 6,
-        "negative_terms": 5
+        "positive_terms": 18,
+        "negative_terms": 7
       }
     },
     {
       "agent": "macro",
       "company_name": "제주반도체",
       "industry_type": "deeptech_semiconductor",
-      "summary": "현재 매크로 환경은 중립 비우호적이며, 총점 -4점과 높은 리스크 레벨을 나타냅니다. 이는 고금리 지속, 원달러 환율 상승 압력, 부정적 뉴스 및 규제 리스크 증가 등 복합적인 요인에 기인하며, 반도체 딥테크 기업 투자에 있어 신중한 접근이 요구됩니다.",
+      "summary": "현재 매크로 환경은 중립적인 수준으로 평가되며, 리스크 레벨은 'medium'으로 판단됩니다. 전반적으로 유동성 및 신용 환경은 안정적인 흐름을 보이고 있으나, 환율 변동성과 일부 금리 지표의 움직임은 주목할 필요가 있습니다. 이러한 환경은 반도체 딥테크 기업에 제한적인 영향을 미칠 것으로 예상됩니다.",
       "key_thesis": [
-        "국고채_10년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)",
-        "국고채_3년 고수준 구간 하락 → 유동성 환경 개선 (고금리 완화)"
+        "국고채_3년 하락 → 유동성 환경 개선",
+        "cd금리_91일 하락 → 유동성 환경 개선",
+        "원달러 고수준 구간 하락 → 환율 부담 완화",
+        "10년-2년 스프레드 확대 → 경기 정상화/수요 개선 신호"
       ],
       "key_risks": [
-        "고금리 장기화로 인한 성장주 밸류에이션 할인 압력",
-        "원달러 환율의 과도한 상승으로 인한 글로벌 수요 둔화 우려",
-        "미중 반도체 수출 규제 등 지정학적 리스크의 사업 영향"
+        "원달러 환율 레벨 (1423.2원) 및 변동성",
+        "미국 국채 10년물 레벨 (4.101%) 및 상승 압력",
+        "글로벌 AI Capex 사이클의 불확실성"
       ],
       "warning_note": "검증 불가 claim 6개를 제거한 뒤 grounding 기준을 재검증했습니다. 최종 grounding score가 기준(0.75)에 미달했습니다. score=0.0",
       "metrics": {
-        "macro_score": -4,
-        "macro_signal": "SELL",
-        "risk_level": "MEDIUM_HIGH",
+        "macro_score": 2,
+        "macro_signal": "HOLD",
+        "risk_level": "NEUTRAL",
         "ecos_daily": {
-          "국고채_10년_level": 4.21,
-          "국고채_10년_diff": -0.029,
-          "국고채_10년_zone": "high",
+          "국고채_10년_level": 3.061,
+          "국고채_10년_diff": 0.011,
+          "국고채_10년_zone": "neutral",
           "국고채_10년_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.43,
-            "low": 1.792,
+            "lookback_observations": 2861,
+            "high": 3.362,
+            "low": 1.731,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "국고채_3년_level": 3.751,
-          "국고채_3년_diff": -0.006,
-          "국고채_3년_zone": "high",
+          "국고채_3년_level": 2.716,
+          "국고채_3년_diff": -0.016,
+          "국고채_3년_zone": "neutral",
           "국고채_3년_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.306,
-            "low": 1.36,
+            "lookback_observations": 2861,
+            "high": 3.29,
+            "low": 1.308,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "콜금리_level": 2.524,
-          "콜금리_diff": 0.0,
+          "콜금리_level": 2.511,
+          "콜금리_diff": 0.004,
           "콜금리_zone": "neutral",
           "콜금리_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.394,
-            "low": 0.86,
+            "lookback_observations": 2861,
+            "high": 3.429,
+            "low": 0.76,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "cd금리_91일_level": 2.81,
-          "cd금리_91일_diff": 0.0,
+          "cd금리_91일_level": 2.55,
+          "cd금리_91일_diff": -0.01,
           "cd금리_91일_zone": "neutral",
           "cd금리_91일_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 3.53,
-            "low": 1.17,
+            "lookback_observations": 2861,
+            "high": 3.56,
+            "low": 1.1,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "국고채_10년_3년_스프레드": 0.459,
+          "국고채_10년_3년_스프레드": 0.345,
           "국고채_10년_3년_스프레드_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 0.4889999999999999,
-            "low": 0.0979999999999998,
+            "lookback_observations": 2861,
+            "high": 0.5,
+            "low": 0.0919999999999996,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "원달러_level": 1503.4,
-          "원달러_diff": 3.6,
+          "원달러_level": 1423.2,
+          "원달러_diff": -9.8,
           "원달러_zone": "high",
           "원달러_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 1380.4,
-            "low": 1130.9,
+            "lookback_observations": 2861,
+            "high": 1357.6,
+            "low": 1129.0,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "신용스프레드_bbb-_level": 6.427,
-          "신용스프레드_bbb-_diff": 0.002,
+          "신용스프레드_bbb-_level": 6.256,
+          "신용스프레드_bbb-_diff": 0.003,
           "신용스프레드_bbb-_zone": "low",
-          "신용스프레드_aa-_level": 0.626,
-          "신용스프레드_aa-_diff": 0.002,
-          "신용스프레드_aa-_zone": "neutral"
+          "신용스프레드_aa-_level": 0.406,
+          "신용스프레드_aa-_diff": 0.003,
+          "신용스프레드_aa-_zone": "low"
         },
         "external_daily": {
-          "미국_국채_10년_2년_스프레드": 0.505,
-          "미국_국채_10년_2년_스프레드_diff": 0.0,
+          "미국_국채_10년_2년_스프레드": 0.501,
+          "미국_국채_10년_2년_스프레드_diff": 0.018,
           "미국_국채_10년_2년_스프레드_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 0.6040000176429748,
-            "low": -0.3149999046325682,
+            "lookback_observations": 2861,
+            "high": 0.5780000686645508,
+            "low": -0.3449999237060543,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "미국_국채_10년_level": 4.651,
-          "미국_국채_10년_diff": 0.028,
-          "미국_국채_10년_zone": "high",
+          "미국_국채_10년_level": 4.101,
+          "미국_국채_10년_diff": 0.008,
+          "미국_국채_10년_zone": "neutral",
           "미국_국채_10년_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 4.21999979019165,
-            "low": 1.5700000524520874,
+            "lookback_observations": 2861,
+            "high": 4.186999797821045,
+            "low": 1.5390000343322754,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "미국_국채_13주_level": 3.575,
-          "미국_국채_13주_diff": 0.007,
+          "미국_국채_13주_level": 3.718,
+          "미국_국채_13주_diff": -0.039,
           "미국_국채_13주_zone": "neutral",
           "미국_국채_13주_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 4.51800012588501,
-            "low": 0.1199999973177909,
+            "lookback_observations": 2861,
+            "high": 4.5929999351501465,
+            "low": 0.1030000001192092,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "달러인덱스_dxy_level": 99.271,
-          "달러인덱스_dxy_diff": 0.301,
+          "달러인덱스_dxy_level": 99.8,
+          "달러인덱스_dxy_diff": 0.27,
           "달러인덱스_dxy_zone": "neutral",
           "달러인덱스_dxy_criteria": {
             "method": "empirical_percentile",
-            "lookback_observations": 3061,
-            "high": 104.04000091552734,
-            "low": 94.11000061035156,
+            "lookback_observations": 2861,
+            "high": 104.16000366210938,
+            "low": 93.83999633789062,
             "high_q": 0.8,
             "low_q": 0.2
           },
-          "유가_평균_diff": -3.18,
-          "유가_wti_diff": -5.06,
-          "유가_brent_diff": -1.3,
-          "구리_diff": -0.075,
-          "미국_하이일드_스프레드_level": 2.83,
-          "미국_하이일드_스프레드_diff": 0.0
+          "유가_평균_diff": 0.24,
+          "유가_wti_diff": 0.41,
+          "유가_brent_diff": 0.07,
+          "구리_diff": -0.0125,
+          "미국_하이일드_스프레드_level": 2.94,
+          "미국_하이일드_스프레드_diff": 0.09
         },
         "news_signal": {
           "positive_keyword_count": 0,
-          "negative_keyword_count": 9
+          "negative_keyword_count": 0
         },
         "regulation_signal": {
-          "regulation_risk_keyword_count": 1
+          "regulation_risk_keyword_count": 0
         }
       },
       "audit_trace": {
@@ -1422,32 +1425,32 @@
         "policy": "specialist agent files are not modified; this compact packet is generated by auditor_agent only"
       },
       "watch_points": [
-        "{\"indicator\": \"국고채 10년물 금리\", \"current\": \"4.21% 수준으로 높은 편\", \"threshold\": \"추가 상승 시 성장주 투자 매력도 저하\", \"semiconductor_relevance\": \"고금리 환경 지속 시 딥테크 기업의 자금 조달 비용 증가 및 밸류에이션 부담 가중\"}",
-        "{\"indicator\": \"원달러 환율\", \"current\": \"1503.4원 수준으로 상승 압력\", \"threshold\": \"1500원대 상회 지속 시 글로벌 수요 둔화 우려 증폭\", \"semiconductor_relevance\": \"수출 비중 높은 기업의 실적 변동성 확대 및 경쟁력 약화 가능성\"}",
-        "{\"indicator\": \"뉴스 키워드 분석 (부정적)\", \"current\": \"부정적 키워드 9건 감지\", \"threshold\": \"부정적 뉴스 지속 시 투자 심리 위축 심화\", \"semiconductor_relevance\": \"반도체 섹터 전반의 투자 매력도 하락 및 주가 변동성 확대 요인\"}"
+        "{\"indicator\": \"원달러 환율\", \"current\": \"1423.2원으로 과거 분포 대비 높은 수준에 근접\", \"threshold\": \"1357.6원 초과 시 추가적인 원화 약세 및 수출 기업 실적 영향 확대 우려\", \"semiconductor_relevance\": \"수출 비중이 높은 반도체 기업의 수익성에 직접적인 영향\"}",
+        "{\"indicator\": \"미국 국채 10년물\", \"current\": \"4.101%로 과거 분포 대비 높은 수준\", \"threshold\": \"4.187% 초과 시 글로벌 유동성 축소 및 성장주 밸류에이션 할인 압력 증가\", \"semiconductor_relevance\": \"고금리 환경은 반도체 딥테크 기업의 투자 및 밸류에이션에 부정적 영향\"}",
+        "{\"indicator\": \"미국 국채 10년물 - 2년물 스프레드\", \"current\": \"0.501%로 과거 분포 대비 중간 수준\", \"threshold\": \"0.578% 초과 시 경기 침체 우려 완화 및 금리 인상 사이클 종료 기대감 상승\", \"semiconductor_relevance\": \"경기 전망 변화는 반도체 수요에 중요한 선행 지표\"}"
       ],
       "output_files": {
-        "macro_signal_json": "data/반도체/제주반도체/macro/macro_signal_20260520.json",
-        "macro_signal_csv": "data/반도체/제주반도체/macro/macro_signal_20260520.csv",
-        "macro_report_md": "data/반도체/제주반도체/macro/macro_report_20260520.md",
+        "macro_signal_json": "data/반도체/제주반도체/macro/macro_signal_20260526.json",
+        "macro_signal_csv": "data/반도체/제주반도체/macro/macro_signal_20260526.csv",
+        "macro_report_md": "data/반도체/제주반도체/macro/macro_report_20260526.md",
         "macro_json": "data/반도체/제주반도체/macro/jeju_semicon_macro.json",
         "macro_agent_packet_json": "data/반도체/제주반도체/macro/jeju_semicon_macro_agent_packet.json"
       },
       "auditor_status": "PASS",
-      "auditor_actual_match": 0.9583,
+      "auditor_actual_match": 1.0,
       "auditor_stage_scores": {
         "stage1_basic_consistency": 1.0,
         "stage2_framework": 1.0,
-        "stage3_decision_readiness": 0.875
+        "stage3_decision_readiness": 1.0
       },
       "auditor_recommendation": "매도",
-      "auditor_signal": 0.1364,
+      "auditor_signal": -1.0,
       "auditor_decision_basis": [
-        "raw_macro_label_seen_but_not_primary=SELL"
+        "macro_score 2.00/100",
+        "raw_macro_label_seen_but_not_primary=HOLD"
       ],
       "auditor_signal_components": {
-        "positive_terms": 25,
-        "negative_terms": 19
+        "macro_score_signal": -1.0
       }
     }
   ]

@@ -58,8 +58,8 @@
 20. 반도체 패키지 | 주식회사 네패스 | 등록 | 2023 | 출원번호 1020230182883; 등록번호 1029324030000 | IPC/CPC: H10W, H10P, H10B | 기술매칭: 재배선, 반도체 | 초록: 본 발명의 기술적 사상은, 제1 재배선 구조물; 상기 제1 재배선 구조물과 전기적으로 연결된 적어도 하나의 제1 반도체 칩; 및 상기 제1 반도체 칩을 감싸는 몰딩 부재를 포함하고, 상기 제1 재배선 구조물의 상면 상에는 홈이 형성된 것을 특징으로 하는 반도체 패키지를 제공한다.
 
 ## 4. 원천 파일
-- data\반도체\네패스\tech\source\kipris_nepes_patents.csv
-- data\반도체\네패스\tech\source\nepes_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\네패스\tech\source\kipris_nepes_patents.csv
+- C:\Agent_6.9\data\반도체\네패스\tech\source\nepes_kipris_plus_bibliographic_raw.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

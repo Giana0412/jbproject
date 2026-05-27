@@ -1,9 +1,9 @@
 # Tech Intake Manifest - 네패스 (nepes)
 
 - status: READY_WITHOUT_AGENT
-- source_csv: data\반도체\네패스\tech\nepes_kipris_bibliographic_normalized.csv
+- source_csv: data/반도체/네패스/tech/nepes_kipris_bibliographic_normalized.csv
 - kipris_plus_network_enabled: False
-- kipris_mode: free_local_fallback
+- kipris_mode: existing_local_or_common_data
 - required_missing: []
 
 ## Steps

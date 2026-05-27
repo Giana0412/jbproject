@@ -58,8 +58,8 @@
 20. 폴리실세스퀴옥산 수지 조성물 및 이를 포함하는 차광용 블랙 레지스트 조성물 | 엘티씨 (주) | 등록 | 2016 | 출원번호 1020160019718; 등록번호 1017514110000 | IPC/CPC: C08G, C08L, H10P, G03F, H10K, G06F | 기술매칭: 공정 | 초록: 본 발명은 액정디스플레이, OLED, 터치패널, 전자종이, 플렉서블디스플레이 등에 응용 가능한 고내열성 및 저유전 폴리실세스퀴옥산 수지 조성물 및 이를 포함하는 차광용 블랙 레지스트 조성물에 관한 것이다. 보다 구체적으로 본 발명은 1) 극성의 헤테로환 구조를 포함하고 자외선에 경화가 가능한 폴리실세스퀴옥산 랜덤 공중합체 수지 조성물; 2) 상기 폴리실세스퀴옥산 수지로 분산 시켜 피복 처리한
 
 ## 4. 원천 파일
-- data\반도체\엘티씨\tech\source\kipris_ltc_patents.csv
-- data\반도체\엘티씨\tech\source\ltc_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\엘티씨\tech\source\kipris_ltc_patents.csv
+- C:\Agent_6.9\data\반도체\엘티씨\tech\source\ltc_kipris_plus_bibliographic_raw.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

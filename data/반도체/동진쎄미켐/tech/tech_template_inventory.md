@@ -1,7 +1,7 @@
 # Tech Template Inventory - 동진쎄미켐 (dongjin_semichem)
 
-- source: `data\반도체\_sector_common\templates`
-- reference: `data\반도체\동진쎄미켐\tech\_template_refs`
+- source: `data/반도체/_sector_common/templates`
+- reference: `data/반도체/동진쎄미켐/tech/_template_refs`
 - template_count: 2
 
 ## Templates

@@ -1,8 +1,8 @@
 {
   "pipeline": "data_intake",
-  "status": "OK",
-  "created_at": "2026-05-25T11:19:23",
-  "company_dir": "sfa",
+  "status": "PARTIAL",
+  "created_at": "2026-05-27T07:51:45",
+  "company_dir": "sfa_semicon",
   "company": "SFA반도체",
   "field": "반도체",
   "default_agents": [
@@ -17,74 +17,46 @@
   "agents": [
     {
       "agent": "macro",
-      "status": "SKIPPED_NO_INTAKE_RUNNER",
-      "started_at": "2026-05-25T11:18:07",
-      "ended_at": "2026-05-25T11:18:09",
-      "errors": [
-        "data_intake.macro_intake.runner: import failed: No module named 'pdfplumber'",
-        "data_intake.macro.runner: import failed: No module named 'data_intake.macro'"
-      ]
+      "status": "SKIPPED_NETWORK_DISABLED",
+      "started_at": "2026-05-27T07:51:22",
+      "ended_at": "2026-05-27T07:51:22",
+      "company_dir": "sfa_semicon",
+      "company": "SFA반도체",
+      "field": "반도체",
+      "reason": "data_intake가 --skip-network로 실행되어 macro_intake 네트워크 수집을 생략했습니다."
     },
     {
       "agent": "market",
       "status": "DONE",
       "module": "data_intake.market_intake.runner",
       "function": "run_market_intake",
-      "started_at": "2026-05-25T11:18:07",
-      "ended_at": "2026-05-25T11:18:24"
+      "started_at": "2026-05-27T07:51:22",
+      "ended_at": "2026-05-27T07:51:35"
     },
     {
       "agent": "issue",
       "status": "DONE",
       "module": "data_intake.issue_intake.runner",
       "function": "run_issue_intake",
-      "started_at": "2026-05-25T11:18:07",
-      "ended_at": "2026-05-25T11:18:11"
+      "started_at": "2026-05-27T07:51:22",
+      "ended_at": "2026-05-27T07:51:24"
     },
     {
       "agent": "finance",
-      "status": "OK",
-      "created_at": "2026-05-25T11:19:12",
-      "started_at": "2026-05-25T11:18:10",
-      "ended_at": "2026-05-25T11:19:12",
-      "company_dir": "sfa",
+      "status": "SKIPPED_NETWORK_DISABLED",
+      "started_at": "2026-05-27T07:51:22",
+      "ended_at": "2026-05-27T07:51:22",
+      "company_dir": "sfa_semicon",
       "company": "SFA반도체",
       "field": "반도체",
       "stock_code": "036540",
-      "mode": "all",
-      "years": [
-        2023,
-        2024,
-        2025
-      ],
-      "force_fetch": false,
-      "steps": [
-        {
-          "name": "warning",
-          "status": "OK",
-          "started_at": "2026-05-25T11:18:11",
-          "ended_at": "2026-05-25T11:18:11",
-          "status_detail": "SKIPPED_OPTIONAL_DEPENDENCY",
-          "skip_reason": "selenium 미설치로 KIND 투자경고 수집을 생략합니다. 기존 투자경고 CSV가 있으면 finance_agent 단계에서 그대로 사용합니다."
-        },
-        {
-          "name": "financial",
-          "status": "OK",
-          "started_at": "2026-05-25T11:18:11",
-          "ended_at": "2026-05-25T11:18:52"
-        },
-        {
-          "name": "stock",
-          "status": "OK",
-          "started_at": "2026-05-25T11:18:11",
-          "ended_at": "2026-05-25T11:19:12"
-        }
-      ]
+      "reason": "data_intake가 --skip-network로 실행되어 DART/주가/KIND 기반 finance_intake를 호출하지 않았습니다. 기존 finance 산출물이 있으면 finance_agent가 직접 읽습니다.",
+      "direct_command_example": "python -m data_intake.finance_intake.runner --mode all --stock 036540 --sector 반도체"
     },
     {
       "pipeline": "tech_intake",
-      "status": "READY_WITHOUT_AGENT",
-      "created_at": "2026-05-25T11:18:50",
+      "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
+      "created_at": "2026-05-27T07:51:45",
       "field": "반도체",
       "company_dir": "sfa_semicon",
       "company": "SFA반도체",
@@ -141,85 +113,85 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:10",
-          "ended_at": "2026-05-25T11:18:14",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir sfa_semicon"
+          "started_at": "2026-05-27T07:51:23",
+          "ended_at": "2026-05-27T07:51:29",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir sfa_semicon"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:14",
-          "ended_at": "2026-05-25T11:18:16",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-27T07:51:29",
+          "ended_at": "2026-05-27T07:51:30",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:16",
-          "ended_at": "2026-05-25T11:18:17",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-27T07:51:30",
+          "ended_at": "2026-05-27T07:51:32",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:17",
-          "ended_at": "2026-05-25T11:18:19",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-27T07:51:32",
+          "ended_at": "2026-05-27T07:51:33",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:19",
-          "ended_at": "2026-05-25T11:18:19",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-27T07:51:33",
+          "ended_at": "2026-05-27T07:51:33",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:19",
-          "ended_at": "2026-05-25T11:18:20",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-27T07:51:33",
+          "ended_at": "2026-05-27T07:51:34",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:20",
-          "ended_at": "2026-05-25T11:18:25",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\build_patent_semantic_fallback.py --company-dir sfa_semicon --company SFA반도체"
+          "started_at": "2026-05-27T07:51:34",
+          "ended_at": "2026-05-27T07:51:37",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_patent_semantic_fallback.py --company-dir sfa_semicon --company SFA반도체"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:25",
-          "ended_at": "2026-05-25T11:18:30",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ip_ml.py --company-dir sfa_semicon"
+          "started_at": "2026-05-27T07:51:37",
+          "ended_at": "2026-05-27T07:51:41",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ip_ml.py --company-dir sfa_semicon"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-25T11:18:30",
-          "ended_at": "2026-05-25T11:18:47",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ml_signal.py --company-dir sfa_semicon --company SFA반도체"
+          "started_at": "2026-05-27T07:51:41",
+          "ended_at": "2026-05-27T07:51:45",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ml_signal.py --company-dir sfa_semicon --company SFA반도체"
         },
         {
           "step": "check_ip_evidence_bridge_one",
-          "status": "DONE",
-          "returncode": 0,
-          "started_at": "2026-05-25T11:18:47",
-          "ended_at": "2026-05-25T11:18:47",
-          "cmd": "C:\\ProgramData\\anaconda3\\python.exe C:\\Agent_6.9\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech --slug sfa_semicon --company-name SFA반도체"
+          "status": "FAILED",
+          "returncode": 1,
+          "started_at": "2026-05-27T07:51:45",
+          "ended_at": "2026-05-27T07:51:45",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech --slug sfa_semicon --company-name SFA반도체"
         }
       ],
       "artifacts": {
-        "file_count": 87,
+        "file_count": 93,
         "required_missing": [],
         "optional_exists": {
           "source_csv": true,
@@ -302,6 +274,12 @@
           "tech_extra_intake_packet.json",
           "tech_full_appendix.json",
           "tech_full_appendix.md",
+          "tech_history_features_2025-08-31.csv",
+          "tech_history_features_2025-08-31.json",
+          "tech_history_features_2025-09-30.csv",
+          "tech_history_features_2025-09-30.json",
+          "tech_history_features_2025-10-31.csv",
+          "tech_history_features_2025-10-31.json",
           "tech_intake_manifest.json",
           "tech_intake_manifest.md",
           "tech_intake_value_evidence.json",
@@ -332,17 +310,17 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-25T11:19:23",
-      "started_at": "2026-05-25T11:18:12",
+      "created_at": "2026-05-27T07:51:25",
+      "started_at": "2026-05-27T07:51:24",
       "company": "SFA반도체",
       "company_dir": "sfa_semicon",
-      "skip_network": false,
+      "skip_network": true,
       "years": 5,
       "start_date": "2021-01-01",
-      "end_date": "2026-05-25",
+      "end_date": "2025-10-31",
       "collection_range": {
         "start_date": "2021-01-01",
-        "end_date": "2026-05-25"
+        "end_date": "2025-10-31"
       },
       "outputs": {
         "intake_dir": "data/반도체/SFA반도체/valuation/intake",
@@ -364,46 +342,45 @@
         "reference_universe_summary_json": "data/반도체/SFA반도체/valuation/intake/valuation_reference_universe_summary.json"
       },
       "counts": {
-        "raw_dart_accounts": 765,
-        "normalized_financial_years": 5,
-        "price_rows": 1316,
-        "share_count_rows": 20,
-        "market_snapshot_metric_count": 16,
+        "raw_dart_accounts": 0,
+        "normalized_financial_years": 4,
+        "price_rows": 1162,
+        "share_count_rows": 0,
+        "market_snapshot_metric_count": 1,
         "peer_rows": 5,
         "reference_universe_rows": 208,
         "reference_focus_rows": 40,
         "template_archetypes": 9
       },
       "price_summary": {
-        "latest_close": 10250.0,
+        "latest_close": 4095.0,
         "first_close": 5960.0,
-        "return_total": 0.7197986577181208,
-        "return_1y": 2.451178451178451,
-        "volatility_annualized": 0.5401947275975696,
+        "return_total": -0.3129194630872483,
+        "return_1y": 0.13434903047091407,
+        "volatility_annualized": 0.4787960537994776,
         "mdd": -0.7361680327868853,
-        "high_52w": 10250.0,
-        "low_52w": 2820.0,
-        "shares_outstanding": 164460303.0,
-        "market_cap": 1685718105750.0,
-        "latest_volume": 69036010.0,
-        "latest_trading_value": 707619102500.0,
-        "avg_trading_value_20d": 130416634941.0,
-        "avg_volume_20d": 14089048.35,
-        "turnover_latest": 0.4197730925985221,
-        "turnover_20d": 0.0856683837558052,
-        "price_rows": 1316,
+        "high_52w": 4300.0,
+        "low_52w": 2575.0,
+        "shares_outstanding": null,
+        "market_cap": null,
+        "latest_volume": 1545239.0,
+        "latest_trading_value": 6327753705.0,
+        "avg_trading_value_20d": 6162777112.75,
+        "avg_volume_20d": 1547930.05,
+        "turnover_latest": null,
+        "turnover_20d": null,
+        "price_rows": 1162,
         "price_start": "2021-01-04",
-        "price_end": "2026-05-22"
+        "price_end": "2025-09-30"
       },
       "share_summary": {
-        "shares_outstanding": 164460303.0,
-        "share_count_year": 2025,
-        "share_count_class": "합계",
-        "share_count_source": "OpenDART_stockTotqySttus"
+        "shares_outstanding": null,
+        "share_count_year": null,
+        "share_count_source": null
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-25T11:18:12",
+        "created_at": "2026-05-27T07:51:24",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 30,
@@ -448,34 +425,20 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-25T11:18:12"
+        "exported_at": "2026-05-27T07:51:24"
       },
       "diagnostics": [
-        "DART API key detected for valuation intake.",
-        "DART corp_code resolved from cache for SFA반도체/036540.",
-        "DART financial rows collected: 2021=131, 2022=144, 2023=134, 2024=180, 2025=176",
-        "local financial fallback loaded rows=3 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\finance\\SFA반도체_재무.csv.",
-        "yfinance price rows for 036540.KQ: 1316",
-        "price provider selected: yfinance, rows=1316",
-        "local price fallback loaded rows=1316 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\valuation\\intake\\valuation_price_history.csv.",
-        "DART corp_code resolved from cache for SFA반도체/036540.",
-        "Naver market snapshot collected: pbr_naver, eps_naver, per_naver, bps_naver",
-        "peer:nepes: local price fallback loaded rows=1316 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
-        "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
-        "peer:hanmi: local price fallback loaded rows=1317 from C:\\Agent_6.9\\data\\반도체\\한미반도체\\valuation\\intake\\valuation_price_history.csv.",
-        "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
-        "peer:hansol: local price fallback loaded rows=1317 from C:\\Agent_6.9\\data\\반도체\\한솔케미칼\\valuation\\intake\\valuation_price_history.csv.",
-        "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
-        "peer:duksan: local price fallback loaded rows=1316 from C:\\Agent_6.9\\data\\반도체\\덕산테코피아\\valuation\\intake\\valuation_price_history.csv.",
-        "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
-        "peer:ltc: local price fallback loaded rows=1315 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
-        "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
-        "Market snapshot enriched with live/derived metrics count=16."
+        "skip_network=True: live DART/price collection skipped by user option.",
+        "local financial fallback loaded rows=4 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\finance\\SFA반도체_재무.csv.",
+        "financial rows merged with local fallback: primary=0, fallback=4, merged=4.",
+        "local price fallback loaded rows=1162 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\valuation\\intake\\valuation_price_history.csv.",
+        "price rows merged with local fallback: primary=0, fallback=1162, merged=1162.",
+        "Market snapshot enriched with live/derived metrics count=1."
       ],
-      "as_of_date": "",
+      "as_of_date": "2025-10-31",
       "eval_valuation_enhancer": {
         "version": "v35",
-        "as_of_date": "",
+        "as_of_date": "2025-10-31",
         "intake_files": [
           "company_profile.json",
           "financials_raw.csv",
@@ -490,9 +453,9 @@
           "cross_agent_signals_for_valuation.json"
         ],
         "row_counts": {
-          "financials_normalized": 5,
-          "price_history": 1316,
-          "shares_outstanding": 20,
+          "financials_normalized": 4,
+          "price_history": 1162,
+          "shares_outstanding": 16,
           "dilution_events": 1,
           "peer_multiples": 5,
           "valuation_assumptions": 1

@@ -38,11 +38,11 @@
 ## 4. KIPRIS/IP 정량 신호
 | 원천 신호 | 값 |
 |---|---:|
-| 정규화 특허 텍스트 레코드 | 2,240건 |
-| 회사 출원인/권리자 매칭 | 1,280건 |
+| 정규화 특허 텍스트 레코드 | 3,800건 |
+| 회사 출원인/권리자 매칭 | 2,840건 |
 | 등록 특허 | 233건 |
-| 존속 가능 특허 | 784건 |
-| 최근 5년 특허 | 31건 |
+| 존속 가능 특허 | 2,344건 |
+| 최근 5년 특허 | 1,560건 |
 | IPC/CPC 다양성 | 5개 |
 | H01L 등 핵심 IPC 특허 | 확인 제한 |
 | KIPRIS 등록률(추정) | 23.33% |
@@ -124,7 +124,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - IP Evidence Adjustment Points: -1.0
 - Peer-adjusted Score Before IP Evidence: 39.0
 - Final Bridge Score After IP Evidence: 38.0
-- Source: `data/반도체/솔브레인/tech/tech_ip_evidence_composite.json`
+- Source: `C:/Agent_6.9/data/반도체/솔브레인/tech/tech_ip_evidence_composite.json`
 
 해석:
 - 네패스처럼 IP Evidence 조정값이 0.0이면 최종 점수 변화가 없는 것이 정상입니다.
@@ -135,7 +135,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 ## 개인투자자용 Tech 최종 점수판
 
 - **대상 기업:** 솔브레인
-- **최종 Tech 점수:** 42.84/100
+- **최종 Tech 점수:** 51.84/100
 - **최종 판정:** 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요 `EVIDENCE_WEAK_OR_EARLY`
 - **해석 원칙:** 특허 수, 기술 키워드 수, 뉴스 수를 각각 따로 과장하지 않고, 사업화 연결 가능성과 근거 직접성을 하나의 최종 점수로 통합했습니다.
 
@@ -144,13 +144,13 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 |---|---:|---:|---:|---|
 | Tech-to-Value Bridge | 38.00 | 0.40 | 15.20 | 기술이 고객 채택·양산·매출 전환으로 이어질 가능성 |
 | IP Evidence Composite | 44.69 | 0.20 | 8.94 | 권리 안정성·청구항·인용·패밀리 기반 특허 품질 |
-| Excel 기반 정량 근거 | 45.00 | 0.15 | 6.75 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
-| 근거 직접성·충분성 | 52.00 | 0.15 | 7.80 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
+| Excel 기반 정량 근거 | 90.00 | 0.15 | 13.50 | 템플릿/수식 기준에 맞춰 실제 기업별 근거가 얼마나 채워졌는지 |
+| 근거 직접성·충분성 | 67.00 | 0.15 | 10.05 | Chair가 개인투자자에게 설명할 수 있는 근거의 직접성 |
 | 사업화·성장자금 지속성 | 41.50 | 0.10 | 4.15 | R&D·특허·정부과제·기술이전·CAPEX/희석성 자금조달이 사업화와 연결되는 정도 |
 
 ### 2) 핵심 해석
-- 솔브레인의 개인투자자용 Tech 최종 점수는 42.84/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
-- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(38.0)와 IP Evidence(44.69) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다.
+- 솔브레인의 개인투자자용 Tech 최종 점수는 51.84/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다.
+- 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(38.0)와 IP Evidence(44.69) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다.
 - 투자자가 확인할 핵심 근거는 9개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다.
 
 ### 3) 개인투자자가 확인할 근거
@@ -162,8 +162,8 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 | tech.inv.ev.004 | kipris_claim | **청구항 방어력**: 청구항 수 1080, 독립항 추정 217, claim defense score 49.8입니다. | 49.8점 | 중 |
 | tech.inv.ev.005 | kipris_citation | **인용 영향력**: 전방/후방 인용 및 기술 영향력 점수 기준 IP_CITATION_FALLBACK_ESTIMATED입니다. | - | 중 |
 | tech.inv.ev.006 | kipris_family | **글로벌 패밀리 확장성**: 해외 패밀리 비중 0.1778, 감지 지역 ['CN', 'EP', 'JP', 'US', 'WO'], global extension score 35.33입니다. | 35.33점 | 중 |
-| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 솔브레인의 개인투자자용 Tech 최종 점수는 42.84/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다. | - | 중 |
-| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(38.0)와 IP Evidence(44.69) 및 Excel 기반 정량 근거(45.0)를 함께 반영했습니다. | - | 중 |
+| tech.inv.ev.007 | tech_summary | **Tech Agent 핵심 해석**: 솔브레인의 개인투자자용 Tech 최종 점수는 51.84/100이며, 판정은 기술 또는 IP 근거가 초기/제한적이어서 보수적 해석 필요입니다. | - | 중 |
+| tech.inv.ev.008 | tech_summary | **Tech Agent 핵심 해석**: 최종 판단은 단순 특허 수보다 Tech-to-Value Bridge(38.0)와 IP Evidence(44.69) 및 Excel 기반 정량 근거(90.0)를 함께 반영했습니다. | - | 중 |
 | tech.inv.ev.009 | tech_summary | **Tech Agent 핵심 해석**: 투자자가 확인할 핵심 근거는 6개로 정리했으며, 중복 뉴스·중복 항목은 제외했습니다. | - | 중 |
 
 ### 4) 한계와 보완 필요사항
@@ -178,10 +178,10 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 # 솔브레인 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-20T22:15:43
+- 생성 시각: 2026-05-27T02:29:50
 - 종합 점수: 78.95/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 132개
+- 원천 문서 수: 154개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -209,18 +209,18 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
 - [DIRECT_EVIDENCE] - 기술 우위가 확인되어도 고객 채택·양산·매출 전환·FCF 직접 근거가 약하면 보수적으로 반영합니다. (source=data/반도체/솔브레인/tech/_nepes_reference_schema/nepes_tech_chair_summary.md, keywords=양산, urls=http://www.w3.org/2001/XMLSchema-instance, http://www.nepes.co.kr)
 
 ### 매출 전환
+- [DIRECT_EVIDENCE] summary: 솔브레인은 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 소폭 반등하며 회복세를 보이고 있습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=매출, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 매출성장률이 2.3%로 반등하며 이전의 역성장에서 벗어나는 모습을 보였습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 - [DIRECT_EVIDENCE] missing_prompt_metrics: 매출성장률 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률, 영업이익률, ROE, 부채비율, 변동성지수 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] sales: 923381966875.0 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] year: 2023 | sales: 844029122465.0 | operating_income: 133488376256.0 | net_income: 130955384417.0 | total_assets: 995442871278.0 | total_liabilities: 76620708886.0 | total_equity: 918822162392.0 | capex: 129386933717 | ocf: 221045860074 | fcf: 91658926357 | interest: 3588248122.0 | ROE: 14.252527831509804 | 영업이익률: 15.815612601866762 | 부채비율: 8.339014014042803 | 이자보상배율: 37.20154563380553 (source=data/반도체/솔브레인/finance/솔브레인_재무.csv, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] year: 2024 | sales: 863356156458.0 | operating_income: 167948756594.0 | net_income: 119611878137.0 | total_assets: 1168214133834.0 | total_liabilities: 130878284640.0 | total_equity: 1037335849194.0 | capex: 95501812163 | ocf: 262345359082 | fcf: 166843546919 | interest: 859836913.0 | ROE: 11.530680081088232 | 영업이익률: 19.453009669036888 | 부채비율: 12.616770618858991 | 이자보상배율: 195.32629275942705 (source=data/반도체/솔브레인/finance/솔브레인_재무.csv, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] source_contexts: 필수 지표 산출 한계: 매출성장률 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=매출, 성장, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] sales: 863356156458.0 (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=sales, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### 마진·원가·현금흐름 연결
-- [DIRECT_EVIDENCE] summary: 솔브레인은 2023년 견조한 영업이익률과 ROE를 기록했으나, 2024년과 2025년에는 영업이익률이 상승하는 반면 ROE는 하락하는 추세를 보였다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] 2024년에는 잉여현금흐름(FCF)이 크게 증가했으나, 2025년에는 부채비율이 상승하고 이자보상배율이 하락하며 재무 건전성에 대한 우려가 제기된다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2023년 15.82%의 영업이익률과 14.25%의 ROE를 기록하며 양호한 수익성을 보였다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률은 19.45%로 상승했으며, 잉여현금흐름(FCF)은 1,668억 원으로 크게 증가했다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, 현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
-- [DIRECT_EVIDENCE] key_risks: 2025년 잉여현금흐름(FCF)은 268억 원으로 크게 감소했으며, 이는 투자 및 운영 활동에 영향을 줄 수 있다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] 영업이익률은 2023년 15.8%에서 2024년 19.5%로 개선되었으며, ROE는 2023년 14.3%에서 2024년 11.5%로 하락했습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 영업이익률이 19.5%로 2023년 15.8% 대비 개선되었습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=영업이익률, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_thesis: 2024년 자유현금흐름(FCF)이 1,668억 원으로 2023년 916억 원 대비 크게 증가했습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=현금흐름, FCF, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] key_risks: 2024년 ROE가 11.5%로 2023년 14.3% 대비 하락하여 자본 대비 수익성이 다소 둔화되었습니다. (source=data/반도체/솔브레인/finance/솔브레인_finance.json, keywords=수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
+- [DIRECT_EVIDENCE] report_core_points: 영업이익률: 솔브레인 2024 기준 영업이익률 값은 19.45%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다. (source=data/반도체/솔브레인/finance/솔브레인_finance_agent_packet.json, keywords=영업이익률, 수익성, urls=https://dart.fss.or.kr/, https://opendart.fss.or.kr/)
 
 ### IP 품질
 - [DIRECT_EVIDENCE] legal_status: status=COLLECTED, count=None, score=0.2333, signal=None (source=data/반도체/솔브레인/tech/soulbrain_tech_ip_legal_features.json, keywords=legal_status, COLLECTED, urls=https://www.kipris.or.kr/khome/main.jsp, https://plus.kipris.or.kr/)
@@ -275,7 +275,7 @@ KIPRIS 기반 IP Feature 4종을 통합해 특허 포트폴리오의 질적 근�
   - fallback: https://comp.fnguide.com/
   - fallback: https://www.google.com/search?q=%EC%86%94%EB%B8%8C%EB%A0%88%EC%9D%B8+%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C+%ED%98%84%EA%B8%88%ED%9D%90%EB%A6%84+FCF
 - **FINANCE**
-  - detected: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+  - detected: URL 확인 제한
   - fallback: https://dart.fss.or.kr/
   - fallback: https://opendart.fss.or.kr/
   - fallback: https://finance.naver.com/

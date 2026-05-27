@@ -1,7 +1,7 @@
 # Tech Template Inventory - DB하이텍 (dbhitek)
 
-- source: `data\반도체\_sector_common\templates`
-- reference: `data\반도체\DB하이텍\tech\_template_refs`
+- source: `data/반도체/_sector_common/templates`
+- reference: `data/반도체/DB하이텍/tech/_template_refs`
 - template_count: 2
 
 ## Templates

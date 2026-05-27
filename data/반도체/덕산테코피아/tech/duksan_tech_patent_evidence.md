@@ -58,8 +58,8 @@
 20. 감광성 수지 조성물, 필름 및 전자장치 | (주)덕산테코피아 | 등록 | 2018 | 출원번호 1020180150063; 등록번호 1026891830000 | IPC/CPC: G03F | 기술매칭: 기술 키워드 미확인 | 초록: 본 발명은 저광량에서 고해상도 패터닝이 가능하고, 패턴 밀착성이 우수하며, 미세한 패터닝이 가능하며, 경화막 특성이 우수한 감광성 수지 조성물, 필름 및 전자장치를 제공할 수 있다.
 
 ## 4. 원천 파일
-- data\반도체\덕산테코피아\tech\source\duksan_kipris_plus_bibliographic_raw.csv
-- data\반도체\덕산테코피아\tech\source\kipris_duksan_patents.csv
+- C:\Agent_6.9\data\반도체\덕산테코피아\tech\source\duksan_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\덕산테코피아\tech\source\kipris_duksan_patents.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

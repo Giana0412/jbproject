@@ -3,7 +3,7 @@
 ## 1. Source
 - source_csv: `data\반도체\월덱스\tech\woldex_kipris_patents_normalized.csv`
 - enriched_csv: `data\반도체\월덱스\tech\woldex_kipris_tech_ml_enriched.csv`
-- generated_at: 2026-05-20T22:27:21
+- generated_at: 2026-05-27T07:05:52
 
 ## 2. Core Counts
 - total_patents: 30

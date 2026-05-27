@@ -58,7 +58,7 @@
 20. 박막 형성용 전구체 화합물 및 이를 사용한 반도체 장치의 제조방법 | 에스케이하이닉스 주식회사|주식회사 동진쎄미켐 | 공개 | 2023 | 출원번호 1020230050613 | IPC/CPC: C07F, G03F | 기술매칭: 전구체, 반도체 | 초록: 본 기술은 패턴 형성을 위한 노광시간 단축과 더불어 노광 후 식각 시 포토레지스트와 유사한 식각 선택비를 가지는 하부층의 두께를 최소화하거나 생략함으로써 포토레지스트층의 패턴 붕괴(pattern collapse)를 방지할 수 있는 [화학식 1]을 포함하는 박막 형성용 전구체 화합물 및 이의 제조방법을 제공한다. [화학식 1] (상기 [화학식 1]에서, R 0 는 Si, Sn, Ge, Sb, 
 
 ## 4. 원천 파일
-- data\반도체\동진쎄미켐\tech\source\dongjin_semichem_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\동진쎄미켐\tech\source\dongjin_semichem_kipris_plus_bibliographic_raw.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음
