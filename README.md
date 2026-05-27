@@ -215,7 +215,7 @@ foreach ($c in $companies) {
 
 ---
 
-## 10. 5개 기업을 에이전트별로 일괄 실행
+## 7. 5개 기업을 에이전트별로 일괄 실행
 
 Data Intake만 일괄:
 
@@ -268,7 +268,7 @@ python .\scripts\check_valuation_5companies.py
 
 ---
 
-## 11. 산출물 경로 규칙
+## 8. 산출물 경로 규칙
 
 ```text
 data\
@@ -301,7 +301,7 @@ data\반도체\네패스\chair\nepes_chair_report.md
 
 ---
 
-## 12. 30개 기업 실행 업데이트
+## 9. 30개 기업 실행 업데이트
 
 기존 5개 기업 실행 방식은 그대로 유지하고, 30개 기업으로 확장할 때는 **기업 목록을 먼저 한 곳에 고정한 뒤 동일한 명령을 반복 실행**합니다.
 
@@ -327,7 +327,7 @@ ltc,엘티씨
 
 ---
 
-### 12-1. 30개 기업 목록 불러오기
+### 9-1. 30개 기업 목록 불러오기
 
 PowerShell에서 실행합니다.
 
@@ -352,7 +352,7 @@ $companies.Count
 
 ---
 
-### 12-2. 30개 기업 전체 파이프라인 실행
+### 9-2. 30개 기업 전체 파이프라인 실행
 
 가장 단순한 실행 방식입니다.
 
@@ -377,7 +377,7 @@ foreach ($c in $companies) {
 
 ---
 
-### 12-3. 30개 기업 Data Intake만 일괄 실행
+### 9-3. 30개 기업 Data Intake만 일괄 실행
 
 전체 agent 실행 전에 원천 데이터만 먼저 모으고 싶을 때 사용합니다.
 
@@ -412,7 +412,7 @@ foreach ($c in $companies) {
 ```
 ---
 
-## 13. 30개 기업 권장 실행 순서
+## 10. 30개 기업 권장 실행 순서
 
 30개 기업 전체를 안정적으로 돌릴 때는 아래 순서를 권장합니다.
 
@@ -495,7 +495,7 @@ foreach ($c in $companies) {
 }
 ```
 
-## 14. 보고서 품질평가
+## 11. 보고서 품질평가
 
 AlphaProve는 투자 의견의 방향성뿐 아니라, Chair Agent가 생성한 최종 보고서의 품질도 별도로 점검합니다.  
 보고서 품질평가는 개인투자자용 보고서가 충분한 구조, 핵심 근거, 수치 일관성, 가독성, 최종 판단 일관성을 갖추었는지 확인하는 제출 전 점검 단계입니다.
@@ -527,7 +527,7 @@ python .\scripts\run_chair_report_quality.py --company-dir nepes --company "네�
 
 ---
 
-## 15. Reference
+## 12. Reference
 
 1. Raftery, A. E., Kárný, M., & Ettler, P. (2010).  
    *Online Prediction Under Model Uncertainty via Dynamic Model Averaging: Application to a Cold Rolling Mill*.  

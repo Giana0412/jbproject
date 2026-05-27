@@ -27,7 +27,7 @@ try:
 except Exception:  # pragma: no cover
     yaml = None  # type: ignore
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
 WORKSPACE = ROOT / "workspace"
 DATA = ROOT / "data"
 DEFAULT_FIELD = "반도체"

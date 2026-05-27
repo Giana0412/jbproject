@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Sequence
 
-from common.data_paths import company_agent_dir, field_common_dir, normalize_field_name, rel_project_path, templates_dir
+from common.data_paths import company_agent_dir, field_common_dir, normalize_field_name, rel_project_path, script_path, templates_dir
 from data_intake.tech_intake.template_bridge import prepare_template_references
 
 
@@ -187,7 +187,7 @@ def _canonical_tech_slug(value: Any) -> str:
 
 
 def _script(name: str) -> Path:
-    return ROOT / "scripts" / name
+    return script_path(name, field=DEFAULT_FIELD)
 
 
 def _mask_cmd(cmd: Sequence[str]) -> str:

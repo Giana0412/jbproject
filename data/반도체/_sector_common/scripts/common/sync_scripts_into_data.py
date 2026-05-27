@@ -5,11 +5,11 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
+SCRIPTS = next(p for p in Path(__file__).resolve().parents if p.name == "scripts" and p.parent.name == "_sector_common")
 DATA = ROOT / "data"
 FIELD = "반도체"
-COMMON = "common"
+COMMON = "_sector_common"
 SLUG_TO_NAME = {"nepes": "네패스", "hanmi": "한미반도체", "hansol": "한솔케미칼", "duksan": "덕산테코피아", "ltc": "엘티씨"}
 
 
@@ -59,8 +59,8 @@ def sync() -> list[dict[str, Any]]:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     (DATA / FIELD / COMMON / "scripts" / "README.md").write_text(
         "# data/반도체/common/scripts\n\n"
-        "프로젝트 루트의 `scripts/`를 data 구조 안에서도 분야/기업/에이전트 기준으로 확인할 수 있도록 복사한 정리본입니다.\n\n"
-        "- 실제 실행 진입점은 기존처럼 루트의 `main.py`와 `scripts/`입니다.\n"
+        "`data/반도체/_sector_common/scripts/`를 분야/기업/에이전트 기준으로 다시 정리할 수 있는 보조 스크립트입니다.\n\n"
+        "- 실제 실행 진입점은 루트의 `main.py`와 `data/반도체/_sector_common/scripts/`입니다.\n"
         "- 기업명이 붙은 스크립트는 `data/반도체/<기업명>/<agent>/scripts/`에도 복사됩니다.\n"
         "- src 패키지 구조는 변경하지 않습니다.\n", encoding="utf-8")
     return manifest

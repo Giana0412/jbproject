@@ -366,6 +366,43 @@ def field_common_dir(subdir: str | None = None, *, field: str | None = None, cre
     return path
 
 
+
+
+def scripts_dir(*, field: str | None = None, create: bool = True) -> Path:
+    """Canonical location for project utility scripts after data-layout cleanup.
+
+    Scripts were moved out of the project-root ``scripts/`` folder and into
+    ``data/<field>/_sector_common/scripts`` so sector-specific utilities travel
+    with the field data tree.
+    """
+    return field_common_dir("scripts", field=field, create=create)
+
+
+def script_path(name: str | Path, *, field: str | None = None, create: bool = False) -> Path:
+    """Resolve a script path from the new sector-common scripts folder.
+
+    Keeps a root ``scripts/`` fallback for older checkouts, but prefers
+    ``data/<field>/_sector_common/scripts``.
+    """
+    raw = Path(str(name).replace("\\", "/"))
+    if raw.is_absolute():
+        return raw
+
+    base = scripts_dir(field=field, create=create)
+    candidates = [base / raw, base / raw.name, ROOT_DIR / "scripts" / raw, ROOT_DIR / "scripts" / raw.name]
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    # Last chance: category folders such as scripts/tech or scripts/chair.
+    if base.exists():
+        for candidate in base.rglob(raw.name):
+            if candidate.is_file():
+                return candidate
+
+    return base / raw
+
+
 def company_root(value: Any, *, field: str | None = None, create: bool = True) -> Path:
     path = field_dir(field or company_field(value), create=create) / company_name(value)
     if create:

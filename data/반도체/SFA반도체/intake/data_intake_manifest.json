@@ -1,7 +1,7 @@
 {
   "pipeline": "data_intake",
   "status": "OK",
-  "created_at": "2026-05-27T18:55:18",
+  "created_at": "2026-05-28T00:57:52",
   "company_dir": "sfa",
   "company": "SFA반도체",
   "field": "반도체",
@@ -20,31 +20,31 @@
       "status": "DONE",
       "module": "data_intake.macro_intake.runner",
       "function": "run_macro_intake",
-      "started_at": "2026-05-27T18:53:41",
-      "ended_at": "2026-05-27T18:53:53"
+      "started_at": "2026-05-28T00:51:10",
+      "ended_at": "2026-05-28T00:57:52"
     },
     {
       "agent": "market",
       "status": "DONE",
       "module": "data_intake.market_intake.runner",
       "function": "run_market_intake",
-      "started_at": "2026-05-27T18:53:41",
-      "ended_at": "2026-05-27T18:54:18"
+      "started_at": "2026-05-28T00:51:10",
+      "ended_at": "2026-05-28T00:51:33"
     },
     {
       "agent": "issue",
       "status": "DONE",
       "module": "data_intake.issue_intake.runner",
       "function": "run_issue_intake",
-      "started_at": "2026-05-27T18:53:41",
-      "ended_at": "2026-05-27T18:53:48"
+      "started_at": "2026-05-28T00:51:10",
+      "ended_at": "2026-05-28T00:51:14"
     },
     {
       "agent": "finance",
       "status": "PARTIAL",
-      "created_at": "2026-05-27T18:55:17",
-      "started_at": "2026-05-27T18:53:49",
-      "ended_at": "2026-05-27T18:55:17",
+      "created_at": "2026-05-28T00:52:26",
+      "started_at": "2026-05-28T00:51:15",
+      "ended_at": "2026-05-28T00:52:26",
       "company_dir": "sfa",
       "company": "SFA반도체",
       "field": "반도체",
@@ -64,29 +64,29 @@
         {
           "name": "warning",
           "status": "FAILED",
-          "started_at": "2026-05-27T18:53:51",
-          "ended_at": "2026-05-27T18:54:09",
-          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x7ff6bc14e415+77285]\n\tGetHandleVerifier [0x0x7ff6bc14e470+77376]\n\t(No symbol) [0x0x7ff6bbf19a6a]\n\t(No symbol) [0x0x7ff6bbf54d50]\n\t(No symbol) [0x0x7ff6bbf5278e]\n\t(No symbol) [0x0x7ff6bbfa602e]\n\t(No symbol) [0x0x7ff6bbfa57c0]\n\t(No symbol) [0x0x7ff6bbf983e3]\n\t(No symbol) [0x0x7ff6bbf61521]\n\t(No symbol) [0x0x7ff6bbf622b3]\n\tGetHandleVerifier [0x0x7ff6bc431efd+3107021]\n\tGetHandleVerifier [0x0x7ff6bc42c29d+3083373]\n\tGetHandleVerifier [0x0x7ff6bc44bedd+3213485]\n\tGetHandleVerifier [0x0x7ff6bc16884e+184862]\n\tGetHandleVerifier [0x0x7ff6bc17055f+216879]\n\tGetHandleVerifier [0x0x7ff6bc157084+113236]\n\tGetHandleVerifier [0x0x7ff6bc157239+113673]\n\tGetHandleVerifier [0x0x7ff6bc13e298+11368]\n\tBaseThreadInitThunk [0x0x7fffbb79259d+29]\n\tRtlUserThreadStart [0x0x7fffbd2caf78+40]\n",
-          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 753, in _step\n    result = func()\n             ^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 780, in <lambda>\n    step_jobs.append((\"warning\", lambda: run_warning_optional(WarningConfig(mode=\"update\", days=1))))\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 329, in run_warning_optional\n    run_warning(cfg)\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 271, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 276, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 372, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 468, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x7ff6bc14e415+77285]\n\tGetHandleVerifier [0x0x7ff6bc14e470+77376]\n\t(No symbol) [0x0x7ff6bbf19a6a]\n\t(No symbol) [0x0x7ff6bbf54d50]\n\t(No symbol) [0x0x7ff6bbf5278e]\n\t(No symbol) [0x0x7ff6bbfa602e]\n\t(No symbol) [0x0x7ff6bbfa57c0]\n\t(No symbol) [0x0x7ff6bbf983e3]\n\t(No symbol) [0x0x7ff6bbf61521]\n\t(No symbol) [0x0x7ff6bbf622b3]\n\tGetHandleVerifier [0x0x7ff6bc431efd+3107021]\n\tGetHandleVerifier [0x0x7ff6bc42c29d+3083373]\n\tGetHandleVerifier [0x0x7ff6bc44bedd+3213485]\n\tGetHandleVerifier [0x0x7ff6bc16884e+184862]\n\tGetHandleVerifier [0x0x7ff6bc17055f+216879]\n\tGetHandleVerifier [0x0x7ff6bc157084+113236]\n\tGetHandleVerifier [0x0x7ff6bc157239+113673]\n\tGetHandleVerifier [0x0x7ff6bc13e298+11368]\n\tBaseThreadInitThunk [0x0x7fffbb79259d+29]\n\tRtlUserThreadStart [0x0x7fffbd2caf78+40]\n\n"
+          "started_at": "2026-05-28T00:51:17",
+          "ended_at": "2026-05-28T00:51:43",
+          "error": "Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x7ff659d4e415+77285]\n\tGetHandleVerifier [0x0x7ff659d4e470+77376]\n\t(No symbol) [0x0x7ff659b19a6a]\n\t(No symbol) [0x0x7ff659b54d50]\n\t(No symbol) [0x0x7ff659b5278e]\n\t(No symbol) [0x0x7ff659ba602e]\n\t(No symbol) [0x0x7ff659ba57c0]\n\t(No symbol) [0x0x7ff659b983e3]\n\t(No symbol) [0x0x7ff659b61521]\n\t(No symbol) [0x0x7ff659b622b3]\n\tGetHandleVerifier [0x0x7ff65a031efd+3107021]\n\tGetHandleVerifier [0x0x7ff65a02c29d+3083373]\n\tGetHandleVerifier [0x0x7ff65a04bedd+3213485]\n\tGetHandleVerifier [0x0x7ff659d6884e+184862]\n\tGetHandleVerifier [0x0x7ff659d7055f+216879]\n\tGetHandleVerifier [0x0x7ff659d57084+113236]\n\tGetHandleVerifier [0x0x7ff659d57239+113673]\n\tGetHandleVerifier [0x0x7ff659d3e298+11368]\n\tBaseThreadInitThunk [0x0x7fffbb79259d+29]\n\tRtlUserThreadStart [0x0x7fffbd2caf78+40]\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 753, in _step\n    result = func()\n             ^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 780, in <lambda>\n    step_jobs.append((\"warning\", lambda: run_warning_optional(WarningConfig(mode=\"update\", days=1))))\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 329, in run_warning_optional\n    run_warning(cfg)\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\runner.py\", line 271, in run_warning\n    latest_file = fetch_kind_warning_excel(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\src\\data_intake\\finance_intake\\collector.py\", line 587, in fetch_kind_warning_excel\n    driver = webdriver.Chrome(\n             ^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chrome\\webdriver.py\", line 45, in __init__\n    super().__init__(\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\chromium\\webdriver.py\", line 66, in __init__\n    super().__init__(command_executor=executor, options=self.options)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\common\\webdriver.py\", line 25, in __init__\n    super().__init__(*args, **kwargs)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 276, in __init__\n    self.start_session(capabilities)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 372, in start_session\n    response = self.execute(Command.NEW_SESSION, caps)[\"value\"]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 468, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Agent_6.9\\.venv\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.SessionNotCreatedException: Message: session not created\nfrom unknown error: cannot find Chrome binary; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n\tGetHandleVerifier [0x0x7ff659d4e415+77285]\n\tGetHandleVerifier [0x0x7ff659d4e470+77376]\n\t(No symbol) [0x0x7ff659b19a6a]\n\t(No symbol) [0x0x7ff659b54d50]\n\t(No symbol) [0x0x7ff659b5278e]\n\t(No symbol) [0x0x7ff659ba602e]\n\t(No symbol) [0x0x7ff659ba57c0]\n\t(No symbol) [0x0x7ff659b983e3]\n\t(No symbol) [0x0x7ff659b61521]\n\t(No symbol) [0x0x7ff659b622b3]\n\tGetHandleVerifier [0x0x7ff65a031efd+3107021]\n\tGetHandleVerifier [0x0x7ff65a02c29d+3083373]\n\tGetHandleVerifier [0x0x7ff65a04bedd+3213485]\n\tGetHandleVerifier [0x0x7ff659d6884e+184862]\n\tGetHandleVerifier [0x0x7ff659d7055f+216879]\n\tGetHandleVerifier [0x0x7ff659d57084+113236]\n\tGetHandleVerifier [0x0x7ff659d57239+113673]\n\tGetHandleVerifier [0x0x7ff659d3e298+11368]\n\tBaseThreadInitThunk [0x0x7fffbb79259d+29]\n\tRtlUserThreadStart [0x0x7fffbd2caf78+40]\n\n"
         },
         {
           "name": "financial",
           "status": "OK",
-          "started_at": "2026-05-27T18:53:51",
-          "ended_at": "2026-05-27T18:55:06"
+          "started_at": "2026-05-28T00:51:17",
+          "ended_at": "2026-05-28T00:52:13"
         },
         {
           "name": "stock",
           "status": "OK",
-          "started_at": "2026-05-27T18:53:51",
-          "ended_at": "2026-05-27T18:55:17"
+          "started_at": "2026-05-28T00:51:17",
+          "ended_at": "2026-05-28T00:52:26"
         }
       ]
     },
     {
       "pipeline": "tech_intake",
       "status": "READY_WITHOUT_AGENT",
-      "created_at": "2026-05-27T18:54:51",
+      "created_at": "2026-05-28T00:52:14",
       "field": "반도체",
       "company_dir": "sfa_semicon",
       "company": "SFA반도체",
@@ -143,81 +143,81 @@
           "step": "build_tech_excel_quantified_metrics",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:53:49",
-          "ended_at": "2026-05-27T18:53:59",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir sfa_semicon"
+          "started_at": "2026-05-28T00:51:16",
+          "ended_at": "2026-05-28T00:51:21",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\build_tech_excel_quantified_metrics.py --field 반도체 --company-dir sfa_semicon"
         },
         {
           "step": "prepare_kipris_bibliographic_normalized",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:53:59",
-          "ended_at": "2026-05-27T18:54:05",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-28T00:51:21",
+          "ended_at": "2026-05-28T00:51:24",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\prepare_kipris_bibliographic_normalized.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_kipris_tech_ml_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:05",
-          "ended_at": "2026-05-27T18:54:08",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-28T00:51:24",
+          "ended_at": "2026-05-28T00:51:27",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\build_kipris_tech_ml_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_tech_ip_legal_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:08",
-          "ended_at": "2026-05-27T18:54:10",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-28T00:51:27",
+          "ended_at": "2026-05-28T00:51:29",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\build_tech_ip_legal_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_tech_ip_fallback_features",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:10",
-          "ended_at": "2026-05-27T18:54:10",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-28T00:51:29",
+          "ended_at": "2026-05-28T00:51:29",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\build_tech_ip_fallback_features.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_tech_ip_evidence_composite",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:10",
-          "ended_at": "2026-05-27T18:54:11",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
+          "started_at": "2026-05-28T00:51:29",
+          "ended_at": "2026-05-28T00:51:30",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\build_tech_ip_evidence_composite.py --field 반도체 --company-name SFA반도체 --company-slug sfa_semicon"
         },
         {
           "step": "build_patent_semantic_fallback",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:11",
-          "ended_at": "2026-05-27T18:54:28",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\build_patent_semantic_fallback.py --company-dir sfa_semicon --company SFA반도체"
+          "started_at": "2026-05-28T00:51:30",
+          "ended_at": "2026-05-28T00:51:48",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\build_patent_semantic_fallback.py --company-dir sfa_semicon --company SFA반도체"
         },
         {
           "step": "run_tech_ip_ml",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:28",
-          "ended_at": "2026-05-27T18:54:38",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ip_ml.py --company-dir sfa_semicon"
+          "started_at": "2026-05-28T00:51:48",
+          "ended_at": "2026-05-28T00:51:59",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\run_tech_ip_ml.py --company-dir sfa_semicon"
         },
         {
           "step": "run_tech_ml_signal",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:38",
-          "ended_at": "2026-05-27T18:54:49",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\run_tech_ml_signal.py --company-dir sfa_semicon --company SFA반도체"
+          "started_at": "2026-05-28T00:51:59",
+          "ended_at": "2026-05-28T00:52:13",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\run_tech_ml_signal.py --company-dir sfa_semicon --company SFA반도체"
         },
         {
           "step": "check_ip_evidence_bridge_one",
           "status": "DONE",
           "returncode": 0,
-          "started_at": "2026-05-27T18:54:50",
-          "ended_at": "2026-05-27T18:54:50",
-          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech --slug sfa_semicon --company-name SFA반도체"
+          "started_at": "2026-05-28T00:52:13",
+          "ended_at": "2026-05-28T00:52:14",
+          "cmd": "C:\\Agent_6.9\\.venv\\Scripts\\python.exe C:\\Agent_6.9\\data\\반도체\\_sector_common\\scripts\\check_ip_evidence_bridge_one.py --tech C:\\Agent_6.9\\data\\반도체\\SFA반도체\\tech --slug sfa_semicon --company-name SFA반도체"
         }
       ],
       "artifacts": {
@@ -340,17 +340,17 @@
     {
       "pipeline": "valuation_intake",
       "status": "OK",
-      "created_at": "2026-05-27T18:55:18",
-      "started_at": "2026-05-27T18:53:54",
+      "created_at": "2026-05-28T00:52:43",
+      "started_at": "2026-05-28T00:51:34",
       "company": "SFA반도체",
       "company_dir": "sfa_semicon",
       "skip_network": false,
       "years": 5,
       "start_date": "2021-01-01",
-      "end_date": "2026-05-27",
+      "end_date": "2026-05-28",
       "collection_range": {
         "start_date": "2021-01-01",
-        "end_date": "2026-05-27"
+        "end_date": "2026-05-28"
       },
       "outputs": {
         "intake_dir": "data/반도체/SFA반도체/valuation/intake",
@@ -374,7 +374,7 @@
       "counts": {
         "raw_dart_accounts": 765,
         "normalized_financial_years": 5,
-        "price_rows": 1318,
+        "price_rows": 1320,
         "share_count_rows": 20,
         "market_snapshot_metric_count": 16,
         "peer_rows": 5,
@@ -387,7 +387,7 @@
         "first_close": 5960.0,
         "return_total": 0.5771812080536913,
         "return_1y": 2.263888888888889,
-        "volatility_annualized": 0.5445554821885464,
+        "volatility_annualized": 0.5436482807758609,
         "mdd": -0.7361680327868853,
         "high_52w": 11010.0,
         "low_52w": 2820.0,
@@ -395,11 +395,11 @@
         "market_cap": 1545926848200.0,
         "latest_volume": 16484074.0,
         "latest_trading_value": 154950295600.0,
-        "avg_trading_value_20d": 136004268420.0,
-        "avg_volume_20d": 14334467.65,
+        "avg_trading_value_20d": 136004280473.0,
+        "avg_volume_20d": 14334468.95,
         "turnover_latest": 0.10023132451604445,
-        "turnover_20d": 0.08716065450761087,
-        "price_rows": 1318,
+        "turnover_20d": 0.08716066241225397,
+        "price_rows": 1320,
         "price_start": "2021-01-04",
         "price_end": "2026-05-27"
       },
@@ -411,7 +411,7 @@
       },
       "reference_universe_summary": {
         "status": "OK",
-        "created_at": "2026-05-27T18:53:54",
+        "created_at": "2026-05-28T00:51:34",
         "reference_universe_rows": 208,
         "focus_rows": 40,
         "focal_5_rows": 30,
@@ -456,16 +456,17 @@
         },
         "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
         "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-        "exported_at": "2026-05-27T18:53:54"
+        "exported_at": "2026-05-28T00:51:34"
       },
       "diagnostics": [
         "DART API key detected for valuation intake.",
         "DART corp_code resolved from cache for SFA반도체/036540.",
         "DART financial rows collected: 2021=131, 2022=144, 2023=134, 2024=180, 2025=176",
-        "local financial fallback loaded rows=4 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\finance\\SFA반도체_재무.csv.",
+        "local financial fallback loaded rows=5 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\finance\\SFA반도체_재무.csv.",
         "yfinance price rows for 036540.KQ: 1318",
         "price provider selected: yfinance, rows=1318",
-        "local price fallback loaded rows=1162 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\valuation\\intake\\valuation_price_history.csv.",
+        "local price fallback loaded rows=1318 from C:\\Agent_6.9\\data\\반도체\\SFA반도체\\valuation\\intake\\valuation_price_history.csv.",
+        "price rows merged with local fallback: primary=1318, fallback=1318, merged=1320.",
         "DART corp_code resolved from cache for SFA반도체/036540.",
         "Naver market snapshot collected: pbr_naver, eps_naver, per_naver, bps_naver",
         "peer:nepes: local price fallback loaded rows=1097 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
@@ -474,9 +475,9 @@
         "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
         "peer:hansol: local price fallback loaded rows=1163 from C:\\Agent_6.9\\data\\반도체\\한솔케미칼\\valuation\\intake\\valuation_price_history.csv.",
         "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
-        "peer:duksan: local price fallback loaded rows=1162 from C:\\Agent_6.9\\data\\반도체\\덕산테코피아\\valuation\\intake\\valuation_price_history.csv.",
+        "peer:duksan: price rows merged with local fallback: primary=1318, fallback=1162, merged=1319.",
         "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
-        "peer:ltc: local price fallback loaded rows=1161 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
+        "peer:ltc: price rows merged with local fallback: primary=1318, fallback=1161, merged=1319.",
         "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
         "Market snapshot enriched with live/derived metrics count=16."
       ],
@@ -499,7 +500,7 @@
         ],
         "row_counts": {
           "financials_normalized": 5,
-          "price_history": 1318,
+          "price_history": 1320,
           "shares_outstanding": 16,
           "dilution_events": 1,
           "peer_multiples": 5,
