@@ -854,9 +854,9 @@ def _enhance_valuation_with_workbook(target: CompanyTarget, window: DailyWindow,
 def _find_market_excel_files() -> list[Path]:
     root = project_root()
     patterns = [
-        "data/market_excel/market_final_*.xlsx",
+        "data/반도체/_sector_common/market/market_final_*.xlsx",
         "data/market-excel/market_final_*.xlsx",
-        "data/market_excel/*.xlsx",
+        "data/반도체/_sector_common/market/*.xlsx",
         "data/market-excel/*.xlsx",
         "data/*/_sector_common/data/Market_*.xlsx",
         "data/*/_sector_common/data/*Market*.xlsx",
@@ -998,7 +998,7 @@ def _enhance_market_daily(target: CompanyTarget, window: DailyWindow, snapshot: 
             snapshot,
             evidence_id="MARKET_DAILY_EXCEL_DB",
             source_type="market_excel_db",
-            source_name="data/market_excel market_final workbook",
+            source_name="data/반도체/_sector_common/market market_final workbook",
             source_file=str(excel_info.get("market_excel_source_file") or ""),
             value={k: v for k, v in excel_info.items() if k != "market_excel_metric_preview"},
             snippet=f"Market Excel DB source={excel_info.get('market_excel_source_file')} status={excel_info.get('market_excel_status')}",

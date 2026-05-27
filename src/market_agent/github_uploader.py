@@ -7,7 +7,7 @@ from datetime import datetime
 
 
 GITHUB_REPO_PATH = str(Path(__file__).resolve().parents[2])  # team-a 루트
-DATA_FOLDER      = "data/market_excel"
+DATA_FOLDER      = "data/반도체/_sector_common/market"
 
 
 def upload_to_github(file_path: str, commit_message: str | None = None) -> bool:

@@ -5,7 +5,6 @@ Build real-source market_news_attention_daily.csv and semiconductor_cycle_daily.
 
 Scope is intentionally narrow: this script does not modify existing source code.
 It only rewrites the two market_intake CSV inputs under:
-  - data/market_excel/
   - data/<field>/_sector_common/market/
 
 News source:
@@ -36,7 +35,7 @@ import pandas as pd
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "src").is_dir() and (p / "main.py").exists())
 DATA_DIR = ROOT / "data"
-MARKET_EXCEL_DIR = DATA_DIR / "market_excel"
+MARKET_EXCEL_DIR = DATA_DIR / "반도체" / "_sector_common" / "market"
 
 GDELT_ENDPOINT = "https://api.gdeltproject.org/api/v2/doc/doc"
 DEFAULT_QUERY_EXTRA = '(semiconductor OR microchip OR chips OR "chip industry" OR "semiconductor industry" OR 반도체)'

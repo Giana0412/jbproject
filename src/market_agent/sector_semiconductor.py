@@ -46,10 +46,10 @@ def resolve_market_semiconductor_daily_path(field: str = "반도체") -> Path | 
     if env_path:
         candidates.append(Path(env_path))
     candidates.extend([
-        ROOT_DIR / "data" / "market_excel" / DAILY_FILENAME,
         _sector_market_dir(field) / DAILY_FILENAME,
-        ROOT_DIR / "data" / "market_excel" / "market_external_daily_v44.csv",
+        ROOT_DIR / "data" / "market_excel" / DAILY_FILENAME,
         _sector_market_dir(field) / "market_external_daily_v44.csv",
+        ROOT_DIR / "data" / "market_excel" / "market_external_daily_v44.csv",
     ])
     for path in candidates:
         try:

@@ -27,7 +27,7 @@ class WorkbookData:
 
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
-MARKET_EXCEL_DIRNAME = "market_excel"
+MARKET_EXCEL_DIRNAME = "market"
 WORKBOOK_FILENAME = "Market_통합.xlsx"
 LEGACY_REQUIRED_SHEETS = {
     "기본",
@@ -56,8 +56,12 @@ DATE_COLUMN_CANDIDATES: tuple[str, ...] = (
 
 
 def market_excel_dir() -> Path:
-    """Canonical local folder for market intake outputs."""
-    return Path(os.getenv("MARKET_EXCEL_DIR", "") or (ROOT_DIR / "data" / MARKET_EXCEL_DIRNAME))
+    """Canonical local folder for Market Agent shared outputs.
+
+    Canonical path is data/반도체/_sector_common/market.
+    MARKET_EXCEL_DIR is still honored as an override for old scripts/tests.
+    """
+    return Path(os.getenv("MARKET_EXCEL_DIR", "") or (ROOT_DIR / "data" / "반도체" / "_sector_common" / MARKET_EXCEL_DIRNAME))
 
 
 def _decode_escaped_unicode(text: object) -> str:
@@ -97,7 +101,7 @@ def _normalize_company_token(value: object) -> str:
 
 
 def _company_final_workbook(company: str | None = None) -> Path | None:
-    """Return the exact company workbook under data/market_excel.
+    """Return the exact company workbook under data/반도체/_sector_common/market.
 
     Important: never fall back to the newest market_final_*.xlsx when the
     requested company file is missing.  That caused SFA 반도체 runs to read
@@ -141,10 +145,10 @@ def _company_final_workbook(company: str | None = None) -> Path | None:
 
 
 def _candidate_workbook_paths(company: str | None = None) -> list[Path]:
-    """Return workbook candidates, with data/market_excel strictly preferred.
+    """Return workbook candidates, with data/반도체/_sector_common/market strictly preferred.
 
     Team note: do not let the old sector_common/source_data/Market_통합.xlsx
-    win over files generated into data/market_excel by market_intake/market_issues.db.
+    win over files generated into data/반도체/_sector_common/market by market_intake/market_issues.db.
     """
     root = market_excel_dir()
     candidates: list[Path] = []
@@ -161,13 +165,13 @@ def _candidate_workbook_paths(company: str | None = None) -> list[Path]:
     env_path = os.getenv("MARKET_WORKBOOK_PATH", "").strip()
     if env_path:
         env_p = Path(env_path)
-        # Use explicit env path only after data/market_excel candidates. This keeps
+        # Use explicit env path only after data/반도체/_sector_common/market candidates. This keeps
         # backward compatibility without reverting the default route.
         candidates.append(env_p)
 
     candidates.append(Path(MARKET_WORKBOOK_PATH))
 
-    # Last-resort legacy locations. These are intentionally after data/market_excel.
+    # Last-resort legacy locations. These are intentionally after data/반도체/_sector_common/market.
     candidates.extend([
         ROOT_DIR / "data" / "반도체" / "_sector_common" / "source_data" / WORKBOOK_FILENAME,
         ROOT_DIR / "data" / "반도체" / "_sector_common" / "data" / WORKBOOK_FILENAME,
@@ -175,6 +179,7 @@ def _candidate_workbook_paths(company: str | None = None) -> list[Path]:
         ROOT_DIR / "data" / "반도체" / "source_data" / WORKBOOK_FILENAME,
         ROOT_DIR / "data" / "반도체" / "data" / WORKBOOK_FILENAME,
         ROOT_DIR / "data" / WORKBOOK_FILENAME,
+        ROOT_DIR / "data" / "market_excel" / WORKBOOK_FILENAME,
         ROOT_DIR / "workspace" / "data" / WORKBOOK_FILENAME,
         ROOT_DIR / "workspace" / WORKBOOK_FILENAME,
     ])
@@ -192,7 +197,7 @@ def _candidate_workbook_paths(company: str | None = None) -> list[Path]:
 def _recursive_find_workbook(search_roots: Iterable[Path], company: str | None = None) -> Path | None:
     roots = list(search_roots)
 
-    # Search data/market_excel first and allow market_final_*.xlsx files.
+    # Search data/반도체/_sector_common/market first and allow market_final_*.xlsx files.
     for root in roots:
         if not root.exists() or not root.is_dir():
             continue
@@ -230,6 +235,7 @@ def resolve_workbook_path(
     recursive = _recursive_find_workbook([
         market_excel_dir(),
         ROOT_DIR / "data",
+        ROOT_DIR / "data" / "market_excel",
         ROOT_DIR / "workspace",
     ], company=company)
     if recursive:
@@ -247,7 +253,7 @@ def download_workbook(
     if path.exists() and path.is_file():
         return path
     raise FileNotFoundError(
-        "Local Market workbook not found. Preferred folder is data/market_excel. "
+        "Local Market workbook not found. Preferred folder is data/반도체/_sector_common/market. "
         "If MARKET_WORKBOOK_URL is set, load_workbook() will read it in memory."
     )
 
@@ -321,7 +327,7 @@ def _parse_excel_file(xl: pd.ExcelFile, source_path: str) -> WorkbookData:
             market_csvs=load_market_excel_csvs(),
         )
 
-    # New workbooks generated under data/market_excel/market_final_<company>.xlsx.
+    # New workbooks generated under data/반도체/_sector_common/market/market_final_<company>.xlsx.
     if sheets & FINAL_WORKBOOK_SHEETS:
         return WorkbookData(
             df_base=xl.parse("종합현황") if "종합현황" in sheets else pd.DataFrame(),
@@ -345,7 +351,7 @@ def load_workbook(
     company: str | None = None,
     force_download: bool = False,
 ) -> WorkbookData:
-    # force_download is preserved for compatibility but local data/market_excel wins by default.
+    # force_download is preserved for compatibility but local data/반도체/_sector_common/market wins by default.
     workbook_path = resolve_workbook_path(destination, company=company)
 
     if workbook_path.exists() and workbook_path.is_file() and not force_download:
@@ -622,7 +628,7 @@ def filter_by_cutoff(df: "pd.DataFrame", as_of_date: str, date_col: str = "date"
     """Filter a dataframe to rows on or before `as_of_date`.
 
     This team-facing function is intentionally preserved. It now also detects
-    common date column names in every CSV under data/market_excel.
+    common date column names in every CSV under data/반도체/_sector_common/market.
     """
     cutoff_str = as_of_date or os.getenv("MARKET_AS_OF_DATE", "")
     if not cutoff_str:

@@ -544,6 +544,7 @@ def _price_metrics(target: CompanyTarget, window: MonthWindow) -> tuple[dict[str
 
 def _market_excel_dir() -> Path:
     candidates = [
+        data_root() / "반도체" / "_sector_common" / "market",
         data_root() / "market_excel",
         data_root() / "market-excel",
         data_root() / "market excel",
@@ -621,7 +622,7 @@ def _clean_excel_row(row: dict[str, Any]) -> dict[str, Any]:
 def _read_market_excel(target: CompanyTarget, window: MonthWindow) -> tuple[dict[str, Any], dict[str, Any]]:
     """Read Market Agent Excel DB output without inventing market scores.
 
-    Market Agent 결과는 data/market_excel 또는 data/market-excel 아래의
+    Market Agent 결과는 data/반도체/_sector_common/market 또는 data/market-excel 아래의
     market_final_*.xlsx에 저장되는 DB형 산출물이다. 이 파일은 일별 주가가 아니라
     Market Agent가 만든 구조/산업/정책/경쟁 위치 결과이므로, 월별 가격행은
     valuation_price_history.csv에서 따로 가져오고 여기서는 엑셀 원본값을 그대로 담는다.
@@ -770,7 +771,7 @@ def build_market_snapshot(target: CompanyTarget, window: MonthWindow) -> dict[st
         "monthly_rows": price_quality.get("monthly_rows", 0),
         "market_excel_rows": {k: v for k, v in excel_quality.items() if str(k).endswith("_rows")},
         "strict_month_filter": f"{window.start_date}~{window.end_date}",
-        "note": "Market snapshot combines objective Market Agent Excel DB output from data/market_excel with valuation_price_history.csv rows strictly filtered to the evaluation month.",
+        "note": "Market snapshot combines objective Market Agent Excel DB output from data/반도체/_sector_common/market with valuation_price_history.csv rows strictly filtered to the evaluation month.",
     }
 
     summary_parts = []
@@ -794,7 +795,7 @@ def build_market_snapshot(target: CompanyTarget, window: MonthWindow) -> dict[st
             payload,
             evidence_id="MKT_EXCEL_DB",
             source_type="market_agent_excel_db",
-            source_name="data/market_excel/market_final_*.xlsx",
+            source_name="data/반도체/_sector_common/market/market_final_*.xlsx",
             period="market_agent_structural_db",
             source_file=excel_quality.get("source_file"),
             value=excel_metrics,
@@ -828,7 +829,7 @@ def build_market_snapshot(target: CompanyTarget, window: MonthWindow) -> dict[st
             claim_id="MKT_FACT_001",
             text=(
                 f"{target.company_name}의 {window.month} market replay는 "
-                "data/market_excel의 Market Agent DB 결과와 valuation_price_history.csv의 해당 월 주가행을 결합합니다. "
+                "data/반도체/_sector_common/market의 Market Agent DB 결과와 valuation_price_history.csv의 해당 월 주가행을 결합합니다. "
                 "추천/점수는 새로 임의 계산하지 않고 원본 자료값을 evidence로 전달합니다."
             ),
             evidence_ids=evidence_ids,

@@ -255,7 +255,7 @@ def _price_file_candidates(root: Path, field: str, target: dict[str, Any]) -> li
     if code and code != "000000":
         cands.extend([
             root / "data" / field / "_sector_common" / "market" / "source_price_cache" / f"{code}.csv",
-            root / "data" / "market_excel" / "market_data" / f"{code}.csv",
+            root / "data" / field / "_sector_common" / "market" / "market_data" / f"{code}.csv",
         ])
     return cands
 

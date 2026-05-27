@@ -4,6 +4,7 @@ import os
 import re
 from pathlib import Path
 from dotenv import load_dotenv
+from common.data_paths import market_common_dir
 
 load_dotenv()
 
@@ -12,16 +13,13 @@ load_dotenv()
 # -----------------------------
 BASE_DIR = Path(__file__).resolve().parents[3]
 DATA_DIR = BASE_DIR / "data"
-MARKET_EXCEL_DIR = Path(os.getenv("MARKET_EXCEL_DIR", "") or (DATA_DIR / "market_excel"))
+MARKET_EXCEL_DIR = Path(os.getenv("MARKET_EXCEL_DIR", "") or market_common_dir(create=True))
 OUTPUT_DIR = MARKET_EXCEL_DIR
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MARKET_WORKBOOK_PATH = str(MARKET_EXCEL_DIR / "Market_통합.xlsx")
-MARKET_WORKBOOK_URL = os.getenv(
-    "MARKET_WORKBOOK_URL",
-    "https://raw.githubusercontent.com/gyuhyeongkim412-creator/agent_fina/main/Market_통합.xlsx",
-)
+MARKET_WORKBOOK_URL = os.getenv("MARKET_WORKBOOK_URL", "")
 
 # -----------------------------
 # API keys
