@@ -9,7 +9,6 @@ from typing import Any, Sequence
 
 from chair_agent.adapters import (
     run_finance_for_chair,
-    run_issue_for_chair,
     run_macro_for_chair,
     run_market_for_chair,
     run_tech_for_chair,
@@ -23,7 +22,6 @@ AGENT_RUNNERS = {
     "market": run_market_for_chair,
     "tech": run_tech_for_chair,
     "valuation": run_valuation_for_chair,
-    "issue": run_issue_for_chair,
     "macro": run_macro_for_chair,
 }
 
@@ -64,7 +62,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--company-dir", required=True)
     parser.add_argument("--company", required=True)
-    parser.add_argument("--agents", default="finance,market,tech,valuation,issue,macro")
+    parser.add_argument("--agents", default="finance,market,tech,valuation,macro")
     parser.add_argument("--max-rounds", type=int, default=1, help="구버전 호환 인자입니다. 현재 Auditor는 재시도 라운드 없이 내부 3차 검증을 1회 수행합니다.")
     parser.add_argument("--fail-open", action="store_true", help="검증 미통과여도 프로세스 종료코드 0으로 반환")
     parser.add_argument("--json", action="store_true", help="Auditor 결과 JSON을 콘솔에 출력")
