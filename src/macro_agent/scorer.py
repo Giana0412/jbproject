@@ -1150,7 +1150,7 @@ def score_regulation(df: pd.DataFrame) -> Tuple[int, List[str], Dict]:
 
     if risk_count >= 5:
         score -= 2
-        reasons.append("규제 리스크 키워드 다수 발견 → 매도/관망 요인")
+        reasons.append("규제 리스크 키워드 다수 발견 → 부결 또는 유보·보완요청 요인")
     elif risk_count > 0:
         score -= 1
         reasons.append("규제 리스크 키워드 일부 발견 → 투자심리 부담")

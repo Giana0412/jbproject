@@ -484,7 +484,6 @@ def build_auditor_safe_finance_packet(
             "latest_recent_stock_row": latest_recent,
             "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv",
         },
-        "packet_version": "finance_prompts_grounded_v4_compact",
     }
 
     return packet

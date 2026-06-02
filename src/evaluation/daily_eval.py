@@ -497,10 +497,10 @@ def _recommendation_from_signal_value(signal: Any) -> str:
     if num is None:
         return ""
     if num < 0.0:
-        return "매도"
+        return "부결"
     if num < 1.0:
-        return "보유"
-    return "매수"
+        return "유보·보완요청"
+    return "승인"
 
 
 def _objective_valuation_signal(metrics: dict[str, Any]) -> tuple[float | None, str]:

@@ -788,7 +788,7 @@ def score_company_macro_sensitivity(
     fx_score = 0
     if export_exposed and fx_pressure.get("available"):
         # 원달러 상승은 수출 매출의 원화 환산에는 우호적일 수 있지만, DXY/위험회피도 함께 들어오므로
-        # 확정 매수/매도 요인이 아니라 민감도 보정으로만 작게 반영한다.
+        # 확정 승인/부결 요인이 아니라 민감도 보정으로만 작게 반영한다.
         fx_score = 1 if fx_p > 0 else (-1 if fx_p < 0 else 0)
         raw_score += fx_score
         if fx_score > 0:

@@ -207,9 +207,9 @@ def _fallback_analysis(company: str, error_message: str, state: MarketState | No
     base = static.get("base", {}) if isinstance(static, dict) and isinstance(static.get("base"), dict) else {}
     chain = static.get("chain", {}) if isinstance(static, dict) and isinstance(static.get("chain"), dict) else {}
 
-    opinion = str(base.get("투자의견") or "보유").strip()
-    if opinion not in {"매수", "보유", "매도"}:
-        opinion = "보유"
+    opinion = str(base.get("투자의견") or "유보·보완요청").strip()
+    if opinion not in {"승인", "유보·보완요청", "부결"}:
+        opinion = "유보·보완요청"
 
     scoring: dict[str, dict[str, Any]] = {}
     score_map = {
@@ -299,8 +299,8 @@ def analyze_node(state: MarketState, llm: Any) -> dict:
 
             analysis = clean_json(content)
 
-            if "opinion" not in analysis or analysis.get("opinion") not in {"매수", "보유", "매도"}:
-                analysis["opinion"] = "보유"
+            if "opinion" not in analysis or analysis.get("opinion") not in {"승인", "유보·보완요청", "부결"}:
+                analysis["opinion"] = "유보·보완요청"
 
             if "confidence" not in analysis or analysis.get("confidence") in (None, ""):
                 analysis["confidence"] = 0.8

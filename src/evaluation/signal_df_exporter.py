@@ -35,9 +35,9 @@ for _agent in AGENTS:
         f"{_agent}_weight",
     ])
 
-BUY_WORDS = {"BUY", "STRONG_BUY", "매수", "상향", "긍정", "POSITIVE", "LONG"}
-SELL_WORDS = {"SELL", "STRONG_SELL", "매도", "하향", "부정", "NEGATIVE", "SHORT"}
-HOLD_WORDS = {"HOLD", "NEUTRAL", "보유", "중립", "관망", "WAIT"}
+BUY_WORDS = {"APPROVE", "STRONG_BUY", "승인", "상향", "긍정", "POSITIVE", "LONG"}
+SELL_WORDS = {"REJECT", "STRONG_SELL", "부결", "하향", "부정", "NEGATIVE", "SHORT"}
+HOLD_WORDS = {"REVIEW_REQUEST", "NEUTRAL", "유보·보완요청", "중립", "관망", "WAIT"}
 
 
 def _safe_text(value: Any) -> str:
@@ -103,22 +103,22 @@ def _recommendation(value: Any) -> str:
     if not text:
         return ""
     up = text.upper()
-    if up in BUY_WORDS or any(word in text for word in ("매수", "상향", "긍정")):
-        return "매수"
-    if up in SELL_WORDS or any(word in text for word in ("매도", "하향", "부정")):
-        return "매도"
-    if up in HOLD_WORDS or any(word in text for word in ("보유", "중립", "관망")):
-        return "보유"
+    if up in BUY_WORDS or any(word in text for word in ("승인", "상향", "긍정")):
+        return "승인"
+    if up in SELL_WORDS or any(word in text for word in ("부결", "하향", "부정")):
+        return "부결"
+    if up in HOLD_WORDS or any(word in text for word in ("유보·보완요청", "중립", "관망")):
+        return "유보·보완요청"
     return ""
 
 
 def _rec_to_signal(rec: str) -> float | None:
     rec = _recommendation(rec)
-    if rec == "매수":
+    if rec == "승인":
         return 1.0
-    if rec == "매도":
+    if rec == "부결":
         return -1.0
-    if rec == "보유":
+    if rec == "유보·보완요청":
         return 0.0
     return None
 
@@ -127,10 +127,10 @@ def _signal_to_recommendation(signal: float | None) -> str:
     if signal is None:
         return ""
     if signal > 0.15:
-        return "매수"
+        return "승인"
     if signal < -0.15:
-        return "매도"
-    return "보유"
+        return "부결"
+    return "유보·보완요청"
 
 
 def _read_csv_rows(path: Path) -> list[dict[str, str]]:
@@ -472,7 +472,7 @@ def _read_company_row(
             use_fallback = fb_signal is not None or bool(fb_rec)
         elif abs(float(qd_signal)) < 1e-12 and fb_signal is not None and abs(float(fb_signal)) > 1e-12:
             use_fallback = True
-        elif qd_rec in ("", "보유") and fb_rec in ("매수", "매도"):
+        elif qd_rec in ("", "유보·보완요청") and fb_rec in ("승인", "부결"):
             use_fallback = True
 
         if use_fallback:
@@ -508,7 +508,7 @@ def _read_company_row(
     if weighted_signal is not None and (used_fallback or not recommendation):
         recommendation = _signal_to_recommendation(weighted_signal)
     if not recommendation:
-        recommendation = "보유"
+        recommendation = "유보·보완요청"
 
     stock_code = _safe_text(target_meta.get("stock_code"))
     row: dict[str, Any] = {

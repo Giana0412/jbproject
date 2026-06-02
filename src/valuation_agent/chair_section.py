@@ -67,7 +67,7 @@ def build_valuation_chair_section(*, company_dir: str, company: str) -> str:
     if not isinstance(metrics, dict):
         return (
             "### 가치평가 분석\n"
-            "- 의견: 보유\n"
+            "- 의견: 유보·보완요청\n"
             "- 핵심 근거: Valuation Agent 산출물을 확인하지 못했습니다.\n"
             "- WACC/DCF/Peer 비교/민감도: 해당 없음\n"
             "- 대시보드·워크북 산출물: 해당 없음\n"
@@ -77,7 +77,7 @@ def build_valuation_chair_section(*, company_dir: str, company: str) -> str:
     if metrics.get("status") == "FAILED":
         return (
             "### 가치평가 분석\n"
-            "- 의견: 보유\n"
+            "- 의견: 유보·보완요청\n"
             f"- 핵심 근거: Valuation Agent 실행 실패: {metrics.get('error')}\n"
             "- WACC/DCF/Peer 비교/민감도: 해당 없음\n"
             "- 대시보드·워크북 산출물: 해당 없음\n"
@@ -96,7 +96,7 @@ def build_valuation_chair_section(*, company_dir: str, company: str) -> str:
     football = advanced.get("football_field") or {}
     reverse_dcf = advanced.get("reverse_dcf") or {}
     owner = advanced.get("owner_earnings") or {}
-    opinion = metrics.get("opinion") or "보유"
+    opinion = metrics.get("opinion") or "유보·보완요청"
 
     return (
         "### 가치평가 분석\n"

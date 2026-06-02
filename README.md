@@ -1,58 +1,161 @@
-# AlphaProve: 딥테크 상장기업 DMA 기반 가치평가 멀티에이전트 프레임워크
+# JB Future Deal Screening AI : JB 금융그룹의 DMA 기반 딥테크 기업 투자/여신 심사 지원 멀티에이전트
 
 ## 1. Overview
 
-AlphaProve는 개인투자자가 직접 해석하기 어려운 딥테크 상장기업의 **재무/주가, 시장 경쟁력, 기술/IP 역량, 독립 가치평가, 뉴스·이슈, 거시환경**을 6개 전문 에이전트가 나누어 분석하고, **First Auditor**와 **Chair Agent**가 검증·통합해 설명 가능한 투자 판단과 대시보드 산출물을 생성하는 프로젝트입니다.
+JB Future Deal Screening AI는 JB금융그룹 계열사의 실제 활용 시나리오를 기준으로, 딥테크 상장기업을 **투자·여신·리스·포트폴리오 편입·그룹 전략 검토 대상**으로 스크리닝하는 멀티에이전트 프로젝트입니다.
 
-핵심 산출물은 **BUY / HOLD / SELL**, **Weighted Signal**, **개인투자자용 설명 보고서**, **Audit Trail**, **Valuation Workbook / Dashboard Payload**, 그리고 **DMA 기반 성능평가 결과**입니다.  
-이 README는 최신 구조인 **6 Specialist Agents + First Auditor 3-Stage Validation + Chair Agent + Google Sheets History Store + Report Quality Evaluation** 기준으로 정리한 최종 실행 안내입니다.
+핵심 구조는 **JB 계열사 연계 Layer → Intake 11개 → Agent 11개 → First Auditor 4-Step 양방향 검증 루프 → Chair**입니다. 각 Agent는 자기 도메인만 분석하고, **Auditor Step 4의 DMA(Dynamic Model Averaging) 계층**이 자료 품질과 계열사 목적에 따라 동적으로 가중치를 조정합니다. Chair는 최종적으로 사람이 읽기 쉬운 **최종 심사의견 / 추천 계열사 / 승인·조건부 승인·유보·보완요청·부결 / 핵심 근거 / 주요 리스크 / 추가 요청자료**를 정리합니다.
+
+핵심 산출물은 **30개 기업 Deal Screening Dashboard**, **계열사별 추천 후보 리스트**, **기업별 상세 심사 보고서**, **추가 실사 체크리스트**, 그리고 **DMA 기반 계열사별 동적 판단 결과**입니다.  
+이 README는 최신 구조인 **11 Agents + First Auditor 4-Step Validation + Chair + Google Sheets History Store + Report Quality Evaluation** 기준으로 정리한 실행 안내입니다.
 
 ---
 
 ## 2. System Architecture
 
 ```mermaid
-flowchart TB
-    DI["Data Intake & Monthly Cutoff<br/>Finance / Market / Tech·IP / Valuation / Issue / Macro"]
-
-    subgraph AG["6 Specialist Agents"]
+flowchart LR
+    %% =========================
+    %% ① JB 계열사 연계 Layer
+    %% =========================
+    subgraph JB["① JB 계열사 연계 Layer"]
       direction LR
-      F["Finance<br/>재무/주가·수익성·현금흐름"]
-      M["Market<br/>수급·피어·시장 신호"]
-      T["Tech<br/>기술성·특허/IP·Tech-to-Value"]
-      V["Valuation<br/>DCF·WACC·Peer·Football Field"]
-      I["Issue<br/>뉴스·공시·이슈 신호"]
-      C["Macro<br/>금리·환율·경기·정책 환경"]
+      JBH["JB금융지주<br/>전략·리스크·계열사 배분"]
+      JBB["전북·광주은행<br/>기업여신"]
+      JBC["JB우리캐피탈<br/>설비금융·리스"]
+      JBA["JB자산운용<br/>포트폴리오 편입"]
+      JBI["JB인베스트먼트<br/>전략투자·회수"]
     end
 
-    subgraph AU["First Auditor (3-Stage Validation)"]
+    %% =========================
+    %% ② Intake 11개
+    %% =========================
+    subgraph IN["② Intake 11개: 중복 없는 데이터 소유권"]
       direction TB
-      AU1["1단계<br/>숫자·단위·스케일·기업 범위 검증"]
-      AU2["2단계<br/>딥테크·가치평가·특허/IP 프레임워크 검증"]
-      AU3["3단계<br/>Chair 전달용 방향성 신호 정리"]
-      AU1 --> AU2 --> AU3
+      IF["Finance<br/>재무·상환재원"]
+      IFL["Facility & Leasing<br/>CAPEX·설비·G2B"]
+      IL["Liquidity<br/>KRX 유동성·변동성"]
+      IR["Risk<br/>공시·소송·제재"]
+      IM["Macro<br/>금리·환율·업황"]
+      IJB["JB Business<br/>FISIS/DIVA·법령·계열사 여력"]
+      ICC["Credit & Collateral<br/>담보·보증·우발"]
+      ICU["Customer Contract<br/>고객사·수주·회수"]
+      IT["Tech/IP<br/>특허·기술·사업화"]
+      IV["Valuation<br/>멀티플·희석·회수"]
+      IMK["Market Excel-only<br/>_sector_common/market"]
     end
 
-    CH["Chair Agent<br/>6개 에이전트 결과 통합<br/>가중 종합 판단"]
-    OUT["최종 산출물<br/>BUY / HOLD / SELL<br/>Weighted Signal<br/>개인투자자용 설명 보고서<br/>Audit Trail"]
-    PERF["성능지표<br/>DMA Backtest<br/>월별·누적 수익률<br/>초과수익률"]
-    DASH["Valuation Workbook<br/>Dashboard Payload"]
-    GS["Google Sheets History Store<br/>agent snapshots / run results / chunk payloads"]
+    %% =========================
+    %% ③ Agent 11개
+    %% =========================
+    subgraph AG["③ Agent 11개: DMA 입력용 domain_signal / label_distribution 산출"]
+      direction TB
+      AF["Finance Agent"]
+      AFL["Facility & Leasing Agent"]
+      AL["Liquidity Agent"]
+      AR["Risk Agent"]
+      AM["Macro Agent"]
+      AJB["JB Business Agent"]
+      ACC["Credit & Collateral Agent"]
+      ACU["Customer Contract Agent"]
+      AT["Tech/IP Agent"]
+      AV["Valuation Agent"]
+      AMK["Market Agent<br/>Excel-only"]
+    end
 
-    DI --> AG
-    AG <--> AU
-    AU3 --> CH
-    CH --> OUT
-    V -. "독립 가치평가 산출물" .-> DASH
-    DASH --> OUT
-    OUT --> PERF
-    OUT --> GS
-    PERF --> GS
+    %% =========================
+    %% ④ Auditor 4-Step
+    %% =========================
+    subgraph AU["④ Auditor 4-Step: Agent와 양방향 보완 루프"]
+      direction LR
+      AU1["Step 1<br/>형식·범위·스키마 검증"]
+      AU2["Step 2<br/>출처·수치·공식 검증"]
+      AU3["Step 3<br/>도메인 논리·보완요청"]
+      AU4["Step 4<br/>DMA 동적 가중치<br/>승인/조건부/유보/부결"]
+      AU1 --> AU2 --> AU3 --> AU4
+    end
+
+    %% =========================
+    %% ⑤ Chair
+    %% =========================
+    CH["⑤ Chair<br/>계열사별 심사의견<br/>리뷰·조건·추가 요청자료<br/>최종 라벨 설명"]
+
+    %% =========================
+    %% Layer → Intake 연결 (두 번째 구조 기준)
+    %% =========================
+    JBH --> IF
+    JBH --> IFL
+    JBH --> IL
+    JBH --> IR
+    JBH --> IM
+    JBH --> IJB
+    JBH --> ICC
+    JBH --> ICU
+    JBH --> IT
+    JBH --> IV
+    JBH --> IMK
+
+    JBB -. 기업여신 관점 .-> IF
+    JBB -. 기업여신 관점 .-> ICC
+    JBC -. 설비금융·리스 관점 .-> IFL
+    JBA -. 포트폴리오 편입 관점 .-> IV
+    JBI -. 전략투자·회수 관점 .-> IJB
+
+    %% =========================
+    %% Intake → Agent 1:1 연결
+    %% =========================
+    IF --> AF
+    IFL --> AFL
+    IL --> AL
+    IR --> AR
+    IM --> AM
+    IJB --> AJB
+    ICC --> ACC
+    ICU --> ACU
+    IT --> AT
+    IV --> AV
+    IMK --> AMK
+
+    %% =========================
+    %% Agent ↔ Auditor Step1 양방향 루프
+    %% =========================
+    AF <--> AU1
+    AFL <--> AU1
+    AL <--> AU1
+    AR <--> AU1
+    AM <--> AU1
+    AJB <--> AU1
+    ACC <--> AU1
+    ACU <--> AU1
+    AT <--> AU1
+    AV <--> AU1
+    AMK <--> AU1
+
+    %% =========================
+    %% Auditor → Chair
+    %% =========================
+    AU4 --> CH
 ```
 
-AlphaProve는 6개 전문 에이전트가 병렬로 분석한 결과를 First Auditor가 3단계로 검증하고, Chair Agent가 최종 투자 판단으로 통합하는 구조입니다.  
-Valuation Agent는 Chair 판단에 쓰이는 입력일 뿐 아니라, 별도의 **valuation workbook**과 **dashboard payload**를 만들어 최종 산출물과 대시보드에도 직접 연결됩니다.  
-Google Sheets History Store는 월별 백테스트와 품질평가에서 생성되는 snapshot, auditor/chair 결과, payload chunk를 누적 저장해 팀원 간 재현성과 공유성을 높입니다.
+위 구조는 요청한 **두 번째 아키텍처 형태**를 기준으로 README용 순서도를 다시 정렬한 것입니다.  
+핵심 흐름은 **JB 계열사 연계 Layer → Intake 11개 → Agent 11개 → Auditor 4-Step 양방향 보완 루프 → Chair**이며,  
+특히 두 번째 구조처럼 **각 Agent가 Auditor Step 1으로 개별 연결되고, Auditor가 최종적으로 Chair로 수렴**하도록 표현했습니다.
+
+### 2-1. 11개 Intake / Agent 매핑
+
+| Intake | Agent | 역할 |
+|---|---|---|
+| Finance Intake | Finance Agent | 재무 안정성, 상환능력, 차입금 구조 |
+| Facility & Leasing Intake | Facility & Leasing Agent | CAPEX, 설비금융, 리스 가능성 |
+| Liquidity Intake | Liquidity Agent | 거래대금, 시총, 변동성, 편입 가능성 |
+| Risk Intake | Risk Agent | 공시, 감사의견, 소송, 제재, 거래정지 |
+| Macro Intake | Macro Agent | 금리, 환율, 경기, 정책, 업황 |
+| JB Business Intake | JB Business Agent | 계열사별 심사 기준, 업권 여력, 최적 계열사 배분 |
+| Credit & Collateral Intake | Credit & Collateral Agent | 담보, 보증, 우발채무, 신용보강 |
+| Customer Contract Intake | Customer Contract Agent | 고객사, 수주, 매출채권 회수 가능성 |
+| Tech/IP Intake | Tech/IP Agent | 특허, 기술성, 사업화, 기술 차별성 |
+| Valuation Intake | Valuation Agent | 멀티플, 내재가치, 희석, 회수전략 |
+| Market Intake | Market Agent | 섹터 시장/업황 분석 (Excel-only) |
 
 ---
 
@@ -87,6 +190,7 @@ pip install -r requirements.txt
 ```text
 DART_API_KEY=...
 OPEN_DART_API_KEY=...        # 일부 intake는 DART_API_KEY를 자동 대체로 사용 가능
+PARALLEL_LLM_PROVIDER=gemini  # 11개 Agent 공통
 NVIDIA_PARALLEL_API_KEY=...
 NVIDIA_API_KEY=...
 KIPRIS_PLUS_API_KEY=...
@@ -103,7 +207,7 @@ ALPHAPROVE_GOOGLE_SERVICE_ACCOUNT_FILE=C:\path\to\team-a\secrets\service_account
 
 ## 4. Semiconductor Universe
 
-AlphaProve는 초기 검증 단계에서 5개 대표 기업으로 파이프라인을 검증한 뒤, 최신 DMA 백테스트와 성능평가에서는 **반도체 30개 기업 Universe**로 평가 대상을 확장했습니다.
+JB Future Deal Screening AI는 초기 검증 단계에서 5개 대표 기업으로 파이프라인을 검증한 뒤, 최신 DMA 백테스트와 성능평가에서는 **반도체 30개 기업 Universe**로 평가 대상을 확장했습니다.
 
 30개 기업은 단순 종목 나열이 아니라 반도체 밸류체인 내 역할을 기준으로 **종합반도체·파운드리, 팹리스·설계, 반도체 장비, 반도체 소재·부품, 후공정·테스트** 영역으로 구분했습니다. 이 구조를 사용하면 특정 섹터나 기업군에 편향되지 않고, 각 에이전트의 투자 신호와 DMA 가중치가 다양한 반도체 세부 업종에서 어떻게 작동하는지 비교할 수 있습니다.
 
@@ -180,7 +284,7 @@ python main.py pipeline --company-dir sfa --company "SFA반도체"
 실행 순서:
 
 ```text
-data_intake → finance/market/tech/valuation/issue/macro → auditor → chair
+data_intake → finance/facility_leasing/liquidity/risk/macro/jb_business/credit_collateral/customer_contract/tech/valuation/market → auditor → chair
 ```
 
 ---
@@ -233,16 +337,21 @@ foreach ($c in $companies) {
 }
 ```
 
-6개 Agent만 일괄:
+11개 Agent만 일괄:
 
 ```powershell
 foreach ($c in $companies) {
-  python main.py finance --company $c.name
-  python main.py market --company-dir $c.dir --company $c.name
+  python main.py finance --company-dir $c.dir --company $c.name
+  python main.py facility-leasing --company-dir $c.dir --company $c.name
+  python main.py liquidity --company-dir $c.dir --company $c.name
+  python main.py risk --company-dir $c.dir --company $c.name
+  python main.py macro --company-dir $c.dir --company $c.name
+  python main.py jb-business --company-dir $c.dir --company $c.name
+  python main.py credit-collateral --company-dir $c.dir --company $c.name
+  python main.py customer-contract --company-dir $c.dir --company $c.name
   python main.py tech --company-dir $c.dir --company-name $c.name
   python main.py valuation --company-dir $c.dir --company $c.name
-  python main.py issue --company-dir $c.dir --company $c.name
-  python main.py macro --company-dir $c.dir --company $c.name
+  python main.py market --company-dir $c.dir --company $c.name
 }
 ```
 
@@ -270,7 +379,7 @@ python .\scripts\check_valuation_5companies.py
 
 ## 8. 산출물 경로 규칙
 
-AlphaProve의 `data` 폴더는 **공통 범위**에 따라 3단계로 나눕니다.  
+JB Future Deal Screening AI의 `data` 폴더는 **공통 범위**에 따라 3단계로 나눕니다.  
 핵심 원칙은 “여러 산업·딥테크 기업에 공통인 것 → `_global_common`”, “반도체 섹터 전체에 공통인 것 → `_sector_common`”, “한 회사의 모든 에이전트가 같이 쓰는 것 → `_company_common`”입니다.
 
 | 구분 | 경로 | 의미 | 대표 내용 |
@@ -334,7 +443,7 @@ data\
       macro\                              # 금리·환율·경기·정책 환경 분석 결과
       auditor\                            # First Auditor 검증 결과
         first_auditor\
-      chair\                              # 최종 종합 판단과 개인투자자용 보고서
+      chair\                              # 최종 종합 판단과 심사자용 보고서
       history_replay\                     # 과거 run/snapshot 재현용 보조 산출물
       common\                             # 과거 호환용 공통 산출물 위치가 있으면 유지
 ```
@@ -574,8 +683,8 @@ foreach ($c in $companies) {
 
 ## 11. 보고서 품질평가
 
-AlphaProve는 투자 의견의 방향성뿐 아니라, Chair Agent가 생성한 최종 보고서의 품질도 별도로 점검합니다.  
-보고서 품질평가는 개인투자자용 보고서가 충분한 구조, 핵심 근거, 수치 일관성, 가독성, 최종 판단 일관성을 갖추었는지 확인하는 제출 전 점검 단계입니다.
+JB Future Deal Screening AI는 투자 의견의 방향성뿐 아니라, Chair Agent가 생성한 최종 보고서의 품질도 별도로 점검합니다.  
+보고서 품질평가는 심사자용 보고서가 충분한 구조, 핵심 근거, 수치 일관성, 가독성, 최종 판단 일관성을 갖추었는지 확인하는 제출 전 점검 단계입니다.
 
 ```powershell
 python data\반도체\_sector_common\scripts\run_chair_report_quality.py --company-dir nepes --company "네패스"```
@@ -587,9 +696,9 @@ python data\반도체\_sector_common\scripts\run_chair_report_quality.py --compa
 | Section Completeness | 재무·시장·기술·가치평가·이슈·거시 분석이 누락 없이 포함되었는지 확인 |
 | Evidence Coverage | 주요 판단에 근거 데이터와 에이전트 결과가 반영되었는지 확인 |
 | Numeric Consistency | 수치·단위·스케일 표현 오류 여부 확인 |
-| Readability | 개인투자자가 이해할 수 있는 문장 구조와 설명 수준 확인 |
-| Final Decision Consistency | BUY / HOLD / SELL 및 weighted_signal 해석이 보고서 전체와 일관되는지 확인 |
-| Risk Disclosure | 투자 리스크, 데이터 한계, 확인 제한 항목이 보고서에 명확히 고지되었는지 확인 |
+| Readability | 심사자가 이해할 수 있는 문장 구조와 설명 수준 확인 |
+| Final Decision Consistency | 승인 / 조건부 승인 / 유보·보완요청 / 부결 및 DMA posterior signal 해석이 보고서 전체와 일관되는지 확인 |
+| Risk Disclosure | 심사 리스크, 데이터 한계, 확인 제한 항목이 보고서에 명확히 고지되었는지 확인 |
 
 예시 결과는 아래처럼 확인합니다.
 

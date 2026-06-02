@@ -34,7 +34,7 @@ AlphaProve는 폴더를 단순 저장 위치가 아니라 **데이터 재사용 
 3. **수익률·위험 지표**: `return_60d`, `return_120d`, `return_252d`, `volatility_60d/120d/252d`, `max_drawdown_252d`, `avg_trading_value_60d/120d` 등을 생성한다.  
 4. **look-ahead 방지**: `as_of_date` 또는 평가 기준월이 있으면 그 날짜 이후 가격을 잘라낸 뒤 분석한다.  
 5. **결측/비상장/거래정지 처리**: 가격 행이 0이면 PASS가 아니라 warning으로 남기고, Chair에는 “시장 데이터 제한”으로 전달한다.  
-6. **DMA 성능평가 연결**: 월별 market signal은 `signal_df`와 결합되어 2025년 월별 매수/보유/매도 성과 검증에 활용된다.
+6. **DMA 성능평가 연결**: 월별 market signal은 `signal_df`와 결합되어 2025년 월별 승인/조건부 승인/유보·보완요청/부결 성과 검증에 활용된다.
 
 ## 4. 산출물
 

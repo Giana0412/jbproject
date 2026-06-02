@@ -476,7 +476,7 @@ def _ensure_sector_templates(sector_dir: Path) -> None:
             "  - dilution_penalty\n"
             "  - discount_rate_pressure\n"
             "  - cross_agent_assumption_signal\n"
-            "note: final Buy/Hold/Sell decision is produced by DMA/probability tensor, not fixed thresholds.\n",
+            "note: final Approval / Conditional Approval / Review Request / Rejection decision is produced by DMA/probability tensor, not fixed thresholds.\n",
             encoding="utf-8",
         )
 
@@ -554,7 +554,7 @@ def enhance_valuation_intake_outputs(
         "sector_common_dir": str(sector_dir),
         "notes": [
             "All dated rows are filtered to VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE when provided.",
-            "No Buy/Hold/Sell thresholds are applied here; only continuous feature signals are prepared.",
+            "No Approval / Conditional Approval / Review Request / Rejection thresholds are applied here; only continuous feature signals are prepared.",
         ],
     }
     if diagnostics is not None:

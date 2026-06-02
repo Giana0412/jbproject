@@ -426,7 +426,7 @@ def build_peer_percentile_packet(
         "nearest_peers": nearest_peers,
         "current_assignment": enriched_current,
         "chair_reflection": {
-            "principle": "peer percentile은 기술/IP 포트폴리오의 상대적 위치를 보정하는 ML 신호이며, 고객 채택·양산·매출 전환·FCF 확인 전에는 단독 매수 근거로 쓰지 않는다.",
+            "principle": "peer percentile은 기술/IP 포트폴리오의 상대적 위치를 보정하는 ML 신호이며, 고객 채택·양산·매출 전환·FCF 확인 전에는 단독 승인 근거로 쓰지 않는다.",
             "score_use": "Chair 기술 섹션에는 base Bridge 점수와 peer percentile 보정 점수를 함께 표시한다.",
             "audit_note": "보정은 reference universe 내부 상대평가이며 미래 수익률이나 투자 성과 검증이 아니다.",
         },

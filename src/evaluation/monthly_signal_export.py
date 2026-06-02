@@ -118,10 +118,10 @@ def _score100_to_signal(score: Any, *, neutral: float = 50.0, scale: float = 50.
 def _label_to_signal(label: Any) -> float:
     text = str(label or "").upper().strip()
 
-    if text in {"BUY", "매수", "POSITIVE", "우호", "상향"}:
+    if text in {"APPROVE", "승인", "POSITIVE", "우호", "상향"}:
         return 1.0
 
-    if text in {"SELL", "매도", "NEGATIVE", "부담", "하향"}:
+    if text in {"REJECT", "부결", "NEGATIVE", "부담", "하향"}:
         return -1.0
 
     return 0.0

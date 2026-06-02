@@ -33,7 +33,7 @@ AlphaProve는 폴더를 단순 저장 위치가 아니라 **데이터 재사용 
 2. **지표 방향성 표준화**: 금리 상승, 환율 상승, cycle 개선처럼 지표마다 투자 영향 방향이 다르므로 신호 방향을 명시한다.  
 3. **회사별 민감도 매핑**: 소재/장비/팹리스/OSAT 등 반도체 세부 분야별로 환율·금리·cycle 민감도가 다를 수 있어 sensitivity template로 보정한다.  
 4. **fallback 기록**: API 실패 시 로컬 CSV를 사용하되, manifest에 source와 error를 남긴다.  
-5. **보조 맥락 원칙**: Macro 단독으로 매수/매도를 강하게 결론 내리지 않고, Finance/Valuation/Market 해석의 배경으로 사용한다.
+5. **보조 맥락 원칙**: Macro 단독으로 승인/부결를 강하게 결론 내리지 않고, Finance/Valuation/Market 해석의 배경으로 사용한다.
 
 ## 4. 산출물
 

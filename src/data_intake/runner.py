@@ -13,28 +13,61 @@ from common.data_paths import company_agent_dir, normalize_field_name
 from data_intake.tech_intake.runner import run_tech_intake
 
 # -----------------------------------------------------------------------------
-# AlphaProve unified Data Intake policy
+# JB Future Deal Screening AI unified Data Intake policy
 # -----------------------------------------------------------------------------
-# Market and Issue now have explicit intake wrappers under data_intake/.
-# Chair must run those wrappers before specialist agents so that market/issue
-# inputs are refreshed consistently with macro/finance/tech/valuation.
+# Intake lanes are aligned with the 11-Agent JB deal-screening architecture.
+# Each intake owns a non-overlapping data lane and prepares only the minimal
+# handoff manifest needed by its matching Agent. New JB lanes are scaffolded as
+# connection-only intakes here; domain collection logic can be added later.
 # -----------------------------------------------------------------------------
-DEFAULT_AGENTS = ["macro", "market", "issue", "finance", "tech", "valuation"]
+DEFAULT_AGENTS = [
+    "finance",
+    "facility_leasing",
+    "liquidity",
+    "risk",
+    "macro",
+    "jb_business",
+    "credit_collateral",
+    "customer_contract",
+    "tech",
+    "valuation",
+    "market",
+]
 DIRECT_AGENT_ONLY_AGENTS: set[str] = set()
-LEGACY_KNOWN_AGENTS = ["macro", "market", "issue", "finance", "tech", "valuation"]
+LEGACY_KNOWN_AGENTS = DEFAULT_AGENTS[:]
 AGENT_ALIASES = {
-    "macro-intake": "macro",
-    "macro_intake": "macro",
-    "market-intake": "market",
-    "market_intake": "market",
-    "issue-intake": "issue",
-    "issue_intake": "issue",
     "finance-intake": "finance",
     "finance_intake": "finance",
+    "facility-leasing-intake": "facility_leasing",
+    "facility_leasing_intake": "facility_leasing",
+    "facility-leasing": "facility_leasing",
+    "leasing": "facility_leasing",
+    "liquidity-intake": "liquidity",
+    "liquidity_intake": "liquidity",
+    "risk-intake": "risk",
+    "risk_intake": "risk",
+    "macro-intake": "macro",
+    "macro_intake": "macro",
+    "jb-business-intake": "jb_business",
+    "jb_business_intake": "jb_business",
+    "jb-business": "jb_business",
+    "jb": "jb_business",
+    "credit-collateral-intake": "credit_collateral",
+    "credit_collateral_intake": "credit_collateral",
+    "credit-collateral": "credit_collateral",
+    "credit": "credit_collateral",
+    "collateral": "credit_collateral",
+    "customer-contract-intake": "customer_contract",
+    "customer_contract_intake": "customer_contract",
+    "customer-contract": "customer_contract",
+    "customer-commercialization": "customer_contract",
+    "customer_commercialization": "customer_contract",
     "tech-intake": "tech",
     "tech_intake": "tech",
     "valuation-intake": "valuation",
     "valuation_intake": "valuation",
+    "market-intake": "market",
+    "market_intake": "market",
 }
 
 
@@ -551,7 +584,7 @@ def run_data_intake(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run AlphaProve Data Intake before specialist agents.")
+    parser = argparse.ArgumentParser(description="Run JB Future Deal Screening AI 11-lane Data Intake before domain agents.")
     parser.add_argument("--company-dir", required=True)
     parser.add_argument("--company", required=True)
     parser.add_argument("--field", default="반도체")
@@ -559,7 +592,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--agents",
         default=",".join(DEFAULT_AGENTS),
         help=(
-            "Comma-separated intake agents. Default runs macro, market, issue, finance, tech, valuation intake when available. "
+            "Comma-separated intake agents. Default runs the 11 JB intake ownership lanes when available. "
             f"Known legacy agents: {','.join(LEGACY_KNOWN_AGENTS)}"
         ),
     )

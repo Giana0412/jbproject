@@ -14,7 +14,7 @@ from common.agent_history import load_agent_snapshot, history_source_label
 from common.data_paths import normalize_field_name
 
 
-VALID_OPINIONS = {"매수", "보유", "매도"}
+VALID_OPINIONS = {"승인", "유보·보완요청", "부결"}
 
 HISTORY_TRUE_VALUES = {"1", "true", "yes", "y", "on"}
 
@@ -1382,7 +1382,7 @@ def _pick_concise_original_summary_for_report(
         if "다만" in cleaned or "그러나" in cleaned:
             score += 8
 
-        if "보유" in cleaned or "매수" in cleaned or "매도" in cleaned:
+        if "유보·보완요청" in cleaned or "승인" in cleaned or "부결" in cleaned:
             score += 5
 
         if cleaned.endswith(("다.", "습니다.", "합니다.", "입니다.")):
@@ -2412,12 +2412,12 @@ def _infer_market(result: dict) -> tuple[str, float]:
     risks = _risk_score(result)
 
     if score is None:
-        return "보유", 0.40
+        return "유보·보완요청", 0.40
     if score >= 75 and risks <= 2:
-        return "매수", 0.62
+        return "승인", 0.62
     if score <= 45 or (score < 60 and risks >= 3):
-        return "매도", 0.60
-    return "보유", 0.50
+        return "부결", 0.60
+    return "유보·보완요청", 0.50
 
 
 def _infer_tech(result: dict) -> tuple[str, float]:
@@ -2426,7 +2426,7 @@ def _infer_tech(result: dict) -> tuple[str, float]:
     max_score = _to_number(raw.get("max_score")) or 35.0
 
     if total is None or not max_score:
-        return "보유", 0.40
+        return "유보·보완요청", 0.40
 
     ratio = total / max_score
     weaknesses = raw.get("weaknesses", [])
@@ -2434,10 +2434,10 @@ def _infer_tech(result: dict) -> tuple[str, float]:
     risks = max(_risk_score(result), weakness_count)
 
     if ratio >= 0.78 and risks <= 2:
-        return "매수", 0.58
+        return "승인", 0.58
     if ratio < 0.45 or risks >= 5:
-        return "매도", 0.55
-    return "보유", 0.48
+        return "부결", 0.55
+    return "유보·보완요청", 0.48
 
 
 def _infer_issue(result: dict) -> tuple[str, float]:
@@ -2456,10 +2456,10 @@ def _infer_issue(result: dict) -> tuple[str, float]:
     negative = _count_terms(blob, NEGATIVE_TERMS)
 
     if negative >= positive + 2 and negative >= 2:
-        return "매도", 0.58
+        return "부결", 0.58
     if positive >= negative + 2 and positive >= 3:
-        return "매수", 0.55
-    return "보유", 0.45
+        return "승인", 0.55
+    return "유보·보완요청", 0.45
 
 
 def _infer_macro(result: dict) -> tuple[str, float]:
@@ -2470,28 +2470,28 @@ def _infer_macro(result: dict) -> tuple[str, float]:
     raw = result.get("raw_payload") if isinstance(result.get("raw_payload"), dict) else {}
     signal = str(raw.get("signal") or result.get("signal") or "").upper()
 
-    if signal == "BUY":
-        return "매수", _normalize_confidence(raw.get("confidence") or result.get("confidence"), 0.50)
-    if signal == "SELL":
-        return "매도", _normalize_confidence(raw.get("confidence") or result.get("confidence"), 0.50)
-    if signal == "HOLD":
-        return "보유", _normalize_confidence(raw.get("confidence") or result.get("confidence"), 0.50)
+    if signal == "APPROVE":
+        return "승인", _normalize_confidence(raw.get("confidence") or result.get("confidence"), 0.50)
+    if signal == "REJECT":
+        return "부결", _normalize_confidence(raw.get("confidence") or result.get("confidence"), 0.50)
+    if signal == "REVIEW_REQUEST":
+        return "유보·보완요청", _normalize_confidence(raw.get("confidence") or result.get("confidence"), 0.50)
 
     errors = raw.get("errors", [])
     outputs = raw.get("outputs", {})
 
     if isinstance(errors, list) and len(errors) >= 2:
-        return "보유", 0.25
+        return "유보·보완요청", 0.25
 
     blob = _text_blob(outputs or result)
     positive = _count_terms(blob, POSITIVE_TERMS + ["완화", "금리 인하", "물가 안정", "공급 안정"])
     negative = _count_terms(blob, NEGATIVE_TERMS + ["침체", "긴축", "환율 상승", "공급 차질", "가격 급등"])
 
     if negative >= positive + 3 and negative >= 3:
-        return "매도", 0.50
+        return "부결", 0.50
     if positive >= negative + 3 and positive >= 3:
-        return "매수", 0.50
-    return "보유", 0.40
+        return "승인", 0.50
+    return "유보·보완요청", 0.40
 
 
 def _safe_float(value: Any) -> float | None:
@@ -2530,7 +2530,7 @@ def _infer_valuation(result: dict) -> tuple[str, float]:
     v50 evaluation mode removes the old ±20% valuation band from Chair fallback.
     Upside/downside is used directionally; Hold is kept only when validation is
     unavailable or upside itself is missing/zero.  The magnitude affects
-    confidence, not the Buy/Hold/Sell boundary.
+    confidence, not the Approval / Conditional Approval / Review Request / Rejection boundary.
     """
     metrics = result.get("metrics") if isinstance(result.get("metrics"), dict) else result
     dcf = metrics.get("dcf") or {}
@@ -2538,13 +2538,13 @@ def _infer_valuation(result: dict) -> tuple[str, float]:
     upside = _safe_float(dcf.get("upside_downside_pct"))
 
     if validation_status not in {"PASS", "OK"}:
-        return "보유", 0.45
+        return "유보·보완요청", 0.45
     if upside is None or upside == 0:
-        return "보유", 0.45
+        return "유보·보완요청", 0.45
     confidence = min(0.75, 0.50 + min(abs(upside), 0.50) * 0.40)
     if upside > 0:
-        return "매수", confidence
-    return "매도", confidence
+        return "승인", confidence
+    return "부결", confidence
 
 
 def _normalize_for_chair(result: dict, *, agent_name: str) -> dict:
@@ -2568,7 +2568,7 @@ def _normalize_for_chair(result: dict, *, agent_name: str) -> dict:
     elif agent_name == "valuation":
         opinion, confidence = _infer_valuation(normalized)
     else:
-        opinion, confidence = current_opinion or "보유", 0.40
+        opinion, confidence = current_opinion or "유보·보완요청", 0.40
 
     normalized["opinion"] = opinion
     normalized["confidence"] = confidence
@@ -2591,7 +2591,7 @@ def _flatten_finance_result(result: Any) -> tuple[dict, dict | None]:
     4) full auditor packet directly
     """
     if not isinstance(result, dict):
-        return {"summary": str(result), "opinion": "보유"}, None
+        return {"summary": str(result), "opinion": "유보·보완요청"}, None
 
     work = dict(result)
     audit_packet = work.pop("_audit_packet", None)
@@ -2938,3 +2938,69 @@ def run_valuation_for_chair(company_dir: str, company: str) -> dict:
     raw_result = run_valuation(company_dir=company_dir, company=company, auto_intake=True)
     packet = _build_valuation_contract(raw_result, company_dir=company_dir, company=company)
     return _with_evidence_contract(packet, agent_name="valuation", company=company)
+
+# -----------------------------------------------------------------------------
+# JB Future Deal Screening AI — connection-only adapters for newly added agents
+# -----------------------------------------------------------------------------
+def _run_connected_jb_stub_for_chair(agent_name: str, company_dir: str, company: str) -> dict:
+    """Load the new JB specialist agent runner without adding domain logic here.
+
+    The current patch is intentionally connection-only: new agents return a
+    minimal grounded packet so Chair/Auditor wiring can be tested before the
+    real intake, prompt, metric, and domain-signal logic is implemented.
+    """
+    history_payload = _load_history_for_chair(
+        agent_name=agent_name,
+        company_dir=company_dir,
+        company=company,
+    )
+    if history_payload is not None:
+        normalized = _with_evidence_contract(
+            history_payload,
+            agent_name=agent_name,
+            company=company,
+        )
+        normalized.setdefault(f"{agent_name}_adapter_status", "LOADED_FROM_AGENT_HISTORY")
+        return normalized
+
+    module_map = {
+        "facility_leasing": ("facility_leasing_agent.runner", "run_facility_leasing_agent"),
+        "liquidity": ("liquidity_agent.runner", "run_liquidity_agent"),
+        "risk": ("risk_agent.runner", "run_risk_agent"),
+        "jb_business": ("jb_business_agent.runner", "run_jb_business_agent"),
+        "credit_collateral": ("credit_collateral_agent.runner", "run_credit_collateral_agent"),
+        "customer_contract": ("customer_contract_agent.runner", "run_customer_contract_agent"),
+    }
+    module_name, function_name = module_map[agent_name]
+    module = __import__(module_name, fromlist=[function_name])
+    runner = getattr(module, function_name)
+    return _with_evidence_contract(
+        runner(company_dir=company_dir, company=company),
+        agent_name=agent_name,
+        company=company,
+    )
+
+
+def run_facility_leasing_for_chair(company_dir: str, company: str) -> dict:
+    return _run_connected_jb_stub_for_chair("facility_leasing", company_dir, company)
+
+
+def run_liquidity_for_chair(company_dir: str, company: str) -> dict:
+    return _run_connected_jb_stub_for_chair("liquidity", company_dir, company)
+
+
+def run_risk_for_chair(company_dir: str, company: str) -> dict:
+    return _run_connected_jb_stub_for_chair("risk", company_dir, company)
+
+
+def run_jb_business_for_chair(company_dir: str, company: str) -> dict:
+    return _run_connected_jb_stub_for_chair("jb_business", company_dir, company)
+
+
+def run_credit_collateral_for_chair(company_dir: str, company: str) -> dict:
+    return _run_connected_jb_stub_for_chair("credit_collateral", company_dir, company)
+
+
+def run_customer_contract_for_chair(company_dir: str, company: str) -> dict:
+    return _run_connected_jb_stub_for_chair("customer_contract", company_dir, company)
+

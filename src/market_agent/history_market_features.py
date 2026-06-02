@@ -447,7 +447,7 @@ def _softmax_recommendation(signal: Any, reliability: float = 1.0) -> tuple[str,
     logits = logits - np.nanmax(logits)
     exps = np.exp(logits)
     probs_arr = exps / exps.sum()
-    labels = ["매도", "보유", "매수"]
+    labels = ["부결", "유보·보완요청", "승인"]
     probs = {label: float(prob) for label, prob in zip(labels, probs_arr)}
     rec = labels[int(np.argmax(probs_arr))]
     return rec, probs

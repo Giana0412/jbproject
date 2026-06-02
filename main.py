@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import os
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -13,6 +14,9 @@ if str(SRC_DIR) not in sys.path:
 from common.stdio import configure_utf8_stdio
 
 configure_utf8_stdio()
+
+# JB Future Deal Screening AI: all specialist agents use the same parallel LLM provider by default.
+os.environ.setdefault("PARALLEL_LLM_PROVIDER", "gemini")
 
 AGENT_MAP = {
     "intake": ("data_intake.runner", "main"),
@@ -27,10 +31,25 @@ AGENT_MAP = {
     "valuation_intake": ("data_intake.valuation_intake.runner", "main"),
     "valuation": ("valuation_agent.runner", "main"),
     "tech": ("tech_agent.runner", "main"),
-    "issue": ("issue_agent.runner", "main"),
     "market": ("market_agent.runner", "main"),
     "macro": ("macro_agent.cli", "main"),
     "finance": ("finance_agent.runner", "main"),
+    "facility-leasing": ("facility_leasing_agent.runner", "main"),
+    "facility_leasing": ("facility_leasing_agent.runner", "main"),
+    "leasing": ("facility_leasing_agent.runner", "main"),
+    "liquidity": ("liquidity_agent.runner", "main"),
+    "risk": ("risk_agent.runner", "main"),
+    "jb-business": ("jb_business_agent.runner", "main"),
+    "jb_business": ("jb_business_agent.runner", "main"),
+    "jb": ("jb_business_agent.runner", "main"),
+    "credit-collateral": ("credit_collateral_agent.runner", "main"),
+    "credit_collateral": ("credit_collateral_agent.runner", "main"),
+    "credit": ("credit_collateral_agent.runner", "main"),
+    "collateral": ("credit_collateral_agent.runner", "main"),
+    "customer-contract": ("customer_contract_agent.runner", "main"),
+    "customer_contract": ("customer_contract_agent.runner", "main"),
+    "customer-commercialization": ("customer_contract_agent.runner", "main"),
+    "customer_commercialization": ("customer_contract_agent.runner", "main"),
     "auditor": ("auditor_agent.runner", "main"),
     "chair": ("chair_agent.runner", "main"),
 }

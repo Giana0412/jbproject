@@ -11,7 +11,7 @@
 | 이 판단이 특정 월 기준으로 재현 가능한가? | `as_of_date`를 기준으로 데이터 컷오프 환경변수 주입 |
 | 에이전트별 판단을 같은 척도로 비교할 수 있는가? | Finance, Market, Tech, Valuation, Issue, Macro를 `[-1, 1]` 신호로 변환 |
 | 고정 가중치가 아니라 성과 기반 가중치로 종합할 수 있는가? | Auditor의 `compute_dma_weights()`를 사용한 DMA posterior weight 적용 |
-| 최종 판단이 단순 모멘텀이나 바이앤홀드보다 유의미한가? | 월별/일별 `signal_df` 생성 후 Top/Bottom 포트폴리오와 benchmark 비교 |
+| 최종 판단이 단순 모멘텀이나 전체 균등 기준선보다 유의미한가? | 월별/일별 `signal_df` 생성 후 Top/Bottom 포트폴리오와 benchmark 비교 |
 
 ---
 
@@ -80,7 +80,7 @@ flowchart TD
     F --> G[weighted_signal 생성]
     G --> H[signal_df CSV/XLSX export]
     H --> I[Top/Bottom 포트폴리오 백테스트]
-    I --> J[DMA 모멘텀 vs 단순 모멘텀 vs 바이앤홀드 비교]
+    I --> J[DMA 모멘텀 vs 단순 모멘텀 vs 전체 균등 기준선 비교]
 ```
 
 평가 모듈은 크게 두 가지 실행 모드를 지원합니다.
@@ -174,9 +174,9 @@ cutoff_source_audit.json
 각 에이전트는 서로 다른 형태의 결과를 냅니다. Finance는 재무비율, Market은 수익률·변동성, Tech는 기술/IP 점수, Valuation은 적정가치·peer multiple, Issue는 뉴스 감성, Macro는 거시 점수입니다. Evaluation은 이를 모두 `[-1, 1]` 범위의 신호로 변환합니다.
 
 ```text
-+1에 가까움  = 매수/긍정 방향
- 0에 가까움  = 중립/보유 방향
--1에 가까움  = 매도/부정 방향
++1에 가까움  = 승인/긍정 방향
+ 0에 가까움  = 중립/유보·보완요청 방향
+-1에 가까움  = 부결/부정 방향
 ```
 
 ### 7.1 Finance signal
@@ -284,7 +284,7 @@ Macro signal은 macro score 또는 macro label을 기준으로 변환합니다.
 macro_signal = 0.75 * score100_to_signal(macro_score) + 0.25 * label_signal
 ```
 
-`macro_score`가 없으면 `macro_signal`, `signal`, `risk_level` 같은 label을 매수/보유/매도 방향으로 정규화합니다.
+`macro_score`가 없으면 `macro_signal`, `signal`, `risk_level` 같은 label을 승인/조건부 승인/유보·보완요청/부결 방향으로 정규화합니다.
 
 ---
 
@@ -396,7 +396,7 @@ Short return    = -1 * 하위 5개 기업의 다음달 평균 수익률
 Strategy return = (Long 평균 수익률 + Short 평균 수익률) / 2
 ```
 
-Benchmark는 30개 반도체 universe 전체를 동일가중으로 보유하는 바이앤홀드입니다.
+Benchmark는 30개 반도체 universe 전체를 동일가중으로 편입하는 전체 균등 기준선입니다.
 
 ```text
 Benchmark return = 30개 기업 다음달 수익률 평균
@@ -515,13 +515,13 @@ python -m evaluation.cutoff_data_auditor
 2. `signal_df`에서 각 기업의 `weighted_signal`과 agent별 기여도 확인
 3. `weighted_signal` 상위/하위 기업이 직관적으로 납득 가능한지 확인
 4. 다음달 실현수익률과 비교
-5. DMA 모멘텀, 단순 모멘텀, 바이앤홀드 benchmark 비교
+5. DMA 모멘텀, 단순 모멘텀, 전체 균등 기준선 benchmark 비교
 6. 특정 월에 부진했다면 어떤 agent signal 또는 weight가 원인이었는지 추적
 
 추천 해석 문장 예시는 다음과 같습니다.
 
 ```text
-AlphaProve는 단순히 BUY/HOLD/SELL을 생성하는 데 그치지 않고,
+AlphaProve는 단순히 승인/조건부 승인/유보·보완요청/부결을 생성하는 데 그치지 않고,
 각 판단을 월별 기준일로 고정한 뒤 30개 반도체 기업 universe에서
 실제 다음달 수익률과 비교했다. 또한 6개 전문 에이전트를 고정 가중치로
 합산하지 않고, DMA posterior를 통해 과거 성과가 있는 경우 가중치를
@@ -541,7 +541,7 @@ AlphaProve는 단순히 BUY/HOLD/SELL을 생성하는 데 그치지 않고,
 | 에이전트별 신호 분해 | 최종 결과뿐 아니라 Finance/Market/Tech/Valuation/Issue/Macro 기여도를 모두 확인 가능 |
 | DMA 적용 | 고정 가중치가 아니라 성과 기반 posterior weight 구조로 확장 가능 |
 | 단순 모멘텀 대비 비교 | “그냥 오른 종목을 산 것인지”를 검증하기 위해 가격 기반 baseline과 비교 |
-| 바이앤홀드 대비 비교 | 시장 전체가 강했던 월과 AlphaProve 신호의 순수 초과성과를 구분 |
+| 전체 균등 기준선 대비 비교 | 시장 전체가 강했던 월과 AlphaProve 신호의 순수 초과성과를 구분 |
 | 감사 가능성 | `cutoff_source_audit`, `real_pipeline_agent_run_log`, `signal_df_manifest`로 실행 이력 추적 |
 | 확장성 | 월별 평가뿐 아니라 일별 이벤트 평가, 섹터 확장, ablation test로 확장 가능 |
 
@@ -578,11 +578,11 @@ Mean IC = average(IC_t)
 
 ### 15.3 Confusion matrix / Macro-F1
 
-BUY/HOLD/SELL label을 실제 다음달 초과수익 방향과 비교합니다.
+승인/조건부 승인/유보·보완요청/부결 label을 실제 다음달 초과수익 방향과 비교합니다.
 
 ```text
 실제 초과수익 > 0  -> Positive / Buy 방향
-실제 초과수익 = 0  -> Hold 방향
+실제 초과수익 = 0  -> Review Request 방향
 실제 초과수익 < 0  -> Negative / Sell 방향
 ```
 
@@ -614,7 +614,7 @@ net_return = gross_return - turnover * transaction_cost
 |---|---|
 | 평가 기간이 아직 짧음 | 2025년 1~10월 등 제한된 기간은 통계적 유의성이 약할 수 있음 |
 | 일부 agent 산출물의 날짜 정합성 차이 | cutoff audit과 기준일 환경변수로 통제하되, Tech/IP는 별도 해석 필요 |
-| 공매도 비용 미반영 | Long/Short 전략은 설명용 성과지표이며 실제 투자 구현 시 비용 반영 필요 |
+| short-side 비용 미반영 | Long/Short 전략은 설명용 성과지표이며 실제 투자 구현 시 비용 반영 필요 |
 | 거래정지·유동성 제약 | universe 선정 단계에서 데이터 가용성과 거래 가능성을 추가 검증해야 함 |
 | LLM 판단의 변동성 | signal_df, DMA, Auditor log를 통해 구조화된 재현성을 보완 |
 
@@ -640,7 +640,7 @@ README_성능평가.md
 
 발표용으로는 다음 세 가지를 보여주면 가장 설득력이 큽니다.
 
-1. 월별 수익률 표: DMA 모멘텀 vs 단순 모멘텀 vs 바이앤홀드
+1. 월별 수익률 표: DMA 모멘텀 vs 단순 모멘텀 vs 전체 균등 기준선
 2. `weighted_signal` 상위/하위 기업 예시와 agent별 기여도
 3. `cutoff_source_audit.json` 또는 평가 기준일 환경변수 예시
 
@@ -648,4 +648,4 @@ README_성능평가.md
 
 ## 18. 한 줄 요약
 
-`src/evaluation`은 AlphaProve의 최종 BUY/HOLD/SELL 판단을 “그럴듯한 보고서”에서 끝내지 않고, **기준일 통제, 데이터 누수 검사, 에이전트별 신호 정규화, DMA 동적 가중치, 30개 기업 universe 백테스트, benchmark 비교**까지 연결하는 검증 모듈입니다. 이 구조 덕분에 AlphaProve는 설명 가능한 멀티에이전트 투자 판단 시스템이자, 결과를 수치로 검증할 수 있는 평가 가능한 시스템으로 제시될 수 있습니다.
+`src/evaluation`은 AlphaProve의 최종 승인/조건부 승인/유보·보완요청/부결 판단을 “그럴듯한 보고서”에서 끝내지 않고, **기준일 통제, 데이터 누수 검사, 에이전트별 신호 정규화, DMA 동적 가중치, 30개 기업 universe 백테스트, benchmark 비교**까지 연결하는 검증 모듈입니다. 이 구조 덕분에 AlphaProve는 설명 가능한 멀티에이전트 투자 판단 시스템이자, 결과를 수치로 검증할 수 있는 평가 가능한 시스템으로 제시될 수 있습니다.

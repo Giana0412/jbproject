@@ -68,11 +68,11 @@ def _resolve_macro_cutoff(cutoff: str | None) -> str | None:
 
 def _signal_to_opinion(signal: str) -> str:
     signal = str(signal or "").upper()
-    if signal == "BUY":
-        return "매수"
-    if signal == "SELL":
-        return "매도"
-    return "보유"
+    if signal == "APPROVE":
+        return "승인"
+    if signal == "REJECT":
+        return "부결"
+    return "유보·보완요청"
 
 
 def _build_macro_evidences(score_result: dict[str, Any], run_date: str) -> list[dict[str, Any]]:
@@ -214,7 +214,7 @@ def run(date: str = "latest", cutoff: str | None = "20250601", company_dir: str 
                 "watch_points": [],
             }
 
-    print("[5/6] BUY / SELL / HOLD 판단 중...")
+    print("[5/6] APPROVE / REJECT / REVIEW_REQUEST 판단 중...")
     decision_result = make_decision(score_result)
 
     # 기존 결과 삭제

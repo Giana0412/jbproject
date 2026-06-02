@@ -42,28 +42,39 @@ from typing import Any, Iterable
 
 AGENT_ORDER: tuple[str, ...] = (
     "finance",
-    "valuation",
-    "tech",
-    "market",
-    "issue",
+    "facility_leasing",
+    "liquidity",
+    "risk",
     "macro",
+    "jb_business",
+    "credit_collateral",
+    "customer_contract",
+    "tech",
+    "valuation",
+    "market",
 )
 
-LABEL_ORDER: tuple[str, ...] = ("매수", "보유", "매도")
+LABEL_ORDER: tuple[str, ...] = ("승인", "조건부 승인", "유보·보완요청", "부결")
 
 LABEL_ALIASES: dict[str, tuple[str, ...]] = {
-    "매수": ("매수", "buy", "strong_buy", "positive", "bullish", "+1", "1"),
-    "보유": ("보유", "hold", "neutral", "중립", "관망", "0"),
-    "매도": ("매도", "sell", "negative", "bearish", "avoid", "비중축소", "-1"),
+    "승인": ("승인", "approve", "approved", "accept", "positive", "bullish", "+1", "1"),
+    "조건부 승인": ("조건부 승인", "조건부승인", "conditional_approve", "conditional approval", "adjust", "조정", "0.5"),
+    "유보·보완요청": ("유보·보완요청", "유보", "보완요청", "review_request", "review", "neutral", "중립", "관망", "0"),
+    "부결": ("부결", "reject", "rejected", "decline", "negative", "bearish", "avoid", "-1"),
 }
 
 AGENT_ALIASES: dict[str, tuple[str, ...]] = {
-    "finance": ("finance", "finance_signal", "finance_auditor_signal", "재무", "재무_signal"),
-    "valuation": ("valuation", "valuation_signal", "valuation_auditor_signal", "가치평가", "밸류에이션"),
-    "tech": ("tech", "tech_signal", "tech_auditor_signal", "기술", "tech_to_value"),
-    "market": ("market", "market_signal", "market_auditor_signal", "시장"),
-    "issue": ("issue", "issue_signal", "issue_auditor_signal", "이슈"),
-    "macro": ("macro", "macro_signal", "macro_auditor_signal", "거시"),
+    "finance": ("finance", "finance_signal", "finance_auditor_signal", "재무", "상환재원", "재무_signal"),
+    "facility_leasing": ("facility_leasing", "facility", "leasing", "facility_leasing_signal", "설비", "리스", "CAPEX", "G2B"),
+    "liquidity": ("liquidity", "liquidity_signal", "유동성", "변동성", "KRX"),
+    "risk": ("risk", "risk_signal", "공시", "소송", "제재", "리스크"),
+    "macro": ("macro", "macro_signal", "macro_auditor_signal", "거시", "금리", "환율", "업황"),
+    "jb_business": ("jb_business", "jb_business", "jb_business_signal", "JB", "FIS", "DIVA", "계열사", "법령"),
+    "credit_collateral": ("credit_collateral", "credit", "collateral", "credit_collateral_signal", "담보", "보증", "우발"),
+    "customer_contract": ("customer_contract", "customer_commercialization", "customer_contract_signal", "고객", "수주", "회수", "상업화"),
+    "tech": ("tech", "tech_signal", "tech_auditor_signal", "기술", "특허", "IP", "tech_to_value"),
+    "valuation": ("valuation", "valuation_signal", "valuation_auditor_signal", "가치평가", "밸류에이션", "멀티플", "희석", "회수"),
+    "market": ("market", "market_signal", "market_auditor_signal", "시장", "Excel"),
 }
 
 TARGET_COLUMNS: tuple[str, ...] = (
@@ -128,20 +139,22 @@ def _label_to_signal(value: Any) -> float | None:
     text = str(value).strip().lower()
     if not text:
         return None
-    if text in {"매수", "buy", "strong_buy", "positive", "상향", "+1", "1"}:
+    if text in {"승인", "approve", "approved", "accept", "positive", "상향", "+1", "1"}:
         return 1.0
-    if text in {"보유", "hold", "neutral", "중립", "0"}:
+    if text in {"조건부 승인", "조건부승인", "conditional_approve", "conditional approval", "adjust", "조정", "0.5"}:
+        return 0.5
+    if text in {"유보·보완요청", "유보", "보완요청", "review_request", "review", "neutral", "중립", "0"}:
         return 0.0
-    if text in {"매도", "sell", "negative", "하향", "-1"}:
+    if text in {"부결", "reject", "rejected", "decline", "negative", "하향", "-1"}:
         return -1.0
     return None
 
 
 def normalize_recommendation_label(value: Any) -> str | None:
-    """Normalize Korean/English buy-hold-sell labels.
+    """Normalize legacy investment labels and JB deal-screening labels.
 
-    This helper never maps a numeric signal threshold to a recommendation.
-    It only normalizes labels that already exist in a packet/history file.
+    Output labels are always the JB opinion system:
+    승인 / 조건부 승인 / 유보·보완요청 / 부결.
     """
     if value is None:
         return None
@@ -152,12 +165,21 @@ def normalize_recommendation_label(value: Any) -> str | None:
     for label, aliases in LABEL_ALIASES.items():
         if low in aliases or text in aliases:
             return label
-    if "매수" in text or "buy" in low or "bullish" in low:
-        return "매수"
-    if "매도" in text or "sell" in low or "bearish" in low or "avoid" in low:
-        return "매도"
-    if "보유" in text or "hold" in low or "neutral" in low or "중립" in text or "관망" in text:
-        return "보유"
+    if "조건부" in text or "conditional" in low or "adjust" in low or "조정" in text:
+        return "조건부 승인"
+    if "승인" in text or "approve" in low or "accept" in low or "positive" in low:
+        return "승인"
+    if "부결" in text or "reject" in low or "decline" in low or "avoid" in low or "negative" in low:
+        return "부결"
+    if "유보" in text or "보완" in text or "review" in low or "neutral" in low or "중립" in text or "관망" in text:
+        return "유보·보완요청"
+    # Backward compatibility: old stock labels are converted, not preserved.
+    if "buy" in low:
+        return "승인"
+    if "sell" in low:
+        return "부결"
+    if "hold" in low:
+        return "유보·보완요청"
     return None
 
 
@@ -166,7 +188,7 @@ def _target_label(row: dict[str, Any]) -> str | None:
 
     Preferred targets are explicit labels.  If only realized return/excess-return
     columns exist, the realized sign is used as the objective outcome direction:
-    positive excess return -> 매수, negative excess return -> 매도, exactly zero -> 보유.
+    positive realized suitability -> 승인 또는 조건부 승인, negative realized suitability -> 부결, unresolved evidence -> 유보·보완요청.
     This is outcome labeling for training/evaluation, not a current signal cutoff.
     """
     for col in TARGET_COLUMNS:
@@ -180,19 +202,19 @@ def _target_label(row: dict[str, Any]) -> str | None:
             continue
         if "return" in col.lower() or "수익률" in col or "excess" in col.lower():
             if numeric > 0:
-                return "매수"
+                return "승인"
             if numeric < 0:
-                return "매도"
-            return "보유"
+                return "부결"
+            return "유보·보완요청"
     return None
 
 
 def _label_signal(label: str | None) -> float | None:
-    if label == "매수":
+    if label == "승인":
         return 1.0
-    if label == "보유":
+    if label == "유보·보완요청":
         return 0.0
-    if label == "매도":
+    if label == "부결":
         return -1.0
     return None
 
@@ -543,94 +565,73 @@ def _normalize_distribution(values: dict[str, float]) -> dict[str, float]:
 
 
 def _directional_label_from_signal(signal: float | None) -> str:
-    """Convert a signed signal to a direction without a fixed no-trade band.
-
-    This is used only when an old agent packet has no explicit categorical
-    recommendation.  Positive mass maps to Buy, negative mass maps to Sell,
-    and exact zero/missing remains Hold.  There is intentionally no fixed numeric Buy/Hold/Sell band or
-    other arbitrary middle band here.
-    """
+    """Convert a signed signal to the JB deal-screening opinion system."""
     v = _safe_float(signal)
     if v is None or not math.isfinite(v):
-        return "보유"
+        return "유보·보완요청"
+    if v >= 0.65:
+        return "승인"
     if v > 0:
-        return "매수"
+        return "조건부 승인"
     if v < 0:
-        return "매도"
-    return "보유"
+        return "부결"
+    return "유보·보완요청"
 
 
 def _signal_label_distribution(signal: float | None) -> dict[str, float]:
-    """Soft Buy/Hold/Sell distribution from a signed signal.
+    """Soft JB decision distribution from a signed domain signal."""
+    v = _clip_signal(signal)
+    if v is None:
+        return {"승인": 0.0, "조건부 승인": 0.0, "유보·보완요청": 1.0, "부결": 0.0}
 
-    The distribution is not a threshold classifier.  It keeps Hold as a
-    reject/no-trade option only when direction is unavailable or the Buy/Sell
-    direction is exactly tied.  Otherwise most probability mass follows the
-    sign of the continuous signal while the remaining mass expresses residual
-    uncertainty.
-    
-    HOLD SUPPRESSION: Calibrated to suppress over-use of Hold.  Weak but
-    directional signals preserve their direction rather than being absorbed
-    into Hold. Hold is reserved for true directional ties or missing signals.
-    """
-    v = _safe_float(signal)
-    if v is None or not math.isfinite(v):
-        return {"매수": 0.0, "보유": 1.0, "매도": 0.0}
-    v = max(-1.0, min(1.0, float(v)))
-    mag = abs(v)
-    if mag == 0:
-        return {"매수": 0.0, "보유": 1.0, "매도": 0.0}
-    # Calibration: Increase directional mass, suppress hold mass.
-    # Previous: directional_mass = 0.50 + 0.45 * mag, hold_mass = 1.0 - directional_mass
-    # Problem: Weak signals (mag=0.1) gave ~45% hold, causing mechanical Hold at portfolio level.
-    # Solution: 
-    #   - More aggressive directional weighting: 0.65 + 0.30 * mag
-    #   - Ensures even weak signals preserve direction (min 65% directional)
-    #   - Remaining hold_mass capped and decreases with signal strength
-    directional_mass = 0.65 + 0.30 * mag
-    hold_mass = max(0.05, 1.0 - directional_mass)  # Min 5% hold to avoid hard binary
+    mag = min(1.0, abs(v))
+    if v >= 0.65:
+        approve = 0.65 + 0.30 * ((mag - 0.65) / 0.35)
+        conditional = max(0.05, 1.0 - approve - 0.05)
+        return _normalize_distribution({
+            "승인": approve,
+            "조건부 승인": conditional,
+            "유보·보완요청": 0.05,
+            "부결": 0.0,
+        })
     if v > 0:
-        return {"매수": directional_mass, "보유": hold_mass, "매도": 0.0}
-    return {"매수": 0.0, "보유": hold_mass, "매도": directional_mass}
+        return _normalize_distribution({
+            "승인": 0.10 * mag,
+            "조건부 승인": 0.55 + 0.25 * mag,
+            "유보·보완요청": 0.35 - 0.15 * mag,
+            "부결": 0.0,
+        })
+    if v < 0:
+        return _normalize_distribution({
+            "승인": 0.0,
+            "조건부 승인": 0.05,
+            "유보·보완요청": max(0.05, 0.35 - 0.15 * mag),
+            "부결": 0.60 + 0.30 * mag,
+        })
+    return {"승인": 0.0, "조건부 승인": 0.0, "유보·보완요청": 1.0, "부결": 0.0}
 
 
 def _label_from_distribution(dist: dict[str, float], *, signal: float | None = None) -> str:
-    """Select a label from posterior probabilities without fixed thresholds.
+    """Select the highest-posterior JB decision label.
 
-    HOLD SUPPRESSION RULE:
-    - If Buy and Sell posterior masses are tied within 0.15 probability, Hold is used as reject/no-trade.
-    - Otherwise the stronger directional mass wins even when Hold is numerically large.
-    - This prevents weak-but-directional signals from being absorbed into mechanical Hold.
-    - When both Buy and Sell are 0 and signal is unavailable, use directional_label fallback.
+    The final opinion system is not a stock recommendation. The allowed labels
+    are 승인 / 조건부 승인 / 유보·보완요청 / 부결.
     """
-    buy = float(dist.get("매수", 0.0) or 0.0)
-    sell = float(dist.get("매도", 0.0) or 0.0)
-    hold = float(dist.get("보유", 0.0) or 0.0)
-    
-    # Suppress mechanical Hold when direction is identifiable.
-    # Check if posterior is genuinely tied (within tie tolerance) vs. one direction is stronger.
-    tie_tolerance = 0.15
-    if abs(buy - sell) > tie_tolerance:
-        # Clear directional winner; suppress Hold even if numerically large.
-        return "매수" if buy > sell else "매도"
-    
-    # Genuine posterior tie: neither Buy nor Sell is clearly winning.
-    if abs(buy - sell) <= tie_tolerance and buy > 0.0 and sell > 0.0:
-        # Both directions have meaningful probability; Hold is justify as reject/no-trade.
-        return "보유"
-    
-    # One or both directions are absent; fall back to signal direction.
-    if buy == 0.0 and sell == 0.0:
-        return _directional_label_from_signal(signal)
-    
-    # If only one direction is present (other is zero), use that direction.
-    if buy > sell:
-        return "매수"
-    if sell > buy:
-        return "매도"
-    
-    # Fallback: signal-based.
-    return _directional_label_from_signal(signal)
+    normalized = _normalize_distribution(dist)
+    max_value = max(normalized.values()) if normalized else 0.0
+    winners = [label for label in LABEL_ORDER if abs(normalized.get(label, 0.0) - max_value) <= 1e-12]
+    if len(winners) == 1:
+        return winners[0]
+
+    directional = _directional_label_from_signal(signal)
+    if directional in winners:
+        return directional
+
+    # Conservative tie-break order for a financial screening workflow.
+    for label in ("유보·보완요청", "조건부 승인", "부결", "승인"):
+        if label in winners:
+            return label
+    return "유보·보완요청"
 
 
 def _empirical_label_distribution(
@@ -646,7 +647,7 @@ def _empirical_label_distribution(
     Preferred calibration is categorical: P(y | current_label).  When an old
     packet has no categorical label, a nonparametric empirical calibration uses
     historical rows with similar continuous signal values.  This still avoids a
-    hard buy/hold/sell cutoff on the current weighted signal.
+    hard approval/conditional approval/review request/rejection cutoff on the current weighted signal.
     """
     counts = {label: float(smoothing) for label in LABEL_ORDER}
     used = 0
@@ -763,7 +764,7 @@ def compute_dma_label_posterior(
             current_dist[current_label] = 1.0
             current_source = "current_label_one_hot"
         else:
-            # Old packets often have no explicit Buy/Hold/Sell label.  The v49
+            # Old packets often have no explicit Approval / Conditional Approval / Review Request / Rejection label.  The v49
             # placeholder set those packets to Hold, which made Hold dominate.
             # v50 instead converts the continuous agent signal into a soft
             # directional probability distribution with Hold reserved for exact
@@ -809,8 +810,8 @@ def compute_dma_label_posterior(
     current_posterior = _normalize_distribution(current_posterior)
     calibrated_posterior = _normalize_distribution(calibrated_posterior)
 
-    final_label = _label_from_distribution(current_posterior) if current_posterior else "보유"
-    calibrated_final_label = _label_from_distribution(calibrated_posterior) if calibrated_posterior else "보유"
+    final_label = _label_from_distribution(current_posterior) if current_posterior else "유보·보완요청"
+    calibrated_final_label = _label_from_distribution(calibrated_posterior) if calibrated_posterior else "유보·보완요청"
 
     rounded_current = {
         label: round(float(current_posterior.get(label, 0.0) or 0.0), 6)

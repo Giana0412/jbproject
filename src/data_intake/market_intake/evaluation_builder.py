@@ -898,9 +898,9 @@ def build_integrated_market_tables(
                     "market_recommendation": rec,
                     "market_weighted_signal": clip_signal(combined * (reliability if reliability > 0 else 1.0)),
                     "signal_reliability": float(max(0.0, min(1.0, reliability))),
-                    "prob_sell": probs.get("매도", np.nan),
-                    "prob_hold": probs.get("보유", np.nan),
-                    "prob_buy": probs.get("매수", np.nan),
+                    "prob_sell": probs.get("부결", np.nan),
+                    "prob_hold": probs.get("유보·보완요청", np.nan),
+                    "prob_buy": probs.get("승인", np.nan),
                     "evidence_note": "price technical + sector-cycle proxy + issue news current/lag window + market DB/workbook sensitivity; all rows are generated at or before as_of_date.",
                     "source_files": ";".join(sorted(set(str(row.get("source_files", "")).split(";") + [str(sens.get("source_files", ""))]))).strip(";"),
                 })

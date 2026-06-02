@@ -2,7 +2,7 @@
 
 ## 1. 역할
 
-Chair Agent는 Finance, Market, Tech, Valuation, Issue, Macro, Auditor 결과를 종합해 개인투자자용 최종 보고서를 작성한다. Chair의 목적은 raw JSON을 길게 붙이는 것이 아니라, **서로 충돌하는 근거를 조정하고 최종 매수/보유/매도 의견과 이유를 설명하는 것**이다.
+Chair Agent는 Finance, Market, Tech, Valuation, Issue, Macro, Auditor 결과를 종합해 개인투자자용 최종 보고서를 작성한다. Chair의 목적은 raw JSON을 길게 붙이는 것이 아니라, **서로 충돌하는 근거를 조정하고 최종 승인/조건부 승인/유보·보완요청/부결 의견과 이유를 설명하는 것**이다.
 
 ## 공통 데이터 레이어 정의
 
@@ -37,7 +37,7 @@ data/반도체/<회사명>/auditor/first_auditor/first_auditor_receipt.json
 | raw packet 불변 | 전문 에이전트가 만든 원본 JSON을 수정하지 않고 Chair 단계에서 재구성만 수행 |
 | internal score 비노출 | raw_passed, stage score, confidence 내부값, claim/evidence dump를 최종 보고서에 남발하지 않음 |
 | 최종 label 보존 | Auditor/DMA가 제공한 final label hint를 재계산하지 않고 그대로 사용 |
-| Hold 설명 의무 | 보유라면 “왜 거래하지 않는 선택인지”를 명확히 설명 |
+| 유보·보완요청 설명 의무 | 유보·보완요청이라면 “왜 거래하지 않는 선택인지”를 명확히 설명 |
 | 충돌 해석 | Finance vs Valuation, Tech vs Valuation, Issue vs Market/Macro 충돌을 별도 섹션에서 설명 |
 
 ## Auditor/Chair DMA 핵심 수식과 판단 정책
@@ -49,9 +49,9 @@ AlphaProve의 최종 판단은 고정 가중치로 “재무 30%, 시장 25%”�
 | DMA 예측 prior | `π_pred,i = π_prev,i^α / Σj π_prev,j^α` | 이전 posterior를 forgetting factor `α`로 완만하게 갱신. 기본 α는 0.99 |
 | DMA posterior | `π_post,i = π_pred,i × predictive_likelihood_i / Σj(π_pred,j × predictive_likelihood_j)` | 과거 실현 방향/수익률 history가 있으면 실제 예측력 기반으로 가중치 조정 |
 | history 미존재 시 | `1 / available_agents` | 임의 가중치를 만들지 않고 사용 가능한 에이전트 균등 prior 사용 |
-| current label posterior | `P_current(y=c|F_t)=Σi π_i,t × I(label_i,t=c)` | 현재 각 에이전트의 매수/보유/매도 label을 DMA 가중치로 합산 |
-| 보유 정책 | Hold는 중립 점수대가 아니라 `reject/no-trade` | 매수/매도 posterior가 묶이거나, 정보 부족·근거 충돌·비용 대비 edge 부족일 때만 보유 |
-| weak signal 정책 | 약한 양수는 매수 방향, 약한 음수는 매도 방향 유지 | 기계적 보유 과다를 줄이고 방향성 있는 근거를 보존 |
+| current label posterior | `P_current(y=c|F_t)=Σi π_i,t × I(label_i,t=c)` | 현재 각 에이전트의 승인/조건부 승인/유보·보완요청/부결 label을 DMA 가중치로 합산 |
+| 유보·보완요청 정책 | 유보·보완요청은 중립 점수대가 아니라 `reject/no-trade` | 승인/부결 posterior가 묶이거나, 정보 부족·근거 충돌·비용 대비 edge 부족일 때만 유보·보완요청 |
+| weak signal 정책 | 약한 양수는 조건부 승인 방향, 약한 음수는 부결 방향으로 보수적으로 해석 | 기계적 중립 판정을 줄이고 보완요청 사유를 명확히 보존 |
 
 ## 4. Chair 보고서 구조
 
@@ -59,7 +59,7 @@ AlphaProve의 최종 판단은 고정 가중치로 “재무 30%, 시장 25%”�
 # <회사명> 개인투자자용 종합 투자 보고서
 
 ## 1. 최종 의견
-- 최종 의견: 매수/보유/매도
+- 최종 의견: 승인/조건부 승인/유보·보완요청/부결
 - 한 줄 결론
 - 판단 근거 요약
 
@@ -108,4 +108,4 @@ data/반도체/<회사명>/chair/quality/chair_report_quality.md
 
 - Chair는 단순 요약기가 아니라 6개 전문 관점의 충돌을 정리하는 의사결정 레이어다.
 - 최종 보고서는 개인투자자용으로 내부 검증점수와 복잡한 JSON을 숨기고, “무엇을 확인하고 투자해야 하는가”를 중심으로 작성된다.
-- DMA와 Auditor가 결합되어 매수/보유/매도 의견이 기계적 임의 가중치가 아니라 근거 기반 posterior에서 나온다.
+- DMA와 Auditor가 결합되어 승인/조건부 승인/유보·보완요청/부결 의견이 기계적 임의 가중치가 아니라 근거 기반 posterior에서 나온다.

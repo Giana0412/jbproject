@@ -34,7 +34,7 @@ REPORT_STRUCTURE_TEMPLATE = f"""
 # {{company}} 개인투자자용 종합 투자 보고서
 
 ## 1. 최종 의견
-- 최종 의견: 매수/보유/매도 중 코드가 제공한 최종 label을 그대로 사용
+- 최종 의견: 승인/조건부 승인/유보·보완요청/부결 중 코드가 제공한 최종 label을 그대로 사용
 - 한 줄 결론:
 - 판단 근거 요약:
 
@@ -133,8 +133,8 @@ def _extract_final_label(auditor_summary: Any, opinions: Any) -> str:
                 ])
     for item in candidates:
         text = str(item or "").strip()
-        if text in {"매수", "보유", "매도", "BUY", "HOLD", "SELL"}:
-            return {"BUY": "매수", "HOLD": "보유", "SELL": "매도"}.get(text, text)
+        if text in {"승인", "유보·보완요청", "부결", "APPROVE", "REVIEW_REQUEST", "REJECT"}:
+            return {"APPROVE": "승인", "REVIEW_REQUEST": "유보·보완요청", "REJECT": "부결"}.get(text, text)
     return "Use the DMA/reject-option final label in the packet"
 
 

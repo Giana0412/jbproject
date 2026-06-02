@@ -75,22 +75,22 @@ def _to_float(value: Any) -> float | None:
 def _recommendation_from_signal(value: Any) -> str:
     x = _to_float(value)
     if x is None:
-        return "보유"
+        return "유보·보완요청"
     if x > 0:
-        return "매수"
+        return "승인"
     if x < 0:
-        return "매도"
-    return "보유"
+        return "부결"
+    return "유보·보완요청"
 
 
 def _normalize_recommendation(value: Any, fallback_signal: Any = None) -> str:
     text = str(value or "").strip().lower()
-    if text in {"buy", "long", "매수", "상향"}:
-        return "매수"
-    if text in {"sell", "short", "매도", "하향"}:
-        return "매도"
-    if text in {"hold", "neutral", "보유", "중립", "관망"}:
-        return "보유"
+    if text in {"buy", "long", "승인", "상향"}:
+        return "승인"
+    if text in {"sell", "short", "부결", "하향"}:
+        return "부결"
+    if text in {"hold", "neutral", "유보·보완요청", "중립", "관망"}:
+        return "유보·보완요청"
     return _recommendation_from_signal(fallback_signal)
 
 
