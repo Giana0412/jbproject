@@ -13,7 +13,7 @@ from common.output_paths import agent_output_path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 
-RECOMMENDATIONS = ("매수", "보유", "매도")
+RECOMMENDATIONS = ("승인", "유보·보완요청", "부결")
 AGENT_SECTIONS = {
     "finance": "재무 분석",
     "market": "시장 분석",
@@ -95,9 +95,9 @@ def parse_final_recommendation(text: str) -> Optional[str]:
     sec = _section(text, "## 1. 최종 추천") or text[:1500]
     rec = _first_match(
         [
-            r"\*\*(매수|보유|매도)\*\*",
-            r"최종\s*추천[^\n]*(매수|보유|매도)",
-            r"\b(매수|보유|매도)\b",
+            r"\*\*(승인|조건부 승인|유보·보완요청|부결)\*\*",
+            r"최종\s*추천[^\n]*(승인|조건부 승인|유보·보완요청|부결)",
+            r"\b(승인|조건부 승인|유보·보완요청|부결)\b",
         ],
         sec,
     )
@@ -125,15 +125,15 @@ def expected_recommendation_from_weighted_sum(weighted_sum: Optional[float]) -> 
 
     The final report should use the Auditor/Chair probability recommendation.
     This helper is retained only for quality diagnostics; it no longer recreates
-    Buy/Hold/Sell from arbitrary ±0.25 thresholds.
+    Approval / Conditional Approval / Review Request / Rejection from arbitrary ±0.25 thresholds.
     """
     if weighted_sum is None or not math.isfinite(weighted_sum):
         return None
     if weighted_sum > 0:
-        return "매수"
+        return "승인"
     if weighted_sum < 0:
-        return "매도"
-    return "보유"
+        return "부결"
+    return "유보·보완요청"
 
 
 def parse_agent_opinions(text: str) -> Dict[str, Optional[str]]:
@@ -142,8 +142,8 @@ def parse_agent_opinions(text: str) -> Dict[str, Optional[str]]:
         sec = _section(text, f"### {label}")
         opinion = _first_match(
             [
-                r"-\s*\*\*의견:\*\*\s*(매수|보유|매도)",
-                r"의견[^\n]*(매수|보유|매도)",
+                r"-\s*\*\*의견:\*\*\s*(승인|조건부 승인|유보·보완요청|부결)",
+                r"의견[^\n]*(승인|조건부 승인|유보·보완요청|부결)",
             ],
             sec,
         )
@@ -253,7 +253,7 @@ def evaluate_chair_report(
             category="agent_coverage",
             message="하위 에이전트 의견 섹션 일부가 누락되거나 의견값이 파싱되지 않았습니다.",
             evidence=", ".join(missing_agents),
-            recommendation="각 섹션에 '- **의견:** 매수/보유/매도' 형식으로 표시하세요.",
+            recommendation="각 섹션에 '- **의견:** 승인/조건부 승인/유보·보완요청/부결' 형식으로 표시하세요.",
         ))
     metrics.append(_metric("하위 에이전트 커버리지", coverage_score, 15, coverage_details))
 
@@ -272,8 +272,8 @@ def evaluate_chair_report(
             severity="critical",
             category="recommendation",
             message="최종 추천이 명확히 표시되지 않았습니다.",
-            evidence="## 1. 최종 추천 섹션에서 매수/보유/매도 파싱 실패",
-            recommendation="최종 추천은 '**보유**'처럼 굵게 명시하세요.",
+            evidence="## 1. 최종 추천 섹션에서 승인/조건부 승인/유보·보완요청/부결 파싱 실패",
+            recommendation="최종 추천은 '**유보·보완요청**'처럼 굵게 명시하세요.",
         ))
     if final_rec and expected_rec and final_rec != expected_rec:
         if "보수 조정" in text or "조정" in _section(text, "## 2. 최종 추천 산정 근거"):

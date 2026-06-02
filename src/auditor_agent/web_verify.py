@@ -922,7 +922,6 @@ def run_web_crosscheck(
     )
 
     return {
-        "packet_version": "web_verify_v4_naver_serper_deepseek_claim_level",
         "checked": checked,
         "pass": passed,
         "score": round(total_score, 4),

@@ -47,9 +47,9 @@ def _score_from_reference(summary: dict[str, Any]) -> float:
         # 원천 후보 파일의 score scale이 0~1 또는 0~100 모두 가능하므로 자동 보정.
         return _clip(score * 100.0 if score <= 1.5 else score)
     label = str(row.get("valuation_proxy_label") or row.get("valuation_pred_label") or "").upper()
-    if "ATTRACTIVE" in label or "BUY" in label:
+    if "ATTRACTIVE" in label or "APPROVE" in label:
         return 70.0
-    if "UNATTRACTIVE" in label or "SELL" in label:
+    if "UNATTRACTIVE" in label or "REJECT" in label:
         return 35.0
     return 50.0
 

@@ -3,13 +3,13 @@ from __future__ import annotations
 """First Auditor with 3-stage deterministic validation.
 
 Design goals for the current AlphaProve pipeline:
-- Do not edit Finance/Market/Tech/Valuation/Issue/Macro agent code.
+- Do not edit the 11 JB specialist agent domain logic in this connection-only patch.
 - Keep specialist raw outputs intact, but generate compact Chair-facing packets.
 - Remove the old web-verification dependency from the Auditor path.
 - Validate in three internal stages:
   1) basic hallucination / number-unit / source-scope / internal-consistency guardrails,
   2) literature- and IB/deep-tech-framework based coverage validation,
-  3) quantitative 매수/보유/매도 decision readiness before Chair.
+  3) quantitative JB decision readiness before Chair.
 """
 
 import json
@@ -26,7 +26,7 @@ from .dynamic_model_averaging import compute_signal_dma_weights
 from .packet_sanitizer import build_compact_agent_packet, persist_compact_packets
 from .sources import collect_source_context
 
-EXPECTED_AGENTS = ["finance", "market", "tech", "valuation", "issue", "macro"]
+EXPECTED_AGENTS = ['finance', 'facility_leasing', 'liquidity', 'risk', 'macro', 'jb_business', 'credit_collateral', 'customer_contract', 'tech', 'valuation', 'market']
 
 BLOCK_PHRASES = [
     "입력해 주시면",
@@ -43,7 +43,7 @@ IRRELEVANT_NOISE_TERMS = [
     "부동산 매물", "중고거래", "사주", "운세",
 ]
 
-ALLOWED_URL_OR_API_AGENTS = {"issue", "market", "macro"}
+ALLOWED_URL_OR_API_AGENTS = {"market", "macro", "risk", "liquidity"}
 
 MONEY_UNITS = {"조원": 1_000_000_000_000, "억원": 100_000_000, "만원": 10_000, "원": 1}
 NUM_RE = re.compile(r"[-+]?\d+(?:,\d{3})*(?:\.\d+)?\s*(?:조원|억원|만원|원|%|배|건|명|년|월|일|회|점)?")
@@ -353,9 +353,9 @@ CONSISTENCY_METRIC_ALIASES: dict[str, list[str]] = {
 }
 
 DECISION_FIELD_HINTS = ("opinion", "recommendation", "decision", "signal", "투자의견", "판단")
-BUY_WORDS = {"매수", "buy", "positive", "bullish"}
-SELL_WORDS = {"매도", "sell", "negative", "bearish"}
-HOLD_WORDS = {"보유", "hold", "neutral"}
+APPROVAL_WORDS = {"승인", "approve", "positive", "bullish"}
+REJECTION_WORDS = {"부결", "reject", "negative", "bearish"}
+REVIEW_REQUEST_WORDS = {"유보·보완요청", "review", "neutral"}
 
 
 def _metric_bucket(path: str) -> str | None:
@@ -409,14 +409,14 @@ def _consistency_guardrail(packet: dict[str, Any], company: str) -> dict[str, An
                     decision_texts.append(text)
     decision_blob = " ".join(decision_texts)
     if decision_blob:
-        has_buy = _has_any_word(decision_blob, BUY_WORDS)
-        has_sell = _has_any_word(decision_blob, SELL_WORDS)
-        has_hold = _has_any_word(decision_blob, HOLD_WORDS)
-        if has_buy and has_sell:
+        has_approval = _has_any_word(decision_blob, APPROVAL_WORDS)
+        has_rejection = _has_any_word(decision_blob, REJECTION_WORDS)
+        has_review_request = _has_any_word(decision_blob, REVIEW_REQUEST_WORDS)
+        if has_approval and has_rejection:
             issues.append("contradictory buy/sell labels detected in legacy decision-like fields")
-        elif has_buy and has_hold:
+        elif has_approval and has_review_request:
             warnings.append("buy and hold labels both appear in legacy decision-like fields")
-        elif has_sell and has_hold:
+        elif has_rejection and has_review_request:
             warnings.append("sell and hold labels both appear in legacy decision-like fields")
 
     # 3) Confidence range sanity for legacy fields.
@@ -535,9 +535,33 @@ FRAMEWORK_LIBRARY: dict[str, list[str]] = {
         "IB financing risk: CB/BW overhang, paid-in capital increase, dilution, refinancing pressure",
         "deep-tech finance: R&D must be interpreted with cash-flow and scale-up funding capacity",
     ],
-    "market": [
-        "return-risk-liquidity-volatility decomposition",
-        "market signal must be separated from company fundamentals and news noise",
+    "facility_leasing": [
+        "CAPEX, facility, leasing, and G2B procurement feasibility coverage",
+        "lease/loan repayment structure and asset utilization linkage",
+    ],
+    "liquidity": [
+        "KRX liquidity, volatility, turnover, and marketability coverage",
+        "cash-exit feasibility under trading-volume and price-volatility constraints",
+    ],
+    "risk": [
+        "disclosure, litigation, sanctions, regulatory and adverse-event coverage",
+        "risk events must be separated from ordinary business noise",
+    ],
+    "macro": [
+        "macro transmission: FX, rates, demand cycle, materials, supply-chain constraints",
+        "macro is supporting context, not direct company earnings evidence",
+    ],
+    "jb_business": [
+        "JB group strategic fit, affiliate capacity, FIS/DIVA alignment, and legal/regulatory feasibility",
+        "deal should be checked against bank/capital/investment affiliate ownership and risk appetite",
+    ],
+    "credit_collateral": [
+        "creditworthiness, collateral, guarantee, covenant, contingent-liability, and recovery coverage",
+        "security package and downside protection must support approval or conditional approval",
+    ],
+    "customer_contract": [
+        "customer adoption, signed contract, order backlog, receivable collection, and commercialization coverage",
+        "commercial evidence should connect to cash recovery and repayment source",
     ],
     "tech": [
         "Financing Deep Tech: technology validation, first pilot, first commercial contract, early commercialization, scale-up",
@@ -549,30 +573,60 @@ FRAMEWORK_LIBRARY: dict[str, list[str]] = {
         "DCF/WACC/Peer Comps/Sensitivity model consistency",
         "IB practice: IPO/ECM/DCM/PF/PEF scenario and dilution/overhang checks",
     ],
-    "issue": [
-        "company-relevant event classification: positive/neutral/negative, source URL, impact path, watch point",
-        "noise filtering: unrelated hobbies/celebrity/general sector chatter cannot be investment evidence",
-    ],
-    "macro": [
-        "semiconductor macro transmission: FX, rates, demand cycle, materials, supply-chain constraints",
-        "macro is supporting context, not direct company earnings evidence",
+    "market": [
+        "return-risk-liquidity-volatility decomposition",
+        "market signal must be separated from company fundamentals and news noise",
     ],
 }
-
 COVERAGE_KEYWORDS: dict[str, list[tuple[str, list[str]]]] = {
     "finance": [
         ("growth", ["매출성장", "성장률", "sales_growth"]),
         ("profitability", ["영업이익률", "ROE", "마진", "operating_margin"]),
-        ("cash_flow", ["FCF", "현금흐름", "free_cash_flow"]),
+        ("cash_flow", ["FCF", "현금흐름", "상환재원", "free_cash_flow"]),
         ("leverage", ["부채비율", "debt_ratio", "차입"]),
         ("volatility", ["MDD", "변동성", "annual_return"]),
         ("capital_dilution", ["CB", "BW", "메자닌", "유상증자", "희석", "오버행", "전환가액"]),
     ],
-    "market": [
-        ("return", ["수익률", "return", "종가", "latest_close"]),
-        ("drawdown", ["MDD", "낙폭", "drawdown"]),
-        ("liquidity", ["거래량", "volume", "liquidity"]),
-        ("volatility", ["변동성", "vkospi", "volatility"]),
+    "facility_leasing": [
+        ("capex", ["CAPEX", "설비", "facility", "투자"]),
+        ("leasing", ["리스", "leasing", "임대", "할부"]),
+        ("g2b", ["G2B", "조달", "공공", "입찰"]),
+        ("asset_use", ["가동률", "활용", "담보", "자산"]),
+    ],
+    "liquidity": [
+        ("krx", ["KRX", "거래소", "종가", "거래대금"]),
+        ("liquidity", ["유동성", "거래량", "turnover", "volume"]),
+        ("volatility", ["변동성", "MDD", "낙폭", "volatility"]),
+        ("marketability", ["환금성", "시장성", "매각", "exit"]),
+    ],
+    "risk": [
+        ("disclosure", ["공시", "DART", "보고서", "정정"]),
+        ("litigation", ["소송", "분쟁", "litigation"]),
+        ("sanction", ["제재", "과징금", "처분", "sanction"]),
+        ("adverse_event", ["부도", "상장폐지", "횡령", "배임", "위험"]),
+    ],
+    "macro": [
+        ("rates_fx", ["금리", "환율", "달러", "원/달러", "rate", "FX"]),
+        ("cycle", ["반도체", "수요", "재고", "cycle", "업황"]),
+        ("supply_chain", ["희토류", "헬륨", "공급망", "소재", "관세"]),
+    ],
+    "jb_business": [
+        ("jb_group", ["JB", "전북은행", "광주은행", "JB우리캐피탈", "JB자산운용", "JB인베스트먼트"]),
+        ("fit", ["전략", "적합", "fit", "계열사", "포트폴리오"]),
+        ("fis_diva", ["FIS", "DIVA", "법령", "규정"]),
+        ("risk_capacity", ["여력", "한도", "승인", "조건부"]),
+    ],
+    "credit_collateral": [
+        ("credit", ["신용", "credit", "등급", "상환"]),
+        ("collateral", ["담보", "collateral", "질권", "저당"]),
+        ("guarantee", ["보증", "guarantee", "보증서"]),
+        ("contingent", ["우발", "covenant", "약정", "부외"]),
+    ],
+    "customer_contract": [
+        ("customer", ["고객", "customer", "거래처", "레퍼런스"]),
+        ("contract", ["수주", "계약", "order", "backlog"]),
+        ("collection", ["회수", "매출채권", "대금", "collection"]),
+        ("commercialization", ["상업화", "사업화", "양산", "채택"]),
     ],
     "tech": [
         ("technology", ["기술", "공정", "소재", "패키징", "제품"]),
@@ -586,16 +640,13 @@ COVERAGE_KEYWORDS: dict[str, list[tuple[str, list[str]]]] = {
         ("wacc", ["WACC", "할인율"]),
         ("peer", ["Peer", "comps", "EV/EBITDA", "PER"]),
         ("sensitivity", ["민감도", "sensitivity"]),
+        ("dilution_recovery", ["희석", "회수", "multiple", "멀티플"]),
     ],
-    "issue": [
-        ("source", ["http", "뉴스", "RSS", "url", "source"]),
-        ("impact", ["영향", "리스크", "수혜", "주가", "실적"]),
-        ("watch", ["체크", "watch", "추적"]),
-    ],
-    "macro": [
-        ("rates_fx", ["금리", "환율", "달러", "원/달러", "rate", "FX"]),
-        ("cycle", ["반도체", "수요", "재고", "cycle", "업황"]),
-        ("supply_chain", ["희토류", "헬륨", "공급망", "소재", "관세"]),
+    "market": [
+        ("return", ["수익률", "return", "종가", "latest_close"]),
+        ("drawdown", ["MDD", "낙폭", "drawdown"]),
+        ("liquidity", ["거래량", "volume", "liquidity"]),
+        ("volatility", ["변동성", "vkospi", "volatility"]),
     ],
 }
 
@@ -913,7 +964,7 @@ def _run_3stage_validation(company_dir: str, company: str, opinions: list[dict[s
                 "issues": ["missing agent packet"],
                 "supported_claims": [],
                 "unsupported_claims": ["missing agent packet"],
-                "decision": {"agent": agent, "signal": 0.0, "recommendation": "보유", "basis": []},
+                "decision": {"agent": agent, "signal": 0.0, "recommendation": "유보·보완요청", "basis": []},
             }
             continue
         result = _audit_one_agent(agent, packet, company=company, source_context=source_context)
@@ -980,7 +1031,7 @@ def run_first_auditor(
     sequential 3-stage validation pass:
       1) numeric/unit/source-scope/internal-consistency guardrail,
       2) deep-tech/IB/literature framework validation,
-      3) quantitative BUY/HOLD/SELL Chair-handoff decision.
+      3) quantitative 승인/조건부 승인/유보·보완요청/부결 Chair-handoff decision.
     """
     company_dir = str(company_dir or "").strip()
     company = str(company or "").strip()
@@ -1003,7 +1054,6 @@ def run_first_auditor(
     repair_paths = _write_repair_requests(company_dir, company, final_result, by_agent) if not final_result.get("passed") else {}
 
     row = {
-        "packet_version": "first_auditor_fixed_3stage_local_v2",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "company_dir": company_dir,
         "company": company,

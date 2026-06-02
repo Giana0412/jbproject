@@ -37,7 +37,7 @@ def export_market_excel(reports: dict) -> str:
                 "시장모멘텀_근거": scoring.get("시장모멘텀", {}).get("reason", ""),
             })
         else:
-            rows.append({"기업명": company, "투자의견": "보유", "총점": 0})
+            rows.append({"기업명": company, "투자의견": "유보·보완요청", "총점": 0})
 
     companies_str = "_".join(list(reports.keys())[:2])
     fname = f"market_report_{companies_str}.xlsx"
@@ -65,7 +65,7 @@ def export_final_excel(reports: dict) -> str:
             scoring = analysis.get("scoring", {})
             llm_rows.append({
                 "기업명":     company,
-                "투자의견":   analysis.get("opinion", "보유"),
+                "투자의견":   analysis.get("opinion", "유보·보완요청"),
                 "총점":       analysis.get("total_score", 0),
                 "거시환경":   scoring.get("거시환경",  {}).get("score", 0),
                 "산업매력도": scoring.get("산업매력도", {}).get("score", 0),
@@ -75,7 +75,7 @@ def export_final_excel(reports: dict) -> str:
                 "요약":       analysis.get("summary", ""),
             })
         else:
-            llm_rows.append({"기업명": company, "투자의견": "보유", "총점": 0})
+            llm_rows.append({"기업명": company, "투자의견": "유보·보완요청", "총점": 0})
 
     df_llm = pd.DataFrame(llm_rows)
 

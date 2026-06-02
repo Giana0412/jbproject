@@ -213,9 +213,9 @@ def _tokens(text: str) -> set[str]:
         "필요",
         "상태",
         "가능성",
-        "보유",
-        "매수",
-        "매도",
+        "유보·보완요청",
+        "승인",
+        "부결",
         "관망",
         "권고",
         "기업",
@@ -726,8 +726,6 @@ def enforce_evidence_contract(
     packet["claims"] = normalized_claims
     packet["evidences"] = normalized_evidences
     packet["evidence"] = normalized_evidences
-    packet.setdefault("packet_version", "grounded_agent_v1")
-
     return packet
 
 

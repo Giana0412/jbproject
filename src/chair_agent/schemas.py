@@ -16,7 +16,7 @@ class AgentOpinion(BaseModel):
     )
     company: str = Field(description="분석 대상 기업명")
     opinion: str = Field(
-        description="매수 / 보유 / 매도 / 해당없음 중 하나",
+        description="승인 / 조건부 승인 / 유보·보완요청 / 부결 / 해당없음 중 하나",
     )
     summary: str = Field(description="핵심 요약 (1~3문장)")
     key_points: List[str] = Field(default_factory=list, description="핵심 포인트")

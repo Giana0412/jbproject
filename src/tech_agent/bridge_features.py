@@ -166,10 +166,10 @@ def _grade(score: float) -> str:
 
 def _opinion_from_bridge(tech_total: int, bridge_score: float) -> str:
     if bridge_score >= 72 and tech_total >= 26:
-        return "매수"
+        return "승인"
     if bridge_score < 42 or tech_total < 14:
-        return "매도"
-    return "보유"
+        return "부결"
+    return "유보·보완요청"
 
 
 def build_bridge_payload(

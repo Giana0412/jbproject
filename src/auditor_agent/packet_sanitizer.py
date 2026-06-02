@@ -494,16 +494,16 @@ def _agent_view_reference(packet: dict[str, Any]) -> str | None:
     candidates.extend([raw.get("opinion"), raw.get("final_opinion"), raw.get("recommendation"), raw.get("investment_view")])
     for value in candidates:
         text = str(value or "").strip()
-        for label in ("매수", "보유", "매도"):
+        for label in ("승인", "유보·보완요청", "부결"):
             if label in text:
                 return label
         upper = text.upper()
-        if "BUY" in upper:
-            return "매수"
-        if "SELL" in upper:
-            return "매도"
-        if "HOLD" in upper:
-            return "보유"
+        if "APPROVE" in upper:
+            return "승인"
+        if "REJECT" in upper:
+            return "부결"
+        if "REVIEW_REQUEST" in upper:
+            return "유보·보완요청"
     return None
 
 
@@ -757,7 +757,7 @@ def _valuation_analysis(packet: dict[str, Any], company: str | None = None, comp
     up_num = _to_float(upside)
     up_pp = up_num * 100 if up_num is not None and -2 <= up_num <= 2 else up_num
     if up_pp is not None and abs(up_pp) < 10:
-        risks.append("DCF 괴리율이 ±10% 이내라 안전마진이 크지 않아 매수/매도보다 보유 판단에 가깝습니다.")
+        risks.append("DCF 괴리율이 ±10% 이내라 안전마진이 크지 않아 승인/부결보다 유보·보완요청 판단에 가깝습니다.")
     if wacc_value is not None and (_to_float(wacc_value) or 0) >= 0.10:
         risks.append(f"WACC가 {_fmt_pct(wacc_value)}로 높아 장기 현금흐름 가정 변화에 민감합니다.")
     if credit_label and "RISK" in str(credit_label).upper() and "LOW" not in str(credit_label).upper():
@@ -1004,7 +1004,6 @@ def persist_compact_packets(
         paths[agent] = str(path)
 
     bundle = {
-        "packet_version": "auditor_chair_compact_packets_v5_peer_aware",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "company_dir": company_dir,
         "company": company,

@@ -699,10 +699,10 @@ def build_claims_and_evidences(
 
 def _opinion(total_score: int) -> str:
     if total_score >= 29:
-        return "매수"
+        return "승인"
     if total_score >= 18:
-        return "보유"
-    return "매도"
+        return "유보·보완요청"
+    return "부결"
 
 
 def _best_item_line(item: dict[str, Any]) -> str:
@@ -813,7 +813,7 @@ def write_outputs(
         ],
         "limitations": [
             "tech_template.xlsx의 기업별 예시값은 복사 근거로 사용하지 않고, 대출처·중출처·정량화 규칙만 추출 설계로 사용합니다.",
-            "기술 점수만으로 매수/매도 결론을 만들지 않고 Tech-to-Value Bridge로 고객 채택·양산·매출 전환·FCF 연결성을 확인합니다.",
+            "기술 점수만으로 승인/부결 결론을 만들지 않고 Tech-to-Value Bridge로 고객 채택·양산·매출 전환·FCF 연결성을 확인합니다.",
             "회사 식별어가 약하거나 타기업 중심인 URL은 제외합니다.",
         ],
         "evidence_harvest_summary": {

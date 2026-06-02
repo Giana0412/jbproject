@@ -4,7 +4,7 @@ from __future__ import annotations
 
 This module is intentionally independent from individual agent code. It reads the packets
 already collected by the Chair adapters and converts them into an auditable, quantitative
-매수/보유/매도 signal before the Chair report is generated.
+승인/조건부 승인/유보·보완요청/부결 signal before the Chair report is generated.
 
 DMA-ALIGNED AGENT SIGNAL POLICY
 ================================
@@ -12,9 +12,9 @@ Each specialist agent (Finance, Tech, Valuation, Market, Issue, Macro) produces 
 signal (-1.0 to +1.0) which is the input to Dynamic Model Averaging. The design principle is:
 
 1. Agent signals must preserve direction whenever there is any measurable evidence.
-   - Weak positive signal (e.g., +0.05) should remain Buy-directional, not be suppressed to Hold.
-   - Weak negative signal (e.g., -0.05) should remain Sell-directional, not be suppressed to Hold.
-   - Hold is reserved ONLY for exact zero/missing data, not for weak signals.
+   - Weak positive signal (e.g., +0.05) should remain Approval-directional, not be suppressed to Review Request.
+   - Weak negative signal (e.g., -0.05) should remain Rejection-directional, not be suppressed to Review Request.
+   - Review Request is reserved ONLY for exact zero/missing data, not for weak signals.
 
 2. Component-level DMA (within each agent) combines sub-signals:
    - Each component (sales_growth, margin, leverage, etc.) contributes its component signal.
@@ -22,22 +22,22 @@ signal (-1.0 to +1.0) which is the input to Dynamic Model Averaging. The design 
    - The resulting agent signal preserves direction: signal ≈ 0 only when components are tied.
 
 3. Agent label assignment uses signal direction as the primary path:
-   - signal > 0 → Buy recommendation (never Hold as default)
-   - signal < 0 → Sell recommendation (never Hold as default)
-   - signal ≈ 0 (or data unavailable) → Hold as reject/no-trade class only.
+   - signal > 0 → Approval recommendation (never Review Request as default)
+   - signal < 0 → Rejection recommendation (never Review Request as default)
+   - signal ≈ 0 (or data unavailable) → Review Request as reject/no-trade class only.
    - Strong signals → recommendation label carries the direction.
    - Weak signals → recommendation label still carries the direction (use soft probability if needed).
 
-4. Mechanical Hold is suppressed at agent level:
-   - If an agent produces a signal but recommends Hold, it should explicitly state why:
-     "Hold because [tied components] / [missing critical data] / [too-small edge]"
-   - Generic "mixed evidence" or "uncertain" is NOT a justification for agent-level Hold.
+4. Mechanical Review Request is suppressed at agent level:
+   - If an agent produces a signal but recommends Review Request, it should explicitly state why:
+     "Review Request because [tied components] / [missing critical data] / [too-small edge]"
+   - Generic "mixed evidence" or "uncertain" is NOT a justification for agent-level Review Request.
 
 PORTFOLIO-LEVEL DMA (Auditor)
 ==============================
 After all agent signals are collected, the auditor applies DMA weighting and posterior label
-probability to produce final_recommendation. The auditor-level Hold is justified only when:
-- Buy posterior and Sell posterior are tied (within 0.15 probability).
+probability to produce final_recommendation. The auditor-level Review Request is justified only when:
+- Approval posterior and Rejection posterior are tied (within 0.15 probability).
 - Or, core pillar consensus (2/3+) is present, directing recommendation regardless of auditor posteriors.
 
 See dynamic_model_averaging.py and quantity_prompts.py for posterior label and hold-suppression
@@ -55,60 +55,65 @@ from .dynamic_model_averaging import AGENT_ORDER, compute_dma_label_posterior, c
 REMOVED_FIXED_WEIGHT_POLICY = "no_static_agent_weight; use compute_dma_weights()"
 
 AGENT_KO: dict[str, str] = {
-    "finance": "재무",
-    "market": "시장",
-    "tech": "기술",
-    "valuation": "가치평가",
-    "issue": "이슈",
+    "finance": "재무·상환재원",
+    "facility_leasing": "설비·리스",
+    "liquidity": "유동성",
+    "risk": "리스크",
     "macro": "거시",
+    "jb_business": "JB 사업연계",
+    "credit_collateral": "신용·담보",
+    "customer_contract": "고객·수주",
+    "tech": "기술/IP",
+    "valuation": "가치평가",
+    "market": "시장",
 }
 
 # Backward-compatible name only.  Do not put fixed values here.
 # Agent and component weights are computed by Dynamic Model Averaging.
 AGENT_WEIGHTS: dict[str, float] = {}
 
-AGENT_SIGNAL_HOLD_SUPPRESSION_POLICY: str = """
-[Agent-level Hold Suppression — DMA Alignment]
+AGENT_SIGNAL_REVIEW_REQUEST_POLICY: str = """
+[Agent-level Review Request Suppression — DMA Alignment]
 
-Each agent (Finance, Tech, Valuation, Market, Issue, Macro) produces a continuous signal
+Each agent (the 11 JB specialist agents) produces a continuous signal
 that feeds into DMA. To preserve direction at portfolio level, agent signals must NOT
-suppress weak directional signals into Hold.
+suppress weak directional signals into Review Request.
 
 Rules
 -----
 1. Signal preservation: If an agent computes signal ≠ 0, preserve the direction in the label.
-   - signal +0.05 → label "매수", not "보유"
-   - signal -0.05 → label "매도", not "보유"
-   - signal ≈ 0 (or data missing) → label "보유" is justified.
+   - signal +0.05 → label "승인", not "유보·보완요청"
+   - signal -0.05 → label "부결", not "유보·보완요청"
+   - signal ≈ 0 (or data missing) → label "유보·보완요청" is justified.
 
 2. Component balance: When combining sub-metrics (e.g., sales_growth, margin, leverage),
    use DMA or equal-weight average, not arbitrary thresholds. The agent signal reflects
    the balance of available components, not a "consensus" that suppresses weak signals.
 
 3. Weak-but-directional signals: If an agent has evidence in one direction (e.g., one
-   positive metric and one neutral), the signal direction should reflect that, not default to Hold.
+   positive metric and one neutral), the signal direction should reflect that, not default to Review Request.
 
-4. Agent label justification: If an agent chooses Hold despite having a non-zero signal,
-   it must explicitly state: "Hold because [reason]", where [reason] is one of:
-   - Tied components (Buy and Sell components are equal)
+4. Agent label justification: If an agent chooses Review Request despite having a non-zero signal,
+   it must explicitly state: "Review Request because [reason]", where [reason] is one of:
+   - Tied components (Approval and Rejection components are equal)
    - Missing critical data that prevents direction determination
    - Risk/reward edge is too small after cost considerations
    - NOT: "mixed evidence", "uncertain", or "weak signal"
 
 5. Fallback for missing data: When a data source is unavailable, mark it as missing
-   rather than downgrading the signal to Hold. DMA at portfolio level can handle missing agents.
+   rather than downgrading the signal to Review Request. DMA at portfolio level can handle missing agents.
 """
 
 POSITIVE_TERMS = [
     "성장", "개선", "흑자", "수혜", "확대", "회복", "견조", "호조", "반등",
     "수주", "계약", "채택", "양산", "등록", "존속", "특허", "정부과제", "기술이전",
-    "positive", "buy", "bullish", "upside", "pass",
+    "positive", "approval", "bullish", "upside", "pass",
 ]
 
 NEGATIVE_TERMS = [
     "적자", "손실", "악화", "둔화", "하락", "부진", "리스크", "소송", "규제",
     "차질", "지연", "감소", "고금리", "부채", "상장폐지", "오버행", "희석",
-    "전환가액", "유상증자", "cb", "bw", "negative", "sell", "bearish", "downside",
+    "전환가액", "유상증자", "cb", "bw", "negative", "rejection", "bearish", "downside",
 ]
 
 
@@ -256,19 +261,19 @@ def _ratio_score(value: float | None, good: float, bad: float, *, higher_is_bett
 def _signal_to_label(signal: float) -> str:
     """Direction-only fallback for old packets without categorical labels.
 
-    There is no fixed ±0.25 band here.  Positive continuous signal is a Buy
-    direction, negative continuous signal is a Sell direction, and only exact
-    zero/missing direction remains Hold as a reject/no-trade placeholder.
+    There is no fixed ±0.25 band here.  Positive continuous signal is a Approval
+    direction, negative continuous signal is a Rejection direction, and only exact
+    zero/missing direction remains Review Request as a reject/no-trade placeholder.
     """
     try:
         v = float(signal or 0.0)
     except Exception:
         v = 0.0
     if v > 0:
-        return "매수"
+        return "승인"
     if v < 0:
-        return "매도"
-    return "보유"
+        return "부결"
+    return "유보·보완요청"
 
 
 def _extract_packet_label(packet: dict[str, Any]) -> str | None:
@@ -315,9 +320,9 @@ def _finance_signal(packet: dict[str, Any]) -> dict[str, Any]:
     - Combining components via DMA (equal prior, data-driven posterior if history available).
     - Signal is NOT averaged with a pre-set "balance point" at 0. Instead, it reflects the
       true balance of positive/negative components as weighted by DMA.
-    - Weak positive signal (e.g., +0.05) should preserve Buy direction in downstream label.
-    - Weak negative signal (e.g., -0.05) should preserve Sell direction in downstream label.
-    - Only when signal ≈ 0 (tied components) should label default to Hold.
+    - Weak positive signal (e.g., +0.05) should preserve Approval direction in downstream label.
+    - Weak negative signal (e.g., -0.05) should preserve Rejection direction in downstream label.
+    - Only when signal ≈ 0 (tied components) should label default to Review Request.
     """
     text = _json_text(packet)
     sales_growth = _pct_to_ratio_or_percent(_metric(packet, ["sales_growth_%", "sales_growth", "매출성장률"], text))
@@ -371,9 +376,9 @@ def _market_signal(packet: dict[str, Any]) -> dict[str, Any]:
     DMA ALIGNMENT
     =============
     - Component signals are combined via DMA, not by arbitrary weighting.
-    - Weak uptrend signal should remain Buy-directional, not be suppressed to Hold.
-    - Weak downtrend signal should remain Sell-directional, not be suppressed to Hold.
-    - Only when multiple components are tied should signal approach 0 and label default to Hold.
+    - Weak uptrend signal should remain Approval-directional, not be suppressed to Review Request.
+    - Weak downtrend signal should remain Rejection-directional, not be suppressed to Review Request.
+    - Only when multiple components are tied should signal approach 0 and label default to Review Request.
     """
     text = _json_text(packet)
     total_score = _metric(packet, ["total_score", "market_score", "score"], text)
@@ -425,12 +430,12 @@ def _original_view_signal(packet: dict[str, Any]) -> tuple[float, str | None]:
         if not text:
             continue
         upper = text.upper()
-        if "매수" in text or "BUY" in upper:
-            return 1.0, "매수"
-        if "매도" in text or "SELL" in upper:
-            return -1.0, "매도"
-        if "보유" in text or "HOLD" in upper:
-            return 0.0, "보유"
+        if "승인" in text or "APPROVE" in upper:
+            return 1.0, "승인"
+        if "부결" in text or "REJECT" in upper:
+            return -1.0, "부결"
+        if "유보·보완요청" in text or "REVIEW_REQUEST" in upper:
+            return 0.0, "유보·보완요청"
     return 0.0, None
 
 
@@ -453,11 +458,11 @@ def _tech_signal(packet: dict[str, Any]) -> dict[str, Any]:
     =============
     - Tech signal is a composite of patent quality, peer positioning, and business viability.
     - Weak positive signal (e.g., +0.1) reflects early-stage but viable tech; should preserve
-      Buy direction, not be absorbed into Hold.
-    - Weak negative signal (e.g., -0.1) reflects tech headwinds; should preserve Sell direction.
-    - Only when tech fundamentals are unclear AND IP quality is missing should signal → 0 → Hold.
-    - Do NOT use Hold as a generic "wait and see" for early-stage tech; instead, use weak
-      Buy + flagged risk for "early stage but directional".
+      Approval direction, not be absorbed into Review Request.
+    - Weak negative signal (e.g., -0.1) reflects tech headwinds; should preserve Rejection direction.
+    - Only when tech fundamentals are unclear AND IP quality is missing should signal → 0 → Review Request.
+    - Do NOT use Review Request as a generic "wait and see" for early-stage tech; instead, use weak
+      Approval + flagged risk for "early stage but directional".
     """
     text = _json_text(packet)
     final_score = _metric(
@@ -556,9 +561,9 @@ def _valuation_signal(packet: dict[str, Any]) -> dict[str, Any]:
     DMA ALIGNMENT
     =============
     - Signal combines DCF, multiples, and scorecard views via DMA; no preset weighting.
-    - Weak positive signal (e.g., +0.05) = modest valuation attractiveness; preserve Buy direction.
-    - Weak negative signal (e.g., -0.05) = modest valuation concern; preserve Sell direction.
-    - Validation failures or credit risks are incorporated as components, not used to force Hold.
+    - Weak positive signal (e.g., +0.05) = modest valuation attractiveness; preserve Approval direction.
+    - Weak negative signal (e.g., -0.05) = modest valuation concern; preserve Rejection direction.
+    - Validation failures or credit risks are incorporated as components, not used to force Review Request.
     - Signal ≈ 0 only when DCF and multiples methods genuinely disagree, not as a default.
     """
     text = _json_text(packet)
@@ -642,10 +647,10 @@ def _issue_signal(packet: dict[str, Any]) -> dict[str, Any]:
     DMA ALIGNMENT
     =============
     - Signal is (positive_count - negative_count) / total_count, normalized to [-1, 1].
-    - Weak positive signal (e.g., +0.05) = slight favorable sentiment; preserve Buy direction.
-    - Weak negative signal (e.g., -0.05) = slight adverse sentiment; preserve Sell direction.
-    - If no news or confirmation-limited, signal is clamped to 0.0 (missing data → Hold justified).
-    - Do NOT force Hold just because news volume is low; instead, treat low volume as data limitation.
+    - Weak positive signal (e.g., +0.05) = slight favorable sentiment; preserve Approval direction.
+    - Weak negative signal (e.g., -0.05) = slight adverse sentiment; preserve Rejection direction.
+    - If no news or confirmation-limited, signal is clamped to 0.0 (missing data → Review Request justified).
+    - Do NOT force Review Request just because news volume is low; instead, treat low volume as data limitation.
     """
     text = _json_text(packet).lower()
     positive = sum(text.count(term.lower()) for term in POSITIVE_TERMS)
@@ -665,7 +670,7 @@ def _macro_signal(packet: dict[str, Any]) -> dict[str, Any]:
     """Return a continuous macro signal without binary label cutoffs.
 
     Earlier history replay packets often contained a categorical macro view such
-    as SELL/HOLD.  Mapping that label directly to -1/0 made macro_signal nearly
+    as REJECT/REVIEW_REQUEST.  Mapping that label directly to -1/0 made macro_signal nearly
     binary.  In history mode, prefer the continuous robust-z macro signal that is
     computed from macro_월별/macro_일별 CSV rows.  The categorical packet label is
     ignored for macro when this continuous source exists; it can still be used as
@@ -674,11 +679,11 @@ def _macro_signal(packet: dict[str, Any]) -> dict[str, Any]:
     DMA ALIGNMENT
     =============
     - Macro signal represents discount-rate and risk-appetite context (rates, FX, cycle, liquidity).
-    - Weak positive signal (e.g., +0.05) = mild growth momentum; preserve Buy direction in portfolio.
-    - Weak negative signal (e.g., -0.05) = mild headwind; preserve Sell direction in portfolio.
+    - Weak positive signal (e.g., +0.05) = mild growth momentum; preserve Approval direction in portfolio.
+    - Weak negative signal (e.g., -0.05) = mild headwind; preserve Rejection direction in portfolio.
     - Macro rarely dominates a decision alone; it refines other agents' signals via DMA weighting.
-    - Do NOT use Hold as a "wait for clarity on macro" placeholder. Weak macro + strong fundamentals
-      should remain Buy with macro risk clearly flagged.
+    - Do NOT use Review Request as a "wait for clarity on macro" placeholder. Weak macro + strong fundamentals
+      should remain Approval with macro risk clearly flagged.
     """
     text = _json_text(packet).lower()
     continuous = _metric(
@@ -725,7 +730,7 @@ def _macro_signal(packet: dict[str, Any]) -> dict[str, Any]:
         ignore_packet_label = True
     elif score is not None and 0 <= score <= 100:
         # Convert a 0-100 macro score to a continuous diagnostic signal only.
-        # This is a score normalization fallback, not a buy/hold/sell threshold.
+        # This is a score normalization fallback, not a approval/conditional approval/review request/rejection threshold.
         signal = _clamp((float(score) - 55.0) / 40.0)
         basis.append(f"macro_score {score:.2f}/100")
         components = {"macro_score_signal": signal}
@@ -739,13 +744,13 @@ def _macro_signal(packet: dict[str, Any]) -> dict[str, Any]:
         if positive + negative > 0:
             signal = (positive - negative) / max(1, positive + negative)
             components = {"positive_terms": positive, "negative_terms": negative}
-        elif raw_signal in {"BUY", "매수"}:
+        elif raw_signal in {"APPROVE", "승인"}:
             signal = 1.0
             components = {"legacy_raw_macro_label_signal": signal}
-        elif raw_signal in {"SELL", "매도"}:
+        elif raw_signal in {"REJECT", "부결"}:
             signal = -1.0
             components = {"legacy_raw_macro_label_signal": signal}
-        elif raw_signal in {"HOLD", "보유"}:
+        elif raw_signal in {"REVIEW_REQUEST", "유보·보완요청"}:
             signal = 0.0
             components = {"legacy_raw_macro_label_signal": signal}
         else:
@@ -763,6 +768,37 @@ def _macro_signal(packet: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+
+
+def _generic_jb_domain_signal(agent: str, packet: dict[str, Any]) -> dict[str, Any]:
+    """Connection-only fallback for newly added JB specialist agents.
+
+    Until each new domain receives its own deterministic scorer, use an explicit
+    neutral domain_signal from the packet if present.  This keeps the agent wired
+    into DMA without inventing a positive/negative investment view.
+    """
+    metrics = packet.get("metrics") if isinstance(packet.get("metrics"), dict) else {}
+    raw_signal = (
+        packet.get("domain_signal")
+        if packet.get("domain_signal") is not None
+        else metrics.get("domain_signal")
+    )
+    signal = _clamp(_to_float(raw_signal) if raw_signal is not None else 0.0)
+    domain_components = metrics.get("domain_components") if isinstance(metrics.get("domain_components"), dict) else {}
+    components = {
+        "connection_ready": 1.0 if packet.get("status") in {"CONNECTED_ONLY", "OK", "DONE"} else 0.0,
+        "intake_lane_defined": 1.0 if metrics.get("intake_lane") else 0.0,
+        "provider_gemini_default": 1.0 if str(metrics.get("parallel_llm_provider") or "").lower() == "gemini" else 0.0,
+    }
+    components.update({k: _clamp(v) for k, v in domain_components.items() if _to_float(v) is not None})
+    basis = [
+        f"{AGENT_KO.get(agent, agent)} agent is wired into Chair graph",
+        "connection-only packet: no domain judgment added in this patch",
+        f"PARALLEL_LLM_PROVIDER={metrics.get('parallel_llm_provider') or os.getenv('PARALLEL_LLM_PROVIDER', 'gemini')}",
+        f"intake_lane={metrics.get('intake_lane') or agent}",
+    ]
+    return {"signal": round(signal, 4), "basis": basis, "components": components}
+
 def compute_agent_decision(agent: str, packet: dict[str, Any]) -> dict[str, Any]:
     agent = str(agent or packet.get("agent") or packet.get("agent_name") or "unknown").lower().replace("_agent", "")
     if agent == "finance":
@@ -777,8 +813,10 @@ def compute_agent_decision(agent: str, packet: dict[str, Any]) -> dict[str, Any]
         result = _issue_signal(packet)
     elif agent == "macro":
         result = _macro_signal(packet)
+    elif agent in {"facility_leasing", "liquidity", "risk", "jb_business", "credit_collateral", "customer_contract"}:
+        result = _generic_jb_domain_signal(agent, packet)
     else:
-        result = {"signal": 0.0, "basis": ["unknown agent"], "components": {}}
+        result = _generic_jb_domain_signal(agent, packet)
 
     raw_signal = result.get("signal")
     if raw_signal is None or (float(raw_signal or 0.0) == 0.0 and packet.get("auditor_signal") is not None):
@@ -792,7 +830,7 @@ def compute_agent_decision(agent: str, packet: dict[str, Any]) -> dict[str, Any]
         # risk-off rules and caused -1/0 binary behavior.  When an objective
         # continuous macro CSV signal exists, keep macro as a continuous signal
         # contributor and let DMA history/kernel calibration use macro_signal;
-        # do not force a current buy/hold/sell label from the old packet.
+        # do not force a current approval/conditional approval/review request/rejection label from the old packet.
         explicit_label = None
         original_label = None
     label = explicit_label or original_label or _signal_to_label(signal)
@@ -806,7 +844,7 @@ def compute_agent_decision(agent: str, packet: dict[str, Any]) -> dict[str, Any]
         label_source = "macro_continuous_signal_no_categorical_cutoff"
     basis = list(result.get("basis") or result.get("reasons") or [])
     if label_source == "signal_direction_no_fixed_band":
-        basis.append("명시적 매수/보유/매도 label이 없어 continuous signal의 방향을 사용함: ±0.25 같은 고정 중립 구간은 사용하지 않음")
+        basis.append("명시적 승인/조건부 승인/유보·보완요청/부결 label이 없어 continuous signal의 방향을 사용함: ±0.25 같은 고정 중립 구간은 사용하지 않음")
     return {
         "agent": agent,
         "agent_ko": AGENT_KO.get(agent, agent),
@@ -849,9 +887,9 @@ def compute_portfolio_decision(agent_packets: dict[str, dict[str, Any]]) -> dict
         return {
             "method": "auditor_stage3_dma_no_available_packets",
             "weighted_signal": 0.0,
-            "base_recommendation": "보유",
-            "final_recommendation": "보유",
-            "adjustment_reasons": ["사용 가능한 에이전트 packet이 없어 보유로 처리"],
+            "base_recommendation": "유보·보완요청",
+            "final_recommendation": "유보·보완요청",
+            "adjustment_reasons": ["사용 가능한 에이전트 packet이 없어 유보·보완요청으로 처리"],
             "weights_adjusted": {},
             "agent_decisions": {},
         }
@@ -894,17 +932,17 @@ def compute_portfolio_decision(agent_packets: dict[str, dict[str, Any]]) -> dict
 
     # Step 4: DMA current-label posterior.
     #
-    # No final buy/hold/sell label is created from arbitrary weighted_signal
+    # No final approval/conditional approval/review request/rejection label is created from arbitrary weighted_signal
     # thresholds.  Following the DMA logic, current agent categorical forecasts
     # are combined by posterior model weights:
     #     P_current(y=c|F_t)=sum_i pi_i,t * I(label_i,t=c)
     # Realized-history CSVs are retained only as calibration diagnostics and do
     # not override the current-label posterior final label.
     label_posterior_model = compute_dma_label_posterior(agent_decisions, weights)
-    base = str(label_posterior_model.get("final_recommendation") or "보유")
+    base = str(label_posterior_model.get("final_recommendation") or "유보·보완요청")
     final = base
     adjustment_reasons: list[str] = [
-        "Final recommendation uses DMA-weighted signal/label posterior; Hold is reject/no-trade, not a fixed weighted_signal band",
+        "Final recommendation uses DMA-weighted signal/label posterior; Review Request is reject/no-trade, not a fixed weighted_signal band",
         "weighted_signal is retained only as a continuous direction/diagnostic value",
         "realized history is retained as calibration diagnostics and does not override the current-label posterior final label",
     ]
@@ -931,7 +969,7 @@ def compute_portfolio_decision(agent_packets: dict[str, dict[str, Any]]) -> dict
 
     return {
         "method": "auditor_stage3_dma_signal_soft_posterior_reject_option_v50",
-        "weight_policy_base": "removed: no fixed finance/tech/valuation/macro/market/issue base weights",
+        "weight_policy_base": "removed: no fixed 11-agent base weights",
         "weight_rationale": {
             "policy": "각 전문 에이전트를 후보 모델로 보고 DMA posterior probability로 가중치를 계산",
             "prior": "현재 packet이 있는 에이전트에 균등 prior 부여",
@@ -949,7 +987,7 @@ def compute_portfolio_decision(agent_packets: dict[str, dict[str, Any]]) -> dict
         "decision_rule": {
             "type": "dma_current_label_posterior",
             "formula": "P_current(y=c|F_t)=sum_i pi_i,t * I(label_i,t=c)",
-            "note": "No arbitrary weighted_signal buy/hold/sell cutoff is applied; realized history is calibration diagnostic only",
+            "note": "No arbitrary weighted_signal approval/conditional approval/review request/rejection cutoff is applied; realized history is calibration diagnostic only",
         },
         "label_posterior_model": label_posterior_model,
         "core_pillar_summary": {

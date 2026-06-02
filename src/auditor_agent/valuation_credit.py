@@ -1680,7 +1680,7 @@ def _overlay_claims_for_agent(agent: str, overlay: dict[str, Any]) -> list[str]:
     if agent == "tech":
         return [
             "Auditor 기술-가치평가 bridge: 기술 우위 claim은 양산·고객사·수주·매출전환·FCF 개선 근거와 연결될 때만 가치평가 가산 요인으로 사용합니다.",
-            f"DCF proxy availability={dcf.get('available')}; 기술성만으로 매수 근거를 만들지 않고 commercialization evidence와 재무 snapshot을 함께 요구합니다.",
+            f"DCF proxy availability={dcf.get('available')}; 기술성만으로 승인 근거를 만들지 않고 commercialization evidence와 재무 snapshot을 함께 요구합니다.",
             common_ml,
         ]
     if agent == "issue":

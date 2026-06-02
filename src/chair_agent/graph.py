@@ -28,10 +28,15 @@ from common.agent_history import load_agent_snapshot, save_run_result, history_s
 from common.data_paths import normalize_field_name
 
 from .adapters import (
+    run_credit_collateral_for_chair,
+    run_customer_contract_for_chair,
+    run_facility_leasing_for_chair,
     run_finance_for_chair,
-    run_issue_for_chair,
+    run_jb_business_for_chair,
+    run_liquidity_for_chair,
     run_macro_for_chair,
     run_market_for_chair,
+    run_risk_for_chair,
     run_tech_for_chair,
     run_valuation_for_chair,
 )
@@ -39,14 +44,19 @@ from .prompts import END_MARKER, build_chair_prompt
 from .state import ChairState
 
 
-AGENT_ORDER = ["finance", "market", "tech", "valuation", "issue", "macro"]
+AGENT_ORDER = ['finance', 'facility_leasing', 'liquidity', 'risk', 'macro', 'jb_business', 'credit_collateral', 'customer_contract', 'tech', 'valuation', 'market']
 AGENT_KO = {
-    "finance": "재무 분석",
-    "market": "시장 분석",
-    "tech": "기술 분석",
-    "valuation": "가치평가 분석",
-    "issue": "이슈 분석",
-    "macro": "거시경제",
+    "finance": "Finance / 재무·상환재원",
+    "facility_leasing": "Facility & Leasing / CAPEX·설비·G2B",
+    "liquidity": "Liquidity / KRX 유동성·변동성",
+    "risk": "Risk / 공시·소송·제재",
+    "macro": "Macro / 금리·환율·업황",
+    "jb_business": "JB Business / FIS·DIVA·법령·계열사 여력",
+    "credit_collateral": "Credit & Collateral / 담보·보증·우발",
+    "customer_contract": "Customer Contract / 고객사·수주·회수",
+    "tech": "Tech/IP / 특허·기술·사업화",
+    "valuation": "Valuation / 멀티플·희석·회수",
+    "market": "Market / Excel-only",
 }
 AGENT_WEIGHT_POLICY = "no_static_agent_weights; fallback uses DMA uniform prior/posterior"
 
@@ -153,17 +163,17 @@ def _tag_raw_packet(agent_name: str, payload: Any) -> dict[str, Any]:
 
 def _normalize_recommendation(value: Any) -> str:
     text = _to_text(value)
-    if "매수" in text or text.lower() in {"buy", "bullish"}:
-        return "매수"
-    if "매도" in text or text.lower() in {"sell", "bearish"}:
-        return "매도"
-    return "보유"
+    if "승인" in text or text.lower() in {"buy", "bullish"}:
+        return "승인"
+    if "부결" in text or text.lower() in {"sell", "bearish"}:
+        return "부결"
+    return "유보·보완요청"
 
 
 def _dma_signal_to_direction(value: Any) -> str:
     """Interpret DMA weighted_signal only as a continuous direction.
 
-    This is not a buy/hold/sell cutoff.  Final recommendation should come from
+    This is not a approval/conditional approval/review request/rejection cutoff.  Final recommendation should come from
     the Auditor DMA categorical posterior when available.
     """
     try:
@@ -238,7 +248,7 @@ def _latest_by_agent(packets: list[dict[str, Any]]) -> dict[str, dict[str, Any]]
 
 
 def _first_auditor_dir(company_dir: str) -> Path:
-    return agent_output_path(company_dir, "auditor", "_placeholder.json").parent / "first_auditor"
+    return agent_output_path(company_dir, "auditor", "_placereview_requester.json").parent / "first_auditor"
 
 
 def _load_auditor_chair_bundle(company_dir: str) -> dict[str, Any] | None:
@@ -358,9 +368,9 @@ _INVESTOR_LABEL_MAP: dict[str, str] = {
     "low": "낮은 구간",
     "medium": "중간 수준",
     "neutral": "중립 구간",
-    "SELL": "부담 신호",
-    "BUY": "우호 신호",
-    "HOLD": "관망 신호",
+    "REJECT": "부담 신호",
+    "APPROVE": "우호 신호",
+    "REVIEW_REQUEST": "관망 신호",
     "PASS": "확인됨",
     "FAILED": "확인 제한",
     "FCF": "자유현금흐름",
@@ -461,7 +471,7 @@ def _qualitative_from_metric(agent: str, text: str, *, kind: str = "thesis") -> 
             return "자본비용 가정이 높아지면 장기 현금흐름 가치가 빠르게 낮아질 수 있습니다."
         if any(k in t for k in ("최대 낙폭", "변동성", "낙폭")):
             return "과거 낙폭이 컸던 만큼, 싸 보이는 가격에도 변동성 부담은 함께 봐야 합니다."
-        return "가치평가는 일부 저평가 신호와 제한적인 안전마진 신호가 함께 있어, 단독으로 강한 매수 근거가 되기는 어렵습니다."
+        return "가치평가는 일부 저평가 신호와 제한적인 안전마진 신호가 함께 있어, 단독으로 강한 승인 근거가 되기는 어렵습니다."
 
     if agent == "tech":
         if any(k in t for k in ("동종기업", "중상위", "percentile", "보정")):
@@ -617,7 +627,7 @@ def _clean_investor_sentence(agent: str, value: Any, *, kind: str = "thesis", li
     # Remove only raw internal fragments; do not remove finance/market percentages or amounts.
     text = re.sub(r"\b(?:raw_passed|min_actual_match|avg_actual_match|validation|scorecard)\b[^.。\n]*[.。]?", "", text, flags=re.IGNORECASE)
     text = re.sub(r"\b(?:score|label|grade)\s*[:=][^,.·/\n]+", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"\([^)]*(?:/100|score|label|grade|PASS|SELL|BUY|HOLD)[^)]*\)", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\([^)]*(?:/100|score|label|grade|PASS|REJECT|APPROVE|REVIEW_REQUEST)[^)]*\)", "", text, flags=re.IGNORECASE)
     text = text.replace("자본비용가", "자본비용이").replace("± 이내", "기준 범위 안")
     text = text.replace("연간 최대 낙폭가", "연간 최대 낙폭이")
     text = re.sub(r"총점\s*과", "거시 점수와", text)
@@ -672,7 +682,7 @@ def _default_bullet(agent: str, kind: str = "thesis") -> str:
 
 
 def _view_phrase(agent: str, recommendation: str) -> str:
-    if recommendation == "매수":
+    if recommendation == "승인":
         return {
             "tech": "긍정적입니다. 다만 기술이 매출과 현금흐름으로 이어지는지 확인해야 합니다.",
             "issue": "우호적입니다. 다만 뉴스 기대감은 실제 공시와 실적으로 확인되어야 합니다.",
@@ -681,7 +691,7 @@ def _view_phrase(agent: str, recommendation: str) -> str:
             "finance": "우호적입니다. 현금창출력과 재무 체력이 유지되는지 확인해야 합니다.",
             "macro": "우호적입니다. 다만 거시 변수는 빠르게 바뀔 수 있습니다.",
         }.get(agent, "우호적입니다.")
-    if recommendation == "매도":
+    if recommendation == "부결":
         return {
             "macro": "부담스럽습니다. 환율·금리·신용환경이 투자심리에 압박을 줄 수 있습니다.",
             "finance": "부담스럽습니다. 수익성·부채·현금흐름을 먼저 확인해야 합니다.",
@@ -801,12 +811,12 @@ def _decision_from_quantitative(qd: dict[str, Any], packets: list[dict[str, Any]
         signal = packet.get("auditor_signal")
         if signal is None:
             rec = _normalize_recommendation(packet.get("auditor_recommendation"))
-            signal = {"매수": 1.0, "보유": 0.0, "매도": -1.0}.get(rec, 0.0)
+            signal = {"승인": 1.0, "유보·보완요청": 0.0, "부결": -1.0}.get(rec, 0.0)
         available_packets[agent] = packet
         signal_by_agent[agent] = _safe_float(signal, 0.0)
 
     if not signal_by_agent:
-        return "보유", 0.0, "보유", ["사용 가능한 에이전트 신호가 없어 보유로 처리"]
+        return "유보·보완요청", 0.0, "유보·보완요청", ["사용 가능한 에이전트 신호가 없어 유보·보완요청으로 처리"]
 
     if compute_dma_weights is not None:
         dma_result = compute_dma_weights(available_packets, signals=signal_by_agent)
@@ -834,13 +844,13 @@ def _decision_from_quantitative(qd: dict[str, Any], packets: list[dict[str, Any]
         )
         agent_decisions[agent] = {"signal": signal_by_agent[agent], "recommendation": label}
 
-    final = "보유"
+    final = "유보·보완요청"
     if compute_dma_label_posterior is not None and agent_decisions:
         try:
             label_model = compute_dma_label_posterior(agent_decisions, weights)
             final = _normalize_recommendation(label_model.get("final_recommendation"))
         except Exception:
-            final = "보유"
+            final = "유보·보완요청"
     return final, weighted, final, ["Auditor 정량결과가 없어 Chair fallback에서도 signal cutoff 없이 DMA categorical posterior/current labels로 계산"]
 
 
@@ -1157,7 +1167,7 @@ def _signal_summary_block(weighted_signal: float, by_agent: dict[str, dict[str, 
         raw_signal = packet.get("auditor_signal")
         if raw_signal is None:
             rec = _normalize_recommendation(packet.get("auditor_recommendation"))
-            raw_signal = {"매수": 1.0, "보유": 0.0, "매도": -1.0}.get(rec, 0.0)
+            raw_signal = {"승인": 1.0, "유보·보완요청": 0.0, "부결": -1.0}.get(rec, 0.0)
         agent_parts.append(f"{AGENT_KO.get(agent, agent)}: {_signal_word(raw_signal)}")
     if agent_parts:
         lines.append("  - " + " / ".join(agent_parts))
@@ -1167,17 +1177,17 @@ def _signal_summary_block(weighted_signal: float, by_agent: dict[str, dict[str, 
 
 def _one_line_conclusion(final_decision: str, by_agent: dict[str, dict[str, Any]]) -> str:
     recs = {a: _normalize_recommendation(p.get("auditor_recommendation")) for a, p in by_agent.items()}
-    tech_positive = recs.get("tech") == "매수"
-    issue_positive = recs.get("issue") == "매수"
-    macro_negative = recs.get("macro") == "매도"
-    valuation_hold = recs.get("valuation") == "보유"
-    finance_not_buy = recs.get("finance") != "매수"
-    if final_decision == "매수":
+    tech_positive = recs.get("tech") == "승인"
+    issue_positive = recs.get("issue") == "승인"
+    macro_negative = recs.get("macro") == "부결"
+    valuation_review_request = recs.get("valuation") == "유보·보완요청"
+    finance_not_buy = recs.get("finance") != "승인"
+    if final_decision == "승인":
         return "기술·가격·재무 신호가 함께 우호적으로 맞물릴 때 편입을 검토할 수 있는 구간입니다."
-    if final_decision == "매도":
+    if final_decision == "부결":
         return "기술 기대보다 재무·가격·거시 부담이 더 커 보이는 구간입니다."
     if tech_positive or issue_positive:
-        if macro_negative or valuation_hold or finance_not_buy:
+        if macro_negative or valuation_review_request or finance_not_buy:
             return "기술과 업황 기대는 있지만 가격 안전마진, 수익성, 거시 부담을 함께 보면 관망이 더 적절한 구간입니다."
     return "긍정 신호와 부담 요인이 엇갈려, 추가 확인 전에는 관망이 더 적절한 구간입니다."
 
@@ -1196,7 +1206,7 @@ def _core_summary(final_decision: str, by_agent: dict[str, dict[str, Any]]) -> l
     bullets.append(_investor_bullets("tech", tech.get("key_thesis") or tech.get("summary"), kind="thesis", limit=1)[0])
     bullets.append(_investor_bullets("market", market.get("key_thesis") or market.get("summary"), kind="thesis", limit=1)[0])
     bullets.append(_investor_bullets("finance", finance.get("key_risks") or finance.get("summary"), kind="risk", limit=1)[0])
-    if _normalize_recommendation(macro.get("auditor_recommendation")) == "매도":
+    if _normalize_recommendation(macro.get("auditor_recommendation")) == "부결":
         bullets.append(_investor_bullets("macro", macro.get("key_risks") or macro.get("summary"), kind="risk", limit=1)[0])
     elif issue:
         bullets.append(_investor_bullets("issue", issue.get("key_thesis") or issue.get("summary"), kind="thesis", limit=1)[0])
@@ -1242,13 +1252,13 @@ def _deeptech_ib_framework_lines() -> list[str]:
 def _conflict_interpretation_lines(final_decision: str, by_agent: dict[str, dict[str, Any]]) -> list[str]:
     rec = {agent: _normalize_recommendation(packet.get("auditor_recommendation")) for agent, packet in by_agent.items()}
     lines: list[str] = []
-    if rec.get("tech") == "매수" and rec.get("valuation") != "매수":
+    if rec.get("tech") == "승인" and rec.get("valuation") != "승인":
         lines.append("기술 분석은 우호적이지만, 가치평가에서는 강한 가격 안전마진이 확인되지 않아 최종 판단을 보수적으로 낮췄습니다.")
-    if rec.get("issue") == "매수" and rec.get("finance") != "매수":
+    if rec.get("issue") == "승인" and rec.get("finance") != "승인":
         lines.append("뉴스·이슈 흐름은 우호적이지만, 재무 분석에서는 수익성 정상화와 부채 부담을 더 확인해야 한다는 신호가 남아 있습니다.")
-    if rec.get("market") == "매수" and rec.get("macro") == "매도":
+    if rec.get("market") == "승인" and rec.get("macro") == "부결":
         lines.append("산업 성장성은 좋지만 환율·금리·신용환경 같은 거시 변수는 성장주 밸류에이션에 부담을 줄 수 있습니다.")
-    if rec.get("valuation") == "매수" and rec.get("finance") == "매도":
+    if rec.get("valuation") == "승인" and rec.get("finance") == "부결":
         lines.append("상대적으로 싸 보이는 가격 신호가 있더라도, 재무 체력이 약하면 저평가가 아니라 정당한 할인일 수 있습니다.")
     if not lines:
         lines.append("각 분석 영역의 방향이 완전히 한쪽으로 쏠리지는 않아, 최종 의견은 우호 신호와 부담 신호를 함께 반영한 결과입니다.")
@@ -1257,14 +1267,14 @@ def _conflict_interpretation_lines(final_decision: str, by_agent: dict[str, dict
 
 
 def _performance_label_summary_lines(final_decision: str, weighted_signal: float, by_agent: dict[str, dict[str, Any]]) -> list[str]:
-    buy_rule = "final_label 또는 최종 의견이 매수인 종목만 성과평가 포트폴리오에 동일가중으로 편입합니다."
-    if final_decision != "매수":
-        buy_rule = "이번 종목은 최종 의견이 매수가 아니므로, 기본 성과평가 포트폴리오에는 편입하지 않고 관찰 대상으로 둡니다."
+    buy_rule = "final_label 또는 최종 의견이 승인인 종목만 사후검증 대상군에 동일가중으로 편입합니다."
+    if final_decision != "승인":
+        buy_rule = "이번 종목은 최종 의견이 승인가 아니므로, 기본 사후검증 대상군에는 편입하지 않고 관찰 대상으로 둡니다."
     return [
         f"성과평가용 최종 라벨은 **{final_decision}**입니다.",
         f"종합 방향성 신호는 {_signal_word(weighted_signal)}로 해석하며, 임계값을 임의로 바꾸는 대신 보조 민감도 분석에 사용합니다.",
         buy_rule,
-        "실제 성과는 기준월 말 종가 대비 다음 달 말 종가의 1개월 보유수익률로 계산하고, 반도체 후보군 동일가중 평균 또는 자기 자신을 제외한 peer 평균 대비 초과수익률을 함께 확인합니다.",
+        "실제 성과는 기준월 말 종가 대비 다음 달 말 종가의 1개월 사후수익률로 계산하고, 반도체 후보군 동일가중 평균 또는 자기 자신을 제외한 peer 평균 대비 초과수익률을 함께 확인합니다.",
     ]
 
 
@@ -1419,13 +1429,13 @@ def _sanitize_public_report_text(report: str) -> str:
 
 def _extract_final_recommendation(report: str) -> str:
     head = str(report or "")[:2000]
-    for label in ("매수", "보유", "매도"):
+    for label in ("승인", "유보·보완요청", "부결"):
         if re.search(rf"(최종\s*의견|최종\s*추천|final_label|최종\s*판단)[^\n]{{0,100}}{label}", head):
             return label
-    for label in ("매수", "보유", "매도"):
+    for label in ("승인", "유보·보완요청", "부결"):
         if label in head:
             return label
-    return "보유"
+    return "유보·보완요청"
 
 
 def _write_report(company_dir: str, report: str) -> Path:
@@ -1581,7 +1591,7 @@ def _agent_history_required_agents() -> list[str]:
     becomes an input-readiness check against the configured history backend so that latest
     live intake files are not regenerated before the Chair run.
     """
-    default = ",".join([agent for agent in AGENT_ORDER if agent in {"finance", "market", "tech", "valuation", "issue", "macro"}])
+    default = ",".join(AGENT_ORDER)
     return _chair_csv_env("ALPHAPROVE_HISTORY_REQUIRED_AGENTS", default)
 
 
@@ -1710,7 +1720,7 @@ def data_intake_node(state: ChairState) -> dict[str, Any]:
             }
         }
 
-    agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "macro,market,issue,finance,tech,valuation")
+    agents = _chair_csv_env("CHAIR_DATA_INTAKE_AGENTS", "finance,facility_leasing,liquidity,risk,macro,jb_business,credit_collateral,customer_contract,tech,valuation,market")
     field = normalize_field_name(os.getenv("CHAIR_DATA_INTAKE_FIELD", "반도체"))
     print("[Chair] Data Intake 선행 실행 중...")
     print(f"[Chair] Data Intake agents={agents}")
@@ -1792,16 +1802,32 @@ def finance_node(state: ChairState) -> dict[str, Any]:
     return _run_agent_node(state, "finance", run_finance_for_chair)
 
 
-def issue_node(state: ChairState) -> dict[str, Any]:
-    return _run_agent_node(state, "issue", run_issue_for_chair)
+def facility_leasing_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "facility_leasing", run_facility_leasing_for_chair)
+
+
+def liquidity_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "liquidity", run_liquidity_for_chair)
+
+
+def risk_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "risk", run_risk_for_chair)
 
 
 def macro_node(state: ChairState) -> dict[str, Any]:
     return _run_agent_node(state, "macro", run_macro_for_chair)
 
 
-def market_node(state: ChairState) -> dict[str, Any]:
-    return _run_agent_node(state, "market", run_market_for_chair)
+def jb_business_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "jb_business", run_jb_business_for_chair)
+
+
+def credit_collateral_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "credit_collateral", run_credit_collateral_for_chair)
+
+
+def customer_contract_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "customer_contract", run_customer_contract_for_chair)
 
 
 def tech_node(state: ChairState) -> dict[str, Any]:
@@ -1810,6 +1836,10 @@ def tech_node(state: ChairState) -> dict[str, Any]:
 
 def valuation_node(state: ChairState) -> dict[str, Any]:
     return _run_agent_node(state, "valuation", run_valuation_for_chair)
+
+
+def market_node(state: ChairState) -> dict[str, Any]:
+    return _run_agent_node(state, "market", run_market_for_chair)
 
 
 def auditor_hook_node(state: ChairState) -> dict[str, Any]:
@@ -1837,7 +1867,7 @@ def auditor_hook_node(state: ChairState) -> dict[str, Any]:
         if _env_bool("AUDITOR_FIRST_FAIL_OPEN", False):
             print(f"\n⚠️  [Chair] First Auditor 검증 FAIL-OPEN 진행: failed_agents={failed_agents}")
             print(f"   Receipt: {result.get('receipt_path')}")
-            print(f"   Min Match: {result.get('min_actual_match', 'N/A')}, Threshold: 75%")
+            print(f"   Min Match: {result.get('min_actual_match', 'N/A')}, Thresreview_request: 75%")
             print(f"   → 검증 실패했으나 fail-open 모드 활성화로 진행합니다.\n")
         else:
             raise RuntimeError(
@@ -1978,16 +2008,21 @@ def build_chair_graph():
     graph = StateGraph(ChairState)
     graph.add_node("data_intake", data_intake_node)
     graph.add_node("finance", finance_node)
-    graph.add_node("issue", issue_node)
+    graph.add_node("facility_leasing", facility_leasing_node)
+    graph.add_node("liquidity", liquidity_node)
+    graph.add_node("risk", risk_node)
     graph.add_node("macro", macro_node)
-    graph.add_node("market", market_node)
+    graph.add_node("jb_business", jb_business_node)
+    graph.add_node("credit_collateral", credit_collateral_node)
+    graph.add_node("customer_contract", customer_contract_node)
     graph.add_node("tech", tech_node)
     graph.add_node("valuation", valuation_node)
+    graph.add_node("market", market_node)
     graph.add_node("auditor_hook", auditor_hook_node)
     graph.add_node("final_report", final_report_node)
 
     graph.add_edge(START, "data_intake")
-    for node in ("finance", "issue", "macro", "market", "tech", "valuation"):
+    for node in AGENT_ORDER:
         graph.add_edge("data_intake", node)
         graph.add_edge(node, "auditor_hook")
     graph.add_edge("auditor_hook", "final_report")

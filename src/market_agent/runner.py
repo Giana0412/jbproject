@@ -253,7 +253,7 @@ def run_market_report(company: str, company_dir: str | None = None) -> dict:
     summary   = " ".join(c["text"] for c in claims[:2])[:700] if claims else f"{company} 마켓 분석에서 검증 가능한 원천 근거가 부족합니다."
     packet = {
         "agent": "market", "company_name": company, "company": company,
-        "opinion": "보유", "confidence": 0.45, "summary": summary,
+        "opinion": "유보·보완요청", "confidence": 0.45, "summary": summary,
         "key_points": [c["text"] for c in claims[:3]],
         "risks": [], "claims": claims, "evidences": evidences, "evidence": evidences,
         "raw_payload": {
@@ -264,7 +264,7 @@ def run_market_report(company: str, company_dir: str | None = None) -> dict:
     }
     # finalize 전에 점수 직접 저장
     packet["total_score"]  = analysis.get("total_score")
-    packet["opinion"]      = analysis.get("opinion", "보유")
+    packet["opinion"]      = analysis.get("opinion", "유보·보완요청")
     packet["scoring"]      = analysis.get("scoring", {})
     
     packet = finalize_agent_output(packet, agent_name="market", company_name=company)

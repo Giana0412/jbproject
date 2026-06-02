@@ -232,7 +232,7 @@ def _load_summary(company_dir: str, opinions: Sequence[Dict[str, Any]] | None) -
     return {
         "company": tech_packet.get("company") or tech_packet.get("company_name") or company_dir,
         "company_dir": company_dir,
-        "opinion": tech_packet.get("opinion") or tech_op.get("opinion") or "보유",
+        "opinion": tech_packet.get("opinion") or tech_op.get("opinion") or "유보·보완요청",
         "tech_to_value": tech_packet.get("tech_to_value") or tech_packet.get("tech_to_value_inputs") or {},
         "excel_frame_summary": tech_packet.get("categories") or [],
         "ip_quant_signals": {},
@@ -425,7 +425,7 @@ def _render_value_evidence_bridge(summary: Dict[str, Any]) -> str:
 
 def _render_compact_tech_section(summary: Dict[str, Any], company: str) -> str:
     company = company or summary.get("company") or summary.get("company_dir") or "기업"
-    opinion = summary.get("opinion") or "보유"
+    opinion = summary.get("opinion") or "유보·보완요청"
     tv = summary.get("tech_to_value") or {}
     ip = summary.get("ip_quant_signals") or {}
     ml = summary.get("selected_ml") or {}

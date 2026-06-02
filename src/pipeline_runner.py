@@ -14,7 +14,7 @@ from chair_agent.graph import build_chair_graph
 configure_utf8_stdio()
 
 
-DEFAULT_PIPELINE_AGENTS = "macro,market,issue,finance,tech,valuation"
+DEFAULT_PIPELINE_AGENTS = "finance,facility_leasing,liquidity,risk,macro,jb_business,credit_collateral,customer_contract,tech,valuation,market"
 SHEETS_BACKEND_VALUES = {"sheets", "google_sheets", "gsheets", "google"}
 
 
@@ -54,7 +54,7 @@ def _force_local_chair_history() -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Run the full AlphaProve flow: data_intake -> 6 specialist agents "
+            "Run the full JB Future Deal Screening AI flow: data_intake -> 11 specialist agents "
             "-> First Auditor -> Chair report."
         )
     )
@@ -76,7 +76,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--agent-concurrency",
         type=int,
-        default=_env_int("PIPELINE_AGENT_CONCURRENCY", 6),
+        default=_env_int("PIPELINE_AGENT_CONCURRENCY", 11),
         help="Chair graph specialist agent 병렬 실행 수",
     )
     parser.add_argument(
@@ -102,13 +102,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     _force_local_chair_history()
+    os.environ.setdefault("PARALLEL_LLM_PROVIDER", "gemini")
 
     if args.fail_open:
         os.environ["AUDITOR_FIRST_FAIL_OPEN"] = "1"
 
     print("=" * 88)
     print(f"AlphaProve Full Pipeline 시작: {args.company} / {args.company_dir}")
-    print("단계: data_intake -> 6 agents(finance/market/tech/valuation/issue/macro) -> auditor -> chair")
+    print("단계: data_intake -> 11 agents(finance/facility_leasing/liquidity/risk/macro/jb_business/credit_collateral/customer_contract/tech/valuation/market) -> auditor -> chair")
     print(f"병렬 설정: data_intake={max(1, args.intake_concurrency)}, chair_agents={max(1, args.agent_concurrency)}")
     print(f"Market LLM budget: timeout={max(1, args.market_llm_timeout)}s, retries={max(0, args.market_gemini_retries)}")
     print("=" * 88)

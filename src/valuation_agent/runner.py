@@ -59,15 +59,15 @@ def _fmt_money(value: Any) -> str:
 
 def _valuation_opinion(validation_status: str, dcf: dict[str, Any]) -> str:
     if str(validation_status or "").upper() not in {"PASS", "OK"}:
-        return "보유"
+        return "유보·보완요청"
     upside = _safe_float(dcf.get("upside_downside_pct"))
     if upside is None:
-        return "보유"
+        return "유보·보완요청"
     if upside >= 0.20:
-        return "매수"
+        return "승인"
     if upside <= -0.20:
-        return "매도"
-    return "보유"
+        return "부결"
+    return "유보·보완요청"
 
 
 def run_valuation(

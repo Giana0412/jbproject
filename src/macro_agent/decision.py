@@ -7,7 +7,7 @@ from datetime import datetime
 def make_decision(score_result: Dict[str, Any]) -> Dict[str, Any]:
     """
     scorer.py에서 계산한 score_result를 받아서
-    BUY / SELL / HOLD 최종 판단을 만든다.
+    APPROVE / REJECT / REVIEW_REQUEST 최종 판단을 만든다.
 
     coverage_ratio가 낮을수록 confidence에 penalty를 적용한다.
     - coverage_ratio >= 0.85: penalty 없음
@@ -82,15 +82,15 @@ def apply_coverage_penalty(base_confidence: float, coverage_ratio: float) -> tup
 
 def decide_signal(score: int | float) -> str:
     """
-    점수 기준으로 매수/매도/관망 판단
+    점수 기준으로 승인/부결/관망 판단
     """
 
     if score >= 3:
-        return "BUY"
+        return "APPROVE"
     elif score <= -3:
-        return "SELL"
+        return "REJECT"
     else:
-        return "HOLD"
+        return "REVIEW_REQUEST"
 
 
 def decide_risk_level(score: int | float) -> str:
@@ -130,10 +130,10 @@ def build_summary(signal: str, score: int | float, risk_level: str, coverage_rat
         else ""
     )
 
-    if signal == "BUY":
+    if signal == "APPROVE":
         return f"매크로 환경 점수는 {score}점으로, 위험자산에 우호적인 환경입니다. 위험도는 {risk_level}입니다.{coverage_note}"
 
-    if signal == "SELL":
+    if signal == "REJECT":
         return f"매크로 환경 점수는 {score}점으로, 위험자산에 비우호적인 환경입니다. 위험도는 {risk_level}입니다.{coverage_note}"
 
-    return f"매크로 환경 점수는 {score}점으로, 뚜렷한 매수/매도 우위가 없어 관망 판단입니다. 위험도는 {risk_level}입니다.{coverage_note}"
+    return f"매크로 환경 점수는 {score}점으로, 뚜렷한 승인/부결 우위가 없어 관망 판단입니다. 위험도는 {risk_level}입니다.{coverage_note}"

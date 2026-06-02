@@ -23,7 +23,7 @@ Auditor는 크게 3단계 품질 게이트로 설명할 수 있다. 기존 표�
 
 | 단계 | 검증 내용 | 예시 | 산출 |
 |---|---|---|---|
-| Stage 1. 형식/구조·수치·범위 검증 | packet_version, agent, company, claims/evidences, source_id/evidence_id 존재 여부, 숫자 단위/기간/스케일 확인 | evidence_id 누락, company mismatch, FCF 단위가 100배 차이, 최신일 이후 데이터 사용 | `stage1_basic_consistency` score, numeric/source/consistency issues |
+| Stage 1. 형식/구조·수치·범위 검증 | agent, company, claims/evidences, source_id/evidence_id 존재 여부, 숫자 단위/기간/스케일 확인 | evidence_id 누락, company mismatch, FCF 단위가 100배 차이, 최신일 이후 데이터 사용 | `stage1_basic_consistency` score, numeric/source/consistency issues |
 | Stage 2. 도메인 프레임 검증 | Finance/Market/Tech/Valuation/Issue/Macro별 필수 분석 축이 보이는지 확인 | Tech packet에 특허는 있지만 고객/양산/사업화 근거가 없음, Valuation에 DCF는 있지만 WACC/sensitivity 없음 | `stage2_framework` score, 누락 criterion |
 | Stage 3. 정량 판단 준비도 검증 | 각 agent packet에서 DMA에 넣을 수 있는 signal, recommendation, basis, components가 있는지 확인 | “좋아 보임”만 있고 signal/basis가 없으면 Chair 입력 부적합 | `stage3_decision_readiness`, agent decision |
 
@@ -47,17 +47,17 @@ AlphaProve의 최종 판단은 고정 가중치로 “재무 30%, 시장 25%”�
 | DMA 예측 prior | `π_pred,i = π_prev,i^α / Σj π_prev,j^α` | 이전 posterior를 forgetting factor `α`로 완만하게 갱신. 기본 α는 0.99 |
 | DMA posterior | `π_post,i = π_pred,i × predictive_likelihood_i / Σj(π_pred,j × predictive_likelihood_j)` | 과거 실현 방향/수익률 history가 있으면 실제 예측력 기반으로 가중치 조정 |
 | history 미존재 시 | `1 / available_agents` | 임의 가중치를 만들지 않고 사용 가능한 에이전트 균등 prior 사용 |
-| current label posterior | `P_current(y=c|F_t)=Σi π_i,t × I(label_i,t=c)` | 현재 각 에이전트의 매수/보유/매도 label을 DMA 가중치로 합산 |
-| 보유 정책 | Hold는 중립 점수대가 아니라 `reject/no-trade` | 매수/매도 posterior가 묶이거나, 정보 부족·근거 충돌·비용 대비 edge 부족일 때만 보유 |
-| weak signal 정책 | 약한 양수는 매수 방향, 약한 음수는 매도 방향 유지 | 기계적 보유 과다를 줄이고 방향성 있는 근거를 보존 |
+| current label posterior | `P_current(y=c|F_t)=Σi π_i,t × I(label_i,t=c)` | 현재 각 에이전트의 승인/조건부 승인/유보·보완요청/부결 label을 DMA 가중치로 합산 |
+| 유보·보완요청 정책 | 유보·보완요청은 중립 점수대가 아니라 `reject/no-trade` | 승인/부결 posterior가 묶이거나, 정보 부족·근거 충돌·비용 대비 edge 부족일 때만 유보·보완요청 |
+| weak signal 정책 | 약한 양수는 조건부 승인 방향, 약한 음수는 부결 방향으로 보수적으로 해석 | 기계적 중립 판정을 줄이고 보완요청 사유를 명확히 보존 |
 
 ## 4. DMA 기반 판단 흐름
 
 1. **각 agent signal 산출**: Finance/Tech/Valuation/Market/Issue/Macro의 packet에서 -1~+1 연속 signal을 가져온다.  
 2. **component DMA**: agent 내부에서도 sales growth, margin, leverage처럼 여러 component가 있으면 history가 있는 경우 component별 DMA를 적용한다.  
 3. **agent DMA**: history CSV가 있으면 agent별 예측 성능으로 posterior weight를 계산한다. 없으면 균등 prior를 사용한다.  
-4. **label posterior 계산**: 각 agent label을 DMA weight로 합산해 매수/보유/매도 posterior를 만든다.  
-5. **Reject/no-trade Hold**: 보유는 중립이 아니라 정보 부족·충돌·tie·비용 대비 edge 부족일 때만 선택한다.  
+4. **label posterior 계산**: 각 agent label을 DMA weight로 합산해 승인/조건부 승인/유보·보완요청/부결 posterior를 만든다.  
+5. **Reject/no-trade Review Request**: 유보·보완요청은 중립이 아니라 정보 부족·충돌·tie·비용 대비 edge 부족일 때만 선택한다.  
 6. **Chair 전달**: Chair에는 raw 검증 점수 전체를 노출하지 않고, compact packet과 final label hint, 충돌 지점만 전달한다.
 
 ## 5. 산출물
@@ -75,4 +75,4 @@ data/반도체/<회사명>/first_auditor/agent_repair_inbox/<agent>_repair_reque
 - Auditor는 단순 후처리 요약기가 아니라 **3단계 품질 게이트 + DMA 의사결정 계층**이다.
 - 수치/단위/기간/회사 불일치를 Chair 이전에 잡아 LLM 환각을 줄인다.
 - 고정 가중치를 임의로 쓰지 않고, history가 있으면 DMA로 업데이트하고 없으면 균등 prior라는 객관적 fallback을 사용한다.
-- Hold를 남발하지 않기 위해 reject/no-trade 정책을 명시했다.
+- Review Request를 남발하지 않기 위해 reject/no-trade 정책을 명시했다.

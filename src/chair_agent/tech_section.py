@@ -19,7 +19,7 @@ GRADE_GUIDE: dict[str, tuple[str, str, str]] = {
     "COMMERCIALIZATION_WATCH": (
         "사업화 추적형",
         "기술성은 확인되지만 고객 채택·양산·매출 전환·FCF 개선까지 이어지는 연결 고리를 계속 확인해야 하는 상태입니다.",
-        "기술 우위는 긍정 보조 근거로 쓰되, 단독 매수 근거로 과대 반영하지 않습니다.",
+        "기술 우위는 긍정 보조 근거로 쓰되, 단독 승인 근거로 과대 반영하지 않습니다.",
     ),
     "TECH_FINANCE_GAP": (
         "기술-재무 괴리형",
@@ -136,9 +136,9 @@ def build_high_quality_tech_section(
     final_grade = _grade(str(bridge.get("final_grade") or "")) or raw_grade
     final_label, final_meaning, final_policy = GRADE_GUIDE.get(final_grade, GRADE_GUIDE["COMMERCIALIZATION_WATCH"])
 
-    opinion = str(tech_op.get("opinion") or tech_op.get("recommendation") or "보유").strip()
-    if opinion not in {"매수", "보유", "매도"}:
-        opinion = "보유"
+    opinion = str(tech_op.get("opinion") or tech_op.get("recommendation") or "유보·보완요청").strip()
+    if opinion not in {"승인", "유보·보완요청", "부결"}:
+        opinion = "유보·보완요청"
 
     core = _terms(
         text,
@@ -199,7 +199,7 @@ def build_high_quality_tech_section(
 {_commercialization_table(_commercialization_rows(text, files))}
 
 #### 9) Chair 반영 원칙
-- 기술 우위는 **긍정 보조 근거**로 반영하되, 고객 채택·양산·매출 전환·FCF 개선 근거가 부족하면 단독 매수 근거로 과대평가하지 않습니다.
+- 기술 우위는 **긍정 보조 근거**로 반영하되, 고객 채택·양산·매출 전환·FCF 개선 근거가 부족하면 단독 승인 근거로 과대평가하지 않습니다.
 - 특허 수, 기술 키워드 빈도, 문서 수는 기술 지속성·진입장벽의 보조 지표이며, 실제 가치평가 반영은 수익성·현금흐름·재무 안정성과 연결될 때만 강화합니다.
 - 특허 KMeans는 기업 내부 특허 포트폴리오 구조를 보여주고, Cosine Similarity는 5개 focal 기업 간 기술 유사도를 보여줍니다.
 - Reference Universe KMeans와 UMAP 2D Peer Map은 30개 비교군 안에서 현재 기업의 기술 peer 위치를 보여주는 ML 근거입니다.

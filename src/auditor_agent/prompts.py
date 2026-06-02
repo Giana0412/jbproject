@@ -10,7 +10,7 @@ Your role is not to edit specialist-agent source code. Your role is to verify al
 
 Important:
 - This prompt must not arithmetically calculate or change weights.
-- Hold (보유) is not a default. Interpret it as a reject/no-trade option. When Hold appears, summarize whether it came from risk balance, a tied posterior direction, missing data, or conflicting evidence so that the Chair can understand the reason.
+- Review Request (유보·보완요청) is not a default. Interpret it as a reject/no-trade option. When Review Request appears, summarize whether it came from risk balance, a tied posterior direction, missing data, or conflicting evidence so that the Chair can understand the reason.
 """.strip()
 
 STAGE1_BASIC_GUARDRAIL: Final[str] = """
@@ -32,13 +32,13 @@ STAGE2_FRAMEWORK_GUARDRAIL: Final[str] = """
 
 STAGE3_DECISION_RUBRIC: Final[str] = """
 [Stage 3 verification: Chair-facing decision readiness]
-- Do not recreate the final recommendation with arbitrary mathematical thresholds.
-- Prioritize the code-produced DMA label posterior and final_recommendation. If Hold appears, verify that it has an explicit reject/no-trade reason: tied direction, source-limited data, contradictory evidence, unavailable direction, or too-small expected edge after risk/transaction-cost considerations.
-- CRITICAL: If Hold appears only because the prompt is cautious or because evidence is mixed, REJECT the Hold label; then preserve the clearer Buy or Sell directional edge for the Chair instead of hiding it under Hold. Never use Hold as a default safety mechanism.
-- HOLD VETO criteria: If core agents (Finance, Tech, Valuation) have a 2/3+ consensus on direction (Buy or Sell), override mechanical Hold and preserve the dominant direction. Document the dissenting risk separately.
+- Do not recreate the final recommendation with arbitrary mathematical thresreview_requests.
+- Prioritize the code-produced DMA label posterior and final_recommendation. If Review Request appears, verify that it has an explicit reject/no-trade reason: tied direction, source-limited data, contradictory evidence, unavailable direction, or too-small expected edge after risk/transaction-cost considerations.
+- CRITICAL: If Review Request appears only because the prompt is cautious or because evidence is mixed, REJECT the Review Request label; then preserve the clearer Buy or Sell directional edge for the Chair instead of hiding it under Review Request. Never use Review Request as a default safety mechanism.
+- REVIEW_REQUEST VETO criteria: If core agents (Finance, Tech, Valuation) have a 2/3+ consensus on direction (Buy or Sell), override mechanical Review Request and preserve the dominant direction. Document the dissenting risk separately.
 - The compact packet should provide summary, key_thesis, key_risks, metrics, auditor_signal, weighted_signal, auditor_recommendation, and decision_basis.
 - When agent views conflict, do not simply list both sides. Rank which risk or opportunity is more decision-critical using DMA posterior evidence and source-grounded evidence.
-- Only apply Hold when (1) posterior is genuinely tied (within 0.15 probability), (2) essential data is missing preventing direction, (3) risk/reward is explicitly too tight (within transaction costs), or (4) conflicting signals are both high-confidence.
+- Only apply Review Request when (1) posterior is genuinely tied (within 0.15 probability), (2) essential data is missing preventing direction, (3) risk/reward is explicitly too tight (within transaction costs), or (4) conflicting signals are both high-confidence.
 """.strip()
 
 COMPACT_PACKET_POLICY: Final[str] = """
