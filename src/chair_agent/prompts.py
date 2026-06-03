@@ -19,6 +19,7 @@ INVESTOR_FRIENDLY_REPORT_POLICY = """
 - Watch for mechanical Hold concentration, but do not reduce Hold arbitrarily. Explain Hold only when it is supported as a reject/no-trade option caused by tied posterior direction, missing/unreliable data, strong evidence conflict, or too-small expected edge after risk/transaction-cost considerations.
 - If the evidence is mixed but one direction is clearer, do not hide it as Hold. State the clearer Buy or Sell edge and explain the remaining risks.
 - Do not print metric keys without explanation. Convert key metrics into readable sentences with units and thousands separators where possible.
+- If a pre-Chair pipeline routing context is provided, explain it as JB affiliate routing context only. Do not turn routing candidates into loan approval, investment confirmation, or portfolio inclusion confirmation.
 """.strip()
 
 DMA_REPORTING_POLICY = """
@@ -31,7 +32,7 @@ DMA_REPORTING_POLICY = """
 
 REPORT_STRUCTURE_TEMPLATE = f"""
 [출력 형식]
-# {{company}} 개인투자자용 종합 투자 보고서
+# {{company}} JB Future Business Deal 종합 보고서
 
 ## 1. 최종 의견
 - 최종 의견: 승인/조건부 승인/유보·보완요청/부결 중 코드가 제공한 최종 label을 그대로 사용
@@ -43,59 +44,106 @@ REPORT_STRUCTURE_TEMPLATE = f"""
 - DMA label posterior 또는 Auditor 판단:
 - 주의: 방향성 신호는 보조 지표이며 최종 label을 재계산하는 기준이 아님
 
-## 3. 영역별 요약
-### 3-1. 재무
+## 3. JB 업무 라우팅 요약
+- 0단계 Deal Role:
+- 1단계 JB Affiliate Router:
+- 1차 계열사 후보:
+- 2차/공동검토 후보:
+- 그룹 관제 후보:
+- 주의: 계열사 후보는 승인·투자확정·편입확정이 아니라 후속 검토 경로임
+
+## 4. 영역별 요약
+### 4-1. 재무
 - 요약:
 - 핵심 thesis:
 - 주요 risk:
 - 다음 확인 포인트:
 
-### 3-2. 시장
+### 4-2. 설비금융·리스
 - 요약:
 - 핵심 thesis:
 - 주요 risk:
 - 다음 확인 포인트:
 
-### 3-3. 기술
+### 4-3. 유동성·자산운용
 - 요약:
 - 핵심 thesis:
 - 주요 risk:
 - 다음 확인 포인트:
 
-### 3-4. 가치평가
+### 4-4. 리스크
 - 요약:
 - 핵심 thesis:
 - 주요 risk:
 - 다음 확인 포인트:
 
-### 3-5. 이슈
+### 4-5. 거시
 - 요약:
 - 핵심 thesis:
 - 주요 risk:
 - 다음 확인 포인트:
 
-### 3-6. 거시
+### 4-6. JB Business/Fit
 - 요약:
 - 핵심 thesis:
 - 주요 risk:
 - 다음 확인 포인트:
 
-## 4. Agent 간 충돌 지점과 해석
+### 4-7. 담보·신용보강
+- 요약:
+- 핵심 thesis:
+- 주요 risk:
+- 다음 확인 포인트:
+
+### 4-8. 고객계약·공급망금융
+- 요약:
+- 핵심 thesis:
+- 주요 risk:
+- 다음 확인 포인트:
+
+### 4-9. 기술/IP
+- 요약:
+- 핵심 thesis:
+- 주요 risk:
+- 다음 확인 포인트:
+
+### 4-10. 가치평가
+- 요약:
+- 핵심 thesis:
+- 주요 risk:
+- 다음 확인 포인트:
+
+### 4-11. 시장
+- 요약:
+- 핵심 thesis:
+- 주요 risk:
+- 다음 확인 포인트:
+
+## 5. Agent 간 충돌 지점과 해석
 - valuation과 finance가 충돌하는 경우:
 - tech와 valuation이 충돌하는 경우:
-- issue와 market/macro가 충돌하는 경우:
+- risk와 finance가 충돌하는 경우:
+- jb_business와 개별 계열사 후보가 충돌하는 경우:
 - 종합 해석:
 
-## 5. 투자 전 체크포인트
-- 가격:
-- 재무:
-- 기술/사업화:
-- 수급/시장:
-- 거시/업황:
+## 6. 계열사별 후속 검토 포인트
+- 전북은행:
+- 광주은행:
+- JB우리캐피탈:
+- JB자산운용:
+- JB인베스트먼트:
+- JB금융지주:
 
-## 6. 종합 의견
+## 7. 사후관리 / Post-Monitoring 포인트
+- 여신/시설자금:
+- 설비금융·리스:
+- 자산운용:
+- 전략투자:
+- 그룹 리스크:
+
+## 8. 종합 의견
 - 5~8문장으로 정리
-- 마지막 문장은 개인투자자가 다음에 확인해야 할 포인트로 마무리
+- 마지막 문장은 실무자가 다음에 확인해야 할 포인트로 마무리
 
 {END_MARKER}
 """.strip()
@@ -138,7 +186,7 @@ def _extract_final_label(auditor_summary: Any, opinions: Any) -> str:
     return "Use the DMA/reject-option final label in the packet"
 
 
-def build_chair_prompt(company: str, opinions: Any, auditor_summary: Any | None = None) -> str:
+def build_chair_prompt(company: str, opinions: Any, auditor_summary: Any | None = None, pipeline_context: Any | None = None) -> str:
     final_label_hint = _extract_final_label(auditor_summary, opinions)
 
     return "\n\n".join([
@@ -149,11 +197,13 @@ def build_chair_prompt(company: str, opinions: Any, auditor_summary: Any | None 
         f"[Company]\n{company}",
         f"[Code-produced final label hint]\n{final_label_hint}",
         "[Auditor summary]\n" + _to_json_text(auditor_summary or {}),
+        "[Pre-Chair pipeline routing context]\n" + _to_json_text(pipeline_context or {}),
         "[Agent compact packets]\n" + _to_json_text(opinions or {}),
         REPORT_STRUCTURE_TEMPLATE.format(company=company),
         "[Important instructions]\n"
         "- Do not propose new numeric agent weights or mathematical label thresholds in the prompt.\n"
         "- If Hold appears, do not use it as a default. Explain whether the reject/no-trade reason is tied posterior direction, missing data, or balanced risk. Do not switch Hold to Buy/Sell merely to reduce Hold counts.\n"
+        "- Use the pre-Chair pipeline routing context only to describe 업무 역할, 계열사 후보, 공동검토, 후속 액션, 사후관리 포인트. Do not treat it as a final approval decision.\n"
         "- Write Markdown only; do not wrap the output in a code block.\n"
         f"- Print the completion marker {END_MARKER} alone on the final line.",
     ])

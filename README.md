@@ -2,12 +2,12 @@
 
 ## 1. Overview
 
-JB Future Deal Screening AI는 JB금융그룹 계열사의 실제 활용 시나리오를 기준으로, 딥테크 상장기업을 **투자·여신·리스·포트폴리오 편입·그룹 전략 검토 대상**으로 스크리닝하는 멀티에이전트 프로젝트입니다.
+JB Future Deal Screening AI는 JB금융그룹 계열사의 실제 활용 시나리오를 기준으로, 딥테크 상장기업을 **투자·여신·리스·고객계약·매출채권·공급망금융·포트폴리오 편입·그룹 전략 검토 대상**으로 스크리닝하는 멀티에이전트 프로젝트입니다.
 
-핵심 구조는 **JB 계열사 연계 Layer → Intake 11개 → Agent 11개 → First Auditor 4-Step 양방향 검증 루프 → Chair**입니다. 각 Agent는 자기 도메인만 분석하고, **Auditor Step 4의 DMA(Dynamic Model Averaging) 계층**이 자료 품질과 계열사 목적에 따라 동적으로 가중치를 조정합니다. Chair는 최종적으로 사람이 읽기 쉬운 **최종 심사의견 / 추천 계열사 / 승인·조건부 승인·유보·보완요청·부결 / 핵심 근거 / 주요 리스크 / 추가 요청자료**를 정리합니다.
+핵심 구조는 **0. Deal Role & Business Opportunity Lens → 1. JB Affiliate Router → 2. Intake 11개 → 3. Specialist Agent 11개 → 4. First Auditor 4-Step 양방향 검증 루프 → 5. Chair → 6. Next-Best-Action / Post-Monitoring**입니다. 0단계는 기업/딜이 기업여신, 설비금융·리스, 포트폴리오 편입, 벤처·전략투자, 고객계약·매출채권·공급망금융, 금융지주 그룹 배분 중 어디에 해당하는지 먼저 분류하고, 1단계는 그 결과를 전북은행·광주은행·JB우리캐피탈·JB자산운용·JB인베스트먼트·JB금융지주 관점으로 연결합니다. 이후 각 Agent는 자기 도메인만 분석하고, **Auditor Step 4의 DMA(Dynamic Model Averaging) 계층**이 자료 품질과 계열사 목적에 따라 동적으로 가중치를 조정합니다. Chair는 최종적으로 사람이 읽기 쉬운 **최종 심사의견 / 추천 계열사 / 승인·조건부 승인·유보·보완요청·부결 / 핵심 근거 / 주요 리스크 / 추가 요청자료**를 정리합니다.
 
-핵심 산출물은 **30개 기업 Deal Screening Dashboard**, **계열사별 추천 후보 리스트**, **기업별 상세 심사 보고서**, **추가 실사 체크리스트**, 그리고 **DMA 기반 계열사별 동적 판단 결과**입니다.  
-이 README는 최신 구조인 **11 Agents + First Auditor 4-Step Validation + Chair + Google Sheets History Store + Report Quality Evaluation** 기준으로 정리한 실행 안내입니다.
+핵심 산출물은 **0단계 Deal Role policy context**, **30개 기업 Deal Screening Dashboard**, **계열사별 추천 후보 리스트**, **기업별 상세 심사 보고서**, **추가 실사 체크리스트**, **계열사별 후속 액션 및 사후관리 경보**, 그리고 **DMA 기반 계열사별 동적 판단 결과**입니다.  
+이 README는 최신 구조인 **0-Step Deal Role Lens + JB Affiliate Router + 11 Agents + First Auditor 4-Step Validation + Chair + Next-Best-Action / Post-Monitoring + Google Sheets History Store + Report Quality Evaluation** 기준으로 정리한 실행 안내입니다.
 
 ---
 
@@ -16,21 +16,49 @@ JB Future Deal Screening AI는 JB금융그룹 계열사의 실제 활용 시나�
 ```mermaid
 flowchart LR
     %% =========================
-    %% ① JB 계열사 연계 Layer
+    %% 0. Deal Role & Business Opportunity Lens
     %% =========================
-    subgraph JB["① JB 계열사 연계 Layer"]
-      direction LR
-      JBH["JB금융지주<br/>전략·리스크·계열사 배분"]
-      JBB["전북·광주은행<br/>기업여신"]
-      JBC["JB우리캐피탈<br/>설비금융·리스"]
-      JBA["JB자산운용<br/>포트폴리오 편입"]
-      JBI["JB인베스트먼트<br/>전략투자·회수"]
+    subgraph DRL["0. Deal Role & Business Opportunity Lens"]
+      direction TB
+      R1["R1<br/>기업여신<br/>Bank Credit"]
+      R2["R2<br/>설비금융·리스<br/>Facility & Leasing"]
+      R3["R3<br/>포트폴리오 편입<br/>Asset Management"]
+      R4["R4<br/>벤처·전략투자<br/>Venture / Strategic"]
+      R5["R5<br/>고객계약·공급망금융<br/>Customer Contract / SCF"]
+      R6["R6<br/>금융지주 그룹 배분<br/>Group Allocation"]
+      PC["policy_context<br/>primary_role / secondary_roles<br/>required_evidence / hard_gate_risks"]
+      R1 --> PC
+      R2 --> PC
+      R3 --> PC
+      R4 --> PC
+      R5 --> PC
+      R6 --> PC
     end
 
     %% =========================
-    %% ② Intake 11개
+    %% 1. JB Affiliate Router
     %% =========================
-    subgraph IN["② Intake 11개: 중복 없는 데이터 소유권"]
+    subgraph JBR["1. JB Affiliate Router"]
+      direction TB
+      ROUTER["계열사 후보·공동검토 라우팅"]
+      JBB["전북은행<br/>기업여신"]
+      JBG["광주은행<br/>기업여신"]
+      JBC["JB우리캐피탈<br/>설비금융·리스"]
+      JBA["JB자산운용<br/>포트폴리오 편입"]
+      JBI["JB인베스트먼트<br/>전략투자·회수"]
+      JBH["JB금융지주<br/>전략·리스크·계열사 배분"]
+      ROUTER --> JBB
+      ROUTER --> JBG
+      ROUTER --> JBC
+      ROUTER --> JBA
+      ROUTER --> JBI
+      ROUTER --> JBH
+    end
+
+    %% =========================
+    %% 2. Intake 11개
+    %% =========================
+    subgraph IN["2. Intake 11개: 중복 없는 데이터 소유권"]
       direction TB
       IF["Finance<br/>재무·상환재원"]
       IFL["Facility & Leasing<br/>CAPEX·설비·G2B"]
@@ -39,16 +67,16 @@ flowchart LR
       IM["Macro<br/>금리·환율·업황"]
       IJB["JB Business<br/>FISIS/DIVA·법령·계열사 여력"]
       ICC["Credit & Collateral<br/>담보·보증·우발"]
-      ICU["Customer Contract<br/>고객사·수주·회수"]
+      ICU["Customer Contract<br/>고객사·수주·매출채권·SCF"]
       IT["Tech/IP<br/>특허·기술·사업화"]
       IV["Valuation<br/>멀티플·희석·회수"]
       IMK["Market Excel-only<br/>_sector_common/market"]
     end
 
     %% =========================
-    %% ③ Agent 11개
+    %% 3. Specialist Agent 11개
     %% =========================
-    subgraph AG["③ Agent 11개: DMA 입력용 domain_signal / label_distribution 산출"]
+    subgraph AG["3. Specialist Agent 11개: DMA 입력용 domain_signal / label_distribution 산출"]
       direction TB
       AF["Finance Agent"]
       AFL["Facility & Leasing Agent"]
@@ -57,52 +85,75 @@ flowchart LR
       AM["Macro Agent"]
       AJB["JB Business Agent"]
       ACC["Credit & Collateral Agent"]
-      ACU["Customer Contract Agent"]
+      ACU["Customer Contract Agent<br/>R5 핵심 Agent"]
       AT["Tech/IP Agent"]
       AV["Valuation Agent"]
       AMK["Market Agent<br/>Excel-only"]
     end
 
     %% =========================
-    %% ④ Auditor 4-Step
+    %% 4. Auditor 4-Step
     %% =========================
-    subgraph AU["④ Auditor 4-Step: Agent와 양방향 보완 루프"]
+    subgraph AU["4. Auditor 4-Step: Agent와 양방향 보완 루프"]
       direction LR
-      AU1["Step 1<br/>형식·범위·스키마 검증"]
-      AU2["Step 2<br/>출처·수치·공식 검증"]
-      AU3["Step 3<br/>도메인 논리·보완요청"]
-      AU4["Step 4<br/>DMA 동적 가중치<br/>승인/조건부/유보/부결"]
+      AU1["Step 1<br/>Data Integrity<br/>형식·범위·출처 검증"]
+      AU2["Step 2<br/>Domain Logic<br/>수치·공식·도메인 논리 검증"]
+      AU3["Step 3<br/>Policy / Affiliate Fit<br/>계열사·법령·보완요청 검증"]
+      AU4["Step 4<br/>DMA Reconciliation<br/>동적 가중치·최종 라벨 조정"]
       AU1 --> AU2 --> AU3 --> AU4
     end
 
     %% =========================
-    %% ⑤ Chair
+    %% 5. Chair
     %% =========================
-    CH["⑤ Chair<br/>계열사별 심사의견<br/>리뷰·조건·추가 요청자료<br/>최종 라벨 설명"]
+    CH["5. Chair<br/>계열사별 심사의견<br/>리뷰·조건·추가 요청자료<br/>최종 라벨 설명"]
 
     %% =========================
-    %% Layer → Intake 연결 (두 번째 구조 기준)
+    %% 6. Next-Best-Action / Post-Monitoring
     %% =========================
-    JBH --> IF
-    JBH --> IFL
-    JBH --> IL
-    JBH --> IR
-    JBH --> IM
+    NBA["6. Next-Best-Action / Post-Monitoring<br/>계열사별 후속 액션<br/>사후관리 경보<br/>추가자료 요청<br/>공동검토 플로우"]
+
+    %% =========================
+    %% 0 → 1
+    %% =========================
+    PC --> ROUTER
+
+    %% =========================
+    %% 1 → 2: 계열사 관점별 Intake 연결
+    %% =========================
+    JBB --> IF
+    JBB --> ICC
+    JBB --> ICU
+    JBB --> IR
+
+    JBG --> IF
+    JBG --> ICC
+    JBG --> ICU
+    JBG --> IR
+
+    JBC --> IFL
+    JBC --> IF
+    JBC --> ICC
+    JBC --> ICU
+    JBC --> IR
+
+    JBA --> IL
+    JBA --> IV
+    JBA --> IR
+    JBA --> IMK
+
+    JBI --> IT
+    JBI --> ICU
+    JBI --> IV
+    JBI --> IR
+
     JBH --> IJB
-    JBH --> ICC
+    JBH --> IM
+    JBH --> IR
     JBH --> ICU
-    JBH --> IT
-    JBH --> IV
-    JBH --> IMK
-
-    JBB -. 기업여신 관점 .-> IF
-    JBB -. 기업여신 관점 .-> ICC
-    JBC -. 설비금융·리스 관점 .-> IFL
-    JBA -. 포트폴리오 편입 관점 .-> IV
-    JBI -. 전략투자·회수 관점 .-> IJB
 
     %% =========================
-    %% Intake → Agent 1:1 연결
+    %% 2 → 3: Intake → Agent 1:1 연결
     %% =========================
     IF --> AF
     IFL --> AFL
@@ -117,7 +168,7 @@ flowchart LR
     IMK --> AMK
 
     %% =========================
-    %% Agent ↔ Auditor Step1 양방향 루프
+    %% 3 ↔ 4: Agent ↔ Auditor Step 1 양방향 검증
     %% =========================
     AF <--> AU1
     AFL <--> AU1
@@ -132,16 +183,30 @@ flowchart LR
     AMK <--> AU1
 
     %% =========================
-    %% Auditor → Chair
+    %% 4 → 5 → 6
     %% =========================
     AU4 --> CH
+    CH --> NBA
 ```
 
-위 구조는 요청한 **두 번째 아키텍처 형태**를 기준으로 README용 순서도를 다시 정렬한 것입니다.  
-핵심 흐름은 **JB 계열사 연계 Layer → Intake 11개 → Agent 11개 → Auditor 4-Step 양방향 보완 루프 → Chair**이며,  
-특히 두 번째 구조처럼 **각 Agent가 Auditor Step 1으로 개별 연결되고, Auditor가 최종적으로 Chair로 수렴**하도록 표현했습니다.
+위 구조는 최신 7단계 흐름에 맞춰 README용 순서도를 다시 정렬한 것입니다.  
+핵심 흐름은 **0. Deal Role & Business Opportunity Lens → 1. JB Affiliate Router → 2. Intake 11개 → 3. Specialist Agent 11개 → 4. Auditor 4-Step → 5. Chair → 6. Next-Best-Action / Post-Monitoring**입니다.  
+0단계는 최종 승인 판단을 하지 않고 `policy_context`만 생성하며, 1단계는 이 `policy_context`를 JB 계열사 후보와 공동검토 흐름으로 연결합니다. 이후 각 Agent가 Auditor Step 1으로 개별 연결되고, Auditor가 DMA 기반으로 검증 결과를 Chair에 전달하며, Chair는 후속 액션과 사후관리 경보까지 이어지는 구조입니다.
 
-### 2-1. 11개 Intake / Agent 매핑
+### 2-1. 0단계 Role Lens / JB Affiliate Router 매핑
+
+| Role | 업무 질문 | 1차 계열사 후보 | 주요 연결 Agent |
+|---|---|---|---|
+| R1. Bank Credit Screening | 이 기업은 빌린 돈을 상환할 수 있는가? | 전북은행, 광주은행 | Finance, Credit & Collateral, Customer Contract, Risk |
+| R2. Facility & Leasing Finance | 금융 가능한 설비자산이 있고 회수 가능한가? | JB우리캐피탈 | Facility & Leasing, Finance, Credit & Collateral, Risk |
+| R3. Asset Management Portfolio Fit | 펀드가 실제로 사고팔 수 있고 위험 한도 내에 있는가? | JB자산운용 | Liquidity, Valuation, Risk, Market |
+| R4. Venture & Strategic Investment | 기술이 사업화되고 투자 회수 가능성이 있는가? | JB인베스트먼트 | Tech/IP, Customer Contract, Valuation, Market, Risk |
+| R5. Customer Contract & Supply Chain Finance | 고객사·수주·장기공급계약·매출채권을 근거로 운전자금, 매출채권 금융, 팩토링/역팩토링, 공급망금융 대상으로 볼 수 있는가? | 전북은행, 광주은행, JB우리캐피탈 / 필요 시 JB금융지주 공동검토 | Customer Contract, Finance, Credit & Collateral, Risk, JB Business |
+| R6. Group Strategic Allocation | 어느 계열사가 주관하고 공동검토해야 하는가? | JB금융지주 | JB Business, Risk, Macro, 전체 Specialist Agent |
+
+> **R5 추가 이유**: 기존 11개 Agent 중 Customer Contract Agent가 고객사·수주·매출채권 회수 가능성을 담당하고 있었지만, 0단계 Role Lens에는 이를 독립적으로 받아주는 업무 역할이 없었습니다. R5는 단순 영업현황 확인이 아니라 **매출채권 기반 운전자금, 팩토링/역팩토링, 공급망금융, 구매확약·장기공급계약 기반 여신 가능성**을 별도 판단축으로 분리합니다. 따라서 R1 기업여신이 “기업 자체의 상환능력”을 보더라도, R5는 “계약·매출채권·구매자 신용을 통해 금융구조를 만들 수 있는가”를 별도로 검토합니다.
+
+### 2-2. 11개 Intake / Agent 매핑
 
 | Intake | Agent | 역할 |
 |---|---|---|
@@ -152,10 +217,12 @@ flowchart LR
 | Macro Intake | Macro Agent | 금리, 환율, 경기, 정책, 업황 |
 | JB Business Intake | JB Business Agent | 계열사별 심사 기준, 업권 여력, 최적 계열사 배분 |
 | Credit & Collateral Intake | Credit & Collateral Agent | 담보, 보증, 우발채무, 신용보강 |
-| Customer Contract Intake | Customer Contract Agent | 고객사, 수주, 매출채권 회수 가능성 |
+| Customer Contract Intake | Customer Contract Agent | **R5 핵심 Intake/Agent**: 고객사, 수주, 장기공급계약, 매출채권 회수 가능성, 팩토링·역팩토링·공급망금융 검토 |
 | Tech/IP Intake | Tech/IP Agent | 특허, 기술성, 사업화, 기술 차별성 |
 | Valuation Intake | Valuation Agent | 멀티플, 내재가치, 희석, 회수전략 |
 | Market Intake | Market Agent | 섹터 시장/업황 분석 (Excel-only) |
+
+> **R5와 11개 Agent의 연결 방식**: R5는 신규 Agent를 추가하는 것이 아니라, 기존 **Customer Contract Intake / Customer Contract Agent**를 0단계 Role Lens에서 독립적으로 호출하는 구조입니다. Customer Contract Agent는 고객사·수주·장기공급계약·매출채권을 1차로 확인하고, Finance Agent는 운전자본·현금흐름·상환재원을 검증하며, Credit & Collateral Agent는 매출채권·보증·담보·신용보강 가능성을 확인합니다. Risk Agent는 계약 상대방, 공시, 소송, 감사의견, 회수 지연 리스크를 점검하고, JB Business Agent는 전북은행·광주은행·JB우리캐피탈·JB금융지주 중 어떤 계열사가 주관하거나 공동검토해야 하는지 라우팅합니다.
 
 ---
 
@@ -281,10 +348,10 @@ data\반도체\_sector_common\universe\universe_30_semiconductor_20260514.csv
 python main.py pipeline --company-dir sfa --company "SFA반도체"
 ```
 
-실행 순서:
+논리 실행 순서:
 
 ```text
-data_intake → finance/facility_leasing/liquidity/risk/macro/jb_business/credit_collateral/customer_contract/tech/valuation/market → auditor → chair
+deal_role_policy_context → JB Affiliate Router → data_intake → finance/facility_leasing/liquidity/risk/macro/jb_business/credit_collateral/customer_contract/tech/valuation/market → auditor → chair → next_best_action/post_monitoring
 ```
 
 ---
@@ -433,6 +500,9 @@ data\
     <company_dir>\                        # 예: nepes, hanmi, hansol 또는 회사명 폴더
       _company_common\                    # 해당 회사의 모든 에이전트가 공유하는 기준 정보
         company.yaml
+      deal_role\                          # 0단계 Role Lens policy_context
+        deal_role_policy_context.json
+        deal_role_policy_context.md
       intake\                             # Data Intake manifest와 원천 수집 결과
         data_intake_manifest.json
       finance\                            # 재무/주가/수익성/현금흐름 분석 결과
@@ -444,6 +514,8 @@ data\
       auditor\                            # First Auditor 검증 결과
         first_auditor\
       chair\                              # 최종 종합 판단과 심사자용 보고서
+      next_best_action\                   # 계열사별 후속 액션과 추가자료 요청
+      post_monitoring\                    # 사후관리 경보와 모니터링 플래그
       history_replay\                     # 과거 run/snapshot 재현용 보조 산출물
       common\                             # 과거 호환용 공통 산출물 위치가 있으면 유지
 ```
@@ -465,7 +537,9 @@ data\반도체\_sector_common\scripts\run_monthly_cutoff_pipeline_30.py
 # 회사별 공통 정보
 data\반도체\네패스\_company_common\company.yaml
 
-# 회사별 에이전트 산출물
+# 회사별 0단계 및 에이전트 산출물
+data\반도체\네패스\deal_role\deal_role_policy_context.json
+data\반도체\네패스\deal_role\deal_role_policy_context.md
 data\반도체\네패스\intake\data_intake_manifest.json
 data\반도체\네패스\finance\
 data\반도체\네패스\market\
@@ -476,6 +550,8 @@ data\반도체\네패스\issue\
 data\반도체\네패스\macro\
 data\반도체\네패스\auditor\first_auditor\
 data\반도체\네패스\chair\nepes_chair_report.md
+data\반도체\네패스\next_best_action\
+data\반도체\네패스\post_monitoring\
 ```
 
 정리 후에는 아래 예전 경로를 새로 만들지 않는 것을 원칙으로 합니다.
@@ -604,11 +680,14 @@ foreach ($c in $companies) {
 
 ```text
 1. universe_30_semiconductor_20260514.csv 준비
-2. data-intake 전체 또는 agent별 intake 실행
-3. finance / market / tech / valuation / issue / macro 실행
-4. auditor 실행
-5. chair 실행
-6. chair report와 auditor_chair_packet 확인
+2. deal_role_policy_context 생성
+3. JB Affiliate Router에서 계열사 후보와 공동검토 흐름 생성
+4. data-intake 전체 또는 agent별 intake 실행
+5. finance / facility_leasing / liquidity / risk / macro / jb_business / credit_collateral / customer_contract / tech / valuation / market 실행
+6. auditor 4-step 실행
+7. chair 실행
+8. next_best_action / post_monitoring 결과 확인
+9. chair report와 auditor_chair_packet 확인
 ```
 
 PowerShell 전체 실행 예시는 아래와 같습니다.
@@ -687,7 +766,8 @@ JB Future Deal Screening AI는 투자 의견의 방향성뿐 아니라, Chair Ag
 보고서 품질평가는 심사자용 보고서가 충분한 구조, 핵심 근거, 수치 일관성, 가독성, 최종 판단 일관성을 갖추었는지 확인하는 제출 전 점검 단계입니다.
 
 ```powershell
-python data\반도체\_sector_common\scripts\run_chair_report_quality.py --company-dir nepes --company "네패스"```
+python data\반도체\_sector_common\scripts\run_chair_report_quality.py --company-dir nepes --company "네패스"
+```
 
 평가 항목은 다음과 같습니다.
 

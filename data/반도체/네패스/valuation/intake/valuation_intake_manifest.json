@@ -1,17 +1,17 @@
 {
   "pipeline": "valuation_intake",
   "status": "OK",
-  "created_at": "2026-05-27T09:07:12",
-  "started_at": "2026-05-27T09:07:10",
+  "created_at": "2026-06-04T01:45:04",
+  "started_at": "2026-06-04T01:45:02",
   "company": "네패스",
   "company_dir": "nepes",
   "skip_network": true,
   "years": 5,
   "start_date": "2021-01-01",
-  "end_date": "2025-11-30",
+  "end_date": "2026-06-04",
   "collection_range": {
     "start_date": "2021-01-01",
-    "end_date": "2025-11-30"
+    "end_date": "2026-06-04"
   },
   "outputs": {
     "intake_dir": "data/반도체/네패스/valuation/intake",
@@ -71,7 +71,7 @@
   },
   "reference_universe_summary": {
     "status": "OK",
-    "created_at": "2026-05-27T09:07:10",
+    "created_at": "2026-06-04T01:45:02",
     "reference_universe_rows": 208,
     "focus_rows": 40,
     "focal_5_rows": 30,
@@ -116,7 +116,7 @@
     },
     "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
     "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-    "exported_at": "2026-05-27T09:07:10"
+    "exported_at": "2026-06-04T01:45:02"
   },
   "diagnostics": [
     "skip_network=True: live DART/price collection skipped by user option.",
@@ -126,10 +126,10 @@
     "price rows merged with local fallback: primary=0, fallback=1097, merged=1097.",
     "Market snapshot enriched with live/derived metrics count=1."
   ],
-  "as_of_date": "2025-11-30",
+  "as_of_date": "",
   "eval_valuation_enhancer": {
     "version": "v35",
-    "as_of_date": "2025-11-30",
+    "as_of_date": "",
     "intake_files": [
       "company_profile.json",
       "financials_raw.csv",
@@ -154,7 +154,7 @@
     "sector_common_dir": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\valuation",
     "notes": [
       "All dated rows are filtered to VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE when provided.",
-      "No Buy/Hold/Sell thresholds are applied here; only continuous feature signals are prepared."
+      "No Approval / Conditional Approval / Review Request / Rejection thresholds are applied here; only continuous feature signals are prepared."
     ]
   }
 }

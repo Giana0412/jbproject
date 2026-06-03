@@ -1278,7 +1278,188 @@ def _performance_label_summary_lines(final_decision: str, weighted_signal: float
     ]
 
 
-def _build_compact_report(company: str, company_dir: str, packets: list[dict[str, Any]], audit_result: dict[str, Any]) -> str:
+
+def _read_json_safely(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except UnicodeDecodeError:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _load_pre_chair_pipeline_context(company_dir: str) -> dict[str, Any]:
+    """Load 0단계/1단계 context files for Chair only.
+
+    This function is intentionally read-only. It does not execute deal_role,
+    jb_affiliate_router, data_intake, specialist agents, Auditor, or any network
+    collection. The purpose is only to let Chair render the whole pipeline's
+    pre-Auditor routing context when the files already exist.
+    """
+    deal_role_path = agent_output_path(
+        company_dir,
+        "deal_role",
+        "deal_role_policy_context.json",
+        create=False,
+    )
+    router_path = agent_output_path(
+        company_dir,
+        "jb_affiliate_router",
+        "jb_affiliate_routing_context.json",
+        create=False,
+    )
+
+    deal_role_payload = _read_json_safely(deal_role_path)
+    router_payload = _read_json_safely(router_path)
+
+    deal_role_context = {}
+    if isinstance(deal_role_payload, dict):
+        candidate = deal_role_payload.get("deal_role_policy_context")
+        deal_role_context = candidate if isinstance(candidate, dict) else deal_role_payload
+
+    router_context = {}
+    if isinstance(router_payload, dict):
+        candidate = router_payload.get("jb_affiliate_routing_context")
+        router_context = candidate if isinstance(candidate, dict) else router_payload
+
+    return {
+        "deal_role_context_found": bool(deal_role_context),
+        "jb_affiliate_router_context_found": bool(router_context),
+        "deal_role_context_path": rel_project_path(deal_role_path) if deal_role_path.exists() else "",
+        "jb_affiliate_router_context_path": rel_project_path(router_path) if router_path.exists() else "",
+        "deal_role_policy_context": deal_role_context,
+        "jb_affiliate_routing_context": router_context,
+        "handoff_policy": (
+            "Chair reads 0단계 deal_role and 1단계 jb_affiliate_router context files only for "
+            "report organization. It does not convert routing candidates into approval decisions."
+        ),
+    }
+
+
+def _join_or_na(values: Any, *, limit: int = 8) -> str:
+    if values in (None, "", [], {}):
+        return "확인 제한"
+    if isinstance(values, str):
+        return values
+    if isinstance(values, dict):
+        vals = list(values.keys())[:limit]
+        return ", ".join(str(v) for v in vals) if vals else "확인 제한"
+    if isinstance(values, list):
+        vals = [str(v) for v in values if str(v).strip()][:limit]
+        return ", ".join(vals) if vals else "확인 제한"
+    return str(values)
+
+
+def _compact_affiliate_rows(router_context: dict[str, Any]) -> list[str]:
+    matrix = router_context.get("affiliate_routing_matrix")
+    if not isinstance(matrix, dict):
+        return []
+
+    order = [
+        "전북은행",
+        "광주은행",
+        "JB우리캐피탈",
+        "JB자산운용",
+        "JB인베스트먼트",
+        "JB금융지주",
+    ]
+    rows: list[str] = []
+    for affiliate in order:
+        item = matrix.get(affiliate)
+        if not isinstance(item, dict):
+            continue
+        route_type = _to_text(item.get("route_type") or "deferred")
+        score = item.get("routing_score")
+        matched_roles = _join_or_na(item.get("matched_roles"), limit=4)
+        scope = _clip(item.get("business_scope"), 160)
+        rows.append(f"- **{affiliate}:** {route_type}, routing_score={score}, matched_roles={matched_roles}. {scope}")
+    return rows
+
+
+def _build_pre_chair_pipeline_block(pipeline_context: dict[str, Any] | None) -> str:
+    if not isinstance(pipeline_context, dict):
+        return ""
+
+    deal_role = pipeline_context.get("deal_role_policy_context")
+    router = pipeline_context.get("jb_affiliate_routing_context")
+    if not isinstance(deal_role, dict):
+        deal_role = {}
+    if not isinstance(router, dict):
+        router = {}
+
+    if not deal_role and not router:
+        return ""
+
+    primary_role = _to_text(deal_role.get("primary_role") or "확인 제한")
+    secondary_roles = _join_or_na(deal_role.get("secondary_roles"))
+    tags = _join_or_na(deal_role.get("business_opportunity_tags"))
+    role_reason = _clip(deal_role.get("role_reason"), 360)
+
+    primary_affiliates = _join_or_na(router.get("primary_affiliate_candidates"))
+    secondary_affiliates = _join_or_na(router.get("secondary_affiliate_candidates"))
+    group_affiliates = _join_or_na(router.get("group_coordinator_candidates"))
+    joint_review = router.get("joint_review_required")
+    routing_reason = _clip(router.get("routing_reason"), 420)
+
+    activation = router.get("specialist_activation_plan") if isinstance(router.get("specialist_activation_plan"), dict) else {}
+    priority_agents = _join_or_na(activation.get("priority_agents") if isinstance(activation, dict) else None)
+    deferred_agents = _join_or_na(activation.get("deferred_agents") if isinstance(activation, dict) else None)
+
+    rows = _compact_affiliate_rows(router)
+
+    lines = [
+        "## 3. JB 업무 라우팅 요약",
+        "이 섹션은 Chair가 0단계 Deal Role과 1단계 JB Affiliate Router 결과를 읽어 정리한 것입니다. 계열사 후보는 승인·투자확정·편입확정이 아니라 후속 검토 경로입니다.",
+        "",
+        f"- **0단계 primary role:** {primary_role}",
+        f"- **0단계 secondary roles:** {secondary_roles}",
+        f"- **business opportunity tags:** {tags}",
+    ]
+    if role_reason:
+        lines.append(f"- **role reason:** {role_reason}")
+    lines.extend([
+        f"- **1차 계열사 후보:** {primary_affiliates}",
+        f"- **2차/공동검토 후보:** {secondary_affiliates}",
+        f"- **그룹 관제 후보:** {group_affiliates}",
+        f"- **공동검토 필요 여부:** {joint_review if joint_review not in (None, '') else '확인 제한'}",
+    ])
+    if routing_reason:
+        lines.append(f"- **routing reason:** {routing_reason}")
+    lines.extend([
+        f"- **우선 실행 Agent:** {priority_agents}",
+        f"- **보류 Agent:** {deferred_agents}",
+    ])
+    if rows:
+        lines.extend(["", "### 3-1. 계열사별 라우팅 매트릭스"])
+        lines.extend(rows)
+    return "\n".join(lines).strip()
+
+
+def _compact_pipeline_context_for_payload(pipeline_context: dict[str, Any] | None) -> dict[str, Any]:
+    if not isinstance(pipeline_context, dict):
+        return {}
+    deal_role = pipeline_context.get("deal_role_policy_context") if isinstance(pipeline_context.get("deal_role_policy_context"), dict) else {}
+    router = pipeline_context.get("jb_affiliate_routing_context") if isinstance(pipeline_context.get("jb_affiliate_routing_context"), dict) else {}
+    return {
+        "deal_role_context_found": bool(deal_role),
+        "jb_affiliate_router_context_found": bool(router),
+        "deal_role_context_path": pipeline_context.get("deal_role_context_path", ""),
+        "jb_affiliate_router_context_path": pipeline_context.get("jb_affiliate_router_context_path", ""),
+        "primary_role": deal_role.get("primary_role"),
+        "secondary_roles": deal_role.get("secondary_roles") or [],
+        "business_opportunity_tags": deal_role.get("business_opportunity_tags") or [],
+        "primary_affiliate_candidates": router.get("primary_affiliate_candidates") or [],
+        "secondary_affiliate_candidates": router.get("secondary_affiliate_candidates") or [],
+        "group_coordinator_candidates": router.get("group_coordinator_candidates") or [],
+        "joint_review_required": router.get("joint_review_required"),
+        "specialist_activation_plan": router.get("specialist_activation_plan") or {},
+        "chair_handoff": router.get("chair_handoff") or {},
+    }
+
+def _build_compact_report(company: str, company_dir: str, packets: list[dict[str, Any]], audit_result: dict[str, Any], pipeline_context: dict[str, Any] | None = None) -> str:
     qd = _extract_quantitative_decision(audit_result, company_dir)
     final_decision, weighted_signal, base_decision, adjust_reasons = _decision_from_quantitative(qd, packets)
     by_agent = _latest_by_agent(packets)
@@ -1298,7 +1479,9 @@ def _build_compact_report(company: str, company_dir: str, packets: list[dict[str
         "",
         _signal_summary_block(weighted_signal, by_agent),
         "",
-        "## 3. 투자 판단 핵심",
+        _build_pre_chair_pipeline_block(pipeline_context),
+        "",
+        "## 4. 투자 판단 핵심",
         "이 보고서는 각 전문 에이전트가 만든 결과를 Chair 단계에서 개인투자자용 언어로 풀어쓴 보고서입니다. 원천 JSON은 바꾸지 않고, 영어 필드명과 점수 중심 표현만 쉬운 해석으로 정리했습니다.",
         "",
         "핵심적으로는 다음을 함께 봅니다.",
@@ -1307,10 +1490,10 @@ def _build_compact_report(company: str, company_dir: str, packets: list[dict[str
         "- **기술 사업화:** 특허 수 자체보다 고객 채택, 양산, 매출, 현금흐름으로 이어질 가능성",
         "- **시장·이슈·거시:** 산업 성장성, 단기 촉매, 환율·금리·신용환경의 부담",
         "",
-        "## 4. 핵심 판단 요약",
+        "## 5. 핵심 판단 요약",
         "\n".join(f"{i}. {item}" for i, item in enumerate(core_items, 1)),
         "",
-        "## 5. 분석 영역별 쉬운 해석",
+        "## 6. 분석 영역별 쉬운 해석",
     ]
     for agent in AGENT_ORDER:
         packet = by_agent.get(agent, {"agent": agent, "summary": "요약 정보 확인 제한"})
@@ -1320,26 +1503,26 @@ def _build_compact_report(company: str, company_dir: str, packets: list[dict[str
     conflict_lines = _conflict_interpretation_lines(final_decision, by_agent)
     performance_lines = _performance_label_summary_lines(final_decision, weighted_signal, by_agent)
     blocks.extend([
-        "## 6. 충돌 지점 및 해석",
+        "## 7. 충돌 지점 및 해석",
         "\n".join(f"- {line}" for line in conflict_lines),
         "",
-        "## 7. 동종기업 대비 해석",
+        "## 8. 동종기업 대비 해석",
         "\n".join(f"- {line}" for line in relative_lines),
         "",
-        "## 8. 딥테크·IB 관점에서 꼭 봐야 할 점",
+        "## 9. 딥테크·IB 관점에서 꼭 봐야 할 점",
         "\n".join(f"- {line}" for line in framework_lines),
         "",
-        "## 9. 투자 전 체크포인트",
+        "## 10. 투자 전 체크포인트",
         "- **가격:** 동종기업 대비 싸 보이는 이유가 성장성 부족, 수익성 부담, 재무 리스크 때문인지 확인해야 합니다.",
         "- **재무:** 매출 회복보다 영업수익성, 현금창출력, 부채 부담의 개선 여부를 우선 확인해야 합니다.",
         "- **기술:** 특허 수보다 고객 채택, 양산, 매출 전환, 현금흐름 개선이 확인되어야 합니다.",
         "- **자금조달:** CB/BW, 유상증자, 차입 확대는 성장자금인 동시에 주주가치 희석 위험이 될 수 있습니다.",
         "- **거시:** 환율, 금리, 신용환경이 나빠지면 반도체 성장주의 적정가치가 낮아질 수 있습니다.",
         "",
-        "## 10. 성능평가용 라벨 요약",
+        "## 11. 성능평가용 라벨 요약",
         "\n".join(f"- {line}" for line in performance_lines),
         "",
-        "## 11. 종합 의견",
+        "## 12. 종합 의견",
         f"{company}의 최종 의견은 **{final_decision}**입니다. 기술과 업황 기대는 분명히 존재하지만, 가격 안전마진과 재무·거시 부담을 함께 보면 아직은 관망이 더 적절합니다. 특히 딥테크 기업은 특허 수나 기술 키워드만으로 판단하기보다, 그 기술이 고객 채택·양산·매출·현금흐름으로 이어지는지를 확인해야 합니다. 동종기업 대비 싸 보이는 지표가 있더라도 그 이유가 성장성 부족이나 재무 부담 때문일 수 있으므로, 최신 공시와 수주·양산 근거, 자금조달 이력을 함께 확인하는 것이 좋습니다.",
     ])
     report = "\n".join(blocks).strip()
@@ -1909,7 +2092,15 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
         compact_packets = _extract_compact_packets(audit_result, company_dir)
 
     audit_summary = _build_auditor_summary(audit_result, company_dir)
+    pre_chair_pipeline_context = _load_pre_chair_pipeline_context(company_dir)
+    compact_pre_chair_pipeline_context = _compact_pipeline_context_for_payload(pre_chair_pipeline_context)
     print(f"[Chair] 최종 보고서 생성 중... Auditor compact packets={len(compact_packets)}")
+    if compact_pre_chair_pipeline_context.get("deal_role_context_found") or compact_pre_chair_pipeline_context.get("jb_affiliate_router_context_found"):
+        print(
+            "[Chair] 0/1단계 라우팅 컨텍스트 로드 완료: "
+            f"primary_role={compact_pre_chair_pipeline_context.get('primary_role')}, "
+            f"primary_affiliates={compact_pre_chair_pipeline_context.get('primary_affiliate_candidates')}"
+        )
     for packet in compact_packets:
         print(
             f"  - [{_agent_name(packet)}] auditor_recommendation={packet.get('auditor_recommendation')} "
@@ -1920,7 +2111,7 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
     force_template = _env_bool("CHAIR_FORCE_TEMPLATE_REPORT", True)
     llm = None if force_template else _make_llm()
     if llm is not None:
-        prompt = build_chair_prompt(company=company, opinions=compact_packets, auditor_summary=audit_summary)
+        prompt = build_chair_prompt(company=company, opinions=compact_packets, auditor_summary=audit_summary, pipeline_context=compact_pre_chair_pipeline_context)
         for attempt in range(1, REPORT_MAX_RETRIES + 2):
             try:
                 candidate = _invoke_llm(llm, prompt)
@@ -1933,7 +2124,7 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
                 break
 
     if not report:
-        report = _build_compact_report(company, company_dir, compact_packets, audit_result)
+        report = _build_compact_report(company, company_dir, compact_packets, audit_result, pipeline_context=pre_chair_pipeline_context)
 
     report = _sanitize_public_report_text(report)
 
@@ -1947,8 +2138,9 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
         "chair_report": report,
         "auditor_receipt_path": audit_result.get("receipt_path"),
         "auditor_summary": audit_summary,
+        "pre_chair_pipeline_context": compact_pre_chair_pipeline_context,
         "auditor_compact_packets": compact_packets,
-        "handoff_policy": "Chair consumes Auditor compact packets only; raw specialist opinion/confidence/evidence-heavy fields are not used in the final report.",
+        "handoff_policy": "Chair consumes Auditor compact packets and compact 0/1 routing contexts only; raw specialist opinion/confidence/evidence-heavy fields are not used in the final report.",
     }
     chair_debug_payload = dict(chair_payload)
     chair_debug_payload.update({
@@ -1974,6 +2166,7 @@ def final_report_node(state: ChairState) -> dict[str, Any]:
                 "company": company,
                 "company_dir": company_dir,
                 "opinion": chair_payload.get("opinion"),
+                "pre_chair_pipeline_context": compact_pre_chair_pipeline_context,
                 "chair_report": report,
             },
         )

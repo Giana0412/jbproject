@@ -1,0 +1,448 @@
+# JB Affiliate Router
+
+- generated_at: 2026-06-04T01:44:55
+- router_policy_version: jb_affiliate_router_v1.1_fixed_primary_candidates
+- joint_review_required: True
+
+## Primary Affiliate Candidates
+- JB우리캐피탈
+
+## Secondary Affiliate Candidates
+- 전북은행
+- 광주은행
+
+## Group Coordinator Candidates
+- JB금융지주
+
+## Monitor Only Affiliates
+- 없음
+
+## Deferred Affiliates
+- JB자산운용
+- JB인베스트먼트
+
+## Routing Reason
+0단계 primary_role=R2_FACILITY_LEASING_FINANCE 기준으로 1차 후보는 JB우리캐피탈, 2차 후보는 전북은행, 광주은행, 그룹 관제 후보는 JB금융지주로 라우팅했다. 라우팅 상태는 공동검토 필요이며, 이 결과는 승인 판단이 아니라 후속 Intake/Agent 실행 우선순위와 Chair 보고서의 계열사 후보 설명에 사용된다.
+
+## Affiliate Routing Matrix
+```json
+{
+  "전북은행": {
+    "affiliate": "전북은행",
+    "route_type": "secondary",
+    "routing_score": 43,
+    "matched_roles": [
+      "R2_FACILITY_LEASING_FINANCE"
+    ],
+    "matched_business_tags": [],
+    "business_scope": "은행 기업여신, 운전자금, 시설자금, 거래관계 기반 중소·중견기업 금융지원",
+    "routing_basis": [
+      "R2_FACILITY_LEASING_FINANCE primary role secondary affiliate rule",
+      "deal_role affiliate_mapping_hint.secondary"
+    ],
+    "recommended_intakes": [
+      "finance",
+      "credit_collateral",
+      "customer_contract",
+      "risk",
+      "macro",
+      "jb_business"
+    ],
+    "recommended_agents": [
+      "Finance",
+      "Credit & Collateral",
+      "Customer Contract",
+      "Risk",
+      "Macro",
+      "JB Business/Fit"
+    ],
+    "next_action_focus": [
+      "기업여신 상담 후보",
+      "운전자금/시설자금 공동검토",
+      "여신조건 사전검토"
+    ],
+    "post_monitoring_focus": [
+      "현금흐름 변화",
+      "차입금 증가",
+      "연체·부실 조기경보",
+      "주요 거래처 변화"
+    ],
+    "handoff_note": "계열사 최종 배정 또는 승인 판단이 아니라, 후속 Intake/Agent 실행과 Chair 보고서 작성을 위한 후보 라우팅입니다."
+  },
+  "광주은행": {
+    "affiliate": "광주은행",
+    "route_type": "secondary",
+    "routing_score": 43,
+    "matched_roles": [
+      "R2_FACILITY_LEASING_FINANCE"
+    ],
+    "matched_business_tags": [],
+    "business_scope": "은행 기업여신, 지역·중소·중견기업 금융지원, 거래관계 기반 기업금융",
+    "routing_basis": [
+      "R2_FACILITY_LEASING_FINANCE primary role secondary affiliate rule",
+      "deal_role affiliate_mapping_hint.secondary"
+    ],
+    "recommended_intakes": [
+      "finance",
+      "credit_collateral",
+      "customer_contract",
+      "risk",
+      "macro",
+      "jb_business"
+    ],
+    "recommended_agents": [
+      "Finance",
+      "Credit & Collateral",
+      "Customer Contract",
+      "Risk",
+      "Macro",
+      "JB Business/Fit"
+    ],
+    "next_action_focus": [
+      "기업여신 상담 후보",
+      "지역/중소기업 금융지원 관점 검토",
+      "공동여신 가능성 검토"
+    ],
+    "post_monitoring_focus": [
+      "현금흐름 변화",
+      "차입금 증가",
+      "연체·부실 조기경보",
+      "거래관계 변화"
+    ],
+    "handoff_note": "계열사 최종 배정 또는 승인 판단이 아니라, 후속 Intake/Agent 실행과 Chair 보고서 작성을 위한 후보 라우팅입니다."
+  },
+  "JB우리캐피탈": {
+    "affiliate": "JB우리캐피탈",
+    "route_type": "primary",
+    "routing_score": 100,
+    "matched_roles": [
+      "R2_FACILITY_LEASING_FINANCE"
+    ],
+    "matched_business_tags": [
+      "facility_leasing_opportunity",
+      "asset_repossession_based_finance"
+    ],
+    "business_scope": "설비금융, 리스, 장비금융, 캐피탈성 기업금융, 구조화금융 검토",
+    "routing_basis": [
+      "R2_FACILITY_LEASING_FINANCE primary role primary affiliate rule",
+      "deal_role affiliate_mapping_hint.primary",
+      "business_opportunity_tag:facility_leasing_opportunity",
+      "business_opportunity_tag:asset_repossession_based_finance"
+    ],
+    "recommended_intakes": [
+      "facility_leasing",
+      "finance",
+      "credit_collateral",
+      "risk",
+      "customer_contract",
+      "jb_business"
+    ],
+    "recommended_agents": [
+      "Facility & Leasing",
+      "Finance",
+      "Credit & Collateral",
+      "Risk",
+      "Customer Contract",
+      "JB Business/Fit"
+    ],
+    "next_action_focus": [
+      "설비금융/리스 후보",
+      "장비금융 구조 검토",
+      "은행 시설자금 공동검토 여부 판단"
+    ],
+    "post_monitoring_focus": [
+      "리스료 연체",
+      "설비 가동률",
+      "자산가치 변화",
+      "차주 신용 변화"
+    ],
+    "handoff_note": "계열사 최종 배정 또는 승인 판단이 아니라, 후속 Intake/Agent 실행과 Chair 보고서 작성을 위한 후보 라우팅입니다."
+  },
+  "JB자산운용": {
+    "affiliate": "JB자산운용",
+    "route_type": "deferred",
+    "routing_score": 0,
+    "matched_roles": [],
+    "matched_business_tags": [],
+    "business_scope": "상장자산 포트폴리오 편입, 펀드 운용, 유동성·변동성·환매 리스크 관리",
+    "routing_basis": [],
+    "recommended_intakes": [
+      "liquidity",
+      "valuation",
+      "market",
+      "risk",
+      "macro",
+      "jb_business"
+    ],
+    "recommended_agents": [
+      "Liquidity",
+      "Valuation",
+      "Market",
+      "Risk",
+      "Macro",
+      "JB Business/Fit"
+    ],
+    "next_action_focus": [
+      "포트폴리오 편입 후보",
+      "운용 한도 검토",
+      "유동성·변동성 관점 검토"
+    ],
+    "post_monitoring_focus": [
+      "거래대금 변화",
+      "변동성 확대",
+      "MDD 확대",
+      "거래정지·공시 리스크"
+    ],
+    "handoff_note": "계열사 최종 배정 또는 승인 판단이 아니라, 후속 Intake/Agent 실행과 Chair 보고서 작성을 위한 후보 라우팅입니다."
+  },
+  "JB인베스트먼트": {
+    "affiliate": "JB인베스트먼트",
+    "route_type": "deferred",
+    "routing_score": 0,
+    "matched_roles": [],
+    "matched_business_tags": [],
+    "business_scope": "벤처·전략투자, 신기술·신성장 사업 발굴, 투자 후 모니터링",
+    "routing_basis": [],
+    "recommended_intakes": [
+      "tech",
+      "customer_contract",
+      "valuation",
+      "market",
+      "risk",
+      "jb_business"
+    ],
+    "recommended_agents": [
+      "Tech/IP",
+      "Customer Contract",
+      "Valuation",
+      "Market",
+      "Risk",
+      "JB Business/Fit"
+    ],
+    "next_action_focus": [
+      "전략투자 후보",
+      "투자검토 메모 후보",
+      "기술/IP·사업화 관점 검토"
+    ],
+    "post_monitoring_focus": [
+      "기술사업화 지연",
+      "고객채택 변화",
+      "후속투자·희석 이벤트",
+      "회수 가능성 변화"
+    ],
+    "handoff_note": "계열사 최종 배정 또는 승인 판단이 아니라, 후속 Intake/Agent 실행과 Chair 보고서 작성을 위한 후보 라우팅입니다."
+  },
+  "JB금융지주": {
+    "affiliate": "JB금융지주",
+    "route_type": "group_coordinator",
+    "routing_score": 63,
+    "matched_roles": [
+      "R2_FACILITY_LEASING_FINANCE"
+    ],
+    "matched_business_tags": [],
+    "business_scope": "그룹 포트폴리오 배분, 계열사 공동검토, 위험전이·이해상충·내부통제 관제",
+    "routing_basis": [
+      "R2_FACILITY_LEASING_FINANCE group coordinator rule",
+      "deal_role affiliate_mapping_hint.secondary",
+      "multiple business affiliates active, group coordination required"
+    ],
+    "recommended_intakes": [
+      "jb_business",
+      "risk",
+      "macro"
+    ],
+    "recommended_agents": [
+      "JB Business/Fit",
+      "Risk",
+      "Macro"
+    ],
+    "next_action_focus": [
+      "그룹 공동검토 관제",
+      "주관/공동검토 계열사 배분",
+      "그룹 리스크 관제"
+    ],
+    "post_monitoring_focus": [
+      "그룹 익스포저 집중",
+      "위험전이",
+      "이해상충",
+      "내부통제 이슈"
+    ],
+    "handoff_note": "계열사 최종 배정 또는 승인 판단이 아니라, 후속 Intake/Agent 실행과 Chair 보고서 작성을 위한 후보 라우팅입니다."
+  }
+}
+```
+
+## Specialist Activation Plan
+```json
+{
+  "priority_agents": [
+    "Facility & Leasing",
+    "Finance",
+    "Credit & Collateral",
+    "Risk",
+    "Customer Contract",
+    "JB Business/Fit",
+    "Macro"
+  ],
+  "supporting_agents": [],
+  "deferred_agents": [
+    "Liquidity",
+    "Tech/IP",
+    "Valuation",
+    "Market"
+  ]
+}
+```
+
+## Intake Activation Plan
+```json
+{
+  "priority_intakes": [
+    "facility_leasing",
+    "finance",
+    "credit_collateral",
+    "risk",
+    "customer_contract",
+    "jb_business",
+    "macro"
+  ],
+  "supporting_intakes": [],
+  "deferred_intakes": [
+    "liquidity",
+    "tech",
+    "valuation",
+    "market"
+  ]
+}
+```
+
+## Next-Best-Action Seed
+```json
+{
+  "전북은행": [
+    "기업여신 상담 후보",
+    "운전자금/시설자금 공동검토",
+    "여신조건 사전검토"
+  ],
+  "광주은행": [
+    "기업여신 상담 후보",
+    "지역/중소기업 금융지원 관점 검토",
+    "공동여신 가능성 검토"
+  ],
+  "JB우리캐피탈": [
+    "설비금융/리스 후보",
+    "장비금융 구조 검토",
+    "은행 시설자금 공동검토 여부 판단"
+  ],
+  "JB금융지주": [
+    "그룹 공동검토 관제",
+    "주관/공동검토 계열사 배분",
+    "그룹 리스크 관제"
+  ]
+}
+```
+
+## Post-Monitoring Seed
+```json
+{
+  "전북은행": [
+    "현금흐름 변화",
+    "차입금 증가",
+    "연체·부실 조기경보",
+    "주요 거래처 변화"
+  ],
+  "광주은행": [
+    "현금흐름 변화",
+    "차입금 증가",
+    "연체·부실 조기경보",
+    "거래관계 변화"
+  ],
+  "JB우리캐피탈": [
+    "리스료 연체",
+    "설비 가동률",
+    "자산가치 변화",
+    "차주 신용 변화"
+  ],
+  "JB금융지주": [
+    "그룹 익스포저 집중",
+    "위험전이",
+    "이해상충",
+    "내부통제 이슈"
+  ]
+}
+```
+
+## Auditor Handoff
+```json
+{
+  "use_in_step_1_data_integrity": false,
+  "use_in_step_2_domain_logic": false,
+  "use_in_step_3_policy_affiliate_fit": true,
+  "use_in_step_4_dma_reconciliation": false,
+  "router_output_is_final_decision": false,
+  "note": "JB Affiliate Router는 계열사 후보와 공동검토 흐름만 제공한다."
+}
+```
+
+## Chair Handoff
+```json
+{
+  "report_sections": [
+    "추천 계열사 후보",
+    "공동검토 계열사",
+    "계열사별 검토 포인트",
+    "후속 액션 seed",
+    "사후관리 seed"
+  ],
+  "allowed_phrases": [
+    "1차 검토 후보",
+    "공동검토 가능",
+    "그룹 관제 필요",
+    "후속 검토 대상"
+  ],
+  "forbidden_phrases": [
+    "대출 승인",
+    "투자 확정",
+    "편입 확정",
+    "최종 승인"
+  ]
+}
+```
+
+## Role Inputs
+```json
+{
+  "primary_role": "R2_FACILITY_LEASING_FINANCE",
+  "secondary_roles": [],
+  "business_opportunity_tags": [
+    "facility_leasing_opportunity",
+    "asset_repossession_based_finance"
+  ],
+  "role_confidence": 0.95,
+  "role_scores": {
+    "R1_BANK_CREDIT_SCREENING": 0,
+    "R2_FACILITY_LEASING_FINANCE": 15,
+    "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0,
+    "R4_VENTURE_STRATEGIC_INVESTMENT": 1,
+    "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0,
+    "R6_GROUP_STRATEGIC_ALLOCATION": 0
+  },
+  "role_trigger_hits": {
+    "R1_BANK_CREDIT_SCREENING": [],
+    "R2_FACILITY_LEASING_FINANCE": [
+      "capex",
+      "리스",
+      "장비",
+      "설비",
+      "잔존가치"
+    ],
+    "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": [],
+    "R4_VENTURE_STRATEGIC_INVESTMENT": [
+      "투자"
+    ],
+    "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": [],
+    "R6_GROUP_STRATEGIC_ALLOCATION": []
+  },
+  "next_router_instruction": "JB Affiliate Router는 JB우리캐피탈을 1차 후보로 두고, 전북은행, 광주은행, JB금융지주을 2차/공동검토 후보로 검토한다. 계열사 최종 배정, 조건부 승인, 유보, 부결은 Auditor와 Chair 단계에서만 정리한다."
+}
+```
