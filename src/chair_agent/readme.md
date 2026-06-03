@@ -2,7 +2,7 @@
 
 ## 1. 역할
 
-Chair Agent는 Finance, Market, Tech, Valuation, Issue, Macro, Auditor 결과를 종합해 개인투자자용 최종 보고서를 작성한다. Chair의 목적은 raw JSON을 길게 붙이는 것이 아니라, **서로 충돌하는 근거를 조정하고 최종 승인/조건부 승인/유보·보완요청/부결 의견과 이유를 설명하는 것**이다.
+Chair Agent는 0단계 Deal Role, 1단계 JB Affiliate Router, 11개 Specialist Agent, Auditor 결과를 종합해 JB Future Business Deal 최종 보고서를 작성한다. Chair의 목적은 raw JSON을 길게 붙이는 것이 아니라, **서로 충돌하는 근거를 조정하고 최종 승인/조건부 승인/유보·보완요청/부결 의견과 이유를 설명하는 것**이다.
 
 ## 공통 데이터 레이어 정의
 
@@ -20,6 +20,8 @@ AlphaProve는 폴더를 단순 저장 위치가 아니라 **데이터 재사용 
 ## 2. 입력
 
 ```text
+data/반도체/<회사명>/deal_role/deal_role_policy_context.json
+data/반도체/<회사명>/jb_affiliate_router/jb_affiliate_routing_context.json
 data/반도체/<회사명>/finance/<company>_finance_agent_packet.json
 data/반도체/<회사명>/market/<company_dir>_market_agent_packet.json
 data/반도체/<회사명>/tech/tech_chair_summary.json
@@ -35,6 +37,7 @@ data/반도체/<회사명>/auditor/first_auditor/first_auditor_receipt.json
 |---|---|
 | 투자자 친화형 | 내부 JSON key나 stage score를 그대로 노출하지 않고 쉬운 한국어 문장으로 변환 |
 | raw packet 불변 | 전문 에이전트가 만든 원본 JSON을 수정하지 않고 Chair 단계에서 재구성만 수행 |
+| 0/1단계 라우팅 반영 | deal_role과 jb_affiliate_router 결과를 승인 판단이 아니라 업무 역할·계열사 후보·공동검토 맥락으로만 반영 |
 | internal score 비노출 | raw_passed, stage score, confidence 내부값, claim/evidence dump를 최종 보고서에 남발하지 않음 |
 | 최종 label 보존 | Auditor/DMA가 제공한 final label hint를 재계산하지 않고 그대로 사용 |
 | 유보·보완요청 설명 의무 | 유보·보완요청이라면 “왜 거래하지 않는 선택인지”를 명확히 설명 |
@@ -56,33 +59,53 @@ AlphaProve의 최종 판단은 고정 가중치로 “재무 30%, 시장 25%”�
 ## 4. Chair 보고서 구조
 
 ```text
-# <회사명> 개인투자자용 종합 투자 보고서
+# <회사명> JB Future Business Deal 종합 보고서
 
 ## 1. 최종 의견
 - 최종 의견: 승인/조건부 승인/유보·보완요청/부결
 - 한 줄 결론
 - 판단 근거 요약
 
-## 2. 종합 방향성 신호 요약
+## 2. 방향성 신호 요약
 - DMA label posterior 또는 Auditor 판단
 - signal은 보조 지표이며 최종 label 재계산 기준이 아님
 
-## 3. 영역별 요약
+## 3. JB 업무 라우팅 요약
+- 0단계 Deal Role
+- 1단계 JB Affiliate Router
+- 1차 계열사 후보
+- 2차/공동검토 후보
+- 그룹 관제 후보
+- 계열사 후보는 승인·투자확정·편입확정이 아니라 후속 검토 경로임
+
+## 4. 투자 판단 핵심
+
+## 5. 핵심 판단 요약
+
+## 6. 분석 영역별 쉬운 해석
 - 재무
-- 시장
-- 기술
-- 가치평가
-- 이슈
+- 설비금융·리스
+- 유동성·자산운용
+- 리스크
 - 거시
+- JB Business/Fit
+- 담보·신용보강
+- 고객계약·공급망금융
+- 기술/IP
+- 가치평가
+- 시장
 
-## 4. Agent 간 충돌 지점과 해석
-- valuation과 finance 충돌
-- tech와 valuation 충돌
-- issue와 market/macro 충돌
+## 7. 충돌 지점 및 해석
 
-## 5. 투자 전 체크포인트
+## 8. 동종기업 대비 해석
 
-## 6. 종합 의견
+## 9. 딥테크·IB 관점에서 꼭 봐야 할 점
+
+## 10. 투자 전 체크포인트
+
+## 11. 성능평가용 라벨 요약
+
+## 12. 종합 의견
 ```
 
 ## 5. Tech/Valuation 특별 처리
@@ -106,6 +129,6 @@ data/반도체/<회사명>/chair/quality/chair_report_quality.md
 
 ## 7. 심사위원에게 강조할 점
 
-- Chair는 단순 요약기가 아니라 6개 전문 관점의 충돌을 정리하는 의사결정 레이어다.
+- Chair는 단순 요약기가 아니라 0단계 업무 역할, 1단계 JB 계열사 라우팅, 11개 전문 관점의 충돌을 정리하는 의사결정 레이어다.
 - 최종 보고서는 개인투자자용으로 내부 검증점수와 복잡한 JSON을 숨기고, “무엇을 확인하고 투자해야 하는가”를 중심으로 작성된다.
 - DMA와 Auditor가 결합되어 승인/조건부 승인/유보·보완요청/부결 의견이 기계적 임의 가중치가 아니라 근거 기반 posterior에서 나온다.
