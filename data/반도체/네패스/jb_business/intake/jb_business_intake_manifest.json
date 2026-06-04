@@ -2,24 +2,68 @@
   "agent": "jb_business",
   "intake": "jb_business_intake",
   "display_name": "JB Business Intake",
-  "status": "CONNECTED_ONLY",
-  "created_at": "2026-06-04T01:44:56",
+  "intake_version": "jb_business_intake_bundle_v1.0",
+  "law_target_version": "jb_business_law_targets_v1.2_exact_selection",
+  "status": "BUNDLE_READY",
+  "created_at": "2026-06-04T21:53:02",
   "company_dir": "nepes",
   "company": "네패스",
   "field": "반도체",
   "data_ownership": [
     "JB금융지주·전북은행·광주은행·JB우리캐피탈·JB자산운용·JB인베스트먼트의 계열사별 판단 기준",
-    "금융통계정보시스템 FISIS/DIVA 기반 업권 여력",
-    "국가법령정보센터 법령·감독규정·내부통제 기준",
-    "계열사별 승인/조건부 승인/유보·보완요청/부결 판단 렌즈"
+    "deal_role 0단계 업무 Role 분류 결과",
+    "jb_affiliate_router 1단계 계열사 라우팅 결과",
+    "국가법령정보센터 법령·감독규정·내부통제 기준 조회 결과",
+    "계열사별 승인 후보/조건부 승인 후보/유보·보완요청 후보/부결 후보 preliminary policy 기준",
+    "기존 Specialist Agent summary packet의 위치 및 최소 요약 metadata"
   ],
-  "collection_mode": "connection_only",
-  "notes": [
-    "현재 단계에서는 11개 Intake/Agent 연결만 수행합니다.",
-    "외부 API 호출, 프롬프트 고도화, 도메인 산식 추가는 하지 않았습니다.",
-    "최종 의견 체계는 승인/조건부 승인/유보·보완요청/부결입니다."
+  "collection_mode": "context_bundle",
+  "responsibility_boundary": {
+    "intake_makes_final_decision": false,
+    "intake_generates_candidate_label": false,
+    "jb_business_agent_generates_preliminary_affiliate_opinion": true,
+    "auditor_final_decision_owner": true,
+    "chair_final_report_owner": true
+  },
+  "source_paths": {
+    "deal_role_policy_context_json": "C:\\Agent_6.9\\data\\반도체\\네패스\\deal_role\\deal_role_policy_context.json",
+    "jb_affiliate_routing_context_json": "C:\\Agent_6.9\\data\\반도체\\네패스\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "law_api_results_json": "C:\\Agent_6.9\\data\\반도체\\nepes\\jb_business\\law_api_results.json"
+  },
+  "intake_readiness": {
+    "deal_role_found": true,
+    "jb_affiliate_router_found": true,
+    "law_api_results_found": true,
+    "affiliate_policy_reference_ready": true,
+    "law_target_reference_ready": true,
+    "agent_summary_hints_ready": true,
+    "law_api_success_count": 4,
+    "law_api_no_hit_count": 0,
+    "law_api_error_count": 0,
+    "law_api_fetched_target_count": 4,
+    "manual_reference_target_count": 3
+  },
+  "routing_affiliates": [
+    "JB우리캐피탈",
+    "전북은행",
+    "광주은행",
+    "JB금융지주"
   ],
+  "next_agent_instruction": "JB Business/Fit Agent는 이 bundle을 읽어 계열사별 preliminary candidate opinion을 생성한다. 단, 최종 승인/조건부 승인/유보·보완요청/부결은 확정하지 않는다. Auditor Step 3 Policy/Affiliate Fit에서 policy_precheck와 법령 source_refs를 검증한다.",
+  "auditor_handoff": {
+    "auditor_stage": "Step 3. Policy/Affiliate Fit",
+    "final_decision_allowed": false,
+    "use_bundle_for": [
+      "deal_role과 계열사 라우팅 정합성 확인",
+      "법령/API source_refs 존재 여부 확인",
+      "계열사별 후보 의견 생성을 위한 정책 기준 확인",
+      "다른 Specialist Agent summary 존재 여부 확인"
+    ]
+  },
   "output_files": {
-    "manifest_json": "C:\\Agent_6.9\\data\\반도체\\네패스\\jb_business\\intake\\jb_business_intake_manifest.json"
+    "intake_bundle_json": "data/반도체/네패스/jb_business/intake/jb_business_intake_bundle.json",
+    "intake_bundle_md": "data/반도체/네패스/jb_business/intake/jb_business_intake_bundle.md",
+    "manifest_json": "data/반도체/네패스/jb_business/intake/jb_business_intake_manifest.json",
+    "policy_reference_md": "data/반도체/네패스/jb_business/intake/jb_business_policy_reference.md"
   }
 }

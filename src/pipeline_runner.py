@@ -156,6 +156,120 @@ def _run_optional_jb_affiliate_router(
     return result
 
 
+
+
+def _run_optional_jb_business_law_api(args: argparse.Namespace) -> dict[str, Any] | None:
+    """Run JB Business law API lookup before data_intake.
+
+    This stage writes data/<field>/<company_dir>/jb_business/law_api_results.json
+    so data_intake.jb_business_intake can bundle it for JB Business Agent.
+    It is intentionally skipped when --skip-network is enabled.
+    """
+    if not args.run_jb_business_law_api:
+        return None
+
+    if args.skip_network:
+        print("[Pipeline] 1.5단계 JB Business Law API 건너뜀: --skip-network 활성화")
+        return {
+            "agent": "jb_business_law_api_client",
+            "agent_display_name": "JB Business Law API Client",
+            "status": "skipped",
+            "reason": "--skip-network enabled",
+            "output_files": {},
+        }
+
+    try:
+        from jb_business_agent.law_api_client import save_law_api_results
+    except Exception as exc:  # pragma: no cover - optional module absent
+        raise RuntimeError(
+            "--run-jb-business-law-api was requested, but "
+            "src/jb_business_agent/law_api_client.py is not importable. "
+            "Apply the JB Business law API patch first, or remove --run-jb-business-law-api."
+        ) from exc
+
+    print("[Pipeline] 1.5단계 JB Business Law API 실행")
+    result = save_law_api_results(
+        company_dir=args.company_dir,
+        company=args.company,
+        field=args.field,
+        fetch_detail=args.jb_business_law_fetch_detail,
+        write_files=True,
+    )
+    _record_context_env(result, "law_api_results_json", "ALPHAPROVE_JB_BUSINESS_LAW_API_RESULTS_JSON")
+
+    law_results = result.get("law_api_results") if isinstance(result, dict) else {}
+    success_count = law_results.get("success_count") if isinstance(law_results, dict) else None
+    no_hit_count = law_results.get("no_hit_count") if isinstance(law_results, dict) else None
+    error_count = law_results.get("error_count") if isinstance(law_results, dict) else None
+    print(
+        "[Pipeline] 1.5단계 완료: "
+        f"success={success_count if success_count is not None else 'n/a'}, "
+        f"no_hit={no_hit_count if no_hit_count is not None else 'n/a'}, "
+        f"error={error_count if error_count is not None else 'n/a'}"
+    )
+    return result
+
+
+
+def _run_optional_jb_business_financial_statistics(args: argparse.Namespace) -> dict[str, Any] | None:
+    """Run JB Business financial-statistics API lookup before data_intake.
+
+    This stage writes data/<field>/<company_dir>/jb_business/financial_statistics_results.json
+    so data_intake.jb_business_intake can bundle it for JB Business Agent.
+    It is intentionally skipped when --skip-network is enabled.
+    """
+    if not args.run_jb_business_financial_statistics:
+        return None
+
+    if args.skip_network:
+        print("[Pipeline] 1.6단계 JB Business Financial Statistics API 건너뜀: --skip-network 활성화")
+        return {
+            "agent": "jb_business_financial_statistics_api_client",
+            "agent_display_name": "JB Business Financial Statistics API Client",
+            "status": "skipped",
+            "reason": "--skip-network enabled",
+            "network_mode": "skipped",
+            "output_files": {},
+        }
+
+    try:
+        from jb_business_agent.financial_statistics_api_client import run_financial_statistics_api_client
+    except Exception as exc:  # pragma: no cover - optional module absent
+        raise RuntimeError(
+            "--run-jb-business-financial-statistics was requested, but "
+            "src/jb_business_agent/financial_statistics_api_client.py is not importable. "
+            "Apply the JB Business financial statistics patch first, or remove --run-jb-business-financial-statistics."
+        ) from exc
+
+    print("[Pipeline] 1.6단계 JB Business Financial Statistics API 실행")
+    result = run_financial_statistics_api_client(
+        company_dir=args.company_dir,
+        company=args.company,
+        field=args.field,
+        affiliates=_split_csv(args.jb_business_financial_statistics_affiliates) or None,
+        api_key_env=args.jb_business_financial_statistics_api_key_env,
+        start_base_mm=args.jb_business_financial_statistics_start_base_mm,
+        end_base_mm=args.jb_business_financial_statistics_end_base_mm,
+        term=args.jb_business_financial_statistics_term,
+        start_year=args.jb_business_financial_statistics_start_year,
+        dry_run=args.jb_business_financial_statistics_dry_run,
+        fetch_statistics=args.jb_business_financial_statistics_fetch_statistics,
+        timeout=args.jb_business_financial_statistics_timeout,
+        max_rows=args.jb_business_financial_statistics_max_rows,
+    )
+    _record_context_env(result, "financial_statistics_results_json", "ALPHAPROVE_JB_BUSINESS_FINANCIAL_STATISTICS_RESULTS_JSON")
+
+    inner = result.get("financial_statistics_results") if isinstance(result, dict) else {}
+    success_count = inner.get("success_count") if isinstance(inner, dict) else None
+    no_hit_count = inner.get("no_hit_count") if isinstance(inner, dict) else None
+    print(
+        "[Pipeline] 1.6단계 완료: "
+        f"network_mode={result.get('network_mode') if isinstance(result, dict) else 'n/a'}, "
+        f"success={success_count if success_count is not None else 'n/a'}, "
+        f"no_hit={no_hit_count if no_hit_count is not None else 'n/a'}"
+    )
+    return result
+
 def _summarize_deal_role_result(result: dict[str, Any] | None) -> dict[str, Any] | None:
     if not isinstance(result, dict):
         return None
@@ -183,6 +297,41 @@ def _summarize_jb_affiliate_router_result(result: dict[str, Any] | None) -> dict
     }
 
 
+
+
+def _summarize_jb_business_law_api_result(result: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not isinstance(result, dict):
+        return None
+    law_results = result.get("law_api_results") if isinstance(result.get("law_api_results"), dict) else {}
+    return {
+        "status": result.get("status", "ok"),
+        "network_mode": result.get("network_mode"),
+        "api_key_present": result.get("api_key_present"),
+        "success_count": law_results.get("success_count"),
+        "no_hit_count": law_results.get("no_hit_count"),
+        "error_count": law_results.get("error_count"),
+        "detail_lookup_enabled": law_results.get("detail_lookup_enabled"),
+        "output_files": result.get("output_files", {}),
+        "reason": result.get("reason"),
+    }
+
+
+
+def _summarize_jb_business_financial_statistics_result(result: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not isinstance(result, dict):
+        return None
+    inner = result.get("financial_statistics_results") if isinstance(result.get("financial_statistics_results"), dict) else {}
+    return {
+        "status": result.get("status", "ok"),
+        "network_mode": result.get("network_mode"),
+        "api_key_present": result.get("api_key_present"),
+        "period": result.get("period"),
+        "success_count": inner.get("success_count"),
+        "no_hit_count": inner.get("no_hit_count"),
+        "output_files": result.get("output_files", {}),
+        "reason": result.get("reason"),
+    }
+
 def _safe_optional_stage(stage_name: str, func, args: argparse.Namespace) -> dict[str, Any] | None:
     try:
         return func()
@@ -201,7 +350,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Run the full JB Future Deal Screening AI flow. Optional 0/1 stages can run before "
-            "data_intake: deal_role -> jb_affiliate_router -> data_intake -> agents -> auditor -> chair."
+            "data_intake: deal_role -> jb_affiliate_router -> jb_business_law_api -> jb_business_financial_statistics -> data_intake -> agents -> auditor -> chair."
         )
     )
     parser.add_argument("--company-dir", required=True)
@@ -284,6 +433,75 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="1단계 라우팅 결과를 jb_business 폴더에도 호환용으로 복사",
     )
     parser.add_argument(
+        "--run-jb-business-law-api",
+        action="store_true",
+        help="1.5단계 JB Business 법률 API 조회를 data_intake 전에 실행",
+    )
+    parser.add_argument(
+        "--jb-business-law-fetch-detail",
+        action="store_true",
+        help="1.5단계에서 lawService.do 상세조회 snippet도 함께 시도",
+    )
+    parser.add_argument(
+        "--run-jb-business-financial-statistics",
+        action="store_true",
+        help="1.6단계 JB Business 금융통계정보시스템/FISIS API 조회를 data_intake 전에 실행",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-fetch-statistics",
+        action="store_true",
+        help="1.6단계에서 statisticsInfoSearch 샘플 조회까지 시도",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-dry-run",
+        action="store_true",
+        help="1.6단계 FISIS 실제 호출 없이 query_plan만 생성",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-affiliates",
+        default="",
+        help="1.6단계 조회 계열사 필터. 예: 전북은행,JB우리캐피탈,JB금융지주",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-term",
+        default="Q",
+        choices=["Q", "Y", "H"],
+        help="1.6단계 FISIS 기간 단위. 기본 Q",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-start-year",
+        type=int,
+        default=2021,
+        help="1.6단계 기본 수집 시작연도. --start-base-mm 미지정 시 사용. 기본 2021",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-start-base-mm",
+        default=None,
+        help="1.6단계 FISIS startBaseMm 수동 지정. 예: 202103",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-end-base-mm",
+        default=None,
+        help="1.6단계 FISIS endBaseMm 수동 지정. 미지정 시 최신 확정 base month",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-api-key-env",
+        default="FISIS_API_KEY",
+        help="1.6단계 FISIS API key 환경변수명. 기본 FISIS_API_KEY",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-timeout",
+        type=int,
+        default=20,
+        help="1.6단계 FISIS API 호출 timeout seconds",
+    )
+    parser.add_argument(
+        "--jb-business-financial-statistics-max-rows",
+        type=int,
+        default=8,
+        help="1.6단계 discovery 결과에서 저장할 최대 row 수",
+    )
+    parser.add_argument(
         "--continue-on-role-router-error",
         action="store_true",
         help="0/1단계가 실패해도 기존 data_intake 이후 파이프라인을 계속 실행",
@@ -306,6 +524,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         optional_stages.append("deal_role")
     if args.run_jb_affiliate_router:
         optional_stages.append("jb_affiliate_router")
+    if args.run_jb_business_law_api:
+        optional_stages.append("jb_business_law_api")
+    if args.run_jb_business_financial_statistics:
+        optional_stages.append("jb_business_financial_statistics")
     stage_prefix = " -> ".join(optional_stages + ["data_intake"])
     print(f"단계: {stage_prefix} -> 11 agents(finance/facility_leasing/liquidity/risk/macro/jb_business/credit_collateral/customer_contract/tech/valuation/market) -> auditor -> chair")
     print(f"병렬 설정: data_intake={max(1, args.intake_concurrency)}, chair_agents={max(1, args.agent_concurrency)}")
@@ -322,6 +544,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     jb_affiliate_router_result = _safe_optional_stage(
         "jb_affiliate_router",
         lambda: _run_optional_jb_affiliate_router(args, deal_role_result),
+        args,
+    )
+    jb_business_law_api_result = _safe_optional_stage(
+        "jb_business_law_api",
+        lambda: _run_optional_jb_business_law_api(args),
+        args,
+    )
+    jb_business_financial_statistics_result = _safe_optional_stage(
+        "jb_business_financial_statistics",
+        lambda: _run_optional_jb_business_financial_statistics(args),
         args,
     )
 
@@ -376,8 +608,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "pipeline_data_intake_already_ran": True,
                 "deal_role_result": deal_role_result,
                 "jb_affiliate_router_result": jb_affiliate_router_result,
+                "jb_business_law_api_result": jb_business_law_api_result,
+                "jb_business_financial_statistics_result": jb_business_financial_statistics_result,
                 "pipeline_deal_role_already_ran": bool(deal_role_result),
                 "pipeline_jb_affiliate_router_already_ran": bool(jb_affiliate_router_result),
+                "pipeline_jb_business_law_api_already_ran": bool(jb_business_law_api_result),
+                "pipeline_jb_business_financial_statistics_already_ran": bool(jb_business_financial_statistics_result),
             },
             config={"max_concurrency": max(1, args.agent_concurrency)},
         )
@@ -420,6 +656,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             "report_chars": len(report),
             "deal_role": _summarize_deal_role_result(deal_role_result),
             "jb_affiliate_router": _summarize_jb_affiliate_router_result(jb_affiliate_router_result),
+            "jb_business_law_api": _summarize_jb_business_law_api_result(jb_business_law_api_result),
+            "jb_business_financial_statistics": _summarize_jb_business_financial_statistics_result(jb_business_financial_statistics_result),
             "timings_sec": {
                 "data_intake": round(intake_seconds, 3),
                 "chair_graph": round(chair_seconds, 3),
