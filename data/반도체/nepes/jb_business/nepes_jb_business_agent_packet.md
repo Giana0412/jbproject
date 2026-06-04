@@ -161,7 +161,7 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 - 전체 계열사 후보 6개에 대해 preliminary candidate opinion을 생성했다.
 - active 라우팅 계열사 4개: JB우리캐피탈, 전북은행, 광주은행, JB금융지주
 - 법령/API source_ref 4건을 계열사 정책 정합성 후보 근거로 연결했다.
-- 금융통계정보시스템/FISIS source_ref 213건을 업권 여력 후보 근거로 연결했다.
+- 금융통계정보시스템/FISIS source_ref 385건을 업권 여력 후보 근거로 연결했다.
 - Specialist Agent summary coverage는 5/10이다.
 - deferred/unrouted 계열사 후보: JB자산운용, JB인베스트먼트
 - 1차 라우팅 후보: JB우리캐피탈
@@ -214,24 +214,10 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 - JB금융지주: supporting agent 'credit_collateral' summary 없음
 - JB금융지주: supporting agent 'facility_leasing' summary 없음
 - JB금융지주: supporting agent 'liquidity' summary 없음
-- 전북은행: FISIS matched statistics list 없음 - 유형별 대출채권
-- 광주은행: FISIS matched statistics list 없음 - 유형별 대출채권
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK003
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK004
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SC003
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SC004
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK117
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=ST117
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK021
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=ST021
-- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0020349, listNo=SG002
-- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0020349, listNo=SG004
+- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0011974, partDiv=G, listNo=SG002
+- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0011974, partDiv=G, listNo=SG102
 - JB금융지주: FISIS statisticsListSearch no rows for partDiv=L, smlDiv=D
 - JB금융지주: FISIS statisticsListSearch no rows for partDiv=G, smlDiv=P
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL003
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL004
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL008
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL026
 
 ## Data Gaps
 - 전북은행: required agent 'credit_collateral' summary 없음
@@ -255,24 +241,10 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 - JB금융지주: supporting agent 'credit_collateral' summary 없음
 - JB금융지주: supporting agent 'facility_leasing' summary 없음
 - JB금융지주: supporting agent 'liquidity' summary 없음
-- 전북은행: FISIS matched statistics list 없음 - 유형별 대출채권
-- 광주은행: FISIS matched statistics list 없음 - 유형별 대출채권
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK003
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK004
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SC003
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SC004
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK117
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=ST117
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK021
-- JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=ST021
-- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0020349, listNo=SG002
-- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0020349, listNo=SG004
+- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0011974, partDiv=G, listNo=SG002
+- JB자산운용: statisticsInfoSearch sample no rows for financeCd=0011974, partDiv=G, listNo=SG102
 - JB금융지주: FISIS statisticsListSearch no rows for partDiv=L, smlDiv=D
 - JB금융지주: FISIS statisticsListSearch no rows for partDiv=G, smlDiv=P
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL003
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL004
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL008
-- JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL026
 
 ## DMA Inputs
 ```json
