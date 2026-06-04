@@ -1,76 +1,203 @@
 # JB Business Intake
 
-`JB Business Intake`는 JB Business Agent가 읽을 입력 bundle을 생성하는 모듈이다.  
-이 모듈은 최종 판단을 하지 않고, 계열사별 정책·법령·금융통계·다른 Specialist Agent summary를 하나의 입력 묶음으로 정리한다.
-
-Agent 이름은 **JB Business Agent**로만 쓴다.  
-`JB Business/Fit Agent`라는 표현은 사용하지 않는다.
+`data_intake/jb_business_intake`는 JB Business Agent가 사용할 입력 bundle을 생성하는 Intake 모듈이다. 이 모듈은 직접 최종 판단을 수행하지 않는다. 역할은 여러 사전 산출물과 공식 데이터 조회 결과를 한 곳에 모아 `jb_business_agent`가 읽을 수 있는 구조화된 bundle을 만드는 것이다.
 
 ---
 
-## 1. 역할
+## 1. 파이프라인 내 역할
 
-`JB Business Intake`는 아래 자료를 묶는다.
-
-```text
-1. 0단계 deal_role 결과
-2. 1단계 jb_affiliate_router 결과
-3. 국가법령정보센터 law_api_results
-4. 금융통계정보시스템/FISIS financial_statistics_results
-5. affiliate_policy_reference
-6. law_target_reference
-7. financial_statistics_target_reference
-8. 기존 Specialist Agent summary file hints
-```
-
-이 모듈은 다음을 하지 않는다.
+JB Business Intake는 다음 흐름에서 `jb_business_agent` 바로 앞에 위치한다.
 
 ```text
-- 최종 승인 판단
-- 최종 조건부 승인 판단
-- 최종 유보·보완요청 판단
-- 최종 부결 판단
-- 계열사별 candidate_label 생성
+0. deal_role
+1. jb_affiliate_router
+1.5. jb_business_law_api
+1.6. jb_business_financial_statistics
+2. jb_business_intake
+3. jb_business_agent
+4. auditor
+5. chair
 ```
 
-candidate_label은 `JB Business Agent`가 preliminary opinion으로 만들고, 최종 판단은 `Auditor`가 한다.
+즉, JB Business Intake는 다음 데이터를 묶는다.
+
+```text
+- deal_role 결과
+- jb_affiliate_router 결과
+- law_api_results
+- financial_statistics_results
+- affiliate_policy reference
+- law_target reference
+- financial_statistics_target reference
+- 다른 Specialist Agent summary file hints
+```
 
 ---
 
-## 2. 입력 파일
+## 2. 출력 경로 원칙
 
-기본 입력 경로는 `company_dir` 기준이다.
+출력 기준은 항상 `company_dir`이다.
 
-```text
-data/<field>/<company_dir>/deal_role/deal_role_policy_context.json
-data/<field>/<company_dir>/jb_affiliate_router/jb_affiliate_routing_context.json
-data/<field>/<company_dir>/jb_business/law_api_results.json
-data/<field>/<company_dir>/jb_business/financial_statistics_results.json
-```
-
-네패스 예시:
+예를 들어 회사 표시명이 `네패스`, company_dir이 `nepes`라면 출력은 반드시 다음 경로에 생성된다.
 
 ```text
-data/반도체/nepes/deal_role/deal_role_policy_context.json
-data/반도체/nepes/jb_affiliate_router/jb_affiliate_routing_context.json
-data/반도체/nepes/jb_business/law_api_results.json
-data/반도체/nepes/jb_business/financial_statistics_results.json
+data/반도체/nepes/jb_business/intake/
 ```
 
-기존 표시명 경로도 읽기 fallback으로만 지원한다.
+다음 경로는 fallback 읽기용으로만 허용한다.
 
 ```text
 data/반도체/네패스/...
 ```
 
-최신 실행에서는 `deal_role_policy_context.json`은 표시명 경로 fallback에서 읽혔고, 나머지는 `nepes` 기준 경로에서 읽혔다.  
-출력은 항상 `nepes` 기준으로 쓴다.
+즉, 표시명 폴더는 과거 산출물을 찾기 위한 fallback일 뿐이며, 새 산출물의 canonical path가 아니다.
 
 ---
 
-## 3. 출력 파일
+## 3. 입력 파일
 
-실행 후 생성되는 파일:
+JB Business Intake가 읽는 주요 입력은 다음과 같다.
+
+### 3.1 deal_role
+
+```text
+data/<field>/<company_dir>/deal_role/deal_role_policy_context.json
+```
+
+fallback:
+
+```text
+data/<field>/<company>/deal_role/deal_role_policy_context.json
+```
+
+역할:
+
+```text
+- 이 건이 기업여신인지, 설비금융·리스인지, 자산운용 포트폴리오 편입인지, 벤처·전략투자인지, 그룹 전략 배분인지 확인
+- JB Affiliate Router와 JB Business Agent가 어떤 계열사를 우선 검토해야 하는지 판단하는 선행 context
+```
+
+---
+
+### 3.2 JB Affiliate Router
+
+```text
+data/<field>/<company_dir>/jb_affiliate_router/jb_affiliate_routing_context.json
+```
+
+fallback:
+
+```text
+data/<field>/<company>/jb_affiliate_router/jb_affiliate_routing_context.json
+```
+
+역할:
+
+```text
+- 전북은행
+- 광주은행
+- JB우리캐피탈
+- JB자산운용
+- JB인베스트먼트
+- JB금융지주
+```
+
+각 계열사가 primary, secondary, group coordinator, deferred, unrouted 중 어떤 상태인지 확인한다.
+
+---
+
+### 3.3 법령/API 결과
+
+```text
+data/<field>/<company_dir>/jb_business/law_api_results.json
+```
+
+역할:
+
+```text
+- 은행업감독업무시행세칙 제48조
+- 여신전문금융업감독규정
+- 금융지주회사법 시행령 제11조
+- 금융투자회사 컴플라이언스 매뉴얼 등 manual/internal reference
+- 전략투자 비법령 정책 reference
+```
+
+이 결과는 JB Business Agent의 `law_policy_alignment`에 사용된다.
+
+---
+
+### 3.4 금융통계/FISIS 결과
+
+```text
+data/<field>/<company_dir>/jb_business/financial_statistics_results.json
+```
+
+역할:
+
+```text
+- 은행권 환경
+- 여전업권 환경
+- 자산운용업권 환경
+- 금융지주 그룹 여력
+- 계열사별 직접 financeCd sample
+- sector context source_ref
+```
+
+이 결과는 JB Business Agent의 `financial_statistics_alignment`, `industry_capacity`, `group_capacity_context`에 사용된다.
+
+---
+
+### 3.5 정책 reference
+
+코드에서 직접 로드한다.
+
+```text
+src/jb_business_agent/affiliate_policy.py
+src/jb_business_agent/law_targets.py
+src/jb_business_agent/financial_statistics_targets.py
+```
+
+역할:
+
+```text
+affiliate_policy.py
+-> 계열사별 후보 판단 기준
+
+law_targets.py
+-> 법령/API 조회 target과 manual/internal reference
+
+financial_statistics_targets.py
+-> FISIS 수집 target과 direct sample / sector context 정책
+```
+
+---
+
+### 3.6 다른 Specialist Agent summary hints
+
+JB Business Intake는 다른 Agent 결과를 직접 대체하지 않는다. 대신 존재 여부와 경로 hint를 bundle에 포함한다.
+
+예시:
+
+```text
+finance
+tech
+market
+facility_leasing
+credit_collateral
+customer_contract
+liquidity
+valuation
+risk
+macro
+```
+
+이 summary들이 충분히 존재해야 JB Business Agent의 `data_gaps`가 줄어든다.
+
+---
+
+## 4. 출력 파일
+
+JB Business Intake 실행 후 다음 파일이 생성된다.
 
 ```text
 data/<field>/<company_dir>/jb_business/intake/jb_business_intake_bundle.json
@@ -80,21 +207,21 @@ data/<field>/<company_dir>/jb_business/intake/jb_business_policy_reference.md
 data/<field>/<company_dir>/jb_business/intake/jb_business_financial_statistics_reference.md
 ```
 
-네패스 예시:
+각 파일의 역할은 다음과 같다.
 
-```text
-data/반도체/nepes/jb_business/intake/jb_business_intake_bundle.json
-data/반도체/nepes/jb_business/intake/jb_business_intake_bundle.md
-data/반도체/nepes/jb_business/intake/jb_business_intake_manifest.json
-data/반도체/nepes/jb_business/intake/jb_business_policy_reference.md
-data/반도체/nepes/jb_business/intake/jb_business_financial_statistics_reference.md
-```
+| 파일 | 설명 |
+|---|---|
+| `jb_business_intake_bundle.json` | JB Business Agent가 실제로 읽는 main bundle |
+| `jb_business_intake_bundle.md` | 사람이 확인하기 위한 요약 문서 |
+| `jb_business_intake_manifest.json` | 입력 파일 발견 여부, readiness, output path 기록 |
+| `jb_business_policy_reference.md` | 계열사별 후보 판단 기준과 법령 target 요약 |
+| `jb_business_financial_statistics_reference.md` | FISIS target, direct sample, sector context 정책 요약 |
 
 ---
 
-## 4. 실행 명령어
+## 5. 실행 명령어
 
-단독 실행:
+### 5.1 Intake 단독 실행
 
 ```powershell
 cd C:\Agent_6.9
@@ -107,9 +234,17 @@ python -m data_intake.jb_business_intake.runner `
   --json
 ```
 
-권장 실행은 자동 flow다.
+---
+
+### 5.2 금융통계 수집부터 Agent 실행까지 자동 실행
+
+JB Business Intake만 따로 실행하기보다 금융통계 결과와 함께 갱신하려면 다음 명령어를 권장한다.
 
 ```powershell
+cd C:\Agent_6.9
+$env:PYTHONPATH = "src"
+$env:FISIS_API_KEY = "발급받은_금융통계정보시스템_API_KEY"
+
 python -m jb_business_agent.financial_statistics_flow `
   --company-dir nepes `
   --company 네패스 `
@@ -118,321 +253,396 @@ python -m jb_business_agent.financial_statistics_flow `
   --json
 ```
 
-자동 flow는 아래 순서로 실행된다.
+이 명령어는 다음을 순서대로 실행한다.
 
 ```text
-financial_statistics_api_client
-→ jb_business_intake
-→ jb_business_agent
+1. financial_statistics_api_client
+2. jb_business_intake
+3. jb_business_agent
 ```
 
 ---
 
-## 5. 최신 readiness 상태
+## 6. Intake bundle 주요 구조
 
-최신 실행 결과:
+`jb_business_intake_bundle.json`의 핵심 구조는 다음과 같다.
 
-```text
-status = BUNDLE_READY
-deal_role_found = true
-jb_affiliate_router_found = true
-law_api_results_found = true
-financial_statistics_results_found = true
-affiliate_policy_reference_loaded = true
-law_target_reference_loaded = true
-financial_statistics_target_reference_loaded = true
-```
-
-즉, JB Business Agent가 읽을 입력 bundle이 정상 생성됐다.
-
----
-
-## 6. bundle 구조
-
-`jb_business_intake_bundle.json`의 핵심 구조:
-
-```text
-agent
-intake
-display_name
-status
-company_dir
-company
-field
-canonical_company_root
-read_fallback_company_roots
-data_ownership
-collection_mode
-responsibility_boundary
-intake_readiness
-upstream_files
-checked_paths
-deal_role_context
-jb_affiliate_routing_context
-law_api_results
-financial_statistics_results
-affiliate_policy_reference
-law_target_reference
-financial_statistics_target_reference
-industry_capacity_data_plan
-agent_summary_file_hints
-next_agent_instruction
-auditor_handoff
-output_files
-```
-
-중요 boundary:
-
-```text
-intake_makes_final_decision = false
-intake_generates_candidate_label = false
-jb_business_agent_generates_preliminary_affiliate_opinion = true
-auditor_final_decision_owner = true
-chair_final_report_owner = true
+```json
+{
+  "intake": "jb_business_intake",
+  "company_dir": "nepes",
+  "company": "네패스",
+  "field": "반도체",
+  "deal_role_policy_context": {},
+  "jb_affiliate_routing_context": {},
+  "law_api_results": {},
+  "financial_statistics_results": {},
+  "affiliate_policy_reference": {},
+  "law_target_reference": {},
+  "financial_statistics_target_reference": {},
+  "agent_summary_file_hints": {},
+  "auditor_handoff": {}
+}
 ```
 
 ---
 
-## 7. 최신 FISIS 결과가 bundle에 들어가는 방식
+## 7. readiness 기준
 
-`financial_statistics_results.json`이 존재하면 bundle에 아래 두 축으로 들어간다.
+`jb_business_intake_manifest.json`에는 다음 readiness 항목이 기록된다.
 
-```text
-1. financial_statistics_results
-   - FISIS API 실제 실행 결과
-   - companySearch / statisticsListSearch / statisticsInfoSearch sample 결과 포함
-
-2. financial_statistics_target_reference
-   - 계열사별로 어떤 업권 데이터를 봐야 하는지 정의한 target reference
-
-3. industry_capacity_data_plan
-   - JB Business Agent가 업권 여력 metric을 만들 때 참고하는 계획
+```json
+{
+  "deal_role_found": true,
+  "jb_affiliate_router_found": true,
+  "law_api_results_found": true,
+  "financial_statistics_results_found": true,
+  "affiliate_policy_reference_loaded": true,
+  "law_target_reference_loaded": true,
+  "financial_statistics_target_reference_loaded": true
+}
 ```
 
-최신 실행은 `--fetch-statistics`가 포함되어 있었다.
+각 항목의 의미는 다음과 같다.
 
-```text
-network_mode = live_discovery_and_sample_fetch
-period = 202103 ~ 202603
-```
+| 항목 | 의미 |
+|---|---|
+| `deal_role_found` | 0단계 업무 역할 분류 결과를 찾았는지 |
+| `jb_affiliate_router_found` | 1단계 계열사 라우팅 결과를 찾았는지 |
+| `law_api_results_found` | 법령/API 조회 결과를 찾았는지 |
+| `financial_statistics_results_found` | FISIS 금융통계 결과를 찾았는지 |
+| `affiliate_policy_reference_loaded` | 계열사별 후보 기준이 로드됐는지 |
+| `law_target_reference_loaded` | 법령 target 기준이 로드됐는지 |
+| `financial_statistics_target_reference_loaded` | 금융통계 target 기준이 로드됐는지 |
 
 ---
 
-## 8. 최신 FISIS 수집량 요약
+## 8. FISIS v1.3 결과를 Intake에서 어떻게 해석하는가
 
-전체 요약:
+FISIS v1.3 결과는 단순히 “데이터 있음/없음”으로 보지 않는다. Intake는 다음 구분을 유지한 채 bundle에 넣는다.
 
-| 항목 | 값 |
-|---|---:|
-| FISIS 직접 조회 target | 5개 |
-| manual reference target | 1개 |
-| companySearch 호출 | 11회 |
-| companySearch total_count 합산 | 1574개 |
-| companySearch 저장 row | 88개 |
-| statisticsListSearch 호출 | 37회 |
-| statisticsListSearch total_count 합산 | 385개 |
-| statisticsListSearch 저장 row/source_ref | 213개 |
-| statisticsInfoSearch sample 호출 | 31회 |
-| statisticsInfoSearch total_count 합산 | 12396개 |
-| statisticsInfoSearch 저장 sample row | 136개 |
+### 8.1 direct sample
 
-계열사별 요약:
+특정 JB 계열사의 financeCd가 직접 선택되고, 그 financeCd로 `statisticsInfoSearch` 원자료 sample을 조회한 경우다.
 
-| 계열사 | companySearch | statisticsListSearch | metric | source_ref | statisticsInfoSearch sample | gap |
-|---|---:|---:|---:|---:|---:|---|
-| 전북은행 | 1/34/8 | 3/46/22 | 7/6/1 | 11 | 22 | 8/6180/64 | 전북은행: FISIS matched statistics list 없음 - 유형별 대출채권 |
-| 광주은행 | 1/34/8 | 3/46/22 | 7/6/1 | 11 | 22 | 8/6180/64 | 광주은행: FISIS matched statistics list 없음 - 유형별 대출채권 |
-| JB우리캐피탈 | 4/283/32 | 12/107/60 | 4/4/0 | 19 | 60 | 8/0/0 | JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK003; JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SK004; JB우리캐피탈: statisticsInfoSearch sample no rows for financeCd=0010239, listNo=SC003; ... 외 5건 |
-| JB자산운용 | 1/557/8 | 3/37/21 | 2/2/0 | 10 | 21 | 3/36/8 | JB자산운용: statisticsInfoSearch sample no rows for financeCd=0020349, listNo=SG002; JB자산운용: statisticsInfoSearch sample no rows for financeCd=0020349, listNo=SG004 |
-| JB금융지주 | 4/666/32 | 16/149/88 | 4/4/0 | 20 | 88 | 4/0/0 | JB금융지주: FISIS statisticsListSearch no rows for partDiv=L, smlDiv=D; JB금융지주: FISIS statisticsListSearch no rows for partDiv=G, smlDiv=P; JB금융지주: statisticsInfoSearch sample no rows for financeCd=0011328, listNo=SL003; ... 외 3건 |
+예시:
+
+```text
+전북은행: A / 0010022 / 전북은행
+광주은행: A / 0010019 / 광주은행
+JB우리캐피탈: T / 0010267 / 제이비우리캐피탈㈜
+JB자산운용: G / 0011974 / 제이비자산운용
+JB금융지주: L / 0013406 / JB금융지주
+```
+
+### 8.2 sector context
+
+해당 권역은 계열사 직접 sample이 아니라 업권 환경 source_ref로만 쓰는 경우다.
+
+예시:
+
+```text
+JB우리캐피탈 K/N/C:
+- K 리스사
+- N 신기술금융사
+- C 신용카드사
+
+JB금융지주 A/K/G:
+- A 은행권
+- K 리스사
+- G 자산운용사
+```
+
+이 값들은 계열사 직접 재무 수치가 아니라 업권 환경과 계열사 취급 여력 map으로 해석해야 한다.
+
+### 8.3 sample no rows
+
+공식 API source_ref와 financeCd는 있으나 해당 통계표 원자료 row가 비어 있는 경우다.
+
+현재 주의할 대표 항목:
+
+```text
+JB자산운용 SG002 sample no rows
+JB자산운용 SG102 sample no rows
+```
+
+이 항목은 JB Business Agent의 data gap과 required follow-up으로 넘어갈 수 있다.
 
 ---
 
-## 9. 계열사별 Intake 활용 목적
+## 9. 계열사별 Intake 수집 목적
 
 ### 전북은행 / 광주은행
 
-Intake 목적:
+수집 목적:
 
 ```text
-은행 기업여신 검토 시 은행권 환경을 반영한다.
+딥테크 기업여신 검토 시 은행권의 대출 건전성, 연체율, 유동성, 자본적정성 환경을 반영한다.
 ```
 
-수집·연결 데이터:
+주요 데이터:
 
 ```text
-- 은행권 재무상태표
-- 손익계산서·부문별 손익
+- 재무상태표
+- 연결 재무상태표
+- 손익계산서
+- 부문별 손익
 - 자본적정성
 - 유동성
 - 연체율
 - 고정이하여신
-- 유형별 대출채권 후보
+- 유형별 대출채권
 ```
 
-현재 gap:
+JB Business Agent 활용:
 
 ```text
-- 유형별 대출채권 직접 매칭 부족
+- 전북은행/광주은행 기업여신 후보 의견
+- 상환능력과 신용위험을 직접 계산하는 것이 아니라 은행권 취급 환경 context 제공
+- Credit & Collateral, Finance, Risk Agent 결과와 결합
 ```
+
+---
 
 ### JB우리캐피탈
 
-Intake 목적:
+수집 목적:
 
 ```text
-설비금융·리스 검토 시 여전업권 재무상태와 자산건전성 환경을 반영한다.
+딥테크 기업의 CAPEX, 장비 도입, 설비금융·리스 검토 시 여전업권 환경과 JB우리캐피탈 직접 할부금융사 context를 반영한다.
 ```
 
-수집·연결 데이터:
+주요 데이터:
 
 ```text
-- 비카드여전사 재무상태표
-- 신용카드사 재무상태표 참고
+- 할부금융사 재무상태표
+- 비카드여전사 재무상태표 관련 source_ref
+- 리스사 업권 source_ref
+- 신기술금융사 업권 source_ref
+- 신용카드사 참고 source_ref
 - 여전업권 자산건전성
 - 대출·리스 운용 현황
 ```
 
-현재 gap:
+JB Business Agent 활용:
 
 ```text
-- 일부 selected financeCd/listNo 조합의 statisticsInfoSearch sample no rows
+- JB우리캐피탈 설비금융·리스 후보 의견
+- Facility & Leasing Agent의 장비·잔존가치·CAPEX 판단 보조
+- Risk 및 Credit & Collateral Agent 결과와 결합
 ```
+
+---
 
 ### JB자산운용
 
-Intake 목적:
+수집 목적:
 
 ```text
-자산운용업권 안정성과 포트폴리오 편입 context를 보강한다.
+자산운용 포트폴리오 편입 후보 검토 시 자산운용업권 안정성, 운용사 재무상태, 투자일임/집합투자업권 context를 반영한다.
 ```
 
-수집·연결 데이터:
+주요 데이터:
 
 ```text
-- 자산운용사 재무상태
-- 자산운용업권 안정성
+- 자산운용사 재무상태 source_ref
+- 자산운용사 주요 영업활동 source_ref
+- 투자일임 현황 source_ref
+- 제이비자산운용 직접 financeCd sample 가능 항목
 ```
+
+주의:
+
+```text
+SG002, SG102는 source_ref 또는 financeCd는 있으나 sample row가 없을 수 있다.
+```
+
+JB Business Agent 활용:
+
+```text
+- 포트폴리오 편입 가능성 보조 context
+- Liquidity Agent의 거래대금, 시가총액, 편입한도 판단과 결합
+- Valuation, Market, Risk Agent 결과와 결합
+```
+
+---
 
 ### JB인베스트먼트
 
-Intake 목적:
+수집 목적:
 
 ```text
-전략투자 검토는 FISIS 직접 수치보다 전문 Agent 결과를 연결한다.
+FISIS 직접 수집이 아니라 Tech, Customer Contract, Valuation, Liquidity, Risk Agent 결과를 통해 전략투자 판단을 보조한다.
 ```
 
-연결 Agent:
+주요 데이터:
 
 ```text
-tech
-customer_contract
-valuation
-liquidity
-risk
-market
-macro
+- 특허/IP
+- 핵심 기술
+- 고객사 채택
+- 사업화 근거
+- 후속투자 가능성
+- 회수 가능성
+- 밸류에이션
+- 유동성/exit 가능성
 ```
+
+JB Business Intake는 이 데이터를 직접 API로 수집하지 않고 summary file hint로 연결한다.
+
+---
 
 ### JB금융지주
 
-Intake 목적:
+수집 목적:
 
 ```text
-그룹 차원의 자산 규모, 자본 구조, 연결 안정성,
-계열사 확장 여력, 계열사 배분, 그룹 관제 필요성을 보강한다.
+그룹 차원의 자산 규모, 자본 구조, 연결 재무 안정성, 계열사 확장 여력, 공동검토 필요성을 확인한다.
 ```
 
-현재 gap:
+주요 데이터:
 
 ```text
-- 일부 금융지주 sample no rows
-- 실제 그룹 수치 해석은 financeCd/listNo 보정 또는 공시/DART 연결로 보강 필요
+- 금융지주회사 재무상태
+- 자본 구조
+- BIS 기준 자기자본비율
+- 기본자본 비율
+- 보통주자본 비율
+- 자기자본
+- 위험가중자산
+- 은행/리스/자산운용 업권 source_ref
 ```
 
----
-
-## 10. Agent summary file hints
-
-Intake는 다른 Specialist Agent 산출물의 존재 여부도 확인한다.
-
-현재 JB Business Agent 기준 주요 coverage:
+JB Business Agent 활용:
 
 ```text
-available:
-- finance
-- tech
-- valuation
-- market
-- macro
-
-missing:
-- credit_collateral
-- facility_leasing
-- customer_contract
-- liquidity
-- risk
-```
-
-`jb_business` 자기 자신은 coverage/missing 계산에서 제외한다.
-
----
-
-## 11. 삭제·정리한 내용
-
-이번 README 기준으로 아래 내용을 삭제하거나 정리했다.
-
-```text
-삭제/정리:
-- JB Business/Fit Agent 표현
-- discovery_only 기준 sample=0 설명
-- Intake가 최종 판단을 하는 것처럼 보이는 문구
-- company 표시명 경로를 출력 기준으로 설명한 문구
-- FISIS가 법령 정합성까지 담당한다는 오해 가능 문구
-```
-
-유지하는 공식 표현:
-
-```text
-JB Business Intake
-JB Business Agent
-company_dir 기준 출력
-bundle_existing_outputs
-preliminary candidate opinion
-Auditor final decision owner
+- 그룹 전략성
+- 계열사 배분
+- 그룹 리스크
+- 계열사 취급 여력
+- 공동검토 구조
+- 내부통제 정합성
 ```
 
 ---
 
-## 12. QA 체크리스트
+## 10. policy reference markdown
+
+`jb_business_policy_reference.md`는 다음 정보를 담는다.
 
 ```text
-[ ] status = BUNDLE_READY
-[ ] financial_statistics_results_found = true
-[ ] law_api_results_found = true
-[ ] output_files가 data/<field>/<company_dir>/... 기준인지 확인
-[ ] policy_reference_md에 JB Business Agent 표현만 있는지 확인
-[ ] financial_statistics_reference_md가 생성되었는지 확인
-[ ] API key 원문이 저장되지 않았는지 확인
-[ ] bundle 안에 source_ref와 sample_no_rows가 구분되어 있는지 확인
+- Candidate Labels
+- Law API Targets
+- Manual/Internal Targets
+- 계열사별 후보 기준 요약
+```
+
+문서 내 표현은 항상 `JB Business Agent`로 통일한다. 오래된 표현인 `JB Business/Fit Agent`는 사용하지 않는다.
+
+---
+
+## 11. financial statistics reference markdown
+
+`jb_business_financial_statistics_reference.md`는 다음 정보를 담는다.
+
+```text
+- FISIS API 수집 목적
+- 계열사별 direct sample / sector context 정책
+- financeCd 선택 기준
+- 2021~최신 확정 분기 기간 정책
+- 수집 대상 통계표
+- sample no rows 해석 기준
+- Auditor handoff 기준
 ```
 
 ---
 
-## 13. 다음 단계
+## 12. Auditor handoff
 
-다음 단계는 Auditor 연결이다.
+JB Business Intake는 Auditor Step 3가 읽을 수 있도록 다음 자료를 bundle에 넣는다.
 
 ```text
-Auditor Step 3
-- affiliate_policy_precheck
-- law_policy_alignment
-- financial_statistics_alignment
-- routing_alignment
-- data_gaps
-- required_followups
-- dma_inputs
+- affiliate_policy_reference
+- law_target_reference
+- law_api_results
+- financial_statistics_target_reference
+- financial_statistics_results
+- routing context
+- deal role context
+- agent summary hints
+```
 
-Auditor Step 4
-- jb_business dma_inputs 반영
+Auditor Step 3에서는 이 bundle 자체가 아니라, 이 bundle을 기반으로 생성된 `jb_business_agent_packet.json`의 다음 필드를 읽는 것이 핵심이다.
+
+```text
+affiliate_policy_precheck
+law_policy_alignment
+financial_statistics_alignment
+routing_alignment
+data_gaps
+required_followups
+dma_inputs
+```
+
+---
+
+## 13. QA 체크리스트
+
+Intake 실행 후 다음을 확인한다.
+
+```text
+[경로]
+□ output path가 data/<field>/<company_dir>/jb_business/intake인지
+□ data/<field>/<company>/...는 fallback으로만 쓰이는지
+
+[입력 발견]
+□ deal_role_found = true
+□ jb_affiliate_router_found = true
+□ law_api_results_found = true
+□ financial_statistics_results_found = true
+□ affiliate_policy_reference_loaded = true
+□ law_target_reference_loaded = true
+□ financial_statistics_target_reference_loaded = true
+
+[FISIS]
+□ financial_statistics_results.client_version이 v1.3인지
+□ period.startBaseMm = 202103인지
+□ direct_sample_part_divs와 sector_context_part_divs가 구분되어 있는지
+□ JB우리캐피탈 K/N/C가 직접 sample로 오해되지 않는지
+□ JB금융지주 A/K/G가 직접 sample로 오해되지 않는지
+□ JB자산운용 financeCd가 0011974로 잡히는지
+
+[Agent 연결]
+□ agent_summary_file_hints에 jb_business 자기 자신이 required missing으로 잡히지 않는지
+□ 다른 Specialist Agent summary가 없으면 data gap으로 넘길 수 있는지
+```
+
+---
+
+## 14. 현재 남은 작업
+
+JB Business Intake는 현재 MVP 기준으로 필요한 bundle 생성 기능을 갖추고 있다. 다음 작업은 Intake보다 후단 연결이 중심이다.
+
+```text
+1. Auditor Step 3에서 JB Business Agent packet을 명시적으로 읽도록 보강
+2. Auditor Step 4 DMA Reconciliation에서 jb_business dma_inputs 반영
+3. Chair 보고서에서 Auditor 최종 판단과 JB Business Agent 후보 의견 구분 표시
+4. 다른 Specialist Agent summary 보강
+5. JB자산운용 SG002/SG102 sample no rows에 대한 공식 보조 출처 확인
+```
+
+---
+
+## 15. 개발 원칙
+
+```text
+- Intake는 최종 판단하지 않는다.
+- Intake는 데이터와 reference를 묶는 역할만 수행한다.
+- 출력 경로는 company_dir 기준으로 통일한다.
+- 표시명 경로는 fallback 읽기용으로만 둔다.
+- source_ref와 sample row를 구분한다.
+- direct sample과 sector context를 구분한다.
+- 공식 API에서 비어 있는 값은 억지로 채우지 않는다.
+- API key는 원문 저장하지 않는다.
+- Agent 이름은 JB Business Agent로만 쓴다.
 ```

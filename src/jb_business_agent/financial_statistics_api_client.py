@@ -41,11 +41,11 @@ from .financial_statistics_targets import (
     get_manual_reference_plans,
 )
 
-CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.1_period_2021_to_latest"
+CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.3_affiliate_name_and_sector_context_policy"
 AGENT_NAME = "jb_business_financial_statistics_api_client"
 DISPLAY_NAME = "JB Business Financial Statistics API Client"
 DEFAULT_TIMEOUT_SECONDS = 20
-DEFAULT_MAX_ROWS_PER_LOOKUP = 8
+DEFAULT_MAX_ROWS_PER_LOOKUP = 1000
 DEFAULT_START_YEAR = 2021
 
 
@@ -77,6 +77,11 @@ class FinancialStatisticsFetchResult:
     part_divs: list[str]
     stat_categories: list[str]
     company_search_results: list[dict[str, Any]] = field(default_factory=list)
+    selected_finance_entities: list[dict[str, Any]] = field(default_factory=list)
+    finance_selection_status: str = "not_evaluated"
+    direct_sample_part_divs: list[str] = field(default_factory=list)
+    sector_context_part_divs: list[str] = field(default_factory=list)
+    sample_policy: str = "affiliate_direct_only"
     statistics_list_results: list[dict[str, Any]] = field(default_factory=list)
     metric_matches: list[dict[str, Any]] = field(default_factory=list)
     statistics_samples: list[dict[str, Any]] = field(default_factory=list)
@@ -256,12 +261,227 @@ def _match_metric_to_statistics(metric: Mapping[str, Any], statistics_rows: Sequ
     return matches[:top_n]
 
 
-def _first_finance_cd(company_results: Sequence[Mapping[str, Any]]) -> str:
+PREFERRED_FISIS_FINANCE_NAME_PATTERNS: dict[str, list[str]] = {
+    "전북은행": ["전북은행"],
+    "광주은행": ["광주은행"],
+    "JB우리캐피탈": [
+        "JB우리캐피탈",
+        "제이비우리캐피탈",
+        "우리캐피탈",
+        "JB Woori Capital",
+        "Woori Capital",
+    ],
+    "JB자산운용": [
+        "JB자산운용",
+        "제이비자산운용",
+        "제이비자산운용주식회사",
+        "JB Asset Management",
+        "JB자산",
+        "제이비자산",
+    ],
+    "JB금융지주": ["JB금융지주", "제이비금융지주", "JB Financial Group"],
+}
+
+# statisticsInfoSearch는 반드시 실제 계열사 financeCd가 확인된 권역에서만 호출한다.
+# 나머지 권역은 업권 환경 source_ref로만 보존한다.
+DIRECT_SAMPLE_PART_DIVS_BY_AFFILIATE: dict[str, tuple[str, ...]] = {
+    "전북은행": ("A",),
+    "광주은행": ("A",),
+    # JB우리캐피탈은 FISIS에서 할부금융사(T)로 직접 매칭되는 경우가 안정적이다.
+    # K(리스사), N(신기술금융사), C(신용카드사)는 여전업권 환경 참고 source_ref로만 둔다.
+    "JB우리캐피탈": ("T",),
+    "JB자산운용": ("G",),
+    # JB금융지주는 L을 직접 sample 대상으로 삼고, A/K/G는 계열사 업권 capacity map source_ref로 둔다.
+    "JB금융지주": ("L",),
+}
+
+SECTOR_CONTEXT_ONLY_PART_DIVS_BY_AFFILIATE: dict[str, tuple[str, ...]] = {
+    "JB우리캐피탈": ("K", "N", "C"),
+    "JB금융지주": ("A", "K", "G"),
+}
+
+PART_DIV_DISPLAY_NAMES: dict[str, str] = {
+    "A": "국내은행",
+    "C": "신용카드사",
+    "K": "리스사",
+    "T": "할부금융사",
+    "N": "신기술금융사",
+    "G": "자산운용사/집합투자업자",
+    "L": "금융지주회사",
+}
+
+_EXCLUDED_FINANCE_NAME_TOKENS: tuple[str, ...] = (
+    "[폐]",
+    "(폐)",
+    "폐업",
+    "폐지",
+    "구)",
+    "(구)",
+    "_구",
+)
+
+
+def _normalize_finance_name(value: Any) -> str:
+    text = str(value or "").lower()
+    text = text.replace("주식회사", "").replace("㈜", "").replace("(주)", "")
+    text = re.sub(r"[\s\-_/\\.,·()\[\]{}]+", "", text)
+    return text
+
+
+def _is_excluded_finance_row(row: Mapping[str, Any]) -> bool:
+    name = str(row.get("finance_nm") or row.get("financeNm") or "")
+    path = str(row.get("finance_path") or row.get("financePath") or "")
+    haystack = f"{name} {path}"
+    return any(token in haystack for token in _EXCLUDED_FINANCE_NAME_TOKENS)
+
+
+def _finance_row_identity(row: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "finance_cd": row.get("finance_cd") or row.get("financeCd") or "",
+        "finance_nm": row.get("finance_nm") or row.get("financeNm") or "",
+        "finance_path": row.get("finance_path") or row.get("financePath") or "",
+    }
+
+
+def _flatten_company_rows(company_results: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
     for bucket in company_results:
-        for row in bucket.get("rows", []) if isinstance(bucket.get("rows"), list) else []:
-            if isinstance(row, dict) and row.get("finance_cd"):
-                return str(row.get("finance_cd"))
+        part_div = str(bucket.get("part_div") or bucket.get("partDiv") or "")
+        raw_rows = bucket.get("rows", [])
+        if not isinstance(raw_rows, list):
+            continue
+        for row in raw_rows:
+            if not isinstance(row, dict):
+                continue
+            identity = _finance_row_identity(row)
+            if not identity.get("finance_cd"):
+                continue
+            enriched = dict(row)
+            enriched["_part_div"] = part_div
+            rows.append(enriched)
+    return rows
+
+
+def _score_finance_name(row: Mapping[str, Any], patterns: Sequence[str]) -> tuple[int, list[str]]:
+    name = str(row.get("finance_nm") or row.get("financeNm") or "")
+    path = str(row.get("finance_path") or row.get("financePath") or "")
+    name_norm = _normalize_finance_name(name)
+    path_norm = _normalize_finance_name(path)
+    matched: list[str] = []
+    score = 0
+    for pattern in patterns:
+        pattern_norm = _normalize_finance_name(pattern)
+        if not pattern_norm:
+            continue
+        if name_norm == pattern_norm:
+            score += 100
+            matched.append(pattern)
+        elif name_norm.endswith(pattern_norm) or name_norm.startswith(pattern_norm):
+            score += 80
+            matched.append(pattern)
+        elif pattern_norm in name_norm:
+            score += 60
+            matched.append(pattern)
+        elif pattern_norm in path_norm:
+            score += 25
+            matched.append(pattern)
+    if _is_excluded_finance_row(row):
+        score -= 1000
+    return score, matched
+
+
+def _select_preferred_finance_entities(
+    affiliate: str,
+    company_results: Sequence[Mapping[str, Any]],
+) -> tuple[list[dict[str, Any]], str, list[str]]:
+    """Select affiliate-specific FISIS financeCd rows instead of first-row samples.
+
+    The previous client used the first companySearch row for statisticsInfoSearch.
+    That could pick unrelated or closed institutions such as old/폐 records.  This
+    selector scans all companySearch rows, removes closed/old rows, scores exact
+    and contains matches against affiliate-specific name patterns, and returns at
+    most one selected financeCd per partDiv.
+    """
+    patterns = PREFERRED_FISIS_FINANCE_NAME_PATTERNS.get(affiliate, [affiliate])
+    all_rows = _flatten_company_rows(company_results)
+    notes: list[str] = []
+    candidates: list[dict[str, Any]] = []
+    for row in all_rows:
+        score, matched_patterns = _score_finance_name(row, patterns)
+        if score <= 0:
+            continue
+        identity = _finance_row_identity(row)
+        candidates.append({
+            "part_div": row.get("_part_div") or "",
+            **identity,
+            "selection_score": score,
+            "matched_patterns": matched_patterns,
+            "excluded_by_name_filter": _is_excluded_finance_row(row),
+            "selection_method": "affiliate_name_exact_or_contains_match",
+        })
+
+    candidates.sort(
+        key=lambda item: (
+            str(item.get("part_div") or ""),
+            -int(item.get("selection_score") or 0),
+            str(item.get("finance_nm") or ""),
+        )
+    )
+
+    selected_by_part: dict[str, dict[str, Any]] = {}
+    for item in candidates:
+        part_div = str(item.get("part_div") or "")
+        if not part_div or part_div in selected_by_part:
+            continue
+        if item.get("excluded_by_name_filter"):
+            continue
+        selected_by_part[part_div] = item
+
+    selected = list(selected_by_part.values())
+    if selected:
+        status = "affiliate_finance_cd_selected"
+    elif all_rows:
+        status = "no_affiliate_finance_cd_match_sector_source_ref_only"
+        notes.append(
+            f"{affiliate}: companySearch rows exist but no active affiliate-name financeCd match was selected. "
+            "statisticsInfoSearch samples are skipped for unmatched partDivs; statisticsListSearch source_refs remain sector context only."
+        )
+    else:
+        status = "no_company_rows"
+        notes.append(f"{affiliate}: companySearch returned no usable finance rows.")
+    return selected, status, notes
+
+
+def _finance_cd_for_part_div(selected_entities: Sequence[Mapping[str, Any]], part_div: str) -> str:
+    for entity in selected_entities:
+        if str(entity.get("part_div") or "") == str(part_div or "") and entity.get("finance_cd"):
+            return str(entity.get("finance_cd"))
     return ""
+
+
+def _direct_sample_part_divs_for_plan(plan: AffiliateFinancialStatisticsPlan) -> list[str]:
+    configured = DIRECT_SAMPLE_PART_DIVS_BY_AFFILIATE.get(plan.affiliate)
+    if configured is None:
+        return list(plan.fisis_part_divs)
+    return [part for part in plan.fisis_part_divs if part in configured]
+
+
+def _sector_context_part_divs_for_plan(plan: AffiliateFinancialStatisticsPlan, direct_parts: Sequence[str]) -> list[str]:
+    configured = SECTOR_CONTEXT_ONLY_PART_DIVS_BY_AFFILIATE.get(plan.affiliate)
+    if configured is not None:
+        return [part for part in plan.fisis_part_divs if part in configured]
+    direct_set = set(direct_parts)
+    return [part for part in plan.fisis_part_divs if part not in direct_set]
+
+
+def _sample_policy_for_plan(plan: AffiliateFinancialStatisticsPlan, direct_parts: Sequence[str], context_parts: Sequence[str]) -> str:
+    if plan.affiliate == "JB우리캐피탈":
+        return "direct_sample_only_for_T_installment_finance; K/N/C kept_as_sector_context_source_refs"
+    if plan.affiliate == "JB금융지주":
+        return "direct_sample_only_for_L_financial_holding; A/K/G kept_as_affiliate_capacity_map_source_refs"
+    if plan.affiliate == "JB자산운용":
+        return "direct_sample_for_G_only_if_affiliate_name_match_exists; otherwise sector_source_ref_only"
+    return "affiliate_direct_only"
 
 
 def _source_ref_for_list(affiliate: str, row: Mapping[str, Any], part_div: str, sml_div: str) -> dict[str, Any]:
@@ -304,7 +524,7 @@ def fetch_affiliate_financial_statistics(
             params={"lang": "kr", "auth": api_key, "partDiv": part_div},
             timeout=timeout,
             api_base_url=api_base_url,
-            max_rows=max_rows,
+            max_rows=max(max_rows, DEFAULT_MAX_ROWS_PER_LOOKUP),
         )
         company_results.append({"part_div": part_div, **company_call.to_dict()})
         if company_call.lookup_status != "success" or company_call.total_count == 0:
@@ -344,19 +564,67 @@ def fetch_affiliate_financial_statistics(
         if not matches:
             data_gaps.append(f"{plan.affiliate}: FISIS matched statistics list 없음 - {metric.get('metric_name_ko')}")
 
+    selected_finance_entities, finance_selection_status, selection_notes = _select_preferred_finance_entities(plan.affiliate, company_results)
+    direct_sample_part_divs = _direct_sample_part_divs_for_plan(plan)
+    sector_context_part_divs = _sector_context_part_divs_for_plan(plan, direct_sample_part_divs)
+    sample_policy = _sample_policy_for_plan(plan, direct_sample_part_divs, sector_context_part_divs)
+    notes.extend(selection_notes)
+    if selected_finance_entities:
+        notes.append(
+            f"{plan.affiliate}: affiliate-name based financeCd selected for partDiv(s): "
+            + ", ".join(f"{item.get('part_div')}={item.get('finance_cd')}({item.get('finance_nm')})" for item in selected_finance_entities)
+        )
+    if sector_context_part_divs:
+        notes.append(
+            f"{plan.affiliate}: partDiv(s) {', '.join(sector_context_part_divs)} "
+            "are kept as sector/affiliate-capacity source_refs only and are not used for statisticsInfoSearch direct samples."
+        )
+    if direct_sample_part_divs:
+        notes.append(
+            f"{plan.affiliate}: statisticsInfoSearch direct sample partDiv(s): "
+            + ", ".join(f"{part}({PART_DIV_DISPLAY_NAMES.get(part, part)})" for part in direct_sample_part_divs)
+        )
+
     statistics_samples: list[dict[str, Any]] = []
     if fetch_statistics:
-        finance_cd = _first_finance_cd(company_results)
-        if not finance_cd:
-            data_gaps.append(f"{plan.affiliate}: statisticsInfoSearch용 financeCd를 찾지 못함")
+        if not selected_finance_entities:
+            data_gaps.append(
+                f"{plan.affiliate}: statisticsInfoSearch용 affiliate-specific financeCd를 찾지 못함; first-row/sector-representative fallback 사용하지 않음"
+            )
         else:
-            seen_list_no: set[str] = set()
+            seen_pairs: set[tuple[str, str]] = set()
+            direct_part_set = set(direct_sample_part_divs)
+            context_part_set = set(sector_context_part_divs)
             for bucket in metric_matches:
                 for match in bucket.get("matches", [])[:2]:
                     list_no = str(match.get("list_no") or "")
-                    if not list_no or list_no in seen_list_no:
+                    part_div = str((match.get("raw_row") or {}).get("_part_div") or "")
+                    if not list_no:
                         continue
-                    seen_list_no.add(list_no)
+                    if part_div not in direct_part_set:
+                        if part_div in context_part_set:
+                            notes.append(
+                                f"{plan.affiliate}: partDiv={part_div}, listNo={list_no}는 업권 context source_ref로만 유지하고 direct sample은 생략"
+                            )
+                        else:
+                            data_gaps.append(
+                                f"{plan.affiliate}: partDiv={part_div}, listNo={list_no}는 direct sample policy 대상이 아님"
+                            )
+                        continue
+                    finance_cd = _finance_cd_for_part_div(selected_finance_entities, part_div)
+                    if not finance_cd:
+                        data_gaps.append(
+                            f"{plan.affiliate}: partDiv={part_div}, listNo={list_no}에 대해 affiliate-specific financeCd 없음; sector representative sample 생략"
+                        )
+                        continue
+                    pair = (finance_cd, list_no)
+                    if pair in seen_pairs:
+                        continue
+                    seen_pairs.add(pair)
+                    selected_entity = next(
+                        (item for item in selected_finance_entities if str(item.get("part_div") or "") == part_div and str(item.get("finance_cd") or "") == finance_cd),
+                        {},
+                    )
                     info_call = _request_json(
                         service="statisticsInfoSearch",
                         params={
@@ -376,11 +644,17 @@ def fetch_affiliate_financial_statistics(
                         "metric_id": bucket.get("metric_id"),
                         "metric_name_ko": bucket.get("metric_name_ko"),
                         "finance_cd": finance_cd,
+                        "finance_nm": selected_entity.get("finance_nm", ""),
+                        "finance_path": selected_entity.get("finance_path", ""),
+                        "finance_selection_method": selected_entity.get("selection_method", "affiliate_name_exact_or_contains_match"),
+                        "part_div": part_div,
                         "list_no": list_no,
                         **info_call.to_dict(),
                     })
                     if info_call.lookup_status != "success" or info_call.total_count == 0:
-                        data_gaps.append(f"{plan.affiliate}: statisticsInfoSearch sample no rows for financeCd={finance_cd}, listNo={list_no}")
+                        data_gaps.append(
+                            f"{plan.affiliate}: statisticsInfoSearch sample no rows for financeCd={finance_cd}, partDiv={part_div}, listNo={list_no}"
+                        )
     else:
         notes.append("fetch_statistics=False이므로 statisticsInfoSearch 원자료 호출은 수행하지 않고 discovery 결과만 저장했다.")
 
@@ -396,6 +670,11 @@ def fetch_affiliate_financial_statistics(
         part_divs=list(plan.fisis_part_divs),
         stat_categories=list(plan.fisis_stat_categories),
         company_search_results=company_results,
+        selected_finance_entities=selected_finance_entities,
+        finance_selection_status=finance_selection_status,
+        direct_sample_part_divs=direct_sample_part_divs,
+        sector_context_part_divs=sector_context_part_divs,
+        sample_policy=sample_policy,
         statistics_list_results=statistics_results,
         metric_matches=metric_matches,
         statistics_samples=statistics_samples,
@@ -616,5 +895,7 @@ __all__ = [
     "_default_period",
     "_latest_closed_base_mm",
     "_start_base_mm_for_year",
+    "PREFERRED_FISIS_FINANCE_NAME_PATTERNS",
+    "_select_preferred_finance_entities",
     "main",
 ]

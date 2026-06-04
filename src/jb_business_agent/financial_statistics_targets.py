@@ -22,7 +22,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Iterable, Sequence
 
 
-FINANCIAL_STATISTICS_TARGET_VERSION = "jb_business_financial_statistics_targets_v1.2_2021_to_latest"
+FINANCIAL_STATISTICS_TARGET_VERSION = "jb_business_financial_statistics_targets_v1.3_sector_context_policy"
 FISIS_API_BASE_URL = "http://fisis.fss.or.kr/openapi"
 FISIS_API_KEY_ENV_CANDIDATES: tuple[str, ...] = (
     "FISIS_API_KEY",
@@ -168,7 +168,7 @@ AFFILIATE_FINANCIAL_STATISTICS_TARGETS: dict[str, AffiliateFinancialStatisticsPl
             _metric("credit_finance_loan_lease_operations", "여전업권 대출·리스 운용 현황", "설비금융/리스 취급 환경과 운용 규모 확인", ("주요영업활동", "리스", "대출", "할부금융"), ("리스", "대출", "할부", "운용", "채권"), "KRW", ("리스 취급 여력", "운용 환경")),
         ),
         linked_agent_outputs=("finance", "facility_leasing", "credit_collateral", "customer_contract", "risk", "macro"),
-        notes="CAPEX·장비 목록 자체는 Facility & Leasing Agent가 담당한다.",
+        notes="CAPEX·장비 목록 자체는 Facility & Leasing Agent가 담당한다. FISIS direct sample은 제이비우리캐피탈이 매칭되는 할부금융사(T)를 우선 사용하고, 리스사(K)·신기술금융사(N)·신용카드사(C)는 여전업권 source_ref/context로 유지한다.",
     ),
     "JB자산운용": AffiliateFinancialStatisticsPlan(
         affiliate="JB자산운용",
@@ -185,7 +185,7 @@ AFFILIATE_FINANCIAL_STATISTICS_TARGETS: dict[str, AffiliateFinancialStatisticsPl
             _metric("asset_management_sector_stability", "자산운용업권 안정성", "운용업권 수익성·영업활동·위험 환경 확인", ("주요경영지표", "주요영업활동"), ("자산운용", "영업수익", "수수료", "순자산", "펀드"), "KRW|%", ("포트폴리오 편입 환경", "업권 안정성")),
         ),
         linked_agent_outputs=("liquidity", "valuation", "market", "risk", "macro"),
-        notes="종목별 거래대금·시총·변동성은 Liquidity/Valuation이 담당한다.",
+        notes="종목별 거래대금·시총·변동성은 Liquidity/Valuation이 담당한다. FISIS에서 JB자산운용 직접 financeCd가 매칭되지 않으면 자산운용업권 source_ref/context로 유지하고, 계열사 자체 재무정보는 공식 공시/금융투자협회/JB금융지주 자료로 보완한다.",
     ),
     "JB인베스트먼트": AffiliateFinancialStatisticsPlan(
         affiliate="JB인베스트먼트",
@@ -216,7 +216,7 @@ AFFILIATE_FINANCIAL_STATISTICS_TARGETS: dict[str, AffiliateFinancialStatisticsPl
             _metric("affiliate_capacity_map", "계열사별 업권 취급 여력 map", "은행·여전·자산운용·금융지주 업권 통계를 한 번에 묶어 그룹 배분 참고", ("재무현황", "주요경영지표", "주요영업활동"), ("국내은행", "리스", "자산운용", "금융지주", "재무"), "mixed", ("계열사 배분", "그룹 전략성", "공동검토")),
         ),
         linked_agent_outputs=("jb_business", "finance", "risk", "macro", "market", "liquidity", "valuation"),
-        notes="그룹 리스크 중 재무 리스크 자체는 Finance/Risk와 함께 해석하고, JB Business Agent는 계열사 배분과 업권 capacity context를 연결한다.",
+        notes="그룹 리스크 중 재무 리스크 자체는 Finance/Risk와 함께 해석하고, JB Business Agent는 계열사 배분과 업권 capacity context를 연결한다. FISIS direct sample은 금융지주회사(L)의 JB금융지주 financeCd를 사용하고, 국내은행(A)·리스사(K)·자산운용사(G)는 계열사 취급 여력 map을 위한 업권 source_ref/context로 유지한다.",
     ),
 }
 
