@@ -1,0 +1,1125 @@
+"""Rule engine for ``jb_business_agent``.
+
+This module converts the JB Business Intake bundle into a canonical
+``JB Business Agent`` packet.  It does not call external APIs, does not call an
+LLM, and does not make final approve / conditional / supplement / reject
+decisions.
+
+Responsibility boundary
+-----------------------
+- Input: ``data/<field>/<company_dir>/jb_business/intake/jb_business_intake_bundle.json``
+- Output: an in-memory ``JBBusinessAgentPacket`` for ``runner.py`` to persist.
+- The labels produced here are preliminary affiliate candidate opinions only.
+- Auditor Step 3 remains the owner of Policy/Affiliate Fit verification.
+- Auditor/Chair remain the owners of final decision wording.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+try:
+    from common.data_paths import DATA_DIR, field_dir, normalize_field_name, safe_name
+except Exception:  # pragma: no cover - isolated execution fallback
+    DATA_DIR = Path.cwd() / "data"
+
+    def normalize_field_name(value: Any = None, default: str = "반도체") -> str:
+        return str(value or default or "반도체")
+
+    def safe_name(value: Any, default: str = "output") -> str:
+        text = str(value or "").strip()
+        return text or default
+
+    def field_dir(field: str | None = None, *, create: bool = True) -> Path:
+        path = DATA_DIR / safe_name(normalize_field_name(field or "반도체"), "반도체")
+        if create:
+            path.mkdir(parents=True, exist_ok=True)
+        return path
+
+from .affiliate_policy import get_affiliate_policy, list_affiliates
+from .schemas import (
+    AGENT_DISPLAY_NAME,
+    AGENT_NAME,
+    APPROVE_CANDIDATE,
+    CONDITIONAL_CANDIDATE,
+    REJECT_CANDIDATE,
+    SUPPLEMENT_REQUEST_CANDIDATE,
+    DEFAULT_AFFILIATE_LENS,
+    DMAInputs,
+    JBBusinessAgentPacket,
+    LawPolicyAlignment,
+    RoutingAlignment,
+    build_routing_alignment_from_router,
+    candidate_label_ko,
+    clamp_domain_signal,
+    make_affiliate_policy_precheck,
+    make_law_policy_alignment,
+    make_metric_snapshot,
+    make_policy_precheck_metric,
+    normalize_candidate_label,
+    normalize_domain_label,
+    to_plain_dict,
+    validate_jb_business_packet,
+)
+
+RULES_VERSION = "jb_business_rules_v1.2_deferred_alignment_sync"
+AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
+
+# Internal Agent keys used by agent_summary_file_hints in the intake bundle.
+AFFILIATE_REQUIRED_AGENT_KEYS: dict[str, list[str]] = {
+    "전북은행": ["finance", "credit_collateral", "customer_contract", "risk"],
+    "광주은행": ["finance", "credit_collateral", "customer_contract", "risk"],
+    "JB우리캐피탈": ["facility_leasing", "finance", "credit_collateral", "risk"],
+    "JB자산운용": ["liquidity", "valuation", "risk"],
+    "JB인베스트먼트": ["tech", "customer_contract", "valuation", "risk"],
+    "JB금융지주": ["risk", "macro"],
+}
+
+AFFILIATE_SUPPORTING_AGENT_KEYS: dict[str, list[str]] = {
+    "전북은행": ["macro"],
+    "광주은행": ["macro"],
+    "JB우리캐피탈": ["customer_contract", "macro"],
+    "JB자산운용": ["market", "macro"],
+    "JB인베스트먼트": ["market", "liquidity", "macro"],
+    "JB금융지주": [
+        "finance",
+        "credit_collateral",
+        "facility_leasing",
+        "liquidity",
+        "tech",
+        "customer_contract",
+        "valuation",
+        "market",
+    ],
+}
+
+ROUTE_PRIORITY: dict[str, int] = {
+    "primary": 4,
+    "group_coordinator": 3,
+    "secondary": 2,
+    "deferred": 1,
+    "unrouted": 0,
+}
+
+LABEL_SIGNAL: dict[str, float] = {
+    APPROVE_CANDIDATE: 0.50,
+    CONDITIONAL_CANDIDATE: 0.15,
+    SUPPLEMENT_REQUEST_CANDIDATE: -0.15,
+    REJECT_CANDIDATE: -0.80,
+}
+
+CRITICAL_RISK_KEYWORDS: tuple[str, ...] = (
+    "부적합",
+    "불량",
+    "상환재원 불명확",
+    "회수 가능성 낮",
+    "현금흐름 불안정",
+    "중대 리스크",
+    "감사의견 리스크",
+    "법규 및 내부정책 부적합",
+)
+
+CONDITION_KEYWORDS: tuple[str, ...] = (
+    "조건",
+    "조정",
+    "보강",
+    "만기",
+    "한도",
+    "담보",
+    "보증",
+    "추가 확인",
+    "확인 필요",
+)
+
+
+def _canonical_company_root(company_dir: str, field: str) -> Path:
+    return field_dir(field, create=True) / safe_name(company_dir, company_dir or "company")
+
+
+def infer_intake_bundle_path(*, company_dir: str, field: str = "반도체") -> Path:
+    """Return the canonical intake bundle path for ``company_dir``."""
+
+    return (
+        _canonical_company_root(company_dir, normalize_field_name(field, "반도체"))
+        / AGENT_NAME
+        / "intake"
+        / "jb_business_intake_bundle.json"
+    )
+
+
+def _canonical_router_context_path(*, company_dir: str, field: str = "반도체") -> Path:
+    """Return the company_dir-based canonical JB Affiliate Router output path."""
+
+    return (
+        _canonical_company_root(company_dir, normalize_field_name(field, "반도체"))
+        / "jb_affiliate_router"
+        / "jb_affiliate_routing_context.json"
+    )
+
+
+def load_intake_bundle(path: str | Path) -> dict[str, Any]:
+    """Load a JB Business Intake bundle from JSON."""
+
+    p = Path(path)
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except UnicodeDecodeError:
+        data = json.loads(p.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict):
+        raise ValueError(f"intake bundle must be a JSON object: {p}")
+    return data
+
+
+def _as_dict(value: Any) -> dict[str, Any]:
+    if isinstance(value, dict):
+        return value
+    return {}
+
+
+def _as_list(value: Any) -> list[Any]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, tuple):
+        return list(value)
+    return [value]
+
+
+def _str_list(value: Any) -> list[str]:
+    result: list[str] = []
+    for item in _as_list(value):
+        text = str(item or "").strip()
+        if text and text not in result:
+            result.append(text)
+    return result
+
+
+def _compact_summary(info: Mapping[str, Any] | None) -> dict[str, Any]:
+    info_dict = _as_dict(info)
+    return _as_dict(info_dict.get("compact_summary"))
+
+
+def _agent_found(agent_hints: Mapping[str, Any], agent_key: str) -> bool:
+    info = _as_dict(agent_hints.get(agent_key))
+    if bool(info.get("found")):
+        return True
+    compact = _compact_summary(info)
+    return bool(compact.get("present"))
+
+
+def _agent_label(agent_hints: Mapping[str, Any], agent_key: str) -> str:
+    compact = _compact_summary(_as_dict(agent_hints.get(agent_key)))
+    return normalize_domain_label(compact.get("domain_label"), default="insufficient")
+
+
+def _agent_summary_text(agent_hints: Mapping[str, Any], agent_key: str) -> str:
+    compact = _compact_summary(_as_dict(agent_hints.get(agent_key)))
+    parts: list[str] = []
+    summary = str(compact.get("summary") or "")
+    if summary:
+        parts.append(summary)
+    for key in ["key_findings", "key_risks", "condition_candidates", "required_followups", "data_gaps"]:
+        parts.extend(str(item) for item in _as_list(compact.get(key)))
+    return "\n".join(parts)
+
+
+def _agent_has_critical_risk(agent_hints: Mapping[str, Any], agent_key: str) -> bool:
+    label = _agent_label(agent_hints, agent_key)
+    if label == "critical":
+        return True
+    text = _agent_summary_text(agent_hints, agent_key)
+    return any(keyword in text for keyword in CRITICAL_RISK_KEYWORDS)
+
+
+def _agent_has_condition_signal(agent_hints: Mapping[str, Any], agent_key: str) -> bool:
+    text = _agent_summary_text(agent_hints, agent_key)
+    return any(keyword in text for keyword in CONDITION_KEYWORDS)
+
+
+def _source_refs_for_affiliate(law_api_results: Mapping[str, Any], affiliate: str) -> list[dict[str, Any]]:
+    refs: list[dict[str, Any]] = []
+    root = _as_dict(law_api_results)
+    result_block = _as_dict(root.get("law_api_results")) or root
+    for item in _as_list(result_block.get("fetched_targets")):
+        target = _as_dict(item)
+        if target.get("affiliate") != affiliate:
+            continue
+        for ref in _as_list(target.get("source_refs")):
+            ref_dict = _as_dict(ref)
+            if ref_dict:
+                refs.append(dict(ref_dict))
+    return refs
+
+
+def _fetched_targets_for_affiliate(law_api_results: Mapping[str, Any], affiliate: str) -> list[dict[str, Any]]:
+    root = _as_dict(law_api_results)
+    result_block = _as_dict(root.get("law_api_results")) or root
+    return [
+        _as_dict(item)
+        for item in _as_list(result_block.get("fetched_targets"))
+        if _as_dict(item).get("affiliate") == affiliate
+    ]
+
+
+def _manual_targets_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> list[dict[str, Any]]:
+    targets: list[dict[str, Any]] = []
+    law_api_results = _as_dict(bundle.get("law_api_results"))
+    result_block = _as_dict(law_api_results.get("law_api_results")) or law_api_results
+    for item in _as_list(result_block.get("manual_reference_targets")):
+        target = _as_dict(item)
+        if target.get("affiliate") == affiliate:
+            targets.append(target)
+
+    law_target_reference = _as_dict(bundle.get("law_target_reference"))
+    for item in _as_list(law_target_reference.get("manual_reference_targets")):
+        target = _as_dict(item)
+        if target.get("affiliate") == affiliate:
+            existing_ids = {t.get("target_id") for t in targets}
+            if target.get("target_id") not in existing_ids:
+                targets.append(target)
+    return targets
+
+
+def _law_alignments_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> list[LawPolicyAlignment]:
+    law_api_results = _as_dict(bundle.get("law_api_results"))
+    alignments: list[LawPolicyAlignment] = []
+    for target in _fetched_targets_for_affiliate(law_api_results, affiliate):
+        selected = _as_dict(target.get("selected_item"))
+        source_refs = [_as_dict(ref) for ref in _as_list(target.get("source_refs")) if _as_dict(ref)]
+        alignments.append(
+            make_law_policy_alignment(
+                affiliate=affiliate,
+                role_code=str(target.get("role_code") or ""),
+                reference_name=str(target.get("reference_name") or ""),
+                expected_law_name=str(target.get("expected_law_name") or target.get("reference_name") or ""),
+                selected_law_name=str(selected.get("law_name") or ""),
+                api_target=str(target.get("request_params_public", {}).get("target") or selected.get("api_target") or ""),
+                lookup_status=str(target.get("lookup_status") or "not_checked"),
+                source_refs=source_refs,
+                manual_reference_only=False,
+                notes=[str(target.get("policy_connection") or "")],
+            )
+        )
+
+    for target in _manual_targets_for_affiliate(bundle, affiliate):
+        alignments.append(
+            make_law_policy_alignment(
+                affiliate=affiliate,
+                role_code=str(target.get("role_code") or ""),
+                reference_name=str(target.get("reference_name") or ""),
+                expected_law_name=str(target.get("expected_law_name") or ""),
+                selected_law_name="",
+                api_target=str(target.get("api_target") or "manual_or_internal_reference"),
+                lookup_status="manual_reference_only",
+                source_refs=[],
+                manual_reference_only=True,
+                notes=[str(target.get("notes") or target.get("policy_connection") or "")],
+            )
+        )
+    return alignments
+
+
+def _merged_law_alignment(alignments: Sequence[LawPolicyAlignment], affiliate: str) -> LawPolicyAlignment:
+    if not alignments:
+        return make_law_policy_alignment(
+            affiliate=affiliate,
+            lookup_status="not_checked",
+            notes=["법령/API 또는 manual reference target을 찾지 못했다."],
+        )
+
+    # Prefer an API source_ref alignment over manual-only references.
+    sorted_items = sorted(
+        alignments,
+        key=lambda item: (
+            0 if item.has_usable_source_ref else 1,
+            0 if not item.manual_reference_only else 1,
+        ),
+    )
+    chosen = sorted_items[0]
+    refs: list[dict[str, Any]] = []
+    notes: list[str] = []
+    for item in alignments:
+        refs.extend(item.source_refs)
+        notes.extend(item.notes)
+    chosen.source_refs = refs
+    chosen.notes = [note for note in notes if note]
+    chosen.has_usable_source_ref = bool(refs)
+    if chosen.manual_reference_only and not refs:
+        chosen.alignment_status = "manual_reference_only"
+    elif refs:
+        chosen.alignment_status = "source_ref_available"
+    return chosen
+
+
+def _router_context(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    return _as_dict(bundle.get("jb_affiliate_routing_context"))
+
+
+def _router_inner_context(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    router = _router_context(bundle)
+    return _as_dict(router.get("jb_affiliate_routing_context")) or router
+
+
+def _router_source_path_for_packet(
+    bundle: Mapping[str, Any],
+    *,
+    company_dir: str | None = None,
+    field: str | None = None,
+) -> str:
+    """Return a canonical company_dir-based router source path.
+
+    Older pipeline runs sometimes placed the router result under the company
+    display name folder, for example ``data/<field>/네패스/...``.  The JB
+    Business packet should still point to the canonical ``company_dir`` folder,
+    for example ``data/<field>/nepes/...``.  If the bundle already contains a
+    router payload but the canonical file is missing, write a copy there so
+    downstream Auditor/Chair steps can follow one stable path.
+    """
+
+    company_dir_value = str(company_dir or bundle.get("company_dir") or "").strip()
+    field_value = normalize_field_name(field or bundle.get("field") or "반도체", "반도체")
+    upstream_path = str(_as_dict(bundle.get("upstream_files")).get("jb_affiliate_routing_context_json") or "").strip()
+
+    if not company_dir_value:
+        return upstream_path
+
+    canonical = _canonical_router_context_path(company_dir=company_dir_value, field=field_value)
+    if canonical.exists():
+        return str(canonical)
+
+    router_payload = _router_context(bundle)
+    if router_payload:
+        try:
+            canonical.parent.mkdir(parents=True, exist_ok=True)
+            canonical.write_text(json.dumps(router_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            return str(canonical)
+        except Exception:
+            # Keep the rules engine non-fatal.  Path normalization is helpful,
+            # but candidate opinion generation must still continue if writing
+            # the compatibility copy fails.
+            pass
+
+    return upstream_path or str(canonical)
+
+
+def _route_type_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> str:
+    ctx = _router_inner_context(bundle)
+    matrix = _as_dict(ctx.get("affiliate_routing_matrix"))
+    item = _as_dict(matrix.get(affiliate))
+    route_type = str(item.get("route_type") or "").strip()
+    if route_type:
+        return route_type
+    if affiliate in _str_list(ctx.get("primary_affiliate_candidates")):
+        return "primary"
+    if affiliate in _str_list(ctx.get("secondary_affiliate_candidates")):
+        return "secondary"
+    if affiliate in _str_list(ctx.get("group_coordinator_candidates")):
+        return "group_coordinator"
+    if affiliate in _str_list(ctx.get("deferred_affiliate_candidates")):
+        return "deferred"
+    return "unrouted"
+
+
+def _matched_roles_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> list[str]:
+    ctx = _router_inner_context(bundle)
+    matrix = _as_dict(ctx.get("affiliate_routing_matrix"))
+    item = _as_dict(matrix.get(affiliate))
+    roles = _str_list(item.get("matched_roles"))
+    if roles:
+        return roles
+
+    deal_role = _as_dict(bundle.get("deal_role_context"))
+    role_ctx = _as_dict(deal_role.get("deal_role_policy_context")) or deal_role
+    roles = _str_list(role_ctx.get("primary_role")) + _str_list(role_ctx.get("secondary_roles"))
+    return roles
+
+
+def _routed_affiliates(bundle: Mapping[str, Any], routing_alignment: RoutingAlignment) -> list[str]:
+    names: list[str] = []
+    for affiliate in routing_alignment.routed_affiliates:
+        if affiliate not in names:
+            names.append(affiliate)
+    ctx = _router_inner_context(bundle)
+    matrix = _as_dict(ctx.get("affiliate_routing_matrix"))
+    for affiliate in matrix.keys():
+        if affiliate not in names:
+            names.append(str(affiliate))
+    if not names:
+        names = list(DEFAULT_AFFILIATE_LENS)
+    # Keep policies first, unknown names last.
+    known = [name for name in list_affiliates() if name in names]
+    unknown = [name for name in names if name not in known]
+    return known + unknown
+
+
+def _coverage_for_affiliate(agent_hints: Mapping[str, Any], affiliate: str) -> tuple[list[str], list[str], list[str], list[str]]:
+    required = AFFILIATE_REQUIRED_AGENT_KEYS.get(affiliate, [])
+    supporting = AFFILIATE_SUPPORTING_AGENT_KEYS.get(affiliate, [])
+    available_required = [agent for agent in required if _agent_found(agent_hints, agent)]
+    missing_required = [agent for agent in required if agent not in available_required]
+    available_supporting = [agent for agent in supporting if _agent_found(agent_hints, agent)]
+    missing_supporting = [agent for agent in supporting if agent not in available_supporting]
+    return available_required + available_supporting, missing_required, required, missing_supporting
+
+
+def _critical_agent_risk(agent_hints: Mapping[str, Any], affiliate: str) -> bool:
+    required = AFFILIATE_REQUIRED_AGENT_KEYS.get(affiliate, [])
+    supporting = AFFILIATE_SUPPORTING_AGENT_KEYS.get(affiliate, [])
+    for agent in required + supporting:
+        if _agent_found(agent_hints, agent) and _agent_has_critical_risk(agent_hints, agent):
+            return True
+    return False
+
+
+def _condition_agent_signal(agent_hints: Mapping[str, Any], affiliate: str) -> bool:
+    required = AFFILIATE_REQUIRED_AGENT_KEYS.get(affiliate, [])
+    supporting = AFFILIATE_SUPPORTING_AGENT_KEYS.get(affiliate, [])
+    for agent in required + supporting:
+        if _agent_found(agent_hints, agent) and _agent_has_condition_signal(agent_hints, agent):
+            return True
+    return False
+
+
+def _choose_candidate_label(
+    *,
+    affiliate: str,
+    route_type: str,
+    law_alignment: LawPolicyAlignment,
+    available_required: Sequence[str],
+    missing_required: Sequence[str],
+    critical_risk: bool,
+    condition_signal: bool,
+) -> str:
+    """Select a preliminary candidate label using conservative deterministic rules."""
+
+    if critical_risk:
+        return REJECT_CANDIDATE
+
+    if route_type in {"unrouted", "deferred"}:
+        return SUPPLEMENT_REQUEST_CANDIDATE
+
+    has_law_basis = bool(law_alignment.has_usable_source_ref or law_alignment.manual_reference_only)
+    missing_count = len(missing_required)
+    required_count = len(AFFILIATE_REQUIRED_AGENT_KEYS.get(affiliate, []))
+    available_count = len(available_required)
+
+    if not has_law_basis:
+        return SUPPLEMENT_REQUEST_CANDIDATE
+
+    # The JB Business Agent itself is not expected to be already present before this rules.py runs.
+    effective_missing = [agent for agent in missing_required if agent != "jb_business"]
+    effective_missing_count = len(effective_missing)
+
+    if required_count and available_count >= required_count and not condition_signal:
+        return APPROVE_CANDIDATE
+
+    if route_type in {"primary", "group_coordinator"} and effective_missing_count <= 1:
+        return CONDITIONAL_CANDIDATE
+
+    if route_type == "secondary" and effective_missing_count <= 2:
+        return CONDITIONAL_CANDIDATE
+
+    return SUPPLEMENT_REQUEST_CANDIDATE
+
+
+def _criterion_details(affiliate: str, label: str) -> tuple[list[str], list[str], list[str], list[str]]:
+    try:
+        policy = get_affiliate_policy(affiliate)
+        criterion = policy.get_criterion(normalize_candidate_label(label))
+        basis = [criterion.planning_criterion]
+        conditions = list(criterion.typical_conditions)
+        followups = list(criterion.typical_followups)
+        risk_notes = list(criterion.typical_risk_notes)
+        return basis, conditions, followups, risk_notes
+    except Exception:
+        return [], [], [], []
+
+
+def _policy_basis_for_affiliate(affiliate: str) -> list[str]:
+    try:
+        return list(get_affiliate_policy(affiliate).source_basis)
+    except Exception:
+        return []
+
+
+def _law_basis_names(alignment: LawPolicyAlignment) -> list[str]:
+    names: list[str] = []
+    for ref in alignment.source_refs:
+        name = str(ref.get("law_name") or ref.get("reference_name") or "").strip()
+        if name and name not in names:
+            names.append(name)
+    if not names and alignment.reference_name:
+        names.append(alignment.reference_name)
+    if not names and alignment.manual_reference_only:
+        names.append("manual/internal reference")
+    return names
+
+
+def _data_gap_notes(
+    *,
+    affiliate: str,
+    route_type: str,
+    law_alignment: LawPolicyAlignment,
+    missing_required: Sequence[str],
+    missing_supporting: Sequence[str],
+) -> list[str]:
+    gaps: list[str] = []
+    if route_type in {"unrouted", "deferred"}:
+        gaps.append(f"{affiliate}: JB Affiliate Router에서 active route로 지정되지 않음")
+    if not law_alignment.has_usable_source_ref and not law_alignment.manual_reference_only:
+        gaps.append(f"{affiliate}: 법령/API source_ref 또는 manual reference 부족")
+    for agent in missing_required:
+        if agent == "jb_business":
+            continue
+        gaps.append(f"{affiliate}: required agent '{agent}' summary 없음")
+    for agent in missing_supporting[:3]:
+        if agent == "jb_business":
+            continue
+        gaps.append(f"{affiliate}: supporting agent '{agent}' summary 없음")
+    return gaps
+
+
+def build_law_policy_alignment(bundle: Mapping[str, Any], affiliates: Sequence[str]) -> dict[str, LawPolicyAlignment]:
+    """Build one merged law/manual alignment per affiliate."""
+
+    result: dict[str, LawPolicyAlignment] = {}
+    for affiliate in affiliates:
+        result[affiliate] = _merged_law_alignment(_law_alignments_for_affiliate(bundle, affiliate), affiliate)
+    return result
+
+
+def build_affiliate_policy_precheck(
+    bundle: Mapping[str, Any],
+    *,
+    affiliates: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Build preliminary affiliate candidate opinions from the intake bundle."""
+
+    agent_hints = _as_dict(bundle.get("agent_summary_file_hints"))
+    router_source_path = _router_source_path_for_packet(bundle)
+    routing_alignment = build_routing_alignment_from_router(_router_context(bundle), source_path=router_source_path)
+    selected_affiliates = list(affiliates or _routed_affiliates(bundle, routing_alignment))
+    law_alignments = build_law_policy_alignment(bundle, selected_affiliates)
+
+    precheck: dict[str, Any] = {}
+    for affiliate in selected_affiliates:
+        route_type = _route_type_for_affiliate(bundle, affiliate)
+        matched_roles = _matched_roles_for_affiliate(bundle, affiliate)
+        available_agents, missing_required, required_agents, missing_supporting = _coverage_for_affiliate(agent_hints, affiliate)
+        critical_risk = _critical_agent_risk(agent_hints, affiliate)
+        condition_signal = _condition_agent_signal(agent_hints, affiliate)
+        law_alignment = law_alignments.get(affiliate) or make_law_policy_alignment(affiliate=affiliate)
+        label = _choose_candidate_label(
+            affiliate=affiliate,
+            route_type=route_type,
+            law_alignment=law_alignment,
+            available_required=[a for a in available_agents if a in required_agents],
+            missing_required=missing_required,
+            critical_risk=critical_risk,
+            condition_signal=condition_signal,
+        )
+        basis, conditions, followups, risk_notes = _criterion_details(affiliate, label)
+        data_gaps = _data_gap_notes(
+            affiliate=affiliate,
+            route_type=route_type,
+            law_alignment=law_alignment,
+            missing_required=missing_required,
+            missing_supporting=missing_supporting,
+        )
+        if condition_signal and label != REJECT_CANDIDATE:
+            conditions.append("Specialist Agent summary에 조건·확인 필요 신호가 있어 Auditor 조건 검토 필요")
+        if critical_risk:
+            risk_notes.append("Specialist Agent summary에 critical 또는 부적합 위험 신호가 존재")
+
+        precheck[affiliate] = make_affiliate_policy_precheck(
+            affiliate=affiliate,
+            candidate_label=label,
+            route_type=route_type,
+            matched_roles=matched_roles,
+            policy_basis=_policy_basis_for_affiliate(affiliate),
+            law_basis=_law_basis_names(law_alignment),
+            agent_basis=available_agents,
+            basis=basis,
+            conditions=conditions,
+            followups=followups,
+            risk_notes=risk_notes,
+            data_gaps=data_gaps,
+            available_agent_checks=available_agents,
+            missing_agent_checks=[
+                agent
+                for agent in list(missing_required) + list(missing_supporting)
+                if agent != AGENT_NAME
+            ],
+            source_refs=law_alignment.source_refs,
+        )
+    return precheck
+
+
+
+
+def _financial_statistics_results(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    return _as_dict(bundle.get("financial_statistics_results"))
+
+
+def _financial_statistics_inner(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    payload = _financial_statistics_results(bundle)
+    inner = payload.get("financial_statistics_results")
+    return _as_dict(inner if isinstance(inner, dict) else payload)
+
+
+def _financial_statistics_targets_reference(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    return _as_dict(bundle.get("financial_statistics_target_reference"))
+
+
+def _financial_statistics_items_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> list[dict[str, Any]]:
+    inner = _financial_statistics_inner(bundle)
+    items: list[dict[str, Any]] = []
+    for item in _as_list(inner.get("fetched_targets")):
+        data = _as_dict(item)
+        if data.get("affiliate") == affiliate:
+            items.append(data)
+    return items
+
+
+def _financial_statistics_manual_plan_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> dict[str, Any]:
+    ref = _financial_statistics_targets_reference(bundle)
+    for item in _as_list(ref.get("manual_reference_targets")):
+        data = _as_dict(item)
+        if data.get("affiliate") == affiliate:
+            return data
+    return {}
+
+
+def _financial_statistics_query_plan_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> dict[str, Any]:
+    ref = _financial_statistics_targets_reference(bundle)
+    for item in _as_list(ref.get("query_plan")):
+        data = _as_dict(item)
+        if data.get("affiliate") == affiliate:
+            return data
+    for item in _as_list(ref.get("api_lookup_targets")):
+        data = _as_dict(item)
+        if data.get("affiliate") == affiliate:
+            return data
+    return {}
+
+
+def build_financial_statistics_alignment(bundle: Mapping[str, Any], affiliates: Sequence[str]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for affiliate in affiliates:
+        fetched = _financial_statistics_items_for_affiliate(bundle, affiliate)
+        manual = _financial_statistics_manual_plan_for_affiliate(bundle, affiliate)
+        plan = _financial_statistics_query_plan_for_affiliate(bundle, affiliate)
+        source_refs: list[dict[str, Any]] = []
+        metric_matches: list[dict[str, Any]] = []
+        data_gaps: list[str] = []
+        samples: list[dict[str, Any]] = []
+        lookup_status = "not_checked"
+        for item in fetched:
+            lookup_status = str(item.get("lookup_status") or lookup_status)
+            for ref in _as_list(item.get("source_refs")):
+                ref_dict = _as_dict(ref)
+                if ref_dict and ref_dict not in source_refs:
+                    source_refs.append(ref_dict)
+            metric_matches.extend([_as_dict(x) for x in _as_list(item.get("metric_matches"))])
+            samples.extend([_as_dict(x) for x in _as_list(item.get("statistics_samples"))])
+            data_gaps.extend(_str_list(item.get("data_gaps")))
+        manual_reference_only = bool(manual) and not fetched
+        if manual_reference_only:
+            lookup_status = "manual_agent_output_linkage"
+        has_source = bool(source_refs or samples)
+        if has_source:
+            alignment_status = "source_ref_available"
+        elif manual_reference_only:
+            alignment_status = "manual_reference_only"
+        elif plan:
+            alignment_status = "planned_but_results_missing"
+            data_gaps.append(f"{affiliate}: 금융통계정보시스템 financial_statistics_results 없음 또는 source_ref 부족")
+        else:
+            alignment_status = "not_applicable"
+        result[affiliate] = {
+            "affiliate": affiliate,
+            "role_code": plan.get("role_code") or manual.get("role_code") or "",
+            "business_lens": plan.get("business_lens") or manual.get("business_lens") or "",
+            "api_target_type": plan.get("api_target_type") or manual.get("api_target_type") or "",
+            "lookup_status": lookup_status,
+            "alignment_status": alignment_status,
+            "has_usable_source_ref": has_source,
+            "manual_reference_only": manual_reference_only,
+            "metric_match_count": sum(len(_as_list(x.get("matches"))) for x in metric_matches),
+            "metric_matches": metric_matches[:20],
+            "statistics_sample_count": len(samples),
+            "source_refs": source_refs,
+            "data_gaps": list(dict.fromkeys(data_gaps)),
+            "notes": _str_list(plan.get("notes") or manual.get("notes")),
+        }
+    return result
+
+
+def _financial_statistics_source_refs(alignment: Mapping[str, Any]) -> list[dict[str, Any]]:
+    refs: list[dict[str, Any]] = []
+    for item in alignment.values():
+        for ref in _as_list(_as_dict(item).get("source_refs")):
+            ref_dict = _as_dict(ref)
+            if ref_dict and ref_dict not in refs:
+                refs.append(ref_dict)
+    return refs
+
+
+def _industry_capacity_context(financial_alignment: Mapping[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for affiliate, item in financial_alignment.items():
+        data = _as_dict(item)
+        out[str(affiliate)] = {
+            "alignment_status": data.get("alignment_status"),
+            "api_target_type": data.get("api_target_type"),
+            "business_lens": data.get("business_lens"),
+            "metric_match_count": data.get("metric_match_count", 0),
+            "statistics_sample_count": data.get("statistics_sample_count", 0),
+            "has_usable_source_ref": data.get("has_usable_source_ref", False),
+            "manual_reference_only": data.get("manual_reference_only", False),
+            "data_gaps": data.get("data_gaps", []),
+        }
+    return out
+
+
+def _group_capacity_context(financial_alignment: Mapping[str, Any]) -> dict[str, Any]:
+    holding = _as_dict(financial_alignment.get("JB금융지주"))
+    return {
+        "group_capacity_available": bool(holding.get("has_usable_source_ref") or holding.get("metric_match_count")),
+        "holding_alignment_status": holding.get("alignment_status", "not_checked"),
+        "uses_affiliate_capacity_map": True,
+        "notes": [
+            "JB금융지주 관점에서는 금융지주·은행·여전·자산운용 업권 통계를 함께 묶어 계열사 배분 여력 context로 사용한다.",
+            "재무 리스크 자체의 최종 해석은 Finance/Risk Agent와 Auditor가 담당한다.",
+        ],
+    }
+
+
+def _coverage_metric(agent_hints: Mapping[str, Any]) -> dict[str, Any]:
+    total = 0
+    found = 0
+    by_agent: dict[str, bool] = {}
+    for agent, info in agent_hints.items():
+        agent_key = str(agent)
+        if agent_key == AGENT_NAME:
+            continue
+        total += 1
+        is_found = bool(_as_dict(info).get("found"))
+        if is_found:
+            found += 1
+        by_agent[agent_key] = is_found
+    ratio = found / total if total else 0.0
+    return {"found_count": found, "total_count": total, "coverage_ratio": round(ratio, 4), "by_agent": by_agent}
+
+
+def _label_counts(precheck: Mapping[str, Any]) -> dict[str, int]:
+    counts = {
+        APPROVE_CANDIDATE: 0,
+        CONDITIONAL_CANDIDATE: 0,
+        SUPPLEMENT_REQUEST_CANDIDATE: 0,
+        REJECT_CANDIDATE: 0,
+    }
+    for item in precheck.values():
+        if hasattr(item, "candidate_label"):
+            label = normalize_candidate_label(getattr(item, "candidate_label"))
+        else:
+            label = normalize_candidate_label(_as_dict(item).get("candidate_label"))
+        counts[label] += 1
+    return counts
+
+
+def _domain_from_precheck(precheck: Mapping[str, Any], missing_critical_count: int) -> tuple[str, float]:
+    if not precheck:
+        return "insufficient", 0.0
+    labels: list[str] = []
+    for item in precheck.values():
+        if hasattr(item, "candidate_label"):
+            labels.append(normalize_candidate_label(getattr(item, "candidate_label")))
+        else:
+            labels.append(normalize_candidate_label(_as_dict(item).get("candidate_label")))
+
+    avg = sum(LABEL_SIGNAL[label] for label in labels) / max(1, len(labels))
+    avg -= min(0.25, 0.03 * max(0, missing_critical_count))
+    signal = clamp_domain_signal(avg)
+
+    if REJECT_CANDIDATE in labels:
+        return "critical", signal
+    if labels and all(label == SUPPLEMENT_REQUEST_CANDIDATE for label in labels):
+        return "insufficient", signal
+    if missing_critical_count >= 4:
+        return "caution", signal
+    if APPROVE_CANDIDATE in labels and missing_critical_count == 0:
+        return "positive", signal
+    if CONDITIONAL_CANDIDATE in labels or SUPPLEMENT_REQUEST_CANDIDATE in labels:
+        return "caution", signal
+    return "neutral", signal
+
+
+def _summary_text(precheck: Mapping[str, Any], routing_alignment: RoutingAlignment) -> str:
+    if not precheck:
+        return "JB Business Agent가 계열사별 후보 의견을 생성할 입력이 부족합니다."
+    parts = []
+    for affiliate, item in precheck.items():
+        if hasattr(item, "candidate_label"):
+            label = getattr(item, "candidate_label")
+            route_type = getattr(item, "route_type")
+        else:
+            data = _as_dict(item)
+            label = data.get("candidate_label")
+            route_type = data.get("route_type")
+        parts.append(f"{affiliate}: {candidate_label_ko(str(label))}({route_type})")
+    joint = "공동검토 필요" if routing_alignment.joint_review_required else "공동검토 신호 제한적"
+    return "JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습니다. " + "; ".join(parts) + f". Router 기준 {joint}."
+
+
+def build_jb_business_agent_packet_from_bundle(
+    bundle: Mapping[str, Any],
+    *,
+    input_bundle_path: str = "",
+    company_dir: str | None = None,
+    company: str | None = None,
+    field: str | None = None,
+) -> JBBusinessAgentPacket:
+    """Build the canonical JB Business Agent packet from an intake bundle."""
+
+    company_dir_value = company_dir or str(bundle.get("company_dir") or "")
+    company_value = company or str(bundle.get("company") or "")
+    field_value = normalize_field_name(field or bundle.get("field") or "반도체", "반도체")
+
+    router_source_path = _router_source_path_for_packet(
+        bundle,
+        company_dir=company_dir_value,
+        field=field_value,
+    )
+    routing_alignment = build_routing_alignment_from_router(_router_context(bundle), source_path=router_source_path)
+    affiliates = _routed_affiliates(bundle, routing_alignment)
+    law_alignments = build_law_policy_alignment(bundle, affiliates)
+    financial_statistics_alignment = build_financial_statistics_alignment(bundle, affiliates)
+    precheck = build_affiliate_policy_precheck(bundle, affiliates=affiliates)
+
+    # The upstream router output can leave deferred_affiliate_candidates empty
+    # while the routing matrix still marks some affiliates as deferred.  Keep the
+    # compact routing_alignment consistent with the generated precheck so Auditor
+    # Step 3 sees the same deferred/unrouted affiliates in both places.
+    inferred_deferred_affiliates = [
+        affiliate
+        for affiliate, item in precheck.items()
+        if (getattr(item, "route_type", "") if hasattr(item, "route_type") else _as_dict(item).get("route_type"))
+        in {"deferred", "unrouted"}
+    ]
+    routing_alignment.deferred_affiliate_candidates = list(
+        dict.fromkeys(list(routing_alignment.deferred_affiliate_candidates) + inferred_deferred_affiliates)
+    )
+
+    agent_hints = _as_dict(bundle.get("agent_summary_file_hints"))
+    coverage = _coverage_metric(agent_hints)
+    all_data_gaps: list[str] = []
+    all_followups: list[str] = []
+    all_conditions: list[str] = []
+    all_risks: list[str] = []
+    source_refs: list[dict[str, Any]] = []
+    financial_statistics_source_refs = _financial_statistics_source_refs(financial_statistics_alignment)
+
+    for item in precheck.values():
+        item_dict = item.to_dict() if hasattr(item, "to_dict") else _as_dict(item)
+        all_data_gaps.extend(_str_list(item_dict.get("data_gaps")))
+        all_followups.extend(_str_list(item_dict.get("followups")))
+        all_conditions.extend(_str_list(item_dict.get("conditions")))
+        all_risks.extend(_str_list(item_dict.get("risk_notes")))
+        for ref in _as_list(item_dict.get("source_refs")):
+            ref_dict = _as_dict(ref)
+            if ref_dict and ref_dict not in source_refs:
+                source_refs.append(ref_dict)
+
+    for item in financial_statistics_alignment.values():
+        all_data_gaps.extend(_str_list(_as_dict(item).get("data_gaps")))
+    missing_critical_count = len([gap for gap in all_data_gaps if "required agent" in gap or "source_ref" in gap])
+    domain_label, domain_signal = _domain_from_precheck(precheck, missing_critical_count)
+    counts = _label_counts(precheck)
+
+    metric_snapshots = [
+        make_policy_precheck_metric(precheck),
+        make_metric_snapshot(
+            name="law_policy_alignment",
+            value={affiliate: item.to_dict() for affiliate, item in law_alignments.items()},
+            unit="law_alignment_map",
+            formula="law_api_results + law_target_reference",
+            source_refs=source_refs,
+            missing=not bool(source_refs),
+            interpretation="계열사별 법령/API 또는 manual reference 정합성 확인용",
+        ),
+        make_metric_snapshot(
+            name="financial_statistics_alignment",
+            value=financial_statistics_alignment,
+            unit="financial_statistics_alignment_map",
+            formula="financial_statistics_results + financial_statistics_target_reference",
+            source_refs=financial_statistics_source_refs,
+            missing=not bool(financial_statistics_source_refs),
+            interpretation="금융통계정보시스템/FISIS 기반 업권 여력·계열사 capacity context 확인용",
+        ),
+        make_metric_snapshot(
+            name="industry_capacity",
+            value=_industry_capacity_context(financial_statistics_alignment),
+            unit="industry_capacity_context",
+            formula="financial_statistics_alignment summarized by affiliate",
+            source_refs=financial_statistics_source_refs,
+            missing=not bool(financial_statistics_alignment),
+            interpretation="전북은행·광주은행·JB우리캐피탈·JB자산운용·JB금융지주별 업권 환경 및 취급 여력 context",
+        ),
+        make_metric_snapshot(
+            name="group_capacity_context",
+            value=_group_capacity_context(financial_statistics_alignment),
+            unit="group_capacity_context",
+            formula="JB금융지주 financial statistics alignment + affiliate capacity map",
+            source_refs=financial_statistics_source_refs,
+            missing=not bool(financial_statistics_alignment.get("JB금융지주")),
+            interpretation="JB금융지주 관점의 그룹 자산 규모·자본 구조·연결 안정성·계열사 확장 여력 context",
+        ),
+        make_metric_snapshot(
+            name="routing_alignment",
+            value=routing_alignment.to_dict(),
+            unit="routing_context",
+            formula="jb_affiliate_router output",
+            missing=not bool(routing_alignment.routed_affiliates),
+            interpretation="0단계 Deal Role과 1단계 JB Affiliate Router 결과의 계열사 연결 요약",
+        ),
+        make_metric_snapshot(
+            name="specialist_agent_coverage",
+            value=coverage,
+            unit="coverage_ratio",
+            formula="agent_summary_file_hints found_count / total_count",
+            missing=coverage["found_count"] == 0,
+            interpretation="JB Business Agent 후보 의견에 활용 가능한 Specialist Agent summary 존재 여부",
+        ),
+        make_metric_snapshot(
+            name="candidate_label_counts",
+            value=counts,
+            unit="count",
+            formula="affiliate_policy_precheck candidate_label aggregation",
+            missing=not bool(precheck),
+            interpretation="계열사별 preliminary candidate opinion 라벨 분포",
+        ),
+    ]
+
+    active_routed_affiliates = list(dict.fromkeys(routing_alignment.routed_affiliates))
+    deferred_affiliates = list(routing_alignment.deferred_affiliate_candidates)
+
+    key_findings = [
+        f"전체 계열사 후보 {len(affiliates)}개에 대해 preliminary candidate opinion을 생성했다.",
+        f"active 라우팅 계열사 {len(active_routed_affiliates)}개: " + ", ".join(active_routed_affiliates) if active_routed_affiliates else "active 라우팅 계열사 없음",
+        f"법령/API source_ref {len(source_refs)}건을 계열사 정책 정합성 후보 근거로 연결했다.",
+        f"금융통계정보시스템/FISIS source_ref {len(financial_statistics_source_refs)}건을 업권 여력 후보 근거로 연결했다.",
+        f"Specialist Agent summary coverage는 {coverage['found_count']}/{coverage['total_count']}이다.",
+    ]
+    if deferred_affiliates:
+        key_findings.append("deferred/unrouted 계열사 후보: " + ", ".join(deferred_affiliates))
+    if routing_alignment.primary_affiliate_candidates:
+        key_findings.append("1차 라우팅 후보: " + ", ".join(routing_alignment.primary_affiliate_candidates))
+    if routing_alignment.group_coordinator_candidates:
+        key_findings.append("그룹 관제 후보: " + ", ".join(routing_alignment.group_coordinator_candidates))
+
+    data_gaps = list(dict.fromkeys(all_data_gaps))
+    condition_candidates = list(dict.fromkeys(all_conditions))
+    required_followups = list(dict.fromkeys(all_followups + data_gaps))
+    key_risks = list(dict.fromkeys(all_risks))
+
+    packet = JBBusinessAgentPacket(
+        status="PRELIMINARY_POLICY_PRECHECK_READY",
+        company_dir=company_dir_value,
+        company=company_value,
+        company_name=company_value,
+        field=field_value,
+        input_bundle_path=input_bundle_path,
+        affiliate_lens=list(affiliates),
+        summary=_summary_text(precheck, routing_alignment),
+        domain_label=normalize_domain_label(domain_label),
+        domain_signal=domain_signal,
+        routing_alignment=routing_alignment,
+        affiliate_policy_precheck=precheck,
+        law_policy_alignment=law_alignments,
+        financial_statistics_alignment=financial_statistics_alignment,
+        metric_snapshots=metric_snapshots,
+        key_findings=key_findings,
+        key_risks=key_risks,
+        condition_candidates=condition_candidates,
+        required_followups=required_followups,
+        data_gaps=data_gaps,
+        dma_inputs=DMAInputs(
+            data_coverage=float(coverage["coverage_ratio"]),
+            source_authority_score=1.0 if (source_refs and financial_statistics_source_refs) else (0.8 if source_refs or financial_statistics_source_refs else 0.5),
+            recency_score=1.0 if (source_refs or financial_statistics_source_refs) else 0.5,
+            conflict_count=0,
+            missing_critical_count=missing_critical_count,
+            notes=[
+                "JB Business Agent는 최종 판단을 하지 않는다.",
+                "missing_critical_count는 법령/FISIS source_ref 및 required agent summary 부족 기준으로 산정했다. JB Business Agent 자기 자신은 coverage/missing check에서 제외했다.",
+            ],
+        ),
+        source_refs=source_refs,
+    )
+    warnings = validate_jb_business_packet(packet)
+    if warnings:
+        packet.data_gaps.extend([f"schema_warning: {warning}" for warning in warnings])
+    return packet
+
+
+def build_jb_business_agent_payload_from_bundle(
+    bundle: Mapping[str, Any],
+    *,
+    input_bundle_path: str = "",
+    company_dir: str | None = None,
+    company: str | None = None,
+    field: str | None = None,
+) -> dict[str, Any]:
+    """Return a JSON-serializable JB Business Agent payload."""
+
+    packet = build_jb_business_agent_packet_from_bundle(
+        bundle,
+        input_bundle_path=input_bundle_path,
+        company_dir=company_dir,
+        company=company,
+        field=field,
+    )
+    return packet.to_dict()
+
+
+def run_jb_business_rules(
+    *,
+    company_dir: str,
+    company: str,
+    field: str = "반도체",
+    input_bundle_path: str | None = None,
+) -> dict[str, Any]:
+    """Load the canonical intake bundle and return a JB Business Agent payload."""
+
+    path = Path(input_bundle_path) if input_bundle_path else infer_intake_bundle_path(
+        company_dir=company_dir,
+        field=field,
+    )
+    bundle = load_intake_bundle(path)
+    return build_jb_business_agent_payload_from_bundle(
+        bundle,
+        input_bundle_path=str(path),
+        company_dir=company_dir,
+        company=company,
+        field=field,
+    )
+
+
+__all__ = [
+    "RULES_VERSION",
+    "AUDITOR_STAGE",
+    "AFFILIATE_REQUIRED_AGENT_KEYS",
+    "AFFILIATE_SUPPORTING_AGENT_KEYS",
+    "infer_intake_bundle_path",
+    "load_intake_bundle",
+    "build_law_policy_alignment",
+    "build_financial_statistics_alignment",
+    "build_affiliate_policy_precheck",
+    "build_jb_business_agent_packet_from_bundle",
+    "build_jb_business_agent_payload_from_bundle",
+    "run_jb_business_rules",
+]
