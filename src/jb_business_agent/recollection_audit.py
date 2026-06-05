@@ -32,7 +32,7 @@ except Exception:  # pragma: no cover
         return text or default
 
 
-AUDIT_VERSION = "jb_business_recollection_audit_v1.1.3_law_target_aware_internal_control"
+AUDIT_VERSION = "jb_business_recollection_audit_v1.1.4_group_strategy_aware"
 DEFAULT_FIELD = "반도체"
 AFFILIATES = [
     "전북은행",
@@ -513,6 +513,43 @@ def _add_internal_control_items(items: list[RecollectionItem], packet: Mapping[s
         )
 
 
+def _add_group_strategy_items(items: list[RecollectionItem], packet: Mapping[str, Any]) -> None:
+    alignment = _as_dict(packet.get("group_strategy_alignment"))
+    holding = _as_dict(alignment.get("JB금융지주"))
+    if holding.get("has_usable_source_ref"):
+        refs = _as_list(holding.get("source_refs"))
+        items.append(
+            RecollectionItem(
+                priority="INFO",
+                affiliate="JB금융지주",
+                category="group_strategy_collected",
+                item=f"그룹 전략성 public disclosure source_ref {len(refs)}건",
+                status="collected_public_disclosure",
+                severity="INFO",
+                recollection_needed=False,
+                owner_agent="JB Business Agent",
+                official_source="JB금융그룹 공식 IR/공시/사업보고서/지배구조/ESG 공개문서",
+                official_recollection_method="재수집 대상이 아니다. group_strategy_results.json을 유지하고 Specialist summary가 보강되면 JB Business Intake/Agent만 재생성한다.",
+                evidence="group_strategy_alignment.JB금융지주.has_usable_source_ref=true",
+            )
+        )
+    else:
+        items.append(
+            RecollectionItem(
+                priority="P2",
+                affiliate="JB금융지주",
+                category="group_strategy_gap",
+                item="그룹 전략성·기업금융·투자사업 연결성 public disclosure source_ref 없음",
+                status="official_fallback_required",
+                severity="MEDIUM",
+                recollection_needed=True,
+                owner_agent="JB Business Agent",
+                official_source="JB금융그룹 공식 IR/공시/사업보고서/지배구조/ESG 공개문서",
+                official_recollection_method="python -m jb_business_agent.group_strategy_client --company-dir <company_dir> --company <company> --field <field> --json 으로 group_strategy_results.json을 생성한 뒤 Intake/Agent를 재생성한다.",
+                evidence="group_strategy_alignment missing or has_usable_source_ref=false",
+            )
+        )
+
 def build_recollection_plan(
     *,
     company_dir: str,
@@ -524,6 +561,7 @@ def build_recollection_plan(
 ) -> dict[str, Any]:
     items: list[RecollectionItem] = []
     _add_financial_alignment_items(items, agent_packet)
+    _add_group_strategy_items(items, agent_packet)
     _add_missing_specialist_items(items, agent_packet)
     _add_internal_control_items(items, agent_packet)
 

@@ -144,12 +144,14 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 
 #### Basis
 - 전략성은 존재하나 계열사 배분, 리스크 한도, 공동검토 구조, 추가 실사 조건을 정해야 함
+- JB금융지주 그룹 전략성은 JB금융그룹 공식 IR/공시/사업보고서/지배구조/ESG public disclosure source_ref와 deal_role·router·FISIS·law 결과를 1:1 매핑해 보강했다.
 
 #### Conditions
 - 계열사 배분
 - 리스크 한도
 - 공동검토 구조
 - 추가 실사 조건
+- 기업금융 연결성은 전북은행·광주은행·JB우리캐피탈 active route와 연결하고, 투자사업 연결성은 JB자산운용·JB인베스트먼트 기준으로 보존하되 Liquidity/Risk/Customer Contract summary 확인 후 Auditor가 최종 검증한다.
 
 #### Data Gaps
 - JB금융지주: required agent 'risk' summary 없음
@@ -160,9 +162,10 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 ## Key Findings
 - 전체 계열사 후보 6개에 대해 preliminary candidate opinion을 생성했다.
 - active 라우팅 계열사 4개: JB우리캐피탈, 전북은행, 광주은행, JB금융지주
-- 법령/API source_ref 10건을 계열사 정책 정합성 후보 근거로 연결했다.
+- 법령/API source_ref 16건을 계열사 정책 정합성 후보 근거로 연결했다.
 - 금융통계정보시스템/FISIS source_ref 385건을 업권 여력 후보 근거로 연결했다.
 - FISIS statisticsInfoSearch compact sample 37건을 metric snapshot으로 정규화했다.
+- JB금융지주 그룹 전략성 public disclosure source_ref 6건을 기업금융/투자사업 연결성 근거로 연결했다.
 - Specialist Agent summary coverage는 5/10이다.
 - deferred/unrouted 계열사 후보: JB자산운용, JB인베스트먼트
 - 1차 라우팅 후보: JB우리캐피탈

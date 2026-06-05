@@ -3,7 +3,7 @@
 This module is a small orchestration layer for the sequence the project uses
 when FISIS / financial-statistics data is refreshed:
 
-    financial_statistics_api_client -> jb_business_intake -> jb_business_agent
+    financial_statistics_api_client -> group_strategy_client -> jb_business_intake -> jb_business_agent
 
 It does not replace the full ``pipeline_runner``.  It is useful when you only
 want to refresh the JB Business industry-capacity context and immediately
@@ -26,7 +26,7 @@ from .financial_statistics_api_client import (
     run_financial_statistics_api_client,
 )
 
-FLOW_VERSION = "jb_business_financial_statistics_flow_v1.0"
+FLOW_VERSION = "jb_business_financial_statistics_flow_v1.1_group_strategy"
 
 
 def _split_csv(value: str | None) -> list[str]:
@@ -129,8 +129,18 @@ def run_financial_statistics_jb_business_flow(
         )
         timings["financial_statistics_api_client"] = round(time.perf_counter() - started, 3)
 
+    from jb_business_agent.group_strategy_client import build_group_strategy_results
     from data_intake.jb_business_intake.runner import run_jb_business_intake
     from jb_business_agent.runner import run_jb_business_agent
+
+    started = time.perf_counter()
+    group_strategy_payload = build_group_strategy_results(
+        company_dir=company_dir,
+        company=company,
+        field=field,
+        write_files=True,
+    )
+    timings["group_strategy_client"] = round(time.perf_counter() - started, 3)
 
     started = time.perf_counter()
     intake_payload = run_jb_business_intake(
@@ -158,7 +168,7 @@ def run_financial_statistics_jb_business_flow(
     timings["total"] = round(time.perf_counter() - total_started, 3)
 
     return {
-        "flow": "financial_statistics_api_client -> jb_business_intake -> jb_business_agent",
+        "flow": "financial_statistics_api_client -> group_strategy_client -> jb_business_intake -> jb_business_agent",
         "flow_version": FLOW_VERSION,
         "company_dir": company_dir,
         "company": company,
@@ -172,6 +182,11 @@ def run_financial_statistics_jb_business_flow(
                 "api_key_present": financial_statistics_payload.get("api_key_present") if isinstance(financial_statistics_payload, dict) else None,
                 "output_files": financial_statistics_payload.get("output_files", {}) if isinstance(financial_statistics_payload, dict) else {},
                 "reason": financial_statistics_payload.get("reason") if isinstance(financial_statistics_payload, dict) else None,
+            },
+            "group_strategy_client": {
+                "status": group_strategy_payload.get("status"),
+                "client_version": group_strategy_payload.get("client_version"),
+                "output_files": group_strategy_payload.get("output_files", {}),
             },
             "jb_business_intake": {
                 "status": intake_payload.get("status"),
@@ -187,6 +202,7 @@ def run_financial_statistics_jb_business_flow(
         },
         "artifacts": {
             "financial_statistics_results_json": _output_file(financial_statistics_payload, "financial_statistics_results_json"),
+            "group_strategy_results_json": _output_file(group_strategy_payload, "group_strategy_results_json"),
             "intake_bundle_json": _output_file(intake_payload, "intake_bundle_json"),
             "agent_packet_json": _output_file(agent_payload, "agent_packet_json"),
             "latest_agent_packet_json": _output_file(agent_payload, "latest_agent_packet_json"),
@@ -197,7 +213,7 @@ def run_financial_statistics_jb_business_flow(
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run financial_statistics_api_client -> jb_business_intake -> jb_business_agent"
+        description="Run financial_statistics_api_client -> group_strategy_client -> jb_business_intake -> jb_business_agent"
     )
     parser.add_argument("--company-dir", required=True)
     parser.add_argument("--company", required=True)

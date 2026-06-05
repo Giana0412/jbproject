@@ -358,6 +358,7 @@ class JBBusinessAgentPacket:
     affiliate_policy_precheck: dict[str, AffiliatePolicyPrecheck] = dc_field(default_factory=dict)
     law_policy_alignment: dict[str, LawPolicyAlignment] = dc_field(default_factory=dict)
     financial_statistics_alignment: dict[str, Any] = dc_field(default_factory=dict)
+    group_strategy_alignment: dict[str, Any] = dc_field(default_factory=dict)
     metric_snapshots: list[MetricSnapshot] = dc_field(default_factory=list)
     key_findings: list[str] = dc_field(default_factory=list)
     key_risks: list[str] = dc_field(default_factory=list)
