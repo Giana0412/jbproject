@@ -32,7 +32,7 @@ except Exception:  # pragma: no cover
         return text or default
 
 
-AUDIT_VERSION = "jb_business_recollection_audit_v1.0"
+AUDIT_VERSION = "jb_business_recollection_audit_v1.1.1_precise_specialist_first_actions"
 DEFAULT_FIELD = "반도체"
 AFFILIATES = [
     "전북은행",
@@ -59,9 +59,9 @@ FISIS_RECOLLECTION_METHODS: dict[str, str] = {
     "전북은행": "FISIS companySearch(partDiv=A)에서 financeCd=0010022/전북은행을 선택한 뒤 SA003, SA004, SA021, SA022, SA023, SA024, SA029~SA033, SA014, SA018, SA040, SA041, SA044~SA047 statisticsInfoSearch를 재호출한다. 유형별 대출채권은 list_nm뿐 아니라 account_nm의 기업여신/중소기업대출/대출채권/원화대출금 계정까지 확인한다.",
     "광주은행": "FISIS companySearch(partDiv=A)에서 financeCd=0010019/광주은행을 선택한 뒤 전북은행과 동일한 은행권 listNo 및 account_nm 키워드로 재호출한다.",
     "JB우리캐피탈": "FISIS companySearch(partDiv=T)에서 financeCd=0010267/제이비우리캐피탈㈜를 직접 sample로 선택한다. K/N/C는 직접 sample이 아니라 리스·신기술금융·신용카드 업권 sector context로 유지한다. ST/SK/SC 계열 재무상태·자산건전성·대출운용 표는 source_ref와 sample row를 분리한다.",
-    "JB자산운용": "FISIS companySearch(partDiv=G)에서 financeCd=0011974/제이비자산운용을 유지한다. SG202, SG208, SG102, SG002 순으로 재무상태표를 재시도하고, sample row가 계속 비면 금융투자협회 전자공시, DART/OpenDART, JB금융그룹 IR/사업보고서로 보완한다.",
+    "JB자산운용": "FISIS companySearch(partDiv=G)에서 financeCd=0011974/제이비자산운용을 유지한다. v1.4.3 기준 SG202 재무상태와 SG038/SG025/SG033 관련 최신 표를 우선 사용한다. SG205 및 SG208/SG102/SG002/SG004처럼 최신 관련 표로 대체 해결된 empty 표는 반복 재호출하지 않는다. 최신 관련 표까지 비면 금융투자협회 전자공시, DART/OpenDART, JB금융그룹 IR/사업보고서로 보완한다.",
     "JB인베스트먼트": "FISIS 직접 target이 아니다. Tech, Customer Contract, Valuation, Liquidity, Risk Agent 결과와 KIPRIS/DART/KRX 공식 출처를 JB Business Intake에 연결한다.",
-    "JB금융지주": "FISIS companySearch(partDiv=L)에서 financeCd=0013406/JB금융지주를 유지한다. SL003, SL004, SL006, SL007, SL008, SL009, SL026을 우선 사용하고, L-D/G-P처럼 공식 분류 조합이 비면 unsupported_fisis_category로 낮춘 뒤 DART/OpenDART·JB금융그룹 IR로 보완한다.",
+    "JB금융지주": "FISIS companySearch(partDiv=L)에서 financeCd=0013406/JB금융지주를 유지한다. SL003, SL004, SL006, SL007, SL008, SL009, SL026을 우선 사용한다. L-D/G-P처럼 FISIS 공식 권역/분류에서 지원하지 않는 조합은 반복 재호출하지 않고 notes/official fallback으로만 보존하며 DART/OpenDART·JB금융그룹 IR로 보완한다.",
 }
 
 
@@ -332,6 +332,153 @@ def _add_missing_specialist_items(items: list[RecollectionItem], packet: Mapping
         )
 
 
+
+def _agent_display_name(agent: str) -> str:
+    names = {
+        "risk": "Risk Agent",
+        "credit_collateral": "Credit & Collateral Agent",
+        "customer_contract": "Customer Contract Agent",
+        "facility_leasing": "Facility & Leasing Agent",
+        "liquidity": "Liquidity Agent",
+        "tech": "Tech/IP Agent",
+        "valuation": "Valuation Agent",
+        "finance": "Finance Agent",
+        "macro": "Macro Agent",
+    }
+    return names.get(agent, agent)
+
+
+def _summarize_items(items: Sequence[RecollectionItem], *, priority: str | None = None, status: str | None = None, category: str | None = None) -> list[RecollectionItem]:
+    selected: list[RecollectionItem] = []
+    for item in items:
+        if priority is not None and item.priority != priority:
+            continue
+        if status is not None and item.status != status:
+            continue
+        if category is not None and item.category != category:
+            continue
+        selected.append(item)
+    return selected
+
+
+def _build_first_actions(
+    items: Sequence[RecollectionItem],
+    *,
+    by_priority: Mapping[str, int],
+    by_status: Mapping[str, int],
+) -> list[str]:
+    """Create first_actions from the actual audit result, not from stale templates."""
+    actions: list[str] = []
+
+    p0_items = _summarize_items(items, priority="P0")
+    if p0_items:
+        affiliates = sorted({item.affiliate for item in p0_items})
+        actions.append(
+            "P0 긴급 항목 {count}건부터 처리한다: {affiliates}. 해당 항목은 FISIS/source_ref 또는 필수 JB Business 산출물이 missing이므로 공식 API 재수집 후 Intake와 JB Business Agent packet을 다시 생성한다.".format(
+                count=len(p0_items),
+                affiliates=", ".join(affiliates),
+            )
+        )
+    else:
+        actions.append(
+            "P0 긴급 FISIS missing 항목은 현재 없다. 최신 v1.4.3 결과 기준 전북은행·광주은행·JB우리캐피탈·JB자산운용·JB금융지주의 핵심 FISIS compact sample은 수집 완료로 보고, P1 Specialist summary 보강부터 진행한다."
+        )
+
+    missing_specialists = _summarize_items(items, status="missing_specialist_summary")
+    if missing_specialists:
+        p1_missing = [item for item in missing_specialists if item.priority == "P1"]
+        p2_missing = [item for item in missing_specialists if item.priority == "P2"]
+
+        def _owner_count_text(selected: Sequence[RecollectionItem]) -> str:
+            owner_counts: dict[str, int] = {}
+            for item in selected:
+                owner_counts[item.owner_agent] = owner_counts.get(item.owner_agent, 0) + 1
+            return ", ".join(
+                f"{_agent_display_name(owner)} {count}건"
+                for owner, count in sorted(owner_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+            )
+
+        if p1_missing:
+            p1_owner_text = _owner_count_text(p1_missing)
+            if p2_missing:
+                p2_owner_text = _owner_count_text(p2_missing)
+                actions.append(
+                    "P1 required missing_specialist_summary {p1_count}건을 먼저 공식 출처로 재수집한다. 우선순위는 Risk → Credit & Collateral → Facility & Leasing → Customer Contract → Liquidity 순이며, 현재 P1 주요 누락은 {p1_owners}이다. 이후 P2 supporting missing_specialist_summary {p2_count}건을 후속 보강한다{p2_detail}.".format(
+                        p1_count=len(p1_missing),
+                        p1_owners=p1_owner_text or "없음",
+                        p2_count=len(p2_missing),
+                        p2_detail=(f". P2 세부 누락은 {p2_owner_text}" if p2_owner_text else ""),
+                    )
+                )
+            else:
+                actions.append(
+                    "P1 required missing_specialist_summary {p1_count}건을 공식 출처로 재수집한다. 우선순위는 Risk → Credit & Collateral → Facility & Leasing → Customer Contract → Liquidity 순이며, 현재 P1 주요 누락은 {p1_owners}이다.".format(
+                        p1_count=len(p1_missing),
+                        p1_owners=p1_owner_text or "없음",
+                    )
+                )
+        else:
+            owner_text = _owner_count_text(missing_specialists)
+            actions.append(
+                "P1 required missing_specialist_summary는 현재 없다. P2 supporting missing_specialist_summary {count}건을 후속 보강한다. 세부 누락은 {owners}이다.".format(
+                    count=len(missing_specialists),
+                    owners=owner_text or "없음",
+                )
+            )
+
+    fallback_items = _summarize_items(items, status="official_fallback_required")
+    if fallback_items:
+        fallback_text = "; ".join(f"{item.affiliate}: {item.item}" for item in fallback_items[:4])
+        actions.append(
+            "official_fallback_required {count}건은 JB Business Agent가 직접 보강한다. 대상: {targets}. 국가법령정보센터, 금융위/금감원 규정, JB금융그룹 IR/지배구조/ESG 문서로 보완한 뒤 law_targets.py와 law_api_client 산출물을 갱신한다.".format(
+                count=len(fallback_items),
+                targets=fallback_text,
+            )
+        )
+
+    empty_items = _summarize_items(items, category="fisis_sample_empty")
+    if empty_items:
+        targets = "; ".join(f"{item.affiliate} {item.item}" for item in empty_items[:5])
+        actions.append(
+            "FISIS sample_empty {count}건은 최신 관련 listNo 재시도 후에도 비면 공식 fallback으로 넘긴다. 대상: {targets}. 단, v1.4.3에서 이미 해결된 SG205/SG208/SG102/SG002/SG004는 unresolved로 다시 올리지 않는다.".format(
+                count=len(empty_items),
+                targets=targets,
+            )
+        )
+
+    unsupported_items = _summarize_items(items, category="unsupported_fisis_category")
+    if unsupported_items:
+        actions.append(
+            "unsupported_fisis_category {count}건은 반복 재호출하지 않는다. FISIS 공식 미지원 조합은 notes/INFO로 보존하고, 이미 수집된 지원 listNo와 DART/OpenDART·JB금융그룹 IR fallback으로만 보완한다.".format(
+                count=len(unsupported_items)
+            )
+        )
+
+    truncated_items = _summarize_items(items, status="collected_usable_but_truncated")
+    if truncated_items:
+        targets = "; ".join(f"{item.affiliate} {item.item}" for item in truncated_items[:5])
+        actions.append(
+            "P3 collected_usable_but_truncated {count}건은 실패가 아니라 completeness 확인 대상이다. {targets}는 --max-rows 상향 또는 최신 기간 분할 재조회로 최신 확정 분기 row 누락 여부만 확인한다.".format(
+                count=len(truncated_items),
+                targets=targets,
+            )
+        )
+
+    collected_count = int(by_status.get("collected_usable", 0) or 0)
+    manual_count = int(by_status.get("manual_agent_output_linkage", 0) or 0)
+    if collected_count or manual_count:
+        actions.append(
+            "INFO 항목은 재수집 대상이 아니다. collected_usable {collected}건과 manual_agent_output_linkage {manual}건은 현재 JB Business Intake 연결 상태를 유지하되, 다른 Specialist summary가 들어온 뒤 packet만 재생성한다.".format(
+                collected=collected_count,
+                manual=manual_count,
+            )
+        )
+
+    if not actions:
+        actions.append("현재 audit에서 즉시 재수집할 항목이 없다. 산출물 버전과 source_ref만 보존하고 Auditor/Chair handoff로 넘긴다.")
+    return actions
+
+
 def _add_internal_control_items(items: list[RecollectionItem], packet: Mapping[str, Any]) -> None:
     law_alignment = _as_dict(packet.get("law_policy_alignment"))
     missing_internal = []
@@ -388,12 +535,7 @@ def build_recollection_plan(
         by_status[item.status] = by_status.get(item.status, 0) + 1
         by_affiliate[item.affiliate] = by_affiliate.get(item.affiliate, 0) + 1
 
-    first_actions = [
-        "P0 항목부터 처리한다. 최신 packet 기준 전북은행·광주은행·JB우리캐피탈 FISIS financial_statistics_results가 missing이면 FISIS를 이 3개 계열사 포함 전체 계열사로 재호출한다.",
-        "그다음 Risk, Credit & Collateral, Facility & Leasing, Customer Contract, Liquidity summary를 공식 출처에서 재수집한다.",
-        "JB자산운용 SG208/SG102/SG002/SG004 sample empty는 FISIS 최신 listNo 재시도 후 KOFIA/DART/JB금융그룹 IR fallback으로 처리한다.",
-        "JB금융지주 L-D/G-P no rows는 unsupported_fisis_category로 유지하고 SL003/SL004/SL008/SL026 및 DART/JB금융그룹 IR로 보완한다.",
-    ]
+    first_actions = _build_first_actions(unique, by_priority=by_priority, by_status=by_status)
 
     return {
         "audit": "jb_business_recollection_plan",
