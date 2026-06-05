@@ -4,7 +4,7 @@
 - company_dir: nepes
 - company: 네패스
 - field: 반도체
-- created_at: 2026-06-05T20:14:56
+- created_at: 2026-06-05T23:55:09
 
 ## Upstream Readiness
 - deal_role_found: True

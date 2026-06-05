@@ -39,7 +39,7 @@ from .law_targets import (
     get_manual_reference_targets,
 )
 
-LAW_API_CLIENT_VERSION = "jb_business_law_api_client_v1.2_exact_selection_masked_urls"
+LAW_API_CLIENT_VERSION = "jb_business_law_api_client_v1.3.1_internal_control_public_disclosure_targets"
 DEFAULT_TIMEOUT_SECONDS = 15
 DEFAULT_MAX_ITEMS_PER_TARGET = 5
 DEFAULT_MAX_DETAIL_SNIPPETS = 4
