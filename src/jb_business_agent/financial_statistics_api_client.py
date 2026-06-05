@@ -1,20 +1,3 @@
-"""FISIS/FSS financial statistics API client for JB Business Agent.
-
-This module turns the target plan in ``financial_statistics_targets.py`` into a
-runtime API discovery/fetch artifact:
-
-    data/<field>/<company_dir>/jb_business/financial_statistics_results.json
-
-It is intentionally conservative.  FISIS statisticsInfoSearch requires concrete
-financeCd/listNo/accountCd combinations, and the exact list/account codes may
-change by sector or API account.  Therefore the default live mode performs
-company/statistics-list discovery and stores matched candidate tables.  If
-``--fetch-statistics`` is supplied, it attempts sample statisticsInfoSearch calls
-for the best matched listNo values and records whatever the API returns.
-
-This client never makes final approve/conditional/supplement/reject decisions.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -41,12 +24,14 @@ from .financial_statistics_targets import (
     get_manual_reference_plans,
 )
 
-CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.3_affiliate_name_and_sector_context_policy"
+CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.4_official_fallback_and_current_listno_retry"
 AGENT_NAME = "jb_business_financial_statistics_api_client"
 DISPLAY_NAME = "JB Business Financial Statistics API Client"
 DEFAULT_TIMEOUT_SECONDS = 20
 DEFAULT_MAX_ROWS_PER_LOOKUP = 1000
 DEFAULT_START_YEAR = 2021
+DEFAULT_SAMPLE_MATCHES_PER_METRIC = 2
+
 
 
 @dataclass
@@ -86,6 +71,9 @@ class FinancialStatisticsFetchResult:
     metric_matches: list[dict[str, Any]] = field(default_factory=list)
     statistics_samples: list[dict[str, Any]] = field(default_factory=list)
     source_refs: list[dict[str, Any]] = field(default_factory=list)
+    official_fallback_sources: list[dict[str, Any]] = field(default_factory=list)
+    data_gap_classifications: list[dict[str, Any]] = field(default_factory=list)
+    data_gap_resolution_plan: list[dict[str, Any]] = field(default_factory=list)
     data_gaps: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
@@ -238,26 +226,85 @@ def _text_score(text: str, keywords: Sequence[str]) -> int:
     return score
 
 
-def _match_metric_to_statistics(metric: Mapping[str, Any], statistics_rows: Sequence[Mapping[str, Any]], *, top_n: int = 5) -> list[dict[str, Any]]:
+PREFERRED_LIST_NO_ORDER_BY_METRIC: dict[str, tuple[str, ...]] = {
+    # FISIS 자산운용사 재무상태표에는 과거 기준 표와 최신 기준 표가 함께 노출된다.
+    # sample row가 비는 구표(SG002/SG102)를 먼저 치지 않도록 최신 표를 우선한다.
+    "asset_management_balance_sheet": ("SG202", "SG208", "SG102", "SG002"),
+    "asset_management_sector_stability": ("SG038", "SG025", "SG033", "SG004", "SG005"),
+    "financial_holding_asset_scale": ("SL003", "SL004", "SL019", "SL020"),
+    "financial_holding_capital_structure": ("SL008", "SL026", "SL004"),
+    "financial_holding_consolidated_stability": ("SL003", "SL004", "SL009", "SL010", "SL014"),
+    "affiliate_capacity_map": ("SL003", "SL004", "SL006", "SL007", "SA022", "SA023", "SK003", "SK004", "SG202"),
+}
+
+SAMPLE_MATCHES_PER_METRIC_BY_METRIC: dict[str, int] = {
+    "asset_management_balance_sheet": 4,
+    "asset_management_sector_stability": 4,
+    "financial_holding_asset_scale": 2,
+    "financial_holding_capital_structure": 2,
+    "financial_holding_consolidated_stability": 3,
+    "affiliate_capacity_map": 4,
+}
+
+
+def _preferred_list_no_rank(metric_id: str, list_no: str) -> int:
+    preferred = PREFERRED_LIST_NO_ORDER_BY_METRIC.get(metric_id, ())
+    try:
+        return preferred.index(list_no)
+    except ValueError:
+        return 999
+
+
+def _list_recency_score(list_nm: str) -> int:
+    """Prefer current FISIS table definitions over legacy/pre-revision tables."""
+    text = str(list_nm or "")
+    score = 0
+    if "이후" in text:
+        score += 20
+    if "이전" in text:
+        score -= 20
+    # 표명에 들어간 YY.MM 기준을 보조 정렬값으로 사용한다. 예: 11.06월 이후 > 07.06월 이후.
+    matches = re.findall(r"(\d{2})\.(\d{2})", text)
+    if matches:
+        year, month = matches[-1]
+        try:
+            score += int(year) * 12 + int(month)
+        except Exception:
+            pass
+    return score
+
+
+def _match_metric_to_statistics(metric: Mapping[str, Any], statistics_rows: Sequence[Mapping[str, Any]], *, top_n: int = 8) -> list[dict[str, Any]]:
+    metric_id = str(metric.get("metric_id") or "")
     keywords = list(metric.get("candidate_keywords") or []) + list(metric.get("candidate_dataset_names") or [])
     matches: list[dict[str, Any]] = []
     for row in statistics_rows:
         list_nm = str(row.get("list_nm") or row.get("listNm") or "")
         lrg = str(row.get("lrg_div_nm") or row.get("lrgDivNm") or "")
         sml = str(row.get("sml_div_nm") or row.get("smlDivNm") or "")
-        score = _text_score(" ".join([list_nm, lrg, sml]), keywords)
+        list_no = str(row.get("list_no") or row.get("listNo") or "")
+        score = _text_score(" ".join([list_nm, lrg, sml, list_no]), keywords)
         if score > 0:
             matches.append({
                 "metric_id": metric.get("metric_id"),
                 "metric_name_ko": metric.get("metric_name_ko"),
                 "match_score": score,
-                "list_no": row.get("list_no") or row.get("listNo"),
+                "preferred_list_rank": _preferred_list_no_rank(metric_id, list_no),
+                "list_recency_score": _list_recency_score(list_nm),
+                "list_no": list_no,
                 "list_nm": list_nm,
                 "lrg_div_nm": lrg,
                 "sml_div_nm": sml,
                 "raw_row": dict(row),
             })
-    matches.sort(key=lambda item: int(item.get("match_score") or 0), reverse=True)
+    matches.sort(
+        key=lambda item: (
+            -int(item.get("match_score") if item.get("match_score") is not None else 0),
+            int(item.get("preferred_list_rank") if item.get("preferred_list_rank") is not None else 999),
+            -int(item.get("list_recency_score") if item.get("list_recency_score") is not None else 0),
+            str(item.get("list_no") or ""),
+        )
+    )
     return matches[:top_n]
 
 
@@ -308,6 +355,94 @@ PART_DIV_DISPLAY_NAMES: dict[str, str] = {
     "N": "신기술금융사",
     "G": "자산운용사/집합투자업자",
     "L": "금융지주회사",
+}
+
+OFFICIAL_FALLBACK_SOURCES_BY_AFFILIATE: dict[str, list[dict[str, Any]]] = {
+    "JB자산운용": [
+        {
+            "source_id": "fisis_asset_management_current_listno_retry",
+            "source_type": "fisis_open_api_retry",
+            "source_name": "금융통계정보시스템/FISIS 자산운용사 최신 재무상태표 listNo 재시도",
+            "official_owner": "금융감독원",
+            "base_url": FISIS_API_BASE_URL,
+            "collection_method": "financeCd=0011974, partDiv=G에서 SG202, SG208, SG102, SG002 순서로 statisticsInfoSearch를 재호출하고, sample row가 있는 첫 공식 표를 사용한다.",
+            "covers_metrics": ["asset_management_balance_sheet", "asset_management_sector_stability"],
+            "trigger_when": "SG002/SG102처럼 과거 기준 자산운용사 재무상태표 sample row가 비는 경우",
+            "integration_path": "financial_statistics_results.statistics_samples + official_fallback_sources",
+        },
+        {
+            "source_id": "kofia_asset_management_disclosure",
+            "source_type": "kofia_disclosure",
+            "source_name": "금융투자협회 전자공시서비스",
+            "official_owner": "금융투자협회",
+            "base_url": "https://dis.kofia.or.kr",
+            "collection_method": "회사명 '제이비자산운용'으로 회사별 경영공시/재무현황/영업실적을 조회해 자산, 부채, 자본, 영업수익, 수수료 수입 등 계열사 자체 공시값을 보완한다.",
+            "covers_metrics": ["asset_management_balance_sheet", "asset_management_sector_stability"],
+            "trigger_when": "FISIS statisticsInfoSearch가 해당 회사/표 조합에서 정상 응답이지만 total_count=0인 경우",
+            "integration_path": "data/<field>/<company_dir>/jb_business/official_fallback/jb_asset_management_kofia_disclosure.json",
+        },
+        {
+            "source_id": "dart_jb_asset_management_filings",
+            "source_type": "dart_opendart_or_dart_web",
+            "source_name": "금융감독원 DART/OpenDART",
+            "official_owner": "금융감독원",
+            "base_url": "https://opendart.fss.or.kr",
+            "collection_method": "제이비자산운용 관련 감사보고서/사업보고서 제출 여부를 corpCode 또는 회사명으로 검색하고 재무제표·감사의견을 보조 근거로 저장한다.",
+            "covers_metrics": ["asset_management_balance_sheet", "risk_reference"],
+            "trigger_when": "KOFIA 또는 FISIS에서 계열사 자체 재무상태표가 충분하지 않은 경우",
+            "integration_path": "data/<field>/<company_dir>/jb_business/official_fallback/jb_asset_management_dart_filings.json",
+        },
+        {
+            "source_id": "jbfg_business_report_asset_management_subsidiary",
+            "source_type": "jbfg_ir_disclosure",
+            "source_name": "JB금융그룹 IR/사업보고서",
+            "official_owner": "JB금융그룹",
+            "base_url": "https://www.jbfg.com/ko/ir/overview.do",
+            "collection_method": "JB금융지주 사업보고서/분기보고서의 종속기업·계열회사 현황, 요약 재무정보, 자회사 현황에서 제이비자산운용 관련 수치를 보완한다.",
+            "covers_metrics": ["asset_management_balance_sheet", "group_capacity_context"],
+            "trigger_when": "FISIS/KOFIA 개별 수치가 공백이거나 그룹 연결 관점으로 설명해야 하는 경우",
+            "integration_path": "data/<field>/<company_dir>/jb_business/official_fallback/jbfg_ir_asset_management_reference.json",
+        },
+    ],
+    "JB금융지주": [
+        {
+            "source_id": "fisis_financial_holding_supported_tables",
+            "source_type": "fisis_open_api_supported_tables",
+            "source_name": "금융통계정보시스템/FISIS 금융지주회사 지원 통계표",
+            "official_owner": "금융감독원",
+            "base_url": FISIS_API_BASE_URL,
+            "collection_method": "partDiv=L에서 SL003, SL004, SL008, SL026처럼 sample row가 존재하는 공식 통계표를 그룹 자산 규모·자본 구조·연결 안정성 근거로 사용한다.",
+            "covers_metrics": ["financial_holding_asset_scale", "financial_holding_capital_structure", "financial_holding_consolidated_stability"],
+            "trigger_when": "partDiv=L, smlDiv=D처럼 지원되지 않는 세부분류가 비는 경우에도 B/C/P 지원 표로 목적 지표를 대체할 수 있는 경우",
+            "integration_path": "financial_statistics_results.statistics_samples",
+        },
+        {
+            "source_id": "dart_jbfg_periodic_reports",
+            "source_type": "dart_opendart",
+            "source_name": "금융감독원 DART/OpenDART 정기보고서",
+            "official_owner": "금융감독원",
+            "base_url": "https://opendart.fss.or.kr",
+            "collection_method": "JB금융지주 사업보고서/반기보고서/분기보고서의 연결 재무제표, 자본, 종속기업, 위험관리, 계열회사 현황을 조회한다.",
+            "covers_metrics": ["financial_holding_asset_scale", "financial_holding_capital_structure", "financial_holding_consolidated_stability", "affiliate_capacity_map"],
+            "trigger_when": "FISIS 통계분류 조합이 공식적으로 비어 있거나 계열사별 상세 주석이 필요한 경우",
+            "integration_path": "data/<field>/<company_dir>/jb_business/official_fallback/jbfg_dart_periodic_reports.json",
+        },
+        {
+            "source_id": "jbfg_ir_reports",
+            "source_type": "jbfg_ir_disclosure",
+            "source_name": "JB금융그룹 IR/공시정보",
+            "official_owner": "JB금융그룹",
+            "base_url": "https://www.jbfg.com/ko/ir/overview.do",
+            "collection_method": "JB금융그룹 IR의 실적발표, 사업보고서, 분기보고서, 공시정보에서 그룹 재무 안정성·계열사 현황·전략 자료를 확인한다.",
+            "covers_metrics": ["financial_holding_asset_scale", "financial_holding_capital_structure", "affiliate_capacity_map", "group_strategy_context"],
+            "trigger_when": "그룹 전략성, 계열사 배분, 연결 재무 안정성을 FISIS 수치와 함께 설명해야 하는 경우",
+            "integration_path": "data/<field>/<company_dir>/jb_business/official_fallback/jbfg_ir_reports.json",
+        },
+    ],
+}
+
+UNSUPPORTED_FISIS_CATEGORY_PAIRS_BY_AFFILIATE: dict[str, set[tuple[str, str]]] = {
+    "JB금융지주": {("L", "D"), ("G", "P")},
 }
 
 _EXCLUDED_FINANCE_NAME_TOKENS: tuple[str, ...] = (
@@ -484,6 +619,64 @@ def _sample_policy_for_plan(plan: AffiliateFinancialStatisticsPlan, direct_parts
     return "affiliate_direct_only"
 
 
+def _official_fallback_sources_for_affiliate(affiliate: str) -> list[dict[str, Any]]:
+    return [dict(item) for item in OFFICIAL_FALLBACK_SOURCES_BY_AFFILIATE.get(affiliate, [])]
+
+
+def _classify_financial_statistics_gap(affiliate: str, gap: str) -> dict[str, Any]:
+    status = "unclassified"
+    severity = "MEDIUM"
+    resolution = "공식 source_ref 또는 fallback source를 확인해 보완한다."
+    part_match = re.search(r"partDiv=([^,\s]+),\s*smlDiv=([^,\s]+)", gap)
+    if part_match:
+        pair = (part_match.group(1), part_match.group(2))
+        if pair in UNSUPPORTED_FISIS_CATEGORY_PAIRS_BY_AFFILIATE.get(affiliate, set()):
+            status = "unsupported_fisis_category_official_fallback_available"
+            severity = "LOW"
+            resolution = "FISIS에서 해당 세부분류 조합이 비어 있는 것으로 처리하고, 동일 목적의 지원 통계표와 DART/JB금융그룹 IR 공식 공시로 보완한다."
+        else:
+            status = "fisis_statistics_list_empty"
+            resolution = "statisticsListSearch 분류 조합을 재확인하고 필요 시 같은 partDiv의 B/C/P 지원 표로 대체한다."
+    if "statisticsInfoSearch sample no rows" in gap:
+        status = "fisis_sample_empty_official_fallback_available"
+        severity = "MEDIUM"
+        resolution = "같은 metric의 최신/대체 listNo를 우선순위대로 재시도하고, 계속 비면 공식 외부 공시를 fallback으로 연결한다."
+        if affiliate == "JB자산운용" and ("listNo=SG002" in gap or "listNo=SG102" in gap):
+            status = "legacy_asset_management_table_empty_retry_current_listno"
+            resolution = "SG002/SG102는 과거 기준 표일 수 있으므로 SG202/SG208을 우선 재시도한 뒤, KOFIA/DART/JB금융그룹 IR 공식 공시로 보완한다."
+    return {
+        "affiliate": affiliate,
+        "gap": gap,
+        "status": status,
+        "severity": severity,
+        "resolution": resolution,
+    }
+
+
+def _build_gap_resolution_plan(affiliate: str, data_gaps: Sequence[str]) -> list[dict[str, Any]]:
+    fallback_sources = _official_fallback_sources_for_affiliate(affiliate)
+    plan: list[dict[str, Any]] = []
+    for gap in dict.fromkeys(str(item) for item in data_gaps if str(item)):
+        classified = _classify_financial_statistics_gap(affiliate, gap)
+        status = str(classified.get("status") or "")
+        if status == "legacy_asset_management_table_empty_retry_current_listno":
+            source_ids = [
+                "fisis_asset_management_current_listno_retry",
+                "kofia_asset_management_disclosure",
+                "dart_jb_asset_management_filings",
+                "jbfg_business_report_asset_management_subsidiary",
+            ]
+        elif status == "unsupported_fisis_category_official_fallback_available":
+            source_ids = ["fisis_financial_holding_supported_tables", "dart_jbfg_periodic_reports", "jbfg_ir_reports"]
+        elif status == "fisis_sample_empty_official_fallback_available":
+            source_ids = [source.get("source_id") for source in fallback_sources]
+        else:
+            source_ids = [source.get("source_id") for source in fallback_sources]
+        official_sources = [source for source in fallback_sources if source.get("source_id") in set(source_ids)]
+        plan.append({**classified, "official_sources": official_sources})
+    return plan
+
+
 def _source_ref_for_list(affiliate: str, row: Mapping[str, Any], part_div: str, sml_div: str) -> dict[str, Any]:
     return {
         "source_type": "fisis_open_api",
@@ -596,7 +789,9 @@ def fetch_affiliate_financial_statistics(
             direct_part_set = set(direct_sample_part_divs)
             context_part_set = set(sector_context_part_divs)
             for bucket in metric_matches:
-                for match in bucket.get("matches", [])[:2]:
+                metric_id = str(bucket.get("metric_id") or "")
+                sample_limit = SAMPLE_MATCHES_PER_METRIC_BY_METRIC.get(metric_id, DEFAULT_SAMPLE_MATCHES_PER_METRIC)
+                for match in bucket.get("matches", [])[:sample_limit]:
                     list_no = str(match.get("list_no") or "")
                     part_div = str((match.get("raw_row") or {}).get("_part_div") or "")
                     if not list_no:
@@ -658,8 +853,12 @@ def fetch_affiliate_financial_statistics(
     else:
         notes.append("fetch_statistics=False이므로 statisticsInfoSearch 원자료 호출은 수행하지 않고 discovery 결과만 저장했다.")
 
-    has_any_source = bool(source_refs or statistics_samples)
-    status = "success" if has_any_source else "partial_or_no_hit"
+    official_fallback_sources = _official_fallback_sources_for_affiliate(plan.affiliate)
+    unique_data_gaps = list(dict.fromkeys(data_gaps))
+    data_gap_classifications = [_classify_financial_statistics_gap(plan.affiliate, gap) for gap in unique_data_gaps]
+    data_gap_resolution_plan = _build_gap_resolution_plan(plan.affiliate, unique_data_gaps)
+    has_any_source = bool(source_refs or statistics_samples or official_fallback_sources)
+    status = "success" if bool(source_refs or statistics_samples) else ("official_fallback_available" if official_fallback_sources else "partial_or_no_hit")
     return FinancialStatisticsFetchResult(
         affiliate=plan.affiliate,
         role_code=plan.role_code,
@@ -679,7 +878,10 @@ def fetch_affiliate_financial_statistics(
         metric_matches=metric_matches,
         statistics_samples=statistics_samples,
         source_refs=source_refs,
-        data_gaps=list(dict.fromkeys(data_gaps)),
+        official_fallback_sources=official_fallback_sources,
+        data_gap_classifications=data_gap_classifications,
+        data_gap_resolution_plan=data_gap_resolution_plan,
+        data_gaps=unique_data_gaps,
         notes=notes,
     )
 
@@ -896,6 +1098,8 @@ __all__ = [
     "_latest_closed_base_mm",
     "_start_base_mm_for_year",
     "PREFERRED_FISIS_FINANCE_NAME_PATTERNS",
+    "PREFERRED_LIST_NO_ORDER_BY_METRIC",
+    "OFFICIAL_FALLBACK_SOURCES_BY_AFFILIATE",
     "_select_preferred_finance_entities",
     "main",
 ]

@@ -64,7 +64,7 @@ from .schemas import (
     validate_jb_business_packet,
 )
 
-RULES_VERSION = "jb_business_rules_v1.2_deferred_alignment_sync"
+RULES_VERSION = "jb_business_rules_v1.3_fisis_sample_compaction"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 # Internal Agent keys used by agent_summary_file_hints in the intake bundle.
@@ -706,6 +706,251 @@ def _financial_statistics_query_plan_for_affiliate(bundle: Mapping[str, Any], af
     return {}
 
 
+FISIS_COMPACT_ACCOUNT_KEYWORDS: dict[str, list[str]] = {
+    "asset_management_balance_sheet": [
+        "자산총계",
+        "부채총계",
+        "자본총계",
+        "현금 및 예치금",
+        "유가증권",
+        "대출채권",
+        "차입부채",
+    ],
+    "asset_management_sector_stability": [
+        "수수료손익",
+        "수수료수익",
+        "자산관리수수료",
+        "집합투자기구운용보수",
+        "투자일임수수료",
+        "일임수수료",
+        "고정이하자산비율",
+    ],
+    "financial_holding_asset_scale": [
+        "자산총계",
+        "현금 및 예치금",
+        "유가증권",
+        "대출채권",
+        "원화대출금",
+        "부채총계",
+        "자본총계",
+        "예수부채",
+    ],
+    "financial_holding_capital_structure": [
+        "BIS기준 자기자본비율",
+        "기본자본 비율",
+        "보통주자본 비율",
+        "총자본비율",
+        "자기자본",
+        "위험가중자산",
+    ],
+    "financial_holding_consolidated_stability": [
+        "총여신",
+        "고정이하여신",
+        "(고정이하여신비율)",
+        "요주의",
+        "정상",
+        "대손충당금",
+        "수익성",
+        "재무구조 안정성",
+    ],
+    "affiliate_capacity_map": [
+        "영업수익",
+        "이자수익",
+        "수수료수익",
+        "당기순이익",
+        "영업활동으로 인한 현금흐름",
+        "투자활동으로 인한 현금흐름",
+        "재무활동으로 인한 현금흐름",
+    ],
+}
+
+
+def _number_or_raw(value: Any) -> Any:
+    """Return a JSON-friendly numeric value when FISIS provides a number string.
+
+    FISIS rows often use blanks such as " " for ratio headers.  In that case
+    preserve the original value instead of forcing a misleading zero.
+    """
+
+    if value is None:
+        return None
+    text = str(value).strip().replace(",", "")
+    if text == "":
+        return None
+    try:
+        number = float(text)
+    except Exception:
+        return value
+    if number.is_integer() and "." not in text:
+        return int(number)
+    return number
+
+
+def _base_month_sort_key(value: Any) -> tuple[int, str]:
+    text = str(value or "").strip()
+    digits = "".join(ch for ch in text if ch.isdigit())
+    if not digits:
+        return (0, text)
+    try:
+        return (int(digits), text)
+    except Exception:
+        return (0, text)
+
+
+def _latest_period_from_rows(rows: Sequence[Mapping[str, Any]]) -> str:
+    periods = [str(_as_dict(row).get("base_month") or "").strip() for row in rows]
+    periods = [p for p in periods if p]
+    if not periods:
+        return ""
+    return sorted(periods, key=_base_month_sort_key)[-1]
+
+
+def _sample_status(sample: Mapping[str, Any]) -> str:
+    lookup_status = str(sample.get("lookup_status") or "").strip()
+    rows = _as_list(sample.get("rows"))
+    total_count = int(sample.get("total_count") or 0)
+    if lookup_status == "success" and rows:
+        return "collected_usable"
+    if lookup_status == "success" and total_count == 0:
+        return "official_source_ref_available_but_sample_empty"
+    if lookup_status and lookup_status != "success":
+        return "official_api_call_not_usable"
+    return "not_checked"
+
+
+def _account_priority(metric_id: str, account_name: str) -> tuple[int, int, str]:
+    keywords = FISIS_COMPACT_ACCOUNT_KEYWORDS.get(metric_id, [])
+    name = str(account_name or "")
+    for idx, keyword in enumerate(keywords):
+        if keyword and keyword in name:
+            return (0, idx, name)
+    return (1, 999, name)
+
+
+def _compact_account_values(metric_id: str, rows: Sequence[Mapping[str, Any]], *, max_accounts: int = 12) -> list[dict[str, Any]]:
+    """Select the most relevant account rows from one latest FISIS period.
+
+    This is extraction/normalization only.  It deliberately does not interpret
+    whether a ratio or amount is good/bad; Auditor/Chair decide that later.
+    """
+
+    normalized_rows = [_as_dict(row) for row in rows]
+    prioritized = sorted(
+        normalized_rows,
+        key=lambda row: _account_priority(metric_id, str(row.get("account_nm") or "")),
+    )
+    selected: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+    for row in prioritized:
+        account_name = str(row.get("account_nm") or "").strip()
+        if not account_name or account_name in seen_names:
+            continue
+        a_raw = row.get("a")
+        b_raw = row.get("b")
+        # Keep rows that have at least one official value.  Blank section rows
+        # are not useful in the compact JB Business packet.
+        if str(a_raw or "").strip() == "" and str(b_raw or "").strip() == "":
+            continue
+        selected.append(
+            {
+                "account_cd": row.get("account_cd", ""),
+                "account_nm": account_name,
+                "a": _number_or_raw(a_raw),
+                "b": _number_or_raw(b_raw),
+                "raw_a": a_raw,
+                "raw_b": b_raw,
+            }
+        )
+        seen_names.add(account_name)
+        if len(selected) >= max_accounts:
+            break
+    return selected
+
+
+def _sample_source_ref(sample: Mapping[str, Any], affiliate: str) -> dict[str, Any]:
+    return {
+        "source_type": "fisis_open_api",
+        "affiliate": affiliate,
+        "finance_cd": sample.get("finance_cd", ""),
+        "finance_nm": sample.get("finance_nm", ""),
+        "part_div": sample.get("part_div", ""),
+        "list_no": sample.get("list_no", ""),
+        "list_nm": str(sample.get("list_nm") or sample.get("metric_name_ko") or ""),
+        "metric_id": sample.get("metric_id", ""),
+        "api_service": "statisticsInfoSearch",
+        "api_source": "금융통계정보시스템 FISIS Open API",
+    }
+
+
+def _summarize_statistics_samples(
+    affiliate: str,
+    samples: Sequence[Mapping[str, Any]],
+    *,
+    max_samples: int = 20,
+    max_accounts: int = 12,
+) -> list[dict[str, Any]]:
+    """Compact raw FISIS statisticsInfoSearch rows for the JB Business packet.
+
+    The financial_statistics_api_client stores raw rows under statistics_samples.
+    This helper turns those rows into latest-period account snapshots so the
+    JB Business Agent and Auditor can actually consume the numbers without
+    rereading thousands of raw FISIS rows.
+    """
+
+    summaries: list[dict[str, Any]] = []
+    for sample in [_as_dict(item) for item in samples][:max_samples]:
+        rows = [_as_dict(row) for row in _as_list(sample.get("rows")) if _as_dict(row)]
+        total_count = int(sample.get("total_count") or 0)
+        metric_id = str(sample.get("metric_id") or "")
+        latest_period = _latest_period_from_rows(rows)
+        latest_rows = [row for row in rows if str(row.get("base_month") or "").strip() == latest_period]
+        status = _sample_status(sample)
+        source_ref = _sample_source_ref(sample, affiliate)
+        summaries.append(
+            {
+                "affiliate": affiliate,
+                "metric_id": metric_id,
+                "metric_name_ko": sample.get("metric_name_ko", ""),
+                "status": status,
+                "lookup_status": sample.get("lookup_status", ""),
+                "finance_cd": sample.get("finance_cd", ""),
+                "finance_nm": sample.get("finance_nm", ""),
+                "finance_path": sample.get("finance_path", ""),
+                "part_div": sample.get("part_div", ""),
+                "list_no": sample.get("list_no", ""),
+                "list_nm": source_ref.get("list_nm", ""),
+                "total_count": total_count,
+                "sample_row_count": len(rows),
+                "sample_truncated": bool(total_count and len(rows) < total_count),
+                "latest_sample_period": latest_period,
+                "latest_period_row_count": len(latest_rows),
+                "latest_accounts": _compact_account_values(metric_id, latest_rows, max_accounts=max_accounts),
+                "source_refs": [source_ref],
+                "notes": [
+                    "sample_truncated=true이면 API max_rows 제한 때문에 latest_sample_period가 전체 조회기간의 최신 확정 분기와 다를 수 있다. 필요한 경우 --max-rows를 늘려 재수집한다."
+                ] if bool(total_count and len(rows) < total_count) else [],
+            }
+        )
+    return summaries
+
+
+def _compact_financial_statistics_value(financial_alignment: Mapping[str, Any]) -> dict[str, Any]:
+    value: dict[str, Any] = {}
+    for affiliate, item in financial_alignment.items():
+        data = _as_dict(item)
+        summaries = [_as_dict(x) for x in _as_list(data.get("sample_summaries"))]
+        if not summaries:
+            continue
+        value[str(affiliate)] = {
+            "alignment_status": data.get("alignment_status"),
+            "api_target_type": data.get("api_target_type"),
+            "usable_sample_summary_count": data.get("usable_sample_summary_count", 0),
+            "latest_sample_periods": data.get("latest_sample_periods", []),
+            "sample_summaries": summaries,
+        }
+    return value
+
+
 def build_financial_statistics_alignment(bundle: Mapping[str, Any], affiliates: Sequence[str]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for affiliate in affiliates:
@@ -713,6 +958,9 @@ def build_financial_statistics_alignment(bundle: Mapping[str, Any], affiliates: 
         manual = _financial_statistics_manual_plan_for_affiliate(bundle, affiliate)
         plan = _financial_statistics_query_plan_for_affiliate(bundle, affiliate)
         source_refs: list[dict[str, Any]] = []
+        official_fallback_sources: list[dict[str, Any]] = []
+        data_gap_classifications: list[dict[str, Any]] = []
+        data_gap_resolution_plan: list[dict[str, Any]] = []
         metric_matches: list[dict[str, Any]] = []
         data_gaps: list[str] = []
         samples: list[dict[str, Any]] = []
@@ -723,15 +971,36 @@ def build_financial_statistics_alignment(bundle: Mapping[str, Any], affiliates: 
                 ref_dict = _as_dict(ref)
                 if ref_dict and ref_dict not in source_refs:
                     source_refs.append(ref_dict)
+            for source in _as_list(item.get("official_fallback_sources")):
+                source_dict = _as_dict(source)
+                if source_dict and source_dict not in official_fallback_sources:
+                    official_fallback_sources.append(source_dict)
+            data_gap_classifications.extend([_as_dict(x) for x in _as_list(item.get("data_gap_classifications"))])
+            data_gap_resolution_plan.extend([_as_dict(x) for x in _as_list(item.get("data_gap_resolution_plan"))])
             metric_matches.extend([_as_dict(x) for x in _as_list(item.get("metric_matches"))])
             samples.extend([_as_dict(x) for x in _as_list(item.get("statistics_samples"))])
             data_gaps.extend(_str_list(item.get("data_gaps")))
+        sample_summaries = _summarize_statistics_samples(affiliate, samples)
+        usable_sample_summary_count = sum(
+            1 for sample in sample_summaries if sample.get("status") == "collected_usable"
+        )
+        latest_sample_periods = sorted(
+            {
+                str(sample.get("latest_sample_period") or "")
+                for sample in sample_summaries
+                if str(sample.get("latest_sample_period") or "").strip()
+            },
+            key=_base_month_sort_key,
+        )
         manual_reference_only = bool(manual) and not fetched
         if manual_reference_only:
             lookup_status = "manual_agent_output_linkage"
         has_source = bool(source_refs or samples)
+        has_official_fallback = bool(official_fallback_sources)
         if has_source:
             alignment_status = "source_ref_available"
+        elif has_official_fallback:
+            alignment_status = "official_fallback_available"
         elif manual_reference_only:
             alignment_status = "manual_reference_only"
         elif plan:
@@ -747,11 +1016,18 @@ def build_financial_statistics_alignment(bundle: Mapping[str, Any], affiliates: 
             "lookup_status": lookup_status,
             "alignment_status": alignment_status,
             "has_usable_source_ref": has_source,
+            "has_official_fallback": has_official_fallback,
             "manual_reference_only": manual_reference_only,
             "metric_match_count": sum(len(_as_list(x.get("matches"))) for x in metric_matches),
             "metric_matches": metric_matches[:20],
             "statistics_sample_count": len(samples),
+            "sample_summaries": sample_summaries,
+            "usable_sample_summary_count": usable_sample_summary_count,
+            "latest_sample_periods": latest_sample_periods,
             "source_refs": source_refs,
+            "official_fallback_sources": official_fallback_sources,
+            "data_gap_classifications": data_gap_classifications,
+            "data_gap_resolution_plan": data_gap_resolution_plan,
             "data_gaps": list(dict.fromkeys(data_gaps)),
             "notes": _str_list(plan.get("notes") or manual.get("notes")),
         }
@@ -778,8 +1054,12 @@ def _industry_capacity_context(financial_alignment: Mapping[str, Any]) -> dict[s
             "business_lens": data.get("business_lens"),
             "metric_match_count": data.get("metric_match_count", 0),
             "statistics_sample_count": data.get("statistics_sample_count", 0),
+            "usable_sample_summary_count": data.get("usable_sample_summary_count", 0),
+            "latest_sample_periods": data.get("latest_sample_periods", []),
             "has_usable_source_ref": data.get("has_usable_source_ref", False),
+            "has_official_fallback": data.get("has_official_fallback", False),
             "manual_reference_only": data.get("manual_reference_only", False),
+            "data_gap_classifications": data.get("data_gap_classifications", []),
             "data_gaps": data.get("data_gaps", []),
         }
     return out
@@ -791,6 +1071,9 @@ def _group_capacity_context(financial_alignment: Mapping[str, Any]) -> dict[str,
         "group_capacity_available": bool(holding.get("has_usable_source_ref") or holding.get("metric_match_count")),
         "holding_alignment_status": holding.get("alignment_status", "not_checked"),
         "uses_affiliate_capacity_map": True,
+        "usable_sample_summary_count": holding.get("usable_sample_summary_count", 0),
+        "latest_sample_periods": holding.get("latest_sample_periods", []),
+        "sample_summaries": holding.get("sample_summaries", []),
         "notes": [
             "JB금융지주 관점에서는 금융지주·은행·여전·자산운용 업권 통계를 함께 묶어 계열사 배분 여력 context로 사용한다.",
             "재무 리스크 자체의 최종 해석은 Finance/Risk Agent와 Auditor가 담당한다.",
@@ -898,6 +1181,7 @@ def build_jb_business_agent_packet_from_bundle(
     affiliates = _routed_affiliates(bundle, routing_alignment)
     law_alignments = build_law_policy_alignment(bundle, affiliates)
     financial_statistics_alignment = build_financial_statistics_alignment(bundle, affiliates)
+    compact_financial_statistics_value = _compact_financial_statistics_value(financial_statistics_alignment)
     precheck = build_affiliate_policy_precheck(bundle, affiliates=affiliates)
 
     # The upstream router output can leave deferred_affiliate_candidates empty
@@ -922,6 +1206,10 @@ def build_jb_business_agent_packet_from_bundle(
     all_risks: list[str] = []
     source_refs: list[dict[str, Any]] = []
     financial_statistics_source_refs = _financial_statistics_source_refs(financial_statistics_alignment)
+    compact_sample_count = sum(
+        int(_as_dict(item).get("usable_sample_summary_count") or 0)
+        for item in financial_statistics_alignment.values()
+    )
 
     for item in precheck.values():
         item_dict = item.to_dict() if hasattr(item, "to_dict") else _as_dict(item)
@@ -959,6 +1247,15 @@ def build_jb_business_agent_packet_from_bundle(
             source_refs=financial_statistics_source_refs,
             missing=not bool(financial_statistics_source_refs),
             interpretation="금융통계정보시스템/FISIS 기반 업권 여력·계열사 capacity context 확인용",
+        ),
+        make_metric_snapshot(
+            name="financial_statistics_compact_samples",
+            value=compact_financial_statistics_value,
+            unit="fisis_compact_sample_map",
+            formula="financial_statistics_results.statistics_samples grouped by affiliate/listNo/latest base_month/account_nm",
+            source_refs=financial_statistics_source_refs,
+            missing=not bool(compact_financial_statistics_value),
+            interpretation="raw FISIS statisticsInfoSearch rows를 JB Business Agent와 Auditor가 바로 읽을 수 있는 계열사별 compact metric으로 정규화",
         ),
         make_metric_snapshot(
             name="industry_capacity",
@@ -1012,6 +1309,7 @@ def build_jb_business_agent_packet_from_bundle(
         f"active 라우팅 계열사 {len(active_routed_affiliates)}개: " + ", ".join(active_routed_affiliates) if active_routed_affiliates else "active 라우팅 계열사 없음",
         f"법령/API source_ref {len(source_refs)}건을 계열사 정책 정합성 후보 근거로 연결했다.",
         f"금융통계정보시스템/FISIS source_ref {len(financial_statistics_source_refs)}건을 업권 여력 후보 근거로 연결했다.",
+        f"FISIS statisticsInfoSearch compact sample {compact_sample_count}건을 metric snapshot으로 정규화했다.",
         f"Specialist Agent summary coverage는 {coverage['found_count']}/{coverage['total_count']}이다.",
     ]
     if deferred_affiliates:
