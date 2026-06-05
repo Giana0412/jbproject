@@ -24,7 +24,7 @@ from .financial_statistics_targets import (
     get_manual_reference_plans,
 )
 
-CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.4.4_targeted_truncation_retry"
+CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.4.5_jb_capital_direct_sample_expansion"
 AGENT_NAME = "jb_business_financial_statistics_api_client"
 DISPLAY_NAME = "JB Business Financial Statistics API Client"
 DEFAULT_TIMEOUT_SECONDS = 20
@@ -301,6 +301,12 @@ def _text_score(text: str, keywords: Sequence[str]) -> int:
 
 
 PREFERRED_LIST_NO_ORDER_BY_METRIC: dict[str, tuple[str, ...]] = {
+    # JB우리캐피탈은 companySearch에서 할부금융사(T) financeCd=0010267로 직접 매칭된다.
+    # 따라서 직접 sample은 T 권역의 최신 표(ST*)를 우선한다. K/N/C는 업권 context/source_ref로만 남긴다.
+    "non_card_credit_finance_balance_sheet": ("ST103", "ST104", "ST003", "ST004", "SK103", "SK104", "SN103", "SN104"),
+    "credit_finance_asset_quality": ("ST117", "ST008", "SK117", "SN117", "SC117"),
+    "credit_finance_loan_lease_operations": ("ST021", "ST109", "ST114", "ST108", "ST113", "SK021", "SK109", "SK114"),
+    "credit_card_company_balance_sheet_reference": ("SC103", "SC104", "SC003", "SC004"),
     # FISIS 자산운용사 재무상태표에는 과거 기준 표와 최신 기준 표가 함께 노출된다.
     # sample row가 비는 구표(SG002/SG102)를 먼저 치지 않도록 최신 표를 우선한다.
     "asset_management_balance_sheet": ("SG202", "SG203", "SG208", "SG102", "SG002"),
@@ -312,6 +318,12 @@ PREFERRED_LIST_NO_ORDER_BY_METRIC: dict[str, tuple[str, ...]] = {
 }
 
 SAMPLE_MATCHES_PER_METRIC_BY_METRIC: dict[str, int] = {
+    # JB우리캐피탈 direct sample 보강: ST103/ST104, ST117, ST021/ST109/ST114를 확보한다.
+    "non_card_credit_finance_balance_sheet": 2,
+    "credit_finance_asset_quality": 1,
+    "credit_finance_loan_lease_operations": 3,
+    # 카드사 재무상태표는 JB우리캐피탈 직접 financeCd가 아니라 여전업권 비교 source_ref/context로 둔다.
+    "credit_card_company_balance_sheet_reference": 0,
     # JB자산운용 재무상태는 SG202 같은 최신 표에서 sample이 잡히면
     # SG208/SG102/SG002 같은 legacy/대체 표를 계속 호출하지 않는다.
     "asset_management_balance_sheet": 1,
@@ -932,7 +944,30 @@ def fetch_affiliate_financial_statistics(
             for bucket in metric_matches:
                 metric_id = str(bucket.get("metric_id") or "")
                 sample_limit = SAMPLE_MATCHES_PER_METRIC_BY_METRIC.get(metric_id, DEFAULT_SAMPLE_MATCHES_PER_METRIC)
-                for match in bucket.get("matches", [])[:sample_limit]:
+                if sample_limit <= 0:
+                    notes.append(
+                        f"{plan.affiliate}: metric={metric_id}는 source_ref/context 전용으로 유지하고 statisticsInfoSearch direct sample은 생략"
+                    )
+                    continue
+                # 먼저 direct sample 허용 partDiv만 남긴 뒤 sample_limit을 적용한다.
+                # 기존 방식은 K/N/C context 표가 상위 N개를 차지하면 T 권역의 ST103/ST104/ST117 등이
+                # slice 밖으로 밀려 JB우리캐피탈 직접 sample이 ST021 중심으로 얇아지는 문제가 있었다.
+                direct_matches = [
+                    match for match in bucket.get("matches", [])
+                    if str((match.get("raw_row") or {}).get("_part_div") or "") in direct_part_set
+                ]
+                context_or_skipped_matches = [
+                    match for match in bucket.get("matches", [])
+                    if str((match.get("raw_row") or {}).get("_part_div") or "") not in direct_part_set
+                ]
+                for skipped in context_or_skipped_matches[:3]:
+                    skipped_part_div = str((skipped.get("raw_row") or {}).get("_part_div") or "")
+                    skipped_list_no = str(skipped.get("list_no") or "")
+                    if skipped_part_div in context_part_set:
+                        notes.append(
+                            f"{plan.affiliate}: partDiv={skipped_part_div}, listNo={skipped_list_no}는 업권 context source_ref로만 유지하고 direct sample은 생략"
+                        )
+                for match in direct_matches[:sample_limit]:
                     list_no = str(match.get("list_no") or "")
                     part_div = str((match.get("raw_row") or {}).get("_part_div") or "")
                     if not list_no:

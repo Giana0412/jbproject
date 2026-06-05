@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Iterable, Sequence
 
 
-FINANCIAL_STATISTICS_TARGET_VERSION = "jb_business_financial_statistics_targets_v1.4.3_sg205_related_table_resolution_policy"
+FINANCIAL_STATISTICS_TARGET_VERSION = "jb_business_financial_statistics_targets_v1.4.5_jb_capital_direct_sample_expansion_policy"
 FISIS_API_BASE_URL = "http://fisis.fss.or.kr/openapi"
 FISIS_API_KEY_ENV_CANDIDATES: tuple[str, ...] = (
     "FISIS_API_KEY",
@@ -150,7 +150,7 @@ AFFILIATE_FINANCIAL_STATISTICS_TARGETS: dict[str, AffiliateFinancialStatisticsPl
             _metric("credit_finance_loan_lease_operations", "여전업권 대출·리스 운용 현황", "설비금융/리스 취급 환경과 운용 규모 확인", ("주요영업활동", "리스", "대출", "할부금융"), ("리스", "대출", "할부", "운용", "채권"), "KRW", ("리스 취급 여력", "운용 환경")),
         ),
         linked_agent_outputs=("finance", "facility_leasing", "credit_collateral", "customer_contract", "risk", "macro"),
-        notes="CAPEX·장비 목록 자체는 Facility & Leasing Agent가 담당한다. FISIS direct sample은 제이비우리캐피탈이 매칭되는 할부금융사(T)를 우선 사용하고, 리스사(K)·신기술금융사(N)·신용카드사(C)는 여전업권 source_ref/context로 유지한다.",
+        notes="CAPEX·장비 목록 자체는 Facility & Leasing Agent가 담당한다. FISIS direct sample은 제이비우리캐피탈이 매칭되는 할부금융사(T)를 우선 사용한다. v1.4.5부터 ST103·ST104(비카드여전/할부금융사 재무상태표), ST117(여신건전성/연체채권비율), ST021·ST109·ST114(대출채권·리스자산·리스부문 손익)를 직접 sample 우선 대상으로 둔다. 리스사(K)·신기술금융사(N)·신용카드사(C)는 여전업권 source_ref/context로 유지한다.",
     ),
     "JB자산운용": AffiliateFinancialStatisticsPlan(
         affiliate="JB자산운용",
