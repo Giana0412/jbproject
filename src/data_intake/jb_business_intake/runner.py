@@ -39,16 +39,22 @@ try:
 except Exception:  # pragma: no cover
     build_auditor_financial_statistics_payload = None  # type: ignore
 
+try:
+    from jb_business_agent.group_strategy_targets import build_group_strategy_target_reference
+except Exception:  # pragma: no cover
+    build_group_strategy_target_reference = None  # type: ignore
+
 AGENT_NAME = "jb_business"
 INTAKE_NAME = "jb_business_intake"
 DISPLAY_NAME = "JB Business Intake"
-INTAKE_VERSION = "jb_business_intake_bundle_v1.3_financial_statistics_results"
+INTAKE_VERSION = "jb_business_intake_bundle_v1.4.1_group_strategy_payload_included"
 
 DATA_OWNERSHIP = [
     "JB금융지주·전북은행·광주은행·JB우리캐피탈·JB자산운용·JB인베스트먼트의 계열사별 판단 기준",
     "0단계 deal_role과 1단계 jb_affiliate_router 산출물",
     "국가법령정보센터 법령·감독규정·내부통제 기준 조회 결과",
     "금융통계정보시스템/FISIS Open API 기반 은행권·여전업권·자산운용업권·금융지주 업권 여력 target 및 조회 결과",
+    "JB금융지주 그룹 전략성·기업금융 연결성·투자사업 연결성 public disclosure source_ref 매핑 결과",
     "기존 Specialist Agent summary packet의 존재 여부와 compact summary",
 ]
 
@@ -152,6 +158,21 @@ def _law_api_candidates(roots: list[Path]) -> list[Path]:
 
 def _financial_statistics_candidates(roots: list[Path]) -> list[Path]:
     return [root / "jb_business" / "financial_statistics_results.json" for root in roots]
+
+
+def _group_strategy_candidates(roots: list[Path]) -> list[Path]:
+    return [root / "jb_business" / "group_strategy_results.json" for root in roots]
+
+
+def _build_group_strategy_reference() -> dict[str, Any]:
+    if build_group_strategy_target_reference is None:
+        return {
+            "payload_type": "group_strategy_target_reference",
+            "group_strategy_target_version": "unavailable",
+            "final_decision_allowed": False,
+            "error": "jb_business_agent.group_strategy_targets를 import하지 못했습니다.",
+        }
+    return build_group_strategy_target_reference()
 
 
 def _build_financial_statistics_reference(affiliates: list[str] | None = None) -> dict[str, Any]:
@@ -457,10 +478,12 @@ def run_jb_business_intake(
     router_payload, router_path, router_checked = _load_first(_router_candidates(roots))
     law_payload, law_path, law_checked = _load_first(_law_api_candidates(roots))
     financial_statistics_payload, financial_statistics_path, financial_statistics_checked = _load_first(_financial_statistics_candidates(roots))
+    group_strategy_payload, group_strategy_path, group_strategy_checked = _load_first(_group_strategy_candidates(roots))
 
     routed_affiliates = _extract_router_affiliates(router_payload)
     policy_reference, law_target_reference = _build_policy_reference(routed_affiliates or None)
     financial_statistics_reference = _build_financial_statistics_reference(routed_affiliates or None)
+    group_strategy_reference = _build_group_strategy_reference()
     agent_hints = _build_agent_summary_hints(roots, company_dir, company) if include_agent_summaries else {}
 
     readiness = {
@@ -468,11 +491,13 @@ def run_jb_business_intake(
         "jb_affiliate_router_found": bool(router_path),
         "law_api_results_found": bool(law_path),
         "financial_statistics_results_found": bool(financial_statistics_path),
+        "group_strategy_results_found": bool(group_strategy_path),
         "affiliate_policy_reference_loaded": "error" not in policy_reference,
         "law_target_reference_loaded": "error" not in law_target_reference,
         "financial_statistics_target_reference_loaded": "error" not in financial_statistics_reference,
+        "group_strategy_target_reference_loaded": "error" not in group_strategy_reference,
     }
-    status = "BUNDLE_READY" if all(readiness[k] for k in ["deal_role_found", "jb_affiliate_router_found", "law_api_results_found"]) else "PARTIAL_BUNDLE"
+    status = "BUNDLE_READY" if all(readiness[k] for k in ["deal_role_found", "jb_affiliate_router_found", "law_api_results_found", "financial_statistics_results_found", "group_strategy_results_found"]) else "PARTIAL_BUNDLE"
 
     bundle_path = output_dir / "jb_business_intake_bundle.json"
     bundle_md_path = output_dir / "jb_business_intake_bundle.md"
@@ -507,20 +532,24 @@ def run_jb_business_intake(
             "jb_affiliate_routing_context_json": router_path,
             "law_api_results_json": law_path,
             "financial_statistics_results_json": financial_statistics_path,
+            "group_strategy_results_json": group_strategy_path,
         },
         "checked_paths": {
             "deal_role": deal_role_checked,
             "jb_affiliate_router": router_checked,
             "law_api_results": law_checked,
             "financial_statistics_results": financial_statistics_checked,
+            "group_strategy_results": group_strategy_checked,
         },
         "deal_role_context": deal_role_payload,
         "jb_affiliate_routing_context": router_payload,
         "law_api_results": law_payload,
         "financial_statistics_results": financial_statistics_payload,
+        "group_strategy_results": group_strategy_payload,
         "affiliate_policy_reference": policy_reference,
         "law_target_reference": law_target_reference,
         "financial_statistics_target_reference": financial_statistics_reference,
+        "group_strategy_target_reference": group_strategy_reference,
         "industry_capacity_data_plan": financial_statistics_reference.get("query_plan") if isinstance(financial_statistics_reference, dict) else [],
         "agent_summary_file_hints": agent_hints,
         "next_agent_instruction": (
@@ -544,6 +573,7 @@ def run_jb_business_intake(
             "manifest_json": str(manifest_path),
             "policy_reference_md": str(policy_md_path),
             "financial_statistics_reference_md": str(financial_statistics_md_path),
+            "group_strategy_results_json": group_strategy_path,
         },
     }
 

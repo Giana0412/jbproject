@@ -13,6 +13,7 @@ JB Business Intake는 다음 흐름에서 `jb_business_agent` 바로 앞에 위�
 1. jb_affiliate_router
 1.5. jb_business_law_api
 1.6. jb_business_financial_statistics
+1.7. jb_business_group_strategy
 2. jb_business_intake
 3. jb_business_agent
 4. auditor
@@ -26,9 +27,11 @@ JB Business Intake는 다음 흐름에서 `jb_business_agent` 바로 앞에 위�
 - jb_affiliate_router 결과
 - law_api_results
 - financial_statistics_results
+- group_strategy_results
 - affiliate_policy reference
 - law_target reference
 - financial_statistics_target reference
+- group_strategy_target reference
 - 다른 Specialist Agent summary file hints
 ```
 
@@ -147,6 +150,27 @@ data/<field>/<company_dir>/jb_business/financial_statistics_results.json
 
 ---
 
+### 3.4.1 JB금융지주 그룹 전략성 결과
+
+```text
+data/<field>/<company_dir>/jb_business/group_strategy_results.json
+```
+
+역할:
+
+```text
+- JB금융지주 그룹 전략성
+- 반도체·딥테크와 미래금융/기업금융/투자사업 연결성
+- JB 사업방향/공모전 정의 1:1 매칭
+- 기업금융 연결성: 전북은행·광주은행·JB우리캐피탈 기준
+- 투자사업 연결성: JB자산운용·JB인베스트먼트 기준
+- JB금융그룹 공식 IR/공시/사업보고서/지배구조/ESG public disclosure source_ref 6건
+```
+
+이 결과는 JB Business Agent의 `group_strategy_alignment`, JB금융지주 `affiliate_policy_precheck.source_refs`, `metric_snapshots`, Auditor Step 3 handoff에 사용된다.
+
+---
+
 ### 3.5 정책 reference
 
 코드에서 직접 로드한다.
@@ -155,6 +179,7 @@ data/<field>/<company_dir>/jb_business/financial_statistics_results.json
 src/jb_business_agent/affiliate_policy.py
 src/jb_business_agent/law_targets.py
 src/jb_business_agent/financial_statistics_targets.py
+src/jb_business_agent/group_strategy_targets.py
 ```
 
 역할:
@@ -168,6 +193,9 @@ law_targets.py
 
 financial_statistics_targets.py
 -> FISIS 수집 target과 direct sample / sector context 정책
+
+group_strategy_targets.py
+-> JB금융지주 그룹 전략성·기업금융 연결성·투자사업 연결성 public disclosure target
 ```
 
 ---
@@ -685,7 +713,8 @@ JB Business Intake는 현재 MVP 기준으로 필요한 bundle 생성 기능을 
 | FISIS results | `data/반도체/nepes/jb_business/financial_statistics_results.json` | FISIS source_ref 385건, compact sample 37건 |
 | Policy reference | `src/jb_business_agent/affiliate_policy.py` 등 | 계열사별 판단 기준 |
 | Law target reference | `src/jb_business_agent/law_targets.py` | 법령·감독규정·공개문서 fallback target |
-| FISIS target reference | `src/jb_business_agent/financial_statistics_targets.py` | 업권별 FISIS target |
+| FISIS target reference | `src/jb_business_agent/financial_statistics_targets.py
+src/jb_business_agent/group_strategy_targets.py` | 업권별 FISIS target |
 
 ---
 
@@ -973,3 +1002,298 @@ $law.law_api_results.manual_reference_targets |
 - Intake는 최종 판단을 하지 않고, JB Business Agent가 읽을 bundle만 생성한다.
 ```
 
+
+---
+
+## 24. JB금융지주 그룹 전략성 public disclosure intake 보강 v1.4.1
+
+### 24.1 최신 정상 판정: 2026-06-06 01:27 기준
+
+`jb_business_intake`는 v1.4.1부터 `group_strategy_results.json` payload를 readiness 표시만 하는 것이 아니라 실제 bundle 안에 포함한다. 이 변경은 v1.0에서 발견된 packet 반영 실패를 해결하기 위한 bridge 수정이다.
+
+정상 실행 시 기대값은 다음과 같다.
+
+```text
+intake_version = jb_business_intake_bundle_v1.4.1_group_strategy_payload_included
+status = BUNDLE_READY
+intake_readiness.group_strategy_results_found = true
+intake_readiness.group_strategy_target_reference_loaded = true
+upstream_files.group_strategy_results_json = data/<field>/<company_dir>/jb_business/group_strategy_results.json
+output_files.group_strategy_results_json = data/<field>/<company_dir>/jb_business/group_strategy_results.json
+```
+
+이 상태가 되어야 `rules.py`가 `group_strategy_results`를 읽고, Agent packet에서 `alignment_status=source_ref_available`, `has_usable_source_ref=true`, `jb_group_public_disclosure source_ref 6건`으로 반영할 수 있다.
+
+### 24.2 보강 목적
+
+기획안 Step 2의 `[JB금융지주] 그룹 전략성` 항목은 다음 데이터를 요구한다.
+
+- 반도체·딥테크와 미래금융/기업금융/투자사업 연결성
+- JB 사업방향/공모전 정의 1:1 매칭
+- 기업금융 연결성: 계열사 기준
+- 투자사업 연결성: 계열사 기준
+
+이 항목은 FISIS 수치만으로 해결되지 않는다. FISIS는 그룹 자산 규모, 자본 구조, 연결 안정성, 계열사 취급 여력 map을 제공하지만, “JB 사업방향/공모전 정의와 1:1 매칭”은 JB금융그룹 공식 IR/공시/사업보고서/지배구조/ESG 공개문서와 라우팅 결과를 함께 묶어야 한다.
+
+따라서 JB Business Intake는 `group_strategy_results.json`을 upstream으로 읽고, 그 payload를 `jb_business_intake_bundle.json` 안에 넣어 Agent가 읽을 수 있게 한다.
+
+### 24.3 추가 upstream 파일
+
+```text
+data/<field>/<company_dir>/jb_business/group_strategy_results.json
+data/<field>/<company_dir>/jb_business/group_strategy_results.md
+```
+
+생성 담당은 다음 모듈이다.
+
+```text
+src/jb_business_agent/group_strategy_client.py
+```
+
+이 파일은 다음 입력을 묶어 public disclosure 기반 그룹 전략성 매핑 결과를 만든다.
+
+```text
+1. JB금융그룹 공식 public disclosure target 6건
+2. deal_role_policy_context.json
+3. jb_affiliate_routing_context.json
+4. law_api_results.json
+5. financial_statistics_results.json
+```
+
+### 24.4 Intake readiness와 bundle payload
+
+v1.4.1 기준 readiness는 다음 key를 포함한다.
+
+```json
+{
+  "deal_role_found": true,
+  "jb_affiliate_router_found": true,
+  "law_api_results_found": true,
+  "financial_statistics_results_found": true,
+  "group_strategy_results_found": true,
+  "affiliate_policy_reference_loaded": true,
+  "law_target_reference_loaded": true,
+  "financial_statistics_target_reference_loaded": true,
+  "group_strategy_target_reference_loaded": true
+}
+```
+
+v1.4.1의 핵심은 readiness뿐 아니라 payload를 포함하는 것이다.
+
+```json
+{
+  "group_strategy_results": {
+    "agent": "jb_business_group_strategy_client",
+    "client_version": "jb_group_strategy_client_v1.0_public_disclosure_strategy_alignment",
+    "status": "GROUP_STRATEGY_PUBLIC_DISCLOSURE_READY",
+    "group_strategy_results": {
+      "collected_targets": ["공식 public disclosure target 6건"],
+      "strategy_alignment": {
+        "JB금융지주": {
+          "alignment_status": "source_ref_available",
+          "has_usable_source_ref": true
+        }
+      }
+    }
+  },
+  "group_strategy_target_reference": {
+    "official_public_disclosure_targets": ["공식 공개문서 target 6건"]
+  }
+}
+```
+
+`upstream_files`와 `checked_paths`에도 다음 경로가 남아야 한다.
+
+```json
+{
+  "group_strategy_results_json": "C:\\Agent_6.9\\data\\반도체\\nepes\\jb_business\\group_strategy_results.json"
+}
+```
+
+### 24.5 최신 Intake 데이터 흐름 구조
+
+```mermaid
+flowchart TD
+    subgraph U[Upstream official and project artifacts]
+        A[deal_role_policy_context.json<br/>primary_role=R2]
+        B[jb_affiliate_routing_context.json<br/>계열사 라우팅]
+        C[law_api_results.json<br/>법령/API 10건<br/>내부통제·지배구조·금융소비자보호]
+        D[financial_statistics_results.json<br/>FISIS source_ref 385건<br/>compact sample 37건]
+        E[group_strategy_results.json<br/>JB금융지주 public disclosure source_ref 6건]
+    end
+
+    subgraph R[Static references]
+        F[affiliate_policy.py]
+        G[law_targets.py]
+        H[financial_statistics_targets.py]
+        I[group_strategy_targets.py]
+    end
+
+    subgraph I2[JB Business Intake]
+        J[runner.py<br/>v1.4.1 payload included]
+        K[jb_business_intake_bundle.json<br/>BUNDLE_READY]
+        L[jb_business_policy_reference.md]
+        M[jb_business_financial_statistics_reference.md]
+        N[jb_business_intake_manifest.json]
+    end
+
+    subgraph A2[JB Business Agent]
+        O[rules.py<br/>group strategy bundle bridge]
+        P[jb_business_agent_packet.json]
+        Q[group_strategy_alignment<br/>source_ref_available]
+        R2[JB금융지주 precheck source_refs<br/>jb_group_public_disclosure 6건]
+    end
+
+    A --> J
+    B --> J
+    C --> J
+    D --> J
+    E --> J
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+    J --> K
+    J --> L
+    J --> M
+    J --> N
+    K --> O
+    O --> P
+    P --> Q
+    P --> R2
+```
+
+### 24.6 공식 공개문서 target 6건
+
+| source_ref | 역할 |
+|---|---|
+| JB금융그룹 Investor Relations / 계열사 사업 방향 | 계열사별 사업 렌즈를 그룹 전략성과 연결 |
+| JB금융그룹 공시자료 / DART 연계 공시 | 사업보고서, 분기보고서, IR 안내공시, 경영공시 원천 연결 |
+| JB금융그룹 사업보고서 / 영업보고서 | 사업 내용, 영업 현황, 내부통제, 계열사 현황 확인 |
+| JB금융그룹 지배구조 공시 | 이사회, 위원회, 책무구조, 내부통제, 위험관리 확인 |
+| JB금융그룹 ESG 보고서 | 책임금융, 환경·사회 리스크, 지속가능경영 확인 |
+| JB금융그룹 ESG 정책 및 가이드라인 | 기업금융·투자사업·자산운용 후보의 ESG/환경사회 리스크 조건 확인 |
+
+### 24.7 JB금융지주 항목별 intake 판정
+
+| 항목 | Intake 기준 판정 | 설명 |
+|---|---|---|
+| 그룹 전략성 | 수집/연결 완료 | `group_strategy_results.strategy_alignment.JB금융지주`에 들어감 |
+| 기업금융 연결성 | 수집/연결 완료 | 전북은행·광주은행·JB우리캐피탈 active route와 공식 공개문서 source_ref를 연결 |
+| 투자사업 연결성 | JB Business 기준 수집/연결 완료 | JB자산운용·JB인베스트먼트 투자사업 축을 source_ref로 보존. 단 최종 투자 판단은 Liquidity/Risk/Customer Contract 등 Specialist summary 필요 |
+| JB 사업방향/공모전 정의 1:1 매칭 | 수집/연결 완료 | official public disclosure target과 router/deal_role을 연결해 Agent packet으로 전달 |
+
+### 24.8 실행 순서
+
+`financial_statistics_flow` v1.1부터는 `group_strategy_client`가 자동 실행된다.
+
+```powershell
+cd C:\Agent_6.9
+$env:PYTHONPATH = "C:\Agent_6.9\src"
+
+python -m jb_business_agent.financial_statistics_flow `
+  --company-dir nepes `
+  --company 네패스 `
+  --field 반도체 `
+  --skip-network `
+  --json
+```
+
+단독으로 생성하려면 다음을 실행한다.
+
+```powershell
+python -m jb_business_agent.group_strategy_client `
+  --company-dir nepes `
+  --company 네패스 `
+  --field 반도체 `
+  --json
+```
+
+그 뒤 Intake만 다시 만들 수도 있다.
+
+```powershell
+python -m data_intake.jb_business_intake.runner `
+  --company-dir nepes `
+  --company 네패스 `
+  --field 반도체 `
+  --json
+```
+
+### 24.9 Intake 확인 명령
+
+```powershell
+$bundlePath = "data\반도체\nepes\jb_business\intake\jb_business_intake_bundle.json"
+$bundle = [System.IO.File]::ReadAllText(
+  (Resolve-Path $bundlePath),
+  [System.Text.Encoding]::UTF8
+) | ConvertFrom-Json
+
+$bundle.intake_version
+$bundle.intake_readiness.group_strategy_results_found
+$bundle.intake_readiness.group_strategy_target_reference_loaded
+$bundle.upstream_files.group_strategy_results_json
+$bundle.group_strategy_results.status
+$bundle.group_strategy_results.group_strategy_results.strategy_alignment."JB금융지주".alignment_status
+$bundle.group_strategy_results.group_strategy_results.strategy_alignment."JB금융지주".has_usable_source_ref
+$bundle.group_strategy_results.group_strategy_results.collected_targets.Count
+```
+
+정상 기대값은 다음과 같다.
+
+```text
+intake_version = jb_business_intake_bundle_v1.4.1_group_strategy_payload_included
+group_strategy_results_found = True
+group_strategy_target_reference_loaded = True
+status = GROUP_STRATEGY_PUBLIC_DISCLOSURE_READY
+alignment_status = source_ref_available
+has_usable_source_ref = True
+collected_targets.Count = 6
+```
+
+### 24.10 Agent packet 확인 명령
+
+```powershell
+$packetPath = "data\반도체\nepes\jb_business\jb_business_agent_packet.json"
+$packet = [System.IO.File]::ReadAllText(
+  (Resolve-Path $packetPath),
+  [System.Text.Encoding]::UTF8
+) | ConvertFrom-Json
+
+$packet.group_strategy_alignment."JB금융지주" |
+  Select-Object alignment_status, has_usable_source_ref, group_strategy
+
+$packet.affiliate_policy_precheck."JB금융지주".source_refs |
+  Where-Object { $_.source_type -eq "jb_group_public_disclosure" } |
+  Select-Object target_id, reference_name, official_url
+```
+
+정상 기대값은 다음과 같다.
+
+```text
+alignment_status = source_ref_available
+has_usable_source_ref = True
+source_type = jb_group_public_disclosure
+source_ref count = 6
+```
+
+### 24.11 운영 경계
+
+Intake가 해결하는 것은 `group_strategy_results.json`을 Agent가 읽을 수 있도록 bundle에 포함하는 것이다. Intake는 최종 판단을 하지 않는다.
+
+```text
+Intake가 하는 일:
+- group_strategy_results.json 존재 확인
+- group_strategy_target_reference 로드
+- payload를 jb_business_intake_bundle.json에 포함
+- upstream_files/checked_paths/output_files에 경로 기록
+
+Agent가 하는 일:
+- group_strategy_results payload를 읽음
+- JB금융지주 group_strategy_alignment 생성
+- source_type=jb_group_public_disclosure source_ref 6건을 precheck에 연결
+- metric_snapshots와 key_findings에 반영
+
+Auditor/Chair가 하는 일:
+- Specialist summary와 충돌 여부 확인
+- 최종 승인/조건부 승인/유보·보완요청/부결 판단
+```

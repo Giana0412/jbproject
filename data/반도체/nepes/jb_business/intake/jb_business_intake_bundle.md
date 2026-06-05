@@ -4,22 +4,25 @@
 - company_dir: nepes
 - company: 네패스
 - field: 반도체
-- created_at: 2026-06-05T23:55:09
+- created_at: 2026-06-06T01:27:28
 
 ## Upstream Readiness
 - deal_role_found: True
 - jb_affiliate_router_found: True
 - law_api_results_found: True
 - financial_statistics_results_found: True
+- group_strategy_results_found: True
 - affiliate_policy_reference_loaded: True
 - law_target_reference_loaded: True
 - financial_statistics_target_reference_loaded: True
+- group_strategy_target_reference_loaded: True
 
 ## Located Upstream Files
 - deal_role_policy_context_json: C:\Agent_6.9\data\반도체\네패스\deal_role\deal_role_policy_context.json
 - jb_affiliate_routing_context_json: C:\Agent_6.9\data\반도체\nepes\jb_affiliate_router\jb_affiliate_routing_context.json
 - law_api_results_json: C:\Agent_6.9\data\반도체\nepes\jb_business\law_api_results.json
 - financial_statistics_results_json: C:\Agent_6.9\data\반도체\nepes\jb_business\financial_statistics_results.json
+- group_strategy_results_json: C:\Agent_6.9\data\반도체\nepes\jb_business\group_strategy_results.json
 
 ## Specialist Agent Hints
 - finance: found

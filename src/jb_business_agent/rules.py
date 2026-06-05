@@ -64,7 +64,7 @@ from .schemas import (
     validate_jb_business_packet,
 )
 
-RULES_VERSION = "jb_business_rules_v1.3.1_fisis_truncation_retry_aware_compaction"
+RULES_VERSION = "jb_business_rules_v1.4.1_group_strategy_bundle_bridge"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 # Internal Agent keys used by agent_summary_file_hints in the intake bundle.
@@ -660,6 +660,165 @@ def build_affiliate_policy_precheck(
 
 
 
+
+def _group_strategy_results(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    """Return group_strategy_results payload from the intake bundle.
+
+    v1.4.0 of the intake runner marked ``group_strategy_results_found=true`` but
+    did not embed the loaded payload in the bundle.  Keep the agent resilient by
+    first reading the in-bundle payload, then falling back to the upstream file
+    path or the canonical ``jb_business/group_strategy_results.json`` path.
+    """
+
+    payload = _as_dict(bundle.get("group_strategy_results"))
+    if payload:
+        return payload
+
+    upstream_files = _as_dict(bundle.get("upstream_files"))
+    candidate_paths = [
+        upstream_files.get("group_strategy_results_json"),
+    ]
+
+    canonical_root = str(bundle.get("canonical_company_root") or "").strip()
+    if canonical_root:
+        candidate_paths.append(str(Path(canonical_root) / "jb_business" / "group_strategy_results.json"))
+
+    field_value = normalize_field_name(bundle.get("field") or "반도체", "반도체")
+    company_dir_value = str(bundle.get("company_dir") or "").strip()
+    if company_dir_value:
+        candidate_paths.append(str(field_dir(field_value, create=False) / safe_name(company_dir_value, company_dir_value) / "jb_business" / "group_strategy_results.json"))
+
+    for path_value in candidate_paths:
+        if not path_value:
+            continue
+        try:
+            path = Path(str(path_value))
+            if path.exists():
+                loaded = json.loads(path.read_text(encoding="utf-8"))
+                loaded_dict = _as_dict(loaded)
+                if loaded_dict:
+                    return loaded_dict
+        except Exception:
+            continue
+    return {}
+
+
+def _group_strategy_inner(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    payload = _group_strategy_results(bundle)
+    inner = payload.get("group_strategy_results")
+    return _as_dict(inner if isinstance(inner, dict) else payload)
+
+
+def _group_strategy_source_refs(bundle: Mapping[str, Any]) -> list[dict[str, Any]]:
+    inner = _group_strategy_inner(bundle)
+    refs: list[dict[str, Any]] = []
+
+    def add_ref(ref: Any) -> None:
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in refs:
+            refs.append(ref_dict)
+
+    for ref in _as_list(inner.get("source_refs")):
+        add_ref(ref)
+    summary = _as_dict(inner.get("strategic_alignment_summary"))
+    for item in summary.values():
+        for ref in _as_list(_as_dict(item).get("source_refs")):
+            add_ref(ref)
+
+    # Defensive fallback: if a malformed/older group_strategy_results payload
+    # has collected_targets but no source_refs, convert collected_targets to the
+    # compact source_ref shape expected by JB Business Agent packet.
+    for target in _as_list(inner.get("collected_targets")):
+        target_dict = _as_dict(target)
+        if not target_dict:
+            continue
+        add_ref(
+            {
+                "source_type": "jb_group_public_disclosure",
+                "target_id": target_dict.get("target_id", ""),
+                "affiliate": target_dict.get("affiliate", "JB금융지주"),
+                "reference_name": target_dict.get("reference_name", ""),
+                "reference_type": target_dict.get("reference_type", ""),
+                "official_source_type": target_dict.get("official_source_type", ""),
+                "official_url": target_dict.get("official_url", ""),
+                "strategy_axis": target_dict.get("strategy_axis", ""),
+                "linkage_scope": _as_list(target_dict.get("linkage_scope")),
+                "policy_connection": target_dict.get("policy_connection", ""),
+                "evidence_keywords": _as_list(target_dict.get("evidence_keywords")),
+            }
+        )
+    return refs
+
+
+def build_group_strategy_alignment(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    """Build a compact group strategy alignment map from group_strategy_results."""
+
+    payload = _group_strategy_results(bundle)
+    inner = _group_strategy_inner(bundle)
+    summary = _as_dict(inner.get("strategic_alignment_summary"))
+    holding = _as_dict(summary.get("JB금융지주"))
+    refs = _group_strategy_source_refs(bundle)
+    if not holding:
+        return {
+            "JB금융지주": {
+                "affiliate": "JB금융지주",
+                "alignment_status": "not_checked",
+                "has_usable_source_ref": False,
+                "source_refs": [],
+                "data_gaps": ["JB금융지주: group_strategy_results 없음"],
+            }
+        }
+    return {
+        "JB금융지주": {
+            "affiliate": "JB금융지주",
+            "client_version": payload.get("client_version", ""),
+            "target_version": payload.get("target_version", ""),
+            "alignment_status": holding.get("alignment_status", "source_ref_available"),
+            "has_usable_source_ref": bool(refs),
+            "group_strategy": holding.get("group_strategy", ""),
+            "jb_business_direction_match": holding.get("jb_business_direction_match", {}),
+            "enterprise_finance_linkage": holding.get("enterprise_finance_linkage", {}),
+            "investment_business_linkage": holding.get("investment_business_linkage", {}),
+            "group_coordination_linkage": holding.get("group_coordination_linkage", {}),
+            "law_internal_control_context": holding.get("law_internal_control_context", {}),
+            "fisis_group_capacity_context": holding.get("fisis_group_capacity_context", {}),
+            "status_by_item": inner.get("status_by_item", {}),
+            "source_refs": refs,
+            "data_gaps": _str_list(holding.get("data_gaps") or inner.get("data_gaps")),
+            "notes": _str_list(inner.get("notes")),
+        }
+    }
+
+
+def _enhance_precheck_with_group_strategy(precheck: Mapping[str, Any], group_strategy_alignment: Mapping[str, Any]) -> None:
+    """Add group strategy source_refs and basis text to JB금융지주 precheck."""
+
+    holding = _as_dict(group_strategy_alignment.get("JB금융지주"))
+    if not holding or not holding.get("has_usable_source_ref"):
+        return
+    item = precheck.get("JB금융지주")
+    if item is None:
+        return
+    refs = [_as_dict(ref) for ref in _as_list(holding.get("source_refs")) if _as_dict(ref)]
+    basis_text = "JB금융지주 그룹 전략성은 JB금융그룹 공식 IR/공시/사업보고서/지배구조/ESG public disclosure source_ref와 deal_role·router·FISIS·law 결과를 1:1 매핑해 보강했다."
+    condition_text = "기업금융 연결성은 전북은행·광주은행·JB우리캐피탈 active route와 연결하고, 투자사업 연결성은 JB자산운용·JB인베스트먼트 기준으로 보존하되 Liquidity/Risk/Customer Contract summary 확인 후 Auditor가 최종 검증한다."
+    if hasattr(item, "basis"):
+        if basis_text not in item.basis:
+            item.basis.append(basis_text)
+        if condition_text not in item.conditions:
+            item.conditions.append(condition_text)
+        for ref in refs:
+            if ref not in item.source_refs:
+                item.source_refs.append(ref)
+        for name in ["JB금융그룹 공식 IR/공시", "JB금융그룹 사업보고서", "JB금융그룹 ESG·지배구조 공시"]:
+            if name not in item.law_basis:
+                item.law_basis.append(name)
+        return
+    data = _as_dict(item)
+    data.setdefault("basis", []).append(basis_text)
+    data.setdefault("conditions", []).append(condition_text)
+    data.setdefault("source_refs", []).extend(refs)
+
 def _financial_statistics_results(bundle: Mapping[str, Any]) -> dict[str, Any]:
     return _as_dict(bundle.get("financial_statistics_results"))
 
@@ -1197,8 +1356,10 @@ def build_jb_business_agent_packet_from_bundle(
     affiliates = _routed_affiliates(bundle, routing_alignment)
     law_alignments = build_law_policy_alignment(bundle, affiliates)
     financial_statistics_alignment = build_financial_statistics_alignment(bundle, affiliates)
+    group_strategy_alignment = build_group_strategy_alignment(bundle)
     compact_financial_statistics_value = _compact_financial_statistics_value(financial_statistics_alignment)
     precheck = build_affiliate_policy_precheck(bundle, affiliates=affiliates)
+    _enhance_precheck_with_group_strategy(precheck, group_strategy_alignment)
 
     # The upstream router output can leave deferred_affiliate_candidates empty
     # while the routing matrix still marks some affiliates as deferred.  Keep the
@@ -1222,6 +1383,7 @@ def build_jb_business_agent_packet_from_bundle(
     all_risks: list[str] = []
     source_refs: list[dict[str, Any]] = []
     financial_statistics_source_refs = _financial_statistics_source_refs(financial_statistics_alignment)
+    group_strategy_source_refs = _group_strategy_source_refs(bundle)
     compact_sample_count = sum(
         int(_as_dict(item).get("usable_sample_summary_count") or 0)
         for item in financial_statistics_alignment.values()
@@ -1238,7 +1400,14 @@ def build_jb_business_agent_packet_from_bundle(
             if ref_dict and ref_dict not in source_refs:
                 source_refs.append(ref_dict)
 
+    for ref in group_strategy_source_refs:
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in source_refs:
+            source_refs.append(ref_dict)
+
     for item in financial_statistics_alignment.values():
+        all_data_gaps.extend(_str_list(_as_dict(item).get("data_gaps")))
+    for item in group_strategy_alignment.values():
         all_data_gaps.extend(_str_list(_as_dict(item).get("data_gaps")))
     missing_critical_count = len([gap for gap in all_data_gaps if "required agent" in gap or "source_ref" in gap])
     domain_label, domain_signal = _domain_from_precheck(precheck, missing_critical_count)
@@ -1292,6 +1461,15 @@ def build_jb_business_agent_packet_from_bundle(
             interpretation="JB금융지주 관점의 그룹 자산 규모·자본 구조·연결 안정성·계열사 확장 여력 context",
         ),
         make_metric_snapshot(
+            name="group_strategy_alignment",
+            value=group_strategy_alignment,
+            unit="group_strategy_alignment_map",
+            formula="group_strategy_results + deal_role + jb_affiliate_router + law_api_results + financial_statistics_results",
+            source_refs=group_strategy_source_refs,
+            missing=not bool(group_strategy_source_refs),
+            interpretation="JB금융지주 그룹 전략성, 기업금융 연결성, 투자사업 연결성, JB 사업방향/공모전 정의 1:1 매칭 보강 context",
+        ),
+        make_metric_snapshot(
             name="routing_alignment",
             value=routing_alignment.to_dict(),
             unit="routing_context",
@@ -1326,6 +1504,7 @@ def build_jb_business_agent_packet_from_bundle(
         f"법령/API source_ref {len(source_refs)}건을 계열사 정책 정합성 후보 근거로 연결했다.",
         f"금융통계정보시스템/FISIS source_ref {len(financial_statistics_source_refs)}건을 업권 여력 후보 근거로 연결했다.",
         f"FISIS statisticsInfoSearch compact sample {compact_sample_count}건을 metric snapshot으로 정규화했다.",
+        f"JB금융지주 그룹 전략성 public disclosure source_ref {len(group_strategy_source_refs)}건을 기업금융/투자사업 연결성 근거로 연결했다.",
         f"Specialist Agent summary coverage는 {coverage['found_count']}/{coverage['total_count']}이다.",
     ]
     if deferred_affiliates:
@@ -1355,6 +1534,7 @@ def build_jb_business_agent_packet_from_bundle(
         affiliate_policy_precheck=precheck,
         law_policy_alignment=law_alignments,
         financial_statistics_alignment=financial_statistics_alignment,
+        group_strategy_alignment=group_strategy_alignment,
         metric_snapshots=metric_snapshots,
         key_findings=key_findings,
         key_risks=key_risks,
@@ -1363,8 +1543,8 @@ def build_jb_business_agent_packet_from_bundle(
         data_gaps=data_gaps,
         dma_inputs=DMAInputs(
             data_coverage=float(coverage["coverage_ratio"]),
-            source_authority_score=1.0 if (source_refs and financial_statistics_source_refs) else (0.8 if source_refs or financial_statistics_source_refs else 0.5),
-            recency_score=1.0 if (source_refs or financial_statistics_source_refs) else 0.5,
+            source_authority_score=1.0 if (source_refs and financial_statistics_source_refs and group_strategy_source_refs) else (0.8 if source_refs or financial_statistics_source_refs or group_strategy_source_refs else 0.5),
+            recency_score=1.0 if (source_refs or financial_statistics_source_refs or group_strategy_source_refs) else 0.5,
             conflict_count=0,
             missing_critical_count=missing_critical_count,
             notes=[
@@ -1432,6 +1612,7 @@ __all__ = [
     "load_intake_bundle",
     "build_law_policy_alignment",
     "build_financial_statistics_alignment",
+    "build_group_strategy_alignment",
     "build_affiliate_policy_precheck",
     "build_jb_business_agent_packet_from_bundle",
     "build_jb_business_agent_payload_from_bundle",
