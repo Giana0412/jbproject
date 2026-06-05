@@ -729,433 +729,395 @@ Auditor는 JB Business Agent의 후보 의견을 그대로 최종 판단으로 �
 
 ---
 
-## 15. 최신 운영 상태: JB Business / FISIS v1.4.5
+## 15. 최종 운영 스냅샷: 2026-06-06 00:00 기준
 
-이 섹션은 2026-06-05 최신 실행 결과를 기준으로 한다. 기존 1~14번 섹션의 설계 원칙은 유지하되, 중복되거나 구버전 부록에 흩어져 있던 FISIS v1.3~v1.4.5 내용을 이 섹션 이후로 병합했다.
+이 섹션은 `team-a-JB-main(9).zip` 기준 최신 실행 결과를 반영한다. 기존 1~14번의 설계 원칙, 실행 방식, 후보 라벨 체계, Auditor handoff 원칙은 유지한다. 뒤쪽에 반복되어 있던 과거 v1.4.3/v1.4.4/v1.4.5 부록은 이 섹션부터 최신 상태 기준으로 병합한다.
 
-### 15.1 최신 실행 기준
+### 15.1 최종 정상 판정
 
-```text
-financial_statistics_api_client = jb_business_financial_statistics_api_client_v1.4.5_jb_capital_direct_sample_expansion
-financial_statistics_targets = jb_business_financial_statistics_targets_v1.4.5_jb_capital_direct_sample_expansion_policy
-network_mode = live_discovery_and_sample_fetch
-period = 202103 ~ 202603, term=Q
-max_rows = 6000
-truncation_retry_enabled = true
-company_dir = nepes
-company = 네패스
-field = 반도체
-```
+최신 실행은 정상이다. `financial_statistics_flow --skip-network`에서 FISIS 단계가 `skipped`로 표시되는 것은 실패가 아니라, 기존 `financial_statistics_results.json`을 재사용하고 Intake와 Agent만 재생성했다는 뜻이다.
 
-최신 전체 실행 명령은 다음과 같다.
+| 확인 항목 | 최신 값 | 판정 |
+|---|---|---|
+| Flow status | `completed` | 정상 |
+| FISIS 단계 | `status=skipped`, `network_mode=skipped` | 기존 FISIS 결과 재사용. 실패 아님 |
+| Intake status | `BUNDLE_READY` | 정상 |
+| Agent status | `PRELIMINARY_POLICY_PRECHECK_READY` | 정상 |
+| Agent domain | `domain_label=caution`, `domain_signal=-0.35` | Specialist summary 부족 때문에 보수적 상태 유지 |
+| Law API readiness | `law_api_results_found=true` | 정상 |
+| FISIS readiness | `financial_statistics_results_found=true` | 정상 |
+| Policy reference | `affiliate_policy_reference_loaded=true` | 정상 |
+| Law target reference | `law_target_reference_loaded=true` | 정상 |
+| Financial statistics target reference | `financial_statistics_target_reference_loaded=true` | 정상 |
+| Specialist coverage | `5/10`, `data_coverage=0.5` | 아직 보강 필요 |
+| Missing critical count | `14` | P1 required Specialist summary 부족 |
 
-```powershell
-cd C:\Agent_6.9
-$env:PYTHONPATH = "C:\Agent_6.9\src"
-$env:FISIS_API_KEY = "발급받은_FISIS_인증키"
+### 15.2 최신 버전 스냅샷
 
-python -m jb_business_agent.financial_statistics_flow `
-  --company-dir nepes `
-  --company 네패스 `
-  --field 반도체 `
-  --affiliates 전북은행,광주은행,JB우리캐피탈,JB자산운용,JB금융지주 `
-  --fetch-statistics `
-  --max-rows 6000 `
-  --json
-```
+| 영역 | 최신 버전/상태 | 의미 |
+|---|---|---|
+| Law API client | `jb_business_law_api_client_v1.3.1_internal_control_public_disclosure_targets` | 법령·감독규정 + JB금융지주 공개문서 fallback target 반영 |
+| Law target policy | `jb_business_law_targets_v1.3.1_internal_control_governance_consumer_protection_public_disclosure` | 내부통제·지배구조·금융소비자보호·공개공시 target 최신화 |
+| FISIS client | `jb_business_financial_statistics_api_client_v1.4.5_jb_capital_direct_sample_expansion` | JB우리캐피탈 direct sample 확장 반영 |
+| FISIS network mode | `live_discovery_and_sample_fetch` | 실제 API live 수집 결과 존재 |
+| Intake | `jb_business_intake_bundle_v1.3_financial_statistics_results` | Law/FISIS 결과와 routing/context를 bundle화 |
+| Agent schema | `jb_business_agent_schema_v1.0` | 계열사별 후보 의견 packet 생성 |
+| Recollection Audit | `jb_business_recollection_audit_v1.1.3_law_target_aware_internal_control` | P0/FISIS/법령 gap 해소 후 Specialist gap만 남김 |
+| Decision boundary | `final_decision_allowed=false` | 최종 판단은 Auditor/Chair 담당 |
 
-정상 기대값은 다음과 같다.
+### 15.3 최신 산출물 경로
 
-```text
-flow.status = completed
-financial_statistics_api_client.status = ok
-financial_statistics_api_client.network_mode = live_discovery_and_sample_fetch
-jb_business_intake.status = BUNDLE_READY
-jb_business_agent.status = PRELIMINARY_POLICY_PRECHECK_READY
-```
-
-API 키는 절대 README, 로그, 이슈, 커밋에 원문으로 남기지 않는다. 로그 공유 시에는 `9a5d***1a78`처럼 마스킹된 값만 사용한다.
+| 산출물 | 경로 | 역할 |
+|---|---|---|
+| Law API 결과 | `data/반도체/nepes/jb_business/law_api_results.json` | 법령·감독규정 source_ref와 manual/public disclosure target |
+| FISIS 결과 | `data/반도체/nepes/jb_business/financial_statistics_results.json` | 금융업권/계열사 여력 source_ref와 statistics sample |
+| Intake bundle | `data/반도체/nepes/jb_business/intake/jb_business_intake_bundle.json` | Deal Role, Router, Law, FISIS, Specialist hints 결합 |
+| Intake manifest | `data/반도체/nepes/jb_business/intake/jb_business_intake_manifest.json` | readiness와 upstream path 확인 |
+| Policy reference | `data/반도체/nepes/jb_business/intake/jb_business_policy_reference.md` | Law API targets + manual/internal targets 요약 |
+| FISIS reference | `data/반도체/nepes/jb_business/intake/jb_business_financial_statistics_reference.md` | FISIS API lookup targets 요약 |
+| Agent packet JSON | `data/반도체/nepes/jb_business/jb_business_agent_packet.json` | Auditor Step 3/4 입력 |
+| Agent packet MD | `data/반도체/nepes/jb_business/nepes_jb_business_agent_packet.md` | 사람이 읽는 계열사별 후보 의견 |
+| Recollection plan | `data/반도체/nepes/jb_business/recollection/jb_business_recollection_plan.json/.md` | 남은 재수집/보강 항목 |
 
 ---
 
 ## 16. 전체 데이터 흐름 구조
 
-JB Business 쪽 데이터 흐름은 “계열사 후보 라우팅”과 “공식 외부 데이터 수집”을 결합한 뒤, JB Business Agent packet으로 정리해 Auditor Step 3에 넘기는 구조다.
+### 16.1 End-to-End 흐름
 
 ```mermaid
 flowchart TD
-    A[0. deal_role\n업무 역할 분류\nR1~R6] --> B[1. jb_affiliate_router\n계열사 후보 라우팅]
-    B --> C1[JB Business Law API\n국가법령정보센터]
-    B --> C2[JB Business FISIS API\n금융통계정보시스템]
-    B --> C3[Specialist Agent Summary Hints\nfinance/tech/valuation/market/macro 등]
+    A0[0. deal_role\nR2_FACILITY_LEASING_FINANCE\n설비·리스·잔존가치 trigger] --> A1[1. jb_affiliate_router\nJB우리캐피탈 primary\n전북은행·광주은행 secondary\nJB금융지주 group coordinator\nJB자산운용·JB인베스트먼트 deferred]
 
-    C1 --> D[JB Business Intake\nintake bundle 생성]
-    C2 --> D
-    C3 --> D
-    A --> D
-    B --> D
+    A1 --> L0[law_targets.py\n법령·감독규정 API target\nmanual/public disclosure target]
+    A1 --> F0[financial_statistics_targets.py\n은행·여전·자산운용·금융지주 FISIS target]
 
-    D --> E[JB Business Agent\npreliminary candidate opinion]
-    E --> F[Auditor Step 3\nPolicy/Affiliate Fit]
-    E --> G[Auditor Step 4\nDMA reconciliation input]
-    F --> H[Chair Report]
-    G --> H
+    L0 --> L1[law_api_client.py\n국가법령정보센터 Open API]
+    L0 --> L2[manual_reference_targets\n내부통제규정\nJB금융그룹 지배구조 보고서\nESG/환경·사회 리스크\nIR/경영공시]
 
-    E -.최종 판단 아님.-> I[Final decision owner\nAuditor/Chair]
+    F0 --> F1[financial_statistics_api_client.py\nFISIS companySearch\nstatisticsListSearch\nstatisticsInfoSearch]
+
+    L1 --> L3[law_api_results.json\nfetched_targets 10건\nlaw_api source_ref]
+    L2 --> L3
+    F1 --> F2[financial_statistics_results.json\nsource_ref 385건\ncompact sample 37건]
+
+    A0 --> I0[JB Business Intake]
+    A1 --> I0
+    L3 --> I0
+    F2 --> I0
+    S0[Specialist Agent packets\nfinance/tech/valuation/market/macro 등] --> I0
+
+    I0 --> I1[jb_business_intake_bundle.json\nreadiness all true]
+    I1 --> R0[rules.py]
+    R0 --> R1[routing_alignment]
+    R0 --> R2[law_policy_alignment]
+    R0 --> R3[financial_statistics_alignment]
+    R0 --> R4[affiliate_policy_precheck]
+    R0 --> R5[metric_snapshots]
+    R0 --> R6[dma_inputs]
+
+    R1 --> P0[jb_business_agent_packet.json\nPRELIMINARY_POLICY_PRECHECK_READY]
+    R2 --> P0
+    R3 --> P0
+    R4 --> P0
+    R5 --> P0
+    R6 --> P0
+
+    P0 --> AU3[Auditor Step 3\nPolicy/Affiliate Fit]
+    P0 --> AU4[Auditor Step 4\nDMA Reconciliation]
+    AU3 --> CH[Chair\n최종 보고서]
+    AU4 --> CH
 ```
 
-계열사별 데이터 소유권은 다음처럼 분리한다.
+### 16.2 법령/API와 공개문서 fallback 흐름
 
 ```mermaid
 flowchart LR
-    subgraph JB[JB Business Agent owns]
-      JB1[계열사별 정책 기준]
-      JB2[법령/감독규정 source_ref]
-      JB3[FISIS 업권/계열사 여력 데이터]
-      JB4[라우팅 정합성]
-      JB5[preliminary candidate opinion]
-    end
+    LT[law_targets.py] --> FT[fetched_targets\nAPI lookup=true]
+    LT --> MT[manual_reference_targets\nAPI lookup=false]
 
-    subgraph SP[Specialist Agents own]
-      S1[Risk\n감사의견/소송/제재/거래정지]
-      S2[Credit & Collateral\n담보/보증/우발부채]
-      S3[Facility & Leasing\nCAPEX/장비/잔존가치]
-      S4[Customer Contract\n주요 고객/수주/공급계약]
-      S5[Liquidity\n거래대금/시총/편입 한도]
-    end
+    FT --> LAW[국가법령정보센터 Open API]
+    LAW --> SR[law_api source_refs\n전북은행 1\n광주은행 1\nJB우리캐피탈 1\nJB금융지주 7]
 
-    JB --> AUD[Auditor]
-    SP --> AUD
-    AUD --> CH[Chair]
+    MT --> PUB[공개문서 fallback\nJB금융그룹 홈페이지\n경영공시\n지배구조 보고서\nESG 보고서\nIR 자료]
+    PUB --> MR[manual/public disclosure refs\nJB금융지주 4]
+
+    SR --> B[jb_business_intake_bundle]
+    MR --> B
+    B --> A[jb_business_agent_packet]
 ```
 
-JB Business Agent는 최종 승인/조건부 승인/유보·보완요청/부결을 확정하지 않는다. 계열사별 후보 의견, 보강 요청, source_ref, DMA 입력값만 만든다.
+### 16.3 FISIS direct sample 흐름
+
+```mermaid
+flowchart TD
+    T[financial_statistics_targets.py] --> C[companySearch\nfinanceCd 식별]
+    C --> L[statisticsListSearch\n권역·분류·listNo 탐색]
+    L --> I[statisticsInfoSearch\n직접 sample 조회]
+
+    I --> B1[은행권\n전북은행 10건\n광주은행 10건]
+    I --> B2[여전업권\nJB우리캐피탈 6건]
+    I --> B3[자산운용권\nJB자산운용 4건]
+    I --> B4[금융지주\nJB금융지주 7건]
+
+    B1 --> M[financial_statistics_compact_samples]
+    B2 --> M
+    B3 --> M
+    B4 --> M
+    M --> P[jb_business_agent_packet]
+```
 
 ---
 
-## 17. 최신 FISIS 수집 결과 요약
+## 17. 최신 Law API 수집 결과: v1.3.1
 
-최신 v1.4.5 기준 FISIS 긴급 미수집 항목은 없다. `recollection_audit` 기준 P0는 0이며, FISIS truncation P3도 `--max-rows 6000` 재조회 이후 내려간 상태다.
+### 17.1 수집 상태 요약
 
-| 계열사 | FISIS partDiv | financeCd / financeNm | direct sample 상태 | 해석 |
+| 구분 | 최신 결과 |
+|---|---:|
+| `law_api_client_version` | `jb_business_law_api_client_v1.3.1_internal_control_public_disclosure_targets` |
+| `law_target_version` | `jb_business_law_targets_v1.3.1_internal_control_governance_consumer_protection_public_disclosure` |
+| network mode | `live` |
+| API key 저장 | 원문 저장하지 않고 masked OC만 저장 |
+| fetched targets | 10건 |
+| manual/public disclosure targets | 4건 |
+| packet 연결 law/API source_ref | 10건 |
+
+### 17.2 API fetched targets 10건
+
+| 계열사 | target | api_target | 연결 목적 |
+|---|---|---|---|
+| 전북은행 | 은행업감독업무시행세칙 제48조 | `admrul` | 기업여신 심사·승인·사후관리 내부시스템 기준 |
+| 광주은행 | 은행업감독업무시행세칙 제48조 | `admrul` | 기업여신 심사·승인·사후관리 내부시스템 기준 |
+| JB우리캐피탈 | 여신전문금융업감독규정 | `admrul` | 리스자산·자산건전성·거래처 신용상태·경영내용 검토 기준 |
+| JB금융지주 | 금융지주회사법 시행령 제11조 | `law` | 자회사 업무지원·그룹 전략·계열사 배분 근거 |
+| JB금융지주 | 금융지주회사감독규정 | `admrul` | 자회사등 관리·내부통제·위험관리·그룹 리스크 |
+| JB금융지주 | 금융회사의 지배구조에 관한 법률 | `law` | 이사회·준법감시·내부통제기준·위험관리기준 |
+| JB금융지주 | 금융회사의 지배구조에 관한 법률 시행령 | `law` | 금융회사 범위·업무집행책임자·내부통제/위험관리 세부 기준 |
+| JB금융지주 | 금융회사지배구조감독규정 | `admrul` | 지배구조 내부규범·내부통제기준·위험관리기준·공시 |
+| JB금융지주 | 금융소비자 보호에 관한 법률 | `law` | 금융소비자 보호·금융상품판매업자 준수사항·내부통제기준 |
+| JB금융지주 | 금융소비자 보호에 관한 감독규정 | `admrul` | 금융소비자 보호 내부통제·영업행위 준수·분쟁 예방 |
+
+### 17.3 JB금융지주 manual/public disclosure targets 4건
+
+아래 항목은 국가법령정보센터 API로 내려받는 법령 원문이 아니라, JB금융그룹의 공개 공시 문서 또는 내부 정책 문서로 보강해야 하는 reference target이다. 따라서 `fetched_targets`가 아니라 `manual_reference_targets`에 들어가는 것이 정상이다.
+
+| target_id | reference_name | api_target | reference_type | 수집 방법 |
 |---|---|---|---|---|
-| 전북은행 | A 국내은행 | `0010022 / 전북은행` | usable compact sample 확보 | 은행 기업여신 여력·건전성 context |
-| 광주은행 | A 국내은행 | `0010019 / 광주은행` | usable compact sample 확보 | 은행 기업여신 여력·건전성 context |
-| JB우리캐피탈 | T 할부금융사 | `0010267 / 제이비우리캐피탈㈜` | v1.4.5에서 6개 direct sample 확보 | 비카드여전 재무상태·자산건전성·리스/대출 운용 context |
-| JB자산운용 | G 자산운용사 | `0011974 / 제이비자산운용` | usable compact sample 확보 | 자산운용사 재무상태·업권 안정성 context |
-| JB금융지주 | L 금융지주회사 | `0013406 / JB금융지주` | usable compact sample 확보 | 그룹 자산 규모·자본 구조·연결 안정성 context |
-| JB인베스트먼트 | 직접 target 아님 | manual linkage | FISIS 직접 sample 대상 아님 | Tech/IP, Customer Contract, Valuation, Liquidity, Risk 결과 연결 |
+| `jb_financial_group_internal_control_reference` | 내부통제규정 및 그룹 위험관리 기준 | `manual_or_internal_reference` | `internal_control_reference` | 내부 정책 table 또는 공개된 위험관리/내부통제 설명과 연결 |
+| `jb_financial_group_governance_report_public_disclosure` | JB금융그룹 지배구조 보고서 | `public_disclosure_reference` | `public_disclosure_governance_report` | JB금융그룹 홈페이지, 경영공시, 지배구조 보고서 PDF |
+| `jb_financial_group_esg_environment_social_risk_public_disclosure` | JB금융그룹 ESG 보고서 및 환경·사회 리스크 관리 기준 | `public_disclosure_reference` | `public_disclosure_esg_report` | ESG 보고서, 지속가능경영보고서, 환경·사회 리스크 관리 문서 |
+| `jb_financial_group_ir_management_disclosure_reference` | JB금융그룹 IR/경영공시 | `public_disclosure_reference` | `public_disclosure_ir_management` | IR 자료, 경영공시, 사업보고서, 그룹 전략 설명 자료 |
 
-### 17.1 은행 계열: 전북은행 / 광주은행
-
-수집 목적은 딥테크 기업여신 검토 시 은행권의 대출 건전성, 연체율, 유동성, 자본적정성 환경을 함께 반영하는 것이다.
-
-주요 FISIS 수집 범위는 다음과 같다.
+### 17.4 해석 기준
 
 ```text
-SA003 요약재무상태표(자산-은행계정)
-SA004 요약재무상태표(부채 및 자본-은행계정)
-SA021 요약손익계산서(은행계정)
-SA022 연결재무상태표(자산)
-SA023 연결재무상태표(부채 및 자본)
-SA024 연결손익계산서
-SA029~SA033 부문별 손익
-SA014 자본적정성
-SA018 유동성
-SA040 연체율
-SA041 고정이하여신
-SA044~SA047 유형별 대출채권
+- 법령/API source_ref는 정책·감독규정 정합성의 근거다.
+- manual/public disclosure target은 법령 API로 해결되지 않는 그룹 실제 운영 기준을 확인하기 위한 fallback이다.
+- JB금융지주 내부통제·지배구조·금융소비자보호 축은 fetched_targets 7건 + manual_reference_targets 4건으로 보강한다.
+- 단, JB Business Agent가 이 근거만으로 최종 승인 또는 부결을 확정하지 않는다.
 ```
-
-최신 보강 사항:
-
-```text
-- 기존 SA004 truncation 의심은 --max-rows 6000 재조회 이후 sample_truncated=false로 내려간다.
-- latest_sample_period는 202512로 확인한다.
-- 전북은행/광주은행 FISIS data_gaps는 없다.
-```
-
-### 17.2 JB우리캐피탈: v1.4.5 direct sample 확장
-
-v1.4.5의 핵심 변경은 JB우리캐피탈 direct sample이 `ST021` 중심에서 아래 6개 표로 확장된 것이다.
-
-| metric_id | listNo | 의미 | 최신 확인 상태 |
-|---|---|---|---|
-| `non_card_credit_finance_balance_sheet` | `ST103` | 요약재무상태표(자산), 비카드여전/할부금융사 | success |
-| `non_card_credit_finance_balance_sheet` | `ST104` | 요약재무상태표(부채 및 자본), 비카드여전/할부금융사 | success |
-| `credit_finance_asset_quality` | `ST117` | 여신건전성, 연체채권비율 | success |
-| `credit_finance_loan_lease_operations` | `ST021` | 부문별 자산현황, 대출채권 | success |
-| `credit_finance_loan_lease_operations` | `ST109` | 부문별 자산현황, 리스자산 | success |
-| `credit_finance_loan_lease_operations` | `ST114` | 부문별 손익, 리스부문 | success |
-
-이 변경으로 JB우리캐피탈은 설비금융·리스 후보 검토 시 다음을 직접 볼 수 있다.
-
-```text
-- 비카드여전사 자산·부채·자본 구조
-- 자산건전성 및 연체채권비율
-- 대출채권 운용 규모
-- 리스자산 운용 규모
-- 리스부문 손익 구조
-```
-
-검증 명령은 다음과 같다.
-
-```powershell
-$fsPath = "data\반도체\nepes\jb_business\financial_statistics_results.json"
-$fs = [System.IO.File]::ReadAllText(
-  (Resolve-Path $fsPath),
-  [System.Text.Encoding]::UTF8
-) | ConvertFrom-Json
-
-$capital = $fs.financial_statistics_results.fetched_targets |
-  Where-Object { $_.affiliate -eq "JB우리캐피탈" }
-
-$capital.statistics_samples |
-  Select-Object metric_id, list_no, lookup_status, total_count, finance_cd, finance_nm |
-  Format-Table -AutoSize
-```
-
-정상 기대값:
-
-```text
-ST103 success
-ST104 success
-ST117 success
-ST021 success
-ST109 success
-ST114 success
-```
-
-### 17.3 JB자산운용
-
-과거에는 `SG208`, `SG102`, `SG002`, `SG004`, `SG205`가 no rows 또는 legacy/대체표로 남았지만, 최신 정책에서는 반복 재호출하지 않는다.
-
-현재 해석은 다음과 같다.
-
-```text
-- SG202 최신 자산운용사 재무상태 sample을 우선 사용한다.
-- SG038 / SG025 / SG033 관련 최신 표를 업권 안정성 proxy로 사용한다.
-- SG208 / SG102 / SG002 / SG004는 legacy/대체표로 간주한다.
-- SG205는 관련 최신 FISIS 표로 해결된 것으로 처리한다.
-- KOFIA API는 필수가 아니며, 자동화 고도화 시에만 활용신청을 검토한다.
-```
-
-### 17.4 JB금융지주
-
-JB금융지주는 금융지주회사 `partDiv=L`의 공식 지원 listNo를 사용한다.
-
-```text
-SL003 요약연결재무상태표(자산)
-SL004 요약연결재무상태표(부채 및 자본)
-SL006 요약연결손익계산서
-SL007 요약연결현금흐름표
-SL008 자본적정성
-SL009 여신건전성
-SL026 자본적정성현황
-```
-
-`partDiv=L, smlDiv=D`, `partDiv=G, smlDiv=P` 같은 조합은 공식 미지원 조합이면 반복 호출하지 않는다. 이 경우 DART/OpenDART, JB금융그룹 IR, 지배구조/ESG/경영공시로 보완한다.
 
 ---
 
-## 18. JB Business Intake와 Agent 산출물 연결
+## 18. 최신 FISIS 수집 결과: v1.4.5
 
-최신 실행 기준 Intake와 Agent는 정상 생성된다.
+### 18.1 전체 요약
+
+| 구분 | 최신 결과 |
+|---|---:|
+| FISIS client | `jb_business_financial_statistics_api_client_v1.4.5_jb_capital_direct_sample_expansion` |
+| API source | 금융통계정보시스템 FISIS Open API |
+| period | `202103~202603`, 최신 확정 분기 정책 |
+| network mode | `live_discovery_and_sample_fetch` |
+| packet source_ref | 385건 |
+| compact sample | 37건 |
+| unresolved FISIS gap | 0건 |
+| truncation gap | 0건 |
+| JB우리캐피탈 direct sample | 6건으로 확장 |
+
+### 18.2 계열사별 FISIS sample
+
+| 계열사 | financeCd / financeNm | sample 수 | listNo | 해석 |
+|---|---|---:|---|---|
+| 전북은행 | `0010022 / 전북은행` | 10 | `SA023`, `SA004`, `SA029`, `SA030`, `SA014`, `SA018`, `SA040`, `SA044`, `SA041`, `SA045` | 은행권 재무상태, 손익, 자본적정성, 유동성, 연체율, 고정이하여신, 유형별 대출채권 |
+| 광주은행 | `0010019 / 광주은행` | 10 | `SA023`, `SA004`, `SA029`, `SA030`, `SA014`, `SA018`, `SA040`, `SA044`, `SA041`, `SA045` | 전북은행과 동일한 은행권 기업여신 환경 지표 |
+| JB우리캐피탈 | `0010267 / 제이비우리캐피탈㈜` | 6 | `ST103`, `ST104`, `ST117`, `ST021`, `ST109`, `ST114` | 비카드여전사 재무상태, 자산건전성, 대출채권, 리스자산, 리스부문 손익 |
+| JB자산운용 | `0011974 / 제이비자산운용` | 4 | `SG202`, `SG038`, `SG025`, `SG033` | 자산운용사 재무상태와 업권 안정성 |
+| JB금융지주 | `0013406 / JB금융지주` | 7 | `SL003`, `SL004`, `SL008`, `SL026`, `SL009`, `SL006`, `SL007` | 그룹 자산 규모, 자본 구조, 연결 안정성, 계열사별 업권 취급 여력 map |
+| JB인베스트먼트 | FISIS 직접 target 없음 | 0 | - | FISIS 직접 수치가 아니라 Tech/IP, Customer Contract, Valuation, Liquidity, Risk 등 Specialist output linkage가 중심 |
+
+### 18.3 JB우리캐피탈 direct sample 보강 결과
+
+기존에는 JB우리캐피탈 direct sample이 `ST021` 중심으로만 잡혔으나, v1.4.5에서는 다음 6개 sample이 모두 직접 조회된다.
+
+| listNo | metric_id | total_count | 활용 목적 |
+|---|---|---:|---|
+| `ST103` | `non_card_credit_finance_balance_sheet` | 2,480 | 비카드여전/할부금융사 재무상태표 자산 |
+| `ST104` | `non_card_credit_finance_balance_sheet` | 1,840 | 비카드여전/할부금융사 재무상태표 부채·자본 |
+| `ST117` | `credit_finance_asset_quality` | 140 | 여전업 자산건전성, 여신건전성, 연체채권비율 |
+| `ST021` | `credit_finance_loan_lease_operations` | 400 | 대출채권 운용 현황 |
+| `ST109` | `credit_finance_loan_lease_operations` | 360 | 리스자산 운용 현황 |
+| `ST114` | `credit_finance_loan_lease_operations` | 340 | 리스부문 손익 |
+
+### 18.4 해결된 FISIS 이슈
 
 ```text
-intake_version = jb_business_intake_bundle_v1.3_financial_statistics_results
-intake.status = BUNDLE_READY
-agent.status = PRELIMINARY_POLICY_PRECHECK_READY
-agent.domain_label = caution
-agent.domain_signal = -0.35
+- JB자산운용 SG208/SG102/SG002/SG004 empty issue: 최신/관련 표로 해결 또는 legacy 반복 호출 중단
+- JB자산운용 SG205 single gap: 관련 최신 표 SG038/SG025/SG033 등으로 resolved 처리
+- 전북은행 SA004, 광주은행 SA004, JB자산운용 SG202 truncation: max_rows 6000 및 retry-aware compaction으로 해결
+- JB금융지주 L-D/G-P no rows: 공식 미지원 조합으로 반복 재호출하지 않고 notes/fallback 처리
+- JB우리캐피탈 direct sample 부족: ST103/ST104/ST117/ST021/ST109/ST114로 보강 완료
 ```
-
-핵심 경로는 다음과 같다.
-
-```text
-data/<field>/<company_dir>/jb_business/financial_statistics_results.json
-  -> data/<field>/<company_dir>/jb_business/intake/jb_business_intake_bundle.json
-  -> data/<field>/<company_dir>/jb_business/jb_business_agent_packet.json
-```
-
-최신 네패스 예시는 다음과 같다.
-
-```text
-data/반도체/nepes/jb_business/financial_statistics_results.json
-data/반도체/nepes/jb_business/intake/jb_business_intake_bundle.json
-data/반도체/nepes/jb_business/jb_business_agent_packet.json
-```
-
-Agent packet에서 계열사별 후보는 다음처럼 해석한다.
-
-| 계열사 | route_type | 현재 candidate label | 의미 |
-|---|---|---|---|
-| JB우리캐피탈 | primary | supplement_request_candidate | 설비금융·리스 1차 후보이나 Facility/Credit/Risk 보강 필요 |
-| 전북은행 | secondary | supplement_request_candidate | 은행 시설자금/기업여신 공동검토 후보이나 Credit/Contract/Risk 보강 필요 |
-| 광주은행 | secondary | supplement_request_candidate | 은행 공동검토 후보이나 Credit/Contract/Risk 보강 필요 |
-| JB금융지주 | group_coordinator | conditional_candidate | 그룹 관제/계열사 배분 후보이나 Risk/내부통제 보강 필요 |
-| JB자산운용 | deferred | supplement_request_candidate | 포트폴리오 편입은 후순위이며 Liquidity/Risk 보강 필요 |
-| JB인베스트먼트 | deferred | supplement_request_candidate | 전략투자는 후순위이며 Customer Contract/Risk/Liquidity 보강 필요 |
 
 ---
 
-## 19. Recollection Audit 최신 해석
+## 19. 최신 JB Business Agent packet 해석
 
-최신 v1.4.5 결과 기준 `recollection_audit`의 큰 결론은 다음과 같다.
+### 19.1 Packet 요약
 
-```text
-P0 긴급 FISIS missing: 없음
-FISIS truncation P3: 없음
-JB우리캐피탈 direct sample 부족: 해결
-남은 핵심 문제: Specialist summary 부족 + JB금융지주 내부통제 보강
+| 항목 | 최신 값 |
+|---|---|
+| status | `PRELIMINARY_POLICY_PRECHECK_READY` |
+| company | `네패스` |
+| field | `반도체` |
+| primary role | `R2_FACILITY_LEASING_FINANCE` |
+| primary affiliate | `JB우리캐피탈` |
+| secondary affiliates | `전북은행`, `광주은행` |
+| group coordinator | `JB금융지주` |
+| deferred affiliates | `JB자산운용`, `JB인베스트먼트` |
+| joint review | `true` |
+| domain_label | `caution` |
+| domain_signal | `-0.35` |
+| law/API source_ref | 10건 |
+| FISIS source_ref | 385건 |
+| FISIS compact sample | 37건 |
+| Specialist coverage | 5/10 |
+| missing critical count | 14 |
+
+### 19.2 계열사별 후보 의견
+
+| 계열사 | route_type | candidate_label | 현재 근거 | 남은 보강 |
+|---|---|---|---|---|
+| 전북은행 | `secondary` | `supplement_request_candidate` | 은행업감독업무시행세칙, 은행권 FISIS 10건, Finance/Macro summary | `credit_collateral`, `customer_contract`, `risk` required |
+| 광주은행 | `secondary` | `supplement_request_candidate` | 은행업감독업무시행세칙, 은행권 FISIS 10건, Finance/Macro summary | `credit_collateral`, `customer_contract`, `risk` required |
+| JB우리캐피탈 | `primary` | `supplement_request_candidate` | 여신전문금융업감독규정, 여전업 FISIS 6건, Finance/Macro summary | `facility_leasing`, `credit_collateral`, `risk` required, `customer_contract` supporting |
+| JB자산운용 | `deferred` | `supplement_request_candidate` | 자산운용 FISIS 4건, Valuation/Market/Macro summary | `liquidity`, `risk` required, active route 아님 |
+| JB인베스트먼트 | `deferred` | `supplement_request_candidate` | Tech/Valuation/Market/Macro summary, 전략투자 manual linkage | `customer_contract`, `risk` required, `liquidity` supporting, active route 아님 |
+| JB금융지주 | `group_coordinator` | `conditional_candidate` | 금융지주 법령 7건, manual/public disclosure target 4건, FISIS 7건, Macro/Finance/Tech/Valuation/Market summary | `risk` required, `credit_collateral`, `facility_leasing`, `liquidity` supporting |
+
+### 19.3 DMA 입력 해석
+
+```json
+{
+  "data_coverage": 0.5,
+  "source_authority_score": 1.0,
+  "recency_score": 1.0,
+  "conflict_count": 0,
+  "missing_critical_count": 14
+}
 ```
 
-요약 수치:
+해석:
 
 ```text
-total_items = 26
-recollection_needed_count = 20
-P1 = 14
-P2 = 6
-INFO = 6
-missing_specialist_summary = 19
-official_fallback_required = 1
-collected_usable = 5
-manual_agent_output_linkage = 1
+- source_authority_score=1.0: Law API와 FISIS source_ref가 공식 출처 기반으로 연결됨.
+- recency_score=1.0: 최신 확정 기간 기준의 FISIS/Law data가 반영됨.
+- conflict_count=0: JB Business 내부 근거 간 충돌 없음.
+- data_coverage=0.5: 10개 Specialist check 중 5개만 존재.
+- missing_critical_count=14: P1 required Specialist summary 부족이 남아 있음.
 ```
 
-P1 required missing summary는 다음 14건이다.
+---
 
-| owner_agent | 건수 | 주요 대상 |
+## 20. Recollection Audit 최신 해석
+
+### 20.1 요약
+
+| 구분 | 최신 결과 |
+|---|---:|
+| audit_version | `jb_business_recollection_audit_v1.1.3_law_target_aware_internal_control` |
+| total_items | 25 |
+| recollection_needed_count | 19 |
+| P0 | 0 |
+| P1 | 14 |
+| P2 | 5 |
+| INFO | 6 |
+| missing_specialist_summary | 19 |
+| collected_usable | 5 |
+| manual_agent_output_linkage | 1 |
+
+### 20.2 우선순위별 해석
+
+```text
+P0: 없음
+- 긴급 FISIS missing 없음
+- Law/API target 부족 없음
+- JB금융지주 내부통제·지배구조·금융소비자보호는 law target + manual/public disclosure target으로 보강 완료
+
+P1: 14건
+- required Specialist summary 누락
+- Auditor/Chair 전에 우선 재수집 필요
+
+P2: 5건
+- supporting Specialist summary 누락
+- P1 이후 후속 보강
+
+INFO: 6건
+- FISIS collected_usable 5건 + JB인베스트먼트 manual linkage 1건
+- 재수집 대상 아님
+```
+
+### 20.3 P1 required missing_specialist_summary 14건
+
+| owner_agent | 건수 | 대상 |
 |---|---:|---|
-| Risk | 6 | 전북은행, 광주은행, JB우리캐피탈, JB자산운용, JB인베스트먼트, JB금융지주 |
-| Credit & Collateral | 3 | 전북은행, 광주은행, JB우리캐피탈 |
-| Customer Contract | 3 | 전북은행, 광주은행, JB인베스트먼트 |
-| Facility & Leasing | 1 | JB우리캐피탈 |
-| Liquidity | 1 | JB자산운용 |
+| `risk` | 6 | 전북은행, 광주은행, JB우리캐피탈, JB자산운용, JB인베스트먼트, JB금융지주 |
+| `credit_collateral` | 3 | 전북은행, 광주은행, JB우리캐피탈 |
+| `customer_contract` | 3 | 전북은행, 광주은행, JB인베스트먼트 |
+| `facility_leasing` | 1 | JB우리캐피탈 |
+| `liquidity` | 1 | JB자산운용 |
 
-P2 supporting missing summary는 다음 5건이다.
+### 20.4 P2 supporting missing_specialist_summary 5건
 
-| owner_agent | 건수 | 주요 대상 |
+| owner_agent | 건수 | 대상 |
 |---|---:|---|
-| Liquidity | 2 | JB금융지주, JB인베스트먼트 |
-| Credit & Collateral | 1 | JB금융지주 |
-| Customer Contract | 1 | JB우리캐피탈 |
-| Facility & Leasing | 1 | JB금융지주 |
+| `liquidity` | 2 | JB금융지주, JB인베스트먼트 |
+| `credit_collateral` | 1 | JB금융지주 |
+| `facility_leasing` | 1 | JB금융지주 |
+| `customer_contract` | 1 | JB우리캐피탈 |
 
-추가로 P2에는 JB금융지주 내부통제·지배구조·금융소비자보호 보강 target 1건이 있다.
+### 20.5 공식 재수집 방법
 
----
-
-## 20. 남은 데이터 보강 계획
-
-FISIS 자체는 닫혔고, 남은 것은 Specialist summary와 정책 보강이다.
-
-### 20.1 Risk Agent: 최우선
-
-대상은 6개 계열사 전체다.
-
-공식 출처:
-
-```text
-DART/OpenDART 감사보고서·사업보고서
-KRX/KIND 거래정지, 관리종목, 불성실공시
-금융감독원/거래소 공시
-```
-
-수집 항목:
-
-```text
-감사의견
-계속기업 불확실성
-소송/제재
-거래정지
-관리종목
-불성실공시
-상장폐지 위험
-```
-
-### 20.2 Credit & Collateral
-
-주요 대상은 전북은행, 광주은행, JB우리캐피탈이다. JB금융지주는 supporting으로 본다.
-
-```text
-DART 사업보고서/분기보고서 주석
-담보제공자산
-지급보증
-우발부채
-차입약정
-담보권 설정 가능성
-```
-
-### 20.3 Facility & Leasing
-
-주요 대상은 JB우리캐피탈이다. JB금융지주는 supporting으로 본다.
-
-```text
-DART CAPEX / 유형자산 / 주요사항보고서
-조달청 나라장터/G2B 가격정보·입찰공고
-회사 IR / 장비 도입 자료
-CAPEX 계획
-장비 목록
-설비 도입 일정
-잔존가치 proxy
-```
-
-### 20.4 Customer Contract
-
-주요 대상은 전북은행, 광주은행, JB인베스트먼트다. JB우리캐피탈은 supporting으로 본다.
-
-```text
-DART 사업보고서 주요 고객
-단일판매·공급계약 공시
-수주잔고
-매출채권 주석
-매출 집중도
-매출채권 회수 가능성
-```
-
-### 20.5 Liquidity
-
-주요 대상은 JB자산운용이다. JB금융지주와 JB인베스트먼트는 supporting으로 본다.
-
-```text
-KRX 일별 시세
-거래대금
-거래량
-상장주식수
-시가총액
-회전율
-변동성
-편입 가능 한도
-```
-
-### 20.6 JB금융지주 내부통제·지배구조·금융소비자보호
-
-JB Business Agent가 직접 보강한다.
-
-```text
-국가법령정보센터 Open API
-금융위원회/금융감독원 규정
-JB금융그룹 지배구조 보고서
-JB금융그룹 ESG 보고서
-JB금융그룹 IR/경영공시
-```
-
-`law_targets.py` 보강 후보:
-
-```text
-금융지주회사감독규정
-금융회사의 지배구조에 관한 법률
-금융소비자보호 관련 내부통제 기준
-JB금융그룹 ESG/환경·사회 리스크 관리 기준
-```
+| Agent | 공식 출처 | 수집 항목 |
+|---|---|---|
+| Risk | DART/OpenDART 감사보고서·사업보고서, KRX 거래정지/관리종목/불성실공시, 금융감독원/거래소 공시 | 감사의견, 계속기업 불확실성, 소송·제재, 거래정지, 관리종목, 불성실공시 |
+| Credit & Collateral | DART 사업보고서·분기보고서 주석 | 담보제공자산, 지급보증, 우발부채, 차입약정, 담보권 설정 가능성 |
+| Facility & Leasing | DART CAPEX·유형자산·주요사항보고서, 조달청 나라장터/G2B, 회사 IR | CAPEX 계획, 장비 목록, 설비투자 목적, 가격/입찰 proxy, 잔존가치 proxy |
+| Customer Contract | DART 사업보고서 주요 고객/수주/매출채권 주석, 단일판매·공급계약 공시, 수주잔고 공시 | 주요 고객, 수주잔고, 공급계약, 매출채권 회수위험 |
+| Liquidity | KRX 일별 시세·거래대금·거래량·상장주식수·시가총액, pykrx | 일평균 거래대금, 거래량, 회전율, 시가총액, 변동성, 편입 가능 한도 |
 
 ---
 
 ## 21. 운영 명령어 모음
 
-### 21.1 FISIS 전체 재수집 + Intake + Agent 재생성
+### 21.1 전체 Law API 재수집
+
+```powershell
+cd C:\Agent_6.9
+$env:PYTHONPATH = "C:\Agent_6.9\src"
+$env:LAW_OPEN_API_OC = "발급받은_국가법령정보센터_OC"
+
+python -m jb_business_agent.law_api_client `
+  --company-dir nepes `
+  --company 네패스 `
+  --field 반도체 `
+  --affiliates 전북은행,광주은행,JB우리캐피탈,JB금융지주 `
+  --fetch-detail `
+  --max-items 10
+```
+
+### 21.2 전체 FISIS 재수집
 
 ```powershell
 cd C:\Agent_6.9
@@ -1172,24 +1134,21 @@ python -m jb_business_agent.financial_statistics_flow `
   --json
 ```
 
-### 21.2 JB우리캐피탈 direct sample 확인
+### 21.3 FISIS 네트워크 호출 없이 Intake/Agent만 재생성
 
 ```powershell
-$fsPath = "data\반도체\nepes\jb_business\financial_statistics_results.json"
-$fs = [System.IO.File]::ReadAllText(
-  (Resolve-Path $fsPath),
-  [System.Text.Encoding]::UTF8
-) | ConvertFrom-Json
+cd C:\Agent_6.9
+$env:PYTHONPATH = "C:\Agent_6.9\src"
 
-$capital = $fs.financial_statistics_results.fetched_targets |
-  Where-Object { $_.affiliate -eq "JB우리캐피탈" }
-
-$capital.statistics_samples |
-  Select-Object metric_id, list_no, lookup_status, total_count, finance_cd, finance_nm |
-  Format-Table -AutoSize
+python -m jb_business_agent.financial_statistics_flow `
+  --company-dir nepes `
+  --company 네패스 `
+  --field 반도체 `
+  --skip-network `
+  --json
 ```
 
-### 21.3 Recollection Audit 재생성
+### 21.4 Recollection Audit 재생성
 
 ```powershell
 cd C:\Agent_6.9
@@ -1202,36 +1161,40 @@ python -m jb_business_agent.recollection_audit `
   --json
 ```
 
-### 21.4 Agent packet 확인
+### 21.5 PowerShell QA 스니펫
 
 ```powershell
 $packetPath = "data\반도체\nepes\jb_business\jb_business_agent_packet.json"
-$packet = [System.IO.File]::ReadAllText(
-  (Resolve-Path $packetPath),
-  [System.Text.Encoding]::UTF8
-) | ConvertFrom-Json
+$packet = [System.IO.File]::ReadAllText((Resolve-Path $packetPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 
 $packet.status
-$packet.summary
-$packet.routing_alignment
-$packet.affiliate_policy_precheck."JB우리캐피탈".data_gaps
-$packet.metric_snapshots | Where-Object { $_.name -eq "financial_statistics_compact_samples" }
+$packet.key_findings
+$packet.dma_inputs
+$packet.financial_statistics_alignment."JB우리캐피탈".sample_summaries |
+  Select-Object metric_id, list_no, lookup_status, total_count, latest_sample_period
+```
+
+```powershell
+$lawPath = "data\반도체\nepes\jb_business\law_api_results.json"
+$law = [System.IO.File]::ReadAllText((Resolve-Path $lawPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$law.law_api_results.manual_reference_targets |
+  Where-Object { $_.affiliate -eq "JB금융지주" } |
+  Select-Object target_id, reference_name, api_target, reference_type, article_hint |
+  Format-Table -AutoSize
 ```
 
 ---
 
-## 22. README 병합 기준
+## 22. README 병합 및 중복 정리 기준
 
-이 README는 다음 원칙으로 관리한다.
+이 README는 기존 1~14번의 원 설계 문서를 유지하고, 뒤쪽 운영 부록만 최신 실행 결과 기준으로 병합한다.
 
 ```text
-- Agent 이름은 반드시 JB Business Agent로 쓴다.
-- JB Fit Agent라는 이름은 쓰지 않는다.
-- 기존 1~14번 핵심 설계 문서는 유지한다.
-- 중복 append로 반복된 1~14번 섹션은 제거하고 하나로 병합한다.
-- v1.3, v1.4.2, v1.4.3, v1.4.4 내용은 v1.4.5 기준 운영 섹션으로 통합한다.
-- FISIS에서 공식적으로 없는 조합은 추정하지 않고 unsupported_fisis_category 또는 official_fallback_required로 남긴다.
-- JB Business Agent는 최종 의사결정자가 아니다.
-- 최종 승인/조건부 승인/유보·보완요청/부결은 Auditor/Chair가 담당한다.
+- 기존 설계 원칙, decision boundary, 후보 라벨 체계는 삭제하지 않는다.
+- 과거 v1.4.3/v1.4.4/v1.4.5 반복 부록은 최신 2026-06-06 00:00 기준으로 병합한다.
+- FISIS, Law API, Intake, Agent, Recollection Audit의 최신 버전과 실제 count를 한곳에 정리한다.
+- 국가법령정보센터 API로 직접 조회되는 target과 공개문서/manual fallback target을 구분한다.
+- JB Business Agent는 최종 판단을 하지 않는다는 원칙을 모든 최신 섹션에서도 유지한다.
 ```
 

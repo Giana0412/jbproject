@@ -160,7 +160,7 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 ## Key Findings
 - 전체 계열사 후보 6개에 대해 preliminary candidate opinion을 생성했다.
 - active 라우팅 계열사 4개: JB우리캐피탈, 전북은행, 광주은행, JB금융지주
-- 법령/API source_ref 4건을 계열사 정책 정합성 후보 근거로 연결했다.
+- 법령/API source_ref 10건을 계열사 정책 정합성 후보 근거로 연결했다.
 - 금융통계정보시스템/FISIS source_ref 385건을 업권 여력 후보 근거로 연결했다.
 - FISIS statisticsInfoSearch compact sample 37건을 metric snapshot으로 정규화했다.
 - Specialist Agent summary coverage는 5/10이다.

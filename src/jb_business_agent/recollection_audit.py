@@ -32,7 +32,7 @@ except Exception:  # pragma: no cover
         return text or default
 
 
-AUDIT_VERSION = "jb_business_recollection_audit_v1.1.1_precise_specialist_first_actions"
+AUDIT_VERSION = "jb_business_recollection_audit_v1.1.3_law_target_aware_internal_control"
 DEFAULT_FIELD = "반도체"
 AFFILIATES = [
     "전북은행",
@@ -366,6 +366,7 @@ def _build_first_actions(
     *,
     by_priority: Mapping[str, int],
     by_status: Mapping[str, int],
+    financial_statistics_client_version: str = "",
 ) -> list[str]:
     """Create first_actions from the actual audit result, not from stale templates."""
     actions: list[str] = []
@@ -380,8 +381,9 @@ def _build_first_actions(
             )
         )
     else:
+        version_text = financial_statistics_client_version or "current FISIS"
         actions.append(
-            "P0 긴급 FISIS missing 항목은 현재 없다. 최신 v1.4.3 결과 기준 전북은행·광주은행·JB우리캐피탈·JB자산운용·JB금융지주의 핵심 FISIS compact sample은 수집 완료로 보고, P1 Specialist summary 보강부터 진행한다."
+            f"P0 긴급 FISIS missing 항목은 현재 없다. 최신 {version_text} 결과 기준 전북은행·광주은행·JB우리캐피탈·JB자산운용·JB금융지주의 핵심 FISIS compact sample은 수집 완료로 보고, P1 Specialist summary 보강부터 진행한다."
         )
 
     missing_specialists = _summarize_items(items, status="missing_specialist_summary")
@@ -482,10 +484,17 @@ def _build_first_actions(
 def _add_internal_control_items(items: list[RecollectionItem], packet: Mapping[str, Any]) -> None:
     law_alignment = _as_dict(packet.get("law_policy_alignment"))
     missing_internal = []
-    for name in ["금융지주회사감독규정", "금융회사의 지배구조에 관한 법률", "금융소비자보호", "내부통제"]:
-        found = any(name in json.dumps(value, ensure_ascii=False) for value in law_alignment.values())
+    required_groups = {
+        "금융지주회사감독규정": ("금융지주회사감독규정", "금융지주회사 감독규정"),
+        "금융회사의 지배구조에 관한 법률": ("금융회사의 지배구조에 관한 법률", "금융회사지배구조감독규정", "금융회사 지배구조"),
+        "금융소비자 보호": ("금융소비자 보호에 관한 법률", "금융소비자 보호에 관한 감독규정", "금융소비자보호"),
+        "내부통제": ("내부통제", "내부통제기준", "위험관리기준", "준법감시"),
+    }
+    serialized_values = [json.dumps(value, ensure_ascii=False) for value in law_alignment.values()]
+    for display_name, candidates in required_groups.items():
+        found = any(any(candidate in serialized for candidate in candidates) for serialized in serialized_values)
         if not found:
-            missing_internal.append(name)
+            missing_internal.append(display_name)
     if missing_internal:
         items.append(
             RecollectionItem(
@@ -498,7 +507,7 @@ def _add_internal_control_items(items: list[RecollectionItem], packet: Mapping[s
                 recollection_needed=True,
                 owner_agent="JB Business Agent",
                 official_source="국가법령정보센터 Open API, 금융위원회/금융감독원 규정, JB금융그룹 지배구조·ESG·IR 공식 문서",
-                official_recollection_method="law_targets.py에 금융지주회사감독규정, 금융회사의 지배구조에 관한 법률, 금융소비자보호 관련 내부통제 기준, JB금융그룹 ESG/환경·사회 리스크 관리 기준을 보강하고 law_api_client를 재실행한다.",
+                official_recollection_method="law_targets.py에 금융지주회사감독규정, 금융회사의 지배구조에 관한 법률/시행령, 금융회사지배구조감독규정, 금융소비자 보호에 관한 법률/감독규정 target을 보강하고 law_api_client를 재실행한다.",
                 evidence="missing targets: " + ", ".join(missing_internal),
             )
         )
@@ -535,7 +544,12 @@ def build_recollection_plan(
         by_status[item.status] = by_status.get(item.status, 0) + 1
         by_affiliate[item.affiliate] = by_affiliate.get(item.affiliate, 0) + 1
 
-    first_actions = _build_first_actions(unique, by_priority=by_priority, by_status=by_status)
+    first_actions = _build_first_actions(
+        unique,
+        by_priority=by_priority,
+        by_status=by_status,
+        financial_statistics_client_version=str(financial_statistics_results.get("client_version") or ""),
+    )
 
     return {
         "audit": "jb_business_recollection_plan",
