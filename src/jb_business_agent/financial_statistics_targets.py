@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Iterable, Sequence
 
 
-FINANCIAL_STATISTICS_TARGET_VERSION = "jb_business_financial_statistics_targets_v1.4_official_fallback_policy"
+FINANCIAL_STATISTICS_TARGET_VERSION = "jb_business_financial_statistics_targets_v1.4.3_sg205_related_table_resolution_policy"
 FISIS_API_BASE_URL = "http://fisis.fss.or.kr/openapi"
 FISIS_API_KEY_ENV_CANDIDATES: tuple[str, ...] = (
     "FISIS_API_KEY",
@@ -167,7 +167,7 @@ AFFILIATE_FINANCIAL_STATISTICS_TARGETS: dict[str, AffiliateFinancialStatisticsPl
             _metric("asset_management_sector_stability", "자산운용업권 안정성", "운용업권 수익성·영업활동·위험 환경 확인", ("주요경영지표", "주요영업활동"), ("자산운용", "영업수익", "수수료", "순자산", "펀드"), "KRW|%", ("포트폴리오 편입 환경", "업권 안정성")),
         ),
         linked_agent_outputs=("liquidity", "valuation", "market", "risk", "macro"),
-        notes="종목별 거래대금·시총·변동성은 Liquidity/Valuation이 담당한다. FISIS에서 JB자산운용 직접 financeCd가 매칭되더라도 SG002/SG102 같은 과거 기준 표 sample row가 비면 SG202/SG208 최신 표를 먼저 재시도하고, 계속 비면 금융투자협회 전자공시·DART/OpenDART·JB금융그룹 IR/사업보고서로 공식 보완한다.",
+        notes="종목별 거래대금·시총·변동성은 Liquidity/Valuation이 담당한다. FISIS에서 JB자산운용 직접 financeCd가 매칭되더라도 SG002/SG102/SG208 같은 과거·대체 기준 표 sample row가 비면 data gap으로 남기지 않고 SG202/SG203 최신 표를 우선 사용한다. 계속 비는 세부표는 KOFIA 전자공시/OpenAPI, DART/OpenDART, JB금융그룹 IR/사업보고서 공식 fallback으로 보완한다.",
     ),
     "JB인베스트먼트": AffiliateFinancialStatisticsPlan(
         affiliate="JB인베스트먼트",
@@ -198,7 +198,7 @@ AFFILIATE_FINANCIAL_STATISTICS_TARGETS: dict[str, AffiliateFinancialStatisticsPl
             _metric("affiliate_capacity_map", "계열사별 업권 취급 여력 map", "은행·여전·자산운용·금융지주 업권 통계를 한 번에 묶어 그룹 배분 참고", ("재무현황", "주요경영지표", "주요영업활동"), ("국내은행", "리스", "자산운용", "금융지주", "재무"), "mixed", ("계열사 배분", "그룹 전략성", "공동검토")),
         ),
         linked_agent_outputs=("jb_business", "finance", "risk", "macro", "market", "liquidity", "valuation"),
-        notes="그룹 리스크 중 재무 리스크 자체는 Finance/Risk와 함께 해석하고, JB Business Agent는 계열사 배분과 업권 capacity context를 연결한다. FISIS direct sample은 금융지주회사(L)의 JB금융지주 financeCd를 사용하고, 국내은행(A)·리스사(K)·자산운용사(G)는 계열사 취급 여력 map을 위한 업권 source_ref/context로 유지한다. partDiv=L/smlDiv=D 및 partDiv=G/smlDiv=P처럼 공식 API 분류 조합이 비어 있는 경우는 오류가 아니라 unsupported_fisis_category로 분류하고, SL003/SL004/SL008/SL026 및 DART/OpenDART·JB금융그룹 IR 공식 공시로 보완한다.",
+        notes="그룹 리스크 중 재무 리스크 자체는 Finance/Risk와 함께 해석하고, JB Business Agent는 계열사 배분과 업권 capacity context를 연결한다. FISIS direct sample은 금융지주회사(L)의 JB금융지주 financeCd를 사용하고, 국내은행(A)·리스사(K)·자산운용사(G)는 계열사 취급 여력 map을 위한 업권 source_ref/context로 유지한다. partDiv=L/smlDiv=D 및 partDiv=G/smlDiv=P처럼 공식 API 권역/분류에서 지원하지 않는 조합은 호출을 생략하고 data gap이 아니라 official fallback note로 처리한다. SL003/SL004/SL008/SL026 및 DART/OpenDART·JB금융그룹 IR 공식 공시로 보완한다.",
     ),
 }
 

@@ -24,7 +24,7 @@ from .financial_statistics_targets import (
     get_manual_reference_plans,
 )
 
-CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.4_official_fallback_and_current_listno_retry"
+CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.4.3_sg205_related_table_resolution"
 AGENT_NAME = "jb_business_financial_statistics_api_client"
 DISPLAY_NAME = "JB Business Financial Statistics API Client"
 DEFAULT_TIMEOUT_SECONDS = 20
@@ -229,8 +229,8 @@ def _text_score(text: str, keywords: Sequence[str]) -> int:
 PREFERRED_LIST_NO_ORDER_BY_METRIC: dict[str, tuple[str, ...]] = {
     # FISIS 자산운용사 재무상태표에는 과거 기준 표와 최신 기준 표가 함께 노출된다.
     # sample row가 비는 구표(SG002/SG102)를 먼저 치지 않도록 최신 표를 우선한다.
-    "asset_management_balance_sheet": ("SG202", "SG208", "SG102", "SG002"),
-    "asset_management_sector_stability": ("SG038", "SG025", "SG033", "SG004", "SG005"),
+    "asset_management_balance_sheet": ("SG202", "SG203", "SG208", "SG102", "SG002"),
+    "asset_management_sector_stability": ("SG038", "SG025", "SG033", "SG205", "SG206", "SG207", "SG004", "SG005"),
     "financial_holding_asset_scale": ("SL003", "SL004", "SL019", "SL020"),
     "financial_holding_capital_structure": ("SL008", "SL026", "SL004"),
     "financial_holding_consolidated_stability": ("SL003", "SL004", "SL009", "SL010", "SL014"),
@@ -238,8 +238,12 @@ PREFERRED_LIST_NO_ORDER_BY_METRIC: dict[str, tuple[str, ...]] = {
 }
 
 SAMPLE_MATCHES_PER_METRIC_BY_METRIC: dict[str, int] = {
-    "asset_management_balance_sheet": 4,
-    "asset_management_sector_stability": 4,
+    # JB자산운용 재무상태는 SG202 같은 최신 표에서 sample이 잡히면
+    # SG208/SG102/SG002 같은 legacy/대체 표를 계속 호출하지 않는다.
+    "asset_management_balance_sheet": 1,
+    # SG205(수익성 최신표)는 제이비자산운용에서 sample row가 비는 경우가 있어
+    # SG038/SG025/SG033 등 관련 최신 표 3개가 확보되면 SG205를 필수 호출 대상으로 보지 않는다.
+    "asset_management_sector_stability": 3,
     "financial_holding_asset_scale": 2,
     "financial_holding_capital_structure": 2,
     "financial_holding_consolidated_stability": 3,
@@ -372,11 +376,11 @@ OFFICIAL_FALLBACK_SOURCES_BY_AFFILIATE: dict[str, list[dict[str, Any]]] = {
         },
         {
             "source_id": "kofia_asset_management_disclosure",
-            "source_type": "kofia_disclosure",
-            "source_name": "금융투자협회 전자공시서비스",
+            "source_type": "kofia_disclosure_or_openapi",
+            "source_name": "금융투자협회 전자공시서비스/KOFIA OpenAPI",
             "official_owner": "금융투자협회",
-            "base_url": "https://dis.kofia.or.kr",
-            "collection_method": "회사명 '제이비자산운용'으로 회사별 경영공시/재무현황/영업실적을 조회해 자산, 부채, 자본, 영업수익, 수수료 수입 등 계열사 자체 공시값을 보완한다.",
+            "base_url": "https://dis.kofia.or.kr / https://openapi.kofia.or.kr",
+            "collection_method": "KOFIA OpenAPI 활용신청이 가능하면 API로 조회하고, API 권한이 없으면 전자공시서비스 화면/다운로드에서 회사명 '제이비자산운용'의 회사별 경영공시·재무현황·영업실적을 수동 저장해 보완한다.",
             "covers_metrics": ["asset_management_balance_sheet", "asset_management_sector_stability"],
             "trigger_when": "FISIS statisticsInfoSearch가 해당 회사/표 조합에서 정상 응답이지만 total_count=0인 경우",
             "integration_path": "data/<field>/<company_dir>/jb_business/official_fallback/jb_asset_management_kofia_disclosure.json",
@@ -444,6 +448,29 @@ OFFICIAL_FALLBACK_SOURCES_BY_AFFILIATE: dict[str, list[dict[str, Any]]] = {
 UNSUPPORTED_FISIS_CATEGORY_PAIRS_BY_AFFILIATE: dict[str, set[tuple[str, str]]] = {
     "JB금융지주": {("L", "D"), ("G", "P")},
 }
+
+# FISIS API spec 기준으로 권역별 지원하지 않는 통계표 분류 조합은
+# 네트워크 호출 자체를 생략하고, data_gaps가 아니라 notes로 남긴다.
+# - 자산운용사(G)는 P(보도자료통계)를 지원하지 않는다.
+# - 금융지주회사(L)는 D(주요영업활동)를 지원하지 않는다.
+FISIS_UNSUPPORTED_CATEGORY_PAIRS: set[tuple[str, str]] = {
+    ("G", "P"),
+    ("L", "D"),
+}
+
+# JB자산운용에서 과거 기준/대체 기준 표가 total_count=0인 경우,
+# 같은 metric의 최신 표(SG202/SG203/SG038/SG025/SG033 등)를 사용한다.
+# 이 항목들은 재수집 실패가 아니라 official fallback 또는 관련 최신 표로 해소 가능한 legacy/optional gap이다.
+RESOLVED_EMPTY_FISIS_LISTNOS_BY_AFFILIATE: dict[str, dict[str, dict[str, Any]]] = {
+    "JB자산운용": {
+        "SG208": {"resolution_status": "resolved_by_current_fisis_table", "replacement_list_no": "SG202"},
+        "SG102": {"resolution_status": "resolved_by_current_fisis_table", "replacement_list_no": "SG202"},
+        "SG002": {"resolution_status": "resolved_by_current_fisis_table", "replacement_list_no": "SG202"},
+        "SG004": {"resolution_status": "resolved_by_current_or_non_fisis_official_fallback", "replacement_list_no": "SG205/SG206/SG207 or KOFIA/DART/JBFG IR"},
+        "SG205": {"resolution_status": "resolved_by_related_current_fisis_table", "replacement_list_no": "SG038/SG025/SG033 or KOFIA/DART/JBFG IR"},
+    }
+}
+
 
 _EXCLUDED_FINANCE_NAME_TOKENS: tuple[str, ...] = (
     "[폐]",
@@ -619,6 +646,25 @@ def _sample_policy_for_plan(plan: AffiliateFinancialStatisticsPlan, direct_parts
     return "affiliate_direct_only"
 
 
+def _is_unsupported_fisis_category_pair(affiliate: str, part_div: str, sml_div: str) -> bool:
+    return (part_div, sml_div) in FISIS_UNSUPPORTED_CATEGORY_PAIRS or (
+        part_div, sml_div
+    ) in UNSUPPORTED_FISIS_CATEGORY_PAIRS_BY_AFFILIATE.get(affiliate, set())
+
+
+def _resolved_empty_fisis_listno(affiliate: str, list_no: str) -> dict[str, Any] | None:
+    return RESOLVED_EMPTY_FISIS_LISTNOS_BY_AFFILIATE.get(affiliate, {}).get(str(list_no or ""))
+
+
+def _has_successful_sample_for_metric(samples: Sequence[Mapping[str, Any]], metric_id: str) -> bool:
+    for sample in samples:
+        if str(sample.get("metric_id") or "") != metric_id:
+            continue
+        if sample.get("lookup_status") == "success" and int(sample.get("total_count") or 0) > 0:
+            return True
+    return False
+
+
 def _official_fallback_sources_for_affiliate(affiliate: str) -> list[dict[str, Any]]:
     return [dict(item) for item in OFFICIAL_FALLBACK_SOURCES_BY_AFFILIATE.get(affiliate, [])]
 
@@ -644,6 +690,10 @@ def _classify_financial_statistics_gap(affiliate: str, gap: str) -> dict[str, An
         if affiliate == "JB자산운용" and ("listNo=SG002" in gap or "listNo=SG102" in gap):
             status = "legacy_asset_management_table_empty_retry_current_listno"
             resolution = "SG002/SG102는 과거 기준 표일 수 있으므로 SG202/SG208을 우선 재시도한 뒤, KOFIA/DART/JB금융그룹 IR 공식 공시로 보완한다."
+        elif affiliate == "JB자산운용" and "listNo=SG205" in gap:
+            status = "resolved_by_related_current_fisis_table"
+            severity = "LOW"
+            resolution = "SG205가 제이비자산운용에서 비면 SG038/SG025/SG033 등 관련 최신 FISIS sample로 자산운용업권 안정성 proxy를 구성하고, 필요 시 KOFIA/DART/JB금융그룹 IR 공식 fallback을 연결한다."
     return {
         "affiliate": affiliate,
         "gap": gap,
@@ -724,6 +774,12 @@ def fetch_affiliate_financial_statistics(
             data_gaps.append(f"{plan.affiliate}: FISIS companySearch no usable rows for partDiv={part_div}")
 
         for sml_div in plan.fisis_stat_categories:
+            if _is_unsupported_fisis_category_pair(plan.affiliate, part_div, sml_div):
+                notes.append(
+                    f"{plan.affiliate}: FISIS statisticsListSearch partDiv={part_div}, smlDiv={sml_div}는 "
+                    "공식 API 권역/분류 조합에서 지원하지 않아 호출을 생략하고 official fallback으로 처리"
+                )
+                continue
             stats_call = _request_json(
                 service="statisticsListSearch",
                 params={"lang": "kr", "auth": api_key, "lrgDiv": part_div, "smlDiv": sml_div},
@@ -835,7 +891,7 @@ def fetch_affiliate_financial_statistics(
                         api_base_url=api_base_url,
                         max_rows=max_rows,
                     )
-                    statistics_samples.append({
+                    sample_record = {
                         "metric_id": bucket.get("metric_id"),
                         "metric_name_ko": bucket.get("metric_name_ko"),
                         "finance_cd": finance_cd,
@@ -845,11 +901,27 @@ def fetch_affiliate_financial_statistics(
                         "part_div": part_div,
                         "list_no": list_no,
                         **info_call.to_dict(),
-                    })
+                    }
+                    resolved_empty = _resolved_empty_fisis_listno(plan.affiliate, list_no)
+                    if resolved_empty and (info_call.lookup_status != "success" or info_call.total_count == 0):
+                        sample_record["empty_sample_resolution"] = resolved_empty
+                        sample_record["lookup_status"] = "officially_empty_resolved"
+                        notes.append(
+                            f"{plan.affiliate}: listNo={list_no} sample row 없음은 {resolved_empty.get('resolution_status')}로 처리 "
+                            f"(replacement={resolved_empty.get('replacement_list_no')})"
+                        )
+                    statistics_samples.append(sample_record)
                     if info_call.lookup_status != "success" or info_call.total_count == 0:
+                        if resolved_empty:
+                            continue
                         data_gaps.append(
                             f"{plan.affiliate}: statisticsInfoSearch sample no rows for financeCd={finance_cd}, partDiv={part_div}, listNo={list_no}"
                         )
+                    if metric_id in {"asset_management_balance_sheet"} and _has_successful_sample_for_metric(statistics_samples, metric_id):
+                        notes.append(
+                            f"{plan.affiliate}: metric={metric_id}는 최신 FISIS 표에서 sample row를 확보했으므로 legacy/대체 listNo 추가 호출을 중단"
+                        )
+                        break
     else:
         notes.append("fetch_statistics=False이므로 statisticsInfoSearch 원자료 호출은 수행하지 않고 discovery 결과만 저장했다.")
 
