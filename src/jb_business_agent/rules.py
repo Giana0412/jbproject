@@ -64,7 +64,7 @@ from .schemas import (
     validate_jb_business_packet,
 )
 
-RULES_VERSION = "jb_business_rules_v1.3_fisis_sample_compaction"
+RULES_VERSION = "jb_business_rules_v1.3.1_fisis_truncation_retry_aware_compaction"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 # Internal Agent keys used by agent_summary_file_hints in the intake bundle.
@@ -906,6 +906,17 @@ def _summarize_statistics_samples(
         latest_rows = [row for row in rows if str(row.get("base_month") or "").strip() == latest_period]
         status = _sample_status(sample)
         source_ref = _sample_source_ref(sample, affiliate)
+        truncation_resolved = bool(sample.get("sample_truncated_resolved"))
+        sample_truncated = bool(total_count and len(rows) < total_count and not truncation_resolved)
+        notes: list[str] = []
+        if truncation_resolved:
+            notes.append(
+                "max_rows truncation 가능성은 latest-window period split retry로 보강되었으므로 P3 재수집 대상에서 제외한다."
+            )
+        elif sample_truncated:
+            notes.append(
+                "sample_truncated=true이면 API max_rows 제한 때문에 latest_sample_period가 전체 조회기간의 최신 확정 분기와 다를 수 있다. 필요한 경우 --max-rows를 늘리거나 기간 분할로 재수집한다."
+            )
         summaries.append(
             {
                 "affiliate": affiliate,
@@ -921,14 +932,19 @@ def _summarize_statistics_samples(
                 "list_nm": source_ref.get("list_nm", ""),
                 "total_count": total_count,
                 "sample_row_count": len(rows),
-                "sample_truncated": bool(total_count and len(rows) < total_count),
+                "original_sample_row_count": sample.get("original_sample_row_count", len(rows)),
+                "effective_sample_row_count": sample.get("effective_sample_row_count", len(rows)),
+                "sample_truncated": sample_truncated,
+                "sample_truncated_resolved": truncation_resolved,
+                "truncation_retry_status": sample.get("truncation_retry_status", ""),
+                "latest_window_start_base_mm": sample.get("latest_window_start_base_mm", ""),
+                "latest_window_end_base_mm": sample.get("latest_window_end_base_mm", ""),
+                "latest_window_row_count": sample.get("latest_window_row_count", 0),
                 "latest_sample_period": latest_period,
                 "latest_period_row_count": len(latest_rows),
                 "latest_accounts": _compact_account_values(metric_id, latest_rows, max_accounts=max_accounts),
                 "source_refs": [source_ref],
-                "notes": [
-                    "sample_truncated=true이면 API max_rows 제한 때문에 latest_sample_period가 전체 조회기간의 최신 확정 분기와 다를 수 있다. 필요한 경우 --max-rows를 늘려 재수집한다."
-                ] if bool(total_count and len(rows) < total_count) else [],
+                "notes": notes,
             }
         )
     return summaries

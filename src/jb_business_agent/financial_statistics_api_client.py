@@ -24,13 +24,14 @@ from .financial_statistics_targets import (
     get_manual_reference_plans,
 )
 
-CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.4.3_sg205_related_table_resolution"
+CLIENT_VERSION = "jb_business_financial_statistics_api_client_v1.4.4_targeted_truncation_retry"
 AGENT_NAME = "jb_business_financial_statistics_api_client"
 DISPLAY_NAME = "JB Business Financial Statistics API Client"
 DEFAULT_TIMEOUT_SECONDS = 20
 DEFAULT_MAX_ROWS_PER_LOOKUP = 1000
 DEFAULT_START_YEAR = 2021
 DEFAULT_SAMPLE_MATCHES_PER_METRIC = 2
+DEFAULT_TRUNCATION_RETRY_LOOKBACK_YEARS = 1
 
 
 
@@ -216,6 +217,79 @@ def _request_json(
         )
 
 
+
+def _base_mm_digits(value: str | None) -> str:
+    return re.sub(r"[^0-9]", "", str(value or ""))[:6]
+
+
+def _truncation_retry_start_base_mm(start_base_mm: str, end_base_mm: str, term: str = "Q") -> str:
+    """Return a recent-window startBaseMm for row-limit retry calls.
+
+    Example: endBaseMm=202603 -> 202501 in quarterly mode.  This keeps the
+    retry small enough to avoid max_rows truncation while preserving the latest
+    confirmed FISIS quarters that the Auditor needs.
+    """
+    start_digits = _base_mm_digits(start_base_mm)
+    end_digits = _base_mm_digits(end_base_mm)
+    if len(end_digits) < 6:
+        return start_digits or start_base_mm
+    try:
+        end_year = int(end_digits[:4])
+        min_year = int(start_digits[:4]) if len(start_digits) >= 4 else end_year - DEFAULT_TRUNCATION_RETRY_LOOKBACK_YEARS
+    except Exception:
+        return start_digits or start_base_mm
+    retry_year = max(min_year, end_year - DEFAULT_TRUNCATION_RETRY_LOOKBACK_YEARS)
+    term_u = (term or "Q").upper()
+    if term_u == "Y":
+        retry_month = "12"
+    elif term_u == "H":
+        retry_month = "06"
+    else:
+        retry_month = "01"
+    return f"{retry_year}{retry_month}"
+
+
+def _row_identity(row: Mapping[str, Any]) -> tuple[str, str, str, str, str]:
+    return (
+        str(row.get("base_month") or row.get("baseMonth") or ""),
+        str(row.get("finance_cd") or row.get("financeCd") or ""),
+        str(row.get("account_cd") or row.get("accountCd") or ""),
+        str(row.get("account_nm") or row.get("accountNm") or ""),
+        str(row.get("a") or ""),
+    )
+
+
+def _dedupe_fisis_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    seen: set[tuple[str, str, str, str, str]] = set()
+    result: list[dict[str, Any]] = []
+    for row in rows:
+        row_dict = dict(row)
+        key = _row_identity(row_dict)
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(row_dict)
+    return result
+
+
+def _is_truncated_fisis_call(call: FisisApiCall) -> bool:
+    return call.lookup_status == "success" and int(call.total_count or 0) > len(call.rows) and bool(call.rows)
+
+
+def _should_retry_truncated_sample(
+    affiliate: str,
+    list_no: str,
+    call: FisisApiCall,
+    *,
+    enable_truncation_retry: bool,
+) -> bool:
+    if not enable_truncation_retry:
+        return False
+    if str(list_no or "") not in TRUNCATION_RETRY_TARGET_LISTNOS_BY_AFFILIATE.get(affiliate, set()):
+        return False
+    return _is_truncated_fisis_call(call)
+
+
 def _text_score(text: str, keywords: Sequence[str]) -> int:
     normalized = re.sub(r"\s+", "", text.lower())
     score = 0
@@ -248,6 +322,16 @@ SAMPLE_MATCHES_PER_METRIC_BY_METRIC: dict[str, int] = {
     "financial_holding_capital_structure": 2,
     "financial_holding_consolidated_stability": 3,
     "affiliate_capacity_map": 4,
+}
+
+# 일부 statisticsInfoSearch 표는 2021년 이후 전체 기간을 한 번에 조회하면
+# API max_rows에 먼저 도달하여 최신 확정 분기 row가 뒤쪽에서 잘릴 수 있다.
+# 아래 표는 audit에서 실제 P3 completeness 확인 대상으로 잡힌 항목만 최신 기간 창으로
+# 자동 보강 재조회한다. 숫자를 임의 생성하지 않고 동일 FISIS 공식 API만 재호출한다.
+TRUNCATION_RETRY_TARGET_LISTNOS_BY_AFFILIATE: dict[str, set[str]] = {
+    "전북은행": {"SA004"},
+    "광주은행": {"SA004"},
+    "JB자산운용": {"SG202"},
 }
 
 
@@ -753,6 +837,7 @@ def fetch_affiliate_financial_statistics(
     fetch_statistics: bool = False,
     max_rows: int = DEFAULT_MAX_ROWS_PER_LOOKUP,
     api_base_url: str = FISIS_API_BASE_URL,
+    enable_truncation_retry: bool = True,
 ) -> FinancialStatisticsFetchResult:
     company_results: list[dict[str, Any]] = []
     statistics_results: list[dict[str, Any]] = []
@@ -891,6 +976,51 @@ def fetch_affiliate_financial_statistics(
                         api_base_url=api_base_url,
                         max_rows=max_rows,
                     )
+                    truncation_retry: dict[str, Any] | None = None
+                    sample_truncated_resolved = False
+                    effective_rows: list[dict[str, Any]] = [dict(row) for row in info_call.rows]
+                    if _should_retry_truncated_sample(
+                        plan.affiliate,
+                        list_no,
+                        info_call,
+                        enable_truncation_retry=enable_truncation_retry,
+                    ):
+                        retry_start_base_mm = _truncation_retry_start_base_mm(start_base_mm, end_base_mm, term)
+                        retry_call = _request_json(
+                            service="statisticsInfoSearch",
+                            params={
+                                "lang": "kr",
+                                "auth": api_key,
+                                "financeCd": finance_cd,
+                                "listNo": list_no,
+                                "term": term,
+                                "startBaseMm": retry_start_base_mm,
+                                "endBaseMm": end_base_mm,
+                            },
+                            timeout=timeout,
+                            api_base_url=api_base_url,
+                            max_rows=max_rows,
+                        )
+                        truncation_retry = {
+                            "retry_policy": "latest_window_period_split",
+                            "retry_reason": "original statisticsInfoSearch response hit max_rows before the latest confirmed period could be guaranteed",
+                            "retry_startBaseMm": retry_start_base_mm,
+                            "retry_endBaseMm": end_base_mm,
+                            **retry_call.to_dict(),
+                        }
+                        if retry_call.lookup_status == "success" and retry_call.rows:
+                            effective_rows = _dedupe_fisis_rows([*info_call.rows, *retry_call.rows])
+                            sample_truncated_resolved = True
+                            notes.append(
+                                f"{plan.affiliate}: listNo={list_no} max_rows truncation 가능성을 "
+                                f"{retry_start_base_mm}~{end_base_mm} 최신 기간 분할 재조회로 보강"
+                            )
+                        else:
+                            notes.append(
+                                f"{plan.affiliate}: listNo={list_no} truncation 보강 재조회가 usable rows를 반환하지 않음; "
+                                "P3 completeness 확인 대상으로 유지"
+                            )
+
                     sample_record = {
                         "metric_id": bucket.get("metric_id"),
                         "metric_name_ko": bucket.get("metric_name_ko"),
@@ -902,6 +1032,19 @@ def fetch_affiliate_financial_statistics(
                         "list_no": list_no,
                         **info_call.to_dict(),
                     }
+                    if truncation_retry:
+                        sample_record["original_total_count"] = info_call.total_count
+                        sample_record["original_sample_row_count"] = len(info_call.rows)
+                        sample_record["sample_truncated"] = True
+                        sample_record["sample_truncated_resolved"] = sample_truncated_resolved
+                        sample_record["truncation_retry_status"] = "resolved_latest_window" if sample_truncated_resolved else "retry_no_usable_rows"
+                        sample_record["truncation_retry"] = truncation_retry
+                        sample_record["latest_window_start_base_mm"] = truncation_retry.get("retry_startBaseMm")
+                        sample_record["latest_window_end_base_mm"] = truncation_retry.get("retry_endBaseMm")
+                        sample_record["latest_window_row_count"] = len(truncation_retry.get("rows") or []) if isinstance(truncation_retry, dict) else 0
+                        if sample_truncated_resolved:
+                            sample_record["rows"] = effective_rows
+                            sample_record["effective_sample_row_count"] = len(effective_rows)
                     resolved_empty = _resolved_empty_fisis_listno(plan.affiliate, list_no)
                     if resolved_empty and (info_call.lookup_status != "success" or info_call.total_count == 0):
                         sample_record["empty_sample_resolution"] = resolved_empty
@@ -1034,6 +1177,7 @@ def run_financial_statistics_api_client(
     timeout: int = DEFAULT_TIMEOUT_SECONDS,
     max_rows: int = DEFAULT_MAX_ROWS_PER_LOOKUP,
     api_base_url: str = FISIS_API_BASE_URL,
+    enable_truncation_retry: bool = True,
 ) -> dict[str, Any]:
     start_default, end_default = _default_period(term=term, start_year=start_year)
     start_base_mm = start_base_mm or start_default
@@ -1065,6 +1209,7 @@ def run_financial_statistics_api_client(
                 fetch_statistics=fetch_statistics,
                 max_rows=max_rows,
                 api_base_url=api_base_url,
+                enable_truncation_retry=enable_truncation_retry,
             ).to_dict()
             for plan in lookup_plans
         ]
@@ -1102,6 +1247,8 @@ def run_financial_statistics_api_client(
             "default_start_year": start_year,
             "latest_period_policy": "latest_closed_period_by_term",
             "note": "기본값은 2021년부터 최신 확정 base month까지이며, --start-base-mm/--end-base-mm로 수동 조정 가능",
+            "truncation_retry_policy": "전북은행 SA004, 광주은행 SA004, JB자산운용 SG202는 max_rows truncation 감지 시 최신 기간 분할 재조회로 보강",
+            "truncation_retry_enabled": enable_truncation_retry,
         },
         "financial_statistics_results": results,
         "auditor_handoff": {
@@ -1133,6 +1280,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS)
     parser.add_argument("--max-rows", type=int, default=DEFAULT_MAX_ROWS_PER_LOOKUP)
     parser.add_argument("--api-base-url", default=FISIS_API_BASE_URL)
+    parser.add_argument("--disable-truncation-retry", action="store_true", help="Disable targeted latest-window retry for known max_rows-truncated FISIS listNo samples")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
 
@@ -1153,6 +1301,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         timeout=args.timeout,
         max_rows=args.max_rows,
         api_base_url=args.api_base_url,
+        enable_truncation_retry=not args.disable_truncation_retry,
     )
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
