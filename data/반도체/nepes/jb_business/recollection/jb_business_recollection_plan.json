@@ -1,14 +1,14 @@
 {
   "audit": "jb_business_recollection_plan",
   "audit_version": "jb_business_recollection_audit_v1.1.1_precise_specialist_first_actions",
-  "generated_at": "2026-06-05T19:48:23",
+  "generated_at": "2026-06-05T20:15:21",
   "company_dir": "nepes",
   "company": "네패스",
   "field": "반도체",
   "source_artifact_status": {
     "agent_packet_status": "PRELIMINARY_POLICY_PRECHECK_READY",
-    "agent_packet_generated_at": "2026-06-05T19:47:33",
-    "financial_statistics_client_version": "jb_business_financial_statistics_api_client_v1.4.4_targeted_truncation_retry",
+    "agent_packet_generated_at": "2026-06-05T20:14:57",
+    "financial_statistics_client_version": "jb_business_financial_statistics_api_client_v1.4.5_jb_capital_direct_sample_expansion",
     "financial_statistics_network_mode": "live_discovery_and_sample_fetch",
     "intake_readiness": {
       "deal_role_found": true,
@@ -23,23 +23,21 @@
     "missing_critical_count": 14
   },
   "summary": {
-    "total_items": 27,
+    "total_items": 26,
     "recollection_needed_count": 20,
     "by_priority": {
       "P1": 14,
       "P2": 6,
-      "P3": 1,
       "INFO": 6
     },
     "by_status": {
       "missing_specialist_summary": 19,
       "official_fallback_required": 1,
-      "unsupported_fisis_category": 1,
       "collected_usable": 5,
       "manual_agent_output_linkage": 1
     },
     "by_affiliate": {
-      "JB금융지주": 7,
+      "JB금융지주": 6,
       "JB우리캐피탈": 5,
       "JB인베스트먼트": 4,
       "JB자산운용": 3,
@@ -51,7 +49,6 @@
     "P0 긴급 FISIS missing 항목은 현재 없다. 최신 v1.4.3 결과 기준 전북은행·광주은행·JB우리캐피탈·JB자산운용·JB금융지주의 핵심 FISIS compact sample은 수집 완료로 보고, P1 Specialist summary 보강부터 진행한다.",
     "P1 required missing_specialist_summary 14건을 먼저 공식 출처로 재수집한다. 우선순위는 Risk → Credit & Collateral → Facility & Leasing → Customer Contract → Liquidity 순이며, 현재 P1 주요 누락은 Risk Agent 6건, Credit & Collateral Agent 3건, Customer Contract Agent 3건, Facility & Leasing Agent 1건, Liquidity Agent 1건이다. 이후 P2 supporting missing_specialist_summary 5건을 후속 보강한다. P2 세부 누락은 Liquidity Agent 2건, Credit & Collateral Agent 1건, Customer Contract Agent 1건, Facility & Leasing Agent 1건.",
     "official_fallback_required 1건은 JB Business Agent가 직접 보강한다. 대상: JB금융지주: 내부통제·지배구조·금융소비자보호 보강 target. 국가법령정보센터, 금융위/금감원 규정, JB금융그룹 IR/지배구조/ESG 문서로 보완한 뒤 law_targets.py와 law_api_client 산출물을 갱신한다.",
-    "unsupported_fisis_category 1건은 반복 재호출하지 않는다. FISIS 공식 미지원 조합은 notes/INFO로 보존하고, 이미 수집된 지원 listNo와 DART/OpenDART·JB금융그룹 IR fallback으로만 보완한다.",
     "INFO 항목은 재수집 대상이 아니다. collected_usable 5건과 manual_agent_output_linkage 1건은 현재 JB Business Intake 연결 상태를 유지하되, 다른 Specialist summary가 들어온 뒤 packet만 재생성한다."
   ],
   "recollection_items": [
@@ -316,43 +313,30 @@
       "evidence": "JB인베스트먼트: supporting agent 'liquidity' summary 없음"
     },
     {
-      "priority": "P3",
-      "affiliate": "JB금융지주",
-      "category": "unsupported_fisis_category",
-      "item": "JB금융지주: FISIS statisticsListSearch no rows for partDiv=L, smlDiv=C",
-      "status": "unsupported_fisis_category",
-      "severity": "LOW",
-      "recollection_needed": false,
-      "owner_agent": "JB Business Agent",
-      "official_source": "FISIS source_ref + DART/OpenDART + JB금융그룹 IR",
-      "official_recollection_method": "동일 조합을 반복 재호출하기보다 optional/warning으로 낮추고, 이미 수집된 지원 listNo 및 공식 공시 fallback으로 보완한다.",
-      "evidence": "JB금융지주: FISIS statisticsListSearch no rows for partDiv=L, smlDiv=C"
-    },
-    {
       "priority": "INFO",
       "affiliate": "JB금융지주",
       "category": "fisis_collected",
-      "item": "FISIS usable compact sample 5건",
+      "item": "FISIS usable compact sample 7건",
       "status": "collected_usable",
       "severity": "INFO",
       "recollection_needed": false,
       "owner_agent": "JB Business Agent",
       "official_source": "금융통계정보시스템/FISIS Open API",
       "official_recollection_method": "재수집 우선순위는 낮다. 다만 sample_truncated=true인 표는 필요 시 --max-rows를 늘려 최신 확정 분기 전체 row를 다시 확인한다.",
-      "evidence": "statistics_sample_count=5, usable_sample_summary_count=5"
+      "evidence": "statistics_sample_count=7, usable_sample_summary_count=7"
     },
     {
       "priority": "INFO",
       "affiliate": "JB우리캐피탈",
       "category": "fisis_collected",
-      "item": "FISIS usable compact sample 1건",
+      "item": "FISIS usable compact sample 6건",
       "status": "collected_usable",
       "severity": "INFO",
       "recollection_needed": false,
       "owner_agent": "JB Business Agent",
       "official_source": "금융통계정보시스템/FISIS Open API",
       "official_recollection_method": "재수집 우선순위는 낮다. 다만 sample_truncated=true인 표는 필요 시 --max-rows를 늘려 최신 확정 분기 전체 row를 다시 확인한다.",
-      "evidence": "statistics_sample_count=1, usable_sample_summary_count=1"
+      "evidence": "statistics_sample_count=6, usable_sample_summary_count=6"
     },
     {
       "priority": "INFO",
