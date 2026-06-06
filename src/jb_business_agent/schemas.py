@@ -28,7 +28,7 @@ from typing import Any, Mapping, MutableMapping, Sequence
 
 AGENT_NAME = "jb_business"
 AGENT_DISPLAY_NAME = "JB Business Agent"
-JB_BUSINESS_SCHEMA_VERSION = "jb_business_agent_schema_v1.0"
+JB_BUSINESS_SCHEMA_VERSION = "jb_business_agent_schema_v1.1_affiliate_category_fit"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 DOMAIN_LABELS: tuple[str, ...] = (
@@ -323,6 +323,8 @@ class AuditorStep3Handoff:
             "affiliate_policy_precheck",
             "law_policy_alignment",
             "financial_statistics_alignment",
+            "group_strategy_alignment",
+            "affiliate_category_fit",
             "agent_summary_file_hints",
         ]
     )
@@ -359,6 +361,7 @@ class JBBusinessAgentPacket:
     law_policy_alignment: dict[str, LawPolicyAlignment] = dc_field(default_factory=dict)
     financial_statistics_alignment: dict[str, Any] = dc_field(default_factory=dict)
     group_strategy_alignment: dict[str, Any] = dc_field(default_factory=dict)
+    affiliate_category_fit: dict[str, Any] = dc_field(default_factory=dict)
     metric_snapshots: list[MetricSnapshot] = dc_field(default_factory=list)
     key_findings: list[str] = dc_field(default_factory=list)
     key_risks: list[str] = dc_field(default_factory=list)

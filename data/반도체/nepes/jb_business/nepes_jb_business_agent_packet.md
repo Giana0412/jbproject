@@ -159,6 +159,56 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 - JB금융지주: supporting agent 'facility_leasing' summary 없음
 - JB금융지주: supporting agent 'liquidity' summary 없음
 
+## Affiliate Category Fit
+- recommended_primary_affiliate: JB우리캐피탈
+- route_type: primary
+- routing_score: 100
+
+### 은행 적합도
+- fit_key: bank_fit
+- category_score: 43
+- category_status: secondary_fit
+- best_affiliate: 전북은행
+- strategy_linkage_status: mapped_active
+- strategy_connection: 은행 기업여신, 지역·중소기업 금융지원, 설비금융·리스·기업금융을 반도체·딥테크 딜의 기업금융 실행 축으로 연결
+
+#### Category Affiliates
+- 전북은행: route_type=secondary, routing_score=43, fit_status=secondary_fit, fit_confidence=medium
+- 광주은행: route_type=secondary, routing_score=43, fit_status=secondary_fit, fit_confidence=medium
+
+### 캐피탈 적합도
+- fit_key: capital_fit
+- category_score: 100
+- category_status: primary_best_fit
+- best_affiliate: JB우리캐피탈
+- strategy_linkage_status: mapped_active
+- strategy_connection: 은행 기업여신, 지역·중소기업 금융지원, 설비금융·리스·기업금융을 반도체·딥테크 딜의 기업금융 실행 축으로 연결
+
+#### Category Affiliates
+- JB우리캐피탈: route_type=primary, routing_score=100, fit_status=primary_best_fit, fit_confidence=high
+
+### 자산운용 적합도
+- fit_key: asset_management_fit
+- category_score: 0
+- category_status: deferred_reference_fit_specialist_pending
+- best_affiliate: JB자산운용
+- strategy_linkage_status: mapped_reference_available_specialist_summary_pending
+- strategy_connection: 자산운용 포트폴리오 편입과 전략투자 후보 검토를 반도체·딥테크 투자사업 축으로 연결
+
+#### Category Affiliates
+- JB자산운용: route_type=deferred, routing_score=0, fit_status=deferred_reference_fit_specialist_pending, fit_confidence=low_until_specialist_summary
+
+### 인베스트먼트 적합도
+- fit_key: investment_fit
+- category_score: 0
+- category_status: deferred_reference_fit_specialist_pending
+- best_affiliate: JB인베스트먼트
+- strategy_linkage_status: mapped_reference_available_specialist_summary_pending
+- strategy_connection: 자산운용 포트폴리오 편입과 전략투자 후보 검토를 반도체·딥테크 투자사업 축으로 연결
+
+#### Category Affiliates
+- JB인베스트먼트: route_type=deferred, routing_score=0, fit_status=deferred_reference_fit_specialist_pending, fit_confidence=low_until_specialist_summary
+
 ## Key Findings
 - 전체 계열사 후보 6개에 대해 preliminary candidate opinion을 생성했다.
 - active 라우팅 계열사 4개: JB우리캐피탈, 전북은행, 광주은행, JB금융지주
@@ -166,6 +216,8 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
 - 금융통계정보시스템/FISIS source_ref 385건을 업권 여력 후보 근거로 연결했다.
 - FISIS statisticsInfoSearch compact sample 37건을 metric snapshot으로 정규화했다.
 - JB금융지주 그룹 전략성 public disclosure source_ref 6건을 기업금융/투자사업 연결성 근거로 연결했다.
+- 계열사 배분 category fit을 bank_fit/capital_fit/asset_management_fit/investment_fit 4개 축으로 정규화했다.
+- 최적 담당 계열사 후보는 JB우리캐피탈로 정규화했다.
 - Specialist Agent summary coverage는 5/10이다.
 - deferred/unrouted 계열사 후보: JB자산운용, JB인베스트먼트
 - 1차 라우팅 후보: JB우리캐피탈
@@ -275,6 +327,8 @@ JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습�
     "affiliate_policy_precheck",
     "law_policy_alignment",
     "financial_statistics_alignment",
+    "group_strategy_alignment",
+    "affiliate_category_fit",
     "agent_summary_file_hints"
   ],
   "notes": "JB Business Agent output은 Auditor Step 3의 정책·계열사 정합성 검증 재료이며 최종 승인/조건부 승인/유보·보완요청/부결 판단 그 자체가 아니다."

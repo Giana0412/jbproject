@@ -1,7 +1,7 @@
 # JB Group Strategy Results
 
 - client_version: jb_group_strategy_client_v1.0_public_disclosure_strategy_alignment
-- generated_at: 2026-06-06T01:27:26
+- generated_at: 2026-06-06T12:05:01
 - status: GROUP_STRATEGY_PUBLIC_DISCLOSURE_READY
 - company_dir: nepes
 - company: 네패스
