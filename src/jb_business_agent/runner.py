@@ -106,6 +106,10 @@ def _to_markdown(payload: Mapping[str, Any]) -> str:
     if not isinstance(dma, dict):
         dma = {}
 
+    affiliate_category_fit = payload.get("affiliate_category_fit") or {}
+    if not isinstance(affiliate_category_fit, dict):
+        affiliate_category_fit = {}
+
     lines: list[str] = [
         "# JB Business Agent Packet",
         "",
@@ -160,6 +164,52 @@ def _to_markdown(payload: Mapping[str, Any]) -> str:
     else:
         lines.append("- No affiliate policy precheck generated.")
         lines.append("")
+
+    lines.append("## Affiliate Category Fit")
+    if affiliate_category_fit:
+        optimal = affiliate_category_fit.get("optimal_allocation") or {}
+        if isinstance(optimal, dict):
+            lines.extend(
+                [
+                    f"- recommended_primary_affiliate: {optimal.get('recommended_primary_affiliate', '')}",
+                    f"- route_type: {optimal.get('route_type', '')}",
+                    f"- routing_score: {optimal.get('routing_score', '')}",
+                    "",
+                ]
+            )
+        for key in ["bank_fit", "capital_fit", "asset_management_fit", "investment_fit"]:
+            item = affiliate_category_fit.get(key) or {}
+            if not isinstance(item, dict):
+                continue
+            lines.extend(
+                [
+                    f"### {item.get('display_name', key)}",
+                    f"- fit_key: {key}",
+                    f"- category_score: {item.get('category_score', '')}",
+                    f"- category_status: {item.get('category_status', '')}",
+                    f"- best_affiliate: {item.get('best_affiliate', '')}",
+                    f"- strategy_linkage_status: {item.get('strategy_linkage_status', '')}",
+                    f"- strategy_connection: {item.get('strategy_connection', '')}",
+                    "",
+                ]
+            )
+            affiliates = item.get("affiliates") or []
+            if affiliates:
+                lines.append("#### Category Affiliates")
+                for affiliate_item in affiliates:
+                    if not isinstance(affiliate_item, dict):
+                        continue
+                    lines.append(
+                        "- "
+                        f"{affiliate_item.get('affiliate', '')}: "
+                        f"route_type={affiliate_item.get('route_type', '')}, "
+                        f"routing_score={affiliate_item.get('routing_score', '')}, "
+                        f"fit_status={affiliate_item.get('fit_status', '')}, "
+                        f"fit_confidence={affiliate_item.get('fit_confidence', '')}"
+                    )
+                lines.append("")
+    else:
+        lines.extend(["- No affiliate category fit generated.", ""])
 
     lines.extend(
         [

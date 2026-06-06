@@ -64,7 +64,7 @@ from .schemas import (
     validate_jb_business_packet,
 )
 
-RULES_VERSION = "jb_business_rules_v1.4.1_group_strategy_bundle_bridge"
+RULES_VERSION = "jb_business_rules_v1.5_affiliate_category_fit"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 # Internal Agent keys used by agent_summary_file_hints in the intake bundle.
@@ -108,6 +108,45 @@ LABEL_SIGNAL: dict[str, float] = {
     CONDITIONAL_CANDIDATE: 0.15,
     SUPPLEMENT_REQUEST_CANDIDATE: -0.15,
     REJECT_CANDIDATE: -0.80,
+}
+
+AFFILIATE_CATEGORY_FIT_MAP: dict[str, dict[str, Any]] = {
+    "bank_fit": {
+        "display_name": "은행 적합도",
+        "category": "banking_enterprise_finance",
+        "affiliates": ["전북은행", "광주은행"],
+        "strategy_linkage_key": "enterprise_finance_linkage",
+        "category_interpretation": "전북은행·광주은행의 기업여신, 운전자금, 시설자금, 지역·중소기업 금융지원 적합도를 묶어 본다.",
+    },
+    "capital_fit": {
+        "display_name": "캐피탈 적합도",
+        "category": "specialized_credit_finance_and_leasing",
+        "affiliates": ["JB우리캐피탈"],
+        "strategy_linkage_key": "enterprise_finance_linkage",
+        "category_interpretation": "JB우리캐피탈의 설비금융·리스·장비금융·캐피탈성 기업금융 적합도를 본다.",
+    },
+    "asset_management_fit": {
+        "display_name": "자산운용 적합도",
+        "category": "asset_management_portfolio_fit",
+        "affiliates": ["JB자산운용"],
+        "strategy_linkage_key": "investment_business_linkage",
+        "category_interpretation": "JB자산운용의 포트폴리오 편입, 펀드 운용, 유동성·변동성·환매 리스크 관리 적합도를 본다.",
+    },
+    "investment_fit": {
+        "display_name": "인베스트먼트 적합도",
+        "category": "venture_and_strategic_investment_fit",
+        "affiliates": ["JB인베스트먼트"],
+        "strategy_linkage_key": "investment_business_linkage",
+        "category_interpretation": "JB인베스트먼트의 벤처·전략투자, 신기술·신성장 사업 발굴, 투자 후 모니터링 적합도를 본다.",
+    },
+}
+
+ROUTE_TYPE_KO: dict[str, str] = {
+    "primary": "1차 담당 후보",
+    "secondary": "공동/보조 담당 후보",
+    "group_coordinator": "그룹 관제 후보",
+    "deferred": "보류/후속 검토 후보",
+    "unrouted": "비라우팅 후보",
 }
 
 CRITICAL_RISK_KEYWORDS: tuple[str, ...] = (
@@ -823,6 +862,206 @@ def _financial_statistics_results(bundle: Mapping[str, Any]) -> dict[str, Any]:
     return _as_dict(bundle.get("financial_statistics_results"))
 
 
+
+def _router_matrix_item(bundle: Mapping[str, Any], affiliate: str) -> dict[str, Any]:
+    ctx = _router_inner_context(bundle)
+    return _as_dict(_as_dict(ctx.get("affiliate_routing_matrix")).get(affiliate))
+
+
+def _router_score_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> int:
+    item = _router_matrix_item(bundle, affiliate)
+    try:
+        return int(float(item.get("routing_score") or 0))
+    except Exception:
+        return 0
+
+
+def _business_scope_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> str:
+    return str(_router_matrix_item(bundle, affiliate).get("business_scope") or "").strip()
+
+
+def _routing_basis_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> list[str]:
+    return _str_list(_router_matrix_item(bundle, affiliate).get("routing_basis"))
+
+
+def _safe_precheck_dict(precheck: Mapping[str, Any], affiliate: str) -> dict[str, Any]:
+    item = precheck.get(affiliate)
+    if hasattr(item, "to_dict"):
+        try:
+            return item.to_dict()
+        except Exception:
+            return _as_dict(item)
+    return _as_dict(item)
+
+
+def _category_status_from_route(route_type: str, score: int, has_strategy_linkage: bool) -> str:
+    if route_type == "primary":
+        return "primary_best_fit"
+    if route_type == "secondary":
+        return "secondary_fit"
+    if route_type == "group_coordinator":
+        return "group_coordination_fit"
+    if route_type == "deferred" and has_strategy_linkage:
+        return "deferred_reference_fit_specialist_pending"
+    if score > 0:
+        return "candidate_fit"
+    return "reference_only_or_not_routed"
+
+
+def _category_confidence_from_inputs(
+    *,
+    route_type: str,
+    score: int,
+    has_strategy_linkage: bool,
+    has_law_or_policy_ref: bool,
+    has_fisis_sample: bool,
+    missing_required_count: int,
+) -> str:
+    if route_type == "primary" and score >= 80 and has_law_or_policy_ref and has_fisis_sample:
+        return "high"
+    if route_type in {"secondary", "group_coordinator"} and score >= 40 and (has_law_or_policy_ref or has_fisis_sample):
+        return "medium"
+    if route_type == "deferred" and has_strategy_linkage:
+        return "low_until_specialist_summary"
+    if missing_required_count:
+        return "low_until_specialist_summary"
+    return "low"
+
+
+def _best_affiliate_for_category(category_items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    candidates = [_as_dict(item) for item in category_items]
+    if not candidates:
+        return {}
+    def sort_key(item: Mapping[str, Any]) -> tuple[int, int, int]:
+        route_type = str(item.get("route_type") or "unrouted")
+        score = int(item.get("routing_score") or 0)
+        usable = 1 if item.get("has_fisis_sample") or item.get("has_law_or_policy_ref") else 0
+        return (ROUTE_PRIORITY.get(route_type, 0), score, usable)
+    return dict(sorted(candidates, key=sort_key, reverse=True)[0])
+
+
+def build_affiliate_category_fit(
+    bundle: Mapping[str, Any],
+    *,
+    precheck: Mapping[str, Any],
+    financial_statistics_alignment: Mapping[str, Any],
+    group_strategy_alignment: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Normalize router-level affiliate allocation into category-level fit metrics.
+
+    The JB Affiliate Router already contains affiliate-level ``routing_score`` and
+    ``route_type``.  This function re-groups those raw routing facts into the
+    four reporting categories requested by the JB Business design: bank,
+    capital, asset management, and investment fit.  It does not create a final
+    approval decision; it only makes the existing routing/group-strategy data
+    easier for Auditor and Chair to read.
+    """
+
+    holding_strategy = _as_dict(group_strategy_alignment.get("JB금융지주"))
+    category_fits: dict[str, Any] = {}
+    all_items: list[dict[str, Any]] = []
+
+    for fit_key, config in AFFILIATE_CATEGORY_FIT_MAP.items():
+        affiliates = _str_list(config.get("affiliates"))
+        linkage_key = str(config.get("strategy_linkage_key") or "")
+        strategy_linkage = _as_dict(holding_strategy.get(linkage_key))
+        linked_affiliates = [str(item.get("affiliate") or "") for item in _as_list(strategy_linkage.get("affiliates")) if isinstance(item, dict)]
+        linked_affiliates += _str_list(strategy_linkage.get("affiliates"))
+        has_strategy_linkage = bool(strategy_linkage) and any(affiliate in linked_affiliates for affiliate in affiliates)
+        category_items: list[dict[str, Any]] = []
+
+        for affiliate in affiliates:
+            pre = _safe_precheck_dict(precheck, affiliate)
+            fin = _as_dict(financial_statistics_alignment.get(affiliate))
+            route_type = str(pre.get("route_type") or _route_type_for_affiliate(bundle, affiliate) or "unrouted")
+            routing_score = _router_score_for_affiliate(bundle, affiliate)
+            missing_required = [item for item in _str_list(pre.get("missing_agent_checks")) if item in AFFILIATE_REQUIRED_AGENT_KEYS.get(affiliate, [])]
+            source_refs = [_as_dict(ref) for ref in _as_list(pre.get("source_refs")) if _as_dict(ref)]
+            usable_sample_count = int(fin.get("usable_sample_summary_count") or 0)
+            has_law_or_policy_ref = bool(source_refs) or route_type in {"primary", "secondary", "group_coordinator"}
+            has_fisis_sample = usable_sample_count > 0
+            affiliate_item = {
+                "affiliate": affiliate,
+                "route_type": route_type,
+                "route_type_ko": ROUTE_TYPE_KO.get(route_type, route_type),
+                "routing_score": routing_score,
+                "matched_roles": _str_list(pre.get("matched_roles")) or _matched_roles_for_affiliate(bundle, affiliate),
+                "business_scope": _business_scope_for_affiliate(bundle, affiliate),
+                "routing_basis": _routing_basis_for_affiliate(bundle, affiliate),
+                "candidate_label": pre.get("candidate_label", ""),
+                "korean_label": pre.get("korean_label", ""),
+                "has_law_or_policy_ref": has_law_or_policy_ref,
+                "source_ref_count": len(source_refs),
+                "has_fisis_sample": has_fisis_sample,
+                "fisis_usable_sample_summary_count": usable_sample_count,
+                "missing_required_agent_summaries": missing_required,
+                "missing_required_count": len(missing_required),
+                "fit_status": _category_status_from_route(route_type, routing_score, has_strategy_linkage),
+                "fit_confidence": _category_confidence_from_inputs(
+                    route_type=route_type,
+                    score=routing_score,
+                    has_strategy_linkage=has_strategy_linkage,
+                    has_law_or_policy_ref=has_law_or_policy_ref,
+                    has_fisis_sample=has_fisis_sample,
+                    missing_required_count=len(missing_required),
+                ),
+            }
+            category_items.append(affiliate_item)
+            all_items.append(affiliate_item)
+
+        best = _best_affiliate_for_category(category_items)
+        category_score = max([int(item.get("routing_score") or 0) for item in category_items] or [0])
+        category_fits[fit_key] = {
+            "fit_key": fit_key,
+            "display_name": config.get("display_name", fit_key),
+            "category": config.get("category", fit_key),
+            "category_interpretation": config.get("category_interpretation", ""),
+            "category_score": category_score,
+            "category_status": best.get("fit_status", "not_checked") if best else "not_checked",
+            "best_affiliate": best.get("affiliate", "") if best else "",
+            "best_route_type": best.get("route_type", "") if best else "",
+            "best_route_type_ko": best.get("route_type_ko", "") if best else "",
+            "has_strategy_linkage": has_strategy_linkage,
+            "strategy_linkage_status": strategy_linkage.get("status", "") if strategy_linkage else "not_checked",
+            "strategy_connection": strategy_linkage.get("connection", "") if strategy_linkage else "",
+            "required_specialist_agents": _str_list(strategy_linkage.get("required_specialist_agents")) if strategy_linkage else [],
+            "affiliates": category_items,
+            "notes": [
+                "점수는 JB Affiliate Router의 routing_score를 category 단위로 정규화한 값이다.",
+                "이 결과는 계열사 배분/적합도 후보 정리이며 최종 승인·부결 판단이 아니다.",
+            ],
+        }
+
+    best_overall = _best_affiliate_for_category(all_items)
+    category_fits["optimal_allocation"] = {
+        "recommended_primary_affiliate": best_overall.get("affiliate", ""),
+        "route_type": best_overall.get("route_type", ""),
+        "route_type_ko": best_overall.get("route_type_ko", ""),
+        "routing_score": best_overall.get("routing_score", 0),
+        "matched_roles": best_overall.get("matched_roles", []),
+        "basis": [
+            "JB Affiliate Router routing_score/route_type 기준 최상위 계열사를 1차 담당 후보로 정규화했다.",
+            "group_strategy_alignment의 기업금융/투자사업 연결성은 계열사 배분 근거로 보조 반영했다.",
+            "Specialist summary 부족은 최종 판단 전에 Auditor가 재검증한다.",
+        ],
+    }
+    return category_fits
+
+
+def _affiliate_category_fit_source_refs(precheck: Mapping[str, Any], group_strategy_source_refs: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    refs: list[dict[str, Any]] = []
+    for item in precheck.values():
+        data = item.to_dict() if hasattr(item, "to_dict") else _as_dict(item)
+        for ref in _as_list(data.get("source_refs")):
+            ref_dict = _as_dict(ref)
+            if ref_dict and ref_dict not in refs:
+                refs.append(ref_dict)
+    for ref in group_strategy_source_refs:
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in refs:
+            refs.append(ref_dict)
+    return refs
+
 def _financial_statistics_inner(bundle: Mapping[str, Any]) -> dict[str, Any]:
     payload = _financial_statistics_results(bundle)
     inner = payload.get("financial_statistics_results")
@@ -1360,6 +1599,12 @@ def build_jb_business_agent_packet_from_bundle(
     compact_financial_statistics_value = _compact_financial_statistics_value(financial_statistics_alignment)
     precheck = build_affiliate_policy_precheck(bundle, affiliates=affiliates)
     _enhance_precheck_with_group_strategy(precheck, group_strategy_alignment)
+    affiliate_category_fit = build_affiliate_category_fit(
+        bundle,
+        precheck=precheck,
+        financial_statistics_alignment=financial_statistics_alignment,
+        group_strategy_alignment=group_strategy_alignment,
+    )
 
     # The upstream router output can leave deferred_affiliate_candidates empty
     # while the routing matrix still marks some affiliates as deferred.  Keep the
@@ -1384,6 +1629,7 @@ def build_jb_business_agent_packet_from_bundle(
     source_refs: list[dict[str, Any]] = []
     financial_statistics_source_refs = _financial_statistics_source_refs(financial_statistics_alignment)
     group_strategy_source_refs = _group_strategy_source_refs(bundle)
+    affiliate_category_fit_source_refs = _affiliate_category_fit_source_refs(precheck, group_strategy_source_refs)
     compact_sample_count = sum(
         int(_as_dict(item).get("usable_sample_summary_count") or 0)
         for item in financial_statistics_alignment.values()
@@ -1470,6 +1716,15 @@ def build_jb_business_agent_packet_from_bundle(
             interpretation="JB금융지주 그룹 전략성, 기업금융 연결성, 투자사업 연결성, JB 사업방향/공모전 정의 1:1 매칭 보강 context",
         ),
         make_metric_snapshot(
+            name="affiliate_category_fit",
+            value=affiliate_category_fit,
+            unit="affiliate_category_fit_map",
+            formula="jb_affiliate_router.routing_score/route_type + group_strategy_alignment + law/FISIS/source_refs + Specialist summary coverage",
+            source_refs=affiliate_category_fit_source_refs,
+            missing=not bool(affiliate_category_fit),
+            interpretation="은행·캐피탈·자산운용·인베스트먼트 category 단위의 계열사 배분/적합도 정규화 결과",
+        ),
+        make_metric_snapshot(
             name="routing_alignment",
             value=routing_alignment.to_dict(),
             unit="routing_context",
@@ -1505,6 +1760,8 @@ def build_jb_business_agent_packet_from_bundle(
         f"금융통계정보시스템/FISIS source_ref {len(financial_statistics_source_refs)}건을 업권 여력 후보 근거로 연결했다.",
         f"FISIS statisticsInfoSearch compact sample {compact_sample_count}건을 metric snapshot으로 정규화했다.",
         f"JB금융지주 그룹 전략성 public disclosure source_ref {len(group_strategy_source_refs)}건을 기업금융/투자사업 연결성 근거로 연결했다.",
+        "계열사 배분 category fit을 bank_fit/capital_fit/asset_management_fit/investment_fit 4개 축으로 정규화했다.",
+        f"최적 담당 계열사 후보는 {affiliate_category_fit.get('optimal_allocation', {}).get('recommended_primary_affiliate', '') or '미정'}로 정규화했다.",
         f"Specialist Agent summary coverage는 {coverage['found_count']}/{coverage['total_count']}이다.",
     ]
     if deferred_affiliates:
@@ -1535,6 +1792,7 @@ def build_jb_business_agent_packet_from_bundle(
         law_policy_alignment=law_alignments,
         financial_statistics_alignment=financial_statistics_alignment,
         group_strategy_alignment=group_strategy_alignment,
+        affiliate_category_fit=affiliate_category_fit,
         metric_snapshots=metric_snapshots,
         key_findings=key_findings,
         key_risks=key_risks,
@@ -1613,6 +1871,7 @@ __all__ = [
     "build_law_policy_alignment",
     "build_financial_statistics_alignment",
     "build_group_strategy_alignment",
+    "build_affiliate_category_fit",
     "build_affiliate_policy_precheck",
     "build_jb_business_agent_packet_from_bundle",
     "build_jb_business_agent_payload_from_bundle",
