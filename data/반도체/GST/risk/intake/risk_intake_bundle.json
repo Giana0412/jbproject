@@ -1,0 +1,3997 @@
+{
+  "agent": "risk",
+  "intake": "risk_intake",
+  "display_name": "Risk Intake",
+  "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
+  "status": "RISK_INTAKE_READY",
+  "created_at": "2026-06-07T16:33:09",
+  "company": {
+    "name": "GST",
+    "company_dir": "gst",
+    "stock_code": "083450",
+    "ticker": "083450.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "collection_window": {
+    "start_date": "20210101",
+    "end_date": "20260606"
+  },
+  "source_map": {
+    "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
+    "agent": "risk",
+    "intake": "risk_intake",
+    "owner_boundary": "30개 반도체 universe 기업의 회사별 hard-gate risk evidence 수집. 5개 JB 계열사의 자체 리스크를 수집하지 않는다.",
+    "targets": [
+      {
+        "metric_key": "audit_opinion",
+        "korean_name": "감사의견",
+        "source_family": "DART 감사보고서 / 연결감사보고서 / 사업보고서",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '감사보고서', '연결감사보고서', '사업보고서'가 포함된 공시",
+          "OpenDART document.xml 원문 내 '감사의견', '감사인의 의견', '독립된 감사인의 감사보고서' 주변 본문",
+          "사업보고서 본문 내 감사인의 감사의견, 내부회계관리제도 관련 단락"
+        ],
+        "extraction_strategy": [
+          "감사보고서/연결감사보고서/사업보고서는 원천 문서 후보로 수집하되, 제목 자체를 risk event로 계산하지 않는다.",
+          "document.xml 원문을 평문으로 변환한 뒤 audit opinion 관련 keyword window를 추출한다.",
+          "적정의견은 정상 확인 신호로 저장하고, 한정/부적정/의견거절/감사보고서 제출 지연만 caution 이상으로 분류한다.",
+          "v1.8부터 ISA 705 기준의 실제 변형의견 값이 구조화되어 확인될 때만 hard_gate 후보로 두고, DART 본문 snippet의 회계정책 예시·표 헤더는 elevated/watch로 제한한다.",
+          "내부회계관리제도 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구는 watch로만 저장하고 key_risks에 올리지 않는다.",
+          "실제 내부회계관리제도 비적정, 중대한 취약점, 유의적 미비점 문구가 확인될 때만 elevated 이상으로 분류한다."
+        ],
+        "positive_keywords": [
+          "적정의견",
+          "적정 의견",
+          "중요성의 관점에서 공정하게 표시"
+        ],
+        "negative_keywords": [
+          "한정의견",
+          "부적정의견",
+          "의견거절",
+          "감사의견 거절",
+          "내부회계관리제도 비적정",
+          "중대한 취약점",
+          "유의적 미비점"
+        ],
+        "hard_gate_keywords": [
+          "부적정",
+          "의견거절",
+          "한정의견"
+        ],
+        "expected_use": [
+          "은행/캐피탈 여신 hard gate",
+          "자산운용 포트폴리오 편입 제외 또는 편입 한도 축소 근거",
+          "JB금융지주 평판·규제 리스크 관제 근거"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "going_concern",
+        "korean_name": "계속기업 불확실성",
+        "source_family": "DART 감사보고서 / 사업보고서",
+        "exact_location": [
+          "감사보고서 본문 내 '계속기업', '계속기업 관련 중요한 불확실성', '중요한 불확실성' 단락",
+          "사업보고서 재무제표 주석 중 계속기업 가정 또는 유동성 위험 관련 주석"
+        ],
+        "extraction_strategy": [
+          "감사보고서와 사업보고서 원문에서 계속기업 keyword window를 추출한다.",
+          "단순한 표준 문구의 '계속기업'은 watch 후보로만 저장하고, '계속기업 관련 중요한 불확실성', '존속능력에 유의적 의문' 등 실제 위험 문구가 있을 때만 caution/hard_gate로 분류한다.",
+          "v1.8부터 ISA 570 기준의 실제 material uncertainty 값이 구조화되어 확인될 때만 hard_gate 후보로 두고, 표 헤더와 해당사항 없음/미해당/- 문맥은 neutral/watch로 처리한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "계속기업",
+          "중요한 불확실성",
+          "존속능력",
+          "유동성 위험"
+        ],
+        "hard_gate_keywords": [
+          "계속기업 관련 중요한 불확실성",
+          "계속기업으로서의 존속능력"
+        ],
+        "expected_use": [
+          "여신 취급 부적합/보완요청 판단의 핵심 hard gate",
+          "자산운용·인베스트먼트 중대 리스크 flag"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "litigation",
+        "korean_name": "소송·분쟁",
+        "source_family": "DART 사업보고서 / 주요사항보고서 / 수시공시",
+        "exact_location": [
+          "사업보고서 주석 및 본문 내 '우발부채와 약정사항', '소송', '분쟁', '피소', '우발채무' 단락",
+          "DART 공시목록 report_nm 중 '소송', '분쟁', '손해배상', '횡령', '배임' 관련 공시"
+        ],
+        "extraction_strategy": [
+          "사업보고서/감사보고서 document.xml 본문에서 소송·우발부채 keyword window를 추출한다.",
+          "DART 전체 공시목록에서 소송/횡령/배임/분쟁 관련 report_nm을 event로 저장한다.",
+          "v1.8부터 DART 사건 공시 제목 또는 구조화된 기재여부 예/있음일 때만 hard_gate 후보로 두고, 기재여부 아니오/없음과 과거 대손충당금 주석은 제외한다.",
+          "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항은 하도급 정기 공시로 보고 실제 소송·분쟁 event가 아니면 watch로 제한한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "소송",
+          "분쟁",
+          "피소",
+          "손해배상",
+          "우발부채",
+          "우발채무",
+          "횡령",
+          "배임"
+        ],
+        "hard_gate_keywords": [
+          "횡령",
+          "배임",
+          "중대한 소송",
+          "상장적격성"
+        ],
+        "expected_use": [
+          "은행/캐피탈 보완자료 요청",
+          "자산운용·인베스트먼트 중대 사건 리스크",
+          "JB금융지주 평판 리스크"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "sanction",
+        "korean_name": "제재·과징금·벌금",
+        "source_family": "DART 사업보고서 / 수시공시 / KRX 공시",
+        "exact_location": [
+          "사업보고서 본문 내 '제재현황', '제재', '과징금', '벌금', '행정처분' 단락",
+          "DART 공시목록 report_nm 중 '제재', '과징금', '벌금', '행정처분', '불성실공시법인지정' 관련 공시"
+        ],
+        "extraction_strategy": [
+          "사업보고서 document.xml 본문에서 제재/과징금 keyword window를 추출한다.",
+          "'제재 등과 관련된 사항' 같은 목차/섹션 제목은 source_ref/watch로만 저장하고 caution으로 올리지 않는다.",
+          "과징금·벌금·행정처분·시정명령·영업정지·기소·고발·부과·처분 등 실제 제재 행위 문구가 있을 때만 elevated 이상으로 분류한다.",
+          "v1.9부터 불성실공시법인지정예고는 elevated로 두고, 불성실공시법인지정 확정 공시만 hard_gate로 분류한다.",
+          "v1.10부터 제목에 종속회사의주요경영사항/종속회사/자회사/해외시장이 포함된 영업정지는 모회사 본체 직접 hard_gate가 아니라 subsidiary_material_event/elevated로 분류한다.",
+          "v1.11부터 유무기소재·무기소재·소재 LAB장처럼 단어 내부에 포함된 '기소'는 실제 형사기소·검찰·공소·고소/고발 문맥이 없으면 watch로 제한한다.",
+          "'해당사항 없음', '미해당', '기재할 사항이 없습니다' 등 부정 문맥은 no adverse evidence로 해석한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "제재",
+          "과징금",
+          "벌금",
+          "행정처분",
+          "시정명령",
+          "검찰",
+          "기소",
+          "고발",
+          "과태료",
+          "제재금",
+          "부과",
+          "처분"
+        ],
+        "hard_gate_keywords": [
+          "중대한 제재",
+          "영업정지",
+          "상장적격성",
+          "불성실공시법인지정"
+        ],
+        "expected_use": [
+          "법규준수·내부통제 정합성 점검",
+          "JB금융지주 규제 리스크 관제"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "unfaithful_disclosure",
+        "korean_name": "불성실공시",
+        "source_family": "KRX/KIND 불성실공시법인 지정 / DART·KIND 공시",
+        "exact_location": [
+          "KIND 공시/시장조치 페이지의 '불성실공시법인지정' 관련 게시물",
+          "DART list.json 전체 공시목록 report_nm 중 '불성실공시법인지정' 또는 '공시불이행/공시번복/공시변경' 관련 항목"
+        ],
+        "extraction_strategy": [
+          "DART 공시목록에서 불성실공시 관련 report_nm을 먼저 추출한다.",
+          "KIND/거래소 페이지는 URL/source_ref와 page text snippet을 연결하고, v1.5부터 --fetch-kind-dynamic 또는 --kind-dynamic-file로 동적 테이블 Excel/CSV를 행 단위 매칭한다.",
+          "v1.9부터 불성실공시법인지정예고는 hard_gate가 아니라 elevated로 두고, 불성실공시법인지정 확정 공시만 hard_gate로 분류한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "불성실공시",
+          "공시불이행",
+          "공시번복",
+          "공시변경",
+          "벌점",
+          "제재금"
+        ],
+        "hard_gate_keywords": [
+          "불성실공시법인지정",
+          "거래정지",
+          "관리종목"
+        ],
+        "expected_use": [
+          "자산운용 편입 제외/한도축소",
+          "은행·캐피탈 평판 리스크 점검"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "trading_halt_warning",
+        "korean_name": "거래정지·관리종목·투자주의/경고/위험",
+        "source_family": "KRX/KIND 시장조치 / finance warning CSV",
+        "exact_location": [
+          "KIND 투자주의/경고/위험종목 화면: https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskyMain",
+          "KIND/KRX 시장조치 화면의 관리종목 지정, 매매거래정지 및 재개, 상장폐지 관련 게시물",
+          "프로젝트 로컬 data/_global_common/warning_data.csv 또는 사용자가 지정한 warning CSV"
+        ],
+        "extraction_strategy": [
+          "로컬 warning CSV가 있으면 종목코드/회사명 기준으로 투자주의·경고·위험 이력을 매칭한다.",
+          "KIND page fetch가 가능한 경우 keyword snippet을 저장한다.",
+          "v1.5부터 --fetch-kind-dynamic 또는 --kind-dynamic-file로 KIND 동적 테이블 Excel/CSV를 종목코드·회사명 기준으로 행 단위 검증한다.",
+          "v1.8부터 종목코드 완전일치 또는 회사명 완전일치만 matched로 인정하고, 테스↔두산테스나 같은 부분문자열 오탐은 제외한다. 매칭이 없으면 오류가 아니라 verified_no_match로 기록한다.",
+          "v1.9부터 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지는 기술적/절차적 거래정지로 보아 hard_gate에서 제외한다. 종속회사 해외증권시장 상장폐지는 모회사 직접 국내 상장폐지가 아니므로 elevated로 제한한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "거래정지",
+          "매매거래정지",
+          "관리종목",
+          "투자주의",
+          "투자경고",
+          "투자위험",
+          "상장폐지"
+        ],
+        "hard_gate_keywords": [
+          "거래정지",
+          "관리종목",
+          "상장폐지",
+          "투자위험"
+        ],
+        "expected_use": [
+          "자산운용 포트폴리오 편입 hard gate",
+          "JB금융지주 평판·시장 리스크 관제"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "restatement_correction_events",
+        "korean_name": "회계오류·정정공시·재무제표 재작성",
+        "source_family": "DART 정정공시 / 정기보고서 정정 / 감사보고서 정정 / 주요사항보고서 정정",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '[기재정정]', '[첨부정정]', '정정신고', '재무제표 정정', '사업보고서 정정', '감사보고서 정정'이 포함된 공시",
+          "정기보고서·감사보고서·재무제표·주요사항보고서 핵심 조건이 정정된 경우 해당 공시 제목과 document.xml 본문",
+          "전환사채권 발행결정, 신주인수권부사채권 발행결정, 유상증자 결정 등 투자조건 공시가 정정된 경우 정정공시 제목 및 본문"
+        ],
+        "extraction_strategy": [
+          "Li·Park·Wynn의 재무제표 재작성 연구에 따라 restatement는 내부통제 취약성과 결합될 때 재무보고 신뢰성 및 투자자 반응에 영향을 주는 정보품질 리스크로 본다.",
+          "Beneish·Billings·Hodder의 내부통제 취약점 연구에 따라 reporting credibility와 information uncertainty를 높일 수 있는 공시 품질 사건만 별도 metric으로 수집한다.",
+          "모든 '[기재정정]'을 위험으로 올리지 않고, 단순 첨부 교체·일반 일정 정정·표기 정정은 watch로 둔다.",
+          "주주총회소집공고, 주주총회소집결의, 의결권대리행사권유참고서류, 주식등의대량보유상황보고서, 주식매수선택권부여에관한신고처럼 정례·절차성 정정은 watch로 제한한다.",
+          "DART document.xml 본문에서 단순히 '사업보고서 / 재작성', '분기보고서 / 재작성', '정정 전', '정정 후'처럼 잡힌 snippet은 원 공시의 본문 조각 또는 재렌더링성 중복 evidence로 보고 watch로 둔다. 본문 snippet은 회계오류, 오류수정, 수정재무제표, 감사보고서 정정, 내부회계관리제도 비적정, 매출액또는손익구조 등 강한 문맥이 있을 때만 elevated로 둔다. document_text_snippet 분류 시에는 snippet 본문뿐 아니라 생성된 이벤트 제목(report_nm / keyword)을 함께 평가한다. 또한 metric summary 계산 직전 최종 post-filter를 한 번 더 적용해 제목에만 남는 '/ 재작성', '/ 정정 전', '/ 정정 후' 패턴이 이후 흐름에서 elevated로 덮이지 않도록 watch로 강제한다. 특히 document_text_snippet의 '/ 정정 전', '/ 정정 후'는 감사보고서제출 같은 강한 키워드가 함께 있어도 본문 조각으로 보아 예외 없이 watch로 분류한다.",
+          "재무제표 수치, 사업보고서·분기/반기보고서·감사보고서 공식 정정, 내부회계관리제도, 감사의견, 횡령·배임, 영업정지, 불성실공시, 전환사채/신주인수권부사채/유상증자 등 핵심 조건 정정은 elevated로 분류한다.",
+          "정정공시 자체만으로 hard_gate를 만들지 않는다. hard_gate는 기존 metric의 실제 변형의견, 횡령·배임, 모회사 직접 영업정지 등 확정 사건 rulebook을 따른다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "기재정정",
+          "첨부정정",
+          "정정신고",
+          "재무제표 정정",
+          "사업보고서 정정",
+          "감사보고서 정정",
+          "분기보고서 정정",
+          "반기보고서 정정",
+          "재작성",
+          "재공시",
+          "수정재무제표"
+        ],
+        "hard_gate_keywords": [],
+        "expected_use": [
+          "재무보고 신뢰성 및 정보품질 리스크 보조 신호",
+          "은행·캐피탈 여신심사 시 자료 신뢰성 검토",
+          "자산운용·인베스트먼트 편입/투자조건 재검증 필요 여부",
+          "Auditor Step 1 Data Integrity Check와 Step 3 Policy/Affiliate Fit의 보조 evidence"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "internal_control_weakness_events",
+        "korean_name": "내부회계관리제도 실제 취약점",
+        "source_family": "DART 감사보고서 / 사업보고서 / 내부회계관리제도 운영실태보고서",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '사업보고서', '감사보고서제출', '내부회계관리제도 운영실태보고서'가 포함된 공시",
+          "OpenDART document.xml 원문 내 '내부회계관리제도', '내부통제', '중대한 취약점', '유의적 미비점', '비적정' 주변 본문",
+          "감사보고서·사업보고서의 내부회계관리제도 감사(검토)의견, 운영실태보고서, 내부통제 취약점 관련 단락"
+        ],
+        "extraction_strategy": [
+          "Donelson·Ege·McInnis의 연구에 따라 내부통제 중대한 취약점은 향후 재무보고 부정 적발 가능성과 연결되는 별도 위험 신호로 수집한다.",
+          "Zhou의 주가 급락 위험 연구에 따라 내부통제 취약점은 정보생산 시스템의 품질 저하와 bad news hoarding 가능성을 높이는 정보위험 신호로 수집한다.",
+          "Beneish·Billings·Hodder의 정보불확실성 연구에 따라 내부통제 취약점 공시는 reporting credibility와 information uncertainty를 높일 수 있는 공시 품질 사건으로 분리한다.",
+          "'내부회계관리제도 비적정', '검토의견 비적정', '감사의견 비적정', '중대한 취약점이 발견', '중요한 취약점이 발견', '유의적 미비점이 발견', '내부통제 취약점이 발견', '효과적으로 설계되어 운영되고 있지 않음'처럼 실제 부정 의견·취약점 문구가 있을 때만 elevated로 분류한다.",
+          "'중요한 취약점'이라는 단어만으로 elevated를 만들지 않고, 발견·존재·식별·비적정·운영되고 있지 않음·시정조치 필요 같은 부정 문맥이 함께 있을 때만 elevated로 둔다.",
+          "'중요한 취약점은 발견되지 않았으며', '중요성의 관점에서 효과적으로 설계되어 운영', '효과적으로 가동', '중요한취약점 -', '시정조치계획 등 -', '비적정 등 여부 미해당', '해당사항 없음', '미기재'처럼 부정 사실이 없음을 나타내는 표준 확인 문구는 watch로만 보관한다.",
+          "내부회계관리제도 운영실태보고서라는 제목 자체는 원천 문서 source_ref로는 의미가 있지만, 실제 취약점 문구가 없으면 elevated로 올리지 않는다.",
+          "이 metric은 hard_gate를 직접 만들지 않는다. hard_gate는 기존 감사의견·횡령배임·시장조치 등 확정 사건 rulebook을 따른다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "내부회계관리제도 비적정",
+          "내부회계관리제도 검토의견 비적정",
+          "내부회계관리제도 감사의견 비적정",
+          "중대한 취약점이 발견",
+          "중요한 취약점이 발견",
+          "유의적 미비점이 발견",
+          "중대한 미비점이 발견",
+          "내부통제 취약점이 발견",
+          "효과적으로 설계되어 운영되고 있지",
+          "시정조치 필요",
+          "내부회계관리제도 운영실태보고서",
+          "내부회계관리제도 운영보고서"
+        ],
+        "hard_gate_keywords": [],
+        "expected_use": [
+          "재무보고 신뢰성 및 정보품질 리스크 보조 신호",
+          "은행·캐피탈 여신심사 시 자료 신뢰성·내부통제 취약점 검토",
+          "자산운용·인베스트먼트 편입/투자조건 재검증 필요 여부",
+          "Auditor Step 1 Data Integrity Check와 Step 3 Policy/Affiliate Fit의 보조 evidence"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "financing_overhang_events",
+        "korean_name": "CB/BW/유상증자 등 투자조건·희석 이벤트",
+        "source_family": "DART 주요사항보고서",
+        "exact_location": [
+          "DART list.json report_nm 중 '전환사채권 발행결정', '신주인수권부사채권 발행결정', '유상증자 결정', '주식매수선택권부여'",
+          "주식의 총수 현황은 Valuation Agent가 희석률 산식에 활용하므로 Risk Intake는 이벤트 존재와 source_ref를 저장한다."
+        ],
+        "extraction_strategy": [
+          "DART 주요사항보고서/발행공시 목록에서 희석 이벤트 report_nm을 event로 저장한다.",
+          "전환가능주식수·희석률 계산은 Valuation Agent에 넘기고 Risk Intake는 hard event source_ref를 제공한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "전환사채",
+          "신주인수권부사채",
+          "유상증자",
+          "제3자배정",
+          "주식매수선택권",
+          "CB",
+          "BW"
+        ],
+        "hard_gate_keywords": [
+          "대규모 유상증자",
+          "전환사채권 발행결정",
+          "신주인수권부사채권 발행결정"
+        ],
+        "expected_use": [
+          "JB인베스트먼트 투자조건·회수 가능성 검토",
+          "Valuation Agent 희석률 산식의 source_ref"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      }
+    ],
+    "official_rulebook": [
+      {
+        "rule_id": "OPENDART_CORP_CODE_DISCLOSURE",
+        "source_type": "official_api",
+        "source_name": "금융감독원 OpenDART 고유번호/공시정보 API",
+        "basis": "corp_code는 공시대상회사의 8자리 고유번호, stock_code는 상장회사 6자리 종목코드로 제공되므로, Risk Intake는 stock_code 완전일치로 corp_code를 해석한 뒤 공시목록과 document.xml을 수집한다.",
+        "applied_to": [
+          "dart_corp_code_mapping",
+          "dart_disclosure_list_collection",
+          "dart_document_text_extraction"
+        ],
+        "implementation_rule": "stock_code는 zfill(6)으로 정규화하고, corp_code는 8자리 고유번호 완전일치 결과만 사용한다."
+      },
+      {
+        "rule_id": "ISA_705_MODIFIED_OPINION",
+        "source_type": "audit_standard",
+        "source_name": "ISA 705 Revised, Modifications to the Opinion in the Independent Auditor's Report",
+        "basis": "변형의견은 qualified opinion, adverse opinion, disclaimer of opinion으로 구분된다. 따라서 감사의견 hard_gate는 실제 회사 감사의견 값이 한정/부적정/의견거절로 확인될 때만 허용한다.",
+        "applied_to": [
+          "audit_opinion"
+        ],
+        "implementation_rule": "DART 본문 snippet의 회계정책 예시·대손충당금 기준 문구는 hard_gate에서 제외하고, 구조화된 실제 감사의견 값 또는 명시적 사건 공시가 있을 때만 hard_gate 후보로 둔다."
+      },
+      {
+        "rule_id": "ISA_570_GOING_CONCERN",
+        "source_type": "audit_standard",
+        "source_name": "ISA 570 Revised, Going Concern",
+        "basis": "계속기업 관련 중요한 불확실성은 실제 material uncertainty가 감사보고서에 기재될 때 리스크 신호가 된다. 표 헤더만 있거나 값이 해당사항 없음이면 hard_gate가 아니다.",
+        "applied_to": [
+          "going_concern"
+        ],
+        "implementation_rule": "계속기업 표 헤더와 해당사항 없음/미해당/-/미기재 문맥은 watch로 제한하고, 구조화된 실제 기재/존재 값만 hard_gate 후보로 둔다."
+      },
+      {
+        "rule_id": "KRX_KIND_MARKET_ACTION",
+        "source_type": "official_market_disclosure",
+        "source_name": "KRX KIND 투자유의사항·공시 검색",
+        "basis": "KIND는 관리종목, 매매거래정지종목, 불성실공시법인, 투자주의/경고/위험종목 등 투자유의사항 메뉴를 제공한다. Risk Intake는 해당 동적 테이블에서 종목코드 또는 회사명 완전일치 행만 시장조치 evidence로 인정한다.",
+        "applied_to": [
+          "unfaithful_disclosure",
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "부분문자열 매칭은 금지하고, row-level exact match가 없으면 verified_no_match로 기록한다. verified_no_match는 오류가 아니라 행 단위 검증 완료 후 미매칭 상태다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지와 종속회사 해외시장 상장폐지는 hard_gate가 아니라 watch/elevated로 처리한다."
+      },
+      {
+        "rule_id": "SUBSIDIARY_MATERIAL_EVENT_SCOPE_SPLIT",
+        "source_type": "implementation_guardrail",
+        "source_name": "종속회사/자회사 주요경영사항과 모회사 직접 hard-gate 분리 원칙",
+        "basis": "DART 제목에 종속회사의주요경영사항, 종속회사, 자회사, 해외증권시장, 해외시장 등이 포함된 경우 해당 공시는 모회사 본체의 직접 영업정지·상장폐지와 동일하게 보지 않는다. 계열/종속회사 단위의 중요한 이벤트로 보되, 모회사 직접 hard_gate와 분리한다.",
+        "applied_to": [
+          "sanction",
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "영업정지/상장폐지/시장조치 제목에 종속회사·자회사·해외시장 marker가 있으면 issuer_direct_hard_gate가 아니라 subsidiary_material_event로 기록하고 elevated로 제한한다. 모회사 본체 직접 영업정지, 국내 상장폐지, 관리종목 지정, 상장적격성 실질심사는 hard_gate를 유지한다."
+      },
+      {
+        "rule_id": "REGULAR_DISCLOSURE_AND_KEYWORD_NOISE_FILTER",
+        "source_type": "implementation_guardrail",
+        "source_name": "정기공시·단어 내부 키워드 오탐 제거 원칙",
+        "basis": "DART 공시 제목과 사업보고서 본문에는 실제 분쟁·제재 사건이 아니라 정기 하도급 공시명, 임원 직무명, 소재 분야명처럼 리스크 키워드를 포함하는 일반 문구가 존재한다. 키워드가 포함되어도 실제 사건 문맥이 아니면 risk evidence로 승격하지 않는다.",
+        "applied_to": [
+          "litigation",
+          "sanction"
+        ],
+        "implementation_rule": "지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항은 실제 소송·분쟁 event가 아니라 정기 공시로 보아 watch로 둔다. 유무기소재·무기소재·소재 LAB장 등의 단어 내부 '기소'는 검찰·공소·고소/고발·혐의·수사 등 실제 형사기소 문맥이 없으면 watch로 처리한다."
+      },
+      {
+        "rule_id": "RESTATEMENT_CORRECTION_INFORMATION_QUALITY",
+        "source_type": "accounting_research_rule",
+        "source_name": "Investor reactions to restatements conditional on disclosure of internal control weaknesses / Internal Control Weaknesses and Information Uncertainty",
+        "basis": "재무제표 재작성과 내부통제 취약점 공시는 재무보고 신뢰성, 정보불확실성, 투자자 반응에 영향을 주는 사건으로 해석된다. 따라서 Risk Intake는 정정공시와 재작성 관련 공시를 별도 정보품질 리스크 metric으로 수집한다.",
+        "applied_to": [
+          "restatement_correction_events",
+          "audit_opinion",
+          "sanction",
+          "litigation"
+        ],
+        "implementation_rule": "정정공시는 hard_gate가 아니라 정보품질 보조 신호로 수집한다. 재무제표·감사보고서·정기보고서·내부회계·감사의견·CB/BW·유상증자·합병 등 핵심 조건 정정은 elevated로 두되, 주주총회·의결권대리·대량보유·주식매수선택권·단순 첨부/표기/일정 정정과 DART document_text_snippet의 재렌더링성 '재작성'·'정정 전'·'정정 후' 조각은 최종 events 저장 직전 post-filter에서도 watch로 강제 분류한다. 공식 disclosure_title_keyword의 [첨부정정]감사보고서제출은 elevated로 유지하지만, document_text_snippet의 감사보고서제출 / 정정 전·후는 watch로 강제한다."
+      },
+      {
+        "rule_id": "INTERNAL_CONTROL_WEAKNESS_ACTUAL_DEFICIENCY",
+        "source_type": "accounting_research_rule",
+        "source_name": "Material Weaknesses in Internal Control and Financial Reporting Fraud / Material Weakness in Internal Control and Stock Price Crash Risk / Internal Control Weaknesses and Information Uncertainty",
+        "basis": "내부통제 중대한 취약점은 재무보고 부정 위험, 주가 급락 위험, reporting credibility 저하 및 information uncertainty 증가와 연결되는 정보품질 리스크로 해석된다. 따라서 Risk Intake는 표준 내부회계 확인 문구가 아니라 실제 비적정·중대한 취약점·유의적 미비점 문구를 별도 metric으로 수집한다.",
+        "applied_to": [
+          "internal_control_weakness_events",
+          "audit_opinion",
+          "restatement_correction_events"
+        ],
+        "implementation_rule": "내부회계관리제도 비적정, 검토의견 비적정, 감사의견 비적정, 중대한/중요한 취약점이 발견·존재·식별·보고된 문맥, 유의적 미비점이 발견된 문맥, 효과적으로 설계·운영되고 있지 않음, 시정조치 필요 문맥만 elevated로 분류한다. '중요한 취약점'이라는 컬럼명·키워드만으로 elevated를 만들지 않으며, 발견되지 않았음/효과적으로 설계되어 운영/효과적으로 가동/중요한취약점 '-' / 시정조치계획 '-' / 해당사항 없음/미해당/미기재는 watch로 기록한다. 운영실태보고서 제목 자체는 source_ref로만 취급하고 실제 취약점 문구가 없으면 elevated로 승격하지 않는다. 이 metric 자체는 hard_gate를 만들지 않는다."
+      },
+      {
+        "rule_id": "TECHNICAL_TRADING_HALT_EXCLUSION",
+        "source_type": "implementation_guardrail",
+        "source_name": "KRX/DART 거래정지 사유 정밀 분리 원칙",
+        "basis": "주권매매거래정지 공시에는 관리종목·상장폐지 등 부정적 시장조치뿐 아니라 액면분할, 무상증자, 주식분할/병합, 전자등록 변경, 단일판매·공급계약 등 일시적 권리처리·공시처리 목적의 기술적 정지도 포함될 수 있다.",
+        "applied_to": [
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "거래정지 제목에 기술적 사유가 함께 있으면 hard_gate에서 제외하고 watch로 둔다. 국내 상장폐지·상장적격성 실질심사·관리종목 지정·투자위험종목처럼 부정적 시장조치가 명시된 경우에만 hard_gate로 둔다."
+      },
+      {
+        "rule_id": "UNFAITHFUL_DISCLOSURE_NOTICE_SPLIT",
+        "source_type": "implementation_guardrail",
+        "source_name": "불성실공시법인 지정예고와 지정 확정 분리 원칙",
+        "basis": "불성실공시법인지정예고는 확정 지정 전 단계이므로 즉시 hard_gate로 확정하지 않고, 실제 불성실공시법인지정 확정 공시만 hard_gate로 분류한다.",
+        "applied_to": [
+          "unfaithful_disclosure",
+          "sanction"
+        ],
+        "implementation_rule": "제목에 지정예고/예고가 포함되면 elevated로 두고, 예고가 없는 불성실공시법인지정 확정 공시만 hard_gate로 둔다."
+      },
+      {
+        "rule_id": "DISCLOSURE_TITLE_EVENT_ONLY_HARD_GATE",
+        "source_type": "implementation_guardrail",
+        "source_name": "공식 공시 제목/구조화 값 우선 원칙",
+        "basis": "사업보고서 본문에는 회계정책, 표 헤더, 과거 주석, 부정 문맥이 혼재하므로 키워드 존재만으로 hard_gate를 확정하지 않는다.",
+        "applied_to": [
+          "litigation",
+          "sanction",
+          "financing_overhang_events"
+        ],
+        "implementation_rule": "DART document_text_snippet은 hard_gate를 만들지 않고 watch/elevated로 제한한다. hard_gate는 실제 사건 공시 제목, KIND/KRX 시장조치 행, 구조화된 실제 값에 한정한다."
+      }
+    ]
+  },
+  "collection_status": {
+    "dart": {
+      "enabled": true,
+      "api_key_present": true,
+      "status": "success",
+      "corp_code_resolution": {
+        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
+        "corp_code_rows_count": 114264,
+        "live_download_error": null,
+        "refresh_corp_code_cache": false,
+        "lookup_status": "success",
+        "lookup_source": "stock_code",
+        "input_company": "GST",
+        "input_stock_code": "083450",
+        "resolved_corp_code": "00540863",
+        "resolved_corp_name": "GST",
+        "resolved_stock_code": "083450"
+      },
+      "corp_code": "00540863",
+      "company": "GST",
+      "stock_code": "083450",
+      "disclosure_rows_count": 234,
+      "used_disclosure_rows_count": 120,
+      "document_candidates_count": 10,
+      "document_selection_stats": {
+        "audit_doc_candidates": 2,
+        "business_doc_candidates": 3,
+        "risk_title_doc_candidates": 13,
+        "quarterly_doc_candidates": 6,
+        "selected_document_count": 10
+      },
+      "document_status": [
+        {
+          "rcept_no": "20260318901490",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3077
+        },
+        {
+          "rcept_no": "20250318900585",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3059
+        },
+        {
+          "rcept_no": "20260318001383",
+          "report_nm": "사업보고서 (2025.12)",
+          "status": "text_extracted",
+          "text_chars": 29123
+        },
+        {
+          "rcept_no": "20250319000134",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "status": "text_extracted",
+          "text_chars": 33839
+        },
+        {
+          "rcept_no": "20250318000728",
+          "report_nm": "사업보고서 (2024.12)",
+          "status": "text_extracted",
+          "text_chars": 32613
+        },
+        {
+          "rcept_no": "20260428900419",
+          "report_nm": "[기재정정]주주총회소집결의              ",
+          "status": "text_extracted",
+          "text_chars": 1570
+        },
+        {
+          "rcept_no": "20260327000555",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "status": "text_extracted",
+          "text_chars": 1410
+        },
+        {
+          "rcept_no": "20260311003719",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "status": "text_extracted",
+          "text_chars": 34796
+        },
+        {
+          "rcept_no": "20260306000956",
+          "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+          "status": "text_extracted",
+          "text_chars": 3227
+        },
+        {
+          "rcept_no": "20251120000588",
+          "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "status": "text_extracted",
+          "text_chars": 1592
+        }
+      ]
+    },
+    "kind": {
+      "status": "success",
+      "target_count": 2,
+      "fetch_pages": true,
+      "status_rows": [
+        {
+          "reference_name": "KIND 투자주의·투자경고·투자위험종목",
+          "fetch_status": "success",
+          "extraction_level": "page_text_snippets"
+        },
+        {
+          "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
+          "fetch_status": "success",
+          "extraction_level": "page_text_snippets"
+        }
+      ]
+    },
+    "kind_dynamic": {
+      "enabled": true,
+      "status": "verified_no_match",
+      "mode": "files",
+      "local_candidate_file_count": 1,
+      "selenium": {
+        "status": "selenium_unavailable",
+        "error": "No module named 'selenium'"
+      },
+      "file_count": 1,
+      "table_count": 1,
+      "row_count": 15,
+      "matched_rows": 0,
+      "errors": []
+    },
+    "local_warning_csv": {
+      "status": "verified_no_match",
+      "path": "C:\\Agent_6.9\\data\\_global_common\\투자경고종목.csv",
+      "matched_rows": 0
+    }
+  },
+  "quality_checks": {
+    "overall_collection_pipeline": {
+      "status": "정상",
+      "basis": "DART status가 success이면 corp_code, 공시목록, 본문 후보 수집이 연결된 상태로 본다."
+    },
+    "dart_corp_code_mapping": {
+      "status": "정상",
+      "corp_code": "00540863",
+      "resolved_corp_code": "00540863"
+    },
+    "dart_disclosure_list_collection": {
+      "status": "정상",
+      "used_disclosure_rows_count": 120,
+      "disclosure_rows_count": 234
+    },
+    "dart_document_text_extraction": {
+      "status": "정상",
+      "text_extracted_document_count": 10,
+      "selected_document_count": 10
+    },
+    "risk_source_ref_collection": {
+      "status": "정상",
+      "covered_metrics": [
+        "audit_opinion",
+        "going_concern",
+        "litigation",
+        "financing_overhang_events",
+        "restatement_correction_events",
+        "internal_control_weakness_events"
+      ],
+      "note": "감사의견/계속기업/소송/제재/희석 이벤트/정정공시/내부회계 실제 취약점 source_ref 또는 본문 watch snippet 수집 여부"
+    },
+    "restatement_correction_event_collection": {
+      "status": "정상_정보품질_정정공시_evidence_확인",
+      "value": 12,
+      "risk_label": "caution",
+      "hard_gate_count": 0,
+      "elevated_count": 1,
+      "note": "재무제표 재작성·정정공시는 내부통제 취약점 및 정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 단순 첨부/표기 정정은 watch로 제한하고, 재무제표·감사보고서·정기보고서·주요사항보고서 핵심 조건 정정은 elevated로 분류한다."
+    },
+    "internal_control_weakness_event_collection": {
+      "status": "정상_내부회계_실제취약점_evidence_확인",
+      "value": 2,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "내부회계관리제도 실제 취약점은 재무보고 부정위험·주가 급락위험·정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 비적정 등 여부 미해당/-/미기재 같은 표준 확인 문구는 watch로 제한하고, 실제 비적정·중대한 취약점·유의적 미비점만 elevated로 분류한다. hard_gate는 만들지 않는다."
+    },
+    "unfaithful_disclosure_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "trading_halt_warning_direct_evidence": {
+      "status": "직접_evidence_확인",
+      "value": 1,
+      "interpretation": "watch_keyword_or_source_ref_found"
+    },
+    "kind_dynamic_table_collection": {
+      "status": "정상_동적테이블_행단위_검증_verified_no_match",
+      "kind_dynamic_status": "verified_no_match",
+      "matched_rows": 0,
+      "file_count": 1,
+      "table_count": 1,
+      "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
+    },
+    "sanction_actual_case_filter": {
+      "status": "정상_섹션제목은_watch_처리",
+      "value": 0,
+      "risk_label": "insufficient",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "제재 등과 관련된 사항 같은 목차/섹션 제목은 caution으로 올리지 않고 watch/neutral로만 기록한다."
+    },
+    "audit_internal_control_standard_phrase_filter": {
+      "status": "정상_표준문구는_watch_처리",
+      "note": "내부회계관리제도 비적정 등 여부가 미해당/미기재/-로 표시되는 표준 문구는 key_risks에 올리지 않고 watch로만 기록한다. 실제 비적정·중대한 취약점·유의적 미비점 문구가 있을 때만 elevated로 분류한다."
+    },
+    "regular_disclosure_noise_filter": {
+      "status": "정상_정기공시_단어내부오탐_watch처리",
+      "note": "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구 공시는 실제 소송·분쟁 사건이 아니므로 watch로 제한한다. 유무기소재/무기소재/소재LAB장처럼 단어 내부에 포함된 '기소'도 실제 형사기소 문맥이 없으면 watch로 처리한다."
+    },
+    "hard_gate_precision_filter": {
+      "status": "정상_기술적거래정지_확정사건분리",
+      "note": "v1.13 기준 hard_gate는 모회사 직접 횡령·배임혐의발생, 모회사 직접 영업정지, 국내 상장폐지/상장적격성 실질심사, 관리종목 지정, 불성실공시법인지정 확정, 실제 변형의견/계속기업 불확실성에 한정한다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지, 지정예고, 종속회사/자회사/해외시장 주요경영사항, 정기 하도급 공시, 단어 내부 기소 오탐은 hard_gate/elevated에서 제외 또는 완화한다."
+    }
+  },
+  "source_refs": [
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260511000226",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "분기보고서 (2026.03)",
+      "flr_nm": "GST",
+      "rcept_dt": "20260511",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260511000226"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260428900419",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]주주총회소집결의              ",
+      "flr_nm": "GST",
+      "rcept_dt": "20260428",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900419"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260327000555",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "GST",
+      "rcept_dt": "20260327",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260318001383",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "사업보고서 (2025.12)",
+      "flr_nm": "GST",
+      "rcept_dt": "20260318",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260318901490",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "GST",
+      "rcept_dt": "20260318",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260311003719",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "flr_nm": "GST",
+      "rcept_dt": "20260311",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260306000956",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+      "flr_nm": "석종욱",
+      "rcept_dt": "20260306",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20251120000588",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+      "flr_nm": "GST",
+      "rcept_dt": "20251120",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000588"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20251114000321",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "분기보고서 (2025.09)",
+      "flr_nm": "GST",
+      "rcept_dt": "20251114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000321"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250814000676",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "반기보고서 (2025.06)",
+      "flr_nm": "GST",
+      "rcept_dt": "20250814",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814000676"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250515000417",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "분기보고서 (2025.03)",
+      "flr_nm": "GST",
+      "rcept_dt": "20250515",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000417"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250326000998",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "GST",
+      "rcept_dt": "20250326",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250326000998"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250319000134",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "flr_nm": "GST",
+      "rcept_dt": "20250319",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250318000728",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "사업보고서 (2024.12)",
+      "flr_nm": "GST",
+      "rcept_dt": "20250318",
+      "rm": "정연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250318900585",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "GST",
+      "rcept_dt": "20250318",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250312900244",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]주주총회소집결의              ",
+      "flr_nm": "GST",
+      "rcept_dt": "20250312",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312900244"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250312000163",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]주주총회소집공고",
+      "flr_nm": "GST",
+      "rcept_dt": "20250312",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000163"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20241227000714",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]자기주식처분결과보고서",
+      "flr_nm": "GST",
+      "rcept_dt": "20241227",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241227000714"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20241203000316",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]주요사항보고서(자기주식취득결정)",
+      "flr_nm": "GST",
+      "rcept_dt": "20241203",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241203000316"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20241114000193",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "분기보고서 (2024.09)",
+      "flr_nm": "GST",
+      "rcept_dt": "20241114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114000193"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240814001611",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "반기보고서 (2024.06)",
+      "flr_nm": "GST",
+      "rcept_dt": "20240814",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814001611"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240611900207",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "주권매매거래정지              (무상증자)",
+      "flr_nm": "코스닥시장본부",
+      "rcept_dt": "20240611",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240611900207"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240531002351",
+      "corp_code": "00540863",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "flr_nm": "김덕준",
+      "rcept_dt": "20240531",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240531002351"
+    },
+    {
+      "source_type": "local_warning_csv",
+      "path": "data/_global_common/warning_data.csv",
+      "status": "verified_no_match"
+    },
+    {
+      "source_type": "local_warning_csv",
+      "path": "data/_global_common/투자경고종목.csv",
+      "status": "verified_no_match"
+    },
+    {
+      "source_type": "kind_public_page",
+      "reference_name": "KIND 투자주의·투자경고·투자위험종목",
+      "official_url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskyMain",
+      "risk_metrics": [
+        "trading_halt_warning"
+      ],
+      "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
+      "fetch_status": "success",
+      "extraction_level": "page_text_snippets",
+      "authority_score": 0.85,
+      "page_snippets": [
+        {
+          "keyword": "거래정지",
+          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "관리종목",
+          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
+        },
+        {
+          "keyword": "매매거래정지",
+          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "상장폐지",
+          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
+        },
+        {
+          "keyword": "투자주의",
+          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
+        }
+      ]
+    },
+    {
+      "source_type": "kind_public_page",
+      "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
+      "official_url": "https://kind.krx.co.kr/disclosure/todaydisclosure.do?method=searchTodayDisclosureMain",
+      "risk_metrics": [
+        "unfaithful_disclosure",
+        "trading_halt_warning",
+        "sanction"
+      ],
+      "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
+      "fetch_status": "success",
+      "extraction_level": "page_text_snippets",
+      "authority_score": 0.85,
+      "page_snippets": [
+        {
+          "keyword": "거래정지",
+          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "관리종목",
+          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
+        },
+        {
+          "keyword": "매매거래정지",
+          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "벌점",
+          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
+        },
+        {
+          "keyword": "불성실공시",
+          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
+        }
+      ]
+    },
+    {
+      "source_type": "kind_dynamic_table",
+      "path": "data/_global_common/투자경고종목.csv",
+      "status": "verified_no_match",
+      "matched_rows": 0,
+      "table_count": 1
+    }
+  ],
+  "events": [
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주주총회소집결의              ",
+      "date": "20260428",
+      "rcept_no": "20260428900419",
+      "report_nm": "[기재정정]주주총회소집결의              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900419",
+      "snippet": "[기재정정]주주총회소집결의              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260428900419",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]주주총회소집결의              ",
+        "flr_nm": "GST",
+        "rcept_dt": "20260428",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900419"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20260327",
+      "rcept_no": "20260327000555",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260327000555",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "GST",
+        "rcept_dt": "20260327",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]의결권대리행사권유참고서류",
+      "date": "20260311",
+      "rcept_no": "20260311003719",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719",
+      "snippet": "[기재정정]의결권대리행사권유참고서류",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260311003719",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]의결권대리행사권유참고서류",
+        "flr_nm": "GST",
+        "rcept_dt": "20260311",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+      "date": "20260306",
+      "rcept_no": "20260306000956",
+      "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956",
+      "snippet": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260306000956",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+        "flr_nm": "석종욱",
+        "rcept_dt": "20260306",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주요사항보고서(자기주식처분결정)",
+      "date": "20251120",
+      "rcept_no": "20251120000588",
+      "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000588",
+      "snippet": "[기재정정]주요사항보고서(자기주식처분결정)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20251120000588",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+        "flr_nm": "GST",
+        "rcept_dt": "20251120",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000588"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20250326",
+      "rcept_no": "20250326000998",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250326000998",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250326000998",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "GST",
+        "rcept_dt": "20250326",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250326000998"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2024.12)",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "[기재정정]사업보고서 (2024.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250319000134",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]사업보고서 (2024.12)",
+        "flr_nm": "GST",
+        "rcept_dt": "20250319",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주주총회소집결의              ",
+      "date": "20250312",
+      "rcept_no": "20250312900244",
+      "report_nm": "[기재정정]주주총회소집결의              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312900244",
+      "snippet": "[기재정정]주주총회소집결의              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250312900244",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]주주총회소집결의              ",
+        "flr_nm": "GST",
+        "rcept_dt": "20250312",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312900244"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주주총회소집공고",
+      "date": "20250312",
+      "rcept_no": "20250312000163",
+      "report_nm": "[기재정정]주주총회소집공고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000163",
+      "snippet": "[기재정정]주주총회소집공고",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250312000163",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]주주총회소집공고",
+        "flr_nm": "GST",
+        "rcept_dt": "20250312",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000163"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]자기주식처분결과보고서",
+      "date": "20241227",
+      "rcept_no": "20241227000714",
+      "report_nm": "[기재정정]자기주식처분결과보고서",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241227000714",
+      "snippet": "[기재정정]자기주식처분결과보고서",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20241227000714",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]자기주식처분결과보고서",
+        "flr_nm": "GST",
+        "rcept_dt": "20241227",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241227000714"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주요사항보고서(자기주식취득결정)",
+      "date": "20241203",
+      "rcept_no": "20241203000316",
+      "report_nm": "[기재정정]주요사항보고서(자기주식취득결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241203000316",
+      "snippet": "[기재정정]주요사항보고서(자기주식취득결정)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20241203000316",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]주요사항보고서(자기주식취득결정)",
+        "flr_nm": "GST",
+        "rcept_dt": "20241203",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241203000316"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "trading_halt_warning",
+      "event_type": "disclosure_title_keyword",
+      "title": "주권매매거래정지              (무상증자)",
+      "date": "20240611",
+      "rcept_no": "20240611900207",
+      "report_nm": "주권매매거래정지              (무상증자)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240611900207",
+      "snippet": "주권매매거래정지              (무상증자)",
+      "matched_keywords": [
+        "거래정지",
+        "매매거래정지"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "technical_or_procedural_market_action",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240611900207",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "주권매매거래정지              (무상증자)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20240611",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240611900207"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "date": "20240531",
+      "rcept_no": "20240531002351",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240531002351",
+      "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240531002351",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+        "flr_nm": "김덕준",
+        "rcept_dt": "20240531",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240531002351"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20260318",
+      "rcept_no": "20260318901490",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+      "snippet": "lign:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 386,310,986,387 334,828,453,070 - 부채총계 81,655,482,807 66,534,901,575 - 자본총계 304,655,5",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318901490",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20260318",
+      "rcept_no": "20260318901490",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+      "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318901490",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20260318",
+      "rcept_no": "20260318901490",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+      "snippet": "lign:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 386,310,986,387 334,828,453,070 - 부채총계 81,655,482,807 66,534,901,575 - 자본총계 304,655,5",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318901490",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20260318",
+      "rcept_no": "20260318901490",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+      "snippet": "px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 386,310,986,387 334,828,453,070 - 부채총계 81,655,482,8",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318901490",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20250318",
+      "rcept_no": "20250318900585",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+      "snippet": "lign:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 334,828,453,070 279,780,462,641 - 부채총계 66,534,901,575 46,679,663,926 - 자본총계 268,293,5",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318900585",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20250318",
+      "rcept_no": "20250318900585",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+      "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318900585",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20250318",
+      "rcept_no": "20250318900585",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+      "snippet": "lign:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 334,828,453,070 279,780,462,641 - 부채총계 66,534,901,575 46,679,663,926 - 자본총계 268,293,5",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318900585",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20250318",
+      "rcept_no": "20250318900585",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+      "snippet": "px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 334,828,453,070 279,780,462,641 - 부채총계 66,534,901,5",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318900585",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "litigation",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 분쟁",
+      "date": "20260318",
+      "rcept_no": "20260318001383",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+      "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다.나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀, DCS개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반",
+      "matched_keywords": [
+        "분쟁"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "elevated",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318001383",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+        },
+        "keyword": "분쟁"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 신주인수권부사채",
+      "date": "20260318",
+      "rcept_no": "20260318001383",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+      "snippet": "및 연구개발활동 가. 경영상의 주요계약 계약명 계약체결일 계약상대방 내용 부동산매도계약 09.01.22 한국토지주택공사 동탄소재 부동산(토지 및 지장물)매각 부동산매매계약 11.04.29 한국토지주택공사 동탄소재 부동산(일반산업단지)매입 BW발행계약 11.08.05 하나은행 제1회 무보증 분리형 사모 신주인수권부사채 인수 계약 공장신축계약 11.10.19 해유종합건설 동탄본사(일반산업단지) 신축 공장증축계약 14.10.17 (주)에이치엔씨 동탄공장 증축 부동산매매계약 17.01.03 (주)성도이엔지 동탄소재 부동산(일반산업단지) 매입 부동산매도계약 17.03.13 (주)우진 진천소재 부동산(토지 및 지장물) 매각",
+      "matched_keywords": [
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318001383",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 유상증자",
+      "date": "20260318",
+      "rcept_no": "20260318001383",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+      "snippet": "6,500주, 22억6천만원) 2020.08 (주)도트힐 지분출자(5억원, 9.29%) 2024.05 본점 소재지 변경(안성하이랜드) 제이에스테크 흡수합병 2025.10 GST 지분변경(74% → 93%) GST America, Inc. 2006.07 GST America, Inc. 설립 2007.06 유상증자(투자금액USD100,000) 2021.03 본점 소재지 변경(Texas, Austin) 2022.07 유상증자(투자금액USD1,600,000) GST China. Inc 2013.07 GST China. Inc 설립(Xian) GST Taiwan, Inc. 2016.06 GST Taiwan. Inc 설",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318001383",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 주식매수선택권",
+      "date": "20260318",
+      "rcept_no": "20260318001383",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+      "snippet": "② 이사는 그 직무를 수행함에 있어 총주주의 이익을 보호하여야 하고, 전체 주주의 이익을 공평하게 대우하여야 한다. ③ ~ ④ (현행과 같음) 상법 개정에 따른 조문 정비 제38조의2 (이사의 책임감경) 상법 제399조에 따른 이사의 책임을 이사가 그 행위를 한 날 이전 최근 1년간의 보수액(상여금과 주식매수선택권의 행사로 인한이익 등을 포함한다)의 6배 (사외이사는3배) 를 초과하는 금액에 대하여 면제한다. 이사가 고의 또는 중대한 과실로 손해를 발생시킨 경우와 상법 제397조, 제397조의2 및 제398조에 해당하는 경우에는 그러지 아니하다. 제38조의2 (이사의 책임감경) 상법 제399조에 따른 이사의 책임",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318001383",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 감사의견",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "3년간 비치하여야 한다. ⑤ 대표이사(사장) 는 상법 제447조의 서류를 정기주주총회에 제출하여 승인을 얻어야 하며, 제447조의2의 서류를 정기주주총회에 제출하여 그 내용을 보고하여야 한다. ⑧ 대표이사(사장) 는 제5항 또는 제6항의 규정에 의한 승인을 얻은 때에는 지체없이 대차대조표와 외부감사인의 감사의견을 공고하여야 한다. 제52조(재무제표 등의 작성 등) ① 대표이사 는 상법 제447조 및 제447조의 2의 각 서류를 작성하여 이사회의 승인을 얻어야 한다. ② 대표이사 는 정기주주총회 회일의 6주간 전에 제1항의 서류를 감사에게 제출하여야 한다. ③ 감사는 정기주주총회일의 1주전까지 감사보고서를 대표",
+      "matched_keywords": [
+        "감사의견"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250319000134",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "litigation",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 분쟁",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다. 나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반기술확보를 위",
+      "matched_keywords": [
+        "분쟁"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "elevated",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250319000134",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+        },
+        "keyword": "분쟁"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 신주인수권부사채",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "농공단지 내 공장 신축 2009.03 납세자의 날 표창(국세청장) 2010.03 지점 설치(충청북도 진천군 이월면 신월리 1128번지) 2011.04 유형자산(토지) 취득 - 대상 : 화성시 동탄면 일반산업단지 공장용지 (7,691㎡) - 거래상대방/취득가액: 한국토지주택공사/53.9억원 2011.08 신주인수권부사채발행결정(사채권면총액 : 40억원) 2011.10 신규시설(건물) 투자 (40.7억원)(경기도 화성시 동탄면 일반산업단지) 2011.11 무역의날 1천만불 수출탑 수상 2012.02 고용우수 중소기업 노동부장관상 수상 2012.05 본점 소재지 변경 (경기도 화성시 동탄면 목리 299번지→ 경기도 화성시",
+      "matched_keywords": [
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250319000134",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 유상증자",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "이엠텍 설립 2007.06 자회사 상호 (주)이엠텍 에서 (주)이에스티 로 변경 2008.02 충북 진천군 이월면 미잠리 증축공사 2008.04 회사이전 (경기 화성 -> 충북 진천군 이월면 미잠리) 2008.04 자회사 (주)이에스티 (주)에스엘텍 자산부채포괄 양수 2008.05 자회사 (주)이에스티 유상증자(금액 : 100,000,000원) 2008.05 자회사 (주)이에스티 무상증자(금액 : 400,000,000원) 2008.12 자회사 (주)이에스티 대표이사 변경(장인재→김덕준) 2010.01 자회사 (주)이에스티 감자(자본금 6억원 →2억원) 2011.03 전기축냉식 냉동/냉장 탑차(14종) 녹색기술",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250319000134",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 주식매수선택권",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "115,000 100.00 - 직접 처분 2024년 06월 04일 2029년 03월 27일 16,000 4,000 25.00 - 직접 취득 2024년 12월 27일 2025년 01월 02일 72,905 72,905 100.00 2024년 12월 27일 - 상기처분 중 결과보고일일 기재가 생략된 부분은 주식매수선택권행사에 따른 자기주식을 처분한 경우로 증권의 발행 및 공시 등에 관한 규정 §5-9에 따라 자기주식처분결과보고서의 제출은 생략하였습니다. - 주식매수선택권 행사에 따른 자기주식처분의 예정수량은 자기주식교부방식으로 부여한 주식매수선택권 부여수량이며, 처분의 시작일은 주식매수선택권을 부여받은 자가 주식매수선",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250319000134",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 감사의견",
+      "date": "20250318",
+      "rcept_no": "20250318000728",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+      "snippet": "3년간 비치하여야 한다. ⑤ 대표이사(사장) 는 상법 제447조의 서류를 정기주주총회에 제출하여 승인을 얻어야 하며, 제447조의2의 서류를 정기주주총회에 제출하여 그 내용을 보고하여야 한다. ⑧ 대표이사(사장) 는 제5항 또는 제6항의 규정에 의한 승인을 얻은 때에는 지체없이 대차대조표와 외부감사인의 감사의견을 공고하여야 한다. 제52조(재무제표 등의 작성 등) ① 대표이사 는 상법 제447조 및 제447조의 2의 각 서류를 작성하여 이사회의 승인을 얻어야 한다. ② 대표이사 는 정기주주총회 회일의 6주간 전에 제1항의 서류를 감사에게 제출하여야 한다. ③ 감사는 정기주주총회일의 1주전까지 감사보고서를 대표",
+      "matched_keywords": [
+        "감사의견"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318000728",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "litigation",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 분쟁",
+      "date": "20250318",
+      "rcept_no": "20250318000728",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+      "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다. 나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반기술확보를 위",
+      "matched_keywords": [
+        "분쟁"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "elevated",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318000728",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+        },
+        "keyword": "분쟁"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 신주인수권부사채",
+      "date": "20250318",
+      "rcept_no": "20250318000728",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+      "snippet": "농공단지 내 공장 신축 2009.03 납세자의 날 표창(국세청장) 2010.03 지점 설치(충청북도 진천군 이월면 신월리 1128번지) 2011.04 유형자산(토지) 취득 - 대상 : 화성시 동탄면 일반산업단지 공장용지 (7,691㎡) - 거래상대방/취득가액: 한국토지주택공사/53.9억원 2011.08 신주인수권부사채발행결정(사채권면총액 : 40억원) 2011.10 신규시설(건물) 투자 (40.7억원)(경기도 화성시 동탄면 일반산업단지) 2011.11 무역의날 1천만불 수출탑 수상 2012.02 고용우수 중소기업 노동부장관상 수상 2012.05 본점 소재지 변경 (경기도 화성시 동탄면 목리 299번지→ 경기도 화성시",
+      "matched_keywords": [
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318000728",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 유상증자",
+      "date": "20250318",
+      "rcept_no": "20250318000728",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+      "snippet": "이엠텍 설립 2007.06 자회사 상호 (주)이엠텍 에서 (주)이에스티 로 변경 2008.02 충북 진천군 이월면 미잠리 증축공사 2008.04 회사이전 (경기 화성 -> 충북 진천군 이월면 미잠리) 2008.04 자회사 (주)이에스티 (주)에스엘텍 자산부채포괄 양수 2008.05 자회사 (주)이에스티 유상증자(금액 : 100,000,000원) 2008.05 자회사 (주)이에스티 무상증자(금액 : 400,000,000원) 2008.12 자회사 (주)이에스티 대표이사 변경(장인재→김덕준) 2010.01 자회사 (주)이에스티 감자(자본금 6억원 →2억원) 2011.03 전기축냉식 냉동/냉장 탑차(14종) 녹색기술",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318000728",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 주식매수선택권",
+      "date": "20250318",
+      "rcept_no": "20250318000728",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+      "snippet": "115,000 100.00 - 직접 처분 2024년 06월 04일 2029년 03월 27일 16,000 4,000 25.00 - 직접 취득 2024년 12월 27일 2025년 01월 02일 72,905 72,905 100.00 2024년 12월 27일 - 상기처분 중 결과보고일일 기재가 생략된 부분은 주식매수선택권행사에 따른 자기주식을 처분한 경우로 증권의 발행 및 공시 등에 관한 규정 §5-9에 따라 자기주식처분결과보고서의 제출은 생략하였습니다. - 주식매수선택권 행사에 따른 자기주식처분의 예정수량은 자기주식교부방식으로 부여한 주식매수선택권 부여수량이며, 처분의 시작일은 주식매수선택권을 부여받은 자가 주식매수선",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318000728",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "restatement_correction_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]주주총회소집결의               / 정정신고",
+      "date": "20260428",
+      "rcept_no": "20260428900419",
+      "report_nm": "[기재정정]주주총회소집결의              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900419",
+      "snippet": "{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } GST/주주총회소집결의/(2026.04.28)주주총회소집결의 정정신고(보고) 정정일자 2026-04-28 1. 정정관련 공시서류 주주총회소집 결의 2. 정정관련 공시서류제출일 2026-04-28 3. 정정사유 임시주주총회 안건 확정 4. 정정사항 정정항목 정정전 정정후 5. 기타 투자판단에 참고할 사항 - 임시주주총회 부의안건 등 세부사항은 추후 이사회에서 확정하여 재공",
+      "matched_keywords": [
+        "정정신고"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260428900419",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]주주총회소집결의              ",
+          "flr_nm": "GST",
+          "rcept_dt": "20260428",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900419"
+        },
+        "keyword": "정정신고"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 전환사채",
+      "date": "20260327",
+      "rcept_no": "20260327000555",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555",
+      "snippet": "거래량으로 가중산출 평균값 을 산술평균한 가격과 주식의 권면가액중 높은 가액.(2) 행사방법 [4.부여방법]에서 자기주식교부, 신주발행교부, 시가차액보상의 방법 중 하나를 선택하여 부여할 수 있다.(3) 행사가격 및 부여수량 조정 : 부여일 이후 유상증자, 무상증자, 주식배당, 주식 분할, 주식병합, 전환사채, 신주인수권부사채의 발행 등 자본 또는 주식발행사 사항에 변동이 있는 경우 행사가격 및 부여수량 조정(4) 상기 주식매수선택권부여와 관련된 세부내용은 관계법령, 당사 정관 및 주식매수 선택권 부여계약서에 따름(5) 주당공정가치 1) 산정방법 : 공정가액접근법(옵션가격모형중 이항모형 적용) 2) 공정가치",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채",
+        "유상증자",
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260327000555",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "GST",
+          "rcept_dt": "20260327",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 신주인수권부사채",
+      "date": "20260327",
+      "rcept_no": "20260327000555",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555",
+      "snippet": "가중산출 평균값 을 산술평균한 가격과 주식의 권면가액중 높은 가액.(2) 행사방법 [4.부여방법]에서 자기주식교부, 신주발행교부, 시가차액보상의 방법 중 하나를 선택하여 부여할 수 있다.(3) 행사가격 및 부여수량 조정 : 부여일 이후 유상증자, 무상증자, 주식배당, 주식 분할, 주식병합, 전환사채, 신주인수권부사채의 발행 등 자본 또는 주식발행사 사항에 변동이 있는 경우 행사가격 및 부여수량 조정(4) 상기 주식매수선택권부여와 관련된 세부내용은 관계법령, 당사 정관 및 주식매수 선택권 부여계약서에 따름(5) 주당공정가치 1) 산정방법 : 공정가액접근법(옵션가격모형중 이항모형 적용) 2) 공정가치 산정 가정 - 권",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채",
+        "유상증자",
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260327000555",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "GST",
+          "rcept_dt": "20260327",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 유상증자",
+      "date": "20260327",
+      "rcept_no": "20260327000555",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555",
+      "snippet": "가격 부여결의일 전 2개월, 1개월 및 1주일간의 종가를 거래량으로 가중산출 평균값 을 산술평균한 가격과 주식의 권면가액중 높은 가액.(2) 행사방법 [4.부여방법]에서 자기주식교부, 신주발행교부, 시가차액보상의 방법 중 하나를 선택하여 부여할 수 있다.(3) 행사가격 및 부여수량 조정 : 부여일 이후 유상증자, 무상증자, 주식배당, 주식 분할, 주식병합, 전환사채, 신주인수권부사채의 발행 등 자본 또는 주식발행사 사항에 변동이 있는 경우 행사가격 및 부여수량 조정(4) 상기 주식매수선택권부여와 관련된 세부내용은 관계법령, 당사 정관 및 주식매수 선택권 부여계약서에 따름(5) 주당공정가치 1) 산정방법 : 공",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채",
+        "유상증자",
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260327000555",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "GST",
+          "rcept_dt": "20260327",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 주식매수선택권",
+      "date": "20260327",
+      "rcept_no": "20260327000555",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555",
+      "snippet": "주식매수선택권 부여에 관한 신고 6.0 (주)글로벌스탠다드테크놀로지 주식매수선택권 부여에 관한 신고 금융위원회/한국거래소 귀중 2026년 03 월 26 일 회 사 명 : (주)글로벌스탠다드테크놀로지 대 표 이 사 : 문 승 보 본 점 소 재 지 : 경기도 화성시 동탄산단6길 15-13 (전 화) 031-371-220",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260327000555",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "GST",
+          "rcept_dt": "20260327",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "restatement_correction_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 기재정정",
+      "date": "20260311",
+      "rcept_no": "20260311003719",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719",
+      "snippet": "영 감독 및 중장기 전략 수립에 기여하고, 책임 경영을 실현할 수 있는 적임자로 판단되어 추천함. 확인서 확인서__이상호.jpg 확인서__이상호 III. 주주총회 목적사항별 기재사항 □ 기타 주주총회의 목적사항 제7호 의안 : 자기주식 보유 처분계획 승인의 건 가. 자기주식 보유 또는 처분 목적 아니오 기재정정 - 임직원 보상- 주주가치증대 및 주가안정 - 당사는 이사회 결의일(2026년 3월 11일) 기준 발행주식총수 18,430,000주의 2.55%인 469,581주의 자기주식을 보유하고 있으며, 주주가치증대 및 주가안정, 임직원 보상을 목적으로 하고 있습니다. 또한 2026년 중 임직원 상여금 지급등의",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260311003719",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "GST",
+          "rcept_dt": "20260311",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+        },
+        "keyword": "기재정정"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 감사의견",
+      "date": "20260311",
+      "rcept_no": "20260311003719",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719",
+      "snippet": "직도 ※ 조직도는 2026년 01월 01일 기준입니다. 나. 당해 사업연도의 대차대조표(대차대조표)ㆍ손익계산서(포괄손익계산서)ㆍ이익잉여금처분계산서(결손금처리계산서) (안)※ 해당사업연도의 아래 당사 재무제표는 한국채택국제회계기준(K-IFRS)기준으로 작성한 감사전 연결ㆍ별도 재무제표입니다. 외부감사인의 감사의견을 포함한 최종 재무제표 및 주석은 주주총회일 1주일전까지 전자공시시스템(http://dart.fss.or.kr)에 공시예정인 당사의 연결ㆍ별도 감사보고서를 참조하시기 바랍니다. 또한 당해 법인의 주주총회 승인 절차를 거쳐 확정된 재무제표가 아니므로 동 승인 과정에서 변동될 수 있습니다. - 연결 재무제",
+      "matched_keywords": [
+        "감사의견"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260311003719",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "GST",
+          "rcept_dt": "20260311",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 유상증자",
+      "date": "20260311",
+      "rcept_no": "20260311003719",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719",
+      "snippet": ",334 - 3,579,213,334 - 3,579,213,334 자기주식의 취득 - - (12,333,639,700) - (12,333,639,700) - (12,333,639,700) 자기주식의 처분 - - 1,188,351,500 - 1,188,351,500 - 1,188,351,500 종속기업의 유상증자 - - - - - 294,413,200 294,413,200 종속기업의 청산 - - - - - 284,411,810 284,411,810 주식보상비용 무상증자 4,650,257,500 (4,650,257,500) - - - - - 연차배당 - - - (4,506,257,498) (4,506,257,49",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260311003719",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "GST",
+          "rcept_dt": "20260311",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 주식매수선택권",
+      "date": "20260311",
+      "rcept_no": "20260311003719",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719",
+      "snippet": "(전자투표 관리기관) 한국예탁결제원 (전자투표 인터넷 주소) 인터넷 https://evote.ksd.or.kr모바일 https://evote.ksd.or.kr/m 3. 주주총회 목적사항 □ 재무제표의승인 □ 정관의변경 □ 이사의선임 □ 이사의보수한도승인 □ 감사의보수한도승인 □ 기타주주총회의목적사항 □ 주식매수선택권의부여 I. 의결권 대리행사 권유에 관한 사항 1. 권유자에 관한 사항 성명(회사명) 주식의종류 소유주식수 소유비율 회사와의 관계 비고 (주)글로벌스탠다드테크놀로지 보통주 543,065 2.95 발행회사 회사소유자기주식 - 권유자의 특별관계자에 관한 사항 성명(회사명) 권유자와의관계 주식의종류 소유주식수",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260311003719",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "GST",
+          "rcept_dt": "20260311",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서 / 전환사채",
+      "date": "20260306",
+      "rcept_no": "20260306000956",
+      "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956",
+      "snippet": "%) 주식수(주) 비율(%) 직전보고서 2025년 10월 31일 6,000 0.03 6,000 0.03 이번보고서 2025년 12월 02일 8,000 0.04 8,000 0.04 증 감 2,000 0.01 2,000 0.01 나. 특정증권등의 종류별 소유내역 특정증권등의 내역 주 권 신주인수권이표시된것 전환사채권 신주인수권부사채권 이익참가부사채권 교환사채권 증권예탁증권 기타 합 계 주수(주) 비율(%) 8,000 - - - - - - - 8,000 0.04 A B C D E F G H I 3. 특정증권등의 소유상황 가. 소유 특정증권등의 수 및 소유비율 보고서작성 기준일 특정증권등 주권 특정증권등의수(주) 비",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260306000956",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+          "flr_nm": "석종욱",
+          "rcept_dt": "20260306",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서 / 신주인수권부사채",
+      "date": "20260306",
+      "rcept_no": "20260306000956",
+      "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956",
+      "snippet": "(주) 비율(%) 직전보고서 2025년 10월 31일 6,000 0.03 6,000 0.03 이번보고서 2025년 12월 02일 8,000 0.04 8,000 0.04 증 감 2,000 0.01 2,000 0.01 나. 특정증권등의 종류별 소유내역 특정증권등의 내역 주 권 신주인수권이표시된것 전환사채권 신주인수권부사채권 이익참가부사채권 교환사채권 증권예탁증권 기타 합 계 주수(주) 비율(%) 8,000 - - - - - - - 8,000 0.04 A B C D E F G H I 3. 특정증권등의 소유상황 가. 소유 특정증권등의 수 및 소유비율 보고서작성 기준일 특정증권등 주권 특정증권등의수(주) 비율(%) 주식수(주",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260306000956",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+          "flr_nm": "석종욱",
+          "rcept_dt": "20260306",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]주요사항보고서(자기주식처분결정) / 주식매수선택권",
+      "date": "20251120",
+      "rcept_no": "20251120000588",
+      "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000588",
+      "snippet": "0 자기주식 처분 결정 1. 처분예정주식(주) 보통주식 8,000 기타주식 - 2. 처분 대상 주식가격(원) 보통주식 12,481 기타주식 - 3. 처분예정금액(원) 보통주식 99,848,000 기타주식 - 4. 처분예정기간 시작일 2025년 11월 26일 종료일 2030년 03월 27일 5. 처분목적 주식매수선택권 행사 6. 처분방법 시장을 통한 매도(주) - 시간외대량매매(주) - 장외처분(주) - 기 타(주) 8,000 7. 위탁투자중개업자 - 8. 처분 전 자기주식 보유현황 배당가능이익범위 내 취득(주) 보통주식 554,065 비율(%) 3.01 기타주식 - 비율(%) - 기타취득(주) 보통주식 - 비율(%",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20251120000588",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "flr_nm": "GST",
+          "rcept_dt": "20251120",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000588"
+        },
+        "keyword": "주식매수선택권"
+      }
+    }
+  ],
+  "hard_gate_events": [],
+  "elevated_events": [
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2024.12)",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "[기재정정]사업보고서 (2024.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250319000134",
+        "corp_code": "00540863",
+        "corp_name": "GST",
+        "stock_code": "083450",
+        "report_nm": "[기재정정]사업보고서 (2024.12)",
+        "flr_nm": "GST",
+        "rcept_dt": "20250319",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "litigation",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 분쟁",
+      "date": "20260318",
+      "rcept_no": "20260318001383",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+      "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다.나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀, DCS개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반",
+      "matched_keywords": [
+        "분쟁"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "elevated",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318001383",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20260318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+        },
+        "keyword": "분쟁"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "litigation",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 분쟁",
+      "date": "20250319",
+      "rcept_no": "20250319000134",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+      "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다. 나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반기술확보를 위",
+      "matched_keywords": [
+        "분쟁"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "elevated",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250319000134",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+        },
+        "keyword": "분쟁"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "litigation",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 분쟁",
+      "date": "20250318",
+      "rcept_no": "20250318000728",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+      "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다. 나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반기술확보를 위",
+      "matched_keywords": [
+        "분쟁"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "elevated",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318000728",
+          "corp_code": "00540863",
+          "corp_name": "GST",
+          "stock_code": "083450",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "GST",
+          "rcept_dt": "20250318",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+        },
+        "keyword": "분쟁"
+      }
+    }
+  ],
+  "metric_snapshots": [
+    {
+      "name": "audit_opinion",
+      "value": 7,
+      "unit": "events_or_snippets",
+      "period": "20260318",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20260318",
+          "rcept_no": "20260318901490",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+          "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318901490",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260318",
+          "rcept_no": "20260318901490",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+          "snippet": "lign:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 386,310,986,387 334,828,453,070 - 부채총계 81,655,482,807 66,534,901,575 - 자본총계 304,655,5",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318901490",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20250318",
+          "rcept_no": "20250318900585",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+          "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318900585",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250318",
+          "rcept_no": "20250318900585",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+          "snippet": "lign:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 334,828,453,070 279,780,462,641 - 부채총계 66,534,901,575 46,679,663,926 - 자본총계 268,293,5",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318900585",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]사업보고서 (2024.12) / 감사의견",
+          "date": "20250319",
+          "rcept_no": "20250319000134",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+          "snippet": "3년간 비치하여야 한다. ⑤ 대표이사(사장) 는 상법 제447조의 서류를 정기주주총회에 제출하여 승인을 얻어야 하며, 제447조의2의 서류를 정기주주총회에 제출하여 그 내용을 보고하여야 한다. ⑧ 대표이사(사장) 는 제5항 또는 제6항의 규정에 의한 승인을 얻은 때에는 지체없이 대차대조표와 외부감사인의 감사의견을 공고하여야 한다. 제52조(재무제표 등의 작성 등) ① 대표이사 는 상법 제447조 및 제447조의 2의 각 서류를 작성하여 이사회의 승인을 얻어야 한다. ② 대표이사 는 정기주주총회 회일의 6주간 전에 제1항의 서류를 감사에게 제출하여야 한다. ③ 감사는 정기주주총회일의 1주전까지 감사보고서를 대표",
+          "matched_keywords": [
+            "감사의견"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250319000134",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "[기재정정]사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250319",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2024.12) / 감사의견",
+          "date": "20250318",
+          "rcept_no": "20250318000728",
+          "report_nm": "사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+          "snippet": "3년간 비치하여야 한다. ⑤ 대표이사(사장) 는 상법 제447조의 서류를 정기주주총회에 제출하여 승인을 얻어야 하며, 제447조의2의 서류를 정기주주총회에 제출하여 그 내용을 보고하여야 한다. ⑧ 대표이사(사장) 는 제5항 또는 제6항의 규정에 의한 승인을 얻은 때에는 지체없이 대차대조표와 외부감사인의 감사의견을 공고하여야 한다. 제52조(재무제표 등의 작성 등) ① 대표이사 는 상법 제447조 및 제447조의 2의 각 서류를 작성하여 이사회의 승인을 얻어야 한다. ② 대표이사 는 정기주주총회 회일의 6주간 전에 제1항의 서류를 감사에게 제출하여야 한다. ③ 감사는 정기주주총회일의 1주전까지 감사보고서를 대표",
+          "matched_keywords": [
+            "감사의견"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318000728",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "정연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]의결권대리행사권유참고서류 / 감사의견",
+          "date": "20260311",
+          "rcept_no": "20260311003719",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719",
+          "snippet": "직도 ※ 조직도는 2026년 01월 01일 기준입니다. 나. 당해 사업연도의 대차대조표(대차대조표)ㆍ손익계산서(포괄손익계산서)ㆍ이익잉여금처분계산서(결손금처리계산서) (안)※ 해당사업연도의 아래 당사 재무제표는 한국채택국제회계기준(K-IFRS)기준으로 작성한 감사전 연결ㆍ별도 재무제표입니다. 외부감사인의 감사의견을 포함한 최종 재무제표 및 주석은 주주총회일 1주일전까지 전자공시시스템(http://dart.fss.or.kr)에 공시예정인 당사의 연결ㆍ별도 감사보고서를 참조하시기 바랍니다. 또한 당해 법인의 주주총회 승인 절차를 거쳐 확정된 재무제표가 아니므로 동 승인 과정에서 변동될 수 있습니다. - 연결 재무제",
+          "matched_keywords": [
+            "감사의견"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260311003719",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "[기재정정]의결권대리행사권유참고서류",
+              "flr_nm": "GST",
+              "rcept_dt": "20260311",
+              "rm": "",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+            },
+            "keyword": "감사의견"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "going_concern",
+      "value": 2,
+      "unit": "events_or_snippets",
+      "period": "20260318",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20260318",
+          "rcept_no": "20260318901490",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+          "snippet": "px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 386,310,986,387 334,828,453,070 - 부채총계 81,655,482,8",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318901490",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20250318",
+          "rcept_no": "20250318900585",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+          "snippet": "px; padding-bottom:0px; text-align:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 334,828,453,070 279,780,462,641 - 부채총계 66,534,901,5",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318900585",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+            },
+            "keyword": "계속기업"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "litigation",
+      "value": 3,
+      "unit": "events_or_snippets",
+      "period": "20260318",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 분쟁",
+          "date": "20260318",
+          "rcept_no": "20260318001383",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+          "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다.나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀, DCS개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반",
+          "matched_keywords": [
+            "분쟁"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "elevated",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318001383",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+            },
+            "keyword": "분쟁"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]사업보고서 (2024.12) / 분쟁",
+          "date": "20250319",
+          "rcept_no": "20250319000134",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+          "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다. 나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반기술확보를 위",
+          "matched_keywords": [
+            "분쟁"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "elevated",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250319000134",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "[기재정정]사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250319",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+            },
+            "keyword": "분쟁"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2024.12) / 분쟁",
+          "date": "20250318",
+          "rcept_no": "20250318000728",
+          "report_nm": "사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+          "snippet": "적 제휴 투자 평택 사무실 신축공사 22.07.15 해유건설(주) 평택사무실및 리페어샵 등 CS센터 구축 판교 R 토지 계약 23.05.04 ㈜알파홀딩스 판교 R 토지 매입 판교 R 착공 24.10.02 이안알앤씨 판교 R 신축공사 - 상기 경영상 주요계약은 자산양수도와 관련된 주요계약으로 계약금액 등 분쟁소지가 있는 사항은 기재하지 않았습니다. 나. 연구개발활동(1) 연구개발 담당조직 당사 연구개발담당조직은 GST기업부설연구소이며 연구소장, 전략부품개발팀, 개조개선팀, 스크러버개발팀, 칠러개발팀으로 구성되어있습니다. 연구개발 활동을 통해 GST만의 고유핵심기술을 강화하고 미래성장을 위한 기반기술확보를 위",
+          "matched_keywords": [
+            "분쟁"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "elevated",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318000728",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "정연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+            },
+            "keyword": "분쟁"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "elevated_risk_evidence_found",
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "matched_keywords": [
+        "분쟁"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 3
+    },
+    {
+      "name": "sanction",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "unfaithful_disclosure",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "trading_halt_warning",
+      "value": 1,
+      "unit": "events_or_snippets",
+      "period": "20240611",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "trading_halt_warning",
+          "event_type": "disclosure_title_keyword",
+          "title": "주권매매거래정지              (무상증자)",
+          "date": "20240611",
+          "rcept_no": "20240611900207",
+          "report_nm": "주권매매거래정지              (무상증자)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240611900207",
+          "snippet": "주권매매거래정지              (무상증자)",
+          "matched_keywords": [
+            "거래정지",
+            "매매거래정지"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "technical_or_procedural_market_action",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240611900207",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "주권매매거래정지              (무상증자)",
+            "flr_nm": "코스닥시장본부",
+            "rcept_dt": "20240611",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240611900207"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "거래정지",
+        "매매거래정지"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "restatement_correction_events",
+      "value": 12,
+      "unit": "events_or_snippets",
+      "period": "20260428",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주주총회소집결의              ",
+          "date": "20260428",
+          "rcept_no": "20260428900419",
+          "report_nm": "[기재정정]주주총회소집결의              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900419",
+          "snippet": "[기재정정]주주총회소집결의              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260428900419",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]주주총회소집결의              ",
+            "flr_nm": "GST",
+            "rcept_dt": "20260428",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900419"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]의결권대리행사권유참고서류",
+          "date": "20260311",
+          "rcept_no": "20260311003719",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719",
+          "snippet": "[기재정정]의결권대리행사권유참고서류",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260311003719",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]의결권대리행사권유참고서류",
+            "flr_nm": "GST",
+            "rcept_dt": "20260311",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260311003719"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+          "date": "20260306",
+          "rcept_no": "20260306000956",
+          "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956",
+          "snippet": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260306000956",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+            "flr_nm": "석종욱",
+            "rcept_dt": "20260306",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000956"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "date": "20251120",
+          "rcept_no": "20251120000588",
+          "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000588",
+          "snippet": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20251120000588",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+            "flr_nm": "GST",
+            "rcept_dt": "20251120",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000588"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]사업보고서 (2024.12)",
+          "date": "20250319",
+          "rcept_no": "20250319000134",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+          "snippet": "[기재정정]사업보고서 (2024.12)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250319000134",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]사업보고서 (2024.12)",
+            "flr_nm": "GST",
+            "rcept_dt": "20250319",
+            "rm": "연",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주주총회소집결의              ",
+          "date": "20250312",
+          "rcept_no": "20250312900244",
+          "report_nm": "[기재정정]주주총회소집결의              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312900244",
+          "snippet": "[기재정정]주주총회소집결의              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250312900244",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]주주총회소집결의              ",
+            "flr_nm": "GST",
+            "rcept_dt": "20250312",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312900244"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주주총회소집공고",
+          "date": "20250312",
+          "rcept_no": "20250312000163",
+          "report_nm": "[기재정정]주주총회소집공고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000163",
+          "snippet": "[기재정정]주주총회소집공고",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250312000163",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]주주총회소집공고",
+            "flr_nm": "GST",
+            "rcept_dt": "20250312",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000163"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]자기주식처분결과보고서",
+          "date": "20241227",
+          "rcept_no": "20241227000714",
+          "report_nm": "[기재정정]자기주식처분결과보고서",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241227000714",
+          "snippet": "[기재정정]자기주식처분결과보고서",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20241227000714",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]자기주식처분결과보고서",
+            "flr_nm": "GST",
+            "rcept_dt": "20241227",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241227000714"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주요사항보고서(자기주식취득결정)",
+          "date": "20241203",
+          "rcept_no": "20241203000316",
+          "report_nm": "[기재정정]주요사항보고서(자기주식취득결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241203000316",
+          "snippet": "[기재정정]주요사항보고서(자기주식취득결정)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20241203000316",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]주요사항보고서(자기주식취득결정)",
+            "flr_nm": "GST",
+            "rcept_dt": "20241203",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241203000316"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "date": "20240531",
+          "rcept_no": "20240531002351",
+          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240531002351",
+          "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240531002351",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+            "flr_nm": "김덕준",
+            "rcept_dt": "20240531",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240531002351"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "elevated_risk_evidence_found",
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "matched_keywords": [
+        "기재정정",
+        "정정신고"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 1
+    },
+    {
+      "name": "internal_control_weakness_events",
+      "value": 2,
+      "unit": "events_or_snippets",
+      "period": "20260318",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260318",
+          "rcept_no": "20260318901490",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490",
+          "snippet": "lign:left; } GST/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 386,310,986,387 334,828,453,070 - 부채총계 81,655,482,807 66,534,901,575 - 자본총계 304,655,5",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318901490",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318901490"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250318",
+          "rcept_no": "20250318900585",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585",
+          "snippet": "lign:left; } GST/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 334,828,453,070 279,780,462,641 - 부채총계 66,534,901,575 46,679,663,926 - 자본총계 268,293,5",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318900585",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318900585"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "financing_overhang_events",
+      "value": 20,
+      "unit": "events_or_snippets",
+      "period": "20260327",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20260327",
+          "rcept_no": "20260327000555",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260327000555",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "GST",
+            "rcept_dt": "20260327",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000555"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20250326",
+          "rcept_no": "20250326000998",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250326000998",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250326000998",
+            "corp_code": "00540863",
+            "corp_name": "GST",
+            "stock_code": "083450",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "GST",
+            "rcept_dt": "20250326",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250326000998"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 신주인수권부사채",
+          "date": "20260318",
+          "rcept_no": "20260318001383",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+          "snippet": "및 연구개발활동 가. 경영상의 주요계약 계약명 계약체결일 계약상대방 내용 부동산매도계약 09.01.22 한국토지주택공사 동탄소재 부동산(토지 및 지장물)매각 부동산매매계약 11.04.29 한국토지주택공사 동탄소재 부동산(일반산업단지)매입 BW발행계약 11.08.05 하나은행 제1회 무보증 분리형 사모 신주인수권부사채 인수 계약 공장신축계약 11.10.19 해유종합건설 동탄본사(일반산업단지) 신축 공장증축계약 14.10.17 (주)에이치엔씨 동탄공장 증축 부동산매매계약 17.01.03 (주)성도이엔지 동탄소재 부동산(일반산업단지) 매입 부동산매도계약 17.03.13 (주)우진 진천소재 부동산(토지 및 지장물) 매각",
+          "matched_keywords": [
+            "신주인수권부사채"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318001383",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+            },
+            "keyword": "신주인수권부사채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 유상증자",
+          "date": "20260318",
+          "rcept_no": "20260318001383",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+          "snippet": "6,500주, 22억6천만원) 2020.08 (주)도트힐 지분출자(5억원, 9.29%) 2024.05 본점 소재지 변경(안성하이랜드) 제이에스테크 흡수합병 2025.10 GST 지분변경(74% → 93%) GST America, Inc. 2006.07 GST America, Inc. 설립 2007.06 유상증자(투자금액USD100,000) 2021.03 본점 소재지 변경(Texas, Austin) 2022.07 유상증자(투자금액USD1,600,000) GST China. Inc 2013.07 GST China. Inc 설립(Xian) GST Taiwan, Inc. 2016.06 GST Taiwan. Inc 설",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318001383",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+            },
+            "keyword": "유상증자"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 주식매수선택권",
+          "date": "20260318",
+          "rcept_no": "20260318001383",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383",
+          "snippet": "② 이사는 그 직무를 수행함에 있어 총주주의 이익을 보호하여야 하고, 전체 주주의 이익을 공평하게 대우하여야 한다. ③ ~ ④ (현행과 같음) 상법 개정에 따른 조문 정비 제38조의2 (이사의 책임감경) 상법 제399조에 따른 이사의 책임을 이사가 그 행위를 한 날 이전 최근 1년간의 보수액(상여금과 주식매수선택권의 행사로 인한이익 등을 포함한다)의 6배 (사외이사는3배) 를 초과하는 금액에 대하여 면제한다. 이사가 고의 또는 중대한 과실로 손해를 발생시킨 경우와 상법 제397조, 제397조의2 및 제398조에 해당하는 경우에는 그러지 아니하다. 제38조의2 (이사의 책임감경) 상법 제399조에 따른 이사의 책임",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318001383",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20260318",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001383"
+            },
+            "keyword": "주식매수선택권"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]사업보고서 (2024.12) / 신주인수권부사채",
+          "date": "20250319",
+          "rcept_no": "20250319000134",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+          "snippet": "농공단지 내 공장 신축 2009.03 납세자의 날 표창(국세청장) 2010.03 지점 설치(충청북도 진천군 이월면 신월리 1128번지) 2011.04 유형자산(토지) 취득 - 대상 : 화성시 동탄면 일반산업단지 공장용지 (7,691㎡) - 거래상대방/취득가액: 한국토지주택공사/53.9억원 2011.08 신주인수권부사채발행결정(사채권면총액 : 40억원) 2011.10 신규시설(건물) 투자 (40.7억원)(경기도 화성시 동탄면 일반산업단지) 2011.11 무역의날 1천만불 수출탑 수상 2012.02 고용우수 중소기업 노동부장관상 수상 2012.05 본점 소재지 변경 (경기도 화성시 동탄면 목리 299번지→ 경기도 화성시",
+          "matched_keywords": [
+            "신주인수권부사채"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250319000134",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "[기재정정]사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250319",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+            },
+            "keyword": "신주인수권부사채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]사업보고서 (2024.12) / 유상증자",
+          "date": "20250319",
+          "rcept_no": "20250319000134",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+          "snippet": "이엠텍 설립 2007.06 자회사 상호 (주)이엠텍 에서 (주)이에스티 로 변경 2008.02 충북 진천군 이월면 미잠리 증축공사 2008.04 회사이전 (경기 화성 -> 충북 진천군 이월면 미잠리) 2008.04 자회사 (주)이에스티 (주)에스엘텍 자산부채포괄 양수 2008.05 자회사 (주)이에스티 유상증자(금액 : 100,000,000원) 2008.05 자회사 (주)이에스티 무상증자(금액 : 400,000,000원) 2008.12 자회사 (주)이에스티 대표이사 변경(장인재→김덕준) 2010.01 자회사 (주)이에스티 감자(자본금 6억원 →2억원) 2011.03 전기축냉식 냉동/냉장 탑차(14종) 녹색기술",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250319000134",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "[기재정정]사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250319",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+            },
+            "keyword": "유상증자"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]사업보고서 (2024.12) / 주식매수선택권",
+          "date": "20250319",
+          "rcept_no": "20250319000134",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134",
+          "snippet": "115,000 100.00 - 직접 처분 2024년 06월 04일 2029년 03월 27일 16,000 4,000 25.00 - 직접 취득 2024년 12월 27일 2025년 01월 02일 72,905 72,905 100.00 2024년 12월 27일 - 상기처분 중 결과보고일일 기재가 생략된 부분은 주식매수선택권행사에 따른 자기주식을 처분한 경우로 증권의 발행 및 공시 등에 관한 규정 §5-9에 따라 자기주식처분결과보고서의 제출은 생략하였습니다. - 주식매수선택권 행사에 따른 자기주식처분의 예정수량은 자기주식교부방식으로 부여한 주식매수선택권 부여수량이며, 처분의 시작일은 주식매수선택권을 부여받은 자가 주식매수선",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250319000134",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "[기재정정]사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250319",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000134"
+            },
+            "keyword": "주식매수선택권"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2024.12) / 신주인수권부사채",
+          "date": "20250318",
+          "rcept_no": "20250318000728",
+          "report_nm": "사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+          "snippet": "농공단지 내 공장 신축 2009.03 납세자의 날 표창(국세청장) 2010.03 지점 설치(충청북도 진천군 이월면 신월리 1128번지) 2011.04 유형자산(토지) 취득 - 대상 : 화성시 동탄면 일반산업단지 공장용지 (7,691㎡) - 거래상대방/취득가액: 한국토지주택공사/53.9억원 2011.08 신주인수권부사채발행결정(사채권면총액 : 40억원) 2011.10 신규시설(건물) 투자 (40.7억원)(경기도 화성시 동탄면 일반산업단지) 2011.11 무역의날 1천만불 수출탑 수상 2012.02 고용우수 중소기업 노동부장관상 수상 2012.05 본점 소재지 변경 (경기도 화성시 동탄면 목리 299번지→ 경기도 화성시",
+          "matched_keywords": [
+            "신주인수권부사채"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318000728",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "정연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+            },
+            "keyword": "신주인수권부사채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2024.12) / 유상증자",
+          "date": "20250318",
+          "rcept_no": "20250318000728",
+          "report_nm": "사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728",
+          "snippet": "이엠텍 설립 2007.06 자회사 상호 (주)이엠텍 에서 (주)이에스티 로 변경 2008.02 충북 진천군 이월면 미잠리 증축공사 2008.04 회사이전 (경기 화성 -> 충북 진천군 이월면 미잠리) 2008.04 자회사 (주)이에스티 (주)에스엘텍 자산부채포괄 양수 2008.05 자회사 (주)이에스티 유상증자(금액 : 100,000,000원) 2008.05 자회사 (주)이에스티 무상증자(금액 : 400,000,000원) 2008.12 자회사 (주)이에스티 대표이사 변경(장인재→김덕준) 2010.01 자회사 (주)이에스티 감자(자본금 6억원 →2억원) 2011.03 전기축냉식 냉동/냉장 탑차(14종) 녹색기술",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318000728",
+              "corp_code": "00540863",
+              "corp_name": "GST",
+              "stock_code": "083450",
+              "report_nm": "사업보고서 (2024.12)",
+              "flr_nm": "GST",
+              "rcept_dt": "20250318",
+              "rm": "정연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000728"
+            },
+            "keyword": "유상증자"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "신주인수권부사채",
+        "유상증자",
+        "전환사채",
+        "주식매수선택권"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    }
+  ],
+  "domain_preview": {
+    "domain_label": "caution",
+    "domain_signal": -0.65,
+    "summary": "elevated risk evidence 4건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "is_final_decision": false,
+    "final_decision_owner": "risk_agent/auditor/chair"
+  },
+  "key_findings": [
+    "elevated risk evidence 4건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
+    "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 12건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 2건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_risks": [
+    "[기재정정]사업보고서 (2024.12)",
+    "사업보고서 (2025.12) / 분쟁",
+    "[기재정정]사업보고서 (2024.12) / 분쟁",
+    "사업보고서 (2024.12) / 분쟁"
+  ],
+  "required_followups": [
+    "직접 evidence가 없는 risk metric 확인 필요: sanction, unfaithful_disclosure"
+  ],
+  "data_gaps": [
+    "sanction",
+    "unfaithful_disclosure"
+  ],
+  "dma_inputs_preview": {
+    "data_coverage": 0.7778,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 2
+  },
+  "responsibility_boundary": {
+    "collects_company_universe_risk": true,
+    "collects_jb_affiliate_own_risk": false,
+    "note": "Risk Intake는 30개 반도체 기업의 감사의견·계속기업·소송·제재·불성실공시·거래정지 등 hard-gate 리스크를 수집한다. JB 5개 계열사 자체 리스크는 JB Business Intake의 법령/API·FISIS·공개문서 기준으로 관리한다."
+  },
+  "output_files": {
+    "bundle_json": "data/반도체/GST/risk/intake/risk_intake_bundle.json",
+    "bundle_md": "data/반도체/GST/risk/intake/risk_intake_bundle.md",
+    "events_csv": "data/반도체/GST/risk/intake/risk_source_events.csv",
+    "source_map_json": "data/반도체/GST/risk/intake/risk_source_map.json"
+  }
+}

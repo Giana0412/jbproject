@@ -39,7 +39,7 @@ from .law_targets import (
     get_manual_reference_targets,
 )
 
-LAW_API_CLIENT_VERSION = "jb_business_law_api_client_v1.3.1_internal_control_public_disclosure_targets"
+LAW_API_CLIENT_VERSION = "jb_business_law_api_client_v1.4_detail_snippet_completion"
 DEFAULT_TIMEOUT_SECONDS = 15
 DEFAULT_MAX_ITEMS_PER_TARGET = 5
 DEFAULT_MAX_DETAIL_SNIPPETS = 4
@@ -99,6 +99,9 @@ class LawDetailResult:
     raw_response_keys: list[str] = field(default_factory=list)
     article_hint: str = ""
     detail_snippets: list[str] = field(default_factory=list)
+    snippet_status: str = "not_checked"
+    source_text_type: str = ""
+    total_text_chars: int = 0
     error: str = ""
 
     def to_dict(self) -> dict[str, Any]:
@@ -152,6 +155,20 @@ def _split_csv(value: str | None) -> list[str]:
     if not value:
         return []
     return [item.strip() for item in value.split(",") if item.strip()]
+
+
+def _as_dict(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _as_list(value: Any) -> list[Any]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, tuple):
+        return list(value)
+    return [value]
 
 
 def _resolve_out_dir(company_dir: str, field: str = "반도체", out_dir: str | None = None) -> Path:
@@ -449,12 +466,32 @@ def normalize_law_item(item: dict[str, Any], *, api_target: str = "") -> Normali
 
 
 def _build_detail_url(target: LawTarget, item: NormalizedLawItem, *, oc: str) -> tuple[str, dict[str, Any]]:
+    """Build lawService.do detail URL.
+
+    National Law API detail parameters differ by target category.  Legal acts
+    usually accept ``MST`` (법령일련번호), whereas administrative rules often
+    expose their detail link as ``target=admrul&ID=<행정규칙일련번호>``.  Earlier
+    versions always used ``MST`` first, which could make 행정규칙 detail lookup
+    appear successful at the search-metadata level while returning no useful
+    article/body snippets.  This function follows the selected detail-link
+    convention first and falls back safely.
+    """
     params: dict[str, Any] = {
         "OC": oc,
         "target": target.api_target,
         "type": "JSON",
     }
-    if item.law_serial_no:
+    detail_link = item.detail_link or ""
+    parsed_query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(detail_link).query)) if detail_link else {}
+
+    if target.api_target == "admrul":
+        # The Law Search detail link for administrative rules normally uses ID.
+        params["ID"] = parsed_query.get("ID") or item.law_serial_no or item.law_id
+    elif parsed_query.get("MST"):
+        params["MST"] = parsed_query.get("MST")
+    elif parsed_query.get("ID"):
+        params["ID"] = parsed_query.get("ID")
+    elif item.law_serial_no:
         params["MST"] = item.law_serial_no
     elif item.law_id:
         params["ID"] = item.law_id
@@ -483,22 +520,67 @@ def _build_source_ref(target: LawTarget, item: NormalizedLawItem) -> dict[str, A
     }
 
 
+def _decode_text(body: bytes, headers: Mapping[str, Any] | None = None) -> str:
+    content_type = _safe_str((headers or {}).get("Content-Type") or (headers or {}).get("content-type"))
+    encodings: list[str] = []
+    match = re.search(r"charset=([^;\s]+)", content_type, flags=re.IGNORECASE)
+    if match:
+        encodings.append(match.group(1).strip().strip('"'))
+    encodings.extend(["utf-8", "utf-8-sig", "cp949", "euc-kr", "latin-1"])
+    tried: set[str] = set()
+    for encoding in encodings:
+        if not encoding or encoding.lower() in tried:
+            continue
+        tried.add(encoding.lower())
+        try:
+            return body.decode(encoding, errors="replace")
+        except Exception:
+            continue
+    return body.decode("utf-8", errors="replace")
+
+
+def _html_to_text(markup: str) -> str:
+    text = re.sub(r"<script\b[^>]*>.*?</script>", " ", markup, flags=re.IGNORECASE | re.DOTALL)
+    text = re.sub(r"<style\b[^>]*>.*?</style>", " ", text, flags=re.IGNORECASE | re.DOTALL)
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
+    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"</(p|div|li|tr|td|th|h\d|section|article)>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = urllib.parse.unquote(text)
+    try:
+        import html as _html
+        text = _html.unescape(text)
+    except Exception:
+        pass
+    text = re.sub(r"[\t\r\f\v]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n", text)
+    text = re.sub(r"[ ]{2,}", " ", text)
+    return text.strip()
+
+
 def _decode_response(body: bytes) -> Any:
-    text = body.decode("utf-8", errors="replace")
+    text = _decode_text(body)
     return json.loads(text)
 
 
-def _request_json(url: str, *, timeout: int) -> tuple[Any, list[str]]:
+def _request_bytes(url: str, *, timeout: int, accept: str = "application/json,text/plain,*/*") -> tuple[bytes, dict[str, str]]:
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "JB-Future-Deal-Screening-AI/1.1",
-            "Accept": "application/json,text/plain,*/*",
+            "User-Agent": "JB-Future-Deal-Screening-AI/1.2",
+            "Accept": accept,
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
         body = response.read()
-    decoded = _decode_response(body)
+        headers = {str(k): str(v) for k, v in response.headers.items()}
+    return body, headers
+
+
+def _request_json(url: str, *, timeout: int) -> tuple[Any, list[str]]:
+    body, headers = _request_bytes(url, timeout=timeout)
+    text = _decode_text(body, headers)
+    decoded = json.loads(text)
     raw_keys = sorted(str(key) for key in decoded.keys()) if isinstance(decoded, dict) else []
     return decoded, raw_keys
 
@@ -528,6 +610,39 @@ def _collect_strings(obj: Any, *, limit_chars: int = 120000) -> list[str]:
     return out
 
 
+def _snippet_window(text: str, start: int, end: int, *, radius: int = 450) -> str:
+    left = max(0, start - radius)
+    right = min(len(text), end + radius)
+    snippet = re.sub(r"\s+", " ", text[left:right]).strip()
+    return snippet[:1100]
+
+
+def _find_snippets_in_text(
+    text: str,
+    *,
+    article_hint: str,
+    keywords: Iterable[str],
+    max_snippets: int = DEFAULT_MAX_DETAIL_SNIPPETS,
+) -> list[str]:
+    cleaned = re.sub(r"\s+", " ", _safe_str(text))
+    if not cleaned:
+        return []
+    needles = []
+    for needle in [article_hint, *keywords]:
+        text_needle = _safe_str(needle)
+        if text_needle and text_needle not in needles:
+            needles.append(text_needle)
+    snippets: list[str] = []
+    for needle in needles:
+        for match in re.finditer(re.escape(needle), cleaned, flags=re.IGNORECASE):
+            snippet = _snippet_window(cleaned, match.start(), match.end())
+            if snippet and snippet not in snippets:
+                snippets.append(snippet)
+            if len(snippets) >= max_snippets:
+                return snippets
+    return snippets
+
+
 def _find_detail_snippets(
     decoded: Any,
     *,
@@ -537,18 +652,18 @@ def _find_detail_snippets(
 ) -> list[str]:
     """Find compact detail snippets around article hints or keywords."""
     strings = _collect_strings(decoded)
-    needles = [needle for needle in [article_hint, *keywords] if needle]
     snippets: list[str] = []
     for text in strings:
-        lower_text = text.lower()
-        matched = any(needle.lower() in lower_text for needle in needles)
-        if not matched:
-            continue
-        snippet = text[:900]
-        if snippet not in snippets:
-            snippets.append(snippet)
-        if len(snippets) >= max_snippets:
-            break
+        for snippet in _find_snippets_in_text(
+            text,
+            article_hint=article_hint,
+            keywords=keywords,
+            max_snippets=max_snippets,
+        ):
+            if snippet not in snippets:
+                snippets.append(snippet)
+            if len(snippets) >= max_snippets:
+                return snippets
     return snippets
 
 
@@ -560,12 +675,18 @@ def fetch_law_detail(
     timeout: int = DEFAULT_TIMEOUT_SECONDS,
     max_detail_snippets: int = DEFAULT_MAX_DETAIL_SNIPPETS,
 ) -> LawDetailResult:
-    """Optionally fetch lawService.do detail for a selected item."""
+    """Optionally fetch lawService.do detail for a selected item.
+
+    The function supports both JSON and HTML/plain fallback responses.  This is
+    especially important for administrative rules because a search success only
+    proves that metadata exists; Auditor needs to know whether the article/body
+    snippet was also extracted.
+    """
     item = NormalizedLawItem(**{field_name: item_dict.get(field_name, "") for field_name in NormalizedLawItem.__dataclass_fields__})
     url, params = _build_detail_url(target, item, oc=oc)
     start = time.monotonic()
     try:
-        if not item.law_serial_no and not item.law_id:
+        if not (params.get("MST") or params.get("ID")):
             return LawDetailResult(
                 lookup_status="skipped",
                 endpoint=LAW_SERVICE_ENDPOINT,
@@ -573,16 +694,41 @@ def fetch_law_detail(
                 elapsed_ms=0,
                 article_hint=target.article_hint,
                 detail_snippets=[],
-                error="Selected item has no law_serial_no/MST or law_id/ID for detail lookup.",
+                snippet_status="skipped_no_identifier",
+                source_text_type="none",
+                total_text_chars=0,
+                error="Selected item has no MST/ID for detail lookup.",
             )
-        decoded, raw_keys = _request_json(url, timeout=timeout)
+
+        body, headers = _request_bytes(url, timeout=timeout, accept="application/json,text/html,text/plain,*/*")
         elapsed_ms = int((time.monotonic() - start) * 1000)
-        snippets = _find_detail_snippets(
-            decoded,
-            article_hint=target.article_hint,
-            keywords=target.keywords,
-            max_snippets=max_detail_snippets,
-        )
+        raw_keys: list[str] = []
+        source_text_type = "json"
+        total_text_chars = 0
+        snippets: list[str] = []
+        text = _decode_text(body, headers)
+        try:
+            decoded = json.loads(text)
+            raw_keys = sorted(str(key) for key in decoded.keys()) if isinstance(decoded, dict) else []
+            snippets = _find_detail_snippets(
+                decoded,
+                article_hint=target.article_hint,
+                keywords=target.keywords,
+                max_snippets=max_detail_snippets,
+            )
+            total_text_chars = sum(len(x) for x in _collect_strings(decoded, limit_chars=250000))
+        except json.JSONDecodeError:
+            source_text_type = "html_or_plain_text"
+            plain = _html_to_text(text) if "<" in text and ">" in text else text
+            total_text_chars = len(plain)
+            snippets = _find_snippets_in_text(
+                plain,
+                article_hint=target.article_hint,
+                keywords=target.keywords,
+                max_snippets=max_detail_snippets,
+            )
+            raw_keys = []
+
         return LawDetailResult(
             lookup_status="success",
             endpoint=LAW_SERVICE_ENDPOINT,
@@ -591,6 +737,10 @@ def fetch_law_detail(
             raw_response_keys=raw_keys,
             article_hint=target.article_hint,
             detail_snippets=snippets,
+            snippet_status="snippet_found" if snippets else "detail_fetched_but_no_matching_snippet",
+            source_text_type=source_text_type,
+            total_text_chars=total_text_chars,
+            error="" if snippets else "Detail lookup succeeded but no matching article/keyword snippet was extracted.",
         )
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError, OSError) as exc:
         elapsed_ms = int((time.monotonic() - start) * 1000)
@@ -601,6 +751,9 @@ def fetch_law_detail(
             elapsed_ms=elapsed_ms,
             article_hint=target.article_hint,
             detail_snippets=[],
+            snippet_status="error",
+            source_text_type="",
+            total_text_chars=0,
             error=f"{type(exc).__name__}: {exc}",
         )
 
@@ -849,6 +1002,42 @@ def build_dry_run_result(
     }
 
 
+def _build_detail_completion_summary(fetched: Sequence[Mapping[str, Any]], *, fetch_detail: bool) -> dict[str, Any]:
+    detail_results = [_as_dict(item.get("detail_result")) for item in fetched if _as_dict(item.get("detail_result"))]
+    with_snippets = [item for item in detail_results if item.get("detail_snippets")]
+    empty = [item for item in detail_results if item.get("lookup_status") == "success" and not item.get("detail_snippets")]
+    errors = [item for item in detail_results if item.get("lookup_status") == "error"]
+    skipped = [item for item in detail_results if item.get("lookup_status") == "skipped"]
+    target_status = []
+    for fetched_item in fetched:
+        detail = _as_dict(fetched_item.get("detail_result"))
+        target_status.append(
+            {
+                "target_id": fetched_item.get("target_id"),
+                "affiliate": fetched_item.get("affiliate"),
+                "reference_name": fetched_item.get("reference_name"),
+                "lookup_status": fetched_item.get("lookup_status"),
+                "detail_lookup_status": detail.get("lookup_status", "not_requested" if not fetch_detail else "missing"),
+                "snippet_status": detail.get("snippet_status", "not_requested" if not fetch_detail else "missing"),
+                "snippet_count": len(_as_list(detail.get("detail_snippets"))),
+                "source_text_type": detail.get("source_text_type", ""),
+                "error": detail.get("error", ""),
+            }
+        )
+    return {
+        "detail_lookup_enabled": fetch_detail,
+        "target_count": len(fetched),
+        "detail_result_count": len(detail_results),
+        "detail_with_snippets_count": len(with_snippets),
+        "detail_empty_snippet_count": len(empty),
+        "detail_error_count": len(errors),
+        "detail_skipped_count": len(skipped),
+        "completion_status": "detail_snippets_available" if with_snippets else ("detail_lookup_not_requested" if not fetch_detail else "detail_lookup_completed_without_matching_snippets"),
+        "target_status": target_status,
+        "note": "검색 성공과 조문/본문 snippet 추출 성공을 분리하여 기록한다.",
+    }
+
+
 def fetch_law_api_results(
     *,
     company_dir: str,
@@ -916,7 +1105,8 @@ def fetch_law_api_results(
             "no_hit_count": sum(1 for item in fetched if item.get("lookup_status") == "no_hit"),
             "error_count": sum(1 for item in fetched if item.get("lookup_status") == "error"),
             "detail_lookup_enabled": fetch_detail,
-            "note": "이 결과는 법령 검색 metadata이며, 최종 승인/조건부/유보/부결 판단을 직접 수행하지 않는다.",
+            "detail_completion_summary": _build_detail_completion_summary(fetched, fetch_detail=fetch_detail),
+            "note": "이 결과는 법령 검색 metadata와 선택 조문/본문 snippet 추출 상태이며, 최종 승인/조건부/유보/부결 판단을 직접 수행하지 않는다.",
         },
         "auditor_handoff": {
             "auditor_stage": "Step 3. Policy/Affiliate Fit",

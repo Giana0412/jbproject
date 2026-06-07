@@ -821,3 +821,489 @@ python data\반도체\_sector_common\scripts\run_chair_report_quality.py --compa
 
 ---
 
+---
+
+## 계열사 배분 적합도 2차 고도화: 참고논문 기반 Literature Bridge
+
+이번 보강은 기존 `jb_affiliate_router`와 `jb_business_agent`의 구조를 바꾸지 않고, `affiliate_category_fit` 안에 참고논문 기반 `criteria_blueprint`, `paper_to_system_mapping`, `literature_required_followups`를 추가하는 방식이다. 따라서 기존 `routing_score`, `route_type`, `optimal_allocation`은 유지되며, 참고논문은 점수 직접 보정이 아니라 Auditor가 재검증할 체크리스트와 보완질문을 정교화하는 용도로만 사용된다.
+
+### 1. 적용 위치
+
+```text
+src/jb_business_agent/affiliate_fit_literature.py
+src/jb_business_agent/rules.py
+src/jb_business_agent/prompts.py
+src/jb_business_agent/runner.py
+src/jb_business_agent/README.md
+src/jb_affiliate_router/README.md
+README.md
+```
+
+생성 packet에서는 다음 위치에서 확인한다.
+
+```text
+affiliate_category_fit.bank_fit.literature_basis
+affiliate_category_fit.capital_fit.literature_basis
+affiliate_category_fit.asset_management_fit.literature_basis
+affiliate_category_fit.investment_fit.literature_basis
+metric_snapshots[name="affiliate_category_fit_literature_bridge"]
+```
+
+### 2. 참고논문별 활용 방식
+
+| 적합도 | 참고논문 | 논문에서 연결한 점 | 시스템 활용 |
+|---|---|---|---|
+| 은행 적합도 | Roy & Shaw, `A multicriteria credit scoring model for SMEs using hybrid BWM and TOPSIS` | SME 여신에서 `credit history`, `cash liquidity`, `repayment period`, `return on capital`, `financial flexibility`, `integrity`가 중요하며 BWM으로 가중치, TOPSIS로 scoring을 수행 | 은행 적합도에서 신용이력, 현금유동성, 상환기간, 재무유연성, 정성 신뢰성 체크를 `criteria_blueprint`로 추가 |
+| 은행 적합도 | Gaganis et al., `A multicriteria decision support tool for modelling bank credit ratings` | 신용등급은 단일 crisp 등급보다 uncertainty와 rating category membership을 함께 보는 구조가 필요 | `fit_confidence`, `missing_required_count`, `source_ref_count`를 통해 확정 등급이 아니라 후보 category와 불확실성으로 기록 |
+| 은행 적합도 | Angilella & Mazzù, `The Financing of Innovative SMEs: a multicriteria credit rating model` | 혁신 SME는 재무자료가 부족하므로 soft information, qualitative criteria, veto logic이 필요 | 딥테크 기업의 정보 부족을 임의 보정하지 않고 `missing=true`, `required_followups`로 남김 |
+| 캐피탈 적합도 | OCC, `Lease Financing` | lease underwriting에서 상환능력, 장비가치, 잔존가치, documentation, control system, credit review가 중요 | CAPEX, 장비목록, 견적, 잔존가치, 회수가능성, 보험/문서화 항목을 캐피탈 적합도 checklist로 추가 |
+| 캐피탈 적합도 | EIF, `The importance of leasing for SME finance` | leasing은 SME finance의 대체 financing tool-set이며 정보비대칭과 시장불완전성 보완 수단 | 은행대출이 아니라 설비금융·리스로 취급 가능한지 별도 category로 분리 |
+| 캐피탈 적합도 | Westley, `Equipment Leasing and Lending` | equipment finance에서는 damage risk, residual value risk, second-hand market risk가 핵심 | 장비 회수·처분 가능성, 중고시장, downpayment/collateral, insurance를 followup으로 추가 |
+| 자산운용 적합도 | Vásquez et al., `AHP–TOPSIS Methodology for Stock Portfolio Investments` | 주식 포트폴리오 의사결정에서 liquidity, risk, profitability를 통합 평가 | Liquidity Agent, Valuation Agent, Risk Agent 결과를 포트폴리오 편입 가능성으로 연결 |
+| 자산운용 적합도 | Pisal et al., `Integrated TOPSIS and ARAS... portfolio optimization` | MCDM ranking만으로는 부족하며 Goal Programming/GA로 투자자 제약, 위험허용도, 섹터 선호, allocation constraint를 반영 | ranking과 실제 편입 가능성을 분리하고, 거래대금·편입한도·섹터 편중을 별도 followup으로 기록 |
+| 인베스트먼트 적합도 | Bai & Zhao, `Startup Investment Decision Support: Application of Venture Capital Scorecards Using Machine Learning Approaches` | VC scorecard에서 `planning strategy`와 `team management`가 가장 강한 예측 요인으로 제시되고 qualitative criteria가 중요 | JB인베스트먼트 적합도에 팀 실행력, 계획전략, product quality, marketing strategy, investment thesis fit를 추가 |
+| 인베스트먼트 적합도 | Kyrylych & Povstenko, `Multi-Criteria Analysis of Startup Investment Alternatives Using the Hierarchy Method` | startup 투자대안은 financial strength, product/service, marketing, organizational, scientific/technical, staff, time, autonomy, information potential 등 12개 block으로 평가하고 AHP consistency ratio/global priority vector를 계산 | 전략투자 후보를 특허/IP만으로 보지 않고 단계투자, reverse repurchase, investor control, 정보품질, time potential까지 분리 |
+| 인베스트먼트 적합도 | Seong & Kim, `Critical Factors Affecting Venture Capital Investment Decision on Innovative Startups: A Case of South Korea` | 한국 혁신 스타트업 투자판단에서 entrepreneur 영역이 가장 높고, business suitability와 reliability가 핵심 | 인베스트먼트 적합도에 창업자/팀 신뢰성, 사업 적합성, market size/growth, product value/innovation, finance/cash flow를 추가 |
+| 인베스트먼트 적합도 | Bouzahir & ed-Dafali, `Venture Capitalists' Investment Decision Criteria for New Ventures` | VC process는 deal origination, screening, evaluation, structuring, post-investment, exit로 이어지고 team, market, product, profitability, third-party certification이 중요 | third-party certification, external validation, business plan clarity, exit/cash-out potential을 인베스트먼트 followup으로 추가 |
+
+### 3. 인베스트먼트 적합도 2차 보강 로직
+
+`investment_fit`은 기존처럼 JB인베스트먼트의 전략투자 후보 여부를 다루되, 이번 보강 후에는 다음 항목을 별도 체크한다.
+
+| metric_key | 연결 참고논문 | 확인 데이터 | 담당 Agent |
+|---|---|---|---|
+| `entrepreneur_reliability_and_business_suitability` | Seong & Kim AHP | 사업 적합성, 고객/시장 정의, 대표·팀 신뢰성, 정보공시 투명성 | Tech/IP, Customer Contract, Risk |
+| `team_management_and_planning_strategy` | Bai & Zhao VC scorecard/ML | 사업계획 구체성, 양산/PoC/매출 전환 계획, 팀 실행력 | Tech/IP, Customer Contract |
+| `product_service_innovation_and_ip_strength` | Kyrylych & Povstenko AHP, Bouzahir & ed-Dafali VC criteria | 특허/IP, 기술 차별성, 제품/서비스 가치, 모방난이도 | Tech/IP |
+| `market_size_growth_and_competition` | Seong & Kim AHP, Bouzahir & ed-Dafali VC criteria | 시장규모, 시장성장률, 경쟁강도, 규제 존재, 신시장 창출 가능성 | Market, Customer Contract |
+| `financial_strength_runway_and_tranche_condition` | Kyrylych & Povstenko AHP, Seong & Kim AHP | 현금흐름, 런웨이, 투자단계, 기업가치, 단계별 투자조건 | Valuation, Finance |
+| `exit_and_cash_out_potential` | Bouzahir & ed-Dafali VC process, Kyrylych & Povstenko AHP | Peer multiple, exit multiple, IPO/M&A 가능성, 희석/오버행, 회수 구조 | Valuation, Risk, Liquidity |
+| `third_party_certification_and_information_asymmetry` | Bouzahir & ed-Dafali VC screening | 외부 인증, 정부지원, 전문가 검증, 주요 고객사 검증, 정보 출처 신뢰성 | Risk, Tech/IP, Customer Contract |
+
+### 4. 점수 반영 원칙
+
+참고논문은 다음 용도로만 사용한다.
+
+```text
+1. criteria_blueprint 보강
+2. literature_required_followups 생성
+3. Auditor Step 3/4 checklist 보강
+4. Chair 보고서에서 계열사별 적합도 설명 근거 보강
+```
+
+참고논문은 다음 용도로 사용하지 않는다.
+
+```text
+1. routing_score 직접 가산/감산
+2. route_type 직접 변경
+3. 최종 승인/조건부 승인/유보·보완요청/부결 확정
+4. 실제 투자확정·대출승인·펀드편입 확정 표현
+```
+
+### 5. 확인 명령어
+
+```powershell
+$packetPath = "data\반도체\nepes\jb_business\jb_business_agent_packet.json"
+$packet = [System.IO.File]::ReadAllText((Resolve-Path $packetPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$packet.affiliate_category_fit.investment_fit.literature_basis.reference_group
+$packet.affiliate_category_fit.investment_fit.criteria_blueprint | Select-Object metric_key, usage
+$packet.affiliate_category_fit.investment_fit.paper_to_system_mapping | Select-Object paper_title, method
+$packet.metric_snapshots | Where-Object { $_.name -eq "affiliate_category_fit_literature_bridge" }
+```
+
+---
+
+## 25. 내부통제 / 법령·감독규정·내부통제 기준 정합성 2차 보강
+
+### 25.1 보강 목적
+
+기획안 Step 2의 `내부통제 / 법령·감독규정·내부통제 기준과의 정합성` 항목은 JB Business Intake 2순위 항목이며, 기존에는 다음 4가지 한계가 있었다.
+
+```text
+1. 내부통제규정 및 그룹 위험관리 기준 target은 있었지만 manual_reference_only 성격이 강했다.
+2. JB금융그룹 지배구조 보고서, ESG 보고서, IR/경영공시는 URL/source_ref 매핑 중심이었다.
+3. law_api_results.json은 검색 metadata와 source_ref는 보유했지만, detail_snippets 추출 상태가 분리되어 있지 않았다.
+4. Agent packet key_findings에서 법령/API source_ref와 JB금융그룹 공개문서 source_ref가 한 문장에 섞여 count 해석이 애매했다.
+```
+
+이번 보강은 위 한계를 각각 분리해서 해결한다. 다만 JB금융그룹의 비공개 내부 사규 원문을 임의로 생성하지 않는다. 공개적으로 확인 가능한 법령/API, 감독규정, 지배구조·사업보고서·ESG·IR 공개문서, 그리고 공개문서 본문 snippet 추출 상태만 기록한다.
+
+### 25.2 수정·추가 파일
+
+```text
+src/jb_business_agent/public_disclosure_extractor.py        # 신규: JB금융그룹 공식 공개문서 본문/snippet 추출
+src/jb_business_agent/group_strategy_client.py              # 수정: 공개문서 source_ref + 본문 추출 payload 생성
+src/jb_business_agent/law_api_client.py                     # 수정: admrul detail lookup / detail_completion_summary 보강
+src/data_intake/jb_business_intake/runner.py                # 수정: internal_control_collection_status bundle 포함
+src/jb_business_agent/rules.py                              # 수정: manual target 공개문서 source_ref 보강 + key_findings count 분리
+src/jb_business_agent/README.md                             # 기존 유지 + 본 섹션 추가
+src/data_intake/jb_business_intake/README.md                # 기존 유지 + 본 섹션 추가
+README.md                                                   # 기존 유지 + 본 섹션 추가
+```
+
+### 25.3 4개 부족 항목별 해결 방식
+
+| 기존 부족 항목 | 해결 방식 | 생성 위치 |
+|---|---|---|
+| 내부통제규정 및 그룹 위험관리 기준이 manual_reference_only | `rules.py`에서 JB금융지주 manual/public target을 `group_strategy_results.public_disclosure_text_extraction` 및 `jb_group_public_disclosure` source_ref로 보강한다. 비공개 내부규정 원문은 만들지 않고, 공개문서 기반으로 확인 가능한 범위만 source_ref/detail로 연결한다. | `law_policy_alignment.JB금융지주`, `metric_snapshots[name="internal_control_policy_alignment"]` |
+| 지배구조 보고서·ESG 보고서·IR/경영공시가 URL 매핑 수준 | `public_disclosure_extractor.py`가 공식 URL을 조회하고 HTML 본문, 문서 후보 링크, PDF/문서 snippet 추출 상태를 기록한다. | `group_strategy_results.public_disclosure_text_extraction`, `group_public_disclosure_text_extraction.md` |
+| law_api_results가 검색 metadata 중심 | `law_api_client.py`가 `--fetch-detail` 실행 시 `lawService.do`를 호출하고, `detail_snippets`, `snippet_status`, `source_text_type`, `total_text_chars`, `detail_completion_summary`를 분리 기록한다. 특히 행정규칙(`admrul`)은 detail link 구조에 맞춰 `ID` parameter를 우선 사용한다. | `law_api_results.law_api_results.detail_completion_summary` |
+| Key Findings의 source_ref count가 혼합 | `rules.py`에서 `law_api_source_refs`와 `group_strategy_source_refs`를 분리 count한다. | `key_findings`: `법령/API source_ref N건과 JB금융그룹 공개문서 source_ref M건을 분리...` |
+
+### 25.4 생성 packet에서 확인할 위치
+
+```text
+jb_business_intake_bundle.json
+- internal_control_collection_status
+- internal_control_collection_status.law_api_detail_completion_summary
+- internal_control_collection_status.group_public_disclosure_text_extraction_status
+- internal_control_collection_status.manual_reference_resolution
+
+jb_business_agent_packet.json
+- law_policy_alignment.JB금융지주
+- metric_snapshots[name="internal_control_policy_alignment"]
+- key_findings
+- required_followups
+- data_gaps
+
+group_strategy_results.json
+- group_strategy_results.public_disclosure_text_extraction
+- group_strategy_results.public_disclosure_detail_source_refs
+- group_strategy_results.strategic_alignment_summary.JB금융지주.public_disclosure_text_extraction_status
+```
+
+### 25.5 해석 원칙
+
+```text
+검색 성공 != 조문/본문 snippet 추출 성공
+source_ref 연결 != 내부 사규 원문 확보
+공개문서 snippet 확보 != 최종 승인/부결 판단
+```
+
+따라서 Auditor Step 3에서는 다음 순서로 본다.
+
+```text
+1. law_api_source_ref_count가 존재하는가?
+2. detail_completion_summary.detail_with_snippets_count가 존재하는가?
+3. group_public_disclosure_source_ref_count가 존재하는가?
+4. group_public_disclosure_snippet_target_count가 존재하는가?
+5. manual_reference_resolution이 manual_reference_only로 남아 있는가, 아니면 public_disclosure_text_or_source_ref_backed로 보강됐는가?
+6. unresolved_items / required_followups가 남아 있는가?
+```
+
+### 25.6 실행 명령어
+
+PowerShell 기준 실행 순서는 다음과 같다.
+
+```powershell
+cd C:	eam-a-v2-affiliate-allocation-v1
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+```
+
+법령/API detail snippet까지 재수집한다.
+
+```powershell
+python -m jb_business_agent.law_api_client `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --fetch-detail `
+  --max-detail-snippets 8
+```
+
+JB금융그룹 공식 공개문서 URL과 본문 snippet을 재수집한다.
+
+```powershell
+python -m jb_business_agent.group_strategy_client `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --fetch-documents `
+  --max-snippets 8 `
+  --max-document-links 30
+```
+
+문서/PDF까지 가져오면 시간이 오래 걸리거나 사이트 차단이 생길 수 있다. 먼저 페이지 본문만 확인하려면 아래처럼 실행한다.
+
+```powershell
+python -m jb_business_agent.group_strategy_client `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --max-snippets 8
+```
+
+Intake bundle과 JB Business Agent packet을 다시 생성한다.
+
+```powershell
+python -m data_intake.jb_business_intake.runner `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --json
+
+python -m jb_business_agent.runner `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --json
+```
+
+결과 확인 명령어는 다음과 같다.
+
+```powershell
+$bundlePath = "data\반도체
+epes\jb_business\intake\jb_business_intake_bundle.json"
+$bundle = [System.IO.File]::ReadAllText((Resolve-Path $bundlePath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$bundle.internal_control_collection_status.status
+$bundle.internal_control_collection_status.law_api_source_ref_count
+$bundle.internal_control_collection_status.law_api_detail_completion_summary.completion_status
+$bundle.internal_control_collection_status.group_public_disclosure_source_ref_count
+$bundle.internal_control_collection_status.group_public_disclosure_snippet_target_count
+$bundle.internal_control_collection_status.manual_reference_resolution
+$bundle.internal_control_collection_status.unresolved_items
+
+$packetPath = "data\반도체
+epes\jb_business\jb_business_agent_packet.json"
+$packet = [System.IO.File]::ReadAllText((Resolve-Path $packetPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$packet.key_findings
+$packet.law_policy_alignment."JB금융지주" | Select-Object alignment_status, has_usable_source_ref, manual_reference_only
+$packet.law_policy_alignment."JB금융지주".source_refs | Select-Object source_type, reference_name, official_url, detail_url_public, extraction_level
+$packet.metric_snapshots | Where-Object { $_.name -eq "internal_control_policy_alignment" }
+```
+
+정상적으로 반영되면 최소한 다음 구조가 확인되어야 한다.
+
+```text
+law_api_source_ref_count >= 10
+query/search metadata와 detail_completion_summary가 분리 기록됨
+group_public_disclosure_source_ref_count >= 6
+manual_reference_resolution = public_disclosure_text_or_source_ref_backed
+key_findings에서 법령/API source_ref와 JB금융그룹 공개문서 source_ref가 분리 표기됨
+metric_snapshots[name="internal_control_policy_alignment"] 존재
+```
+
+## 26. 내부통제 / 법령·감독규정·내부통제 기준 정합성 실행 결과 검증 보강
+
+### 26.1 이번 실행 결과 정상 판정
+
+이번 실행 결과 기준으로 `내부통제 / 법령·감독규정·내부통제 기준과의 정합성` 항목은 **기존 1차 source_ref 연결 상태를 넘어, 2차 본문 snippet 수집 단계까지 정상 진입**한 상태로 본다. 다만 이 단계는 여전히 `JB Business Intake`와 `JB Business Agent`의 정책 정합성 사전검토이며, 최종 승인·조건부 승인·유보·보완요청·부결 판단은 `Auditor Step 3~4`와 `Chair`가 수행한다.
+
+| 확인 항목 | 실행 결과 | 해석 |
+|---|---:|---|
+| Law API 검색 성공 건수 | `success_count = 10` | 법령·감독규정 target 10건이 모두 조회됨 |
+| Law API detail 조회 | `detail_lookup_enabled = True` | 검색 metadata만이 아니라 세부 본문 조회까지 실행됨 |
+| 조문/본문 snippet 상태 | `detail_snippets_available` | detail snippet 추출이 가능한 상태 |
+| detail snippet 보유 target | `detail_with_snippets_count = 10` | 10개 target 모두 snippet 보유 |
+| 빈 detail snippet target | `detail_empty_snippet_count = 0` | 기존 미완성 항목이었던 행정규칙 detail 공백 문제가 해소됨 |
+| JB금융그룹 공개문서 target | `target_count = 6` | IR, DART 공시, 사업보고서, 지배구조 공시, ESG 보고서, ESG 정책/가이드라인 6개 target 유지 |
+| 공개문서 snippet target | `snippet_target_count = 6` | 6개 target 모두 본문 snippet 존재 |
+| 문서 링크 수집 방식 | `page_and_document_text_snippets` | 페이지 본문뿐 아니라 문서 후보 링크 기반 snippet까지 시도됨 |
+| Intake bundle 상태 | `2차 본문 snippet 수집 완료에 가까움` | 내부통제/법령 정합성 수집 단계가 2차 보강 구조로 반영됨 |
+| manual reference 해소 상태 | `public_disclosure_text_or_source_ref_backed` | 기존 `manual_reference_only`가 공개문서 본문 또는 source_ref 기반으로 보강됨 |
+| unresolved_items | 공란 | 현재 실행 결과 기준 미해결 항목이 별도로 남지 않음 |
+
+### 26.2 기존 부족 항목별 해결 여부
+
+| 기존 부족 항목 | 이전 상태 | 이번 실행 후 상태 | README/운영 해석 |
+|---|---|---|---|
+| 내부통제규정 및 그룹 위험관리 기준 | `manual_reference_only` 성격 | `manual_reference_resolution = public_disclosure_text_or_source_ref_backed` | 내부규정 원문 자체가 비공개일 수 있으므로, JB금융그룹 공식 지배구조·ESG·IR·공시 공개자료로 내부통제/위험관리 확인 근거를 보강 |
+| 지배구조 보고서·ESG 보고서·IR/경영공시 | URL/source_ref 수준 | 6개 target 모두 `TEXT_SNIPPETS_AVAILABLE`, `page_and_document_text_snippets` | 공식 페이지 본문과 문서 후보 링크의 텍스트 snippet이 수집되어 URL만 있는 상태에서 벗어남 |
+| 법령/API 조문 detail | 일부 행정규칙 detail snippet 공백 가능 | `detail_with_snippets_count = 10`, `detail_empty_snippet_count = 0` | 검색 결과와 조문/본문 detail 수집 상태를 구분할 수 있게 되었고, 이번 실행에서는 10건 모두 detail snippet 보유 |
+| Key Findings source_ref 표현 | `법령/API source_ref 16건`으로 뭉뚱그림 | `법령/API source_ref 10건 + JB금융그룹 공개문서 source_ref 6건`으로 분리 | Law API 근거와 그룹 공개문서 근거를 분리하여 Auditor가 출처 성격을 다르게 검증 가능 |
+
+### 26.3 현재 구조도
+
+```mermaid
+flowchart TB
+    A[국가법령정보센터 Law API\n법령·감독규정 10개 target] --> B[law_api_results.json\nsearch metadata + detail snippets]
+    B --> C[detail_completion_summary\n10/10 snippets available\n0 empty snippets]
+
+    D[JB금융그룹 공식 공개문서 6개 target\nIR·DART·사업보고서·지배구조·ESG·정책] --> E[group_strategy_results.json]
+    E --> F[group_public_disclosure_text_extraction.md\npage + document text snippets]
+
+    C --> G[JB Business Intake Bundle]
+    F --> G
+    G --> H[internal_control_collection_status\n2차 본문 snippet 수집 완료에 가까움]
+    H --> I[JB Business Agent Packet]
+    I --> J[metric_snapshots.internal_control_policy_alignment]
+    I --> K[Auditor Step 3\nPolicy / Affiliate Fit]
+    K --> L[Auditor Step 4\nDMA / Silver Label 기반 최종 판정]
+    L --> M[Chair 최종 의견서]
+```
+
+### 26.4 수집 레벨 정의
+
+이번 보강 이후에는 단순히 `수집됨/미수집`으로 보지 않고, 다음 레벨로 구분한다.
+
+| 레벨 | 이름 | 의미 | 현재 상태 |
+|---:|---|---|---|
+| L0 | Target 설계 | 어떤 법령·공개문서를 볼지 정의 | 완료 |
+| L1 | Source reference | 공식 URL, Law API 검색 결과, source_ref 확보 | 완료 |
+| L2 | Page text snippet | 공식 홈페이지 페이지 본문 일부 추출 | 완료 |
+| L3 | Document link / document snippet | 페이지에서 연결되는 문서 후보 링크 및 문서 snippet 추출 | 완료에 가까움 |
+| L4 | Law detail snippet | 법령·감독규정의 세부 조문/본문 snippet 추출 | 완료 |
+| L5 | Final policy judgment | 정책 정합성 최종 승인/조건부/유보/부결 판단 | Auditor/Chair 단계에서 수행 |
+
+현재 실행 결과는 `Law API = L4`, `JB금융그룹 공개문서 = L3`, `Intake/Agent 연결 = L4 결과를 packet에 반영` 상태다. 따라서 기획안의 `진행중(수집 어려움)` 항목은 현재 기준으로 **1차 수집 완료 / 2차 본문 snippet 수집 완료에 가까움 / 최종 판단은 Auditor 검증 대기**로 표현하는 것이 가장 정확하다.
+
+### 26.5 6개 JB금융그룹 공개문서 target별 결과
+
+| 공개문서 target | 실행 결과 | 문서 링크 수 | 활용 위치 |
+|---|---:|---:|---|
+| JB금융그룹 Investor Relations / 계열사 사업 방향 | `page_and_document_text_snippets` | 15 | 계열사 사업방향, 기업금융·투자사업 연결성 |
+| JB금융그룹 공시자료 / DART 연계 공시 | `page_and_document_text_snippets` | 14 | 사업보고서·수시공시·경영공시 연결 |
+| JB금융그룹 사업보고서 / 영업보고서 | `page_and_document_text_snippets` | 17 | 경영실적, 리스크관리, 지배구조 확인 보조 |
+| JB금융그룹 지배구조 공시 | `page_and_document_text_snippets` | 22 | 내부통제, 이사회, 위원회, 지배구조 확인 |
+| JB금융그룹 ESG 보고서 | `page_and_document_text_snippets` | 14 | ESG, 책임금융, 환경·사회 리스크 확인 |
+| JB금융그룹 ESG 정책 및 가이드라인 | `page_and_document_text_snippets` | 30 | 환경사회 리스크 관리, ESG 정책 정합성 확인 |
+
+### 26.6 정상 결과와 실패 결과를 구분하는 기준
+
+정상 결과는 다음 조건을 만족해야 한다.
+
+```text
+law_api_results.success_count >= 10
+law_api_results.detail_lookup_enabled = true
+law_api_results.detail_completion_summary.completion_status = detail_snippets_available
+law_api_results.detail_completion_summary.detail_with_snippets_count = 10
+law_api_results.detail_completion_summary.detail_empty_snippet_count = 0
+
+group_strategy_results.public_disclosure_text_extraction.status = TEXT_SNIPPETS_AVAILABLE
+group_strategy_results.public_disclosure_text_extraction.target_count = 6
+group_strategy_results.public_disclosure_text_extraction.snippet_target_count = 6
+group_strategy_results.public_disclosure_detail_source_refs.Count = 6
+
+jb_business_intake_bundle.internal_control_collection_status.status = 2차 본문 snippet 수집 완료에 가까움
+jb_business_intake_bundle.internal_control_collection_status.manual_reference_resolution = public_disclosure_text_or_source_ref_backed
+```
+
+주의할 점은 `credit_collateral`, `facility_leasing`, `customer_contract`, `liquidity`, `risk` 등 일부 Specialist Agent summary가 아직 `missing`으로 나오는 것은 내부통제 수집 실패가 아니라는 점이다. 이 값은 내부통제/법령 수집 결과가 아니라 후속 도메인 Agent coverage 상태다. 내부통제 수집 정상 여부는 위의 `law_api_results`, `group_strategy_results`, `internal_control_collection_status`를 기준으로 본다.
+
+### 26.7 Auditor / Chair 전달 방식
+
+```mermaid
+flowchart LR
+    A[Law API detail snippets\n법령·감독규정 조문 근거] --> C[JB Business Agent\npolicy precheck]
+    B[JB public disclosure snippets\n지배구조·ESG·IR·공시 근거] --> C
+    C --> D[Key Findings\nLaw API 10건 + 공개문서 6건 분리 표기]
+    C --> E[metric_snapshots\ninternal_control_policy_alignment]
+    D --> F[Auditor Step 3\n정책·계열사 적합성 검증]
+    E --> F
+    F --> G[Auditor Step 4\n최종 라벨 산출]
+    G --> H[Chair\n심사자용 최종 의견서]
+```
+
+Auditor는 이 결과를 `승인` 근거로 바로 쓰는 것이 아니라, 다음 질문을 검증하는 데 사용한다.
+
+| Auditor 질문 | 확인 데이터 |
+|---|---|
+| 해당 계열사가 이 딜을 검토할 수 있는 정책·업권 근거가 있는가? | Law API source_ref 10건 |
+| 내부통제·위험관리·지배구조상 그룹 관제가 필요한가? | 지배구조 공시, 사업보고서, ESG 정책 snippet |
+| 계열사 배분과 그룹 전략성이 공식 공개문서와 충돌하지 않는가? | IR, DART 공시, 사업보고서, 계열사 사업방향 snippet |
+| 내부통제규정 원문이 비공개이거나 직접 수집되지 않은 경우 어떻게 처리했는가? | `manual_reference_resolution = public_disclosure_text_or_source_ref_backed` |
+
+### 26.8 재현 명령어
+
+```powershell
+cd C:\Agent_6.9
+chcp 65001
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+$env:PYTHONPATH=(Resolve-Path .\src).Path
+```
+
+Law API detail snippet 재수집:
+
+```powershell
+python -m jb_business_agent.law_api_client `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --fetch-detail `
+  --max-detail-snippets 8
+```
+
+JB금융그룹 공개문서 page + document snippet 재수집:
+
+```powershell
+python -m jb_business_agent.group_strategy_client `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --fetch-documents `
+  --max-snippets 8 `
+  --max-document-links 30
+```
+
+Intake bundle 재생성:
+
+```powershell
+python -m data_intake.jb_business_intake.runner `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --json
+```
+
+JB Business Agent packet 재생성:
+
+```powershell
+python -m jb_business_agent.runner `
+  --company-dir nepes `
+  --company "네패스" `
+  --field "반도체" `
+  --json
+```
+
+### 26.9 확인 명령어
+
+```powershell
+$lawPath = "data\반도체\nepes\jb_business\law_api_results.json"
+$law = [System.IO.File]::ReadAllText((Resolve-Path $lawPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$law.law_api_results.success_count
+$law.law_api_results.detail_lookup_enabled
+$law.law_api_results.detail_completion_summary.completion_status
+$law.law_api_results.detail_completion_summary.detail_with_snippets_count
+$law.law_api_results.detail_completion_summary.detail_empty_snippet_count
+```
+
+```powershell
+$groupPath = "data\반도체\nepes\jb_business\group_strategy_results.json"
+$group = [System.IO.File]::ReadAllText((Resolve-Path $groupPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$group.group_strategy_results.public_disclosure_text_extraction.status
+$group.group_strategy_results.public_disclosure_text_extraction.target_count
+$group.group_strategy_results.public_disclosure_text_extraction.snippet_target_count
+$group.group_strategy_results.public_disclosure_detail_source_refs.Count
+```
+
+```powershell
+$bundlePath = "data\반도체\nepes\jb_business\intake\jb_business_intake_bundle.json"
+$bundle = [System.IO.File]::ReadAllText((Resolve-Path $bundlePath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$bundle.internal_control_collection_status.status
+$bundle.internal_control_collection_status.law_api_source_ref_count
+$bundle.internal_control_collection_status.law_api_detail_completion_summary.completion_status
+$bundle.internal_control_collection_status.group_public_disclosure_source_ref_count
+$bundle.internal_control_collection_status.group_public_disclosure_snippet_target_count
+$bundle.internal_control_collection_status.manual_reference_resolution
+$bundle.internal_control_collection_status.unresolved_items
+```
+
+```powershell
+$packetPath = "data\반도체\nepes\jb_business\jb_business_agent_packet.json"
+$packet = [System.IO.File]::ReadAllText((Resolve-Path $packetPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$packet.key_findings
+$packet.metric_snapshots | Where-Object { $_.name -eq "internal_control_policy_alignment" }
+```
+
+

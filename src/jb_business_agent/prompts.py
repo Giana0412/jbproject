@@ -27,6 +27,11 @@ try:
 except Exception:  # pragma: no cover
     build_financial_statistics_target_prompt_block = None  # type: ignore
 
+try:
+    from .affiliate_fit_literature import build_affiliate_fit_literature_prompt_block
+except Exception:  # pragma: no cover
+    build_affiliate_fit_literature_prompt_block = None  # type: ignore
+
 
 def _safe_block(builder: object, fallback: str) -> str:
     if builder is None:
@@ -81,6 +86,9 @@ DMA 반영 방식:
 
 [금융통계정보시스템/FISIS 업권 여력 기준]
 {_safe_block(build_financial_statistics_target_prompt_block, "financial_statistics_targets.py 기준을 불러오지 못했습니다.")}
+
+[계열사 배분 적합도 2차 고도화 참고논문 기준]
+{_safe_block(build_affiliate_fit_literature_prompt_block, "affiliate_fit_literature.py 기준을 불러오지 못했습니다.")}
 """.strip()
 
 
@@ -133,7 +141,7 @@ JB_BUSINESS_USER_PROMPT_TEMPLATE_KO = """
 입력 데이터 번들: {input_bundle}
 
 위 입력을 바탕으로 JB Business Agent summary JSON을 생성하라.
-핵심 metric 후보: affiliate_fit_map, regulatory_alignment, industry_capacity, affiliate_capacity_context, group_capacity_context, group_synergy, macro_industry_context
+핵심 metric 후보: affiliate_fit_map, affiliate_category_fit_literature_bridge, regulatory_alignment, industry_capacity, affiliate_capacity_context, group_capacity_context, group_synergy, macro_industry_context
 JSON 스키마를 유지하고, 불확실한 값은 null/missing=true로 표시하라.
 최종 승인/조건부 승인/유보·보완요청/부결은 확정하지 말고, 계열사별 preliminary candidate opinion만 제시하라.
 """.strip()

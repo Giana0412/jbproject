@@ -1,30 +1,3 @@
-"""JB affiliate-level policy criteria for JB Business/Fit Agent.
-
-This module is a static policy table used by ``jb_business_agent`` to prepare
-preliminary affiliate opinions for Auditor Step 3: Policy/Affiliate Fit.
-
-Important responsibility boundary
----------------------------------
-- This file does not make a final decision.
-- This file does not approve loans, investments, leases, or portfolio inclusion.
-- It only exposes the affiliate-specific criteria provided in the planning
-  document as structured data.
-- Auditor and Chair remain responsible for final labels and human-readable
-  final opinions.
-
-Label vocabulary
-----------------
-The labels in this file are candidate labels only:
-- approve_candidate: 승인 후보
-- conditional_candidate: 조건부 승인 후보
-- supplement_request_candidate: 유보·보완요청 후보
-- reject_candidate: 부결 후보
-
-The criteria text is intentionally written in Korean and mirrors the planning
-criteria so that prompts, rule logic, Auditor handoff, and Chair reporting use
-one consistent source of truth.
-"""
-
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

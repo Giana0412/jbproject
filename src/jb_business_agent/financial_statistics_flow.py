@@ -1,15 +1,3 @@
-"""Run the JB Business financial-statistics handoff flow.
-
-This module is a small orchestration layer for the sequence the project uses
-when FISIS / financial-statistics data is refreshed:
-
-    financial_statistics_api_client -> group_strategy_client -> jb_business_intake -> jb_business_agent
-
-It does not replace the full ``pipeline_runner``.  It is useful when you only
-want to refresh the JB Business industry-capacity context and immediately
-regenerate the JB Business Agent packet without running all 11 agents.
-"""
-
 from __future__ import annotations
 
 import argparse

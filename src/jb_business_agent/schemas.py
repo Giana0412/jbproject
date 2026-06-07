@@ -1,20 +1,3 @@
-"""Output schema helpers for ``jb_business_agent``.
-
-This module fixes the JSON contract for the JB Business Agent output.
-It intentionally contains no API calls, no LLM calls, and no final approval logic.
-
-Responsibility boundary
------------------------
-- ``jb_business_agent`` creates preliminary affiliate candidate opinions only.
-- Auditor remains the owner of the final approve / conditional / supplement / reject label.
-- Chair remains the owner of the human-readable final opinion report.
-- The agent name is ``jb_business`` and the display name is ``JB Business Agent``.
-
-The schema is designed to consume the bundle created by
-``data_intake.jb_business_intake.runner`` and to hand structured information to
-Auditor Step 3: Policy/Affiliate Fit.
-"""
-
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field as dc_field, is_dataclass

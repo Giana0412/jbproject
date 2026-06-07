@@ -1,19 +1,3 @@
-"""Rule engine for ``jb_business_agent``.
-
-This module converts the JB Business Intake bundle into a canonical
-``JB Business Agent`` packet.  It does not call external APIs, does not call an
-LLM, and does not make final approve / conditional / supplement / reject
-decisions.
-
-Responsibility boundary
------------------------
-- Input: ``data/<field>/<company_dir>/jb_business/intake/jb_business_intake_bundle.json``
-- Output: an in-memory ``JBBusinessAgentPacket`` for ``runner.py`` to persist.
-- The labels produced here are preliminary affiliate candidate opinions only.
-- Auditor Step 3 remains the owner of Policy/Affiliate Fit verification.
-- Auditor/Chair remain the owners of final decision wording.
-"""
-
 from __future__ import annotations
 
 import json
@@ -39,6 +23,15 @@ except Exception:  # pragma: no cover - isolated execution fallback
         return path
 
 from .affiliate_policy import get_affiliate_policy, list_affiliates
+
+try:
+    from .affiliate_fit_literature import (
+        apply_affiliate_fit_literature_bridge,
+        build_affiliate_fit_literature_metric_value,
+    )
+except Exception:  # pragma: no cover - optional literature bridge fallback
+    apply_affiliate_fit_literature_bridge = None  # type: ignore
+    build_affiliate_fit_literature_metric_value = None  # type: ignore
 from .schemas import (
     AGENT_DISPLAY_NAME,
     AGENT_NAME,
@@ -64,7 +57,7 @@ from .schemas import (
     validate_jb_business_packet,
 )
 
-RULES_VERSION = "jb_business_rules_v1.5_affiliate_category_fit"
+RULES_VERSION = "jb_business_rules_v1.7_internal_control_detail_alignment"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 # Internal Agent keys used by agent_summary_file_hints in the intake bundle.
@@ -322,6 +315,118 @@ def _manual_targets_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> 
     return targets
 
 
+def _group_strategy_detail_refs(bundle: Mapping[str, Any]) -> list[dict[str, Any]]:
+    inner = _group_strategy_inner(bundle)
+    refs: list[dict[str, Any]] = []
+    for ref in _as_list(inner.get("public_disclosure_detail_source_refs")):
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in refs:
+            refs.append(dict(ref_dict))
+    extraction = _as_dict(inner.get("public_disclosure_text_extraction"))
+    for ref in _as_list(extraction.get("detail_source_refs")):
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in refs:
+            refs.append(dict(ref_dict))
+    holding = _as_dict(_as_dict(inner.get("strategic_alignment_summary")).get("JB금융지주"))
+    for ref in _as_list(holding.get("public_disclosure_detail_source_refs")):
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in refs:
+            refs.append(dict(ref_dict))
+    return refs
+
+
+def _manual_source_refs_for_target(bundle: Mapping[str, Any], target: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Resolve manual/public law targets with JB Group public-disclosure refs.
+
+    Manual targets should not remain opaque when official public-disclosure
+    source refs or text-extraction refs can support them.  This does not claim
+    that a non-public internal regulation has been obtained; it only records the
+    public-document evidence layer that backs the internal-control/risk lens.
+    """
+
+    target_id = str(target.get("target_id") or "")
+    ref_name = str(target.get("reference_name") or "")
+    article_hint = str(target.get("article_hint") or "")
+    api_target = str(target.get("api_target") or "")
+    keywords = [ref_name, article_hint, *[str(x) for x in _as_list(target.get("keywords"))]]
+    group_refs = _group_strategy_source_refs(bundle)
+    detail_refs = _group_strategy_detail_refs(bundle)
+    combined = [*group_refs, *detail_refs]
+
+    matched: list[dict[str, Any]] = []
+    for ref in combined:
+        ref_dict = _as_dict(ref)
+        if not ref_dict:
+            continue
+        haystack = " ".join(
+            str(ref_dict.get(key) or "")
+            for key in ["reference_name", "reference_type", "strategy_axis", "policy_connection", "official_url", "extraction_level"]
+        )
+        haystack += " " + " ".join(str(x) for x in _as_list(ref_dict.get("linkage_scope")))
+        haystack += " " + " ".join(str(x) for x in _as_list(ref_dict.get("evidence_keywords")))
+        if target.get("affiliate") == "JB금융지주" and (
+            "내부통제" in ref_name
+            or "위험관리" in ref_name
+            or "지배구조" in ref_name
+            or "ESG" in ref_name
+            or "IR" in ref_name
+            or api_target in {"public_disclosure_reference", "manual_or_internal_reference"}
+        ):
+            if any(token in haystack for token in ["내부통제", "위험관리", "지배구조", "ESG", "IR", "사업보고서", "공시"]):
+                matched.append(ref_dict)
+                continue
+        if any(token and token in haystack for token in keywords):
+            matched.append(ref_dict)
+
+    deduped: list[dict[str, Any]] = []
+    for ref in matched:
+        if ref not in deduped:
+            ref_copy = dict(ref)
+            ref_copy.setdefault("manual_target_id", target_id)
+            ref_copy.setdefault("manual_target_reference_name", ref_name)
+            deduped.append(ref_copy)
+    return deduped
+
+
+def _law_api_source_refs_from_bundle(bundle: Mapping[str, Any]) -> list[dict[str, Any]]:
+    refs: list[dict[str, Any]] = []
+    law_api_results = _as_dict(bundle.get("law_api_results"))
+    result_block = _as_dict(law_api_results.get("law_api_results")) or law_api_results
+    for target in _as_list(result_block.get("fetched_targets")):
+        for ref in _as_list(_as_dict(target).get("source_refs")):
+            ref_dict = _as_dict(ref)
+            if ref_dict and ref_dict.get("source_type") == "law_api" and ref_dict not in refs:
+                refs.append(dict(ref_dict))
+    return refs
+
+
+def _internal_control_collection_status(bundle: Mapping[str, Any]) -> dict[str, Any]:
+    status = _as_dict(bundle.get("internal_control_collection_status"))
+    if status:
+        return status
+    law_api_results = _as_dict(bundle.get("law_api_results"))
+    result_block = _as_dict(law_api_results.get("law_api_results")) or law_api_results
+    detail_summary = _as_dict(result_block.get("detail_completion_summary"))
+    group_inner = _group_strategy_inner(bundle)
+    extraction = _as_dict(group_inner.get("public_disclosure_text_extraction"))
+    law_refs = _law_api_source_refs_from_bundle(bundle)
+    group_refs = _group_strategy_source_refs(bundle)
+    detail_refs = _group_strategy_detail_refs(bundle)
+    return {
+        "status": "derived_in_rules",
+        "scope": "내부통제 / 법령·감독규정·내부통제 기준과의 정합성",
+        "law_api_source_ref_count": len(law_refs),
+        "law_api_detail_completion_summary": detail_summary,
+        "group_public_disclosure_source_ref_count": len(group_refs),
+        "group_public_disclosure_detail_source_ref_count": len(detail_refs),
+        "group_public_disclosure_text_extraction_status": extraction.get("status") if extraction else "missing",
+        "group_public_disclosure_snippet_target_count": extraction.get("snippet_target_count", 0) if extraction else 0,
+        "manual_reference_resolution": "public_disclosure_text_or_source_ref_backed" if group_refs or detail_refs else "manual_reference_only",
+        "required_followups": [],
+        "unresolved_items": [],
+    }
+
+
 def _law_alignments_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> list[LawPolicyAlignment]:
     law_api_results = _as_dict(bundle.get("law_api_results"))
     alignments: list[LawPolicyAlignment] = []
@@ -344,6 +449,7 @@ def _law_alignments_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> 
         )
 
     for target in _manual_targets_for_affiliate(bundle, affiliate):
+        manual_source_refs = _manual_source_refs_for_target(bundle, target)
         alignments.append(
             make_law_policy_alignment(
                 affiliate=affiliate,
@@ -352,10 +458,13 @@ def _law_alignments_for_affiliate(bundle: Mapping[str, Any], affiliate: str) -> 
                 expected_law_name=str(target.get("expected_law_name") or ""),
                 selected_law_name="",
                 api_target=str(target.get("api_target") or "manual_or_internal_reference"),
-                lookup_status="manual_reference_only",
-                source_refs=[],
-                manual_reference_only=True,
-                notes=[str(target.get("notes") or target.get("policy_connection") or "")],
+                lookup_status="manual_reference_backed_by_public_disclosure" if manual_source_refs else "manual_reference_only",
+                source_refs=manual_source_refs,
+                manual_reference_only=not bool(manual_source_refs),
+                notes=[
+                    str(target.get("notes") or target.get("policy_connection") or ""),
+                    "manual/public target을 JB금융그룹 공개문서 source_ref/detail snippet으로 보강" if manual_source_refs else "manual/public target은 아직 별도 공개문서 source_ref로 보강되지 않음",
+                ],
             )
         )
     return alignments
@@ -1045,6 +1154,8 @@ def build_affiliate_category_fit(
             "Specialist summary 부족은 최종 판단 전에 Auditor가 재검증한다.",
         ],
     }
+    if apply_affiliate_fit_literature_bridge is not None:
+        category_fits = apply_affiliate_fit_literature_bridge(category_fits)
     return category_fits
 
 
@@ -1628,7 +1739,10 @@ def build_jb_business_agent_packet_from_bundle(
     all_risks: list[str] = []
     source_refs: list[dict[str, Any]] = []
     financial_statistics_source_refs = _financial_statistics_source_refs(financial_statistics_alignment)
+    law_api_source_refs = _law_api_source_refs_from_bundle(bundle)
     group_strategy_source_refs = _group_strategy_source_refs(bundle)
+    group_strategy_detail_source_refs = _group_strategy_detail_refs(bundle)
+    internal_control_status = _internal_control_collection_status(bundle)
     affiliate_category_fit_source_refs = _affiliate_category_fit_source_refs(precheck, group_strategy_source_refs)
     compact_sample_count = sum(
         int(_as_dict(item).get("usable_sample_summary_count") or 0)
@@ -1647,6 +1761,10 @@ def build_jb_business_agent_packet_from_bundle(
                 source_refs.append(ref_dict)
 
     for ref in group_strategy_source_refs:
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in source_refs:
+            source_refs.append(ref_dict)
+    for ref in group_strategy_detail_source_refs:
         ref_dict = _as_dict(ref)
         if ref_dict and ref_dict not in source_refs:
             source_refs.append(ref_dict)
@@ -1716,13 +1834,32 @@ def build_jb_business_agent_packet_from_bundle(
             interpretation="JB금융지주 그룹 전략성, 기업금융 연결성, 투자사업 연결성, JB 사업방향/공모전 정의 1:1 매칭 보강 context",
         ),
         make_metric_snapshot(
+            name="internal_control_policy_alignment",
+            value=internal_control_status,
+            unit="law_detail_and_public_disclosure_extraction_status",
+            period="current_run",
+            formula="law_api_results.detail_completion_summary + group_strategy_results.public_disclosure_text_extraction + manual_reference target resolution",
+            source_refs=[*law_api_source_refs, *group_strategy_source_refs, *group_strategy_detail_source_refs],
+            missing=not bool(law_api_source_refs or group_strategy_source_refs or group_strategy_detail_source_refs),
+            interpretation="내부통제/법령·감독규정·내부통제 기준 정합성 항목의 source_ref, 조문 snippet, 공개문서 snippet 수집 상태를 분리한 Auditor Step 3 확인용 metric",
+        ),
+        make_metric_snapshot(
             name="affiliate_category_fit",
             value=affiliate_category_fit,
             unit="affiliate_category_fit_map",
-            formula="jb_affiliate_router.routing_score/route_type + group_strategy_alignment + law/FISIS/source_refs + Specialist summary coverage",
+            formula="jb_affiliate_router.routing_score/route_type + group_strategy_alignment + law/FISIS/source_refs + Specialist summary coverage + 참고논문 기반 criteria_blueprint",
             source_refs=affiliate_category_fit_source_refs,
             missing=not bool(affiliate_category_fit),
             interpretation="은행·캐피탈·자산운용·인베스트먼트 category 단위의 계열사 배분/적합도 정규화 결과",
+        ),
+        make_metric_snapshot(
+            name="affiliate_category_fit_literature_bridge",
+            value=build_affiliate_fit_literature_metric_value(affiliate_category_fit) if build_affiliate_fit_literature_metric_value is not None else {},
+            unit="affiliate_fit_reference_paper_bridge",
+            formula="참고논문 -> criteria_blueprint / literature_required_followups / Auditor checklist; no direct routing_score adjustment",
+            source_refs=affiliate_category_fit_source_refs,
+            missing=not bool(affiliate_category_fit),
+            interpretation="계열사 배분 2차 고도화를 위해 은행·캐피탈·자산운용·인베스트먼트 적합도별 참고논문과 시스템 체크항목을 연결한 bridge",
         ),
         make_metric_snapshot(
             name="routing_alignment",
@@ -1756,7 +1893,9 @@ def build_jb_business_agent_packet_from_bundle(
     key_findings = [
         f"전체 계열사 후보 {len(affiliates)}개에 대해 preliminary candidate opinion을 생성했다.",
         f"active 라우팅 계열사 {len(active_routed_affiliates)}개: " + ", ".join(active_routed_affiliates) if active_routed_affiliates else "active 라우팅 계열사 없음",
-        f"법령/API source_ref {len(source_refs)}건을 계열사 정책 정합성 후보 근거로 연결했다.",
+        f"법령/API source_ref {len(law_api_source_refs)}건과 JB금융그룹 공개문서 source_ref {len(group_strategy_source_refs)}건을 분리해 정책 정합성 후보 근거로 연결했다.",
+        f"법령/API detail snippet 상태: {internal_control_status.get('law_api_detail_completion_summary', {}).get('completion_status', 'not_available')}",
+        f"JB금융그룹 공개문서 본문 snippet 대상 {internal_control_status.get('group_public_disclosure_snippet_target_count', 0)}건을 내부통제/위험관리 확인 보조근거로 연결했다.",
         f"금융통계정보시스템/FISIS source_ref {len(financial_statistics_source_refs)}건을 업권 여력 후보 근거로 연결했다.",
         f"FISIS statisticsInfoSearch compact sample {compact_sample_count}건을 metric snapshot으로 정규화했다.",
         f"JB금융지주 그룹 전략성 public disclosure source_ref {len(group_strategy_source_refs)}건을 기업금융/투자사업 연결성 근거로 연결했다.",
@@ -1771,9 +1910,10 @@ def build_jb_business_agent_packet_from_bundle(
     if routing_alignment.group_coordinator_candidates:
         key_findings.append("그룹 관제 후보: " + ", ".join(routing_alignment.group_coordinator_candidates))
 
-    data_gaps = list(dict.fromkeys(all_data_gaps))
+    internal_unresolved = [str(x) for x in _as_list(internal_control_status.get("unresolved_items")) if str(x)]
+    data_gaps = list(dict.fromkeys(all_data_gaps + internal_unresolved))
     condition_candidates = list(dict.fromkeys(all_conditions))
-    required_followups = list(dict.fromkeys(all_followups + data_gaps))
+    required_followups = list(dict.fromkeys(all_followups + _as_list(internal_control_status.get("required_followups")) + data_gaps))
     key_risks = list(dict.fromkeys(all_risks))
 
     packet = JBBusinessAgentPacket(

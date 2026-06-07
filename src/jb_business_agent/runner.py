@@ -193,6 +193,35 @@ def _to_markdown(payload: Mapping[str, Any]) -> str:
                     "",
                 ]
             )
+            literature_basis = item.get("literature_basis") or {}
+            if isinstance(literature_basis, dict) and literature_basis:
+                lines.append("#### 참고논문 기반 Literature Bridge")
+                lines.append(f"- reference_group: {literature_basis.get('reference_group', '')}")
+                lines.append(f"- score_adjustment_policy: {literature_basis.get('score_adjustment_policy', '')}")
+                refs = literature_basis.get("references") or []
+                if refs:
+                    lines.append("##### 참고논문 및 활용")
+                    for ref in refs:
+                        if not isinstance(ref, dict):
+                            continue
+                        lines.append(f"- {ref.get('title', '')}")
+                        if ref.get("method"):
+                            lines.append(f"  - 활용 방법: {ref.get('method')}")
+                        for point in ref.get("connected_points") or []:
+                            lines.append(f"  - 연결점: {point}")
+                criteria = item.get("criteria_blueprint") or []
+                if criteria:
+                    lines.append("##### Criteria Blueprint")
+                    for criterion in criteria:
+                        if not isinstance(criterion, dict):
+                            continue
+                        lines.append(f"- {criterion.get('metric_key', '')}: {criterion.get('usage', '')}")
+                followups = item.get("literature_required_followups") or []
+                if followups:
+                    lines.append("##### 참고논문 기반 보완질문")
+                    lines.extend(f"- {value}" for value in followups)
+                lines.append("")
+
             affiliates = item.get("affiliates") or []
             if affiliates:
                 lines.append("#### Category Affiliates")
