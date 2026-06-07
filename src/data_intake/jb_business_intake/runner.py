@@ -47,7 +47,7 @@ except Exception:  # pragma: no cover
 AGENT_NAME = "jb_business"
 INTAKE_NAME = "jb_business_intake"
 DISPLAY_NAME = "JB Business Intake"
-INTAKE_VERSION = "jb_business_intake_bundle_v1.4.1_group_strategy_payload_included"
+INTAKE_VERSION = "jb_business_intake_bundle_v1.5_internal_control_detail_status"
 
 DATA_OWNERSHIP = [
     "JB금융지주·전북은행·광주은행·JB우리캐피탈·JB자산운용·JB인베스트먼트의 계열사별 판단 기준",
@@ -107,6 +107,17 @@ def _legacy_company_roots(company_dir: str, company: str, field: str) -> list[Pa
         field_root / safe_name(company, company or company_dir),
         field_root / safe_name(company_dir, company_dir or company),
     ]
+    # Some packaged zip exports contain encoded Korean directory names such as
+    # ``data/#Ubc18#Ub3c4#Uccb4/nepes``.  Keep them as read-only fallbacks so a
+    # fresh canonical output path can still reuse previously collected law/FISIS
+    # artifacts without requiring the user to manually move files.
+    for pattern in (
+        f"*/{safe_name(company_dir, company_dir or 'company')}",
+        f"*/{safe_name(company, company or company_dir)}",
+    ):
+        for candidate in DATA_DIR.glob(pattern):
+            if candidate not in candidates:
+                candidates.append(candidate)
     seen: set[str] = set()
     unique: list[Path] = []
     for path in candidates:
@@ -162,6 +173,77 @@ def _financial_statistics_candidates(roots: list[Path]) -> list[Path]:
 
 def _group_strategy_candidates(roots: list[Path]) -> list[Path]:
     return [root / "jb_business" / "group_strategy_results.json" for root in roots]
+
+
+def _build_internal_control_collection_status(
+    law_payload: dict[str, Any],
+    group_strategy_payload: dict[str, Any],
+) -> dict[str, Any]:
+    """Summarize collection status for internal-control/policy alignment.
+
+    This separates four layers that were previously mixed together:
+    1) law API search metadata,
+    2) law detail/article snippet extraction,
+    3) JB Group official public-document source refs,
+    4) public-document page/PDF text extraction status.
+    """
+
+    law_inner = law_payload.get("law_api_results") if isinstance(law_payload, dict) else {}
+    if not isinstance(law_inner, dict):
+        law_inner = {}
+    fetched = [item for item in _as_list(law_inner.get("fetched_targets")) if isinstance(item, dict)]
+    law_source_ref_count = sum(len(_as_list(item.get("source_refs"))) for item in fetched)
+    detail_summary = law_inner.get("detail_completion_summary") if isinstance(law_inner.get("detail_completion_summary"), dict) else {}
+
+    group_inner = group_strategy_payload.get("group_strategy_results") if isinstance(group_strategy_payload, dict) else {}
+    if not isinstance(group_inner, dict):
+        group_inner = {}
+    group_source_refs = [ref for ref in _as_list(group_inner.get("source_refs")) if isinstance(ref, dict)]
+    extraction = group_inner.get("public_disclosure_text_extraction") if isinstance(group_inner.get("public_disclosure_text_extraction"), dict) else {}
+    detail_source_refs = [ref for ref in _as_list(extraction.get("detail_source_refs")) if isinstance(ref, dict)]
+
+    manual_targets = [item for item in _as_list(law_inner.get("manual_reference_targets")) if isinstance(item, dict)]
+    internal_manual_targets = [
+        item
+        for item in manual_targets
+        if item.get("affiliate") == "JB금융지주" or "내부통제" in str(item.get("reference_name") or item.get("article_hint") or "")
+    ]
+
+    detail_with_snippets = int(detail_summary.get("detail_with_snippets_count") or 0)
+    public_snippet_targets = int(extraction.get("snippet_target_count") or 0)
+    status = "1차 source_ref 연결 완료"
+    if law_source_ref_count and group_source_refs and (detail_with_snippets or public_snippet_targets):
+        status = "2차 본문 snippet 수집 일부 완료"
+    if law_source_ref_count and group_source_refs and detail_with_snippets and public_snippet_targets:
+        status = "2차 본문 snippet 수집 완료에 가까움"
+
+    unresolved: list[str] = []
+    if not detail_summary.get("detail_lookup_enabled"):
+        unresolved.append("법령/API detail lookup이 비활성화되어 조문/본문 snippet 추출 상태를 확인하지 못했다.")
+    elif not detail_with_snippets:
+        unresolved.append("법령/API detail lookup은 수행됐지만 matching detail_snippets가 충분하지 않다.")
+    if not extraction:
+        unresolved.append("JB금융그룹 공개문서 본문 추출 payload가 group_strategy_results에 없다.")
+    elif not public_snippet_targets:
+        unresolved.append("JB금융그룹 공개문서 source_ref는 있으나 내부통제/위험관리 관련 문장 snippet이 충분하지 않다.")
+    if internal_manual_targets and not (group_source_refs or detail_source_refs):
+        unresolved.append("내부통제규정 및 그룹 위험관리 기준 target을 뒷받침하는 공개문서 source_ref가 부족하다.")
+
+    return {
+        "status": status,
+        "scope": "내부통제 / 법령·감독규정·내부통제 기준과의 정합성",
+        "law_api_source_ref_count": law_source_ref_count,
+        "law_api_detail_completion_summary": detail_summary,
+        "group_public_disclosure_source_ref_count": len(group_source_refs),
+        "group_public_disclosure_detail_source_ref_count": len(detail_source_refs),
+        "group_public_disclosure_text_extraction_status": extraction.get("status") if extraction else "missing",
+        "group_public_disclosure_snippet_target_count": public_snippet_targets,
+        "internal_control_manual_target_count": len(internal_manual_targets),
+        "manual_reference_resolution": "public_disclosure_text_or_source_ref_backed" if (group_source_refs or detail_source_refs) else "manual_reference_only",
+        "unresolved_items": unresolved,
+        "required_followups": unresolved,
+        "interpretation": "검색 성공, source_ref 연결, 본문 snippet 추출을 분리해 Auditor Step 3에 전달한다.",
+    }
 
 
 def _build_group_strategy_reference() -> dict[str, Any]:
@@ -397,6 +479,22 @@ def _write_markdown(path: Path, bundle: dict[str, Any]) -> None:
         found = info.get("found")
         lines.append(f"- {agent}: {'found' if found else 'missing'}")
 
+    internal_status = bundle.get("internal_control_collection_status") or {}
+    if isinstance(internal_status, dict):
+        lines.extend(
+            [
+                "",
+                "## Internal Control / Law Detail Collection Status",
+                f"- status: {internal_status.get('status', '')}",
+                f"- law_api_source_ref_count: {internal_status.get('law_api_source_ref_count', 0)}",
+                f"- group_public_disclosure_source_ref_count: {internal_status.get('group_public_disclosure_source_ref_count', 0)}",
+                f"- group_public_disclosure_snippet_target_count: {internal_status.get('group_public_disclosure_snippet_target_count', 0)}",
+                f"- manual_reference_resolution: {internal_status.get('manual_reference_resolution', '')}",
+            ]
+        )
+        for item in _as_list(internal_status.get("unresolved_items")):
+            lines.append(f"- unresolved: {item}")
+
     lines.extend(
         [
             "",
@@ -484,6 +582,7 @@ def run_jb_business_intake(
     policy_reference, law_target_reference = _build_policy_reference(routed_affiliates or None)
     financial_statistics_reference = _build_financial_statistics_reference(routed_affiliates or None)
     group_strategy_reference = _build_group_strategy_reference()
+    internal_control_collection_status = _build_internal_control_collection_status(law_payload, group_strategy_payload)
     agent_hints = _build_agent_summary_hints(roots, company_dir, company) if include_agent_summaries else {}
 
     readiness = {
@@ -492,6 +591,11 @@ def run_jb_business_intake(
         "law_api_results_found": bool(law_path),
         "financial_statistics_results_found": bool(financial_statistics_path),
         "group_strategy_results_found": bool(group_strategy_path),
+        "internal_control_collection_status_loaded": bool(internal_control_collection_status),
+        "internal_control_public_text_or_detail_available": bool(
+            internal_control_collection_status.get("law_api_detail_completion_summary", {}).get("detail_with_snippets_count")
+            or internal_control_collection_status.get("group_public_disclosure_snippet_target_count")
+        ),
         "affiliate_policy_reference_loaded": "error" not in policy_reference,
         "law_target_reference_loaded": "error" not in law_target_reference,
         "financial_statistics_target_reference_loaded": "error" not in financial_statistics_reference,
@@ -546,6 +650,7 @@ def run_jb_business_intake(
         "law_api_results": law_payload,
         "financial_statistics_results": financial_statistics_payload,
         "group_strategy_results": group_strategy_payload,
+        "internal_control_collection_status": internal_control_collection_status,
         "affiliate_policy_reference": policy_reference,
         "law_target_reference": law_target_reference,
         "financial_statistics_target_reference": financial_statistics_reference,
@@ -563,6 +668,8 @@ def run_jb_business_intake(
             "use_bundle_for": [
                 "deal_role과 계열사 라우팅 정합성 확인",
                 "법령/API source_refs 존재 여부 확인",
+                "법령/API detail_snippets와 JB금융그룹 공개문서 snippet 추출 여부 확인",
+                "내부통제규정·그룹 위험관리 기준 target이 manual_reference_only인지 공개문서 source_ref로 보강됐는지 확인",
                 "계열사별 후보 의견 생성을 위한 정책 기준 확인",
                 "다른 Specialist Agent summary 존재 여부 확인",
             ],

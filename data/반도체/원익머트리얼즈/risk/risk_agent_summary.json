@@ -1,0 +1,40 @@
+{
+  "agent": "risk",
+  "company": "원익머트리얼즈",
+  "company_dir": "wonik_materials",
+  "domain_label": "critical",
+  "domain_signal": -1.0,
+  "hard_gate_count": 1,
+  "elevated_count": 6,
+  "summary": "hard-gate 성격의 risk evidence 1건이 확인되었습니다(litigation). Auditor/Chair에서 부결 또는 강한 유보 사유로 재검증해야 합니다.",
+  "key_findings": [
+    "hard-gate 성격의 risk evidence 1건이 확인되었습니다(litigation). Auditor/Chair에서 부결 또는 강한 유보 사유로 재검증해야 합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
+    "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 19건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 11건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_risks": [
+    "횡령ㆍ배임혐의발생              ",
+    "[기재정정]연결재무제표기준영업(잠정)실적(공정공시)              ",
+    "[기재정정]매출액또는손익구조30%(대규모법인은15%)이상변동              ",
+    "사업보고서 (2025.12) / 소송",
+    "사업보고서 (2025.12) / 피소",
+    "사업보고서 (2025.12) / 배임",
+    "hard-gate 확인: 소송·분쟁·횡령·배임 / 횡령ㆍ배임혐의발생              "
+  ],
+  "required_followups": [
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning",
+    "critical label의 원인이 된 hard-gate 사건 원문과 후속 공시를 Auditor/Chair에서 재검증"
+  ],
+  "dma_inputs": {
+    "data_coverage": 0.7778,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 2
+  }
+}

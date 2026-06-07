@@ -1,8 +1,8 @@
 # JB Group Strategy Results
 
-- client_version: jb_group_strategy_client_v1.0_public_disclosure_strategy_alignment
-- generated_at: 2026-06-06T12:05:01
-- status: GROUP_STRATEGY_PUBLIC_DISCLOSURE_READY
+- client_version: jb_group_strategy_client_v1.1_public_disclosure_text_extraction
+- generated_at: 2026-06-06T18:28:22
+- status: GROUP_STRATEGY_PUBLIC_DISCLOSURE_TEXT_READY
 - company_dir: nepes
 - company: 네패스
 - field: 반도체
@@ -20,5 +20,19 @@
 - JB금융그룹 지배구조 공시: https://www.jbfg.com/ko/governance/disclosure.do
 - JB금융그룹 ESG 보고서: https://www.jbfg.com/ko/esg/report.do
 - JB금융그룹 ESG 정책 및 가이드라인: https://www.jbfg.com/ko/esg/guideline.do
+
+## Public disclosure text extraction
+- extraction_status: TEXT_SNIPPETS_AVAILABLE
+- fetch_pages: True
+- fetch_documents: True
+- target_count: 6
+- snippet_target_count: 6
+- detail_source_ref_count: 6
+- JB금융그룹 Investor Relations / 계열사 사업 방향: fetch_status=success, extraction_level=page_and_document_text_snippets, page_snippets=8, document_links=15
+- JB금융그룹 공시자료 / DART 연계 공시: fetch_status=success, extraction_level=page_and_document_text_snippets, page_snippets=8, document_links=14
+- JB금융그룹 사업보고서 / 영업보고서: fetch_status=success, extraction_level=page_and_document_text_snippets, page_snippets=8, document_links=17
+- JB금융그룹 지배구조 공시: fetch_status=success, extraction_level=page_and_document_text_snippets, page_snippets=8, document_links=22
+- JB금융그룹 ESG 보고서: fetch_status=success, extraction_level=page_and_document_text_snippets, page_snippets=8, document_links=14
+- JB금융그룹 ESG 정책 및 가이드라인: fetch_status=success, extraction_level=page_and_document_text_snippets, page_snippets=8, document_links=30
 
 ## Data gaps / followups

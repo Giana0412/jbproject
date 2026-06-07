@@ -557,3 +557,134 @@ $env:PYTHONPATH = "src"
 이 단계는 계열사 최종 승인 판단이 아니라,
 후속 Intake/Agent 실행 우선순위와 Auditor/Chair가 참고할 계열사 후보 구조를 만드는 라우팅 계층이다.
 ```
+
+---
+
+## 계열사 배분 적합도 2차 고도화: 참고논문 기반 Literature Bridge
+
+이번 보강은 기존 `jb_affiliate_router`와 `jb_business_agent`의 구조를 바꾸지 않고, `affiliate_category_fit` 안에 참고논문 기반 `criteria_blueprint`, `paper_to_system_mapping`, `literature_required_followups`를 추가하는 방식이다. 따라서 기존 `routing_score`, `route_type`, `optimal_allocation`은 유지되며, 참고논문은 점수 직접 보정이 아니라 Auditor가 재검증할 체크리스트와 보완질문을 정교화하는 용도로만 사용된다.
+
+### 1. 적용 위치
+
+```text
+src/jb_business_agent/affiliate_fit_literature.py
+src/jb_business_agent/rules.py
+src/jb_business_agent/prompts.py
+src/jb_business_agent/runner.py
+src/jb_business_agent/README.md
+src/jb_affiliate_router/README.md
+README.md
+```
+
+생성 packet에서는 다음 위치에서 확인한다.
+
+```text
+affiliate_category_fit.bank_fit.literature_basis
+affiliate_category_fit.capital_fit.literature_basis
+affiliate_category_fit.asset_management_fit.literature_basis
+affiliate_category_fit.investment_fit.literature_basis
+metric_snapshots[name="affiliate_category_fit_literature_bridge"]
+```
+
+### 2. 참고논문별 활용 방식
+
+| 적합도 | 참고논문 | 논문에서 연결한 점 | 시스템 활용 |
+|---|---|---|---|
+| 은행 적합도 | Roy & Shaw, `A multicriteria credit scoring model for SMEs using hybrid BWM and TOPSIS` | SME 여신에서 `credit history`, `cash liquidity`, `repayment period`, `return on capital`, `financial flexibility`, `integrity`가 중요하며 BWM으로 가중치, TOPSIS로 scoring을 수행 | 은행 적합도에서 신용이력, 현금유동성, 상환기간, 재무유연성, 정성 신뢰성 체크를 `criteria_blueprint`로 추가 |
+| 은행 적합도 | Gaganis et al., `A multicriteria decision support tool for modelling bank credit ratings` | 신용등급은 단일 crisp 등급보다 uncertainty와 rating category membership을 함께 보는 구조가 필요 | `fit_confidence`, `missing_required_count`, `source_ref_count`를 통해 확정 등급이 아니라 후보 category와 불확실성으로 기록 |
+| 은행 적합도 | Angilella & Mazzù, `The Financing of Innovative SMEs: a multicriteria credit rating model` | 혁신 SME는 재무자료가 부족하므로 soft information, qualitative criteria, veto logic이 필요 | 딥테크 기업의 정보 부족을 임의 보정하지 않고 `missing=true`, `required_followups`로 남김 |
+| 캐피탈 적합도 | OCC, `Lease Financing` | lease underwriting에서 상환능력, 장비가치, 잔존가치, documentation, control system, credit review가 중요 | CAPEX, 장비목록, 견적, 잔존가치, 회수가능성, 보험/문서화 항목을 캐피탈 적합도 checklist로 추가 |
+| 캐피탈 적합도 | EIF, `The importance of leasing for SME finance` | leasing은 SME finance의 대체 financing tool-set이며 정보비대칭과 시장불완전성 보완 수단 | 은행대출이 아니라 설비금융·리스로 취급 가능한지 별도 category로 분리 |
+| 캐피탈 적합도 | Westley, `Equipment Leasing and Lending` | equipment finance에서는 damage risk, residual value risk, second-hand market risk가 핵심 | 장비 회수·처분 가능성, 중고시장, downpayment/collateral, insurance를 followup으로 추가 |
+| 자산운용 적합도 | Vásquez et al., `AHP–TOPSIS Methodology for Stock Portfolio Investments` | 주식 포트폴리오 의사결정에서 liquidity, risk, profitability를 통합 평가 | Liquidity Agent, Valuation Agent, Risk Agent 결과를 포트폴리오 편입 가능성으로 연결 |
+| 자산운용 적합도 | Pisal et al., `Integrated TOPSIS and ARAS... portfolio optimization` | MCDM ranking만으로는 부족하며 Goal Programming/GA로 투자자 제약, 위험허용도, 섹터 선호, allocation constraint를 반영 | ranking과 실제 편입 가능성을 분리하고, 거래대금·편입한도·섹터 편중을 별도 followup으로 기록 |
+| 인베스트먼트 적합도 | Bai & Zhao, `Startup Investment Decision Support: Application of Venture Capital Scorecards Using Machine Learning Approaches` | VC scorecard에서 `planning strategy`와 `team management`가 가장 강한 예측 요인으로 제시되고 qualitative criteria가 중요 | JB인베스트먼트 적합도에 팀 실행력, 계획전략, product quality, marketing strategy, investment thesis fit를 추가 |
+| 인베스트먼트 적합도 | Kyrylych & Povstenko, `Multi-Criteria Analysis of Startup Investment Alternatives Using the Hierarchy Method` | startup 투자대안은 financial strength, product/service, marketing, organizational, scientific/technical, staff, time, autonomy, information potential 등 12개 block으로 평가하고 AHP consistency ratio/global priority vector를 계산 | 전략투자 후보를 특허/IP만으로 보지 않고 단계투자, reverse repurchase, investor control, 정보품질, time potential까지 분리 |
+| 인베스트먼트 적합도 | Seong & Kim, `Critical Factors Affecting Venture Capital Investment Decision on Innovative Startups: A Case of South Korea` | 한국 혁신 스타트업 투자판단에서 entrepreneur 영역이 가장 높고, business suitability와 reliability가 핵심 | 인베스트먼트 적합도에 창업자/팀 신뢰성, 사업 적합성, market size/growth, product value/innovation, finance/cash flow를 추가 |
+| 인베스트먼트 적합도 | Bouzahir & ed-Dafali, `Venture Capitalists' Investment Decision Criteria for New Ventures` | VC process는 deal origination, screening, evaluation, structuring, post-investment, exit로 이어지고 team, market, product, profitability, third-party certification이 중요 | third-party certification, external validation, business plan clarity, exit/cash-out potential을 인베스트먼트 followup으로 추가 |
+
+### 3. 인베스트먼트 적합도 2차 보강 로직
+
+`investment_fit`은 기존처럼 JB인베스트먼트의 전략투자 후보 여부를 다루되, 이번 보강 후에는 다음 항목을 별도 체크한다.
+
+| metric_key | 연결 참고논문 | 확인 데이터 | 담당 Agent |
+|---|---|---|---|
+| `entrepreneur_reliability_and_business_suitability` | Seong & Kim AHP | 사업 적합성, 고객/시장 정의, 대표·팀 신뢰성, 정보공시 투명성 | Tech/IP, Customer Contract, Risk |
+| `team_management_and_planning_strategy` | Bai & Zhao VC scorecard/ML | 사업계획 구체성, 양산/PoC/매출 전환 계획, 팀 실행력 | Tech/IP, Customer Contract |
+| `product_service_innovation_and_ip_strength` | Kyrylych & Povstenko AHP, Bouzahir & ed-Dafali VC criteria | 특허/IP, 기술 차별성, 제품/서비스 가치, 모방난이도 | Tech/IP |
+| `market_size_growth_and_competition` | Seong & Kim AHP, Bouzahir & ed-Dafali VC criteria | 시장규모, 시장성장률, 경쟁강도, 규제 존재, 신시장 창출 가능성 | Market, Customer Contract |
+| `financial_strength_runway_and_tranche_condition` | Kyrylych & Povstenko AHP, Seong & Kim AHP | 현금흐름, 런웨이, 투자단계, 기업가치, 단계별 투자조건 | Valuation, Finance |
+| `exit_and_cash_out_potential` | Bouzahir & ed-Dafali VC process, Kyrylych & Povstenko AHP | Peer multiple, exit multiple, IPO/M&A 가능성, 희석/오버행, 회수 구조 | Valuation, Risk, Liquidity |
+| `third_party_certification_and_information_asymmetry` | Bouzahir & ed-Dafali VC screening | 외부 인증, 정부지원, 전문가 검증, 주요 고객사 검증, 정보 출처 신뢰성 | Risk, Tech/IP, Customer Contract |
+
+### 4. 점수 반영 원칙
+
+참고논문은 다음 용도로만 사용한다.
+
+```text
+1. criteria_blueprint 보강
+2. literature_required_followups 생성
+3. Auditor Step 3/4 checklist 보강
+4. Chair 보고서에서 계열사별 적합도 설명 근거 보강
+```
+
+참고논문은 다음 용도로 사용하지 않는다.
+
+```text
+1. routing_score 직접 가산/감산
+2. route_type 직접 변경
+3. 최종 승인/조건부 승인/유보·보완요청/부결 확정
+4. 실제 투자확정·대출승인·펀드편입 확정 표현
+```
+
+### 5. 확인 명령어
+
+```powershell
+$packetPath = "data\반도체\nepes\jb_business\jb_business_agent_packet.json"
+$packet = [System.IO.File]::ReadAllText((Resolve-Path $packetPath), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+
+$packet.affiliate_category_fit.investment_fit.literature_basis.reference_group
+$packet.affiliate_category_fit.investment_fit.criteria_blueprint | Select-Object metric_key, usage
+$packet.affiliate_category_fit.investment_fit.paper_to_system_mapping | Select-Object paper_title, method
+$packet.metric_snapshots | Where-Object { $_.name -eq "affiliate_category_fit_literature_bridge" }
+```
+
+
+## JB Business 내부통제 수집 결과와 Router 연결 보강
+
+### 1. Router에서 이 결과를 보는 위치
+
+`jb_affiliate_router`는 계열사 후보를 라우팅하는 모듈이며, 내부통제·법령·감독규정 본문을 직접 판단하지 않는다. 다만 이번 JB Business 보강 결과는 Router가 만든 `JB금융지주 group_coordinator`, `JB우리캐피탈 primary`, `전북은행/광주은행 secondary` 구조가 Auditor Step 3에서 정책·계열사 적합성 검증으로 넘어갈 때 사용된다.
+
+```mermaid
+flowchart LR
+    A[Deal Role\nR2 설비금융·리스] --> B[JB Affiliate Router\nprimary/secondary/group coordinator]
+    B --> C[JB Business Intake\nLaw API 10건 + 공개문서 6건]
+    C --> D[JB Business Agent\npolicy precheck]
+    D --> E[Auditor Step 3\nPolicy / Affiliate Fit]
+    E --> F[Chair\n계열사 배분 설명]
+```
+
+### 2. Router 결과와 내부통제 수집 결과의 관계
+
+| Router 산출 | 내부통제/법령 수집 결과에서 확인하는 것 |
+|---|---|
+| `JB우리캐피탈 = primary` | 여신전문금융업감독규정 및 설비금융·리스 관련 정책 정합성 확인 |
+| `전북은행/광주은행 = secondary` | 은행업감독업무시행세칙 제48조 등 은행 기업여신 검토 근거 확인 |
+| `JB금융지주 = group_coordinator` | 금융지주회사법 시행령, 금융지주회사감독규정, 금융회사 지배구조 감독규정, 지배구조 공시, ESG 정책, IR/경영공시를 통해 그룹 관제·내부통제·위험관리 필요성 확인 |
+| `JB자산운용/JB인베스트먼트 = deferred` | 자산운용·전략투자 후보는 Liquidity, Valuation, Tech/IP, Risk, Customer Contract summary가 들어온 뒤 Auditor가 검증 |
+
+### 3. 정상 수집 기준
+
+Router 관점에서 JB Business 내부통제 보강이 정상이라면 다음 결과가 확인되어야 한다.
+
+```text
+Law API source_ref = 10
+Law API detail snippet status = detail_snippets_available
+JB금융그룹 공개문서 source_ref = 6
+JB금융그룹 공개문서 snippet target = 6
+manual_reference_resolution = public_disclosure_text_or_source_ref_backed
+```
+
+이 조건을 만족하면 Router는 계열사 후보를 다시 바꾸지 않고, 해당 후보 구조를 Auditor Step 3의 검증 대상으로 넘기는 것이 맞다. 즉, 내부통제 수집 결과는 `routing_score`를 직접 바꾸는 근거가 아니라, Router가 만든 후보 배분을 검증 가능한 정책 근거와 연결하는 후속 보강 자료다.
+

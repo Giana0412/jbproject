@@ -1,0 +1,4642 @@
+{
+  "agent": "risk",
+  "intake": "risk_intake",
+  "display_name": "Risk Intake",
+  "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
+  "status": "RISK_INTAKE_READY",
+  "created_at": "2026-06-07T16:29:39",
+  "company": {
+    "name": "어보브반도체",
+    "company_dir": "abov",
+    "stock_code": "102120",
+    "ticker": "102120.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "collection_window": {
+    "start_date": "20210101",
+    "end_date": "20260606"
+  },
+  "source_map": {
+    "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
+    "agent": "risk",
+    "intake": "risk_intake",
+    "owner_boundary": "30개 반도체 universe 기업의 회사별 hard-gate risk evidence 수집. 5개 JB 계열사의 자체 리스크를 수집하지 않는다.",
+    "targets": [
+      {
+        "metric_key": "audit_opinion",
+        "korean_name": "감사의견",
+        "source_family": "DART 감사보고서 / 연결감사보고서 / 사업보고서",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '감사보고서', '연결감사보고서', '사업보고서'가 포함된 공시",
+          "OpenDART document.xml 원문 내 '감사의견', '감사인의 의견', '독립된 감사인의 감사보고서' 주변 본문",
+          "사업보고서 본문 내 감사인의 감사의견, 내부회계관리제도 관련 단락"
+        ],
+        "extraction_strategy": [
+          "감사보고서/연결감사보고서/사업보고서는 원천 문서 후보로 수집하되, 제목 자체를 risk event로 계산하지 않는다.",
+          "document.xml 원문을 평문으로 변환한 뒤 audit opinion 관련 keyword window를 추출한다.",
+          "적정의견은 정상 확인 신호로 저장하고, 한정/부적정/의견거절/감사보고서 제출 지연만 caution 이상으로 분류한다.",
+          "v1.8부터 ISA 705 기준의 실제 변형의견 값이 구조화되어 확인될 때만 hard_gate 후보로 두고, DART 본문 snippet의 회계정책 예시·표 헤더는 elevated/watch로 제한한다.",
+          "내부회계관리제도 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구는 watch로만 저장하고 key_risks에 올리지 않는다.",
+          "실제 내부회계관리제도 비적정, 중대한 취약점, 유의적 미비점 문구가 확인될 때만 elevated 이상으로 분류한다."
+        ],
+        "positive_keywords": [
+          "적정의견",
+          "적정 의견",
+          "중요성의 관점에서 공정하게 표시"
+        ],
+        "negative_keywords": [
+          "한정의견",
+          "부적정의견",
+          "의견거절",
+          "감사의견 거절",
+          "내부회계관리제도 비적정",
+          "중대한 취약점",
+          "유의적 미비점"
+        ],
+        "hard_gate_keywords": [
+          "부적정",
+          "의견거절",
+          "한정의견"
+        ],
+        "expected_use": [
+          "은행/캐피탈 여신 hard gate",
+          "자산운용 포트폴리오 편입 제외 또는 편입 한도 축소 근거",
+          "JB금융지주 평판·규제 리스크 관제 근거"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "going_concern",
+        "korean_name": "계속기업 불확실성",
+        "source_family": "DART 감사보고서 / 사업보고서",
+        "exact_location": [
+          "감사보고서 본문 내 '계속기업', '계속기업 관련 중요한 불확실성', '중요한 불확실성' 단락",
+          "사업보고서 재무제표 주석 중 계속기업 가정 또는 유동성 위험 관련 주석"
+        ],
+        "extraction_strategy": [
+          "감사보고서와 사업보고서 원문에서 계속기업 keyword window를 추출한다.",
+          "단순한 표준 문구의 '계속기업'은 watch 후보로만 저장하고, '계속기업 관련 중요한 불확실성', '존속능력에 유의적 의문' 등 실제 위험 문구가 있을 때만 caution/hard_gate로 분류한다.",
+          "v1.8부터 ISA 570 기준의 실제 material uncertainty 값이 구조화되어 확인될 때만 hard_gate 후보로 두고, 표 헤더와 해당사항 없음/미해당/- 문맥은 neutral/watch로 처리한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "계속기업",
+          "중요한 불확실성",
+          "존속능력",
+          "유동성 위험"
+        ],
+        "hard_gate_keywords": [
+          "계속기업 관련 중요한 불확실성",
+          "계속기업으로서의 존속능력"
+        ],
+        "expected_use": [
+          "여신 취급 부적합/보완요청 판단의 핵심 hard gate",
+          "자산운용·인베스트먼트 중대 리스크 flag"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "litigation",
+        "korean_name": "소송·분쟁",
+        "source_family": "DART 사업보고서 / 주요사항보고서 / 수시공시",
+        "exact_location": [
+          "사업보고서 주석 및 본문 내 '우발부채와 약정사항', '소송', '분쟁', '피소', '우발채무' 단락",
+          "DART 공시목록 report_nm 중 '소송', '분쟁', '손해배상', '횡령', '배임' 관련 공시"
+        ],
+        "extraction_strategy": [
+          "사업보고서/감사보고서 document.xml 본문에서 소송·우발부채 keyword window를 추출한다.",
+          "DART 전체 공시목록에서 소송/횡령/배임/분쟁 관련 report_nm을 event로 저장한다.",
+          "v1.8부터 DART 사건 공시 제목 또는 구조화된 기재여부 예/있음일 때만 hard_gate 후보로 두고, 기재여부 아니오/없음과 과거 대손충당금 주석은 제외한다.",
+          "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항은 하도급 정기 공시로 보고 실제 소송·분쟁 event가 아니면 watch로 제한한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "소송",
+          "분쟁",
+          "피소",
+          "손해배상",
+          "우발부채",
+          "우발채무",
+          "횡령",
+          "배임"
+        ],
+        "hard_gate_keywords": [
+          "횡령",
+          "배임",
+          "중대한 소송",
+          "상장적격성"
+        ],
+        "expected_use": [
+          "은행/캐피탈 보완자료 요청",
+          "자산운용·인베스트먼트 중대 사건 리스크",
+          "JB금융지주 평판 리스크"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "sanction",
+        "korean_name": "제재·과징금·벌금",
+        "source_family": "DART 사업보고서 / 수시공시 / KRX 공시",
+        "exact_location": [
+          "사업보고서 본문 내 '제재현황', '제재', '과징금', '벌금', '행정처분' 단락",
+          "DART 공시목록 report_nm 중 '제재', '과징금', '벌금', '행정처분', '불성실공시법인지정' 관련 공시"
+        ],
+        "extraction_strategy": [
+          "사업보고서 document.xml 본문에서 제재/과징금 keyword window를 추출한다.",
+          "'제재 등과 관련된 사항' 같은 목차/섹션 제목은 source_ref/watch로만 저장하고 caution으로 올리지 않는다.",
+          "과징금·벌금·행정처분·시정명령·영업정지·기소·고발·부과·처분 등 실제 제재 행위 문구가 있을 때만 elevated 이상으로 분류한다.",
+          "v1.9부터 불성실공시법인지정예고는 elevated로 두고, 불성실공시법인지정 확정 공시만 hard_gate로 분류한다.",
+          "v1.10부터 제목에 종속회사의주요경영사항/종속회사/자회사/해외시장이 포함된 영업정지는 모회사 본체 직접 hard_gate가 아니라 subsidiary_material_event/elevated로 분류한다.",
+          "v1.11부터 유무기소재·무기소재·소재 LAB장처럼 단어 내부에 포함된 '기소'는 실제 형사기소·검찰·공소·고소/고발 문맥이 없으면 watch로 제한한다.",
+          "'해당사항 없음', '미해당', '기재할 사항이 없습니다' 등 부정 문맥은 no adverse evidence로 해석한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "제재",
+          "과징금",
+          "벌금",
+          "행정처분",
+          "시정명령",
+          "검찰",
+          "기소",
+          "고발",
+          "과태료",
+          "제재금",
+          "부과",
+          "처분"
+        ],
+        "hard_gate_keywords": [
+          "중대한 제재",
+          "영업정지",
+          "상장적격성",
+          "불성실공시법인지정"
+        ],
+        "expected_use": [
+          "법규준수·내부통제 정합성 점검",
+          "JB금융지주 규제 리스크 관제"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "unfaithful_disclosure",
+        "korean_name": "불성실공시",
+        "source_family": "KRX/KIND 불성실공시법인 지정 / DART·KIND 공시",
+        "exact_location": [
+          "KIND 공시/시장조치 페이지의 '불성실공시법인지정' 관련 게시물",
+          "DART list.json 전체 공시목록 report_nm 중 '불성실공시법인지정' 또는 '공시불이행/공시번복/공시변경' 관련 항목"
+        ],
+        "extraction_strategy": [
+          "DART 공시목록에서 불성실공시 관련 report_nm을 먼저 추출한다.",
+          "KIND/거래소 페이지는 URL/source_ref와 page text snippet을 연결하고, v1.5부터 --fetch-kind-dynamic 또는 --kind-dynamic-file로 동적 테이블 Excel/CSV를 행 단위 매칭한다.",
+          "v1.9부터 불성실공시법인지정예고는 hard_gate가 아니라 elevated로 두고, 불성실공시법인지정 확정 공시만 hard_gate로 분류한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "불성실공시",
+          "공시불이행",
+          "공시번복",
+          "공시변경",
+          "벌점",
+          "제재금"
+        ],
+        "hard_gate_keywords": [
+          "불성실공시법인지정",
+          "거래정지",
+          "관리종목"
+        ],
+        "expected_use": [
+          "자산운용 편입 제외/한도축소",
+          "은행·캐피탈 평판 리스크 점검"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "trading_halt_warning",
+        "korean_name": "거래정지·관리종목·투자주의/경고/위험",
+        "source_family": "KRX/KIND 시장조치 / finance warning CSV",
+        "exact_location": [
+          "KIND 투자주의/경고/위험종목 화면: https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskyMain",
+          "KIND/KRX 시장조치 화면의 관리종목 지정, 매매거래정지 및 재개, 상장폐지 관련 게시물",
+          "프로젝트 로컬 data/_global_common/warning_data.csv 또는 사용자가 지정한 warning CSV"
+        ],
+        "extraction_strategy": [
+          "로컬 warning CSV가 있으면 종목코드/회사명 기준으로 투자주의·경고·위험 이력을 매칭한다.",
+          "KIND page fetch가 가능한 경우 keyword snippet을 저장한다.",
+          "v1.5부터 --fetch-kind-dynamic 또는 --kind-dynamic-file로 KIND 동적 테이블 Excel/CSV를 종목코드·회사명 기준으로 행 단위 검증한다.",
+          "v1.8부터 종목코드 완전일치 또는 회사명 완전일치만 matched로 인정하고, 테스↔두산테스나 같은 부분문자열 오탐은 제외한다. 매칭이 없으면 오류가 아니라 verified_no_match로 기록한다.",
+          "v1.9부터 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지는 기술적/절차적 거래정지로 보아 hard_gate에서 제외한다. 종속회사 해외증권시장 상장폐지는 모회사 직접 국내 상장폐지가 아니므로 elevated로 제한한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "거래정지",
+          "매매거래정지",
+          "관리종목",
+          "투자주의",
+          "투자경고",
+          "투자위험",
+          "상장폐지"
+        ],
+        "hard_gate_keywords": [
+          "거래정지",
+          "관리종목",
+          "상장폐지",
+          "투자위험"
+        ],
+        "expected_use": [
+          "자산운용 포트폴리오 편입 hard gate",
+          "JB금융지주 평판·시장 리스크 관제"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "restatement_correction_events",
+        "korean_name": "회계오류·정정공시·재무제표 재작성",
+        "source_family": "DART 정정공시 / 정기보고서 정정 / 감사보고서 정정 / 주요사항보고서 정정",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '[기재정정]', '[첨부정정]', '정정신고', '재무제표 정정', '사업보고서 정정', '감사보고서 정정'이 포함된 공시",
+          "정기보고서·감사보고서·재무제표·주요사항보고서 핵심 조건이 정정된 경우 해당 공시 제목과 document.xml 본문",
+          "전환사채권 발행결정, 신주인수권부사채권 발행결정, 유상증자 결정 등 투자조건 공시가 정정된 경우 정정공시 제목 및 본문"
+        ],
+        "extraction_strategy": [
+          "Li·Park·Wynn의 재무제표 재작성 연구에 따라 restatement는 내부통제 취약성과 결합될 때 재무보고 신뢰성 및 투자자 반응에 영향을 주는 정보품질 리스크로 본다.",
+          "Beneish·Billings·Hodder의 내부통제 취약점 연구에 따라 reporting credibility와 information uncertainty를 높일 수 있는 공시 품질 사건만 별도 metric으로 수집한다.",
+          "모든 '[기재정정]'을 위험으로 올리지 않고, 단순 첨부 교체·일반 일정 정정·표기 정정은 watch로 둔다.",
+          "주주총회소집공고, 주주총회소집결의, 의결권대리행사권유참고서류, 주식등의대량보유상황보고서, 주식매수선택권부여에관한신고처럼 정례·절차성 정정은 watch로 제한한다.",
+          "DART document.xml 본문에서 단순히 '사업보고서 / 재작성', '분기보고서 / 재작성', '정정 전', '정정 후'처럼 잡힌 snippet은 원 공시의 본문 조각 또는 재렌더링성 중복 evidence로 보고 watch로 둔다. 본문 snippet은 회계오류, 오류수정, 수정재무제표, 감사보고서 정정, 내부회계관리제도 비적정, 매출액또는손익구조 등 강한 문맥이 있을 때만 elevated로 둔다. document_text_snippet 분류 시에는 snippet 본문뿐 아니라 생성된 이벤트 제목(report_nm / keyword)을 함께 평가한다. 또한 metric summary 계산 직전 최종 post-filter를 한 번 더 적용해 제목에만 남는 '/ 재작성', '/ 정정 전', '/ 정정 후' 패턴이 이후 흐름에서 elevated로 덮이지 않도록 watch로 강제한다. 특히 document_text_snippet의 '/ 정정 전', '/ 정정 후'는 감사보고서제출 같은 강한 키워드가 함께 있어도 본문 조각으로 보아 예외 없이 watch로 분류한다.",
+          "재무제표 수치, 사업보고서·분기/반기보고서·감사보고서 공식 정정, 내부회계관리제도, 감사의견, 횡령·배임, 영업정지, 불성실공시, 전환사채/신주인수권부사채/유상증자 등 핵심 조건 정정은 elevated로 분류한다.",
+          "정정공시 자체만으로 hard_gate를 만들지 않는다. hard_gate는 기존 metric의 실제 변형의견, 횡령·배임, 모회사 직접 영업정지 등 확정 사건 rulebook을 따른다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "기재정정",
+          "첨부정정",
+          "정정신고",
+          "재무제표 정정",
+          "사업보고서 정정",
+          "감사보고서 정정",
+          "분기보고서 정정",
+          "반기보고서 정정",
+          "재작성",
+          "재공시",
+          "수정재무제표"
+        ],
+        "hard_gate_keywords": [],
+        "expected_use": [
+          "재무보고 신뢰성 및 정보품질 리스크 보조 신호",
+          "은행·캐피탈 여신심사 시 자료 신뢰성 검토",
+          "자산운용·인베스트먼트 편입/투자조건 재검증 필요 여부",
+          "Auditor Step 1 Data Integrity Check와 Step 3 Policy/Affiliate Fit의 보조 evidence"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "internal_control_weakness_events",
+        "korean_name": "내부회계관리제도 실제 취약점",
+        "source_family": "DART 감사보고서 / 사업보고서 / 내부회계관리제도 운영실태보고서",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '사업보고서', '감사보고서제출', '내부회계관리제도 운영실태보고서'가 포함된 공시",
+          "OpenDART document.xml 원문 내 '내부회계관리제도', '내부통제', '중대한 취약점', '유의적 미비점', '비적정' 주변 본문",
+          "감사보고서·사업보고서의 내부회계관리제도 감사(검토)의견, 운영실태보고서, 내부통제 취약점 관련 단락"
+        ],
+        "extraction_strategy": [
+          "Donelson·Ege·McInnis의 연구에 따라 내부통제 중대한 취약점은 향후 재무보고 부정 적발 가능성과 연결되는 별도 위험 신호로 수집한다.",
+          "Zhou의 주가 급락 위험 연구에 따라 내부통제 취약점은 정보생산 시스템의 품질 저하와 bad news hoarding 가능성을 높이는 정보위험 신호로 수집한다.",
+          "Beneish·Billings·Hodder의 정보불확실성 연구에 따라 내부통제 취약점 공시는 reporting credibility와 information uncertainty를 높일 수 있는 공시 품질 사건으로 분리한다.",
+          "'내부회계관리제도 비적정', '검토의견 비적정', '감사의견 비적정', '중대한 취약점이 발견', '중요한 취약점이 발견', '유의적 미비점이 발견', '내부통제 취약점이 발견', '효과적으로 설계되어 운영되고 있지 않음'처럼 실제 부정 의견·취약점 문구가 있을 때만 elevated로 분류한다.",
+          "'중요한 취약점'이라는 단어만으로 elevated를 만들지 않고, 발견·존재·식별·비적정·운영되고 있지 않음·시정조치 필요 같은 부정 문맥이 함께 있을 때만 elevated로 둔다.",
+          "'중요한 취약점은 발견되지 않았으며', '중요성의 관점에서 효과적으로 설계되어 운영', '효과적으로 가동', '중요한취약점 -', '시정조치계획 등 -', '비적정 등 여부 미해당', '해당사항 없음', '미기재'처럼 부정 사실이 없음을 나타내는 표준 확인 문구는 watch로만 보관한다.",
+          "내부회계관리제도 운영실태보고서라는 제목 자체는 원천 문서 source_ref로는 의미가 있지만, 실제 취약점 문구가 없으면 elevated로 올리지 않는다.",
+          "이 metric은 hard_gate를 직접 만들지 않는다. hard_gate는 기존 감사의견·횡령배임·시장조치 등 확정 사건 rulebook을 따른다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "내부회계관리제도 비적정",
+          "내부회계관리제도 검토의견 비적정",
+          "내부회계관리제도 감사의견 비적정",
+          "중대한 취약점이 발견",
+          "중요한 취약점이 발견",
+          "유의적 미비점이 발견",
+          "중대한 미비점이 발견",
+          "내부통제 취약점이 발견",
+          "효과적으로 설계되어 운영되고 있지",
+          "시정조치 필요",
+          "내부회계관리제도 운영실태보고서",
+          "내부회계관리제도 운영보고서"
+        ],
+        "hard_gate_keywords": [],
+        "expected_use": [
+          "재무보고 신뢰성 및 정보품질 리스크 보조 신호",
+          "은행·캐피탈 여신심사 시 자료 신뢰성·내부통제 취약점 검토",
+          "자산운용·인베스트먼트 편입/투자조건 재검증 필요 여부",
+          "Auditor Step 1 Data Integrity Check와 Step 3 Policy/Affiliate Fit의 보조 evidence"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "financing_overhang_events",
+        "korean_name": "CB/BW/유상증자 등 투자조건·희석 이벤트",
+        "source_family": "DART 주요사항보고서",
+        "exact_location": [
+          "DART list.json report_nm 중 '전환사채권 발행결정', '신주인수권부사채권 발행결정', '유상증자 결정', '주식매수선택권부여'",
+          "주식의 총수 현황은 Valuation Agent가 희석률 산식에 활용하므로 Risk Intake는 이벤트 존재와 source_ref를 저장한다."
+        ],
+        "extraction_strategy": [
+          "DART 주요사항보고서/발행공시 목록에서 희석 이벤트 report_nm을 event로 저장한다.",
+          "전환가능주식수·희석률 계산은 Valuation Agent에 넘기고 Risk Intake는 hard event source_ref를 제공한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "전환사채",
+          "신주인수권부사채",
+          "유상증자",
+          "제3자배정",
+          "주식매수선택권",
+          "CB",
+          "BW"
+        ],
+        "hard_gate_keywords": [
+          "대규모 유상증자",
+          "전환사채권 발행결정",
+          "신주인수권부사채권 발행결정"
+        ],
+        "expected_use": [
+          "JB인베스트먼트 투자조건·회수 가능성 검토",
+          "Valuation Agent 희석률 산식의 source_ref"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      }
+    ],
+    "official_rulebook": [
+      {
+        "rule_id": "OPENDART_CORP_CODE_DISCLOSURE",
+        "source_type": "official_api",
+        "source_name": "금융감독원 OpenDART 고유번호/공시정보 API",
+        "basis": "corp_code는 공시대상회사의 8자리 고유번호, stock_code는 상장회사 6자리 종목코드로 제공되므로, Risk Intake는 stock_code 완전일치로 corp_code를 해석한 뒤 공시목록과 document.xml을 수집한다.",
+        "applied_to": [
+          "dart_corp_code_mapping",
+          "dart_disclosure_list_collection",
+          "dart_document_text_extraction"
+        ],
+        "implementation_rule": "stock_code는 zfill(6)으로 정규화하고, corp_code는 8자리 고유번호 완전일치 결과만 사용한다."
+      },
+      {
+        "rule_id": "ISA_705_MODIFIED_OPINION",
+        "source_type": "audit_standard",
+        "source_name": "ISA 705 Revised, Modifications to the Opinion in the Independent Auditor's Report",
+        "basis": "변형의견은 qualified opinion, adverse opinion, disclaimer of opinion으로 구분된다. 따라서 감사의견 hard_gate는 실제 회사 감사의견 값이 한정/부적정/의견거절로 확인될 때만 허용한다.",
+        "applied_to": [
+          "audit_opinion"
+        ],
+        "implementation_rule": "DART 본문 snippet의 회계정책 예시·대손충당금 기준 문구는 hard_gate에서 제외하고, 구조화된 실제 감사의견 값 또는 명시적 사건 공시가 있을 때만 hard_gate 후보로 둔다."
+      },
+      {
+        "rule_id": "ISA_570_GOING_CONCERN",
+        "source_type": "audit_standard",
+        "source_name": "ISA 570 Revised, Going Concern",
+        "basis": "계속기업 관련 중요한 불확실성은 실제 material uncertainty가 감사보고서에 기재될 때 리스크 신호가 된다. 표 헤더만 있거나 값이 해당사항 없음이면 hard_gate가 아니다.",
+        "applied_to": [
+          "going_concern"
+        ],
+        "implementation_rule": "계속기업 표 헤더와 해당사항 없음/미해당/-/미기재 문맥은 watch로 제한하고, 구조화된 실제 기재/존재 값만 hard_gate 후보로 둔다."
+      },
+      {
+        "rule_id": "KRX_KIND_MARKET_ACTION",
+        "source_type": "official_market_disclosure",
+        "source_name": "KRX KIND 투자유의사항·공시 검색",
+        "basis": "KIND는 관리종목, 매매거래정지종목, 불성실공시법인, 투자주의/경고/위험종목 등 투자유의사항 메뉴를 제공한다. Risk Intake는 해당 동적 테이블에서 종목코드 또는 회사명 완전일치 행만 시장조치 evidence로 인정한다.",
+        "applied_to": [
+          "unfaithful_disclosure",
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "부분문자열 매칭은 금지하고, row-level exact match가 없으면 verified_no_match로 기록한다. verified_no_match는 오류가 아니라 행 단위 검증 완료 후 미매칭 상태다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지와 종속회사 해외시장 상장폐지는 hard_gate가 아니라 watch/elevated로 처리한다."
+      },
+      {
+        "rule_id": "SUBSIDIARY_MATERIAL_EVENT_SCOPE_SPLIT",
+        "source_type": "implementation_guardrail",
+        "source_name": "종속회사/자회사 주요경영사항과 모회사 직접 hard-gate 분리 원칙",
+        "basis": "DART 제목에 종속회사의주요경영사항, 종속회사, 자회사, 해외증권시장, 해외시장 등이 포함된 경우 해당 공시는 모회사 본체의 직접 영업정지·상장폐지와 동일하게 보지 않는다. 계열/종속회사 단위의 중요한 이벤트로 보되, 모회사 직접 hard_gate와 분리한다.",
+        "applied_to": [
+          "sanction",
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "영업정지/상장폐지/시장조치 제목에 종속회사·자회사·해외시장 marker가 있으면 issuer_direct_hard_gate가 아니라 subsidiary_material_event로 기록하고 elevated로 제한한다. 모회사 본체 직접 영업정지, 국내 상장폐지, 관리종목 지정, 상장적격성 실질심사는 hard_gate를 유지한다."
+      },
+      {
+        "rule_id": "REGULAR_DISCLOSURE_AND_KEYWORD_NOISE_FILTER",
+        "source_type": "implementation_guardrail",
+        "source_name": "정기공시·단어 내부 키워드 오탐 제거 원칙",
+        "basis": "DART 공시 제목과 사업보고서 본문에는 실제 분쟁·제재 사건이 아니라 정기 하도급 공시명, 임원 직무명, 소재 분야명처럼 리스크 키워드를 포함하는 일반 문구가 존재한다. 키워드가 포함되어도 실제 사건 문맥이 아니면 risk evidence로 승격하지 않는다.",
+        "applied_to": [
+          "litigation",
+          "sanction"
+        ],
+        "implementation_rule": "지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항은 실제 소송·분쟁 event가 아니라 정기 공시로 보아 watch로 둔다. 유무기소재·무기소재·소재 LAB장 등의 단어 내부 '기소'는 검찰·공소·고소/고발·혐의·수사 등 실제 형사기소 문맥이 없으면 watch로 처리한다."
+      },
+      {
+        "rule_id": "RESTATEMENT_CORRECTION_INFORMATION_QUALITY",
+        "source_type": "accounting_research_rule",
+        "source_name": "Investor reactions to restatements conditional on disclosure of internal control weaknesses / Internal Control Weaknesses and Information Uncertainty",
+        "basis": "재무제표 재작성과 내부통제 취약점 공시는 재무보고 신뢰성, 정보불확실성, 투자자 반응에 영향을 주는 사건으로 해석된다. 따라서 Risk Intake는 정정공시와 재작성 관련 공시를 별도 정보품질 리스크 metric으로 수집한다.",
+        "applied_to": [
+          "restatement_correction_events",
+          "audit_opinion",
+          "sanction",
+          "litigation"
+        ],
+        "implementation_rule": "정정공시는 hard_gate가 아니라 정보품질 보조 신호로 수집한다. 재무제표·감사보고서·정기보고서·내부회계·감사의견·CB/BW·유상증자·합병 등 핵심 조건 정정은 elevated로 두되, 주주총회·의결권대리·대량보유·주식매수선택권·단순 첨부/표기/일정 정정과 DART document_text_snippet의 재렌더링성 '재작성'·'정정 전'·'정정 후' 조각은 최종 events 저장 직전 post-filter에서도 watch로 강제 분류한다. 공식 disclosure_title_keyword의 [첨부정정]감사보고서제출은 elevated로 유지하지만, document_text_snippet의 감사보고서제출 / 정정 전·후는 watch로 강제한다."
+      },
+      {
+        "rule_id": "INTERNAL_CONTROL_WEAKNESS_ACTUAL_DEFICIENCY",
+        "source_type": "accounting_research_rule",
+        "source_name": "Material Weaknesses in Internal Control and Financial Reporting Fraud / Material Weakness in Internal Control and Stock Price Crash Risk / Internal Control Weaknesses and Information Uncertainty",
+        "basis": "내부통제 중대한 취약점은 재무보고 부정 위험, 주가 급락 위험, reporting credibility 저하 및 information uncertainty 증가와 연결되는 정보품질 리스크로 해석된다. 따라서 Risk Intake는 표준 내부회계 확인 문구가 아니라 실제 비적정·중대한 취약점·유의적 미비점 문구를 별도 metric으로 수집한다.",
+        "applied_to": [
+          "internal_control_weakness_events",
+          "audit_opinion",
+          "restatement_correction_events"
+        ],
+        "implementation_rule": "내부회계관리제도 비적정, 검토의견 비적정, 감사의견 비적정, 중대한/중요한 취약점이 발견·존재·식별·보고된 문맥, 유의적 미비점이 발견된 문맥, 효과적으로 설계·운영되고 있지 않음, 시정조치 필요 문맥만 elevated로 분류한다. '중요한 취약점'이라는 컬럼명·키워드만으로 elevated를 만들지 않으며, 발견되지 않았음/효과적으로 설계되어 운영/효과적으로 가동/중요한취약점 '-' / 시정조치계획 '-' / 해당사항 없음/미해당/미기재는 watch로 기록한다. 운영실태보고서 제목 자체는 source_ref로만 취급하고 실제 취약점 문구가 없으면 elevated로 승격하지 않는다. 이 metric 자체는 hard_gate를 만들지 않는다."
+      },
+      {
+        "rule_id": "TECHNICAL_TRADING_HALT_EXCLUSION",
+        "source_type": "implementation_guardrail",
+        "source_name": "KRX/DART 거래정지 사유 정밀 분리 원칙",
+        "basis": "주권매매거래정지 공시에는 관리종목·상장폐지 등 부정적 시장조치뿐 아니라 액면분할, 무상증자, 주식분할/병합, 전자등록 변경, 단일판매·공급계약 등 일시적 권리처리·공시처리 목적의 기술적 정지도 포함될 수 있다.",
+        "applied_to": [
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "거래정지 제목에 기술적 사유가 함께 있으면 hard_gate에서 제외하고 watch로 둔다. 국내 상장폐지·상장적격성 실질심사·관리종목 지정·투자위험종목처럼 부정적 시장조치가 명시된 경우에만 hard_gate로 둔다."
+      },
+      {
+        "rule_id": "UNFAITHFUL_DISCLOSURE_NOTICE_SPLIT",
+        "source_type": "implementation_guardrail",
+        "source_name": "불성실공시법인 지정예고와 지정 확정 분리 원칙",
+        "basis": "불성실공시법인지정예고는 확정 지정 전 단계이므로 즉시 hard_gate로 확정하지 않고, 실제 불성실공시법인지정 확정 공시만 hard_gate로 분류한다.",
+        "applied_to": [
+          "unfaithful_disclosure",
+          "sanction"
+        ],
+        "implementation_rule": "제목에 지정예고/예고가 포함되면 elevated로 두고, 예고가 없는 불성실공시법인지정 확정 공시만 hard_gate로 둔다."
+      },
+      {
+        "rule_id": "DISCLOSURE_TITLE_EVENT_ONLY_HARD_GATE",
+        "source_type": "implementation_guardrail",
+        "source_name": "공식 공시 제목/구조화 값 우선 원칙",
+        "basis": "사업보고서 본문에는 회계정책, 표 헤더, 과거 주석, 부정 문맥이 혼재하므로 키워드 존재만으로 hard_gate를 확정하지 않는다.",
+        "applied_to": [
+          "litigation",
+          "sanction",
+          "financing_overhang_events"
+        ],
+        "implementation_rule": "DART document_text_snippet은 hard_gate를 만들지 않고 watch/elevated로 제한한다. hard_gate는 실제 사건 공시 제목, KIND/KRX 시장조치 행, 구조화된 실제 값에 한정한다."
+      }
+    ]
+  },
+  "collection_status": {
+    "dart": {
+      "enabled": true,
+      "api_key_present": true,
+      "status": "success",
+      "corp_code_resolution": {
+        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
+        "corp_code_rows_count": 114264,
+        "live_download_error": null,
+        "refresh_corp_code_cache": false,
+        "lookup_status": "success",
+        "lookup_source": "stock_code",
+        "input_company": "어보브반도체",
+        "input_stock_code": "102120",
+        "resolved_corp_code": "00591441",
+        "resolved_corp_name": "어보브반도체",
+        "resolved_stock_code": "102120"
+      },
+      "corp_code": "00591441",
+      "company": "어보브반도체",
+      "stock_code": "102120",
+      "disclosure_rows_count": 143,
+      "used_disclosure_rows_count": 120,
+      "document_candidates_count": 10,
+      "document_selection_stats": {
+        "audit_doc_candidates": 5,
+        "business_doc_candidates": 6,
+        "risk_title_doc_candidates": 16,
+        "quarterly_doc_candidates": 13,
+        "selected_document_count": 10
+      },
+      "document_status": [
+        {
+          "rcept_no": "20260318902502",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3284
+        },
+        {
+          "rcept_no": "20250318901650",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3281
+        },
+        {
+          "rcept_no": "20240320902125",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3266
+        },
+        {
+          "rcept_no": "20230320901041",
+          "report_nm": "감사보고서제출",
+          "status": "text_extracted",
+          "text_chars": 3198
+        },
+        {
+          "rcept_no": "20220316900627",
+          "report_nm": "감사보고서제출",
+          "status": "text_extracted",
+          "text_chars": 3588
+        },
+        {
+          "rcept_no": "20260319000019",
+          "report_nm": "사업보고서 (2025.12)",
+          "status": "text_extracted",
+          "text_chars": 44406
+        },
+        {
+          "rcept_no": "20250318001346",
+          "report_nm": "사업보고서 (2024.12)",
+          "status": "text_extracted",
+          "text_chars": 46301
+        },
+        {
+          "rcept_no": "20240320001763",
+          "report_nm": "사업보고서 (2023.12)",
+          "status": "text_extracted",
+          "text_chars": 29804
+        },
+        {
+          "rcept_no": "20260313000423",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "status": "text_extracted",
+          "text_chars": 26420
+        },
+        {
+          "rcept_no": "20260219002676",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "status": "text_extracted",
+          "text_chars": 1561
+        }
+      ]
+    },
+    "kind": {
+      "status": "success",
+      "target_count": 2,
+      "fetch_pages": true,
+      "status_rows": [
+        {
+          "reference_name": "KIND 투자주의·투자경고·투자위험종목",
+          "fetch_status": "success",
+          "extraction_level": "page_text_snippets"
+        },
+        {
+          "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
+          "fetch_status": "success",
+          "extraction_level": "page_text_snippets"
+        }
+      ]
+    },
+    "kind_dynamic": {
+      "enabled": true,
+      "status": "verified_no_match",
+      "mode": "files",
+      "local_candidate_file_count": 1,
+      "selenium": {
+        "status": "selenium_unavailable",
+        "error": "No module named 'selenium'"
+      },
+      "file_count": 1,
+      "table_count": 1,
+      "row_count": 15,
+      "matched_rows": 0,
+      "errors": []
+    },
+    "local_warning_csv": {
+      "status": "verified_no_match",
+      "path": "C:\\Agent_6.9\\data\\_global_common\\투자경고종목.csv",
+      "matched_rows": 0
+    }
+  },
+  "quality_checks": {
+    "overall_collection_pipeline": {
+      "status": "정상",
+      "basis": "DART status가 success이면 corp_code, 공시목록, 본문 후보 수집이 연결된 상태로 본다."
+    },
+    "dart_corp_code_mapping": {
+      "status": "정상",
+      "corp_code": "00591441",
+      "resolved_corp_code": "00591441"
+    },
+    "dart_disclosure_list_collection": {
+      "status": "정상",
+      "used_disclosure_rows_count": 120,
+      "disclosure_rows_count": 143
+    },
+    "dart_document_text_extraction": {
+      "status": "정상",
+      "text_extracted_document_count": 10,
+      "selected_document_count": 10
+    },
+    "risk_source_ref_collection": {
+      "status": "정상",
+      "covered_metrics": [
+        "audit_opinion",
+        "going_concern",
+        "financing_overhang_events",
+        "restatement_correction_events",
+        "internal_control_weakness_events"
+      ],
+      "note": "감사의견/계속기업/소송/제재/희석 이벤트/정정공시/내부회계 실제 취약점 source_ref 또는 본문 watch snippet 수집 여부"
+    },
+    "restatement_correction_event_collection": {
+      "status": "정상_정보품질_정정공시_evidence_확인",
+      "value": 8,
+      "risk_label": "caution",
+      "hard_gate_count": 0,
+      "elevated_count": 4,
+      "note": "재무제표 재작성·정정공시는 내부통제 취약점 및 정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 단순 첨부/표기 정정은 watch로 제한하고, 재무제표·감사보고서·정기보고서·주요사항보고서 핵심 조건 정정은 elevated로 분류한다."
+    },
+    "internal_control_weakness_event_collection": {
+      "status": "정상_내부회계_실제취약점_evidence_확인",
+      "value": 4,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "내부회계관리제도 실제 취약점은 재무보고 부정위험·주가 급락위험·정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 비적정 등 여부 미해당/-/미기재 같은 표준 확인 문구는 watch로 제한하고, 실제 비적정·중대한 취약점·유의적 미비점만 elevated로 분류한다. hard_gate는 만들지 않는다."
+    },
+    "unfaithful_disclosure_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "trading_halt_warning_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "kind_dynamic_table_collection": {
+      "status": "정상_동적테이블_행단위_검증_verified_no_match",
+      "kind_dynamic_status": "verified_no_match",
+      "matched_rows": 0,
+      "file_count": 1,
+      "table_count": 1,
+      "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
+    },
+    "sanction_actual_case_filter": {
+      "status": "정상_섹션제목은_watch_처리",
+      "value": 0,
+      "risk_label": "insufficient",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "제재 등과 관련된 사항 같은 목차/섹션 제목은 caution으로 올리지 않고 watch/neutral로만 기록한다."
+    },
+    "audit_internal_control_standard_phrase_filter": {
+      "status": "정상_표준문구는_watch_처리",
+      "note": "내부회계관리제도 비적정 등 여부가 미해당/미기재/-로 표시되는 표준 문구는 key_risks에 올리지 않고 watch로만 기록한다. 실제 비적정·중대한 취약점·유의적 미비점 문구가 있을 때만 elevated로 분류한다."
+    },
+    "regular_disclosure_noise_filter": {
+      "status": "정상_정기공시_단어내부오탐_watch처리",
+      "note": "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구 공시는 실제 소송·분쟁 사건이 아니므로 watch로 제한한다. 유무기소재/무기소재/소재LAB장처럼 단어 내부에 포함된 '기소'도 실제 형사기소 문맥이 없으면 watch로 처리한다."
+    },
+    "hard_gate_precision_filter": {
+      "status": "정상_기술적거래정지_확정사건분리",
+      "note": "v1.13 기준 hard_gate는 모회사 직접 횡령·배임혐의발생, 모회사 직접 영업정지, 국내 상장폐지/상장적격성 실질심사, 관리종목 지정, 불성실공시법인지정 확정, 실제 변형의견/계속기업 불확실성에 한정한다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지, 지정예고, 종속회사/자회사/해외시장 주요경영사항, 정기 하도급 공시, 단어 내부 기소 오탐은 hard_gate/elevated에서 제외 또는 완화한다."
+    }
+  },
+  "source_refs": [
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260515000653",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2026.03)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20260515",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515000653"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260319000019",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "사업보고서 (2025.12)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20260319",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260318902502",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20260318",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260313000423",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20260313",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260219002676",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20260219",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20251114002817",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2025.09)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20251114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002817"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250909900477",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20250909",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250909900477"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250814004307",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "반기보고서 (2025.06)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20250814",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814004307"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250515000559",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2025.03)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20250515",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000559"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250318001346",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "사업보고서 (2024.12)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20250318",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250318901650",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20250318",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250313000409",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]주주총회소집공고",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20250313",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313000409"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20241114002760",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2024.09)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20241114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002760"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240814004321",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "반기보고서 (2024.06)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240814",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814004321"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240612000318",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240612",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240612000318"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240516001998",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2024.03)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240516",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240516001998"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240503900618",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]타법인주식및출자증권취득결정              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240503",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900618"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240503900549",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240503",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240329904254",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240329",
+      "rm": "코정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240321901884",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240321",
+      "rm": "코정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240320001763",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "사업보고서 (2023.12)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240320",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240320902125",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240320",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240228901462",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240228",
+      "rm": "코정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240228901462"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240222001995",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20240222",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240222001995"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20231114001442",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2023.09)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20231114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114001442"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230814002453",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "반기보고서 (2023.06)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20230814",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002453"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230515002078",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2023.03)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20230515",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230515002078"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230427000871",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20230427",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000871"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230427000856",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20230427",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230320001003",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "사업보고서 (2022.12)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20230320",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320001003"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230320901041",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "감사보고서제출",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20230320",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20221114001061",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2022.09)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20221114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221114001061"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20220817000087",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "주요사항보고서(유상증자결정)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20220817",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220817000087"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20220816002286",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "반기보고서 (2022.06)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20220816",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220816002286"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20220729000049",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "[기재정정]사업보고서 (2021.12)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20220729",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220729000049"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20220516000900",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "분기보고서 (2022.03)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20220516",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220516000900"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20220404001624",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20220404",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220404001624"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20220316000431",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "사업보고서 (2021.12)",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20220316",
+      "rm": "정연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220316000431"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20220316900627",
+      "corp_code": "00591441",
+      "corp_name": "어보브반도체",
+      "stock_code": "102120",
+      "report_nm": "감사보고서제출",
+      "flr_nm": "어보브반도체",
+      "rcept_dt": "20220316",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220316900627"
+    },
+    {
+      "source_type": "local_warning_csv",
+      "path": "data/_global_common/warning_data.csv",
+      "status": "verified_no_match"
+    },
+    {
+      "source_type": "local_warning_csv",
+      "path": "data/_global_common/투자경고종목.csv",
+      "status": "verified_no_match"
+    },
+    {
+      "source_type": "kind_public_page",
+      "reference_name": "KIND 투자주의·투자경고·투자위험종목",
+      "official_url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskyMain",
+      "risk_metrics": [
+        "trading_halt_warning"
+      ],
+      "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
+      "fetch_status": "success",
+      "extraction_level": "page_text_snippets",
+      "authority_score": 0.85,
+      "page_snippets": [
+        {
+          "keyword": "거래정지",
+          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "관리종목",
+          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
+        },
+        {
+          "keyword": "매매거래정지",
+          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "상장폐지",
+          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
+        },
+        {
+          "keyword": "투자주의",
+          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
+        }
+      ]
+    },
+    {
+      "source_type": "kind_public_page",
+      "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
+      "official_url": "https://kind.krx.co.kr/disclosure/todaydisclosure.do?method=searchTodayDisclosureMain",
+      "risk_metrics": [
+        "unfaithful_disclosure",
+        "trading_halt_warning",
+        "sanction"
+      ],
+      "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
+      "fetch_status": "success",
+      "extraction_level": "page_text_snippets",
+      "authority_score": 0.85,
+      "page_snippets": [
+        {
+          "keyword": "거래정지",
+          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "관리종목",
+          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
+        },
+        {
+          "keyword": "매매거래정지",
+          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
+        },
+        {
+          "keyword": "벌점",
+          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
+        },
+        {
+          "keyword": "불성실공시",
+          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
+        }
+      ]
+    },
+    {
+      "source_type": "kind_dynamic_table",
+      "path": "data/_global_common/투자경고종목.csv",
+      "status": "verified_no_match",
+      "matched_rows": 0,
+      "table_count": 1
+    }
+  ],
+  "events": [
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]의결권대리행사권유참고서류",
+      "date": "20260313",
+      "rcept_no": "20260313000423",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+      "snippet": "[기재정정]의결권대리행사권유참고서류",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260313000423",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]의결권대리행사권유참고서류",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20260313",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20260219",
+      "rcept_no": "20260219002676",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260219002676",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20260219",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20250909",
+      "rcept_no": "20250909900477",
+      "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250909900477",
+      "snippet": "유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250909900477",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20250909",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250909900477"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주주총회소집공고",
+      "date": "20250313",
+      "rcept_no": "20250313000409",
+      "report_nm": "[기재정정]주주총회소집공고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313000409",
+      "snippet": "[기재정정]주주총회소집공고",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250313000409",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]주주총회소집공고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20250313",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313000409"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20240612",
+      "rcept_no": "20240612000318",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240612000318",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240612000318",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240612",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240612000318"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]타법인주식및출자증권취득결정              ",
+      "date": "20240503",
+      "rcept_no": "20240503900618",
+      "report_nm": "[기재정정]타법인주식및출자증권취득결정              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900618",
+      "snippet": "[기재정정]타법인주식및출자증권취득결정              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240503900618",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]타법인주식및출자증권취득결정              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240503",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900618"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240503",
+      "rcept_no": "20240503900549",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240503900549",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240503",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240503",
+      "rcept_no": "20240503900549",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240503900549",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240503",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240329",
+      "rcept_no": "20240329904254",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240329904254",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240329",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240329",
+      "rcept_no": "20240329904254",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240329904254",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240329",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240321",
+      "rcept_no": "20240321901884",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240321901884",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240321",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240321",
+      "rcept_no": "20240321901884",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240321901884",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240321",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240228",
+      "rcept_no": "20240228901462",
+      "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240228901462",
+      "snippet": "유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240228901462",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240228",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240228901462"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20240222",
+      "rcept_no": "20240222001995",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240222001995",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240222001995",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240222",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240222001995"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20230427",
+      "rcept_no": "20230427000871",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000871",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20230427000871",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20230427",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000871"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식매수선택권부여에관한신고",
+      "date": "20230427",
+      "rcept_no": "20230427000856",
+      "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856",
+      "snippet": "[기재정정]주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20230427000856",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20230427",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식매수선택권부여에관한신고",
+      "date": "20230427",
+      "rcept_no": "20230427000856",
+      "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856",
+      "snippet": "[기재정정]주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20230427000856",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20230427",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주요사항보고서(유상증자결정)",
+      "date": "20220817",
+      "rcept_no": "20220817000087",
+      "report_nm": "주요사항보고서(유상증자결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220817000087",
+      "snippet": "주요사항보고서(유상증자결정)",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20220817000087",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "주요사항보고서(유상증자결정)",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20220817",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220817000087"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2021.12)",
+      "date": "20220729",
+      "rcept_no": "20220729000049",
+      "report_nm": "[기재정정]사업보고서 (2021.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220729000049",
+      "snippet": "[기재정정]사업보고서 (2021.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20220729000049",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]사업보고서 (2021.12)",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20220729",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220729000049"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20220404",
+      "rcept_no": "20220404001624",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220404001624",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20220404001624",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20220404",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220404001624"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20260318",
+      "rcept_no": "20260318902502",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+      "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 286,055,183,481 293,081,773,182 - 부채총계 131,612,644,063 138,500,865,028 - 자본총계 154,442",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318902502",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20260318",
+      "rcept_no": "20260318902502",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+      "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318902502",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20260318",
+      "rcept_no": "20260318902502",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+      "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 286,055,183,481 293,081,773,182 - 부채총계 131,612,644,063 138,500,865,028 - 자본총계 154,442",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318902502",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20260318",
+      "rcept_no": "20260318902502",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+      "snippet": "padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 286,055,183,481 293,081,773,182 - 부채총계 131,612,644,",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260318902502",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20250318",
+      "rcept_no": "20250318901650",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+      "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 293,039,972,870 288,316,792,095 - 부채총계 138,459,064,716 147,690,807,918 - 자본총계 154,580",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318901650",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20250318",
+      "rcept_no": "20250318901650",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+      "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318901650",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20250318",
+      "rcept_no": "20250318901650",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+      "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 293,039,972,870 288,316,792,095 - 부채총계 138,459,064,716 147,690,807,918 - 자본총계 154,580",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318901650",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20250318",
+      "rcept_no": "20250318901650",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+      "snippet": "padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 293,039,972,870 288,316,792,095 - 부채총계 138,459,064,",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318901650",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20240320",
+      "rcept_no": "20240320902125",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+      "snippet": ":left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 288,316,792,095 331,531,563,148 - 부채총계 147,690,807,918 158,462,978,855 - 자본총계 140,625",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320902125",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20240320",
+      "rcept_no": "20240320902125",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+      "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320902125",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20240320",
+      "rcept_no": "20240320902125",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+      "snippet": ":left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 288,316,792,095 331,531,563,148 - 부채총계 147,690,807,918 158,462,978,855 - 자본총계 140,625",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320902125",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20240320",
+      "rcept_no": "20240320902125",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+      "snippet": "padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 288,316,792,095 331,531,563,148 - 부채총계 147,690,807,",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320902125",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출 / 내부회계관리제도",
+      "date": "20230320",
+      "rcept_no": "20230320901041",
+      "report_nm": "감사보고서제출",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+      "snippet": "442,319 5. 연결대상 종속회사 수(단위 : 사) 3 1 6. 주요종속회사 수(단위 : 사) 1 - [개별/별도재무제표 관련 감사의견 및 재무내용] 1. 감사의견 및 재무내용 당해사업연도 직전사업연도 가. 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 검토의견 비적정 등 여부 미해당 미해당 나. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 다. 주요 재무내용(단위 : 원) - 자산총계 182,677,812,580 132,993,222,166 - 부채총계 56,427,649,779 21,992,994,848 - 자본총계 126,",
+      "matched_keywords": [
+        "내부회계관리제도",
+        "내부회계관리제도 검토의견 비적정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20230320901041",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20230320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출 / 감사의견",
+      "date": "20230320",
+      "rcept_no": "20230320901041",
+      "report_nm": "감사보고서제출",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+      "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2023.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 -감사의견 적정 적정 -계속기업 존속불확실성 사유 해당여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) -자산총계 331,531,563,148 134,011,924",
+      "matched_keywords": [
+        "감사의견"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20230320901041",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20230320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출 / 내부회계관리제도",
+      "date": "20230320",
+      "rcept_no": "20230320901041",
+      "report_nm": "감사보고서제출",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+      "snippet": "442,319 5. 연결대상 종속회사 수(단위 : 사) 3 1 6. 주요종속회사 수(단위 : 사) 1 - [개별/별도재무제표 관련 감사의견 및 재무내용] 1. 감사의견 및 재무내용 당해사업연도 직전사업연도 가. 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 검토의견 비적정 등 여부 미해당 미해당 나. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 다. 주요 재무내용(단위 : 원) - 자산총계 182,677,812,580 132,993,222,166 - 부채총계 56,427,649,779 21,992,994,848 - 자본총계 126,",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20230320901041",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20230320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출 / 계속기업",
+      "date": "20230320",
+      "rcept_no": "20230320901041",
+      "report_nm": "감사보고서제출",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+      "snippet": "; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2023.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 -감사의견 적정 적정 -계속기업 존속불확실성 사유 해당여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) -자산총계 331,531,563,148 134,011,924,288 -부채총계 158,462,978,855 22,183,164,030 -자본총계 173,068,58",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20230320901041",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "감사보고서제출",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20230320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 전환사채",
+      "date": "20260319",
+      "rcept_no": "20260319000019",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019",
+      "snippet": "항 없음 5. 정관에 관한 사항 가. 정관의 최근개정일 등 - 당사 정관의 최근 개정일은 2023년 03월 28일 입니다. 나. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2023년 03월 28일 제17기 정기주주총회 - 제12조의2(주주명부의 작성 비치)- 제13조(기준일)- 제14조(전환사채의 발행)- 제15조(신주인수권부사채의 발행)- 제27조의2(서면에 의한 의결권의 행사)- 제33조(대표이사 등의 선임)- 제44조(이익배당) - 전자증권법 개정 반영- 주주명부폐쇄일 변경- 전환사채 발행한도 증액- 신주인수권부사채 발행한도 증액- 서면결의 제도 삭제- 수인의 대표선임 근거 마련- 배당기",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260319000019",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 신주인수권부사채",
+      "date": "20260319",
+      "rcept_no": "20260319000019",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019",
+      "snippet": "항 가. 정관의 최근개정일 등 - 당사 정관의 최근 개정일은 2023년 03월 28일 입니다. 나. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2023년 03월 28일 제17기 정기주주총회 - 제12조의2(주주명부의 작성 비치)- 제13조(기준일)- 제14조(전환사채의 발행)- 제15조(신주인수권부사채의 발행)- 제27조의2(서면에 의한 의결권의 행사)- 제33조(대표이사 등의 선임)- 제44조(이익배당) - 전자증권법 개정 반영- 주주명부폐쇄일 변경- 전환사채 발행한도 증액- 신주인수권부사채 발행한도 증액- 서면결의 제도 삭제- 수인의 대표선임 근거 마련- 배당기준일 정비 2021년 03월 25일",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260319000019",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 유상증자",
+      "date": "20260319",
+      "rcept_no": "20260319000019",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019",
+      "snippet": "기업부설연구소 인증 (서울/청주 연구소 등록) 01월 지점 설치 (서울 강남구 대치동) 01월 \"어보브반도체\" 법인(충북 청주시 흥덕구) 및 홍콩법인 설립 나. 종속회사의 연혁 [(주)윈팩] 일 시 내 용 2025년 12 월 대표이사 변경 [최원, 신동호 (각자대표) → 신동호 (단독대표)] 09 월 유상증자(제3자배정, 증자후 자본금 682.25억원) 2024년 05 월 유상증자(주주배정 후 일반공모, 증자 후 자본금 572.31억원) 01 월 대표이사 변경 [이한규 → 최원, 신동호 (각자대표)] 2022년 10 월 유상증자(제3자배정, 증자후 자본금 297.92억원) 2021년 12 월 최대주주 변경(",
+      "matched_keywords": [
+        "유상증자",
+        "제3자배정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260319000019",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 제3자배정",
+      "date": "20260319",
+      "rcept_no": "20260319000019",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019",
+      "snippet": "연구소 인증 (서울/청주 연구소 등록) 01월 지점 설치 (서울 강남구 대치동) 01월 \"어보브반도체\" 법인(충북 청주시 흥덕구) 및 홍콩법인 설립 나. 종속회사의 연혁 [(주)윈팩] 일 시 내 용 2025년 12 월 대표이사 변경 [최원, 신동호 (각자대표) → 신동호 (단독대표)] 09 월 유상증자(제3자배정, 증자후 자본금 682.25억원) 2024년 05 월 유상증자(주주배정 후 일반공모, 증자 후 자본금 572.31억원) 01 월 대표이사 변경 [이한규 → 최원, 신동호 (각자대표)] 2022년 10 월 유상증자(제3자배정, 증자후 자본금 297.92억원) 2021년 12 월 최대주주 변경((주)티엘아",
+      "matched_keywords": [
+        "유상증자",
+        "제3자배정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260319000019",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019"
+        },
+        "keyword": "제3자배정"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 주식매수선택권",
+      "date": "20260319",
+      "rcept_no": "20260319000019",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019",
+      "snippet": "- 1,230,929 - - - - - - 계획 취득 - - - - - - - - - - 처분 - 보통주 한국예탁결제원을 통한 자동 출고 647,123 - 대상기간 내 제2회차 교환사채 채권자의 교환권 행사 시 처분 예정 - 보통주 부여 대상자의 주식계좌로 대체 200,000 - 대상기간 내 기부여된 주식매수선택권 행사 시 처분 예정 - 보통주 부여 대상자의 주식계좌로 대체 108,779 - 성과연동 보상 주식지급 소각 - - - - - - - - - - 계속보유 - 보통주 - 275,027 - - - - - - (주) 상기표의 보유수량 관련하여 당사는 25년12월말 기준 보유중인 자기주식 수량은 1,281,99",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260319000019",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260319",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000019"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 감사의견",
+      "date": "20250318",
+      "rcept_no": "20250318001346",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346",
+      "snippet": ",373,690) 12,351,333,933 비지배지분의 순이익(손실) (20,745,600,888) (21,523,414,866) 207,403,641 기본 주당순이익(손실) (원) 161 (761) 770 희석 주당순이익(손실) (원) 160 (761) 769 연결에 포함된 회사수 3 3 3 감사인(감사의견) 삼일회계법인(적정) 삼일회계법인(적정) 삼일회계법인(적정) ※ 상기 재무제표는 한국채택국제회계기준(K-IFRS)을 적용하여 작성되었습니다. (2) 요약별도재무정보 (단위: 원) 구 분 제19기 제18기 제17기 2024년 2023년 2022년 [유동자산] 106,632,575,762 88,017,79",
+      "matched_keywords": [
+        "감사의견"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318001346",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 전환사채",
+      "date": "20250318",
+      "rcept_no": "20250318001346",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346",
+      "snippet": "건에 포함되었는지 여부 - 금번 제 19기 정기주주총회(2025.03.26 개최)에 정관 변경 안건이 포함되지 않았습니다. 다. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2023년 03월 28일 제17기 정기주주총회 - 제12조의2(주주명부의 작성 비치)- 제13조(기준일)- 제14조(전환사채의 발행)- 제15조(신주인수권부사채의 발행)- 제27조의2(서면에 의한 의결권의 행사)- 제33조(대표이사 등의 선임)- 제44조(이익배당) - 전자증권법 개정 반영- 주주명부폐쇄일 변경- 전환사채 발행한도 증액- 신주인수권부사채 발행한도 증액- 서면결의 제도 삭제- 수인의 대표선임 근거 마련- 배당기",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318001346",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 신주인수권부사채",
+      "date": "20250318",
+      "rcept_no": "20250318001346",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346",
+      "snippet": "번 제 19기 정기주주총회(2025.03.26 개최)에 정관 변경 안건이 포함되지 않았습니다. 다. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2023년 03월 28일 제17기 정기주주총회 - 제12조의2(주주명부의 작성 비치)- 제13조(기준일)- 제14조(전환사채의 발행)- 제15조(신주인수권부사채의 발행)- 제27조의2(서면에 의한 의결권의 행사)- 제33조(대표이사 등의 선임)- 제44조(이익배당) - 전자증권법 개정 반영- 주주명부폐쇄일 변경- 전환사채 발행한도 증액- 신주인수권부사채 발행한도 증액- 서면결의 제도 삭제- 수인의 대표선임 근거 마련- 배당기준일 정비 2021년 03월 25일",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318001346",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 유상증자",
+      "date": "20250318",
+      "rcept_no": "20250318001346",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346",
+      "snippet": "처기업 지정 (중소기업청) 03월 우량기술기업 인증 (기술신용보증기금) 03월 기업부설연구소 인증 (서울/청주 연구소 등록) 01월 지점 설치 (서울 강남구 대치동) 01월 \"어보브반도체\" 법인(충북 청주시 흥덕구) 및 홍콩법인 설립 나. 종속회사의 연혁 [(주)윈팩] 일 시 내 용 2024년 05 월 유상증자(주주배정 후 일반공모, 증자 후 자본금 (572.31억원) 01 월 대표이사 변경 [이한규 → 최원, 신동호 (각자대표)] 2022년 10 월 유상증자(제3자배정, 증자후 자본금 297.92억원) 2021년 12 월 최대주주 변경((주)티엘아이 -> 어보브반도체(주)) 11 월 최대주주 변경을 수반하는",
+      "matched_keywords": [
+        "유상증자",
+        "제3자배정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318001346",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 제3자배정",
+      "date": "20250318",
+      "rcept_no": "20250318001346",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346",
+      "snippet": "동) 01월 \"어보브반도체\" 법인(충북 청주시 흥덕구) 및 홍콩법인 설립 나. 종속회사의 연혁 [(주)윈팩] 일 시 내 용 2024년 05 월 유상증자(주주배정 후 일반공모, 증자 후 자본금 (572.31억원) 01 월 대표이사 변경 [이한규 → 최원, 신동호 (각자대표)] 2022년 10 월 유상증자(제3자배정, 증자후 자본금 297.92억원) 2021년 12 월 최대주주 변경((주)티엘아이 -> 어보브반도체(주)) 11 월 최대주주 변경을 수반하는 주식양수도 계약 체결(어보브반도체 주식회사) 11 월 유상증자(제3자배정, 증자후 자본금 248.34억원) 2019년 12 월 일자리창출 대통령 표창 3 월 SK",
+      "matched_keywords": [
+        "유상증자",
+        "제3자배정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318001346",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+        },
+        "keyword": "제3자배정"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2024.12) / 주식매수선택권",
+      "date": "20250318",
+      "rcept_no": "20250318001346",
+      "report_nm": "사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346",
+      "snippet": "0 100 - 직접 처분 2020년 01월 03일 2025년 01월 02일 70,000 50,000 71 - 직접 처분 2024년 08월 09일 2028년 08월 13일 647,123 647,123 100 - (주1) 상기 자기주식 직접처분 내용 중 시작일이 2019년, 2020년인 자기주식처분 결정은 주식매수선택권의 행사에 따른 자기주식을 교부한 경우로 '증권의 발행 및 공시 규정' 제5-9조 4항에 의거하여 처분결과보고서 제출은 생략 하였습니다. (주2) 상기 자기주식 직접처분 내용 중 2024년 8월 9일에 직접처분내용은 당사가 발행한 제2회 무기명식 이권부 무보증 사모 교환사채와 관련하여 동 사채의 교환대상",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250318001346",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2024.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20250318",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2023.12) / 전환사채",
+      "date": "20240320",
+      "rcept_no": "20240320001763",
+      "report_nm": "사업보고서 (2023.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763",
+      "snippet": "건에 포함되었는지 여부 - 금번 제 18기 정기주주총회(2024.03.28 개최)에 정관 변경 안건이 포함되지 않았습니다. 다. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2023년 03월 28일 제17기 정기주주총회 - 제12조의2(주주명부의 작성 비치)- 제13조(기준일)- 제14조(전환사채의 발행)- 제15조(신주인수권부사채의 발행)- 제27조의2(서면에 의한 의결권의 행사)- 제33조 (대표이사 등의 선임)- 제44조 (이익배당) - 전자증권법 개정 반영- 주주명부폐쇄일 변경- 전환사채 발행한도 증액- 신주인수권부사채 발행한도 증액- 서면결의 제도 삭제- 수인의 대표선임 근거 마련- 배",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320001763",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2023.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2023.12) / 신주인수권부사채",
+      "date": "20240320",
+      "rcept_no": "20240320001763",
+      "report_nm": "사업보고서 (2023.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763",
+      "snippet": "번 제 18기 정기주주총회(2024.03.28 개최)에 정관 변경 안건이 포함되지 않았습니다. 다. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2023년 03월 28일 제17기 정기주주총회 - 제12조의2(주주명부의 작성 비치)- 제13조(기준일)- 제14조(전환사채의 발행)- 제15조(신주인수권부사채의 발행)- 제27조의2(서면에 의한 의결권의 행사)- 제33조 (대표이사 등의 선임)- 제44조 (이익배당) - 전자증권법 개정 반영- 주주명부폐쇄일 변경- 전환사채 발행한도 증액- 신주인수권부사채 발행한도 증액- 서면결의 제도 삭제- 수인의 대표선임 근거 마련- 배당기준일 정비 2021년 03월 25",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320001763",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2023.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2023.12) / 유상증자",
+      "date": "20240320",
+      "rcept_no": "20240320001763",
+      "report_nm": "사업보고서 (2023.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763",
+      "snippet": "월 기업부설연구소 인증 (서울/청주 연구소 등록) 01월 지점 설치 (서울 강남구 대치동) 01월 \"어보브반도체\" 법인(충북 청주시 흥덕구) 및 홍콩법인 설립 나. 종속회사의 연혁 [(주)윈팩] 일 시 내 용 2024년 01 월 대표이사 변경 [이한규 → 최원, 신동호 (각자대표)] 2022년 10 월 유상증자(제3자배정, 증자후 자본금 297.92억원) 2021년 12 월 최대주주 변경((주)티엘아이 -> 어보브반도체(주)) 11 월 최대주주 변경을 수반하는 주식양수도 계약 체결(어보브반도체 주식회사) 11 월 유상증자(제3자배정, 증자후 자본금 248.34억원) 2019년 12 월 일자리창출 대통령 표창",
+      "matched_keywords": [
+        "유상증자",
+        "제3자배정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320001763",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2023.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2023.12) / 제3자배정",
+      "date": "20240320",
+      "rcept_no": "20240320001763",
+      "report_nm": "사업보고서 (2023.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763",
+      "snippet": "설연구소 인증 (서울/청주 연구소 등록) 01월 지점 설치 (서울 강남구 대치동) 01월 \"어보브반도체\" 법인(충북 청주시 흥덕구) 및 홍콩법인 설립 나. 종속회사의 연혁 [(주)윈팩] 일 시 내 용 2024년 01 월 대표이사 변경 [이한규 → 최원, 신동호 (각자대표)] 2022년 10 월 유상증자(제3자배정, 증자후 자본금 297.92억원) 2021년 12 월 최대주주 변경((주)티엘아이 -> 어보브반도체(주)) 11 월 최대주주 변경을 수반하는 주식양수도 계약 체결(어보브반도체 주식회사) 11 월 유상증자(제3자배정, 증자후 자본금 248.34억원) 2019년 12 월 일자리창출 대통령 표창 3 월 SK",
+      "matched_keywords": [
+        "유상증자",
+        "제3자배정"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320001763",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2023.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763"
+        },
+        "keyword": "제3자배정"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2023.12) / 주식매수선택권",
+      "date": "20240320",
+      "rcept_no": "20240320001763",
+      "report_nm": "사업보고서 (2023.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763",
+      "snippet": "9년 12월 19일 2019년 12월 26일 50,000 50,000 100 - 직접 처분 2020년 03월 02일 2020년 03월 02일 100,000 100,000 100 - 직접 처분 2020년 01월 03일 2025년 01월 02일 70,000 50,000 71 - ※ 상기 자기주식처분 결정은 주식매수선택권의 행사에 따른 자기주식을 교부한 경우로 '증권의 발행 및 공시 규정' 제5-9조 4항에 의거하여 처분결과보고서 제출은 생략하였습니다. 라. 자기주식 신탁계약 체결ㆍ해지 이행현황 (기준일 : 2023년 12월 31일 ) (단위 : 원, %, 회) 구 분 계약기간 계약금액(A) 취득금액(B) 이행률(B/A",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320001763",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "사업보고서 (2023.12)",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20240320",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001763"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 감사의견",
+      "date": "20260313",
+      "rcept_no": "20260313000423",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+      "snippet": "능합니다. (4) 조직도 조직도.jpg 조직도 나. 당해 사업연도의 대차대조표(대차대조표)ㆍ손익계산서(포괄손익계산서)ㆍ이익잉여금처분계산서(결손금처리계산서) ※ 당해 사업연도의 연결 및 별도 재무제표는 외부감사인의 감사가 완료되지 않은 재무제표로서 추후 감사과정에서 변경이 있을 수 있습니다. 외부감사인의 감사의견을 포함한 최종 재무제표는 주주총회 1주일 전까지 전자공시시스템(http://dart.fss.or.kr)에 공시예정인 당사의 연결 및 별도 감사보고서를 참조하시기 바랍니다. - 연결재무상태표 연 결 재 무 상 태 표 제 20(당)기말 2025년 12월 31일 현재 제 19(전)기말 2024년 12월 31",
+      "matched_keywords": [
+        "감사의견"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260313000423",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260313",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 전환사채",
+      "date": "20260313",
+      "rcept_no": "20260313000423",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+      "snippet": ",13,28 18,732,093,535 8,811,130,399 기타채무 4,6,13 11,831,144,892 11,730,719,815 단기차입금 4,6,16 57,797,746,598 66,031,000,000 유동성장기차입금 4,6,16 2,931,200,000 18,900,057,154 유동성 전환사채,신주인수권부사채, 교환사채 4,6,16 19,871,714,057 1,622,362,059 유동리스부채 4,6,11,28 965,663,149 903,511,924 유동금융부채 6,13,16 160,824,825 765,861,881 당기법인세부채 26 1,970,355,065 2,248,965,728",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260313000423",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260313",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 신주인수권부사채",
+      "date": "20260313",
+      "rcept_no": "20260313000423",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+      "snippet": "8 18,732,093,535 8,811,130,399 기타채무 4,6,13 11,831,144,892 11,730,719,815 단기차입금 4,6,16 57,797,746,598 66,031,000,000 유동성장기차입금 4,6,16 2,931,200,000 18,900,057,154 유동성 전환사채,신주인수권부사채, 교환사채 4,6,16 19,871,714,057 1,622,362,059 유동리스부채 4,6,11,28 965,663,149 903,511,924 유동금융부채 6,13,16 160,824,825 765,861,881 당기법인세부채 26 1,970,355,065 2,248,965,728 기타유동부채 1",
+      "matched_keywords": [
+        "전환사채",
+        "신주인수권부사채"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260313000423",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260313",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+        },
+        "keyword": "신주인수권부사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 유상증자",
+      "date": "20260313",
+      "rcept_no": "20260313000423",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+      "snippet": ",649,875,400) - (1,649,875,400) 주식매입선택권 18 - - 626,408,048 - - 626,408,048 339,230,139 965,638,187 교환권 대가 - - 632,576,418 - - 632,576,418 632,571,712 1,265,148,130 종속기업의 유상증자 - - - - - - 28,978,742,058 28,978,742,058 종속기업의 전환권 및 신주인수권대가 소멸 - - 4,458,578,646 - - 4,458,578,646 (4,458,578,646) - 종속기업의 전환권 및 신주인수권 전환청구 - - - - - - 2,115,315,529 2",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260313000423",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260313",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 주식매수선택권",
+      "date": "20260313",
+      "rcept_no": "20260313000423",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+      "snippet": "/서면투표 여부 전자투표 가능 (전자투표 관리기관) 한국예탁결제원 (전자투표 인터넷 주소) - 인터넷 주소 : https://evote.ksd.or.kr - 모바일 주소 : https://evote.ksd.or.kr/m 3. 주주총회 목적사항 □ 재무제표의승인 □ 기타주주총회의목적사항 □ 이사의선임 □ 주식매수선택권의부여 □ 이사의보수한도승인 □ 감사의보수한도승인 I. 의결권 대리행사 권유에 관한 사항 1. 권유자에 관한 사항 성명(회사명) 주식의종류 소유주식수 소유비율 회사와의 관계 비고 어보브반도체(주) 보통주 1,281,999 7.21 본인 자기주식 - 권유자의 특별관계자에 관한 사항 성명(회사명) 권유자와의",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260313000423",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260313",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]의결권대리행사권유참고서류 / 행사가액",
+      "date": "20260313",
+      "rcept_no": "20260313000423",
+      "report_nm": "[기재정정]의결권대리행사권유참고서류",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+      "snippet": "류 및 수 어보브반도체(주) 주식 보통주 / 총 50,000주 - 행사가격 및 행사기간 자본시장과 금융투자업에 관한 법률 시행령 제176조의7 제3항 제1호 규정을 준용하여 주식매수선택권 부여일 전일부터 과거 1주일, 1개월, 2개월간 거래량 평균종가를 산술평균한 가격과 주식의 권면가액 중 높은 가액 (행사가액: 12,476원)행사기간: 29.02.20~32.02.19 - ○ 4-2호 안건 : [부여대상자: 이수민] 주식매수선택권 부여 승인의 건 가. 주식매수선택권을 부여하여야 할 필요성의 요지 당사 정관 10조의2(주식매수선택권), 상법 542조의3에 의거하여 회사에 기여하였거나 기여할 임직원을 대상으로 주",
+      "matched_keywords": [
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260313000423",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260313",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+        },
+        "keyword": "행사가액"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 유상증자",
+      "date": "20260219",
+      "rcept_no": "20260219002676",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676",
+      "snippet": "서 승인 받을 예정입니다.나. 행사가격자본시장과 금융투자업에 관한 법률 시행령 제176조의7 제3항 제1호 규정을 준용하여 주식매수선택권 부여일 전일부터 과거 1주일, 1개월, 2개월간 거래량 평균종가를 산술평균한 가격과 주식의 권면가액 중 높은 가액입니다.다. 행사가격의 조정주식매수선택권 부여일 이후 유상증자, 주식배당, 준비금의 자본전입 또는 액면분할 등을 하는 경우, 주식매수선택권 부여 계약 및 관계법령에 따라 행사가액 및 수량을 조정할 수 있습니다. 기타 세부사항은 주식매수선택권 관련된 제반 법규 및 당사 정관, 계약서 등의 정함에 따릅니다. [ 대상자별 부여내역 ] 부여대상자명 관 계 부여주식 (주)",
+      "matched_keywords": [
+        "유상증자",
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260219002676",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260219",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676"
+        },
+        "keyword": "유상증자"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 주식매수선택권",
+      "date": "20260219",
+      "rcept_no": "20260219002676",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676",
+      "snippet": "주식매수선택권 부여에 관한 신고 6.0 어보브반도체(주) 주식매수선택권 부여에 관한 신고 금융위원회/한국거래소 귀중 2026년 2월 19일 회 사 명 : 어보브반도체(주) 대 표 이 사 : 최 원 본 점 소 재 지 : 충청북도 청주시 청원구 오창읍 각리1길 93 (전 화) 02-2193-2200 (홈페이지)https",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260219002676",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260219",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 행사가액",
+      "date": "20260219",
+      "rcept_no": "20260219002676",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676",
+      "snippet": "용하여 주식매수선택권 부여일 전일부터 과거 1주일, 1개월, 2개월간 거래량 평균종가를 산술평균한 가격과 주식의 권면가액 중 높은 가액입니다.다. 행사가격의 조정주식매수선택권 부여일 이후 유상증자, 주식배당, 준비금의 자본전입 또는 액면분할 등을 하는 경우, 주식매수선택권 부여 계약 및 관계법령에 따라 행사가액 및 수량을 조정할 수 있습니다. 기타 세부사항은 주식매수선택권 관련된 제반 법규 및 당사 정관, 계약서 등의 정함에 따릅니다. [ 대상자별 부여내역 ] 부여대상자명 관 계 부여주식 (주) 공정가치 비 고 보통주식 기타주식 김광연 미등기임원 50,000 - 4,254 - 이수민 미등기임원 30,000 -",
+      "matched_keywords": [
+        "유상증자",
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260219002676",
+          "corp_code": "00591441",
+          "corp_name": "어보브반도체",
+          "stock_code": "102120",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "어보브반도체",
+          "rcept_dt": "20260219",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676"
+        },
+        "keyword": "행사가액"
+      }
+    }
+  ],
+  "hard_gate_events": [],
+  "elevated_events": [
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240503",
+      "rcept_no": "20240503900549",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240503900549",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240503",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240329",
+      "rcept_no": "20240329904254",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240329904254",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240329",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "date": "20240321",
+      "rcept_no": "20240321901884",
+      "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884",
+      "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "subsidiary_material_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240321901884",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20240321",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2021.12)",
+      "date": "20220729",
+      "rcept_no": "20220729000049",
+      "report_nm": "[기재정정]사업보고서 (2021.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220729000049",
+      "snippet": "[기재정정]사업보고서 (2021.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20220729000049",
+        "corp_code": "00591441",
+        "corp_name": "어보브반도체",
+        "stock_code": "102120",
+        "report_nm": "[기재정정]사업보고서 (2021.12)",
+        "flr_nm": "어보브반도체",
+        "rcept_dt": "20220729",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220729000049"
+      }
+    }
+  ],
+  "metric_snapshots": [
+    {
+      "name": "audit_opinion",
+      "value": 10,
+      "unit": "events_or_snippets",
+      "period": "20260318",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20260318",
+          "rcept_no": "20260318902502",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+          "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318902502",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260318",
+          "rcept_no": "20260318902502",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+          "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 286,055,183,481 293,081,773,182 - 부채총계 131,612,644,063 138,500,865,028 - 자본총계 154,442",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318902502",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20250318",
+          "rcept_no": "20250318901650",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+          "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318901650",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250318",
+          "rcept_no": "20250318901650",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+          "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 293,039,972,870 288,316,792,095 - 부채총계 138,459,064,716 147,690,807,918 - 자본총계 154,580",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318901650",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20240320",
+          "rcept_no": "20240320902125",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+          "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320902125",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20240320",
+          "rcept_no": "20240320902125",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+          "snippet": ":left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 288,316,792,095 331,531,563,148 - 부채총계 147,690,807,918 158,462,978,855 - 자본총계 140,625",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320902125",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출 / 감사의견",
+          "date": "20230320",
+          "rcept_no": "20230320901041",
+          "report_nm": "감사보고서제출",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+          "snippet": "left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2023.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 -감사의견 적정 적정 -계속기업 존속불확실성 사유 해당여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) -자산총계 331,531,563,148 134,011,924",
+          "matched_keywords": [
+            "감사의견"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20230320901041",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20230320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출 / 내부회계관리제도",
+          "date": "20230320",
+          "rcept_no": "20230320901041",
+          "report_nm": "감사보고서제출",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+          "snippet": "442,319 5. 연결대상 종속회사 수(단위 : 사) 3 1 6. 주요종속회사 수(단위 : 사) 1 - [개별/별도재무제표 관련 감사의견 및 재무내용] 1. 감사의견 및 재무내용 당해사업연도 직전사업연도 가. 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 검토의견 비적정 등 여부 미해당 미해당 나. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 다. 주요 재무내용(단위 : 원) - 자산총계 182,677,812,580 132,993,222,166 - 부채총계 56,427,649,779 21,992,994,848 - 자본총계 126,",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20230320901041",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20230320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2024.12) / 감사의견",
+          "date": "20250318",
+          "rcept_no": "20250318001346",
+          "report_nm": "사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346",
+          "snippet": ",373,690) 12,351,333,933 비지배지분의 순이익(손실) (20,745,600,888) (21,523,414,866) 207,403,641 기본 주당순이익(손실) (원) 161 (761) 770 희석 주당순이익(손실) (원) 160 (761) 769 연결에 포함된 회사수 3 3 3 감사인(감사의견) 삼일회계법인(적정) 삼일회계법인(적정) 삼일회계법인(적정) ※ 상기 재무제표는 한국채택국제회계기준(K-IFRS)을 적용하여 작성되었습니다. (2) 요약별도재무정보 (단위: 원) 구 분 제19기 제18기 제17기 2024년 2023년 2022년 [유동자산] 106,632,575,762 88,017,79",
+          "matched_keywords": [
+            "감사의견"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318001346",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "사업보고서 (2024.12)",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20250318",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001346"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]의결권대리행사권유참고서류 / 감사의견",
+          "date": "20260313",
+          "rcept_no": "20260313000423",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+          "snippet": "능합니다. (4) 조직도 조직도.jpg 조직도 나. 당해 사업연도의 대차대조표(대차대조표)ㆍ손익계산서(포괄손익계산서)ㆍ이익잉여금처분계산서(결손금처리계산서) ※ 당해 사업연도의 연결 및 별도 재무제표는 외부감사인의 감사가 완료되지 않은 재무제표로서 추후 감사과정에서 변경이 있을 수 있습니다. 외부감사인의 감사의견을 포함한 최종 재무제표는 주주총회 1주일 전까지 전자공시시스템(http://dart.fss.or.kr)에 공시예정인 당사의 연결 및 별도 감사보고서를 참조하시기 바랍니다. - 연결재무상태표 연 결 재 무 상 태 표 제 20(당)기말 2025년 12월 31일 현재 제 19(전)기말 2024년 12월 31",
+          "matched_keywords": [
+            "감사의견"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000423",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "[기재정정]의결권대리행사권유참고서류",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20260313",
+              "rm": "",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+            },
+            "keyword": "감사의견"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "going_concern",
+      "value": 4,
+      "unit": "events_or_snippets",
+      "period": "20260318",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20260318",
+          "rcept_no": "20260318902502",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+          "snippet": "padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 286,055,183,481 293,081,773,182 - 부채총계 131,612,644,",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318902502",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20250318",
+          "rcept_no": "20250318901650",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+          "snippet": "padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 293,039,972,870 288,316,792,095 - 부채총계 138,459,064,",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318901650",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20240320",
+          "rcept_no": "20240320902125",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+          "snippet": "padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 288,316,792,095 331,531,563,148 - 부채총계 147,690,807,",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320902125",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출 / 계속기업",
+          "date": "20230320",
+          "rcept_no": "20230320901041",
+          "report_nm": "감사보고서제출",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+          "snippet": "; padding-bottom:0px; text-align:left; } 어보브반도체/감사보고서 제출/(2023.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 -감사의견 적정 적정 -계속기업 존속불확실성 사유 해당여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) -자산총계 331,531,563,148 134,011,924,288 -부채총계 158,462,978,855 22,183,164,030 -자본총계 173,068,58",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20230320901041",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20230320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+            },
+            "keyword": "계속기업"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "litigation",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "sanction",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "unfaithful_disclosure",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "trading_halt_warning",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "restatement_correction_events",
+      "value": 8,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]의결권대리행사권유참고서류",
+          "date": "20260313",
+          "rcept_no": "20260313000423",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423",
+          "snippet": "[기재정정]의결권대리행사권유참고서류",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260313000423",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]의결권대리행사권유참고서류",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20260313",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000423"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주주총회소집공고",
+          "date": "20250313",
+          "rcept_no": "20250313000409",
+          "report_nm": "[기재정정]주주총회소집공고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313000409",
+          "snippet": "[기재정정]주주총회소집공고",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250313000409",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]주주총회소집공고",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20250313",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313000409"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]타법인주식및출자증권취득결정              ",
+          "date": "20240503",
+          "rcept_no": "20240503900618",
+          "report_nm": "[기재정정]타법인주식및출자증권취득결정              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900618",
+          "snippet": "[기재정정]타법인주식및출자증권취득결정              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240503900618",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]타법인주식및출자증권취득결정              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240503",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900618"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20240503",
+          "rcept_no": "20240503900549",
+          "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549",
+          "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240503900549",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240503",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20240329",
+          "rcept_no": "20240329904254",
+          "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254",
+          "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240329904254",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240329",
+            "rm": "코정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20240321",
+          "rcept_no": "20240321901884",
+          "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884",
+          "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240321901884",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240321",
+            "rm": "코정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식매수선택권부여에관한신고",
+          "date": "20230427",
+          "rcept_no": "20230427000856",
+          "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856",
+          "snippet": "[기재정정]주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20230427000856",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20230427",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]사업보고서 (2021.12)",
+          "date": "20220729",
+          "rcept_no": "20220729000049",
+          "report_nm": "[기재정정]사업보고서 (2021.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220729000049",
+          "snippet": "[기재정정]사업보고서 (2021.12)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20220729000049",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]사업보고서 (2021.12)",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20220729",
+            "rm": "연",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220729000049"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "elevated_risk_evidence_found",
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 4
+    },
+    {
+      "name": "internal_control_weakness_events",
+      "value": 4,
+      "unit": "events_or_snippets",
+      "period": "20260318",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260318",
+          "rcept_no": "20260318902502",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502",
+          "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2026.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 286,055,183,481 293,081,773,182 - 부채총계 131,612,644,063 138,500,865,028 - 자본총계 154,442",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260318902502",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20260318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318902502"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250318",
+          "rcept_no": "20250318901650",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650",
+          "snippet": "n:left; } 어보브반도체/감사보고서 제출/(2025.03.18)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 293,039,972,870 288,316,792,095 - 부채총계 138,459,064,716 147,690,807,918 - 자본총계 154,580",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250318901650",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20250318",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318901650"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20240320",
+          "rcept_no": "20240320902125",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125",
+          "snippet": ":left; } 어보브반도체/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 288,316,792,095 331,531,563,148 - 부채총계 147,690,807,918 158,462,978,855 - 자본총계 140,625",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320902125",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320902125"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출 / 내부회계관리제도",
+          "date": "20230320",
+          "rcept_no": "20230320901041",
+          "report_nm": "감사보고서제출",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041",
+          "snippet": "442,319 5. 연결대상 종속회사 수(단위 : 사) 3 1 6. 주요종속회사 수(단위 : 사) 1 - [개별/별도재무제표 관련 감사의견 및 재무내용] 1. 감사의견 및 재무내용 당해사업연도 직전사업연도 가. 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 검토의견 비적정 등 여부 미해당 미해당 나. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 다. 주요 재무내용(단위 : 원) - 자산총계 182,677,812,580 132,993,222,166 - 부채총계 56,427,649,779 21,992,994,848 - 자본총계 126,",
+          "matched_keywords": [
+            "내부회계관리제도",
+            "내부회계관리제도 검토의견 비적정"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20230320901041",
+              "corp_code": "00591441",
+              "corp_name": "어보브반도체",
+              "stock_code": "102120",
+              "report_nm": "감사보고서제출",
+              "flr_nm": "어보브반도체",
+              "rcept_dt": "20230320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320901041"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "내부회계관리제도",
+        "내부회계관리제도 검토의견 비적정"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "financing_overhang_events",
+      "value": 35,
+      "unit": "events_or_snippets",
+      "period": "20260319",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20260219",
+          "rcept_no": "20260219002676",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260219002676",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20260219",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002676"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20250909",
+          "rcept_no": "20250909900477",
+          "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250909900477",
+          "snippet": "유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250909900477",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20250909",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250909900477"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20240612",
+          "rcept_no": "20240612000318",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240612000318",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240612000318",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240612",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240612000318"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20240503",
+          "rcept_no": "20240503900549",
+          "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549",
+          "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240503900549",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240503",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503900549"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20240329",
+          "rcept_no": "20240329904254",
+          "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254",
+          "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240329904254",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240329",
+            "rm": "코정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329904254"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20240321",
+          "rcept_no": "20240321901884",
+          "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884",
+          "snippet": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240321901884",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240321",
+            "rm": "코정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321901884"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "유상증자결정(종속회사의주요경영사항)              ",
+          "date": "20240228",
+          "rcept_no": "20240228901462",
+          "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240228901462",
+          "snippet": "유상증자결정(종속회사의주요경영사항)              ",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240228901462",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "유상증자결정(종속회사의주요경영사항)              ",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240228",
+            "rm": "코정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240228901462"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20240222",
+          "rcept_no": "20240222001995",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240222001995",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240222001995",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20240222",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240222001995"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20230427",
+          "rcept_no": "20230427000871",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000871",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20230427000871",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20230427",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000871"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식매수선택권부여에관한신고",
+          "date": "20230427",
+          "rcept_no": "20230427000856",
+          "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856",
+          "snippet": "[기재정정]주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20230427000856",
+            "corp_code": "00591441",
+            "corp_name": "어보브반도체",
+            "stock_code": "102120",
+            "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+            "flr_nm": "어보브반도체",
+            "rcept_dt": "20230427",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230427000856"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "신주인수권부사채",
+        "유상증자",
+        "전환사채",
+        "제3자배정",
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    }
+  ],
+  "domain_preview": {
+    "domain_label": "caution",
+    "domain_signal": -0.65,
+    "summary": "elevated risk evidence 4건이 확인되었습니다(restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "is_final_decision": false,
+    "final_decision_owner": "risk_agent/auditor/chair"
+  },
+  "key_findings": [
+    "elevated risk evidence 4건이 확인되었습니다(restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
+    "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 8건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 4건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_risks": [
+    "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+    "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+    "[기재정정]유상증자결정(종속회사의주요경영사항)              ",
+    "[기재정정]사업보고서 (2021.12)"
+  ],
+  "required_followups": [
+    "직접 evidence가 없는 risk metric 확인 필요: litigation, sanction, unfaithful_disclosure, trading_halt_warning"
+  ],
+  "data_gaps": [
+    "litigation",
+    "sanction",
+    "unfaithful_disclosure",
+    "trading_halt_warning"
+  ],
+  "dma_inputs_preview": {
+    "data_coverage": 0.5556,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 4
+  },
+  "responsibility_boundary": {
+    "collects_company_universe_risk": true,
+    "collects_jb_affiliate_own_risk": false,
+    "note": "Risk Intake는 30개 반도체 기업의 감사의견·계속기업·소송·제재·불성실공시·거래정지 등 hard-gate 리스크를 수집한다. JB 5개 계열사 자체 리스크는 JB Business Intake의 법령/API·FISIS·공개문서 기준으로 관리한다."
+  },
+  "output_files": {
+    "bundle_json": "data/반도체/어보브반도체/risk/intake/risk_intake_bundle.json",
+    "bundle_md": "data/반도체/어보브반도체/risk/intake/risk_intake_bundle.md",
+    "events_csv": "data/반도체/어보브반도체/risk/intake/risk_source_events.csv",
+    "source_map_json": "data/반도체/어보브반도체/risk/intake/risk_source_map.json"
+  }
+}

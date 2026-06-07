@@ -1,20 +1,3 @@
-"""Law target mapping for JB Business/Fit Agent.
-
-This module does not call the law API by itself. It defines which legal,
-regulatory, manual, or agent-reference target should be searched or checked
-for each JB affiliate and each Deal Role so that a later API client or intake
-runner can fetch the actual reference metadata.
-
-Design boundary
----------------
-- No API key is stored here.
-- No final approve/conditional/supplement/reject decision is made here.
-- The mapping is used by JB Business/Fit Agent and Auditor Step 3
-  (Policy/Affiliate Fit) as a lookup plan.
-- Labels such as approve_candidate or reject_candidate are handled in
-  affiliate_policy.py, not here.
-"""
-
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

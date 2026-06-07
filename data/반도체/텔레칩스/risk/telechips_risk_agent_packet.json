@@ -1,0 +1,1977 @@
+{
+  "agent": "risk",
+  "agent_name": "risk",
+  "agent_display_name": "Risk Agent",
+  "status": "RISK_AGENT_READY",
+  "created_at": "2026-06-07T17:21:05",
+  "company_dir": "telechips",
+  "company": "텔레칩스",
+  "company_name": "텔레칩스",
+  "field": "반도체",
+  "industry_type": "jb_future_deal_screening",
+  "source_intake_bundle": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+  "summary": "elevated risk evidence 13건이 확인되었습니다(audit_opinion, litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+  "domain_label": "caution",
+  "domain_signal": -0.65,
+  "decision_opinion": "최종 판단 아님; Auditor/Chair 재검증 필요",
+  "is_final_decision": false,
+  "final_decision_owner": "Auditor Step 3~4 and Chair",
+  "risk_interpretation": {
+    "hard_gate_count": 0,
+    "elevated_count": 13,
+    "watch_count": 77,
+    "interpretation_scope": "Risk Intake evidence interpretation only",
+    "collects_jb_affiliate_own_risk": false
+  },
+  "hard_gate_count": 0,
+  "elevated_count": 13,
+  "metric_snapshots": [
+    {
+      "name": "audit_opinion",
+      "display_name": "감사의견",
+      "purpose": "은행·캐피탈 여신 hard-gate 및 자산운용 편입 제한 여부를 확인하는 감사 신뢰성 지표",
+      "value": 18,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "interpretation": "elevated_risk_evidence_found",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도",
+        "적정의견"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 2,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20260323",
+          "rcept_no": "20260323900223",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223",
+          "snippet": "g-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 텔레칩스/감사보고서 제출/(2026.03.23)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323900223",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260323",
+          "rcept_no": "20260323900223",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223",
+          "snippet": "ign:left; } 텔레칩스/감사보고서 제출/(2026.03.23)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 367,539,039,334 377,882,056,447 - 부채총계 224,563,422,453 176,140,255,487 - 자본총계 142,975",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323900223",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20250321",
+          "rcept_no": "20250321900389",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389",
+          "snippet": "g-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 텔레칩스/감사보고서 제출/(2025.03.21)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250321900389",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20250321",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250321",
+          "rcept_no": "20250321900389",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389",
+          "snippet": "ign:left; } 텔레칩스/감사보고서 제출/(2025.03.21)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 377,882,056,447 374,790,992,226 - 부채총계 176,140,255,487 128,593,931,575 - 자본총계 201",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250321900389",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20250321",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20240320",
+          "rcept_no": "20240320900331",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900331",
+          "snippet": "g-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 텔레칩스/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320900331",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900331"
+            },
+            "keyword": "감사의견"
+          }
+        }
+      ]
+    },
+    {
+      "name": "going_concern",
+      "display_name": "계속기업 불확실성",
+      "purpose": "계속기업 관련 중요한 불확실성 존재 여부를 확인하는 존속가능성 지표",
+      "value": 10,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "계속기업",
+        "유동성 위험",
+        "중요한 불확실성"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20260323",
+          "rcept_no": "20260323900223",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223",
+          "snippet": "x; padding-bottom:0px; text-align:left; } 텔레칩스/감사보고서 제출/(2026.03.23)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 367,539,039,334 377,882,056,447 - 부채총계 224,563,422,",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323900223",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20250321",
+          "rcept_no": "20250321900389",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389",
+          "snippet": "x; padding-bottom:0px; text-align:left; } 텔레칩스/감사보고서 제출/(2025.03.21)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 377,882,056,447 374,790,992,226 - 부채총계 176,140,",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250321900389",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20250321",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20240320",
+          "rcept_no": "20240320900331",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900331",
+          "snippet": "; padding-bottom:0px; text-align:left; } 텔레칩스/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 374,790,992,226 310,172,455,065 - 부채총계 128,593,",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320900331",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900331"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출 / 계속기업",
+          "date": "20230321",
+          "rcept_no": "20230321900276",
+          "report_nm": "감사보고서제출",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321900276",
+          "snippet": "px; padding-bottom:0px; text-align:left; } 텔레칩스/감사보고서 제출/(2023.03.21)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 -감사의견 적정 적정 -계속기업 존속불확실성 사유 해당여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) -자산총계 310,172,455,065 207,258,706,858 -부채총계 140,502,519,150 100,981,979,393 -자본총계 169,669,9",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20230321900276",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20230321",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321900276"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 계속기업",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "내용 - 5.위험관리 및 파생거래'를 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견(검토의견 포함한다. 이하 이 조에서 같다)을 다음의 표에 따라 기재한다. 1. 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제27기 감사보고서 신한회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 개발비 인식 및 평가 연결감사보고서 신한회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 개발비 인식 및 평가 제26기 감사보고서 신한회계법인 적정의견 해당사항 없음",
+          "matched_keywords": [
+            "계속기업",
+            "중요한 불확실성"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "계속기업"
+          }
+        }
+      ]
+    },
+    {
+      "name": "litigation",
+      "display_name": "소송·분쟁·횡령·배임",
+      "purpose": "소송·분쟁·횡령·배임 등 평판·법적 손실 가능성을 확인하는 사건 지표",
+      "value": 17,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "interpretation": "elevated_risk_evidence_found",
+      "matched_keywords": [
+        "분쟁",
+        "소송",
+        "손해배상",
+        "우발부채",
+        "우발채무",
+        "피소"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 10,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "litigation",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "date": "20240910",
+          "rcept_no": "20240910900545",
+          "report_nm": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+          "snippet": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "matched_keywords": [
+            "소송"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240910900545",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20240910",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "litigation",
+          "event_type": "disclosure_title_keyword",
+          "title": "소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "date": "20240910",
+          "rcept_no": "20240910900539",
+          "report_nm": "소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539",
+          "snippet": "소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "matched_keywords": [
+            "소송"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240910900539",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "소송등의제기ㆍ신청(일정금액이상의청구)              ",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20240910",
+            "rm": "코정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 소송",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "목에 대해서는 기재를 생략하였습니다.(2) 대금 미수령 사유- 해당사항 없습니다.(3) 향후 추진계획- 당사는 상기 SoC 개발 계약과 관련하여 진행기준에 따라 매출을 인식하고 있으며, 대금수령은 계약서에 기재되어 있는 일정에 따라 요청 및 수령할 계획입니다. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 등 [계약 위반 및 계약상 배상 청구 소송] 구분 내용 소제기일 2024-09-06 소송당사자 - 원고 : DivX, LLC- 피고 : (주)텔레칩스 소송의 내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습",
+          "matched_keywords": [
+            "소송",
+            "우발부채"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "소송"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 분쟁",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "이자⑦ 법원이 적절하고 정당하다고 인정하는 기타 및 추가적인 구제조치 진행상황 2024년 9월 6일 소제기2025년 12월 19일 합의서 체결 향후 소송일정 및 회사의 대응방안 - 향후 소송결과에 따라 회사의 영업, 재무, 경영 등에 미칠 영향 2025년 12월 19일 텔레칩스와 DivX 양사 간 계약 분쟁을 원만히 해결하고, 라이선스 계약을 갱신하기로 합의하였습니다. 나. 견질 또는 담보용 어음ㆍ수표 현황 - 해당사항 없습니다. 다. 채무보증 현황 - 해당사항 없습니다. 라. 채무인수약정 현황 - 해당사항 없습니다. 마. 그 밖의 우발채무 등 - 해당사항 없습니다. 3. 제재 등과 관련된 사항 - 해당사",
+          "matched_keywords": [
+            "소송",
+            "분쟁",
+            "우발채무"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "분쟁"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 손해배상",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "4-09-06 소송당사자 - 원고 : DivX, LLC- 피고 : (주)텔레칩스 소송의 내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다.[Divx의 청구 내용]① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액)④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으로 행",
+          "matched_keywords": [
+            "소송",
+            "손해배상"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "elevated",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "손해배상"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sanction",
+      "display_name": "제재·과징금·벌금",
+      "purpose": "제재·과징금·영업정지 등 규제·준법 리스크를 확인하는 사건 지표",
+      "value": 3,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "제재"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 3,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "sanction",
+          "event_type": "section_or_no_adverse_evidence_snippet",
+          "title": "사업보고서 (2025.12) / 제재",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "스와 DivX 양사 간 계약 분쟁을 원만히 해결하고, 라이선스 계약을 갱신하기로 합의하였습니다. 나. 견질 또는 담보용 어음ㆍ수표 현황 - 해당사항 없습니다. 다. 채무보증 현황 - 해당사항 없습니다. 라. 채무인수약정 현황 - 해당사항 없습니다. 마. 그 밖의 우발채무 등 - 해당사항 없습니다. 3. 제재 등과 관련된 사항 - 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항- 해당사항 없습니다. XII. 상세표 1. 연결대상 종속회사 현황(상세) ☞ 본문 위치로 이동 (단위 : 백만원) 상호 설립일 주소 주요사업 최근사업연도말자산총액 지배관계 근",
+          "matched_keywords": [
+            "제재"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "subsidiary_material_event",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "제재"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "sanction",
+          "event_type": "section_or_no_adverse_evidence_snippet",
+          "title": "사업보고서 (2024.12) / 제재",
+          "date": "20250321",
+          "rcept_no": "20250321000704",
+          "report_nm": "사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+          "snippet": "기 소송의 결과에 대한 합리적인 예측은 불가능하고, 자원의 유출금액 및 시기 또한 불확실합니다. 나. 견질 또는 담보용 어음ㆍ수표 현황 - 해당사항 없습니다. 다. 채무보증 현황 - 해당사항 없습니다. 라. 채무인수약정 현황 - 해당사항 없습니다. 마. 그 밖의 우발채무 등 - 해당사항 없습니다. 3. 제재 등과 관련된 사항 - 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항- 해당사항 없습니다. 나. 합병등의 사후정보 (1) 자산양수도 - 타법인 주식 및 출자증권 양도 결정당사는 2022년 4월 22일 타법인 주식 및 출자증권 양수 결정에 대한",
+          "matched_keywords": [
+            "제재"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250321000704",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2024.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20250321",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704"
+            },
+            "keyword": "제재"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "sanction",
+          "event_type": "section_or_no_adverse_evidence_snippet",
+          "title": "사업보고서 (2023.12) / 제재",
+          "date": "20240320",
+          "rcept_no": "20240320001106",
+          "report_nm": "사업보고서 (2023.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
+          "snippet": "해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 당사는 주요사항보고서 및 한국거래소 공시를 통해 공시한 사항이 보고서 제출일까지 이행이 완료되지 않았거나 주요내용이 변경된 신고사항이 없습니다. 2. 우발부채 등에 관한 사항 해당사항 없습니다. 3. 제재 등과 관련된 사항 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항 해당사항 없습니다. 나. 합병등의 사후정보 (1) 자산양수도 - 타법인 주식 및 출자증권 양도 결정당사는 2022년 4월 22일 타법인 주식 및 출자증권 양수 결정에 대한 주요사",
+          "matched_keywords": [
+            "제재"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320001106",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2023.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20240320",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
+            },
+            "keyword": "제재"
+          }
+        }
+      ]
+    },
+    {
+      "name": "unfaithful_disclosure",
+      "display_name": "불성실공시",
+      "purpose": "불성실공시 지정 여부를 확인하는 공시 신뢰성 지표",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": true,
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 0,
+      "source_refs": []
+    },
+    {
+      "name": "trading_halt_warning",
+      "display_name": "거래정지·관리종목·투자주의/경고/위험",
+      "purpose": "거래정지·관리종목·투자주의/경고/위험 등 시장조치 지표",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": true,
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 0,
+      "source_refs": []
+    },
+    {
+      "name": "restatement_correction_events",
+      "display_name": "회계오류·정정공시·재무제표 재작성",
+      "purpose": "정정공시·재작성 기반 재무보고 신뢰성 및 정보품질 보조 지표",
+      "value": 15,
+      "unit": "events_or_snippets",
+      "period": "20240910",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "interpretation": "elevated_risk_evidence_found",
+      "matched_keywords": [
+        "기재정정",
+        "정정 전",
+        "정정 후",
+        "정정신고"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 1,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "date": "20240910",
+          "rcept_no": "20240910900545",
+          "report_nm": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+          "snippet": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240910900545",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20240910",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]의결권대리행사권유참고서류",
+          "date": "20240320",
+          "rcept_no": "20240320000138",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138",
+          "snippet": "[기재정정]의결권대리행사권유참고서류",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240320000138",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "[기재정정]의결권대리행사권유참고서류",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20240320",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주주총회소집공고",
+          "date": "20240320",
+          "rcept_no": "20240320000128",
+          "report_nm": "[기재정정]주주총회소집공고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000128",
+          "snippet": "[기재정정]주주총회소집공고",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240320000128",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "[기재정정]주주총회소집공고",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20240320",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000128"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주주총회소집공고",
+          "date": "20230321",
+          "rcept_no": "20230321000373",
+          "report_nm": "[기재정정]주주총회소집공고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321000373",
+          "snippet": "[기재정정]주주총회소집공고",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20230321000373",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "[기재정정]주주총회소집공고",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20230321",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321000373"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]신규시설투자등",
+          "date": "20230214",
+          "rcept_no": "20230214901264",
+          "report_nm": "[기재정정]신규시설투자등",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230214901264",
+          "snippet": "[기재정정]신규시설투자등",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20230214901264",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "[기재정정]신규시설투자등",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20230214",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230214901264"
+          }
+        }
+      ]
+    },
+    {
+      "name": "internal_control_weakness_events",
+      "display_name": "내부회계관리제도 실제 취약점",
+      "purpose": "실제 내부회계관리제도 비적정·취약점·미비점 기반 정보품질 보조 지표",
+      "value": 10,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "내부통제",
+        "내부회계관리제도",
+        "내부회계관리제도 검토의견 비적정"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260323",
+          "rcept_no": "20260323900223",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223",
+          "snippet": "ign:left; } 텔레칩스/감사보고서 제출/(2026.03.23)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 367,539,039,334 377,882,056,447 - 부채총계 224,563,422,453 176,140,255,487 - 자본총계 142,975",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323900223",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323900223"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250321",
+          "rcept_no": "20250321900389",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389",
+          "snippet": "ign:left; } 텔레칩스/감사보고서 제출/(2025.03.21)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 377,882,056,447 374,790,992,226 - 부채총계 176,140,255,487 128,593,931,575 - 자본총계 201",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250321900389",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20250321",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321900389"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20240320",
+          "rcept_no": "20240320900331",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900331",
+          "snippet": "gn:left; } 텔레칩스/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 374,790,992,226 310,172,455,065 - 부채총계 128,593,931,575 140,502,519,150 - 자본총계 246",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320900331",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900331"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출 / 내부회계관리제도",
+          "date": "20230321",
+          "rcept_no": "20230321900276",
+          "report_nm": "감사보고서제출",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321900276",
+          "snippet": "402,158 5. 연결대상 종속회사 수(단위 : 사) 5 5 6. 주요종속회사 수(단위 : 사) 0 0 [개별/별도재무제표 관련 감사의견 및 재무내용] 1. 감사의견 및 재무내용 당해사업연도 직전사업연도 가. 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 검토의견 비적정 등 여부 미해당 미해당 나. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 다. 주요 재무내용(단위 : 원) - 자산총계 309,815,853,647 206,781,174,779 - 부채총계 140,145,917,732 100,504,447,314 - 자본총계 16",
+          "matched_keywords": [
+            "내부회계관리제도",
+            "내부회계관리제도 검토의견 비적정"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20230321900276",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "감사보고서제출",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20230321",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321900276"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 내부회계관리제도",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 경영진의 내부회계 관리제도 효과성 평가 결과 사업연도 구분 운영실태 보고서보고일자 평가 결론 중요한취약점 시정조치계획 등 제27기 내부회계관리제도 2026.02.10 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제26기 내부회계관리제도 2025.02.13 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제25기 내부회계관리제도 2024.02",
+          "matched_keywords": [
+            "내부회계관리제도",
+            "내부통제"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        }
+      ]
+    },
+    {
+      "name": "financing_overhang_events",
+      "display_name": "CB/BW/유상증자 등 투자조건·희석 이벤트",
+      "purpose": "CB/BW/유상증자 등 투자조건·희석 이벤트의 source_ref를 Valuation/JB Investment에 넘기는 지표",
+      "value": 17,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "신주인수권부사채",
+        "유상증자",
+        "전환가액",
+        "전환사채",
+        "제3자배정",
+        "주식매수선택권"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주요사항보고서(유상증자결정)",
+          "date": "20220517",
+          "rcept_no": "20220517000242",
+          "report_nm": "주요사항보고서(유상증자결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220517000242",
+          "snippet": "주요사항보고서(유상증자결정)",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20220517000242",
+            "corp_code": "00423177",
+            "corp_name": "텔레칩스",
+            "stock_code": "054450",
+            "report_nm": "주요사항보고서(유상증자결정)",
+            "flr_nm": "텔레칩스",
+            "rcept_dt": "20220517",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220517000242"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 전환사채",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "- - - 액면금액 - - - - - 자본금 - - - - - 합계 자본금 7,572 7,572 7,572 6,928 6,753 주1) 당사는 2022년도중 유상증자를 통해 보통주 350,000주를 발행하여 175백만원의 자본금이 증가하였습니다.주2) 2023년도중 당사가 2021년 1월 14일 발행한 전환사채 전환에 따라 보통주 1,288,322주가 추가 상장되어 644백만원의 자본금이 증가하였습니다. 4. 주식의 총수 등 가. 주식의 총수 현황 동 보고서 작성기준일 현재 발행할 주식의 총수는 30,000,000주이며, 현재까지 발행한 주식의 총수는 15,144,233주이고, 유통주식수는 상법 341조의2의",
+          "matched_keywords": [
+            "전환사채",
+            "유상증자"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "전환사채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 유상증자",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "2025.08.012025.09.11 종속회사 TELECHIPS SHENZHEN CO., LTD 설립 벤처기업 재확인 (연구개발기업 - 기술보증기금) INNO-BIZ 기업 재선정(중소벤처기업부) 종속회사 TELECHIPS SHANGHAI CO., LTD 추가출자(증자금액 USD 80,000) 제3자배정 유상증자(주식수 350,000주, 발행가액 17,670원) 본사 이전 (경기도 성남시 수정구 금토동) 제60회 무역의 날 1억불 수출탑 수상 (한국무역협회) 종속회사 TELECHIPS USA INC. 청산 종속회사 (주)마인드인테크 청산 2025 대한민국 일자리 으뜸기업 선정 (고용노동부) 3. 자본금 변동사항",
+          "matched_keywords": [
+            "유상증자",
+            "제3자배정"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "유상증자"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 제3자배정",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": ".01.022025.08.012025.09.11 종속회사 TELECHIPS SHENZHEN CO., LTD 설립 벤처기업 재확인 (연구개발기업 - 기술보증기금) INNO-BIZ 기업 재선정(중소벤처기업부) 종속회사 TELECHIPS SHANGHAI CO., LTD 추가출자(증자금액 USD 80,000) 제3자배정 유상증자(주식수 350,000주, 발행가액 17,670원) 본사 이전 (경기도 성남시 수정구 금토동) 제60회 무역의 날 1억불 수출탑 수상 (한국무역협회) 종속회사 TELECHIPS USA INC. 청산 종속회사 (주)마인드인테크 청산 2025 대한민국 일자리 으뜸기업 선정 (고용노동부) 3. 자본금",
+          "matched_keywords": [
+            "유상증자",
+            "제3자배정"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "제3자배정"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 주식매수선택권",
+          "date": "20260323",
+          "rcept_no": "20260323001001",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+          "snippet": "불구하고 다음 각 호의 어느 하나에 해당하는 경우 이사회 결의로 주주 이외의 자에게 신주를 배정할 수 있다. 1. 발행주식총수의 100분의 50을 초과 하지 않는 범위내에서자본시장과 금융투자업에 관한 법률 제165조의6에 따라 일반공모 증자방식으로 신주를 발행하는 경우 2. 상법 제542조의3에 따른 주식매수선택권의 행사로 인하여 신주를 발행하는 경우 3. 발행하는 주식총수의 100분의 20 범위 내에서 우리사주조합원에게 주식을 우선배정하는 경우 4. 근로복지기본법 제39조의 규정에 의한 우리사주매수선택권의 행사로 인하여 신주를 발행하는 경우 5. 발행주식총수의 100분의 20을 초과하지 않는 범위내에서 긴급한",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323001001",
+              "corp_code": "00423177",
+              "corp_name": "텔레칩스",
+              "stock_code": "054450",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "텔레칩스",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001"
+            },
+            "keyword": "주식매수선택권"
+          }
+        }
+      ]
+    }
+  ],
+  "hard_gate_events": [],
+  "elevated_events": [
+    {
+      "metric_key": "audit_opinion",
+      "metric_name": "감사의견",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2025.12) / 내부회계관리제도",
+      "date": "20260323",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20260323001001",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+      "authority_score": 0.95,
+      "snippet": "사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 경영진의 내부회계 관리제도 효과성 평가 결과 사업연도 구분 운영실태 보고서보고일자 평가 결론 중요한취약점 시정조치계획 등 제27기 내부회계관리제도 2026.02.10 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제26기 내부회계관리제도 2025.02.13 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제25기 내부회계관리제도 2024.02"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2025.12) / 손해배상",
+      "date": "20260323",
+      "matched_keywords": [
+        "소송",
+        "손해배상"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20260323001001",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+      "authority_score": 0.95,
+      "snippet": "4-09-06 소송당사자 - 원고 : DivX, LLC- 피고 : (주)텔레칩스 소송의 내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다.[Divx의 청구 내용]① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액)④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으로 행"
+    },
+    {
+      "metric_key": "audit_opinion",
+      "metric_name": "감사의견",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2024.12) / 내부회계관리제도",
+      "date": "20250321",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20250321000704",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "authority_score": 0.95,
+      "snippet": "사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 경영진의 내부회계 관리제도 효과성 평가 결과 사업연도 구분 운영실태 보고서보고일자 평가 결론 중요한취약점 시정조치계획 등 제26기 내부회계관리제도 2025.02.13 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제25기 내부회계관리제도 2024.02.14 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제24기 내부회계관리제도 2023.02"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2024.12) / 소송",
+      "date": "20250321",
+      "matched_keywords": [
+        "소송",
+        "피소",
+        "우발부채"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20250321000704",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "authority_score": 0.95,
+      "snippet": "공시된 금액을 기준으로 계산합니다. 당기말 및 전기말 현재 부채비율은 다음과 같습니다. (단위: 백만원, %) 구 분 당 기 말 전 기 말 부 채 176,140 128,594 자 본 201,742 246,197 부채비율 87.31% 52.23% 36. 우발부채보고기간종료일 현재 연결회사는 피소된 1건의 소송사건이 계류 중에 있습니다. 원고 DivX는 미국 캘리포니아주 상급법원에 지배회사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 소송을 제기하였습니다. 상기 소송의 결과에 대한 합리적인 예측은 불가능하고 자원의 유출금액 및 시기 또한 불확실합니다. 37. 부문별 정보 37-1. 영업부문별"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2024.12) / 피소",
+      "date": "20250321",
+      "matched_keywords": [
+        "소송",
+        "피소",
+        "우발부채"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20250321000704",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "authority_score": 0.95,
+      "snippet": "은 재무제표의 공시된 금액을 기준으로 계산합니다. 당기말 및 전기말 현재 부채비율은 다음과 같습니다. (단위: 백만원, %) 구 분 당 기 말 전 기 말 부 채 176,140 128,594 자 본 201,742 246,197 부채비율 87.31% 52.23% 36. 우발부채보고기간종료일 현재 연결회사는 피소된 1건의 소송사건이 계류 중에 있습니다. 원고 DivX는 미국 캘리포니아주 상급법원에 지배회사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 소송을 제기하였습니다. 상기 소송의 결과에 대한 합리적인 예측은 불가능하고 자원의 유출금액 및 시기 또한 불확실합니다. 37. 부문별 정보 37-"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2024.12) / 손해배상",
+      "date": "20250321",
+      "matched_keywords": [
+        "소송",
+        "손해배상"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20250321000704",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "authority_score": 0.95,
+      "snippet": "09-06 소송당사자 - 원고 : DivX, LLC- 피고 : (주)텔레칩스 소송의 내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다. [Divx의 청구 내용] ① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상 ② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상 ③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액) ④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "disclosure_title_keyword",
+      "event_scope": "issuer_direct_or_market_event",
+      "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+      "date": "20240910",
+      "matched_keywords": [
+        "소송"
+      ],
+      "source_type": "dart_api_list",
+      "rcept_no": "20240910900545",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+      "authority_score": 0.9,
+      "snippet": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "disclosure_title_keyword",
+      "event_scope": "issuer_direct_or_market_event",
+      "title": "소송등의제기ㆍ신청(일정금액이상의청구)              ",
+      "date": "20240910",
+      "matched_keywords": [
+        "소송"
+      ],
+      "source_type": "dart_api_list",
+      "rcept_no": "20240910900539",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539",
+      "authority_score": 0.9,
+      "snippet": "소송등의제기ㆍ신청(일정금액이상의청구)"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)               / 소송",
+      "date": "20240910",
+      "matched_keywords": [
+        "소송"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20240910900545",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+      "authority_score": 0.95,
+      "snippet": "ration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 텔레칩스/소송등의제기ㆍ신청(일정금액 이상의 청구)/(2024.09.10)소송등의제기ㆍ신청(일정금액 이상의 청구) 정정신고(보고) 정정일자 2024-09-10 1. 정정관련 공시서류 소송 등의 제기·신청 2. 정정관련 공시서류제출일 2024-09-10 3. 정정사유 사건번호 정정 4. 정정사항 정정항목 정정전 정정후"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)               / 손해배상",
+      "date": "20240910",
+      "matched_keywords": [
+        "소송",
+        "손해배상"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20240910900545",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+      "authority_score": 0.95,
+      "snippet": "상 청구 사건번호 24CU009820C 2. 원고ㆍ신청인 DivX, LLC 3. 청구내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다. [Divx의 청구 내용] ① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상 ② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상 ③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액) ④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "소송등의제기ㆍ신청(일정금액이상의청구)               / 소송",
+      "date": "20240910",
+      "matched_keywords": [
+        "소송"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20240910900539",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539",
+      "authority_score": 0.95,
+      "snippet": "ration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 텔레칩스/소송등의제기ㆍ신청(일정금액 이상의 청구)/(2024.09.10)소송등의제기ㆍ신청(일정금액 이상의 청구) 소송 등의 제기ㆍ신청(일정금액 이상의 청구) 1. 사건의 명칭 계약 위반 및 계약상 배상 청구 사건번호 24CU0098 2. 원고ㆍ신청인 DivX, LLC 3. 청구내용 DivX는 미국 캘리포니아주 상급법"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "소송등의제기ㆍ신청(일정금액이상의청구)               / 손해배상",
+      "date": "20240910",
+      "matched_keywords": [
+        "소송",
+        "손해배상"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20240910900539",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539",
+      "authority_score": 0.95,
+      "snippet": "상 배상 청구 사건번호 24CU0098 2. 원고ㆍ신청인 DivX, LLC 3. 청구내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다. [Divx의 청구 내용] ① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상 ② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상 ③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액) ④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으"
+    },
+    {
+      "metric_key": "restatement_correction_events",
+      "metric_name": "회계오류·정정공시·재무제표 재작성",
+      "risk_level": "elevated",
+      "event_type": "disclosure_title_keyword",
+      "event_scope": "issuer_direct_or_market_event",
+      "title": "[기재정정]사업보고서 (2021.12)",
+      "date": "20220713",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "source_type": "dart_api_list",
+      "rcept_no": "20220713000164",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220713000164",
+      "authority_score": 0.9,
+      "snippet": "[기재정정]사업보고서 (2021.12)"
+    }
+  ],
+  "watch_events_summary": {
+    "total_watch_events": 77,
+    "by_metric": {
+      "restatement_correction_events": 14,
+      "financing_overhang_events": 17,
+      "internal_control_weakness_events": 10,
+      "audit_opinion": 16,
+      "going_concern": 10,
+      "litigation": 7,
+      "sanction": 3
+    },
+    "by_source_type": {
+      "dart_api_list": 12,
+      "dart_api_document": 65
+    }
+  },
+  "key_findings": [
+    "elevated risk evidence 13건이 확인되었습니다(audit_opinion, litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
+    "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 15건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 10건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_thesis": [
+    "elevated risk evidence 13건이 확인되었습니다(audit_opinion, litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
+    "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 15건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 10건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_risks": [
+    "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+    "소송등의제기ㆍ신청(일정금액이상의청구)              ",
+    "[기재정정]사업보고서 (2021.12)",
+    "사업보고서 (2025.12) / 내부회계관리제도",
+    "사업보고서 (2025.12) / 손해배상",
+    "elevated 확인: 감사의견 / 사업보고서 (2025.12) / 내부회계관리제도",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 손해배상",
+    "elevated 확인: 감사의견 / 사업보고서 (2024.12) / 내부회계관리제도",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2024.12) / 소송",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2024.12) / 피소"
+  ],
+  "risks": [
+    "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
+    "소송등의제기ㆍ신청(일정금액이상의청구)              ",
+    "[기재정정]사업보고서 (2021.12)",
+    "사업보고서 (2025.12) / 내부회계관리제도",
+    "사업보고서 (2025.12) / 손해배상",
+    "elevated 확인: 감사의견 / 사업보고서 (2025.12) / 내부회계관리제도",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 손해배상",
+    "elevated 확인: 감사의견 / 사업보고서 (2024.12) / 내부회계관리제도",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2024.12) / 소송",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2024.12) / 피소"
+  ],
+  "condition_candidates": [
+    "elevated 사건별 source_ref 원문 확인 후 조건부 승인 또는 유보 사유로 반영할지 Auditor Step 3에서 재판정",
+    "정정공시·재작성 관련 항목은 재무제표 수치, 감사보고서, 주요 투자조건 변경 여부를 원문 기준으로 재검증",
+    "CB/BW/유상증자 등은 Valuation Agent에서 희석률·전환가능주식수·오버행 영향을 계산"
+  ],
+  "required_followups": [
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning"
+  ],
+  "data_gaps": [
+    "unfaithful_disclosure",
+    "trading_halt_warning",
+    "직접 evidence 미검출 또는 missing metric: 불성실공시, 거래정지·관리종목·투자주의/경고/위험"
+  ],
+  "affiliate_implications": {
+    "bank": [
+      "감사의견·계속기업 관련 신호는 은행/캐피탈 심사의 자료 신뢰성 및 상환능력 검증 우선순위를 높입니다.",
+      "소송·제재 사건은 보완자료 요청, 약정조건, 법무 검토의 핵심 근거입니다.",
+      "정정공시·내부회계 신호는 여신심사 자료 신뢰성 확인 및 추가 증빙 요청 근거입니다."
+    ],
+    "capital": [
+      "직접적인 계열사 제한 신호는 확인되지 않았으며, Auditor/Chair에서 타 Agent 결과와 결합해 판단합니다."
+    ],
+    "asset_management": [
+      "직접적인 계열사 제한 신호는 확인되지 않았으며, Auditor/Chair에서 타 Agent 결과와 결합해 판단합니다."
+    ],
+    "investment": [
+      "정정공시·내부회계 취약점 신호는 투자 전 실사에서 재무보고 신뢰성 재검증 항목으로 사용됩니다."
+    ],
+    "holding_company": [
+      "소송·제재 사건은 JB금융지주의 평판·내부통제 관제 입력으로 사용됩니다."
+    ]
+  },
+  "source_boundary": {
+    "uses_dart_audit_report": true,
+    "uses_dart_disclosures": true,
+    "uses_kind_krx_market_actions": true,
+    "uses_local_warning_csv": true,
+    "collects_jb_affiliate_own_risk": false,
+    "does_not_recompute_finance_or_valuation": true
+  },
+  "collection_status_summary": {
+    "dart_status": "success",
+    "kind_status": "success",
+    "kind_dynamic_status": "verified_no_match",
+    "local_warning_csv_status": "verified_no_match"
+  },
+  "quality_checks": {
+    "overall_collection_pipeline": {
+      "status": "정상",
+      "basis": "DART status가 success이면 corp_code, 공시목록, 본문 후보 수집이 연결된 상태로 본다."
+    },
+    "dart_corp_code_mapping": {
+      "status": "정상",
+      "corp_code": "00423177",
+      "resolved_corp_code": "00423177"
+    },
+    "dart_disclosure_list_collection": {
+      "status": "정상",
+      "used_disclosure_rows_count": 120,
+      "disclosure_rows_count": 157
+    },
+    "dart_document_text_extraction": {
+      "status": "정상",
+      "text_extracted_document_count": 10,
+      "selected_document_count": 10
+    },
+    "risk_source_ref_collection": {
+      "status": "정상",
+      "covered_metrics": [
+        "audit_opinion",
+        "going_concern",
+        "litigation",
+        "sanction",
+        "financing_overhang_events",
+        "restatement_correction_events",
+        "internal_control_weakness_events"
+      ],
+      "note": "감사의견/계속기업/소송/제재/희석 이벤트/정정공시/내부회계 실제 취약점 source_ref 또는 본문 watch snippet 수집 여부"
+    },
+    "restatement_correction_event_collection": {
+      "status": "정상_정보품질_정정공시_evidence_확인",
+      "value": 15,
+      "risk_label": "caution",
+      "hard_gate_count": 0,
+      "elevated_count": 1,
+      "note": "재무제표 재작성·정정공시는 내부통제 취약점 및 정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 단순 첨부/표기 정정은 watch로 제한하고, 재무제표·감사보고서·정기보고서·주요사항보고서 핵심 조건 정정은 elevated로 분류한다."
+    },
+    "internal_control_weakness_event_collection": {
+      "status": "정상_내부회계_실제취약점_evidence_확인",
+      "value": 10,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "내부회계관리제도 실제 취약점은 재무보고 부정위험·주가 급락위험·정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 비적정 등 여부 미해당/-/미기재 같은 표준 확인 문구는 watch로 제한하고, 실제 비적정·중대한 취약점·유의적 미비점만 elevated로 분류한다. hard_gate는 만들지 않는다."
+    },
+    "unfaithful_disclosure_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "trading_halt_warning_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "kind_dynamic_table_collection": {
+      "status": "정상_동적테이블_행단위_검증_verified_no_match",
+      "kind_dynamic_status": "verified_no_match",
+      "matched_rows": 0,
+      "file_count": 1,
+      "table_count": 1,
+      "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
+    },
+    "sanction_actual_case_filter": {
+      "status": "정상_섹션제목은_watch_처리",
+      "value": 3,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "제재 등과 관련된 사항 같은 목차/섹션 제목은 caution으로 올리지 않고 watch/neutral로만 기록한다."
+    },
+    "audit_internal_control_standard_phrase_filter": {
+      "status": "정상_표준문구는_watch_처리",
+      "note": "내부회계관리제도 비적정 등 여부가 미해당/미기재/-로 표시되는 표준 문구는 key_risks에 올리지 않고 watch로만 기록한다. 실제 비적정·중대한 취약점·유의적 미비점 문구가 있을 때만 elevated로 분류한다."
+    },
+    "regular_disclosure_noise_filter": {
+      "status": "정상_정기공시_단어내부오탐_watch처리",
+      "note": "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구 공시는 실제 소송·분쟁 사건이 아니므로 watch로 제한한다. 유무기소재/무기소재/소재LAB장처럼 단어 내부에 포함된 '기소'도 실제 형사기소 문맥이 없으면 watch로 처리한다."
+    },
+    "hard_gate_precision_filter": {
+      "status": "정상_기술적거래정지_확정사건분리",
+      "note": "v1.13 기준 hard_gate는 모회사 직접 횡령·배임혐의발생, 모회사 직접 영업정지, 국내 상장폐지/상장적격성 실질심사, 관리종목 지정, 불성실공시법인지정 확정, 실제 변형의견/계속기업 불확실성에 한정한다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지, 지정예고, 종속회사/자회사/해외시장 주요경영사항, 정기 하도급 공시, 단어 내부 기소 오탐은 hard_gate/elevated에서 제외 또는 완화한다."
+    }
+  },
+  "dma_inputs": {
+    "data_coverage": 0.7778,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 2
+  },
+  "claims": [
+    {
+      "claim_id": "risk.cl.domain_label",
+      "text": "텔레칩스의 Risk domain_label은 caution, domain_signal은 -0.65입니다. elevated risk evidence 13건이 확인되었습니다(audit_opinion, litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+      "evidence_ids": [
+        "risk.ev.intake_bundle",
+        "risk.ev.metric.01.audit_opinion",
+        "risk.ev.metric.02.going_concern",
+        "risk.ev.metric.03.litigation",
+        "risk.ev.metric.04.sanction",
+        "risk.ev.metric.07.restatement_correction_events",
+        "risk.ev.metric.08.internal_control_weakness_events",
+        "risk.ev.metric.09.financing_overhang_events"
+      ]
+    },
+    {
+      "claim_id": "risk.cl.elevated",
+      "text": "텔레칩스에서 elevated risk event 13건이 확인되었습니다.",
+      "evidence_ids": [
+        "risk.ev.event.01",
+        "risk.ev.event.02",
+        "risk.ev.event.03",
+        "risk.ev.event.04",
+        "risk.ev.event.05",
+        "risk.ev.event.06",
+        "risk.ev.event.07",
+        "risk.ev.event.08",
+        "risk.ev.event.09",
+        "risk.ev.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "risk.ev.intake_bundle",
+      "source_type": "risk_intake_bundle",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "risk_intake_bundle",
+      "value": "loaded",
+      "unit": null,
+      "period": "2026-06-07",
+      "snippet": "Risk Agent는 Risk Intake bundle의 metric_snapshots, events, quality_checks를 해석해 packet을 생성했습니다."
+    },
+    {
+      "evidence_id": "risk.ev.metric.01.audit_opinion",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "audit_opinion",
+      "value": 18,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "snippet": "감사의견: risk_label=caution, elevated=2, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.02.going_concern",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "going_concern",
+      "value": 10,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "snippet": "계속기업 불확실성: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.03.litigation",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "litigation",
+      "value": 17,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "snippet": "소송·분쟁·횡령·배임: risk_label=caution, elevated=10, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.04.sanction",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "sanction",
+      "value": 3,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "snippet": "제재·과징금·벌금: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.07.restatement_correction_events",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "restatement_correction_events",
+      "value": 15,
+      "unit": "events_or_snippets",
+      "period": "20240910",
+      "snippet": "회계오류·정정공시·재무제표 재작성: risk_label=caution, elevated=1, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.08.internal_control_weakness_events",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "internal_control_weakness_events",
+      "value": 10,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "snippet": "내부회계관리제도 실제 취약점: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.09.financing_overhang_events",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
+      "metric": "financing_overhang_events",
+      "value": 17,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "snippet": "CB/BW/유상증자 등 투자조건·희석 이벤트: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.event.01",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+      "metric": "audit_opinion",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20260323",
+      "snippet": "사업보고서 (2025.12) / 내부회계관리제도: 사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 경영진의 내부회계 관리제도 효과성 평가 결과 사업연도 구분 운영실태 보고서보고일자 평가 결론 중요한취약점 시정조치계획 등 제27기 내부회계관리제도 2026.02.10 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제26기 내부회계관리제도 2025.02.13 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제25기 내부회계관리제도 2024.02"
+    },
+    {
+      "evidence_id": "risk.ev.event.02",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001001",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20260323",
+      "snippet": "사업보고서 (2025.12) / 손해배상: 4-09-06 소송당사자 - 원고 : DivX, LLC- 피고 : (주)텔레칩스 소송의 내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다.[Divx의 청구 내용]① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액)④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으로 행"
+    },
+    {
+      "evidence_id": "risk.ev.event.03",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "metric": "audit_opinion",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20250321",
+      "snippet": "사업보고서 (2024.12) / 내부회계관리제도: 사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 경영진의 내부회계 관리제도 효과성 평가 결과 사업연도 구분 운영실태 보고서보고일자 평가 결론 중요한취약점 시정조치계획 등 제26기 내부회계관리제도 2025.02.13 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제25기 내부회계관리제도 2024.02.14 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 - - 연결내부회계관리제도 - - - - 제24기 내부회계관리제도 2023.02"
+    },
+    {
+      "evidence_id": "risk.ev.event.04",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20250321",
+      "snippet": "사업보고서 (2024.12) / 소송: 공시된 금액을 기준으로 계산합니다. 당기말 및 전기말 현재 부채비율은 다음과 같습니다. (단위: 백만원, %) 구 분 당 기 말 전 기 말 부 채 176,140 128,594 자 본 201,742 246,197 부채비율 87.31% 52.23% 36. 우발부채보고기간종료일 현재 연결회사는 피소된 1건의 소송사건이 계류 중에 있습니다. 원고 DivX는 미국 캘리포니아주 상급법원에 지배회사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 소송을 제기하였습니다. 상기 소송의 결과에 대한 합리적인 예측은 불가능하고 자원의 유출금액 및 시기 또한 불확실합니다. 37. 부문별 정보 37-1. 영업부문별"
+    },
+    {
+      "evidence_id": "risk.ev.event.05",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20250321",
+      "snippet": "사업보고서 (2024.12) / 피소: 은 재무제표의 공시된 금액을 기준으로 계산합니다. 당기말 및 전기말 현재 부채비율은 다음과 같습니다. (단위: 백만원, %) 구 분 당 기 말 전 기 말 부 채 176,140 128,594 자 본 201,742 246,197 부채비율 87.31% 52.23% 36. 우발부채보고기간종료일 현재 연결회사는 피소된 1건의 소송사건이 계류 중에 있습니다. 원고 DivX는 미국 캘리포니아주 상급법원에 지배회사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 소송을 제기하였습니다. 상기 소송의 결과에 대한 합리적인 예측은 불가능하고 자원의 유출금액 및 시기 또한 불확실합니다. 37. 부문별 정보 37-"
+    },
+    {
+      "evidence_id": "risk.ev.event.06",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000704",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20250321",
+      "snippet": "사업보고서 (2024.12) / 손해배상: 09-06 소송당사자 - 원고 : DivX, LLC- 피고 : (주)텔레칩스 소송의 내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다. [Divx의 청구 내용] ① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상 ② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상 ③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액) ④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으"
+    },
+    {
+      "evidence_id": "risk.ev.event.07",
+      "source_type": "dart_api_list",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20240910",
+      "snippet": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구) : [기재정정]소송등의제기ㆍ신청(일정금액이상의청구)"
+    },
+    {
+      "evidence_id": "risk.ev.event.08",
+      "source_type": "dart_api_list",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20240910",
+      "snippet": "소송등의제기ㆍ신청(일정금액이상의청구) : 소송등의제기ㆍ신청(일정금액이상의청구)"
+    },
+    {
+      "evidence_id": "risk.ev.event.09",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20240910",
+      "snippet": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구) / 소송: ration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 텔레칩스/소송등의제기ㆍ신청(일정금액 이상의 청구)/(2024.09.10)소송등의제기ㆍ신청(일정금액 이상의 청구) 정정신고(보고) 정정일자 2024-09-10 1. 정정관련 공시서류 소송 등의 제기·신청 2. 정정관련 공시서류제출일 2024-09-10 3. 정정사유 사건번호 정정 4. 정정사항 정정항목 정정전 정정후"
+    },
+    {
+      "evidence_id": "risk.ev.event.10",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900545",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20240910",
+      "snippet": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구) / 손해배상: 상 청구 사건번호 24CU009820C 2. 원고ㆍ신청인 DivX, LLC 3. 청구내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다. [Divx의 청구 내용] ① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상 ② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상 ③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액) ④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으"
+    },
+    {
+      "evidence_id": "risk.ev.event.11",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20240910",
+      "snippet": "소송등의제기ㆍ신청(일정금액이상의청구) / 소송: ration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 텔레칩스/소송등의제기ㆍ신청(일정금액 이상의 청구)/(2024.09.10)소송등의제기ㆍ신청(일정금액 이상의 청구) 소송 등의 제기ㆍ신청(일정금액 이상의 청구) 1. 사건의 명칭 계약 위반 및 계약상 배상 청구 사건번호 24CU0098 2. 원고ㆍ신청인 DivX, LLC 3. 청구내용 DivX는 미국 캘리포니아주 상급법"
+    },
+    {
+      "evidence_id": "risk.ev.event.12",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20240910",
+      "snippet": "소송등의제기ㆍ신청(일정금액이상의청구) / 손해배상: 상 배상 청구 사건번호 24CU0098 2. 원고ㆍ신청인 DivX, LLC 3. 청구내용 DivX는 미국 캘리포니아주 상급법원에 당사를 상대로 라이선스 대상 제품에 대한 리포트 의무 위반을 이유로 아래와 같이 소송을 제기하였습니다. [Divx의 청구 내용] ① 재판 과정에서 입증될 금액에 해당하는 실제 손해배상 ② Telechips 계약상 배상 의무에 따른 Telechips의 행위로 인해 DivX가 입은 손실에 대한 재판 과정에서 입증될 금액의 배상 ③ 계약서에 명시된 금액에 해당하는 손해배상 (재판 과정에서 입증될 금액) ④ Telechips 및 그 대리인, 직원, 변호사, 그리고 Telechips와 공동으"
+    },
+    {
+      "evidence_id": "risk.ev.event.13",
+      "source_type": "dart_api_list",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220713000164",
+      "metric": "restatement_correction_events",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20220713",
+      "snippet": "[기재정정]사업보고서 (2021.12): [기재정정]사업보고서 (2021.12)"
+    }
+  ],
+  "source_map_summary": {
+    "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
+    "target_count": 9,
+    "official_rulebook_count": 11
+  },
+  "output_files": {
+    "risk_agent_packet_json": "data/반도체/텔레칩스/risk/risk_agent_packet.json",
+    "risk_agent_packet_md": "data/반도체/텔레칩스/risk/risk_agent_packet.md",
+    "risk_agent_summary_json": "data/반도체/텔레칩스/risk/risk_agent_summary.json",
+    "risk_agent_packet_prefixed_json": "data/반도체/텔레칩스/risk/telechips_risk_agent_packet.json"
+  }
+}

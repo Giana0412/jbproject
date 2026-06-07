@@ -1,19 +1,3 @@
-"""JB금융지주 그룹 전략성 public disclosure target map.
-
-This module defines official public-reference targets that are not National Law
-Information Center API targets and not FISIS tables.  They exist to close the
-Step 2 planning gap for ``JB금융지주``:
-
-- 그룹 전략성
-- 반도체·딥테크와 미래금융 / 기업금융 / 투자사업 연결성
-- JB 사업방향 / 공모전 정의와 1:1 매칭
-
-No network request is performed here.  ``group_strategy_client.py`` converts the
-static official target map plus existing router / law / FISIS artifacts into a
-structured ``group_strategy_results.json`` that JB Business Intake and Agent can
-consume.
-"""
-
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

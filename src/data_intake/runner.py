@@ -301,7 +301,16 @@ def _run_finance_intake(
         return record
 
 
-def _call_optional_intake(agent: str, *, company_dir: str, company: str, field: str, continue_on_error: bool) -> dict[str, Any]:
+def _call_optional_intake(
+    agent: str,
+    *,
+    company_dir: str,
+    company: str,
+    field: str,
+    continue_on_error: bool,
+    skip_network: bool = False,
+    years: list[int] | None = None,
+) -> dict[str, Any]:
     started = datetime.now()
     module_names = [
         f"data_intake.{agent}_intake.runner",
@@ -327,13 +336,24 @@ def _call_optional_intake(agent: str, *, company_dir: str, company: str, field: 
                     except TypeError:
                         fn()
                 else:
-                    kwargs: dict[str, Any] = {"company_dir": company_dir, "company": company, "field": field}
+                    kwargs: dict[str, Any] = {
+                        "company_dir": company_dir,
+                        "company": company,
+                        "field": field,
+                    }
                     if agent == "market":
                         kwargs["start_date"] = _env_date("MARKET_START_DATE", "ALPHAPROVE_DATA_START_DATE")
                         kwargs["end_date"] = _env_date("MARKET_END_DATE", "MARKET_AS_OF_DATE", "ALPHAPROVE_DATA_CUTOFF_DATE")
                     elif agent == "issue":
                         kwargs["start_date"] = _env_date("ISSUE_START_DATE", "ALPHAPROVE_DATA_START_DATE")
                         kwargs["end_date"] = _env_date("ISSUE_END_DATE", "ISSUE_AS_OF_DATE", "ALPHAPROVE_DATA_CUTOFF_DATE")
+                    elif agent in {"credit_collateral", "customer_contract", "facility_leasing"}:
+                        kwargs["stock_code"] = _resolve_stock_code(company_dir, company)
+                        kwargs["years"] = years or _resolve_finance_years(None) or [2022, 2023, 2024, 2025]
+                        kwargs["skip_network"] = skip_network
+                    elif agent == "liquidity":
+                        kwargs["ticker"] = _resolve_stock_code(company_dir, company)
+                        kwargs["skip_network"] = skip_network
                     try:
                         fn(**kwargs)
                     except TypeError:
@@ -472,6 +492,8 @@ def _run_selected_intake_agent(
         company=company,
         field=field,
         continue_on_error=continue_on_error,
+        skip_network=skip_network,
+        years=finance_years,
     )
     print(f"[Data Intake] {agent} intake 완료")
     return record

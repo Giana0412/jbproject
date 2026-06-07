@@ -1,0 +1,1869 @@
+{
+  "agent": "risk",
+  "agent_name": "risk",
+  "agent_display_name": "Risk Agent",
+  "status": "RISK_AGENT_READY",
+  "created_at": "2026-06-07T17:21:08",
+  "company_dir": "tes",
+  "company": "테스",
+  "company_name": "테스",
+  "field": "반도체",
+  "industry_type": "jb_future_deal_screening",
+  "source_intake_bundle": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+  "summary": "elevated risk evidence 7건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+  "domain_label": "caution",
+  "domain_signal": -0.65,
+  "decision_opinion": "최종 판단 아님; Auditor/Chair 재검증 필요",
+  "is_final_decision": false,
+  "final_decision_owner": "Auditor Step 3~4 and Chair",
+  "risk_interpretation": {
+    "hard_gate_count": 0,
+    "elevated_count": 7,
+    "watch_count": 80,
+    "interpretation_scope": "Risk Intake evidence interpretation only",
+    "collects_jb_affiliate_own_risk": false
+  },
+  "hard_gate_count": 0,
+  "elevated_count": 7,
+  "metric_snapshots": [
+    {
+      "name": "audit_opinion",
+      "display_name": "감사의견",
+      "purpose": "은행·캐피탈 여신 hard-gate 및 자산운용 편입 제한 여부를 확인하는 감사 신뢰성 지표",
+      "value": 14,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도",
+        "적정의견"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20260313",
+          "rcept_no": "20260313900300",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300",
+          "snippet": "ing-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 테스/감사보고서 제출/(2026.03.13)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313900300",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260313",
+          "rcept_no": "20260313900300",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300",
+          "snippet": "align:left; } 테스/감사보고서 제출/(2026.03.13)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 487,468,886,334 381,186,883,677 - 부채총계 95,715,119,836 50,648,891,417 - 자본총계 391,753,7",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313900300",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20250314",
+          "rcept_no": "20250314901012",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012",
+          "snippet": "ing-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 테스/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314901012",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250314",
+          "rcept_no": "20250314901012",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012",
+          "snippet": "align:left; } 테스/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 381,186,883,677 321,829,824,257 - 부채총계 50,648,891,417 22,931,149,578 - 자본총계 330,5",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314901012",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20240314",
+          "rcept_no": "20240314902283",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314902283",
+          "snippet": "ing-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 테스/감사보고서 제출/(2024.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240314902283",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20240314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314902283"
+            },
+            "keyword": "감사의견"
+          }
+        }
+      ]
+    },
+    {
+      "name": "going_concern",
+      "display_name": "계속기업 불확실성",
+      "purpose": "계속기업 관련 중요한 불확실성 존재 여부를 확인하는 존속가능성 지표",
+      "value": 8,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "계속기업",
+        "유동성 위험",
+        "중요한 불확실성"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 8,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20260313",
+          "rcept_no": "20260313900300",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300",
+          "snippet": "0px; padding-bottom:0px; text-align:left; } 테스/감사보고서 제출/(2026.03.13)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 487,468,886,334 381,186,883,677 - 부채총계 95,715,119,8",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313900300",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20250314",
+          "rcept_no": "20250314901012",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012",
+          "snippet": "0px; padding-bottom:0px; text-align:left; } 테스/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 381,186,883,677 321,829,824,257 - 부채총계 50,648,8",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314901012",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20240314",
+          "rcept_no": "20240314902283",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314902283",
+          "snippet": "px; padding-bottom:0px; text-align:left; } 테스/감사보고서 제출/(2024.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 321,829,824,257 336,518,156,052 - 부채총계 22,931,1",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240314902283",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20240314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314902283"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 계속기업",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "2,428 (2,192,428) JPY 174,824 (174,824) 3,761 (3,761) CNY 160,136 (160,136) 172,227 (172,227) 세전이익 증가(감소) 3,109,479 (3,109,479) 2,368,416 (2,368,416) (4) 자본위험관리 자본관리위험이란 계속기업으로서 주주 및 이해당사자들에게 이익을 지속적으로 제공할 수 있는 능력을 보호하고 자본비용을 절감하기 위해 최적 자본구조를 유지하는 것입니다. 연결회사는 자본관리지표로 부채비율 및 순차입금비율을 이용하고 있습니다. 보고기간종료일 현재 부채비율과 순차입금비율은 다음과 같습니다. (단위 : 천원) 구분 당기",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 중요한 불확실성",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "사항\"을 참조하시기 바랍니다. 라. 파생상품 및 위험관리정책에 관한 사항 본 보고서 \"Ⅱ.사업의 내용, 5.위험관리 및 파생거래\" 를 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제24기(당기) 감사보고서 동성회계법인 적정의견 - 해당사항 없음 해당사항 없음 수익인식의 회계처리 연결감사보고서 동성회계법인 적정의견 - 해당사항 없음 해당사항 없음 수익인식의 회계처리 제23기(전기) 감사보고서 동성회계법인 적정의견 - 해당사항 없음 해당사항 없음 수익인식의 회",
+          "matched_keywords": [
+            "계속기업",
+            "중요한 불확실성"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "중요한 불확실성"
+          }
+        }
+      ]
+    },
+    {
+      "name": "litigation",
+      "display_name": "소송·분쟁·횡령·배임",
+      "purpose": "소송·분쟁·횡령·배임 등 평판·법적 손실 가능성을 확인하는 사건 지표",
+      "value": 13,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "interpretation": "elevated_risk_evidence_found",
+      "matched_keywords": [
+        "소송",
+        "우발부채",
+        "우발채무",
+        "피소",
+        "횡령"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 5,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 소송",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "급보증 이행(지급)보증 등 이행(지급)보증 등 차입금 담보 기업의(으로의) 보증금액 (비 PF) 946,854 24,000,000 기업의(으로의) 보증금액 (비PF), USD [USD, 일] 149,000 보증처 하나은행 SGI서울보증보험 DB손해보험 피보증처명 주요 고객사 주요 고객사 한국산업은행 법적소송우발부채에 대한 공시 우발부채 법적소송우발부채 법적소송우발부채의 분류 피소(피고) 소송 건수 1 의무의 성격에 대한 기술, 우발부채 당기말 현재 계류중인 소송사건은 연결회사가 피고인 1건(손실부담금 등)이 있으며, 연결회사의 경영진은 해당 소송사건의 결과가 연결회사의 연결재무제표에 미치는 영향이 중요하지",
+          "matched_keywords": [
+            "소송",
+            "피소",
+            "우발부채"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "elevated",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "소송"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 피소",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "보증금액 (비 PF) 946,854 24,000,000 기업의(으로의) 보증금액 (비PF), USD [USD, 일] 149,000 보증처 하나은행 SGI서울보증보험 DB손해보험 피보증처명 주요 고객사 주요 고객사 한국산업은행 법적소송우발부채에 대한 공시 우발부채 법적소송우발부채 법적소송우발부채의 분류 피소(피고) 소송 건수 1 의무의 성격에 대한 기술, 우발부채 당기말 현재 계류중인 소송사건은 연결회사가 피고인 1건(손실부담금 등)이 있으며, 연결회사의 경영진은 해당 소송사건의 결과가 연결회사의 연결재무제표에 미치는 영향이 중요하지 않다고 판단하고 있습니다. 4. 재무제표 4-1. 재무상태표 재무상태표",
+          "matched_keywords": [
+            "소송",
+            "피소",
+            "우발부채"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "elevated",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "피소"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 우발부채",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "계기업에 대한 연결회사의 지분(실질적으로 관계기업에 대한 연결회사의 순투자의 일부분을 구성하는 장기투자 항목을 포함)을 초과하는 관계기업의 손실은 연결회사가 법적의무 또는 의제의무를 지고 있거나 관계기업을 대신하여 지급하여야 하는 경우에만 인식합니다.관계기업의 취득일 현재 식별가능한 자산, 부채 그리고 우발부채의 공정가치 순액 중 연결회사의 지분을 초과하는 매수원가는 영업권으로 인식하고 있습니다. 영업권은 투자자산의장부금액에 포함되며 투자자산의 일부로서 손상여부를 검토합니다. 한편, 관계기업에 대한 유의적인 영향력을 상실한 경우, 기존의 관계기업에 대한 투자자산중에 일부를 계속 보유하고 있다면 유의적인 영향력",
+          "matched_keywords": [
+            "우발부채"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "우발부채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 우발채무",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": ",500 12,150 1,350 1,350 2025.09.25 12,700 11,430 1,270 1,270 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 : 해당사항 없음 나. 견질 또는 담보용 어음 수표 현황 : 해당사항 없음 다. 채무보증 및 채무인수약정 현황 : 해당사항 없음 라. 그 밖의 우발채무 등 (1) 당기말 현재 금융거래한도와 관련하여 체결한 약정내역은 다음과 같습니다. (단위: 천원) 구분 금융기관명 약정한도금액 실행금액 운전자금대출 기업은행 6,000,000 6,000,000 시설자금대출 한국산업은행 10,000,000 10,000,000 합 계 16,000,000 16,000,000",
+          "matched_keywords": [
+            "소송",
+            "우발부채",
+            "우발채무"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "우발채무"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "litigation",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 횡령",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "동 방안 수립/ 내부감사 감독 2023.12.13 삼정KPMG 아카데미(외부 교육) - 외부감사인 독립성 감독과 핵심감사사항 논의- M 의사결정에서의 이사회 역할- 자회사 감독과 연결 내부회계관리제도 평가 2023.12.18 삼정KPMG 아카데미(외부 교육) - 감사(위원회)의 부정조사 및 보고- 자금 횡령과 내부회계관리제도- 다가올 ESG정보공시 의무화 및 기업의 대응 2024.05.30 감사위원회포럼(외부 교육) - AI Business 가치 창출- Responsible AI 구현 방안 2024.08.07 감사위원회포럼(외부 교육) - 가상자산과 블럭체인의 이해 및 현황 2024.11.29 감사위원회포",
+          "matched_keywords": [
+            "횡령",
+            "횡령"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "elevated",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "횡령"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sanction",
+      "display_name": "제재·과징금·벌금",
+      "purpose": "제재·과징금·영업정지 등 규제·준법 리스크를 확인하는 사건 지표",
+      "value": 3,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "제재"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 3,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "sanction",
+          "event_type": "section_or_no_adverse_evidence_snippet",
+          "title": "사업보고서 (2025.12) / 제재",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "율관리 체제를 강화하고 있습니다.② 당사는 당기 중 주요 핵심인력 이동사항 등 유의한 종업원 관련된 변동사항이 없으며, 종업원 등에 대한 세부내역은 \"Ⅷ.임원 및 직원 등에 관한 사항\"을 참조하시기 바랍니다. 다. 법규상의 규제에 관한 사항 본 보고서 \"그 밖에 투자자 보호를 위하여 필요한 사항, 3. 제재 등관 관련된 사항\"을 참조하시기 바랍니다. 라. 파생상품 및 위험관리정책에 관한 사항 본 보고서 \"Ⅱ.사업의 내용, 5.위험관리 및 파생거래\" 를 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유",
+          "matched_keywords": [
+            "제재"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "제재"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "sanction",
+          "event_type": "section_or_no_adverse_evidence_snippet",
+          "title": "사업보고서 (2024.12) / 제재",
+          "date": "20250314",
+          "rcept_no": "20250314001042",
+          "report_nm": "사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314001042",
+          "snippet": "율관리 체제를 강화하고 있습니다.② 당사는 당기 중 주요 핵심인력 이동사항 등 유의한 종업원 관련된 변동사항이 없으며, 종업원 등에 대한 세부내역은 \"Ⅷ.임원 및 직원 등에 관한 사항\"을 참조하시기 바랍니다. 다. 법규상의 규제에 관한 사항 본 보고서 \"그 밖에 투자자 보호를 위하여 필요한 사항, 3. 제재 등관 관련된 사항\"을 참조하시기 바랍니다. 라. 파생상품 및 위험관리정책에 관한 사항 본 보고서 \"Ⅱ.사업의 내용, 5.위험관리 및 파생거래\" 를 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유",
+          "matched_keywords": [
+            "제재"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314001042",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2024.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20250314",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314001042"
+            },
+            "keyword": "제재"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "sanction",
+          "event_type": "section_or_no_adverse_evidence_snippet",
+          "title": "사업보고서 (2023.12) / 제재",
+          "date": "20240315",
+          "rcept_no": "20240315000574",
+          "report_nm": "사업보고서 (2023.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240315000574",
+          "snippet": "율관리 체제를 강화하고 있습니다.② 당사는 당기 중 주요 핵심인력 이동사항 등 유의한 종업원 관련된 변동사항이 없으며, 종업원 등에 대한 세부내역은 \"Ⅷ.임원 및 직원 등에 관한 사항\"을 참조하시기 바랍니다. 다. 법규상의 규제에 관한 사항 본 보고서 \"그 밖에 투자자 보호를 위하여 필요한 사항, 3. 제재 등관 관련된 사항\"을 참조하시기 바랍니다. 라. 파생상품 및 위험관리정책에 관한 사항 본 보고서 \"Ⅱ.사업의 내용, 5.위험관리 및 파생거래\" 를 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심",
+          "matched_keywords": [
+            "제재"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240315000574",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2023.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20240315",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240315000574"
+            },
+            "keyword": "제재"
+          }
+        }
+      ]
+    },
+    {
+      "name": "unfaithful_disclosure",
+      "display_name": "불성실공시",
+      "purpose": "불성실공시 지정 여부를 확인하는 공시 신뢰성 지표",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": true,
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 0,
+      "source_refs": []
+    },
+    {
+      "name": "trading_halt_warning",
+      "display_name": "거래정지·관리종목·투자주의/경고/위험",
+      "purpose": "거래정지·관리종목·투자주의/경고/위험 등 시장조치 지표",
+      "value": 1,
+      "unit": "events_or_snippets",
+      "period": "2026-04-20",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 1,
+      "source_refs": [
+        {
+          "source_type": "local_warning_csv",
+          "metric_key": "trading_halt_warning",
+          "event_type": "local_warning_csv_row",
+          "title": "KIND warning CSV matched",
+          "date": "2026-04-20",
+          "rcept_no": null,
+          "report_nm": null,
+          "official_url": null,
+          "snippet": "지정일=2026-04-20; 해제일=; 구분=; 비고=",
+          "matched_keywords": [],
+          "authority_score": 0.8,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "path": "data/_global_common/투자경고종목.csv",
+            "row": {
+              "번호": "21",
+              "종목명": "두산테스나",
+              "공시일": "2026-04-17",
+              "지정일": "2026-04-20",
+              "조회시작": "2021-01-01",
+              "조회종료": "2025-12-31",
+              "출처": "KIND_Playwright_Async"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "restatement_correction_events",
+      "display_name": "회계오류·정정공시·재무제표 재작성",
+      "purpose": "정정공시·재작성 기반 재무보고 신뢰성 및 정보품질 보조 지표",
+      "value": 18,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "interpretation": "elevated_risk_evidence_found",
+      "matched_keywords": [
+        "기재정정",
+        "재작성",
+        "정정신고"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 2,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]현금ㆍ현물배당결정              ",
+          "date": "20251229",
+          "rcept_no": "20251229900439",
+          "report_nm": "[기재정정]현금ㆍ현물배당결정              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251229900439",
+          "snippet": "[기재정정]현금ㆍ현물배당결정              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20251229900439",
+            "corp_code": "00524421",
+            "corp_name": "테스",
+            "stock_code": "095610",
+            "report_nm": "[기재정정]현금ㆍ현물배당결정              ",
+            "flr_nm": "테스",
+            "rcept_dt": "20251229",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251229900439"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]기업설명회(IR)개최              ",
+          "date": "20251126",
+          "rcept_no": "20251126900743",
+          "report_nm": "[기재정정]기업설명회(IR)개최              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251126900743",
+          "snippet": "[기재정정]기업설명회(IR)개최              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20251126900743",
+            "corp_code": "00524421",
+            "corp_name": "테스",
+            "stock_code": "095610",
+            "report_nm": "[기재정정]기업설명회(IR)개최              ",
+            "flr_nm": "테스",
+            "rcept_dt": "20251126",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251126900743"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "date": "20251029",
+          "rcept_no": "20251029000087",
+          "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251029000087",
+          "snippet": "[기재정정]주요사항보고서(자기주식처분결정)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20251029000087",
+            "corp_code": "00524421",
+            "corp_name": "테스",
+            "stock_code": "095610",
+            "report_nm": "[기재정정]주요사항보고서(자기주식처분결정)",
+            "flr_nm": "테스",
+            "rcept_dt": "20251029",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251029000087"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주요사항보고서(교환사채권발행결정)",
+          "date": "20251029",
+          "rcept_no": "20251029000089",
+          "report_nm": "[기재정정]주요사항보고서(교환사채권발행결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251029000089",
+          "snippet": "[기재정정]주요사항보고서(교환사채권발행결정)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20251029000089",
+            "corp_code": "00524421",
+            "corp_name": "테스",
+            "stock_code": "095610",
+            "report_nm": "[기재정정]주요사항보고서(교환사채권발행결정)",
+            "flr_nm": "테스",
+            "rcept_dt": "20251029",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251029000089"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주요사항보고서(교환사채권발행결정)",
+          "date": "20251028",
+          "rcept_no": "20251028000060",
+          "report_nm": "[기재정정]주요사항보고서(교환사채권발행결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251028000060",
+          "snippet": "[기재정정]주요사항보고서(교환사채권발행결정)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20251028000060",
+            "corp_code": "00524421",
+            "corp_name": "테스",
+            "stock_code": "095610",
+            "report_nm": "[기재정정]주요사항보고서(교환사채권발행결정)",
+            "flr_nm": "테스",
+            "rcept_dt": "20251028",
+            "rm": "정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251028000060"
+          }
+        }
+      ]
+    },
+    {
+      "name": "internal_control_weakness_events",
+      "display_name": "내부회계관리제도 실제 취약점",
+      "purpose": "실제 내부회계관리제도 비적정·취약점·미비점 기반 정보품질 보조 지표",
+      "value": 10,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "내부통제",
+        "내부회계관리제도",
+        "내부회계관리제도 운영실태보고서"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260313",
+          "rcept_no": "20260313900300",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300",
+          "snippet": "align:left; } 테스/감사보고서 제출/(2026.03.13)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 487,468,886,334 381,186,883,677 - 부채총계 95,715,119,836 50,648,891,417 - 자본총계 391,753,7",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313900300",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313900300"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250314",
+          "rcept_no": "20250314901012",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012",
+          "snippet": "align:left; } 테스/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 381,186,883,677 321,829,824,257 - 부채총계 50,648,891,417 22,931,149,578 - 자본총계 330,5",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314901012",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314901012"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20240314",
+          "rcept_no": "20240314902283",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314902283",
+          "snippet": "lign:left; } 테스/감사보고서 제출/(2024.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 321,829,824,257 336,518,156,052 - 부채총계 22,931,149,578 29,847,950,093 - 자본총계 298,8",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240314902283",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "테스",
+              "rcept_dt": "20240314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314902283"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 내부회계관리제도",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "고서 삼화회계법인 적정의견 - 해당사항 없음 해당사항 없음 수익인식의 회계처리 나. 감사용역 체결현황 (단위 : 백만원, 시간) 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제24기(당기) 동성회계법인 - 반기 재무제표 검토 (연결 및 별도)- 재무재표 감사 (연결 및 별도)- 내부회계관리제도 감사 210 1,574 210 1,642 제23기(전기) 동성회계법인 - 반기 재무제표 검토 (연결 및 별도)- 재무재표 감사 (연결 및 별도)- 내부회계관리제도 감사 210 1,582 210 1,588 제22기(전전기) 삼화회계법인 - 반기 재무제표 검토 (연결 및 별도)- 재무재표 감사 (연결 및",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 내부통제",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "자 방식 주요 논의 내용 1 2025.02.26 업무수행이사 및 감사 대면회의 기말재무제표 및 내부회계 감사결과 논의 2 2025.07.25 업무수행이사 및 감사 서면회의 반기재무제표에 대한 검토결과 논의 3 2026.02.06 업무수행이사 및 감사 대면회의 기말재무제표 및 내부회계 감사결과 논의 2. 내부통제에 관한 사항 당사는 최근사업연도말 기준, 자산총액이 5천억원 미만의 주권상장회사로서 관련 규정에 따라 연결내부회계관리제도에 해당사항이 없습니다.회계감사인은 회사의 내부회계관리제도는 2025년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 따라 중요성의 관점에서 효과적으로 설계 및 운영되",
+          "matched_keywords": [
+            "내부회계관리제도",
+            "내부통제"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "내부통제",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        }
+      ]
+    },
+    {
+      "name": "financing_overhang_events",
+      "display_name": "CB/BW/유상증자 등 투자조건·희석 이벤트",
+      "purpose": "CB/BW/유상증자 등 투자조건·희석 이벤트의 source_ref를 Valuation/JB Investment에 넘기는 지표",
+      "value": 20,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "missing": false,
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "matched_keywords": [
+        "신주인수권부사채",
+        "유상증자",
+        "전환가액",
+        "전환사채",
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "source_ref_count": 10,
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 전환사채",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "25년 11월 06일부터 2030년 09월 30일까지 교환대상 주식종류, 사채 자기주식 자기주식 교환비율, 사채 1.00 1.00 교환가격, 사채 47,527 52,223 교환가격의 조정, 사채 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주인수권부사채를 발행하는 경우 등사채발행 계약서 상에 명시된 사유가 발생시 교환가격 조정 가능 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주인수권부사채를 발행하는 경우 등사채발행 계약서 상에 명시된 사유가 발생시 교환가격",
+          "matched_keywords": [
+            "전환사채",
+            "신주인수권부사채",
+            "유상증자",
+            "전환가액",
+            "행사가액"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "전환사채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 신주인수권부사채",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "월 06일부터 2030년 09월 30일까지 교환대상 주식종류, 사채 자기주식 자기주식 교환비율, 사채 1.00 1.00 교환가격, 사채 47,527 52,223 교환가격의 조정, 사채 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주인수권부사채를 발행하는 경우 등사채발행 계약서 상에 명시된 사유가 발생시 교환가격 조정 가능 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주인수권부사채를 발행하는 경우 등사채발행 계약서 상에 명시된 사유가 발생시 교환가격 조정 가능 교환가",
+          "matched_keywords": [
+            "전환사채",
+            "신주인수권부사채",
+            "유상증자",
+            "전환가액",
+            "행사가액"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "신주인수권부사채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 유상증자",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "권 행사기간, 사채 2025년 10월 02일부터 2030년 08월 25일까지 2025년 11월 06일부터 2030년 09월 30일까지 교환대상 주식종류, 사채 자기주식 자기주식 교환비율, 사채 1.00 1.00 교환가격, 사채 47,527 52,223 교환가격의 조정, 사채 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주인수권부사채를 발행하는 경우 등사채발행 계약서 상에 명시된 사유가 발생시 교환가격 조정 가능 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주",
+          "matched_keywords": [
+            "전환사채",
+            "신주인수권부사채",
+            "유상증자",
+            "전환가액",
+            "행사가액"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "유상증자"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 주식매수선택권",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "제1항의 규정에도 불구하고 다음 각 호의 경우에는 이사회의 결의로 주주이외의 자에게 신주를 배정할 수 있다.1. 발행주식총수의 100분의 50을 초과하지 않는 범위 내에서 자본시장과 금융투자업에 관한 법률 제165조의6에 따라 일반공모증자 방식으로 신주를 발행하는 경우2. 상법 제542조의 3에 따른 주식매수선택권의 행사로 인하여 신주를 발행하는 경우 3. 발행하는 주식총수의 100분의 20 범위 내에서 우리사주 조합원에게 신주를 우선배정 하는 경우 4. 근로복지기본법 제39조 규정에 의한 우리사주매입선택권의 행사로 인하여 신주를 발행하는 경우.5. 자본시장과 금융투자업에 관한 법률 제165조의 16에 의하여 증",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "주식매수선택권"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "사업보고서 (2025.12) / 전환가액",
+          "date": "20260313",
+          "rcept_no": "20260313000585",
+          "report_nm": "사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+          "snippet": "0년 08월 25일까지 2025년 11월 06일부터 2030년 09월 30일까지 교환대상 주식종류, 사채 자기주식 자기주식 교환비율, 사채 1.00 1.00 교환가격, 사채 47,527 52,223 교환가격의 조정, 사채 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주인수권부사채를 발행하는 경우 등사채발행 계약서 상에 명시된 사유가 발생시 교환가격 조정 가능 시가를 하회하는 발행가액으로 유상증자 등을 통해 신주를 발행하거나 시가를 하회하는 전환가액 또는 행사가액으로 전환사채, 신주인수권부사채를 발행하는 경우 등사채발행 계약서 상에 명",
+          "matched_keywords": [
+            "전환사채",
+            "신주인수권부사채",
+            "유상증자",
+            "전환가액",
+            "행사가액"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260313000585",
+              "corp_code": "00524421",
+              "corp_name": "테스",
+              "stock_code": "095610",
+              "report_nm": "사업보고서 (2025.12)",
+              "flr_nm": "테스",
+              "rcept_dt": "20260313",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585"
+            },
+            "keyword": "전환가액"
+          }
+        }
+      ]
+    }
+  ],
+  "hard_gate_events": [],
+  "elevated_events": [
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2025.12) / 소송",
+      "date": "20260313",
+      "matched_keywords": [
+        "소송",
+        "피소",
+        "우발부채"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20260313000585",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+      "authority_score": 0.95,
+      "snippet": "급보증 이행(지급)보증 등 이행(지급)보증 등 차입금 담보 기업의(으로의) 보증금액 (비 PF) 946,854 24,000,000 기업의(으로의) 보증금액 (비PF), USD [USD, 일] 149,000 보증처 하나은행 SGI서울보증보험 DB손해보험 피보증처명 주요 고객사 주요 고객사 한국산업은행 법적소송우발부채에 대한 공시 우발부채 법적소송우발부채 법적소송우발부채의 분류 피소(피고) 소송 건수 1 의무의 성격에 대한 기술, 우발부채 당기말 현재 계류중인 소송사건은 연결회사가 피고인 1건(손실부담금 등)이 있으며, 연결회사의 경영진은 해당 소송사건의 결과가 연결회사의 연결재무제표에 미치는 영향이 중요하지"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2025.12) / 피소",
+      "date": "20260313",
+      "matched_keywords": [
+        "소송",
+        "피소",
+        "우발부채"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20260313000585",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+      "authority_score": 0.95,
+      "snippet": "보증금액 (비 PF) 946,854 24,000,000 기업의(으로의) 보증금액 (비PF), USD [USD, 일] 149,000 보증처 하나은행 SGI서울보증보험 DB손해보험 피보증처명 주요 고객사 주요 고객사 한국산업은행 법적소송우발부채에 대한 공시 우발부채 법적소송우발부채 법적소송우발부채의 분류 피소(피고) 소송 건수 1 의무의 성격에 대한 기술, 우발부채 당기말 현재 계류중인 소송사건은 연결회사가 피고인 1건(손실부담금 등)이 있으며, 연결회사의 경영진은 해당 소송사건의 결과가 연결회사의 연결재무제표에 미치는 영향이 중요하지 않다고 판단하고 있습니다. 4. 재무제표 4-1. 재무상태표 재무상태표"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2025.12) / 횡령",
+      "date": "20260313",
+      "matched_keywords": [
+        "횡령",
+        "횡령"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20260313000585",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+      "authority_score": 0.95,
+      "snippet": "동 방안 수립/ 내부감사 감독 2023.12.13 삼정KPMG 아카데미(외부 교육) - 외부감사인 독립성 감독과 핵심감사사항 논의- M 의사결정에서의 이사회 역할- 자회사 감독과 연결 내부회계관리제도 평가 2023.12.18 삼정KPMG 아카데미(외부 교육) - 감사(위원회)의 부정조사 및 보고- 자금 횡령과 내부회계관리제도- 다가올 ESG정보공시 의무화 및 기업의 대응 2024.05.30 감사위원회포럼(외부 교육) - AI Business 가치 창출- Responsible AI 구현 방안 2024.08.07 감사위원회포럼(외부 교육) - 가상자산과 블럭체인의 이해 및 현황 2024.11.29 감사위원회포"
+    },
+    {
+      "metric_key": "restatement_correction_events",
+      "metric_name": "회계오류·정정공시·재무제표 재작성",
+      "risk_level": "elevated",
+      "event_type": "disclosure_title_keyword",
+      "event_scope": "issuer_direct_or_market_event",
+      "title": "[기재정정]주요사항보고서(교환사채권발행결정)",
+      "date": "20251029",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "source_type": "dart_api_list",
+      "rcept_no": "20251029000089",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251029000089",
+      "authority_score": 0.9,
+      "snippet": "[기재정정]주요사항보고서(교환사채권발행결정)"
+    },
+    {
+      "metric_key": "restatement_correction_events",
+      "metric_name": "회계오류·정정공시·재무제표 재작성",
+      "risk_level": "elevated",
+      "event_type": "disclosure_title_keyword",
+      "event_scope": "issuer_direct_or_market_event",
+      "title": "[기재정정]주요사항보고서(교환사채권발행결정)",
+      "date": "20251028",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "source_type": "dart_api_list",
+      "rcept_no": "20251028000060",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251028000060",
+      "authority_score": 0.9,
+      "snippet": "[기재정정]주요사항보고서(교환사채권발행결정)"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2024.12) / 횡령",
+      "date": "20250314",
+      "matched_keywords": [
+        "횡령",
+        "횡령"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20250314001042",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314001042",
+      "authority_score": 0.95,
+      "snippet": "동 방안 수립/ 내부감사 감독 2023.12.13 삼정KPMG 아카데미(외부 교육) - 외부감사인 독립성 감독과 핵심감사사항 논의- M 의사결정에서의 이사회 역할- 자회사 감독과 연결 내부회계관리제도 평가 2023.12.18 삼정KPMG 아카데미(외부 교육) - 감사(위원회)의 부정조사 및 보고- 자금 횡령과 내부회계관리제도- 다가올 ESG정보공시 의무화 및 기업의 대응 2024.05.30 감사위원회포럼(외부 교육) - AI Business 가치 창출- Responsible AI 구현 방안 2024.08.07 감사위원회포럼(외부 교육) - 가상자산과 블럭체인의 이해 및 현황 2024.11.29 감사위원회포"
+    },
+    {
+      "metric_key": "litigation",
+      "metric_name": "소송·분쟁·횡령·배임",
+      "risk_level": "elevated",
+      "event_type": "document_text_snippet",
+      "event_scope": "document_context",
+      "title": "사업보고서 (2023.12) / 횡령",
+      "date": "20240315",
+      "matched_keywords": [
+        "횡령",
+        "횡령"
+      ],
+      "source_type": "dart_api_document",
+      "rcept_no": "20240315000574",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240315000574",
+      "authority_score": 0.95,
+      "snippet": "동 방안 수립/ 내부감사 감독 2023.12.13 삼정KPMG 아카데미(외부 교육) - 외부감사인 독립성 감독과 핵심감사사항 논의- M 의사결정에서의 이사회 역할- 자회사 감독과 연결 내부회계관리제도 평가 2023.12.18 삼정KPMG 아카데미(외부 교육) - 감사(위원회)의 부정조사 및 보고- 자금 횡령과 내부회계관리제도- 다가올 ESG정보공시 의무화 및 기업의 대응 바. 감사 지원조직 현황 부서(팀)명 직원수(명) 직위(근속연수) 주요 활동내역 재무기획실 7 실장 1명 외(평균 6년) 재무회계정보, 주주총회 및 이사회 등 경영전반에 관한 감사업무 지원 사. 준법지원인 당사는 자산총액 5천억원 미만 상"
+    }
+  ],
+  "watch_events_summary": {
+    "total_watch_events": 80,
+    "by_metric": {
+      "restatement_correction_events": 16,
+      "internal_control_weakness_events": 10,
+      "audit_opinion": 14,
+      "going_concern": 8,
+      "litigation": 8,
+      "sanction": 3,
+      "financing_overhang_events": 20,
+      "trading_halt_warning": 1
+    },
+    "by_source_type": {
+      "dart_api_list": 9,
+      "dart_api_document": 70,
+      "local_warning_csv": 1
+    }
+  },
+  "key_findings": [
+    "elevated risk evidence 7건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "로컬 KIND warning CSV에서 1건이 매칭되었습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
+    "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 18건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 10건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_thesis": [
+    "elevated risk evidence 7건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "로컬 KIND warning CSV에서 1건이 매칭되었습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
+    "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 18건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 10건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_risks": [
+    "[기재정정]주요사항보고서(교환사채권발행결정)",
+    "사업보고서 (2025.12) / 소송",
+    "사업보고서 (2025.12) / 피소",
+    "사업보고서 (2025.12) / 횡령",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 소송",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 피소",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 횡령",
+    "elevated 확인: 회계오류·정정공시·재무제표 재작성 / [기재정정]주요사항보고서(교환사채권발행결정)"
+  ],
+  "risks": [
+    "[기재정정]주요사항보고서(교환사채권발행결정)",
+    "사업보고서 (2025.12) / 소송",
+    "사업보고서 (2025.12) / 피소",
+    "사업보고서 (2025.12) / 횡령",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 소송",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 피소",
+    "elevated 확인: 소송·분쟁·횡령·배임 / 사업보고서 (2025.12) / 횡령",
+    "elevated 확인: 회계오류·정정공시·재무제표 재작성 / [기재정정]주요사항보고서(교환사채권발행결정)"
+  ],
+  "condition_candidates": [
+    "elevated 사건별 source_ref 원문 확인 후 조건부 승인 또는 유보 사유로 반영할지 Auditor Step 3에서 재판정",
+    "정정공시·재작성 관련 항목은 재무제표 수치, 감사보고서, 주요 투자조건 변경 여부를 원문 기준으로 재검증",
+    "CB/BW/유상증자 등은 Valuation Agent에서 희석률·전환가능주식수·오버행 영향을 계산"
+  ],
+  "required_followups": [
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure"
+  ],
+  "data_gaps": [
+    "unfaithful_disclosure",
+    "직접 evidence 미검출 또는 missing metric: 불성실공시"
+  ],
+  "affiliate_implications": {
+    "bank": [
+      "소송·제재 사건은 보완자료 요청, 약정조건, 법무 검토의 핵심 근거입니다.",
+      "정정공시·내부회계 신호는 여신심사 자료 신뢰성 확인 및 추가 증빙 요청 근거입니다."
+    ],
+    "capital": [
+      "직접적인 계열사 제한 신호는 확인되지 않았으며, Auditor/Chair에서 타 Agent 결과와 결합해 판단합니다."
+    ],
+    "asset_management": [
+      "직접적인 계열사 제한 신호는 확인되지 않았으며, Auditor/Chair에서 타 Agent 결과와 결합해 판단합니다."
+    ],
+    "investment": [
+      "정정공시·내부회계 취약점 신호는 투자 전 실사에서 재무보고 신뢰성 재검증 항목으로 사용됩니다."
+    ],
+    "holding_company": [
+      "소송·제재 사건은 JB금융지주의 평판·내부통제 관제 입력으로 사용됩니다."
+    ]
+  },
+  "source_boundary": {
+    "uses_dart_audit_report": true,
+    "uses_dart_disclosures": true,
+    "uses_kind_krx_market_actions": true,
+    "uses_local_warning_csv": true,
+    "collects_jb_affiliate_own_risk": false,
+    "does_not_recompute_finance_or_valuation": true
+  },
+  "collection_status_summary": {
+    "dart_status": "success",
+    "kind_status": "success",
+    "kind_dynamic_status": "verified_no_match",
+    "local_warning_csv_status": "matched"
+  },
+  "quality_checks": {
+    "overall_collection_pipeline": {
+      "status": "정상",
+      "basis": "DART status가 success이면 corp_code, 공시목록, 본문 후보 수집이 연결된 상태로 본다."
+    },
+    "dart_corp_code_mapping": {
+      "status": "정상",
+      "corp_code": "00524421",
+      "resolved_corp_code": "00524421"
+    },
+    "dart_disclosure_list_collection": {
+      "status": "정상",
+      "used_disclosure_rows_count": 120,
+      "disclosure_rows_count": 203
+    },
+    "dart_document_text_extraction": {
+      "status": "정상",
+      "text_extracted_document_count": 10,
+      "selected_document_count": 10
+    },
+    "risk_source_ref_collection": {
+      "status": "정상",
+      "covered_metrics": [
+        "audit_opinion",
+        "going_concern",
+        "litigation",
+        "sanction",
+        "financing_overhang_events",
+        "restatement_correction_events",
+        "internal_control_weakness_events"
+      ],
+      "note": "감사의견/계속기업/소송/제재/희석 이벤트/정정공시/내부회계 실제 취약점 source_ref 또는 본문 watch snippet 수집 여부"
+    },
+    "restatement_correction_event_collection": {
+      "status": "정상_정보품질_정정공시_evidence_확인",
+      "value": 18,
+      "risk_label": "caution",
+      "hard_gate_count": 0,
+      "elevated_count": 2,
+      "note": "재무제표 재작성·정정공시는 내부통제 취약점 및 정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 단순 첨부/표기 정정은 watch로 제한하고, 재무제표·감사보고서·정기보고서·주요사항보고서 핵심 조건 정정은 elevated로 분류한다."
+    },
+    "internal_control_weakness_event_collection": {
+      "status": "정상_내부회계_실제취약점_evidence_확인",
+      "value": 10,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "내부회계관리제도 실제 취약점은 재무보고 부정위험·주가 급락위험·정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 비적정 등 여부 미해당/-/미기재 같은 표준 확인 문구는 watch로 제한하고, 실제 비적정·중대한 취약점·유의적 미비점만 elevated로 분류한다. hard_gate는 만들지 않는다."
+    },
+    "unfaithful_disclosure_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "trading_halt_warning_direct_evidence": {
+      "status": "직접_evidence_확인",
+      "value": 1,
+      "interpretation": "watch_keyword_or_source_ref_found"
+    },
+    "kind_dynamic_table_collection": {
+      "status": "정상_동적테이블_행단위_검증_verified_no_match",
+      "kind_dynamic_status": "verified_no_match",
+      "matched_rows": 0,
+      "file_count": 1,
+      "table_count": 1,
+      "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
+    },
+    "sanction_actual_case_filter": {
+      "status": "정상_섹션제목은_watch_처리",
+      "value": 3,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "제재 등과 관련된 사항 같은 목차/섹션 제목은 caution으로 올리지 않고 watch/neutral로만 기록한다."
+    },
+    "audit_internal_control_standard_phrase_filter": {
+      "status": "정상_표준문구는_watch_처리",
+      "note": "내부회계관리제도 비적정 등 여부가 미해당/미기재/-로 표시되는 표준 문구는 key_risks에 올리지 않고 watch로만 기록한다. 실제 비적정·중대한 취약점·유의적 미비점 문구가 있을 때만 elevated로 분류한다."
+    },
+    "regular_disclosure_noise_filter": {
+      "status": "정상_정기공시_단어내부오탐_watch처리",
+      "note": "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구 공시는 실제 소송·분쟁 사건이 아니므로 watch로 제한한다. 유무기소재/무기소재/소재LAB장처럼 단어 내부에 포함된 '기소'도 실제 형사기소 문맥이 없으면 watch로 처리한다."
+    },
+    "hard_gate_precision_filter": {
+      "status": "정상_기술적거래정지_확정사건분리",
+      "note": "v1.13 기준 hard_gate는 모회사 직접 횡령·배임혐의발생, 모회사 직접 영업정지, 국내 상장폐지/상장적격성 실질심사, 관리종목 지정, 불성실공시법인지정 확정, 실제 변형의견/계속기업 불확실성에 한정한다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지, 지정예고, 종속회사/자회사/해외시장 주요경영사항, 정기 하도급 공시, 단어 내부 기소 오탐은 hard_gate/elevated에서 제외 또는 완화한다."
+    }
+  },
+  "dma_inputs": {
+    "data_coverage": 0.8889,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 1
+  },
+  "claims": [
+    {
+      "claim_id": "risk.cl.domain_label",
+      "text": "테스의 Risk domain_label은 caution, domain_signal은 -0.65입니다. elevated risk evidence 7건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+      "evidence_ids": [
+        "risk.ev.intake_bundle",
+        "risk.ev.metric.01.audit_opinion",
+        "risk.ev.metric.02.going_concern",
+        "risk.ev.metric.03.litigation",
+        "risk.ev.metric.04.sanction",
+        "risk.ev.metric.06.trading_halt_warning",
+        "risk.ev.metric.07.restatement_correction_events",
+        "risk.ev.metric.08.internal_control_weakness_events"
+      ]
+    },
+    {
+      "claim_id": "risk.cl.elevated",
+      "text": "테스에서 elevated risk event 7건이 확인되었습니다.",
+      "evidence_ids": [
+        "risk.ev.event.01",
+        "risk.ev.event.02",
+        "risk.ev.event.03",
+        "risk.ev.event.04",
+        "risk.ev.event.05",
+        "risk.ev.event.06",
+        "risk.ev.event.07"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "risk.ev.intake_bundle",
+      "source_type": "risk_intake_bundle",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "risk_intake_bundle",
+      "value": "loaded",
+      "unit": null,
+      "period": "2026-06-07",
+      "snippet": "Risk Agent는 Risk Intake bundle의 metric_snapshots, events, quality_checks를 해석해 packet을 생성했습니다."
+    },
+    {
+      "evidence_id": "risk.ev.metric.01.audit_opinion",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "audit_opinion",
+      "value": 14,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "snippet": "감사의견: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.02.going_concern",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "going_concern",
+      "value": 8,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "snippet": "계속기업 불확실성: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.03.litigation",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "litigation",
+      "value": 13,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "snippet": "소송·분쟁·횡령·배임: risk_label=caution, elevated=5, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.04.sanction",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "sanction",
+      "value": 3,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "snippet": "제재·과징금·벌금: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.06.trading_halt_warning",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "trading_halt_warning",
+      "value": 1,
+      "unit": "events_or_snippets",
+      "period": "2026-04-20",
+      "snippet": "거래정지·관리종목·투자주의/경고/위험: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.07.restatement_correction_events",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "restatement_correction_events",
+      "value": 18,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "snippet": "회계오류·정정공시·재무제표 재작성: risk_label=caution, elevated=2, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.08.internal_control_weakness_events",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "internal_control_weakness_events",
+      "value": 10,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "snippet": "내부회계관리제도 실제 취약점: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.metric.09.financing_overhang_events",
+      "source_type": "risk_metric_snapshot",
+      "source": "data/반도체/테스/risk/intake/risk_intake_bundle.json",
+      "metric": "financing_overhang_events",
+      "value": 20,
+      "unit": "events_or_snippets",
+      "period": "20260313",
+      "snippet": "CB/BW/유상증자 등 투자조건·희석 이벤트: risk_label=neutral, elevated=0, hard_gate=0"
+    },
+    {
+      "evidence_id": "risk.ev.event.01",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20260313",
+      "snippet": "사업보고서 (2025.12) / 소송: 급보증 이행(지급)보증 등 이행(지급)보증 등 차입금 담보 기업의(으로의) 보증금액 (비 PF) 946,854 24,000,000 기업의(으로의) 보증금액 (비PF), USD [USD, 일] 149,000 보증처 하나은행 SGI서울보증보험 DB손해보험 피보증처명 주요 고객사 주요 고객사 한국산업은행 법적소송우발부채에 대한 공시 우발부채 법적소송우발부채 법적소송우발부채의 분류 피소(피고) 소송 건수 1 의무의 성격에 대한 기술, 우발부채 당기말 현재 계류중인 소송사건은 연결회사가 피고인 1건(손실부담금 등)이 있으며, 연결회사의 경영진은 해당 소송사건의 결과가 연결회사의 연결재무제표에 미치는 영향이 중요하지"
+    },
+    {
+      "evidence_id": "risk.ev.event.02",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20260313",
+      "snippet": "사업보고서 (2025.12) / 피소: 보증금액 (비 PF) 946,854 24,000,000 기업의(으로의) 보증금액 (비PF), USD [USD, 일] 149,000 보증처 하나은행 SGI서울보증보험 DB손해보험 피보증처명 주요 고객사 주요 고객사 한국산업은행 법적소송우발부채에 대한 공시 우발부채 법적소송우발부채 법적소송우발부채의 분류 피소(피고) 소송 건수 1 의무의 성격에 대한 기술, 우발부채 당기말 현재 계류중인 소송사건은 연결회사가 피고인 1건(손실부담금 등)이 있으며, 연결회사의 경영진은 해당 소송사건의 결과가 연결회사의 연결재무제표에 미치는 영향이 중요하지 않다고 판단하고 있습니다. 4. 재무제표 4-1. 재무상태표 재무상태표"
+    },
+    {
+      "evidence_id": "risk.ev.event.03",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20260313",
+      "snippet": "사업보고서 (2025.12) / 횡령: 동 방안 수립/ 내부감사 감독 2023.12.13 삼정KPMG 아카데미(외부 교육) - 외부감사인 독립성 감독과 핵심감사사항 논의- M 의사결정에서의 이사회 역할- 자회사 감독과 연결 내부회계관리제도 평가 2023.12.18 삼정KPMG 아카데미(외부 교육) - 감사(위원회)의 부정조사 및 보고- 자금 횡령과 내부회계관리제도- 다가올 ESG정보공시 의무화 및 기업의 대응 2024.05.30 감사위원회포럼(외부 교육) - AI Business 가치 창출- Responsible AI 구현 방안 2024.08.07 감사위원회포럼(외부 교육) - 가상자산과 블럭체인의 이해 및 현황 2024.11.29 감사위원회포"
+    },
+    {
+      "evidence_id": "risk.ev.event.04",
+      "source_type": "dart_api_list",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251029000089",
+      "metric": "restatement_correction_events",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20251029",
+      "snippet": "[기재정정]주요사항보고서(교환사채권발행결정): [기재정정]주요사항보고서(교환사채권발행결정)"
+    },
+    {
+      "evidence_id": "risk.ev.event.05",
+      "source_type": "dart_api_list",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251028000060",
+      "metric": "restatement_correction_events",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20251028",
+      "snippet": "[기재정정]주요사항보고서(교환사채권발행결정): [기재정정]주요사항보고서(교환사채권발행결정)"
+    },
+    {
+      "evidence_id": "risk.ev.event.06",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314001042",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20250314",
+      "snippet": "사업보고서 (2024.12) / 횡령: 동 방안 수립/ 내부감사 감독 2023.12.13 삼정KPMG 아카데미(외부 교육) - 외부감사인 독립성 감독과 핵심감사사항 논의- M 의사결정에서의 이사회 역할- 자회사 감독과 연결 내부회계관리제도 평가 2023.12.18 삼정KPMG 아카데미(외부 교육) - 감사(위원회)의 부정조사 및 보고- 자금 횡령과 내부회계관리제도- 다가올 ESG정보공시 의무화 및 기업의 대응 2024.05.30 감사위원회포럼(외부 교육) - AI Business 가치 창출- Responsible AI 구현 방안 2024.08.07 감사위원회포럼(외부 교육) - 가상자산과 블럭체인의 이해 및 현황 2024.11.29 감사위원회포"
+    },
+    {
+      "evidence_id": "risk.ev.event.07",
+      "source_type": "dart_api_document",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240315000574",
+      "metric": "litigation",
+      "value": "elevated",
+      "unit": "risk_level",
+      "period": "20240315",
+      "snippet": "사업보고서 (2023.12) / 횡령: 동 방안 수립/ 내부감사 감독 2023.12.13 삼정KPMG 아카데미(외부 교육) - 외부감사인 독립성 감독과 핵심감사사항 논의- M 의사결정에서의 이사회 역할- 자회사 감독과 연결 내부회계관리제도 평가 2023.12.18 삼정KPMG 아카데미(외부 교육) - 감사(위원회)의 부정조사 및 보고- 자금 횡령과 내부회계관리제도- 다가올 ESG정보공시 의무화 및 기업의 대응 바. 감사 지원조직 현황 부서(팀)명 직원수(명) 직위(근속연수) 주요 활동내역 재무기획실 7 실장 1명 외(평균 6년) 재무회계정보, 주주총회 및 이사회 등 경영전반에 관한 감사업무 지원 사. 준법지원인 당사는 자산총액 5천억원 미만 상"
+    }
+  ],
+  "source_map_summary": {
+    "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
+    "target_count": 9,
+    "official_rulebook_count": 11
+  },
+  "output_files": {
+    "risk_agent_packet_json": "data/반도체/테스/risk/risk_agent_packet.json",
+    "risk_agent_packet_md": "data/반도체/테스/risk/risk_agent_packet.md",
+    "risk_agent_summary_json": "data/반도체/테스/risk/risk_agent_summary.json",
+    "risk_agent_packet_prefixed_json": "data/반도체/테스/risk/tes_risk_agent_packet.json"
+  }
+}
