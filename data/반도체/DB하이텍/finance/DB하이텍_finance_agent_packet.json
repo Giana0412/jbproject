@@ -1,38 +1,221 @@
 {
   "agent_name": "finance",
   "company_name": "DB하이텍",
-  "company_dir": "dbhitek",
-  "industry_type": "deeptech_semiconductor",
-  "summary": "DB하이텍은 2023년 매출이 전년 대비 31.1% 감소하며 역성장했으나, 2024년에는 소폭 감소세로 전환하며 안정화되는 모습을 보였다. 영업이익률은 2022년 45.9%에서 2024년 16.9%로 하락했으나, 여전히 높은 수준을 유지하고 있다. 주가는 최근 1개월간 변동성이 관찰되었으며, 연간 수익률은 2025년 77.52%로 크게 반등했으나 연간 MDD는 -25.0%로 높은 편이다.",
+  "company_dir": "DB하이텍",
+  "industry_type": "반도체",
+  "summary": "DB하이텍은 2024년 기준 부채비율 19.8%로 재무 안정성은 양호한 편이나, 2023년 FCF가 -1,113억원으로 현금흐름 창출 능력이 일시적으로 저하된 점은 유의해야 한다. 2024년 이자보상배율은 14.15배로 양호한 수준을 유지하고 있다. 최근 1개월 주가 변동성이 관찰되며, 2025년 5월 말 기준 주가는 20개월 이동평균선 대비 높은 수준을 유지하고 있다.",
+  "domain_label": "neutral",
+  "domain_signal": 0.65,
+  "metric_snapshots": [
+    {
+      "name": "financial_stability",
+      "value": 19.8,
+      "unit": "%",
+      "period": "2024",
+      "formula": "total_liabilities / total_assets * 100",
+      "source_refs": [
+        "finance_data"
+      ],
+      "missing": false,
+      "interpretation": "2024년 부채비율은 19.8%로, 자산 대비 부채 비중이 낮아 재무 안정성이 양호한 수준임을 시사한다."
+    },
+    {
+      "name": "repayment_capacity",
+      "value": -111340386903.0,
+      "unit": "원",
+      "period": "2023",
+      "formula": "fcf",
+      "source_refs": [
+        "finance_data"
+      ],
+      "missing": false,
+      "interpretation": "2023년 잉여현금흐름(FCF)이 -1,113억원으로 마이너스를 기록하여, 단기적으로는 영업활동 및 투자활동으로 인한 현금 유출이 현금 유입보다 많았음을 나타낸다. 이는 상환 재원 확보에 부담이 될 수 있다."
+    },
+    {
+      "name": "debt_maturity_structure",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "formula": "차입금 만기별 구조",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "제공된 재무 데이터에 차입금의 만기별 구조에 대한 정보가 없어 상환 능력 평가에 필요한 상세 분석이 어렵다."
+    },
+    {
+      "name": "interest_coverage",
+      "value": 14.152860923456297,
+      "unit": "배",
+      "period": "2024",
+      "formula": "operating_income / interest_expense",
+      "source_refs": [
+        "finance_data"
+      ],
+      "missing": false,
+      "interpretation": "2024년 이자보상배율은 14.15배로, 영업이익으로 이자 비용을 충분히 감당할 수 있는 수준이다."
+    },
+    {
+      "name": "cashflow_buffer",
+      "value": 249101906230.0,
+      "unit": "원",
+      "period": "2024",
+      "formula": "fcf",
+      "source_refs": [
+        "finance_data"
+      ],
+      "missing": false,
+      "interpretation": "2024년 잉여현금흐름(FCF)은 2,491억원으로, 영업활동을 통해 창출된 현금이 투자 활동 후에도 상당 부분 남아있어 재무적 유연성을 확보하고 있다."
+    }
+  ],
+  "key_findings": [
+    "2024년 부채비율은 19.8%로 재무 구조가 안정적이다.",
+    "2023년 FCF는 -1,113억원으로 일시적인 현금흐름 악화가 있었으나, 2024년에는 2,491억원으로 회복되었다.",
+    "2024년 이자보상배율은 14.15배로 이자 지급 능력이 우수하다.",
+    "최근 1개월 주가는 20개월 이동평균선 대비 높은 수준을 유지하고 있으며, 2025년 5월 29일 기준 주가는 39,144.5원이다."
+  ],
   "key_thesis": [
-    "2022년 37.9%의 높은 매출 성장률을 기록했으나, 2023년에는 31.1% 감소하며 역성장했다.",
-    "2024년 매출성장률은 -1.99%로 감소세가 둔화되었으며, 이는 시장 상황에 따른 것으로 보인다.",
-    "영업이익률은 2022년 45.9%에서 2023년 23.0%, 2024년 16.9%로 하락했으나 여전히 높은 수준을 유지하고 있다.",
-    "ROE는 2022년 34.1%에서 2023년 15.2%, 2024년 11.5%로 하락하는 추세이다.",
-    "FCF는 2023년 -1113억 원으로 마이너스를 기록했으나, 2024년에는 2491억 원으로 흑자 전환했다.",
-    "부채비율은 2022년 29.6%에서 2023년 17.4%, 2024년 19.8%로 낮은 수준을 유지하고 있다.",
-    "2025년 연수익률은 77.52%로 크게 반등하며 긍정적인 주가 흐름을 보였다.",
-    "최근 1개월 주가 데이터에서 2025년 9월 10일 큰 폭의 상승(8.62%)과 거래량 증가가 관찰되었다."
+    "2024년 부채비율은 19.8%로 재무 구조가 안정적이다.",
+    "2023년 FCF는 -1,113억원으로 일시적인 현금흐름 악화가 있었으나, 2024년에는 2,491억원으로 회복되었다.",
+    "2024년 이자보상배율은 14.15배로 이자 지급 능력이 우수하다.",
+    "최근 1개월 주가는 20개월 이동평균선 대비 높은 수준을 유지하고 있으며, 2025년 5월 29일 기준 주가는 39,144.5원이다."
   ],
   "key_risks": [
-    "매출성장률이 2023년 큰 폭으로 감소한 점은 향후 성장성에 대한 불확실성을 내포한다.",
-    "영업이익률과 ROE가 하락 추세를 보이고 있어 수익성 개선 여부에 대한 면밀한 관찰이 필요하다.",
-    "2023년 FCF가 마이너스를 기록했던 점은 현금 창출 능력에 대한 우려를 제기할 수 있다.",
-    "최근 1개월 주가 데이터에서 변동성이 관찰되며, 특히 2025년 9월 23일 큰 폭의 하락(-2.40%)이 있었다.",
-    "연간 MDD가 2025년 -25.0%로 높은 편이며, 이는 투자 시 높은 변동성에 노출될 수 있음을 시사한다.",
-    "vkospi 지수가 2024년 19.28, 2025년 21.74로 상승하며 시장 변동성이 커지고 있음을 나타낸다.",
+    "2023년 FCF 마이너스 기록은 향후 경기 변동이나 투자 확대 시 상환 재원 확보에 부담이 될 수 있다.",
+    "반도체 산업의 특성상 설비 투자 및 연구 개발 비용이 지속적으로 발생하므로, 현금 흐름 관리가 중요하다.",
     "연간 MDD -25.00%로 주가 낙폭 리스크를 확인해야 합니다."
   ],
+  "condition_candidates": [
+    "차입금 만기 구조 및 이자 비용 상세 내역 확인",
+    "향후 1~2년간의 예상 FCF 및 투자 계획 검토"
+  ],
+  "required_followups": [
+    "차입금 만기별 상세 내역 및 이자 비용 데이터 확보",
+    "최근 분기별 재무제표 상의 현금흐름 상세 분석"
+  ],
+  "data_gaps": [
+    "차입금 만기 구조 데이터 부재",
+    "이자 비용 상세 내역 (연도별, 차입처별 등) 부재",
+    "debt_maturity_structure 산출을 위한 입력 데이터가 부족합니다."
+  ],
+  "dma_inputs": {
+    "data_coverage": 0.8,
+    "source_authority_score": 0.9,
+    "recency_score": 0.95,
+    "conflict_count": 0,
+    "missing_critical_count": 2
+  },
+  "finance_summary": {
+    "agent": "finance",
+    "company": {
+      "name": "DB하이텍",
+      "ticker": "",
+      "field": "반도체"
+    },
+    "as_of": "2025-05-30",
+    "summary": "DB하이텍은 2024년 기준 부채비율 19.8%로 재무 안정성은 양호한 편이나, 2023년 FCF가 -1,113억원으로 현금흐름 창출 능력이 일시적으로 저하된 점은 유의해야 한다. 2024년 이자보상배율은 14.15배로 양호한 수준을 유지하고 있다. 최근 1개월 주가 변동성이 관찰되며, 2025년 5월 말 기준 주가는 20개월 이동평균선 대비 높은 수준을 유지하고 있다.",
+    "domain_label": "neutral",
+    "domain_signal": 0.65,
+    "metric_snapshots": [
+      {
+        "name": "financial_stability",
+        "value": 19.8,
+        "unit": "%",
+        "period": "2024",
+        "formula": "total_liabilities / total_assets * 100",
+        "source_refs": [
+          "finance_data"
+        ],
+        "missing": false,
+        "interpretation": "2024년 부채비율은 19.8%로, 자산 대비 부채 비중이 낮아 재무 안정성이 양호한 수준임을 시사한다."
+      },
+      {
+        "name": "repayment_capacity",
+        "value": -111340386903.0,
+        "unit": "원",
+        "period": "2023",
+        "formula": "fcf",
+        "source_refs": [
+          "finance_data"
+        ],
+        "missing": false,
+        "interpretation": "2023년 잉여현금흐름(FCF)이 -1,113억원으로 마이너스를 기록하여, 단기적으로는 영업활동 및 투자활동으로 인한 현금 유출이 현금 유입보다 많았음을 나타낸다. 이는 상환 재원 확보에 부담이 될 수 있다."
+      },
+      {
+        "name": "debt_maturity_structure",
+        "value": null,
+        "unit": "",
+        "period": "",
+        "formula": "차입금 만기별 구조",
+        "source_refs": [],
+        "missing": true,
+        "interpretation": "제공된 재무 데이터에 차입금의 만기별 구조에 대한 정보가 없어 상환 능력 평가에 필요한 상세 분석이 어렵다."
+      },
+      {
+        "name": "interest_coverage",
+        "value": 14.152860923456297,
+        "unit": "배",
+        "period": "2024",
+        "formula": "operating_income / interest_expense",
+        "source_refs": [
+          "finance_data"
+        ],
+        "missing": false,
+        "interpretation": "2024년 이자보상배율은 14.15배로, 영업이익으로 이자 비용을 충분히 감당할 수 있는 수준이다."
+      },
+      {
+        "name": "cashflow_buffer",
+        "value": 249101906230.0,
+        "unit": "원",
+        "period": "2024",
+        "formula": "fcf",
+        "source_refs": [
+          "finance_data"
+        ],
+        "missing": false,
+        "interpretation": "2024년 잉여현금흐름(FCF)은 2,491억원으로, 영업활동을 통해 창출된 현금이 투자 활동 후에도 상당 부분 남아있어 재무적 유연성을 확보하고 있다."
+      }
+    ],
+    "key_findings": [
+      "2024년 부채비율은 19.8%로 재무 구조가 안정적이다.",
+      "2023년 FCF는 -1,113억원으로 일시적인 현금흐름 악화가 있었으나, 2024년에는 2,491억원으로 회복되었다.",
+      "2024년 이자보상배율은 14.15배로 이자 지급 능력이 우수하다.",
+      "최근 1개월 주가는 20개월 이동평균선 대비 높은 수준을 유지하고 있으며, 2025년 5월 29일 기준 주가는 39,144.5원이다."
+    ],
+    "key_risks": [
+      "2023년 FCF 마이너스 기록은 향후 경기 변동이나 투자 확대 시 상환 재원 확보에 부담이 될 수 있다.",
+      "반도체 산업의 특성상 설비 투자 및 연구 개발 비용이 지속적으로 발생하므로, 현금 흐름 관리가 중요하다.",
+      "연간 MDD -25.00%로 주가 낙폭 리스크를 확인해야 합니다."
+    ],
+    "condition_candidates": [
+      "차입금 만기 구조 및 이자 비용 상세 내역 확인",
+      "향후 1~2년간의 예상 FCF 및 투자 계획 검토"
+    ],
+    "required_followups": [
+      "차입금 만기별 상세 내역 및 이자 비용 데이터 확보",
+      "최근 분기별 재무제표 상의 현금흐름 상세 분석"
+    ],
+    "data_gaps": [
+      "차입금 만기 구조 데이터 부재",
+      "이자 비용 상세 내역 (연도별, 차입처별 등) 부재",
+      "debt_maturity_structure 산출을 위한 입력 데이터가 부족합니다."
+    ],
+    "dma_inputs": {
+      "data_coverage": 0.8,
+      "source_authority_score": 0.9,
+      "recency_score": 0.95,
+      "conflict_count": 0,
+      "missing_critical_count": 2
+    }
+  },
   "report_core_points": [
     "영업이익률: DB하이텍 2024 기준 영업이익률 값은 16.87%이며, 영업 단계 수익성 부담 여부를 판단하는 핵심 지표입니다.",
     "ROE: DB하이텍 2024 기준 ROE 값은 11.47%이며, 자기자본 대비 수익성 수준을 확인하는 지표입니다.",
     "FCF: DB하이텍 2024 기준 FCF 값은 249,101,906,230원이며, 투자·운전자본 변동을 반영한 현금창출력을 확인하는 지표입니다.",
     "부채비율: DB하이텍 2024 기준 부채비율 값은 19.80%이며, 재무 레버리지와 안정성 부담을 확인하는 지표입니다.",
-    "연수익률: DB하이텍 2025 기준 연수익률 값은 77.52%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
+    "연수익률: DB하이텍 2025 기준 연수익률 값은 21.89%이며, 해당 연도 주가 성과를 보여주는 지표입니다.",
     "연간 MDD: DB하이텍 2025 기준 연간 MDD 값은 -25.00%이며, 투자자가 경험할 수 있는 최대 낙폭 위험을 보여주는 지표입니다.",
-    "거래량: DB하이텍 2025 기준 거래량 값은 267238.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
-    "MA20 대비 비율: DB하이텍 2025 기준 MA20 대비 비율 값은 1.03배이며, 현재 가격이 20일 이동평균선(MA20) 대비 얼마나 떨어져/올라가 있는지 보여주는 지표입니다.",
-    "변동성지수: DB하이텍 2025 기준 변동성지수 값은 21.74이며, 시장 변동성 환경을 함께 확인하기 위한 보조 지표입니다."
+    "거래량: DB하이텍 2025 기준 거래량 값은 289812.00주이며, 해당 연도 평균 거래량을 통해 시장 관심과 유동성을 확인하는 지표입니다.",
+    "MA20 대비 비율: DB하이텍 2025 기준 MA20 대비 비율 값은 1.02배이며, 현재 가격이 20일 이동평균선(MA20) 대비 얼마나 떨어져/올라가 있는지 보여주는 지표입니다.",
+    "변동성지수: DB하이텍 2025 기준 변동성지수 값은 21.52이며, 시장 변동성 환경을 함께 확인하기 위한 보조 지표입니다."
   ],
   "missing_prompt_metrics": [
     "매출성장률"
@@ -92,10 +275,10 @@
       "source": "DB하이텍_주식.csv",
       "metric": "annual_return_%",
       "label": "연수익률",
-      "value": 77.52,
+      "value": 21.89,
       "unit": "%",
       "period": "2025",
-      "snippet": "DB하이텍 2025 기준 연수익률 값은 77.52%입니다.",
+      "snippet": "DB하이텍 2025 기준 연수익률 값은 21.89%입니다.",
       "prompt_rationale": null
     },
     {
@@ -116,10 +299,10 @@
       "source": "DB하이텍_주식.csv",
       "metric": "volume_mean",
       "label": "거래량",
-      "value": 267238.0,
+      "value": 289812.0,
       "unit": "주",
       "period": "2025",
-      "snippet": "DB하이텍 2025 기준 거래량 값은 267238주입니다.",
+      "snippet": "DB하이텍 2025 기준 거래량 값은 289812주입니다.",
       "prompt_rationale": null
     },
     {
@@ -128,10 +311,10 @@
       "source": "DB하이텍_주식.csv",
       "metric": "ma20_ratio_mean",
       "label": "MA20 대비 비율",
-      "value": 1.0294,
+      "value": 1.0191,
       "unit": "배",
       "period": "2025",
-      "snippet": "DB하이텍 2025 기준 MA20 대비 비율 값은 1.0294배입니다.",
+      "snippet": "DB하이텍 2025 기준 MA20 대비 비율 값은 1.0191배입니다.",
       "prompt_rationale": null
     },
     {
@@ -140,10 +323,10 @@
       "source": "DB하이텍_주식.csv",
       "metric": "vkospi_mean",
       "label": "변동성지수",
-      "value": 21.74,
+      "value": 21.52,
       "unit": null,
       "period": "2025",
-      "snippet": "DB하이텍 2025 기준 변동성지수 값은 21.74입니다.",
+      "snippet": "DB하이텍 2025 기준 변동성지수 값은 21.52입니다.",
       "prompt_rationale": null
     },
     {
@@ -152,10 +335,10 @@
       "source": "DB하이텍_주식.csv",
       "metric": "latest_close",
       "label": "최근 종가",
-      "value": 56288.80078125,
+      "value": 38649.0,
       "unit": "원",
-      "period": "2025-09-30",
-      "snippet": "DB하이텍 2025-09-30 최근 종가 값은 56,289원입니다.",
+      "period": "2025-05-30",
+      "snippet": "DB하이텍 2025-05-30 최근 종가 값은 38,649원입니다.",
       "prompt_rationale": null
     },
     {
@@ -206,7 +389,7 @@
     },
     {
       "claim_id": "finance.safe_cl.007",
-      "text": "DB하이텍 2025 기준 연수익률 값은 77.52%입니다.",
+      "text": "DB하이텍 2025 기준 연수익률 값은 21.89%입니다.",
       "evidence_ids": [
         "finance.ev.007"
       ],
@@ -222,7 +405,7 @@
     },
     {
       "claim_id": "finance.safe_cl.009",
-      "text": "DB하이텍 2025 기준 거래량 값은 267238주입니다.",
+      "text": "DB하이텍 2025 기준 거래량 값은 289812주입니다.",
       "evidence_ids": [
         "finance.ev.009"
       ],
@@ -230,7 +413,7 @@
     },
     {
       "claim_id": "finance.safe_cl.010",
-      "text": "DB하이텍 2025 기준 MA20 대비 비율 값은 1.0294배입니다.",
+      "text": "DB하이텍 2025 기준 MA20 대비 비율 값은 1.0191배입니다.",
       "evidence_ids": [
         "finance.ev.010"
       ],
@@ -238,7 +421,7 @@
     },
     {
       "claim_id": "finance.safe_cl.011",
-      "text": "DB하이텍 2025 기준 변동성지수 값은 21.74입니다.",
+      "text": "DB하이텍 2025 기준 변동성지수 값은 21.52입니다.",
       "evidence_ids": [
         "finance.ev.011"
       ],
@@ -250,7 +433,7 @@
     "financial_csv=DB하이텍_재무.csv",
     "stock_csv=DB하이텍_주식.csv",
     "warning_stock_csv=투자경고종목.csv",
-    "prompts.py summary/key_thesis/key_risks are preserved in the Chair View where available.",
+    "prompts.py Finance summary fields are preserved where available.",
     "First Auditor claims are CSV-grounded one-to-one evidence claims for stable actual-information verification.",
     "필수 지표 산출 한계: 매출성장률"
   ],
@@ -278,47 +461,46 @@
     },
     "latest_stock_metric": {
       "year": 2025,
-      "annual_return_%": 77.52,
+      "annual_return_%": 21.89,
       "annual_mdd_%": -25.0
     },
     "latest_yearly_summary": {
       "year": 2025,
       "close_start": 31707.75,
-      "close_end": 56288.8,
-      "close_high": 57775.3,
+      "close_end": 38649.0,
+      "close_high": 48559.0,
       "close_low": 29346.53,
-      "volume_mean": 267238.0,
-      "ma20_ratio_mean": 1.0294,
-      "vkospi_mean": 21.74
+      "volume_mean": 289812.0,
+      "ma20_ratio_mean": 1.0191,
+      "vkospi_mean": 21.52
     },
     "latest_recent_stock_row": {
-      "date": "2025-09-30",
-      "open": 56982.50079087808,
-      "high": 57478.00079775528,
-      "low": 55991.50077712368,
-      "close": 56288.80078125,
-      "volume": 277710,
-      "market_cap": 2499143274900.797,
-      "return": -0.0035087580992086,
-      "market_return": -0.0019263942913723,
-      "abnormal_return": -0.0015823638078363,
-      "mdd": -0.2814841544829207,
-      "ma20": 51856.5525390625,
-      "ma60": 47521.753190104166,
-      "ma20_ratio": 1.0854713247443275,
-      "ma60_ratio": 1.1844849359002914,
-      "vix": 16.280000686645508,
-      "vkospi": 20.62,
-      "eps": 2379.643285074741,
-      "psr": 1.1674942363552103,
-      "car_3": 0.0080085908371659,
-      "car_5": 0.0161503534894864,
-      "inst_net_buy": 62776.0,
-      "foreign_net_buy": -42197.0,
-      "foreign_holding_shares": 12965137.0,
-      "foreign_holding_pct": 29.2
+      "date": "2025-05-30",
+      "open": 38847.2,
+      "high": 39144.5,
+      "low": 38599.45,
+      "close": 38649.0,
+      "volume": 71215,
+      "market_cap": 1715961027612.0,
+      "return": -0.0126582278481012,
+      "market_return": -0.0084428559493621,
+      "abnormal_return": -0.0042153718987391,
+      "mdd": -0.5066528593972136,
+      "ma20": 38517.692578125,
+      "ma60": 41109.9833984375,
+      "ma20_ratio": 1.003409015781739,
+      "ma60_ratio": 0.9401365995557412,
+      "vix": 18.56999969482422,
+      "vkospi": 22.55,
+      "eps": 0.0,
+      "psr": 0.9336030431373592,
+      "car_3": -0.0097964320277029,
+      "car_5": -0.0181046191440783,
+      "inst_net_buy": -16302.0,
+      "foreign_net_buy": -9212.0,
+      "foreign_holding_shares": 11562712.0,
+      "foreign_holding_pct": 26.04
     },
     "audit_policy": "prompts_py_used_for_interpretation_claims_grounded_by_local_csv"
-  },
-  "packet_version": "finance_prompts_grounded_v4_compact"
+  }
 }

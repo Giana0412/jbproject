@@ -10,7 +10,8 @@ from typing import Any
 from common.llm_clients import build_gemini_chat_client
 
 from .config import FINANCE_LLM_PROVIDER, GEMINI_MODEL_NAME, MODEL_NAME, NVIDIA_API_KEY
-from .schemas import Report
+from .prompts import build_llm_prompt
+from .schemas import DOMAIN_LABELS, Report
 
 warnings.filterwarnings(
     "ignore",
@@ -498,11 +499,98 @@ def _summary_text(value: Any, limit: int = 700) -> str:
 
 
 def _extract_company_name_from_prompt(prompt: str) -> str:
-    # prompts.py 본문 안의 [기업명] 다음 줄에서 회사명을 가져온다.
+    # prompts.py 본문 안의 "기업명:" 또는 [기업명] 다음 줄에서 회사명을 가져온다.
+    m = re.search(r"기업명\s*:\s*([^\n\r]+)", prompt)
+    if m:
+        return m.group(1).strip()
     m = re.search(r"\[기업명\]\s*\n\s*([^\n\r]+)", prompt)
     if m:
         return m.group(1).strip()
     return "확인 제한"
+
+
+def _extract_field_from_prompt(prompt: str) -> str:
+    m = re.search(r"분야\s*:\s*([^\n\r]+)", prompt)
+    if m:
+        return m.group(1).strip() or "반도체"
+    return "반도체"
+
+
+def _as_dict(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _clamp_float(value: Any, default: float = 0.0) -> float:
+    try:
+        out = float(value)
+    except Exception:
+        out = default
+    if out < 0:
+        return 0.0
+    if out > 1:
+        return 1.0
+    return round(out, 4)
+
+
+def _safe_float(value: Any, default: float = 0.0) -> float:
+    try:
+        return float(value)
+    except Exception:
+        return default
+
+
+def _safe_count(value: Any, default: int = 0) -> int:
+    try:
+        return int(float(value))
+    except Exception:
+        return default
+
+
+def _normalize_domain_label(value: Any) -> str:
+    label = str(value or "").strip().lower()
+    if label in DOMAIN_LABELS:
+        return label
+    return "insufficient"
+
+
+def _normalize_metric_snapshot(value: Any) -> dict[str, Any] | None:
+    if not isinstance(value, dict):
+        return None
+
+    source_refs = value.get("source_refs")
+    if not isinstance(source_refs, list):
+        source_refs = _as_list(source_refs)
+
+    missing = value.get("missing")
+    if missing is None:
+        missing = value.get("value") is None
+
+    return {
+        "name": str(value.get("name") or value.get("metric") or "unknown_metric"),
+        "value": value.get("value"),
+        "unit": str(value.get("unit") or ""),
+        "period": str(value.get("period") or ""),
+        "formula": str(value.get("formula") or ""),
+        "source_refs": [str(v) for v in source_refs if str(v).strip()],
+        "missing": bool(missing),
+        "interpretation": _clean_short_text(value.get("interpretation") or value.get("summary"), 320),
+    }
+
+
+def _normalize_dma_inputs(value: Any, *, metric_snapshots: list[dict[str, Any]], data_gaps: list[str]) -> dict[str, Any]:
+    dma = _as_dict(value)
+    missing_count = sum(1 for metric in metric_snapshots if metric.get("missing"))
+    present_count = sum(1 for metric in metric_snapshots if not metric.get("missing"))
+    total_count = len(metric_snapshots) or 1
+    default_coverage = present_count / total_count
+
+    return {
+        "data_coverage": _clamp_float(dma.get("data_coverage"), default_coverage),
+        "source_authority_score": _clamp_float(dma.get("source_authority_score"), 0.85 if present_count else 0.0),
+        "recency_score": _clamp_float(dma.get("recency_score"), 0.7 if present_count else 0.0),
+        "conflict_count": _safe_count(dma.get("conflict_count"), 0),
+        "missing_critical_count": _safe_count(dma.get("missing_critical_count"), missing_count or len(data_gaps)),
+    }
 
 
 def _derive_key_lists(data: dict[str, Any]) -> tuple[list[str], list[str]]:
@@ -523,13 +611,14 @@ def _derive_key_lists(data: dict[str, Any]) -> tuple[list[str], list[str]]:
 def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, Any]:
     data = _flatten_finance_payload(data)
 
+    company_payload = _as_dict(data.get("company"))
     company_name = (
-        data.get("company_name")
-        or data.get("company")
+        company_payload.get("name")
+        or data.get("company_name")
         or data.get("기업명")
         or _extract_company_name_from_prompt(prompt)
     )
-    industry_type = data.get("industry_type") or data.get("industry") or "deeptech_semiconductor"
+    field = company_payload.get("field") or data.get("field") or data.get("industry_type") or data.get("industry") or _extract_field_from_prompt(prompt)
 
     summary_candidates = [
         data.get("summary"),
@@ -547,86 +636,73 @@ def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, An
         summary = f"{summary} 리스크 평가: {risk_assessment}"
 
     key_thesis, key_risks = _derive_key_lists(data)
+    key_findings = [
+        _clean_short_text(v, 260)
+        for v in _as_list(data.get("key_findings") or data.get("findings") or key_thesis)
+        if _clean_short_text(v, 260)
+    ][:8]
     if not key_risks:
-        key_risks = ["수익성, 레버리지, 주가 변동성은 함께 확인해야 합니다."]
+        key_risks = [
+            _clean_short_text(v, 260)
+            for v in _as_list(data.get("required_followups") or data.get("data_gaps"))
+            if _clean_short_text(v, 260)
+        ][:8]
+    if not key_risks:
+        key_risks = ["상환능력, 레버리지, 현금흐름 버퍼는 추가 확인이 필요합니다."]
 
-    warning_note = data.get("warning_note")
-    if warning_note is not None:
-        warning_note = _clean_short_text(warning_note, 300) or None
+    metric_snapshots = [
+        metric
+        for metric in (_normalize_metric_snapshot(v) for v in _as_list(data.get("metric_snapshots") or data.get("metrics")))
+        if metric
+    ]
+    data_gaps = [
+        _clean_short_text(v, 260)
+        for v in _as_list(data.get("data_gaps") or data.get("missing_items"))
+        if _clean_short_text(v, 260)
+    ]
+    if not metric_snapshots:
+        data_gaps = data_gaps or ["metric_snapshots를 구성할 수 있는 수치 데이터가 부족합니다."]
+
+    condition_candidates = [
+        _clean_short_text(v, 260)
+        for v in _as_list(data.get("condition_candidates") or data.get("conditions"))
+        if _clean_short_text(v, 260)
+    ][:8]
+    required_followups = [
+        _clean_short_text(v, 260)
+        for v in _as_list(data.get("required_followups") or data.get("followups"))
+        if _clean_short_text(v, 260)
+    ][:8]
+    if data_gaps and not required_followups:
+        required_followups = data_gaps[:8]
+
+    domain_label = _normalize_domain_label(data.get("domain_label"))
+    domain_signal = _safe_float(data.get("domain_signal"), 0.0)
+    dma_inputs = _normalize_dma_inputs(
+        data.get("dma_inputs"),
+        metric_snapshots=metric_snapshots,
+        data_gaps=data_gaps,
+    )
 
     return {
         "agent": "finance",
-        "company_name": str(company_name),
-        "industry_type": str(industry_type),
+        "company": {
+            "name": str(company_name),
+            "ticker": str(company_payload.get("ticker") or data.get("ticker") or ""),
+            "field": str(field or "반도체"),
+        },
+        "as_of": str(data.get("as_of") or data.get("as_of_date") or "YYYY-MM-DD"),
         "summary": summary,
-        "key_thesis": key_thesis[:8],
+        "domain_label": domain_label,
+        "domain_signal": domain_signal,
+        "metric_snapshots": metric_snapshots,
+        "key_findings": key_findings,
         "key_risks": key_risks[:8],
-        "warning_note": warning_note,
+        "condition_candidates": condition_candidates,
+        "required_followups": required_followups,
+        "data_gaps": data_gaps,
+        "dma_inputs": dma_inputs,
     }
-
-
-_PROMPT_JSON_GUARD = """
-
-[최종 JSON 출력 재확인]
-- 위 prompts.py의 작성 규칙을 최우선으로 따른다.
-- 최종 출력은 JSON 객체 1개만 출력한다.
-- 설명문, 마크다운, 코드펜스, <think>, <tool_call> 블록은 출력하지 않는다.
-- key_thesis와 key_risks에는 prompts.py가 지정한 필수 지표를 최대한 반영한다.
-- 데이터로 산출할 수 없는 필수 지표는 확인 필요 항목으로만 보수적으로 언급한다.
-"""
-
-_SCHEMA_GUIDE = """
-
-[최종 출력 스키마 - 반드시 준수]
-반드시 아래 스키마 형태의 JSON 객체 1개만 출력하세요.
-JSON 바깥의 설명문은 출력하지 마세요.
-필드명은 영문 snake_case 그대로 사용하고, 누락하지 마세요.
-
-{
-  "agent": "finance",
-  "company_name": "string",
-  "industry_type": "string",
-  "summary": "string",
-  "key_thesis": ["string", "string"],
-  "key_risks": ["string", "string"],
-  "warning_note": "string 또는 null"
-}
-
-[summary/key_thesis 작성 고정 규칙]
-- summary는 3~4문장 이내의 기관 리포트 톤으로 작성한다.
-- key_thesis는 최소 4개, 최대 8개 작성한다.
-- key_risks는 최소 3개, 최대 8개 작성한다.
-- key_thesis와 key_risks는 반드시 제공 데이터의 연도, 수치, 방향성을 포함한다.
-"""
-
-_FEW_SHOT_REPORT_STYLE = """
-
-[출력 스타일 예시 - 형식과 밀도만 참고, 회사명/수치/문장은 현재 입력 데이터로 새로 작성]
-{
-  "agent": "finance",
-  "company_name": "예시회사",
-  "industry_type": "deeptech_semiconductor",
-  "summary": "예시회사는 최근 연도 매출이 두 자릿수 성장으로 전환되며 감소세가 멈췄으나, 영업이익률과 ROE는 여전히 음수여서 수익성 회복 확인이 필요하다. 자유현금흐름은 3년 연속 양의 값을 유지해 현금 창출 능력은 남아 있으나, 부채비율이 높은 수준이어서 재무 건전성 부담은 지속된다. 주가는 연초 대비 큰 폭으로 반등했지만 연간 MDD와 최근 급락 구간이 확인되어 변동성 리스크가 크다.",
-  "key_thesis": [
-    "최근 연도 매출성장률이 양수로 전환되며 이전 역성장에서 벗어나는 흐름을 보였다.",
-    "자유현금흐름은 복수 연도에 걸쳐 양의 값을 유지해 현금 창출 능력이 확인된다.",
-    "연수익률은 전년도 부진 이후 큰 폭으로 반등하며 주가 모멘텀이 개선됐다.",
-    "유동비율은 전년 대비 개선되었으나 100% 미만이면 단기 유동성 점검이 필요하다."
-  ],
-  "key_risks": [
-    "영업이익률이 음수로 남아 있어 본업 수익성 회복 여부가 핵심 변수다.",
-    "ROE가 음수이면 자본 대비 수익성이 아직 정상화되지 않았다는 점을 확인해야 한다.",
-    "부채비율이 높은 수준이면 재무 레버리지 부담이 투자 판단의 주요 리스크다.",
-    "연간 MDD가 큰 폭이면 주가 변동성에 따른 손실 가능성을 함께 고려해야 한다."
-  ],
-  "warning_note": null
-}
-"""
-
-
-def _build_llm_prompt(prompt: str) -> str:
-    """Finance LLM에 스키마와 few-shot 스타일 가이드를 항상 함께 전달한다."""
-    return f"{prompt}{_PROMPT_JSON_GUARD}{_SCHEMA_GUIDE}{_FEW_SHOT_REPORT_STYLE}"
 
 
 def _normalize_content(content: Any) -> str:
@@ -660,7 +736,7 @@ def _parse_llm_result(result: Any) -> dict[str, Any]:
 
 def _invoke_llm(llm: Any, prompt: str) -> dict[str, Any]:
     """LLM을 호출하고 응답에서 JSON을 추출합니다."""
-    llm_prompt = _build_llm_prompt(prompt)
+    llm_prompt = build_llm_prompt(prompt)
     try:
         return _parse_llm_result(llm.invoke(llm_prompt))
     except Exception as exc:
