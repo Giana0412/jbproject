@@ -104,6 +104,36 @@ def _label(score: float) -> tuple[str, str, str]:
     return "VALUATION_RISK", "밸류에이션 부담", "DCF·상대가치 또는 품질 지표의 보수적 확인이 필요합니다."
 
 
+def _score_from_dilution(dilution: dict[str, Any]) -> float:
+    """희석률이 낮을수록 우호. 20% 이상이면 강한 부담."""
+    dil_data = dilution.get("dilution") or {}
+    ratio = _safe(dil_data.get("dilution_ratio_vs_existing_pct"), 0.0) or 0.0
+    if ratio <= 0:
+        return 80.0   # 희석 없음
+    if ratio <= 5.0:
+        return 70.0
+    if ratio <= 10.0:
+        return 60.0
+    if ratio <= 20.0:
+        return 45.0
+    return _clip(30.0 - (ratio - 20.0))
+
+
+def _score_from_fair_value_range(fair_value: dict[str, Any], current_price: float | None) -> float:
+    """현재가가 하단~상단 범위 내 어디 있는지로 점수화."""
+    floor = _safe(fair_value.get("floor_price"))
+    ceiling = _safe(fair_value.get("ceiling_price"))
+    if floor is None or ceiling is None or current_price is None or current_price <= 0:
+        return 50.0
+    if current_price <= floor:
+        return 85.0   # 하단 이하 → 강한 저평가
+    if current_price <= (floor + ceiling) / 2:
+        return 68.0   # 하단~중간
+    if current_price <= ceiling:
+        return 52.0   # 중간~상단
+    return _clip(35.0 - (current_price / ceiling - 1.0) * 50.0)  # 상단 초과
+
+
 def build_valuation_scorecard(
     *,
     dcf: dict[str, Any],
@@ -113,19 +143,39 @@ def build_valuation_scorecard(
     reference_summary: dict[str, Any] | None = None,
     validation: dict[str, Any] | None = None,
     advanced: dict[str, Any] | None = None,
+    dilution: dict[str, Any] | None = None,
+    fair_value_range: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     price_summary = price_summary or {}
     reference_summary = reference_summary or {}
     validation = validation or {}
     advanced = advanced or {}
+    dilution = dilution or {}
+    fair_value_range = fair_value_range or {}
 
+    current_price = _safe(price_summary.get("latest_close") or dcf.get("latest_close"))
     advanced_score = _clip(_safe(advanced.get("advanced_valuation_score"), 50.0) or 50.0)
+
+    # 희석/적정가 factor 존재 여부에 따라 가중치 배분 조정
+    # 있으면: DCF 20% + PSR 12% + ML 12% + Ref 8% + Advanced 18% + Liq 8% + Val 4% + Dilution 8% + FVR 10% = 100%
+    # 없으면: 기존 DCF 25% + PSR 15% + ML 15% + Ref 10% + Advanced 20% + Liq 10% + Val 5% = 100%
+    has_dilution = bool(dilution.get("dilution"))
+    has_fvr = bool(fair_value_range.get("floor_price"))
+
+    if has_dilution and has_fvr:
+        w = dict(DCF=0.20, PSR=0.12, ML=0.12, REF=0.08, ADV=0.18, LIQ=0.08, VAL=0.04, DIL=0.08, FVR=0.10)
+    elif has_dilution:
+        w = dict(DCF=0.22, PSR=0.13, ML=0.13, REF=0.09, ADV=0.19, LIQ=0.09, VAL=0.05, DIL=0.10, FVR=0.00)
+    elif has_fvr:
+        w = dict(DCF=0.22, PSR=0.13, ML=0.13, REF=0.09, ADV=0.19, LIQ=0.09, VAL=0.05, DIL=0.00, FVR=0.10)
+    else:
+        w = dict(DCF=0.25, PSR=0.15, ML=0.15, REF=0.10, ADV=0.20, LIQ=0.10, VAL=0.05, DIL=0.00, FVR=0.00)
 
     factors = [
         {
             "factor_code": "DCF_UPSIDE",
             "factor": "DCF 현재가 대비 괴리율",
-            "weight": 0.25,
+            "weight": w["DCF"],
             "raw_value": _safe(dcf.get("upside_downside_pct"), 0.0),
             "score": _score_from_upside(dcf.get("upside_downside_pct")),
             "interpretation": "내재주가가 현재가보다 높을수록 우호",
@@ -133,7 +183,7 @@ def build_valuation_scorecard(
         {
             "factor_code": "PEER_PSR",
             "factor": "Peer P/S 상대 매력도",
-            "weight": 0.15,
+            "weight": w["PSR"],
             "raw_value": _safe(peer.get("target_psr"), None),
             "score": _score_from_psr(peer),
             "interpretation": "P/S가 동종 피어 대비 낮을수록 우호",
@@ -141,7 +191,7 @@ def build_valuation_scorecard(
         {
             "factor_code": "QUALITY_ML",
             "factor": "수익성·현금흐름·안정성 ML 보조점수",
-            "weight": 0.15,
+            "weight": w["ML"],
             "raw_value": _safe(ml.get("composite_score"), 50.0),
             "score": _clip(_safe(ml.get("composite_score"), 50.0) or 50.0),
             "interpretation": "Valuation Agent 자체 peer percentile composite",
@@ -149,16 +199,15 @@ def build_valuation_scorecard(
         {
             "factor_code": "REFERENCE_UNIVERSE",
             "factor": "208개 반도체 Reference Universe 위치",
-            "weight": 0.10,
+            "weight": w["REF"],
             "raw_value": _score_from_reference(reference_summary),
             "score": _score_from_reference(reference_summary),
             "interpretation": "업로드/기존 universe 후보 파일의 valuation proxy 기반 상대 위치",
         },
-
         {
             "factor_code": "ADVANCED_VALUATION",
             "factor": "가치범위표·역산 DCF·오너 이익 교차검증",
-            "weight": 0.20,
+            "weight": w["ADV"],
             "raw_value": advanced_score,
             "score": advanced_score,
             "interpretation": "DCF 하나에 의존하지 않고 복수 가치평가 방법의 중앙값·안전마진·역산가정을 함께 평가",
@@ -166,7 +215,7 @@ def build_valuation_scorecard(
         {
             "factor_code": "LIQUIDITY_RISK",
             "factor": "유동성·변동성 리스크",
-            "weight": 0.10,
+            "weight": w["LIQ"],
             "raw_value": _safe(price_summary.get("avg_trading_value_20d"), 0.0),
             "score": _score_from_liquidity_and_risk(price_summary),
             "interpretation": "거래대금은 높을수록, 변동성과 MDD는 낮을수록 우호",
@@ -174,21 +223,57 @@ def build_valuation_scorecard(
         {
             "factor_code": "DATA_VALIDATION",
             "factor": "데이터 검증 상태",
-            "weight": 0.05,
+            "weight": w["VAL"],
             "raw_value": validation.get("status") or MISSING_TEXT,
             "score": _validation_score(validation),
             "interpretation": "PASS이면 workbook/dashboard용 주요 데이터 준비 완료",
         },
     ]
+
+    # dilution / fair_value_range factor는 데이터 있을 때만 추가
+    if has_dilution:
+        factors.append({
+            "factor_code": "DILUTION_PENALTY",
+            "factor": "CB/BW/유상증자 희석 부담",
+            "weight": w["DIL"],
+            "raw_value": _safe((dilution.get("dilution") or {}).get("dilution_ratio_vs_existing_pct"), 0.0),
+            "score": _score_from_dilution(dilution),
+            "interpretation": "잠재신주수 / 현재 발행주식수. 낮을수록 기존 주주 가치 보호",
+        })
+    if has_fvr:
+        factors.append({
+            "factor_code": "FAIR_VALUE_RANGE",
+            "factor": "Peer 배수 기반 적정가 범위 위치",
+            "weight": w["FVR"],
+            "raw_value": current_price,
+            "score": _score_from_fair_value_range(fair_value_range, current_price),
+            "interpretation": "현재가가 하단(보수적)~상단(낙관적) 범위 내 어디 있는지",
+        })
+
     weighted_score = sum(float(f["score"]) * float(f["weight"]) for f in factors)
     code, label_kr, narrative = _label(weighted_score)
+
+    active_methods = "DCF+PSR+ML+Ref+Adv+Liq+Val"
+    if has_dilution:
+        active_methods += "+Dilution"
+    if has_fvr:
+        active_methods += "+FVR"
+
     return {
-        "method": "DCF_25_PSR_15_QUALITY_15_REFERENCE_10_ADVANCED_20_LIQUIDITY_10_VALIDATION_5",
-        "method_kr": "DCF 25% + Peer P/S 15% + 품질 ML 15% + 208개 Universe 10% + 가치범위표/역산 DCF/오너 이익 20% + 유동성/리스크 10% + 검증 5%",
+        "method": active_methods,
+        "method_kr": (
+            f"DCF {int(w['DCF']*100)}% + Peer P/S {int(w['PSR']*100)}% + 품질 ML {int(w['ML']*100)}% "
+            f"+ 208개 Universe {int(w['REF']*100)}% + 가치범위표/역산 DCF {int(w['ADV']*100)}% "
+            f"+ 유동성/리스크 {int(w['LIQ']*100)}% + 검증 {int(w['VAL']*100)}%"
+            + (f" + 희석 부담 {int(w['DIL']*100)}%" if has_dilution else "")
+            + (f" + 적정가 범위 {int(w['FVR']*100)}%" if has_fvr else "")
+        ),
         "score": round(weighted_score, 2),
         "label": code,
         "label_kr": label_kr,
         "narrative_kr": narrative,
         "factors": factors,
-        "dashboard_note_kr": "Chair 최종 가중합을 대체하지 않는 보조 밸류에이션 스코어입니다. DCF 단일값보다 다중 방법 검증을 우선합니다. 대시보드/엑셀 다운로드/투자자 요약에서 사용합니다.",
+        "has_dilution_factor": has_dilution,
+        "has_fair_value_range_factor": has_fvr,
+        "dashboard_note_kr": "Chair 최종 가중합을 대체하지 않는 보조 밸류에이션 스코어입니다. DCF 단일값보다 다중 방법 검증을 우선합니다.",
     }

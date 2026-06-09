@@ -81,6 +81,8 @@ def _parse_llm_json(text: str) -> Dict[str, Any]:
             "llm_summary": cleaned,
             "macro_interpretation": "",
             "sector_impact": "",
+            "semiconductor_cycle_assessment": "",   # 2026-06-08 추가
+            "market_position_assessment": "",       # 2026-06-08 추가
             "key_risks": [],
             "watch_points": [],
             "evidence_links": [],
@@ -98,9 +100,15 @@ def _build_score_breakdown(score_result: Dict[str, Any]) -> List[Dict[str, Any]]
     details = score_result.get("details") or {}
 
     section_order = [
+        # 기존 거시 섹션
         "ecos_일별", "ext_일별",
         "ecos_월별", "ecos_분기별", "ext_월별",
         "뉴스", "규제",
+        # 2026-06-08 추가: 반도체 업황 직접 지표
+        "semicon_업황",       # semicon_cycle_signal, regime, 종목 추세
+        # 2026-06-08 추가: TAM/SAM/SOM 시장 규모
+        "market_size_summary",  # 점유율, YoY, competitiveness_flag
+        "som_intake",           # 분기 매출 모멘텀, op_margin
     ]
 
     for section in section_order:
@@ -110,7 +118,7 @@ def _build_score_breakdown(score_result: Dict[str, Any]) -> List[Dict[str, Any]]
         if not isinstance(d, dict):
             continue
 
-        # _zone 제외하고 수치 전체 전달
+        # _zone 접미사 제외, 수치 반올림
         key_values = {
             k: round(float(v), 4) if isinstance(v, (int, float)) else v
             for k, v in d.items()
@@ -143,6 +151,47 @@ def _build_prompt(score_result: Dict[str, Any]) -> str:
     if missing:
         coverage_note += f" — 누락 항목: {missing}. 누락된 항목은 분석에서 제외하고 확인된 데이터만으로 해석할 것."
 
+    # breakdown에서 반도체 업황·TAM/SAM/SOM 섹션 존재 여부 확인 → 프롬프트 조건부 주입
+    has_semicon_cycle = any(b["section"] == "semicon_업황" for b in breakdown)
+    has_market_size   = any(b["section"] in ("market_size_summary", "som_intake") for b in breakdown)
+
+    semicon_cycle_context = ""
+    if has_semicon_cycle:
+        semicon_cycle_context = """
+== 반도체 업황 직접 지표 해석 기준 ==
+score_breakdown의 "semicon_업황" 섹션을 반드시 해석에 포함한다.
+- semicon_cycle_regime: recovery(≥0.6) / neutral(0.4~0.6) / downturn(<0.4)
+  → recovery이면 AI Capex 수요 강세로 HBM·첨단패키징 수혜 가능성 언급
+  → downturn이면 재고 조정 및 CAPEX 축소 리스크 언급
+- semicon_demand_score: 엔비디아·TSMC·SK하이닉스 주가 추세 종합 (0~1)
+  → 0.6 이상이면 수요 선행 지표 긍정, 0.4 미만이면 수요 둔화 신호
+- semicon_equipment_score: AMAT·ASML 주가 추세 종합 (0~1)
+  → 0.6 이상이면 전공정 투자 사이클 회복, 미만이면 장비 투자 위축
+- 개별 종목 20d/60d 수익률(엔비디아_20d_pct, tsmc_60d_pct 등)을 근거로
+  업황 신호의 강도를 구체적으로 서술한다.
+- 단기(20일)와 중기(60일) 방향이 불일치하면 "단기 반등이나 중기 추세 확인 필요"로 표현한다.
+"""
+
+    market_size_context = ""
+    if has_market_size:
+        market_size_context = """
+== TAM/SAM/SOM 해석 기준 ==
+score_breakdown의 "market_size_summary" 및 "som_intake" 섹션을 반드시 해석에 포함한다.
+- som_share_of_tam_pct: 글로벌 반도체 시장 내 기업 점유율
+  → 전년 대비 상승(som_share_of_tam_diff > 0)이면 경쟁력 강화 신호
+  → 하락이면 시장 성장에도 점유율 잠식 우려로 표현
+- competitiveness_flag: 1이면 기업 성장률 < 시장 성장률 → 경쟁력 약화 위험 언급
+  → 2년 연속 flag=1이면 구조적 경쟁력 약화로 판단
+- som_share_momentum: 최근 점유율 - 3개년 평균 (양수 = 점유율 확장 모멘텀)
+- market_position_score: 0~1 정규화 (0.5 기준으로 상하 해석)
+- revenue_qoq_pct / revenue_yoy_pct: 분기 매출 모멘텀
+  → YoY 양수 전환이면 실적 회복 구간 진입 신호
+- op_margin_pct: 영업이익률 추이
+  → 전분기 대비 개선이면 원가 구조 안정화, 악화이면 비용 압력 언급
+- TAM/SAM/SOM 분석은 개별 기업 경쟁력의 외부 환경 보정 역할이며,
+  단독으로 매수/매도를 시사하지 않는다.
+"""
+
     return f"""
 너는 국내 반도체 딥테크 상장기업 투자 분석을 지원하는 금융 매크로 리포트 보조 분석가다.
 
@@ -154,7 +203,9 @@ def _build_prompt(score_result: Dict[str, Any]) -> str:
 - 글로벌 AI Capex 사이클 → HBM/첨단패키징 수요와 연결
 - 고금리 장기화 → 성장주 밸류에이션 할인 요인
 - 구리/천연가스 가격 → 제조원가 간접 영향
-
+- (2026-06-08 추가) 엔비디아·TSMC·SK하이닉스 주가 추세 → 반도체 업황 선행 지표
+- (2026-06-08 추가) TAM 대비 SOM 점유율 추이 → 개별 기업 경쟁력 위치
+{semicon_cycle_context}{market_size_context}
 == 역할 ==
 - 이미 계산된 rule-based 결과를 설명하는 보조 분석만 수행한다.
 - condition, score, risk_level을 절대 변경하거나 반박하지 않는다.
@@ -163,12 +214,18 @@ def _build_prompt(score_result: Dict[str, Any]) -> str:
 {coverage_note}
 
 == 중요 원칙 ==
-1. 중립 비우호 환경에서는 관망/확인/리스크 관리 중심으로 설명한다.
+1. 중립·비우호 환경에서는 관망/확인/리스크 관리 중심으로 설명한다.
 2. 과장 표현을 금지한다: 급락, 붕괴, 패닉, 쇼크, 심각한 위기, 강한 하락 압력
 3. 같은 입력이면 유사한 톤과 구조를 유지한다.
 4. macro_interpretation은 반드시 아래 순서로 작성한다:
    유동성 → 신용 리스크 → 환율/달러 → 인플레이션 → 투자심리/뉴스 → 규제 리스크
+   → (semicon_업황 섹션 있을 때) 반도체 업황 사이클
+   → (market_size 섹션 있을 때) 시장 내 기업 위치
 5. 각 해석 단계 끝에 반도체 섹터에 미치는 영향을 한 문장으로 추가한다.
+6. semiconductor_cycle_assessment는 semicon_업황 섹션이 있을 때만 작성하고,
+   없으면 빈 문자열("")로 출력한다.
+7. market_position_assessment는 market_size_summary/som_intake 섹션이 있을 때만 작성하고,
+   없으면 빈 문자열("")로 출력한다.
 
 == 입력: rule-based 점수 결과 ==
 총점: {score}
@@ -183,13 +240,18 @@ def _build_prompt(score_result: Dict[str, Any]) -> str:
 - 설명 문장 금지, 코드블록 금지
 - key_risks 최대 3개
 - watch_points 최대 3개 (구조화된 객체 형태)
+  → semicon_업황 섹션이 있으면 watch_points 중 1개는 반드시 반도체 업황 지표
+  → market_size 섹션이 있으면 watch_points 중 1개는 반드시 점유율/매출 모멘텀 지표
 - evidence_links: breakdown 수치와 매크로 해석을 연결 (최대 5개)
+  → semicon_업황·market_size 섹션이 있으면 각각 1개 이상 포함
 
 출력 JSON 형식:
 {{
   "llm_summary": "반도체 섹터 관점을 포함한 한 문단 요약",
-  "macro_interpretation": "유동성 → 신용 → 환율 → 인플레이션 → 투자심리 → 규제 순서 해석. 각 단계에 반도체 섹터 영향 포함",
+  "macro_interpretation": "유동성 → 신용 → 환율 → 인플레이션 → 투자심리 → 규제 → 반도체업황(있을때) → 시장위치(있을때) 순서 해석. 각 단계에 반도체 섹터 영향 포함",
   "sector_impact": "현재 매크로 환경이 반도체 딥테크 기업에 미치는 종합 영향 (2~3문장)",
+  "semiconductor_cycle_assessment": "semicon_업황 섹션 기반 업황 사이클 평가 (없으면 빈 문자열)",
+  "market_position_assessment": "TAM/SAM/SOM 기반 시장 내 기업 위치 평가 (없으면 빈 문자열)",
   "key_risks": [
     "리스크1 (구체적 지표명 포함)",
     "리스크2",
@@ -207,7 +269,7 @@ def _build_prompt(score_result: Dict[str, Any]) -> str:
     {{
       "evidence_id": "macro_ev_1",
       "claim": "주장 한 문장",
-      "source_section": "ecos_일별 또는 ext_월별 등"
+      "source_section": "ecos_일별 또는 semicon_업황 또는 market_size_summary 등"
     }}
   ]
 }}

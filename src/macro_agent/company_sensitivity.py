@@ -67,6 +67,21 @@ METHODOLOGY_BASIS: Dict[str, str] = {
     "memory_hbm_demand": "WSTS/SIA 등 반도체·메모리 수요 proxy 또는 로컬 시장/월별 데이터의 메모리/HBM/반도체 지표 변화율 사용",
     "rate_sensitivity": "DCF/현재가치 원리에 따라 미래 현금흐름 비중이 큰 딥테크·적자·FCF 음수 기업은 금리 충격에 민감하게 표시",
     "credit_spread": "회사채/신용스프레드 확대와 기업별 부채비율 cross-section 분위수 결합",
+    # 2026-06-08 추가
+    "semicon_cycle_direct": (
+        "엔비디아·TSMC·SK하이닉스 주가 추세(ma5-ma20)를 수요 선행 지표로 활용; "
+        "AMAT·ASML 주가 추세를 장비 투자 사이클 지표로 활용; "
+        "semicon_cycle_signal(0~1)은 demand 60% + equipment 40% 가중 종합"
+    ),
+    "market_size_position": (
+        "WSTS/DART 기반 TAM·SAM·SOM 데이터로 기업의 시장 내 상대적 위치 측정; "
+        "som_share_of_tam_pct 전년 대비 하락 + competitiveness_flag=1이면 경쟁력 약화 신호; "
+        "market_position_score(0~1)는 som_share_momentum의 min-max 정규화"
+    ),
+    "som_revenue_momentum": (
+        "DART API 기반 분기 매출 QoQ/YoY 성장률 및 영업이익률 추이; "
+        "Q4는 연간 누적에서 분기 차분 처리됨"
+    ),
 }
 
 # 숫자 노출도를 직접 보강하고 싶을 때 쓰는 선택 CSV. 없으면 자동으로 건너뛴다.
@@ -113,6 +128,28 @@ MACRO_INDICATOR_ALIASES: Dict[str, Tuple[str, ...]] = {
     "memory_hbm_demand": (
         "hbm", "memory", "메모리", "dram", "nand", "반도체_수출", "semiconductor_export",
         "sox", "필라델피아", "semiconductor", "반도체",
+    ),
+    # 2026-06-08 추가: 반도체 업황 직접 지표
+    "semicon_cycle": (
+        "semicon_cycle_signal", "semicon_demand_score", "semicon_equipment_score",
+        "semicon_cycle_signal_ma20", "semicon_cycle_signal_ma60",
+    ),
+    "semicon_stocks_demand": (
+        "엔비디아", "tsmc", "sk하이닉스", "삼성전자", "soxx_etf", "hbm_수혜주_평균",
+    ),
+    "semicon_stocks_equipment": (
+        "appliedmaterials", "asml", "반도체장비주_평균",
+    ),
+    "semicon_macro_monthly": (
+        "미국_반도체생산지수", "미국_반도체ppi", "반도체_수출금액지수", "oecd_cli_중국",
+    ),
+    # 2026-06-08 추가: TAM/SAM/SOM 시장 규모 지표
+    "market_size_position": (
+        "som_share_of_tam_pct", "som_share_momentum", "market_position_score",
+        "competitiveness_flag", "som_share_of_tam_diff",
+    ),
+    "som_revenue_momentum": (
+        "revenue_qoq_pct", "revenue_yoy_pct", "revenue_momentum", "op_margin_pct",
     ),
 }
 
@@ -776,6 +813,23 @@ def score_company_macro_sensitivity(
     credit_pressure = _event_pressure(_collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["credit_spreads"]))
     demand_pressure = _event_pressure(_collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["memory_hbm_demand"]))
     regulation_pressure = _regulation_pressure(feature_data)
+    # 2026-06-08 추가
+    semicon_cycle_pressure = _event_pressure(
+        _collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["semicon_cycle"])
+        + _collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["semicon_stocks_demand"])
+    )
+    semicon_equip_pressure = _event_pressure(
+        _collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["semicon_stocks_equipment"])
+    )
+    semicon_macro_pressure = _event_pressure(
+        _collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["semicon_macro_monthly"])
+    )
+    market_size_pressure = _event_pressure(
+        _collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["market_size_position"])
+    )
+    som_revenue_pressure = _event_pressure(
+        _collect_indicator_events(feature_data, MACRO_INDICATOR_ALIASES["som_revenue_momentum"])
+    )
 
     raw_score = 0
     reasons: List[str] = []
@@ -909,6 +963,75 @@ def score_company_macro_sensitivity(
         "high_debt_by_same_field_p80": debt_high,
         "macro_pressure": credit_pressure,
         "basis": METHODOLOGY_BASIS["credit_spread"],
+    }
+
+    # ── 7. 반도체 업황 직접 지표 민감도 (2026-06-08 추가) ────────────────
+    # HBM·후공정·장비 등 반도체 업황과 직접 연동되는 기업에만 적용한다.
+    # semicon_cycle_signal 상승 → 수요 우호 → 양(+) 기여
+    # 보조 맥락 원칙: 업황 지표 단독으로 강한 승인/부결을 내지 않으므로 ±1로 제한한다.
+    semicon_exposed = bool(
+        flags.get("hbm_memory_linked")
+        or flags.get("backend_packaging_company")
+        or flags.get("equipment_company")
+        or flags.get("material_company")
+    )
+    semicon_cycle_p = int(semicon_cycle_pressure.get("pressure") or 0)
+    semicon_equip_p = int(semicon_equip_pressure.get("pressure") or 0)
+    semicon_macro_p = int(semicon_macro_pressure.get("pressure") or 0)
+    semicon_score = 0
+    if semicon_exposed:
+        # 수요(cycle+종목) + 장비 + 월별 매크로 합산 후 ±1 cap
+        combined_p = semicon_cycle_p + semicon_equip_p + semicon_macro_p
+        semicon_score = 1 if combined_p > 0 else (-1 if combined_p < 0 else 0)
+        raw_score += semicon_score
+        if semicon_score > 0:
+            reasons.append(
+                "반도체 업황 직접 지표 개선(엔비디아·TSMC·SK하이닉스 추세, 반도체 생산지수·수출금액지수) "
+                "→ 반도체 연계 기업 수요 환경 우호"
+            )
+        elif semicon_score < 0:
+            reasons.append(
+                "반도체 업황 직접 지표 약화(수요 종목 추세 하락, 생산지수·수출금액지수 둔화) "
+                "→ 반도체 연계 기업 수요 환경 부담"
+            )
+    axes["semicon_cycle_direct_sensitivity"] = {
+        "score": semicon_score,
+        "semicon_exposed": semicon_exposed,
+        "hbm_memory_linked": bool(flags.get("hbm_memory_linked")),
+        "backend_packaging": bool(flags.get("backend_packaging_company")),
+        "equipment_company": bool(flags.get("equipment_company")),
+        "cycle_pressure": semicon_cycle_pressure,
+        "equipment_pressure": semicon_equip_pressure,
+        "macro_monthly_pressure": semicon_macro_pressure,
+        "combined_pressure": semicon_cycle_p + semicon_equip_p + semicon_macro_p,
+        "basis": METHODOLOGY_BASIS["semicon_cycle_direct"],
+    }
+
+    # ── 8. TAM/SAM/SOM 시장 위치 민감도 (2026-06-08 추가) ────────────────
+    # competitiveness_flag=1(점유율 약화) → 음(-) 기여
+    # som_share_momentum > 0(점유율 확장) → 양(+) 기여
+    # 보조 맥락 원칙에 따라 ±1로 제한한다.
+    market_p = int(market_size_pressure.get("pressure") or 0)
+    som_rev_p = int(som_revenue_pressure.get("pressure") or 0)
+    market_score = 0
+    if market_size_pressure.get("available") or som_revenue_pressure.get("available"):
+        combined_market_p = market_p + som_rev_p
+        market_score = 1 if combined_market_p > 0 else (-1 if combined_market_p < 0 else 0)
+        raw_score += market_score
+        if market_score > 0:
+            reasons.append(
+                "TAM 대비 SOM 점유율 확장 또는 분기 매출 모멘텀 개선 → 시장 내 기업 위치 우호"
+            )
+        elif market_score < 0:
+            reasons.append(
+                "TAM 대비 SOM 점유율 약화(competitiveness_flag=1) 또는 분기 매출 둔화 → 경쟁력 모니터링 필요"
+            )
+    axes["market_size_position_sensitivity"] = {
+        "score": market_score,
+        "market_size_pressure": market_size_pressure,
+        "som_revenue_pressure": som_revenue_pressure,
+        "combined_pressure": market_p + som_rev_p,
+        "basis": METHODOLOGY_BASIS["market_size_position"],
     }
 
     capped_score = max(-4, min(4, raw_score))

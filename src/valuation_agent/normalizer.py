@@ -26,8 +26,29 @@ def normalize_financials(financials: list[dict[str, Any]]) -> list[dict[str, Any
         for key in [
             "revenue", "operating_profit", "net_income", "assets", "liabilities", "equity", "cash",
             "cfo", "capex", "fcf", "investing_cf", "source_account_count",
+            "short_term_debt", "long_term_debt", "depreciation", "amortization",
         ]:
             row[key] = to_float(r.get(key))
+
+        # net_debt: sources.py에서 계산된 값 우선, 없으면 여기서 직접 계산
+        net_debt_raw = to_float(r.get("net_debt"))
+        if net_debt_raw is not None:
+            row["net_debt"] = net_debt_raw
+        else:
+            short = row.get("short_term_debt") or 0.0
+            long_ = row.get("long_term_debt") or 0.0
+            cash_v = row.get("cash") or 0.0
+            row["net_debt"] = short + long_ - cash_v if (short or long_) else None
+
+        # ebitda: sources.py에서 계산된 값 우선, 없으면 operating_profit + dep + amort
+        ebitda_raw = to_float(r.get("ebitda") or r.get("ebitda_proxy"))
+        if ebitda_raw is not None:
+            row["ebitda"] = ebitda_raw
+        else:
+            op = row.get("operating_profit")
+            dep = row.get("depreciation") or 0.0
+            amort = row.get("amortization") or 0.0
+            row["ebitda"] = (op + dep + amort) if op is not None else None
         # Preserve source-account labels for auditability.
         for key in [
             "revenue_source_account", "operating_profit_source_account", "net_income_source_account",
@@ -47,12 +68,15 @@ def normalize_financials(financials: list[dict[str, Any]]) -> list[dict[str, Any
         cfo = row.get("cfo")
         capex = row.get("capex")
         fcf = row.get("fcf")
+        net_debt = row.get("net_debt")
+        ebitda = row.get("ebitda")
 
         row["op_margin"] = safe_div(row.get("operating_profit"), revenue)
         row["net_margin"] = safe_div(row.get("net_income"), revenue)
         row["roe"] = safe_div(row.get("net_income"), equity)
         row["roa"] = safe_div(row.get("net_income"), assets)
         row["debt_ratio"] = safe_div(liabilities, equity)
+        row["net_debt_ratio"] = safe_div(net_debt, equity) if net_debt is not None else None
         row["liability_to_assets"] = safe_div(liabilities, assets)
         row["equity_ratio"] = safe_div(equity, assets)
         row["cash_to_assets"] = safe_div(cash, assets)
@@ -60,6 +84,8 @@ def normalize_financials(financials: list[dict[str, Any]]) -> list[dict[str, Any
         row["capex_to_sales"] = safe_div(capex, revenue)
         row["fcf_margin"] = safe_div(fcf, revenue)
         row["fcf_conversion"] = safe_div(fcf, row.get("operating_profit"))
+        row["ebitda_margin"] = safe_div(ebitda, revenue) if ebitda is not None else None
+        row["ev_ebitda_proxy"] = None  # 시가총액 없이는 계산 불가, multiples.py에서 채움
         rows.append(row)
 
     rows.sort(key=lambda x: x["year"])

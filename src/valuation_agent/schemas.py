@@ -34,6 +34,10 @@ class ValuationContext:
     template_catalog: list[dict[str, Any]] = field(default_factory=list)
     source_map: dict[str, Any] = field(default_factory=dict)
     intake_manifest: dict[str, Any] = field(default_factory=dict)
+    # intake 신규 파일 연동 (peer_multiples.py / dilution.py / fair_value_range.py)
+    peer_multiples_summary: dict[str, Any] = field(default_factory=dict)  # valuation_peer_multiples_summary.json
+    dilution: dict[str, Any] = field(default_factory=dict)                # valuation_dilution.json
+    fair_value_range: dict[str, Any] = field(default_factory=dict)        # valuation_fair_value_range.json
 
 
 @dataclass

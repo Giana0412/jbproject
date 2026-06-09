@@ -14,6 +14,9 @@ from data_intake.valuation_intake.eval_enhancer import enhance_valuation_intake_
 
 from .blueprints import CANONICAL_WORKBOOK_TABS, archetype_catalog_records
 from .reference_universe import export_reference_universe
+from .peer_multiples import collect_peer_multiples
+from .dilution import collect_dilution_data
+from .fair_value_range import compute_fair_value_range
 from .sources import (
     COMPANY_REGISTRY,
     compute_price_summary,
@@ -376,6 +379,67 @@ def run_valuation_intake(
     market_snapshot_path = _json_dump(intake_dir / "valuation_market_snapshot.json", market_snapshot)
     market_snapshot_csv = write_csv(intake_dir / "valuation_market_snapshot.csv", [market_snapshot] if market_snapshot else [{"status": "보조 투자지표 수집값 없음", "source": "naver_finance_item_main"}])
     peer_path = write_csv(intake_dir / "valuation_peer_input.csv", peer_rows)
+
+    # ── Peer Multiples (PER / PBR / EV/EBITDA) ──────────────────────────────
+    dart_api_key = os.getenv("DART_API_KEY", "")
+    peer_ticker_list = [
+        str(r.get("stock_code") or "").zfill(6)
+        for r in peer_rows
+        if str(r.get("stock_code") or "").zfill(6) != target.stock_code.zfill(6)
+    ][:30]
+    peer_name_list = [
+        str(r.get("company") or "")
+        for r in peer_rows
+        if str(r.get("stock_code") or "").zfill(6) != target.stock_code.zfill(6)
+    ][:30]
+    multiples_rows, multiples_summary = collect_peer_multiples(
+        target_ticker=target.stock_code,
+        target_name=target.name,
+        peer_tickers=peer_ticker_list,
+        peer_names=peer_name_list,
+        dart_api_key=dart_api_key or None,
+        diagnostics=diagnostics,
+        target_ebitda=latest_financial.get("ebitda"),
+        target_net_income=latest_financial.get("net_income"),
+    )
+    multiples_csv = write_csv(intake_dir / "valuation_peer_multiples.csv", multiples_rows)
+    multiples_summary_path = _json_dump(intake_dir / "valuation_peer_multiples_summary.json", multiples_summary)
+
+    # ── Dilution (CB / BW / 유상증자 / 스톡옵션) ────────────────────────────
+    dilution_result = collect_dilution_data(
+        stock_code=target.stock_code,
+        company_name=target.name,
+        dart_api_key=dart_api_key or None,
+        equity_value=price_summary.get("market_cap"),
+        current_stock_price=price_summary.get("latest_close"),
+        net_income_controlling=latest_financial.get("net_income"),
+        current_shares_override=share_summary.get("shares_outstanding"),
+        diagnostics=diagnostics,
+    )
+    dilution_json_path = _json_dump(intake_dir / "valuation_dilution.json", dilution_result)
+    _dilution_securities = dilution_result.get("securities") or []
+    dilution_csv_path = write_csv(
+        intake_dir / "valuation_dilution_securities.csv",
+        _dilution_securities if _dilution_securities else [{"security_type": "", "rcp_no": "", "convertible_shares": ""}],
+    )
+
+    # ── Fair Value Range (적정가 범위) ────────────────────────────────────────
+    fair_value = compute_fair_value_range(
+        peer_summary=multiples_summary,
+        dilution_result=dilution_result,
+        target_net_income=latest_financial.get("net_income"),
+        target_ebitda=latest_financial.get("ebitda"),
+        target_net_debt=None,
+        current_stock_price=price_summary.get("latest_close"),
+        discount_rate_floor=float(os.getenv("VALUATION_FLOOR_DISCOUNT", "0.20")),
+        premium_rate_ceiling=float(os.getenv("VALUATION_CEILING_PREMIUM", "0.0")),
+        diagnostics=diagnostics,
+    )
+    fair_value_path = _json_dump(intake_dir / "valuation_fair_value_range.json", fair_value)
+    _fv_summary = fair_value.get("summary_kr") or ""
+    if _fv_summary:
+        print(_fv_summary)
+
     assumptions_path = _json_dump(intake_dir / "valuation_assumptions.json", assumptions)
     source_map = {
         "created_at": _now(),
@@ -398,6 +462,11 @@ def run_valuation_intake(
             "market_snapshot_csv": rel_project_path(market_snapshot_csv),
             "peer_input_csv": rel_project_path(peer_path),
             "assumptions_json": rel_project_path(assumptions_path),
+            "peer_multiples_csv": rel_project_path(multiples_csv),
+            "peer_multiples_summary_json": rel_project_path(multiples_summary_path),
+            "dilution_json": rel_project_path(dilution_json_path),
+            "dilution_securities_csv": rel_project_path(dilution_csv_path),
+            "fair_value_range_json": rel_project_path(fair_value_path),
             "reference_universe_208_csv": rel_project_path(reference_pack.get("all_path")),
             "reference_universe_focus_csv": rel_project_path(reference_pack.get("focus_path")),
             "reference_universe_summary_json": rel_project_path(reference_pack.get("summary_path")),
@@ -447,6 +516,11 @@ def run_valuation_intake(
             "reference_universe_rows": int(reference_summary.get("reference_universe_rows") or 0),
             "reference_focus_rows": int(reference_summary.get("focus_rows") or 0),
             "template_archetypes": len(template_records),
+            "peer_multiples_rows": len(multiples_rows),
+            "dilution_securities": len(_dilution_securities),
+            "dilution_potential_shares": int(dilution_result.get("dilution", {}).get("potential_new_shares") or 0),
+            "fair_value_floor": fair_value.get("floor_price"),
+            "fair_value_ceiling": fair_value.get("ceiling_price"),
         },
         "price_summary": price_summary,
         "share_summary": share_summary,

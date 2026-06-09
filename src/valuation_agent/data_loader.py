@@ -15,6 +15,12 @@ from .utils import read_csv, read_json, to_float
 PRICE_CANONICAL = "valuation_price_history.csv"
 EVAL_PRICE_HISTORY = "eval_price_history_v45.csv"
 
+# intake에서 새로 추가된 파일
+PEER_MULTIPLES_CSV = "valuation_peer_multiples.csv"
+PEER_MULTIPLES_SUMMARY_JSON = "valuation_peer_multiples_summary.json"
+DILUTION_JSON = "valuation_dilution.json"
+FAIR_VALUE_RANGE_JSON = "valuation_fair_value_range.json"
+
 COMPANY_INTAKE_FILE_NAMES = (
     EVAL_PRICE_HISTORY,
     "valuation_market_snapshot.csv",
@@ -634,7 +640,13 @@ def _load_peer_rows(
     company_dir: str,
     company: str,
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
-    local_rows, local_path = _read_csv_first_existing([i / "valuation_peer_input.csv", i / "peer_multiples.csv"])
+    # valuation_peer_multiples.csv 우선 (PER/PBR/EV/EBITDA 수집값 포함)
+    # fallback: peer_multiples.csv → valuation_peer_input.csv
+    local_rows, local_path = _read_csv_first_existing([
+        i / PEER_MULTIPLES_CSV,
+        i / "peer_multiples.csv",
+        i / "valuation_peer_input.csv",
+    ])
     local_rows = _filter_rows_by_cutoff(local_rows, cutoff)
     sector_path = sector_dir / "semiconductor_peer_multiples.csv"
     sector_rows = _filter_rows_by_cutoff(read_csv(sector_path), cutoff)
@@ -856,6 +868,9 @@ def load_context(
         template_catalog=read_json(i / "valuation_modeling_template_catalog.json", []) or [],
         source_map=source_map,
         intake_manifest=read_json(i / "valuation_intake_manifest.json", {}) or {},
+        peer_multiples_summary=read_json(i / PEER_MULTIPLES_SUMMARY_JSON, {}) or {},
+        dilution=read_json(i / DILUTION_JSON, {}) or {},
+        fair_value_range=read_json(i / FAIR_VALUE_RANGE_JSON, {}) or {},
     )
 
 

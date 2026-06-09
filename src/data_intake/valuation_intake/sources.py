@@ -503,6 +503,10 @@ def normalize_dart_accounts(raw_rows: list[dict[str, Any]]) -> list[dict[str, An
             put(year, "equity", amount, str(r.get("account_nm")))
         elif name in {"현금및현금성자산", "현금및현금성자산의증가감소"}:
             put(year, "cash", amount, str(r.get("account_nm")))
+        elif name in {"단기차입금", "단기사채", "유동성장기부채", "유동성장기차입금"}:
+            put(year, "short_term_debt", amount, str(r.get("account_nm")))
+        elif name in {"장기차입금", "사채", "비유동사채", "장기사채"}:
+            put(year, "long_term_debt", amount, str(r.get("account_nm")))
         # Cash flow
         elif "영업활동" in name and "현금흐름" in name:
             put(year, "cfo", amount, str(r.get("account_nm")))
@@ -511,7 +515,11 @@ def normalize_dart_accounts(raw_rows: list[dict[str, Any]]) -> list[dict[str, An
             put(year, "capex", abs(amount) if amount is not None else None, str(r.get("account_nm")))
         elif "투자활동" in name and "현금흐름" in name:
             put(year, "investing_cf", amount, str(r.get("account_nm")))
+        elif "감가상각비" in name:
+            put(year, "depreciation", amount, str(r.get("account_nm")))
 
+        elif "무형자산상각비" in name:
+            put(year, "amortization", amount, str(r.get("account_nm")))
     records: list[dict[str, Any]] = []
     for year in sorted(by_year):
         row = by_year[year]
@@ -526,6 +534,13 @@ def normalize_dart_accounts(raw_rows: list[dict[str, Any]]) -> list[dict[str, An
                 row["capex_source_account"] = "투자활동현금흐름 50% proxy"
         if cfo is not None and capex is not None:
             row["fcf"] = cfo - capex
+        # EBITDA 계산
+        dep = _to_float(row.get("depreciation")) or 0
+        amo = _to_float(row.get("amortization")) or 0
+        op = _to_float(row.get("operating_profit"))
+
+        if op is not None:
+            row["ebitda"] = op + dep + amo
         row["source_account_count"] = source_counts.get(year, 0)
         records.append(row)
     return records
@@ -1388,10 +1403,14 @@ def enrich_market_snapshot_with_derived_metrics(
     equity = _to_float(latest.get("equity"))
     net_income = _to_float(latest.get("net_income"))
     operating_profit = _to_float(latest.get("operating_profit"))
+    ebitda = _to_float(latest.get("ebitda"))
     fcf = _to_float(latest.get("fcf"))
-    cash = _to_float(latest.get("cash")) or 0.0
-    liabilities = _to_float(latest.get("liabilities")) or 0.0
-    enterprise_value = market_cap + liabilities - cash if market_cap is not None else None
+    
+    cash_val = _to_float(latest.get("cash")) or 0
+    short_debt = _to_float(latest.get("short_term_debt")) or 0
+    long_debt = _to_float(latest.get("long_term_debt")) or 0
+    net_debt = short_debt + long_debt - cash_val
+    enterprise_value = (market_cap + net_debt) if market_cap is not None else None
 
     def div(a: Any, b: Any) -> float | None:
         x = _to_float(a)
@@ -1413,6 +1432,10 @@ def enrich_market_snapshot_with_derived_metrics(
         "p_fcf_auto": div(market_cap, fcf) if fcf and fcf > 0 else None,
         "ev_sales_auto": div(enterprise_value, revenue),
         "ev_ebit_auto": div(enterprise_value, operating_profit) if operating_profit and operating_profit > 0 else None,
+        "ev_ebitda_auto": div(
+            enterprise_value,
+            ebitda
+        ) if ebitda and ebitda > 0 else None,
         "fcf_yield_auto": div(fcf, market_cap),
         "sales_yield_auto": div(revenue, market_cap),
     }

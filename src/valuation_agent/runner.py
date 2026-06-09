@@ -93,6 +93,9 @@ def run_valuation(
             run_valuation_intake(company_dir=company_dir, company=company, field=field, years=years, skip_network=skip_network)
 
     context = load_context(company_dir, company, as_of_date=as_of_date)
+    dilution = getattr(context, "dilution", {}) or {}
+    peer_multiples_summary = getattr(context, "peer_multiples_summary", {}) or {}
+    fair_value_range = getattr(context, "fair_value_range", {}) or {}
     # Keep DCF assumptions synchronized with valuation-intake price/share summary.
     if context.price_summary:
         for k in ("latest_close", "market_cap", "shares_outstanding"):
@@ -160,6 +163,9 @@ def run_valuation(
         reference_summary=getattr(context, "reference_summary", {}) or {},
         scorecard=scorecard,
         advanced=advanced,
+        dilution=dilution,
+        peer_multiples_summary=peer_multiples_summary,
+        fair_value_range=fair_value_range,
     )
     workbook_existed_before = workbook_path.exists()
     workbook_policy = {
@@ -192,6 +198,9 @@ def run_valuation(
         reference_summary=getattr(context, "reference_summary", {}) or {},
         scorecard=scorecard,
         advanced=advanced,
+        dilution=dilution,
+        peer_multiples_summary=peer_multiples_summary,
+        fair_value_range=fair_value_range,
     )
     metrics = {
         "agent": "valuation",
@@ -212,6 +221,9 @@ def run_valuation(
         "validation_status": validation.get("status"),
         "scorecard": scorecard,
         "advanced_valuation": advanced,
+        "dilution": dilution,
+        "peer_multiples_summary": peer_multiples_summary,
+        "fair_value_range": fair_value_range,
         "market_snapshot": getattr(context, "market_snapshot", {}) or {},
         "opinion": opinion,
     }

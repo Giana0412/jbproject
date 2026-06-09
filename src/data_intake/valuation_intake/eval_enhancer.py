@@ -230,6 +230,38 @@ def _normalize_shares(intake_dir: Path, prices: pd.DataFrame, as_of: pd.Timestam
             }])
     if "diluted_shares" not in df.columns and "common_shares" in df.columns:
         df["diluted_shares"] = df["common_shares"]
+
+    # CB/BW 잠재신주수를 valuation_dilution.json 에서 보완
+    dil_json = intake_dir / "valuation_dilution.json"
+    if dil_json.exists():
+        try:
+            dil = json.loads(dil_json.read_text(encoding="utf-8"))
+            dil_data = dil.get("dilution") or {}
+            cb_shares  = dil_data.get("cb_convertible_shares")
+            bw_shares  = dil_data.get("bw_convertible_shares")
+            so_shares  = dil_data.get("stock_option_shares")
+            diluted    = dil_data.get("diluted_shares")
+            if not df.empty:
+                if cb_shares is not None and "cb_potential_shares" not in df.columns:
+                    df["cb_potential_shares"] = cb_shares
+                if bw_shares is not None and "bw_potential_shares" not in df.columns:
+                    df["bw_potential_shares"] = bw_shares
+                if so_shares is not None and "stock_option_shares" not in df.columns:
+                    df["stock_option_shares"] = so_shares
+                if diluted is not None:
+                    df["diluted_shares"] = diluted
+            elif diluted is not None:
+                df = pd.DataFrame([{
+                    "date": str(as_of.date()) if as_of is not None else "",
+                    "common_shares": dil_data.get("current_shares"),
+                    "cb_potential_shares": cb_shares,
+                    "bw_potential_shares": bw_shares,
+                    "stock_option_shares": so_shares,
+                    "diluted_shares": diluted,
+                    "source": "valuation_dilution.json",
+                }])
+        except Exception:
+            pass
     if "source" not in df.columns:
         df["source"] = "valuation_intake_share_count"
     return df
@@ -280,6 +312,7 @@ def _normalize_peers(intake_dir: Path, sector_dir: Path, as_of: pd.Timestamp | N
     df = pd.DataFrame()
     for p in [
         intake_dir / "peer_multiples.csv",
+        intake_dir / "valuation_peer_multiples.csv",   # runner.py 신규 수집 파일
         intake_dir / "valuation_peer_input.csv",
         sector_dir / "semiconductor_peer_multiples.csv",
         sector_dir / "deeptech_reference_universe.csv",

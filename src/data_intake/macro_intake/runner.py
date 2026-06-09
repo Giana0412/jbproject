@@ -880,7 +880,6 @@ def run():
     history_start_year = _env_int("MACRO_HISTORY_START_YEAR", 2018)
     start_date = datetime(history_start_year, 1, 1)
     D_START  = _env_str("MACRO_D_START", start_date.strftime("%Y%m%d"))
-    CUTOFF = datetime(2025, 6, 1)
     D_END    = TODAY.strftime("%Y%m%d")
     M_START  = _env_str("MACRO_M_START", start_date.strftime("%Y%m"))
     M_END    = TODAY.strftime("%Y%m")
@@ -946,6 +945,7 @@ def run():
         normalize(fetch_ecos("512Y014", "M", M_START, M_END, "99988", "BA", label="BSI_전산업_전망")),
         normalize(fetch_ecos("901Y009", "M", M_START, M_END, "0",           label="CPI_전년비")),
         normalize(fetch_ecos("732Y001", "M", M_START, M_END, "99",          label="외환보유액_백만달러")),
+        normalize(fetch_ecos("403Y001", "M", M_START, M_END, "30911AA", label="반도체_수출금액지수"))
     ]
 
     df_monthly = merge_dfs([df for df in monthly_list if df is not None and not df.empty])
@@ -1001,6 +1001,13 @@ def run():
         fetch_yf("BZ=F",     "유가_Brent",      YF_START, YF_END),
         fetch_yf("NG=F",     "천연가스",        YF_START, YF_END),
         fetch_yf("HG=F",     "구리",            YF_START, YF_END),
+        fetch_yf("NVDA", "엔비디아", YF_START, YF_END),
+        fetch_yf("TSM",       "TSMC",             YF_START, YF_END),
+        fetch_yf("AMAT",      "AppliedMaterials", YF_START, YF_END),
+        fetch_yf("ASML",      "ASML",             YF_START, YF_END),
+        fetch_yf("005930.KS", "삼성전자",         YF_START, YF_END),
+        fetch_yf("000660.KS", "SK하이닉스",       YF_START, YF_END),
+        fetch_yf("SOXX",      "SOXX_ETF",         YF_START, YF_END),
     ]
 
     df_ext_daily = merge_dfs([normalize(df) for df in ext_daily_list if df is not None and not df.empty])
@@ -1021,6 +1028,11 @@ def run():
             )
         if "구리" in df_ext_daily.columns and "천연가스" in df_ext_daily.columns:
             df_ext_daily["구리_천연가스_평균"] = df_ext_daily[["구리", "천연가스"]].mean(axis=1)
+        if "AppliedMaterials" in df_ext_daily.columns and "ASML" in df_ext_daily.columns:
+            df_ext_daily["반도체장비주_평균"] = df_ext_daily[["AppliedMaterials", "ASML"]].mean(axis=1)
+
+        if "SK하이닉스" in df_ext_daily.columns and "엔비디아" in df_ext_daily.columns:
+            df_ext_daily["HBM_수혜주_평균"] = df_ext_daily[["SK하이닉스", "엔비디아"]].mean(axis=1)
         print("📊 외부 일별 완료")
 
     time.sleep(_env_float("MACRO_SHORT_SLEEP_SEC", 0.05))
@@ -1040,6 +1052,9 @@ def run():
         fetch_oecd_cli("KOR", "OECD_CLI_한국", M_START + "01", M_END + "01"),
         fetch_oecd_cli("USA", "OECD_CLI_미국", M_START + "01", M_END + "01"),
         fetch_oecd_cli("G20", "G20_CLI",       M_START + "01", M_END + "01"),
+        fetch_fred("IPG3344S", "미국_반도체생산지수", FRED_START, FRED_END),
+        fetch_fred("PCU334413334413",  "미국_반도체PPI",  FRED_START, FRED_END),
+        fetch_oecd_cli("CHN", "OECD_CLI_중국", M_START + "01", M_END + "01"),
     ]
 
     df_ext_monthly = merge_dfs([normalize(df) for df in ext_monthly_list if df is not None and not df.empty])
