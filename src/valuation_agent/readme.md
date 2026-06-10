@@ -2,11 +2,15 @@
 
 ## 1. 역할
 
-Valuation Agent는 DCF, WACC, Peer Multiples, Football Field, Reverse DCF, Owner Earnings, EPV/Graham 보조지표, 208개 reference universe ML overlay를 결합해 기업의 내재가치와 상대가치를 평가한다. 단순히 “비싸다/싸다”가 아니라, **현재 주가가 어떤 성장률·마진·할인율을 이미 반영하고 있는지**를 설명하는 것이 핵심이다.
+Valuation Agent는 DCF, WACC, Peer Multiples, Football Field, Reverse DCF, Owner Earnings, EPV/Graham 보조지표, 208개 reference universe ML overlay를 결합해 기업의 내재가치와 상대가치를 평가한다. 단순히 "비싸다/싸다"가 아니라, **현재 주가가 어떤 성장률·마진·할인율을 이미 반영하고 있는지**를 설명하는 것이 핵심이다.
+
+finance_agent 산출물을 읽지 않고 valuation 전용 intake 데이터(DART 재무제표, 주가, 발행주식 수, 피어 데이터, 모델링 가정)만으로 독립 실행된다. Chair 최종 리포트의 보조 가치평가 근거와 대시보드 다운로드용 재무모델 산출물로 사용한다.
+
+---
 
 ## 공통 데이터 레이어 정의
 
-AlphaProve는 폴더를 단순 저장 위치가 아니라 **데이터 재사용 범위**에 따라 분리한다. 심사위원에게 설명할 때는 아래 3개 공통 레이어를 먼저 제시하면 전체 구조가 명확해진다.
+AlphaProve는 폴더를 단순 저장 위치가 아니라 **데이터 재사용 범위**에 따라 분리한다.
 
 | 레이어 | 경로 | 의미 | 대표 데이터 |
 |---|---|---|---|
@@ -15,101 +19,206 @@ AlphaProve는 폴더를 단순 저장 위치가 아니라 **데이터 재사용 
 | `_company_common` | `data/반도체/<회사명>/_company_common/` | 특정 회사의 모든 에이전트가 공유하는 회사 식별자 | `company.yaml`, ticker, corp_code, company_dir, 회사명 alias |
 | agent folder | `data/반도체/<회사명>/<agent>/` | 특정 에이전트의 원천·전처리·분석·보고 산출물 | `finance/`, `market/`, `tech/`, `valuation/`, `issue/`, `macro/`, `auditor/`, `chair/` |
 
-현재 문서화 기준의 핵심 실험 범위는 **반도체 30개 기업 + 208개 reference universe**다. `valuation_intake` 기준으로 legacy duplicate `sfa`를 제외한 30개 공식 기업의 valuation intake manifest가 존재하며, 대부분 2021-01부터 2025-09/10 또는 최신 보강일 기준까지 가격·재무·peer 데이터를 갖는다.
+현재 문서화 기준의 핵심 실험 범위는 **반도체 30개 기업 + 208개 reference universe**다.
 
-## 가치평가 핵심 산식
+---
+
+## 2. 모듈 구성
+
+| 파일 | 역할 |
+|---|---|
+| `__init__.py` | 패키지 진입점. `run_valuation`, `main` export |
+| `runner.py` | 전체 파이프라인 오케스트레이터. intake 자동 실행 → WACC → DCF → Peer → ML → Advanced → Scorecard → Dashboard → 산출물 저장 순서로 실행. `opinion` (승인/부결/유보) 결정 포함 |
+| `cli.py` | CLI 진입점. `runner.main` 래핑 |
+| `schemas.py` | 데이터 클래스 정의. `ValuationContext` (intake 데이터 컨테이너), `ValuationResult` (산출물 컨테이너), `ValuationPaths` (경로 상수) |
+| `data_loader.py` | intake 파일 로딩. `load_context`, `has_required_intake`, `intake_quality` 포함. as-of-date 기반 데이터 컷오프 적용, peer_multiples/dilution/fair_value_range 신규 파일 연동 |
+| `normalizer.py` | 재무 데이터 정규화 (`normalize_financials`). WACC/DCF용 비율 자동 계산, net_debt·EBITDA·FCF 자체 계산, `historical_cagr`, `latest_row`, `latest_market_snapshot` 포함 |
+| `wacc.py` | CAPM 기반 WACC 산정 (`compute_wacc`). net_debt 우선/총부채 보수적 대체, 시가총액 기반 자본가중치 |
+| `dcf.py` | DCF 기업가치·지분가치·내재주가 계산 (`build_dcf`). 성장률 fade, terminal value, 희석 후 implied price 포함. `build_sensitivity`로 WACC×terminal growth 25개 격자 민감도 테이블 생성 |
+| `multiples.py` | Peer 배수 계산 (`compute_peer_multiples`). PSR/PER/PBR/EV-EBITDA/P-FCF. intake 수집값(KRX+DART+Naver) 우선, live 계산값 병기 |
+| `ml_overlay.py` | 설명가능 보조 가치평가 점수 (`build_ml_overlay`). 208개 반도체 reference universe + PSR/Peer percentile + 변동성/MDD 조합, 결정론적(deterministic) 방식. 미래 수익률 예측 모델이 아닌 의사결정 품질 보조 도구 |
+| `advanced_valuation.py` | 다중 교차검증 가치평가 (`build_advanced_valuation`). Football Field (방법별 가치 범위표), Reverse DCF (역산 영구성장률/마진), Owner Earnings/EPV, Market Implied Multiples, 종합 점수 계산 |
+| `scorecard.py` | 종합 밸류에이션 스코어카드 (`build_valuation_scorecard`). DCF/PSR/ML/Reference Universe/Advanced/유동성·리스크/검증 상태를 가중합. dilution·fair_value_range 데이터 존재 시 가중치 자동 조정 |
+| `reporter.py` | Markdown 리포트 생성 (`build_report`). 8개 섹션 구조: 역할·핵심결과·희석분석·Peer Multiple·적정가범위·워크북구조·Chair원칙·검증 |
+| `dashboard_payload.py` | 대시보드용 JSON payload 빌드 (`build_dashboard_payload`). 주가 차트, 피어 비교, reference universe, Football Field, Reverse DCF, 희석 정보, 적정가 범위 등 모든 시각화 데이터 포함 |
+| `validator.py` | 데이터·모델 일관성 검증 (`validate_valuation`). HIGH/MEDIUM/LOW severity 이슈 분류, WACC 범위 체크, DCF 상태 체크, 희석 위험 체크, workbook 존재 여부 확인. `PASS` / `PASS_WITH_WARNINGS` / `FAIL` 반환 |
+| `workbook.py` | Excel workbook 생성. 31개 시트 구성 (대시보드~발표용 원페이지). 투자자용 요약, 재무제표, 주가 차트, WACC/DCF/Peer/민감도/ML/가치범위표/역산 DCF 등 포함 |
+| `final_polish.py` | Workbook 프레젠테이션 개선. 한국어 레이블 정규화, 빈 셀 처리, 208개 universe 상대 위치 시각화 시트, 숫자 포맷 통일. 가치 계산값을 수정하지 않고 표시 품질만 개선 |
+| `utils.py` | 공통 유틸리티. `to_float`, `safe_div`, `read_json`, `write_json`, `read_csv`, `write_csv`, `pct`, `money_krw_mm` |
+| `chair_section.py` | Chair 최종 리포트 삽입용 가치평가 섹션 생성 (`build_valuation_chair_section`, `inject_valuation_section`). valuation metrics JSON을 읽어 WACC/DCF/ML/Advanced 결과를 요약 텍스트로 변환 |
+
+---
+
+## 3. 실행 흐름
+
+```
+run_valuation()
+ ├─ intake_quality() 확인 → 필요 시 run_valuation_intake() 자동 실행
+ ├─ load_context()         → ValuationContext 로딩 (재무/주가/피어/assumptions 등)
+ ├─ normalize_financials() → 비율·성장률 계산
+ ├─ compute_wacc()         → CAPM WACC
+ ├─ build_dcf()            → 5년 projection + terminal value + equity value
+ ├─ build_sensitivity()    → WACC×g 25개 격자 민감도
+ ├─ compute_peer_multiples() → PSR/PER/PBR/EV-EBITDA
+ ├─ build_ml_overlay()     → peer percentile + 208 reference universe 보조점수
+ ├─ build_advanced_valuation() → Football Field / Reverse DCF / Owner Earnings
+ ├─ validate_valuation()   → 데이터·모델 검증
+ ├─ build_valuation_scorecard() → 종합 스코어카드
+ ├─ build_dashboard_payload()   → 대시보드 JSON
+ ├─ build_report()              → Markdown 리포트
+ └─ write_json() × 4 + write_text() → 산출물 저장
+```
+
+### CLI 실행
+
+```bash
+python -m valuation_agent \
+  --company-dir <company_dir> \
+  --company <company_name> \
+  --field 반도체 \
+  --years 5 \
+  [--as-of-date 2025-06-30] \
+  [--skip-network] \
+  [--no-auto-intake]
+```
+
+---
+
+## 4. 입력 (intake)
+
+```text
+data/반도체/<회사명>/valuation/intake/
+├─ normalized_financials.csv              # DART 기반 연간 재무제표
+├─ valuation_price_history.csv            # 일별 종가·거래량
+├─ valuation_share_count.csv             # 발행주식 수
+├─ valuation_peer_input.csv              # 피어 재무·주가 데이터
+├─ valuation_assumptions.json            # WACC/DCF 가정값 (beta, rf, growth 등)
+├─ valuation_reference_universe_208.csv  # 208개 반도체 reference universe
+├─ valuation_reference_universe_summary.json
+├─ valuation_peer_multiples_summary.json # KRX+DART+Naver 수집 배수 (PER/PBR/EV-EBITDA)
+├─ valuation_dilution.json               # CB/BW/유상증자 희석 분석
+└─ valuation_fair_value_range.json       # Peer 배수 기반 적정가 범위
+```
+
+---
+
+## 5. 가치평가 핵심 산식
 
 | 구분 | 산식/로직 | 해석 |
 |---|---|---|
-| Cost of Equity | `risk_free_rate + beta × market_risk_premium` | CAPM 기반 자기자본비용. 기본값은 무위험수익률 3.5%, 시장위험프리미엄 6.0%, beta 1.10을 사용하되 수집값이 있으면 대체 |
-| After-tax Cost of Debt | `pre_tax_cost_of_debt × (1 - tax_rate)` | 세후 차입비용. 기본 pre-tax cost of debt 5.5%, tax rate 24% |
-| WACC | `E/(D+E) × CoE + D/(D+E) × CoD_after_tax` | 주가·발행주식수로 시가총액을 구할 수 있으면 E에 market cap을 우선 사용, 없으면 장부자본으로 보수적 대체 |
-| DCF revenue projection | `Revenue_t = Revenue_(t-1) × (1 + g_t)` | 최근 성장률과 terminal growth를 5년 동안 점진적으로 fade-in/fade-out |
-| FCF | `Revenue × FCF margin` | 최근 3년 FCF margin을 기본으로 하되 극단값은 상·하한으로 clip |
+| Cost of Equity | `rf + beta × MRP` | CAPM. 기본값: rf=3.5%, MRP=6.0%, beta=1.10 |
+| After-tax Cost of Debt | `pre_tax_CoD × (1 - tax)` | 기본: pre-tax 5.5%, tax 24% |
+| WACC | `E/(D+E) × CoE + D/(D+E) × CoD_after_tax` | 시가총액 우선, 없으면 장부자본으로 보수적 대체 |
+| DCF Revenue | `Rev_t = Rev_(t-1) × (1 + g_t)` | 최근 성장률 → terminal growth로 5년 fade |
+| FCF | `Revenue × FCF margin` | 최근 3년 평균, 극단값 clip |
 | PV FCF | `FCF_t / (1 + WACC)^t` | 명시예측기간 현금흐름 현재가치 |
-| Terminal Value | `FCF_n × (1 + g) / (WACC - g)` | Gordon Growth Model. WACC가 g보다 큰 경우만 유효 |
-| Enterprise Value | `ΣPV(FCF) + PV(Terminal Value)` | 영업자산가치 |
-| Equity Value | `Enterprise Value + Cash - Debt proxy` | 세부 차입금이 없을 때 총부채를 보수적 debt proxy로 사용 |
+| Terminal Value | `FCF_n × (1 + g) / (WACC - g)` | Gordon Growth. WACC > g일 때만 유효 |
+| Enterprise Value | `ΣPV(FCF) + PV(TV)` | 영업자산가치 |
+| Equity Value | `EV - net_debt` | net_debt 없으면 총부채로 보수적 대체 |
 | Implied Price | `Equity Value / Shares Outstanding` | 주당 내재가치 |
-| Upside/Downside | `Implied Price / Latest Close - 1` | 현재 주가 대비 가치 괴리율 |
-| P/S | `Market Cap / Revenue` | 반도체 딥테크에서 이익 변동성이 큰 기업까지 비교하기 위한 보조 multiple |
-| Peer percentile | `target metric`을 peer distribution 안에서 분위수화 | 높은/낮은 값이 좋은지에 따라 방향성을 반대로 적용 |
+| Upside/Downside | `Implied Price / Latest Close - 1` | 현재가 대비 가치 괴리율 |
+| P/S | `Market Cap / Revenue` | 이익 변동성이 큰 딥테크 보조 multiple |
+| Peer percentile | target metric의 peer distribution 내 분위수 | 방향성(높을수록/낮을수록 우호)에 따라 반전 적용 |
 
-## 2. 입력
+---
 
-```text
-data/반도체/<회사명>/valuation/intake/normalized_financials.csv
-data/반도체/<회사명>/valuation/intake/price_history.csv
-data/반도체/<회사명>/valuation/intake/share_count.csv
-data/반도체/<회사명>/valuation/intake/valuation_peer_input.csv
-data/반도체/<회사명>/valuation/intake/valuation_assumptions.json
-data/반도체/<회사명>/valuation/intake/valuation_reference_universe_208.csv
-data/반도체/<회사명>/valuation/intake/valuation_reference_universe_summary.json
-```
+## 6. Scorecard 가중치
 
-## 3. 분석 과정
+데이터 가용성에 따라 자동으로 가중치가 조정된다.
 
-1. **WACC 산정**: CAPM 기반 자기자본비용, 세후 차입비용, market cap/book equity를 이용한 자본구조 가중치를 계산한다.  
-2. **5년 DCF projection**: 최근 성장률·OP margin·FCF margin을 기반으로 5년 명시예측기간을 만들고 terminal growth로 수렴시킨다.  
-3. **DCF 내재가치**: PV FCF + PV terminal value로 enterprise value를 구하고 cash/debt proxy를 반영해 equity value와 implied price를 계산한다.  
-4. **Peer multiples**: PER, PBR, P/S, P/FCF, EV/Sales, EV/EBIT를 peer median/quantile로 계산한다. 이익이 불안정한 딥테크 기업은 P/S와 EV/Sales가 특히 중요하다.  
-5. **Football Field**: DCF, PER, PBR, P/S, EV/Sales 등 여러 방법의 low/base/high 범위를 한 표에 정리한다.  
-6. **Reverse DCF**: 현재 시가총액이 정당화되려면 terminal growth 또는 margin이 어느 정도여야 하는지 역산한다.  
-7. **Owner Earnings/EPV**: FCF가 왜곡되는 기업을 위해 보수적 이익/현금흐름 관점으로 교차검증한다.  
-8. **ML overlay**: 208개 reference universe의 valuation proxy와 credit risk proxy를 연결해 DCF 단일값 의존을 줄인다.  
-9. **Scorecard**: DCF 25%, Peer P/S 15%, 품질 ML 15%, 208개 Universe 10%, advanced valuation 20%, 유동성/리스크 10%, 데이터 검증 5%를 결합한 valuation scorecard를 생성한다.
+| Factor | 기본 | dilution+FVR 있을 때 |
+|---|---|---|
+| DCF 괴리율 | 25% | 20% |
+| Peer P/S 상대 매력도 | 15% | 12% |
+| 수익성·현금흐름 ML | 15% | 12% |
+| 208개 Universe 위치 | 10% | 8% |
+| 가치범위표·역산DCF·OE | 20% | 18% |
+| 유동성·변동성 리스크 | 10% | 8% |
+| 데이터 검증 상태 | 5% | 4% |
+| CB/BW 희석 부담 | — | 8% |
+| 적정가 범위 위치 | — | 10% |
 
-## 4. Workbook 구성
+---
 
-Valuation Agent는 심사위원이 바로 열어볼 수 있는 Excel workbook을 만든다. 핵심 구조는 다음과 같다.
+## 7. Workbook 구성 (31개 시트)
 
-| 시트                   | 용도                                    |
-|:-----------------------|:----------------------------------------|
-| 30_발표용_원페이지     | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 00_대시보드            | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 01_사용안내            | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 02_출처맵              | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 03_원천_DART           | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 04_주가_데이터         | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 05_정규재무제표        | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 06_핵심비율            | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 07_WACC                | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 08_FCF_추정            | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 09_DCF_가치평가        | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 10_피어비교            | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 11_ML_보조판단         | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 12_민감도              | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 13_검증체크            | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 14_대시보드_JSON       | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 15_감사추적            | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 16_모델링_설계         | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 17_투자자요약          | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 18_밸류에이션_유니버스 | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 19_가치평가_브릿지     | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 20_시나리오_요약       | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 21_품질_커버리지       | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 22_종합가치평가        | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 23_가치범위표          | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 24_역산DCF             | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 25_데이터수집현황      | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 26_투자판단_요약       | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 27_데이터보강_내역     | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 28_대시보드_연동키     | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 29_시장위치_맵         | 원천/전처리/모델/대시보드/발표용 산출물 |
-| 99_표시개선_점검       | 원천/전처리/모델/대시보드/발표용 산출물 |
+| 시트 | 용도 |
+|---|---|
+| 30_발표용_원페이지 | 발표·심사용 핵심 요약 원페이지 |
+| 00_대시보드 | 투자자용 요약 카드, 가치평가 핵심 결과, 차트 |
+| 01_사용안내 | 워크북 구조 및 사용법 안내 |
+| 02_출처맵 | 데이터 원천·수집 경로 매핑 |
+| 03_원천_DART | DART 원천 재무계정 데이터 |
+| 04_주가_데이터 | 종가, 이동평균, 수익률, 드로다운, 롤링 변동성, 거래대금 |
+| 05_정규재무제표 | 전처리 완료 연간 재무제표 |
+| 06_핵심비율 | 수익성·안정성·현금흐름 비율 |
+| 07_WACC | CAPM WACC 계산 내역 |
+| 08_FCF_추정 | FCF 추정 및 projection 가정 |
+| 09_DCF_가치평가 | 5년 DCF projection + terminal value |
+| 10_피어비교 | PSR/PER/PBR/EV-EBITDA 상대가치 비교 |
+| 11_ML_보조판단 | ML overlay factor 및 composite 점수 |
+| 12_민감도 | WACC × terminal growth 25개 격자 민감도 |
+| 13_검증체크 | validation 이슈 목록 및 audit trail |
+| 14_대시보드_JSON | 대시보드 연동용 JSON payload |
+| 15_감사추적 | 데이터 수집·처리 감사 기록 |
+| 16_모델링_설계 | DCF/WACC 가정값 및 모델링 설계 기록 |
+| 17_투자자요약 | 투자자 관점 핵심 가치평가 요약 |
+| 18_밸류에이션_유니버스 | 208개 반도체 reference universe 전체 |
+| 19_가치평가_브릿지 | EV → 지분가치 → 주당가치 브릿지 |
+| 20_시나리오_요약 | Bull/Base/Bear 시나리오별 가치 범위 |
+| 21_품질_커버리지 | 데이터 수집 품질 및 커버리지 현황 |
+| 22_종합가치평가 | 방법별 스코어카드 종합 |
+| 23_가치범위표 | Football Field (방법별 low/base/high) |
+| 24_역산DCF | Reverse DCF (역산 영구성장률·마진) |
+| 25_데이터수집현황 | intake 파일별 수집 현황 |
+| 26_투자판단_요약 | opinion(승인/부결/유보) 기반 판단 요약 |
+| 27_데이터보강_내역 | intake 보강·업데이트 이력 |
+| 28_대시보드_연동키 | 대시보드 UI 연동용 키-값 매핑 |
+| 29_시장위치_맵 | 208개 universe 내 상대 위치 시각화 |
+| 99_표시개선_점검 | final_polish 처리 결과 점검 |
 
-## 5. 산출물
+---
+
+## 8. 산출물
 
 ```text
-data/반도체/<회사명>/valuation/<company_dir>_valuation_workbook.xlsx
-data/반도체/<회사명>/valuation/<company_dir>_valuation_metrics.json
-data/반도체/<회사명>/valuation/<company_dir>_dashboard_payload.json
-data/반도체/<회사명>/valuation/<company_dir>_valuation_validation.json
-data/반도체/<회사명>/valuation/<company_dir>_valuation_report.md
+data/반도체/<회사명>/valuation/
+├─ <company_dir>_valuation_workbook.xlsx      # Excel workbook (31개 시트)
+├─ <company_dir>_valuation_metrics.json       # 전체 계산 결과 (WACC/DCF/Peer/ML/Scorecard 등)
+├─ <company_dir>_dashboard_payload.json       # 대시보드 시각화용 JSON
+├─ <company_dir>_valuation_validation.json    # 검증 결과 (status + issues + audit_trail)
+├─ <company_dir>_valuation_report.md          # Markdown 리포트 (8개 섹션)
+└─ <company_dir>_source_map.json              # 데이터 원천 경로 매핑
 ```
 
-## 6. 포인트
+### opinion 결정 로직
+
+| 조건 | opinion |
+|---|---|
+| validation PASS + upside ≥ 20% | 승인 |
+| validation PASS + upside ≤ -20% | 부결 |
+| 그 외 | 유보·보완요청 |
+
+---
+
+## 9. 검증 체계
+
+`validator.py`는 finance_agent 등 외부 의존 없이 valuation agent 자체 데이터·모델 일관성만 검증한다.
+
+| severity | 주요 체크 항목 |
+|---|---|
+| HIGH | 정규화 재무제표 없음, DCF 상태 비정상, workbook 미생성, 희석률 20% 초과 |
+| MEDIUM | 주요 재무항목 누락, 연도 3년 미만, FCF 음수, WACC 범위 이탈, EV/지분가치 음수, 순차입금 비율 200% 초과, 희석률 10~20% |
+| LOW | 주가 요약만 존재, 주가 1년 미만, 최근 주가 누락, 발행주식 수 없음, 시가총액 미산출, 거래대금 없음, 희석 분석 스킵 |
+
+최종 status: `PASS` / `PASS_WITH_WARNINGS` (MEDIUM 이슈 존재) / `FAIL` (HIGH 이슈 존재)
+
+---
+
+## 10. 포인트
 
 - Valuation Agent는 결과 보고서뿐 아니라 **검산 가능한 Excel workbook**을 생성한다.
 - DCF 하나만 믿지 않고 peer multiple, football field, reverse DCF, owner earnings, ML overlay로 교차검증한다.
-- 개인투자자 관점에서는 “목표주가 하나”보다 “어떤 가정이 현재 주가를 설명하는가”를 보여주는 것이 더 신뢰도 높다.
+- 개인투자자 관점에서는 "목표주가 하나"보다 "어떤 가정이 현재 주가를 설명하는가"를 보여주는 것이 더 신뢰도 높다.
+- `final_polish.py`는 계산값을 건드리지 않고 표시 품질(한국어 레이블, 숫자 포맷, 빈 셀 처리)만 개선한다.
+- workbook은 파이프라인이 자동 덮어쓰지 않는다 (`write_enabled: False`). 기존 파일 보존 정책.
