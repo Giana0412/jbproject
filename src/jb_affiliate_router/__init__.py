@@ -1,7 +1,7 @@
-"""JB Affiliate Router for JB Future Business Deal AI.
+"""JB Affiliate Router for JB Future Deal Screening AI.
 
 1단계 모듈입니다. 0단계 deal_role_policy_context를 읽고 JB 계열사 후보,
-공동검토 흐름, Intake/Agent activation plan만 생성합니다.
+공동검토 흐름, Intake/Agent activation plan, DMA affiliate handoff만 생성합니다.
 
 주의:
 - runner는 `python -m jb_affiliate_router.runner`로 직접 실행합니다.

@@ -1,0 +1,154 @@
+{
+  "agent": "facility_leasing",
+  "company": {
+    "name": "덕산테코피아",
+    "ticker": "317330",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "덕산테코피아의 CAPEX·설비·리스 회수 가능성 분석 결과, CAPEX 규모 58.26억 원, 유형자산 기반 4,557.56억 원, 리스부채·사용권자산 1.00원를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.6071입니다.",
+  "domain_label": "positive",
+  "domain_signal": 0.61,
+  "metric_snapshots": [
+    {
+      "name": "capex_intensity",
+      "value": 5825770322.0,
+      "unit": "KRW",
+      "period": "최근 1년",
+      "formula": "CAPEX / 매출액 또는 유형자산 취득 proxy",
+      "source_refs": [
+        "data/반도체/덕산테코피아/facility_leasing/intake/facility_leasing_capex_metrics.csv"
+      ],
+      "missing": false,
+      "interpretation": "설비금융·리스에서 자금용도, 장비 식별성, 담보성, 잔존가치 확인에 쓰이는 근거"
+    },
+    {
+      "name": "ppe_asset_base",
+      "value": 455756116515.0,
+      "unit": "KRW",
+      "period": "최근 1년",
+      "formula": "유형자산·설비자산 규모/증가 근거",
+      "source_refs": [
+        "data/반도체/덕산테코피아/facility_leasing/intake/facility_leasing_capex_metrics.csv"
+      ],
+      "missing": false,
+      "interpretation": "설비금융·리스에서 자금용도, 장비 식별성, 담보성, 잔존가치 확인에 쓰이는 근거"
+    },
+    {
+      "name": "lease_liability",
+      "value": 1.0,
+      "unit": "KRW",
+      "period": "최신/원천 JSON",
+      "formula": "리스부채·사용권자산 근거",
+      "source_refs": [
+        "data/반도체/덕산테코피아/facility_leasing/intake/facility_leasing_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "설비금융·리스에서 자금용도, 장비 식별성, 담보성, 잔존가치 확인에 쓰이는 근거"
+    },
+    {
+      "name": "residual_value_proxy",
+      "value": 12.0,
+      "unit": "회",
+      "period": "텍스트/공시 이벤트",
+      "formula": "담보·회수·재판매 가능성 proxy",
+      "source_refs": [
+        "keyword_scan"
+      ],
+      "missing": false,
+      "interpretation": "설비금융·리스에서 자금용도, 장비 식별성, 담보성, 잔존가치 확인에 쓰이는 근거"
+    },
+    {
+      "name": "g2b_reference",
+      "value": 8.0,
+      "unit": "회",
+      "period": "텍스트/공시 이벤트",
+      "formula": "외부 장비 가격·입찰 참조",
+      "source_refs": [
+        "keyword_scan"
+      ],
+      "missing": false,
+      "interpretation": "설비금융·리스에서 자금용도, 장비 식별성, 담보성, 잔존가치 확인에 쓰이는 근거"
+    }
+  ],
+  "component_signals": {
+    "capex_intensity": {
+      "signal": 0.76,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ppe_asset_base": {
+      "signal": 0.76,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "lease_liability": {
+      "signal": 0.05,
+      "direction": "mixed",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "residual_value_proxy": {
+      "signal": 0.76,
+      "direction": "positive",
+      "confidence": 0.76,
+      "evidence_basis": "text_keyword"
+    },
+    "g2b_reference": {
+      "signal": 0.66,
+      "direction": "positive",
+      "confidence": 0.76,
+      "evidence_basis": "text_keyword"
+    }
+  },
+  "component_weights": {
+    "capex_intensity": 0.2,
+    "ppe_asset_base": 0.21,
+    "lease_liability": 0.19,
+    "residual_value_proxy": 0.22,
+    "g2b_reference": 0.18
+  },
+  "key_findings": [
+    "CAPEX 규모는 58.26억 원로, 설비금융에서 자금용도·담보성·회수 가능성을 판단하는 근거입니다.",
+    "유형자산 기반은 4,557.56억 원로, 설비금융에서 자금용도·담보성·회수 가능성을 판단하는 근거입니다.",
+    "리스부채·사용권자산은 1.00원로, 설비금융에서 자금용도·담보성·회수 가능성을 판단하는 근거입니다.",
+    "잔존가치 관련 표현은 12회로, 설비금융에서 자금용도·담보성·회수 가능성을 판단하는 근거입니다.",
+    "G2B/입찰 참조은 8회로, 설비금융에서 자금용도·담보성·회수 가능성을 판단하는 근거입니다."
+  ],
+  "key_risks": [
+    "리스부채·사용권자산은 1.00원로, 기존 리스 부담이 추가 설비금융 여력에 영향을 줄 수 있습니다.",
+    "CAPEX 규모는 58.26억 원로, 장비 식별성·소유권·잔존가치가 확인되어야 담보성 판단이 가능합니다.",
+    "CAPEX 규모는 58.26억 원로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "유형자산 기반은 4,557.56억 원로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "리스부채·사용권자산은 1.00원로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
+  ],
+  "condition_candidates": [
+    "장비 목록·견적·소유권 확인",
+    "보험 및 담보권 설정 가능 여부 확인",
+    "잔존가치와 중고시장 회수 가능성 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "facility_leasing_agent_model",
+    "data_coverage": 0.7,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
+}

@@ -1949,3 +1949,76 @@ $packet.metric_snapshots | Where-Object { $_.name -eq "internal_control_policy_a
 ```
 
 
+
+---
+
+## 9. Risk Agent 기반 그룹 리스크 hint
+
+JB금융지주 영역의 `그룹 리스크` 중 평판 리스크와 규제 리스크는 Risk Agent 완료 후 JB Business Agent에서 1차 연결한다. 이 Intake는 Risk Agent 결과를 직접 재해석하지 않고, `agent_summary_file_hints.risk.path`와 compact summary를 bundle에 포함한다.
+
+패키지 zip에는 한글 경로가 `#Ubc18#Ub3c4#Uccb4`처럼 escaped folder로 들어오는 경우가 있어, Intake는 다음 경로를 모두 read-only fallback으로 확인한다.
+
+```text
+data/반도체/<company_dir>/risk/risk_agent_packet.json
+data/반도체/<company_name>/risk/risk_agent_packet.json
+data/#Ubc18#Ub3c4#Uccb4/<company_dir>/risk/risk_agent_packet.json
+data/#Ubc18#Ub3c4#Uccb4/<escaped_company_name>/risk/risk_agent_packet.json
+```
+
+JB Business Agent는 이 hint를 바탕으로 다음 metric을 생성한다.
+
+```text
+group_reputation_risk
+group_regulatory_risk
+group_financial_risk_deferred
+```
+
+재무 리스크는 이번 단계에서 보류이므로, Intake와 Agent 모두 Finance + Risk 결합 점수를 임의로 만들지 않는다.
+
+<!-- JB_TAB_OPERATION_UPDATE -->
+---
+
+# 보강 운영 기준: 공식 universe 30개와 Specialist Agent summary hint
+
+JB Business Intake는 단순히 `jb_business` 자체 원천만 묶는 것이 아니라, 0단계 Deal Role, 1단계 Affiliate Router, 법령/API, FISIS, 그룹 전략 자료, Specialist Agent summary hint를 Agent가 읽기 쉬운 bundle로 정리한다. 최근 운영 기준에서는 공식 universe 30개를 우선 대상으로 하며, 폴더 스캔으로 universe 밖 기업이 섞이지 않도록 한다.
+
+## 공식 실행 대상
+
+```text
+data/반도체/_sector_common/universe/universe_30_semiconductor_20260514.csv
+```
+
+이 CSV의 `company_name`, `company_dir`, `stock_code`, `market`, `peer_group`, `include_in_evaluation`을 실행 기준으로 사용한다. `data/반도체` 아래에 추가 폴더가 있더라도 공식 universe에 없으면 JB Business Intake 전체 실행 대상에서 제외한다.
+
+## bundle에 포함되어야 하는 핵심 입력
+
+| 입력 | 대표 경로 | 사용 목적 |
+|---|---|---|
+| Deal Role | `deal_role/deal_role_policy_context.json` | 기업여신·설비금융·포트폴리오·전략투자·고객계약·그룹배분 역할 구분 |
+| Affiliate Router | `jb_affiliate_router/jb_affiliate_routing_context.json` | 전북은행, 광주은행, JB우리캐피탈, JB자산운용, JB인베스트먼트, JB금융지주 후보 라우팅 |
+| 법령/API | `jb_business/law_api_results.json` | 금융지주회사법, 은행업감독업무시행세칙, 여신전문금융업감독규정 등 정책 근거 |
+| FISIS | `jb_business/financial_statistics_results.json` | 은행·여전·자산운용·금융지주 업권 여력과 건전성 |
+| 그룹 전략 | `jb_business/group_strategy_results.json` | JB금융지주 공개자료와 그룹 전략성 연결 |
+| Liquidity summary | `liquidity/liquidity_agent_summary.json` | JB자산운용 편입한도·유동성 소화가능성 |
+| Risk summary | `risk/risk_agent_summary.json` | 관리종목·거래정지·공시·감사의견·소송·제재 hard/elevated risk |
+| Valuation summary | `valuation/...` | PER/PBR/EV/EBITDA, 희석, 적정가 범위 등 후속 연결 대상 |
+
+## 일괄 실행
+
+```powershell
+$field = ([char]0xBC18).ToString() + ([char]0xB3C4).ToString() + ([char]0xCCB4).ToString()
+python main.py jb-business-intake --company-dir nepes --company "네패스" --field $field
+python main.py jb-business-intake-all --field $field --allow-failures
+```
+
+정상적으로 생성되는 파일은 다음과 같다.
+
+```text
+data/반도체/<기업명>/jb_business/intake/jb_business_intake_bundle.json
+data/반도체/<기업명>/jb_business/intake/jb_business_intake_bundle.md
+data/반도체/<기업명>/jb_business/intake/jb_business_intake_manifest.json
+data/반도체/<기업명>/jb_business/intake/jb_business_policy_reference.md
+data/반도체/<기업명>/jb_business/intake/jb_business_financial_statistics_reference.md
+```
+
+`status=PARTIAL_BUNDLE`은 반드시 실패가 아니다. 일부 법령/FISIS/전문 Agent summary가 아직 없더라도 bundle 구조가 생성되었고, JB Business Agent가 data gap과 follow-up을 명시할 수 있으면 다음 단계로 넘길 수 있다.

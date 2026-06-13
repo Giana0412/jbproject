@@ -570,3 +570,49 @@ Auditor는 이 값을 이용해 다음을 검증한다.
 ## 17. 현재 상태 결론
 
 현재 Risk Intake는 30개 universe 기준으로 수집 파이프라인이 정상 작동했고, DART/KIND/로컬 테이블·정정공시·내부회계관리제도 실제 취약점 보강까지 반영되어 있다. 최신 summary 기준으로 `caution 28`, `neutral 1`, `critical 1`이며, 원익머트리얼즈의 `횡령ㆍ배임혐의발생` 1건만 hard-gate로 남아 있다. 내부회계관리제도 실제 취약점 metric은 모든 기업에서 hard-gate를 만들지 않고, 실제 취약점 문구가 없으면 elevated도 만들지 않도록 정리되어 있다.
+
+<!-- JB_TAB_OPERATION_UPDATE -->
+---
+
+# 보강 운영 기준: Risk Intake와 JB자산운용 hard-gate 연결
+
+Risk Intake는 JB자산운용 편입 검토에서 유동성이 좋아도 반드시 제한해야 하는 시장무결성·공시·감사의견·법적 리스크를 수집한다. 이 Intake는 단순 키워드 수집이 아니라 hard gate와 elevated risk를 분리해 Risk Agent와 JB Business Risk Bridge가 과도하게 reject를 만들지 않도록 한다.
+
+## 수집 범위
+
+| 범주 | 대표 키워드/원천 | 처리 방식 |
+|---|---|---|
+| 감사의견 | 의견거절, 부적정, 한정, 감사보고서 제출 지연 | hard/elevated 구분 |
+| 계속기업 | 계속기업 관련 중요한 불확실성, 존속능력 | hard/elevated 구분 |
+| 거래정지·관리종목 | 거래정지, 관리종목, 상장폐지, 투자위험 | hard gate 후보 |
+| 불성실공시 | 불성실공시법인 지정, 공시불이행, 공시번복 | elevated 또는 hard event |
+| 소송·제재 | 소송, 제재, 과징금, 영업정지, 횡령, 배임 | event_type과 severity 저장 |
+| 정정공시 | 기재정정, 첨부정정, 재무제표 정정 | 정보품질 리스크 |
+| 내부통제 | 내부회계관리제도 비적정, 중대한 취약점 | 실제 adverse 문구와 일반 안내문구 분리 |
+| financing overhang | CB, BW, 유상증자, 전환가액, 행사가액 | JB인베스트먼트/Valuation과 연결 가능 |
+
+## 산출물
+
+```text
+data/반도체/<기업명>/risk/intake/risk_intake_bundle.json
+data/반도체/<기업명>/risk/intake/risk_intake_bundle.md
+data/반도체/<기업명>/risk/intake/risk_source_events.csv
+data/반도체/<기업명>/risk/intake/risk_source_map.json
+data/반도체/_sector_common/risk/risk_intake_universe_summary.csv
+```
+
+## 중요 전처리 원칙
+
+1. `감사보고서`, `사업보고서`라는 제목 자체는 감사의견 리스크가 아니다. 실제 본문 snippet에서 의견거절·부적정·한정·계속기업 불확실성 문맥이 확인될 때만 리스크 evidence로 본다.
+2. 내부회계관리제도 관련 문구는 “비적정 등 여부 미해당” 같은 표준 문구와 실제 취약점 문구를 분리한다.
+3. `hard_gate_count`는 명시적 hard event가 있을 때만 증가시킨다.
+4. `elevated_count`는 추가 확인이 필요한 주의 이벤트를 의미하며, 단독으로 최종 부적합 확정 근거가 아니다.
+
+## 실행 명령
+
+```powershell
+$field = ([char]0xBC18).ToString() + ([char]0xB3C4).ToString() + ([char]0xCCB4).ToString()
+python main.py risk --company-dir nepes --company "네패스" --field $field
+```
+
+Risk Intake 전체 실행 명령이 별도로 등록되어 있으면 공식 30개 universe를 기준으로 실행한다. 없을 경우에는 universe CSV를 순회하는 배치 스크립트로 `risk` 단일 명령을 반복한다.

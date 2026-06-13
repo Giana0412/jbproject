@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "에스티아이",
+    "company_dir": "sti",
+    "stock_code": "039440",
+    "ticker": "039440.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 32350.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.077033,
+    "relative_return_vs_benchmark_1m": 0.050366,
+    "return_3m": -0.047128,
+    "relative_return_vs_benchmark_3m": 0.047679,
+    "return_6m": 0.25527,
+    "relative_return_vs_benchmark_6m": 0.15115,
+    "return_12m": 0.589804,
+    "relative_return_vs_benchmark_12m": 0.177805,
+    "ma20_gap": 0.104001,
+    "ma60_gap": 0.004346,
+    "trading_value_ma20": 6414884557.5,
+    "trading_value_ma60": 8205882801.666667,
+    "beta_120d": 1.417709,
+    "corr_120d": 0.808832,
+    "price_to_52w_high": -0.208078,
+    "price_to_52w_low": 0.852806
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.077033,
+      "return_3m": -0.047128,
+      "return_6m": 0.25527,
+      "return_12m": 0.589804
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.050366,
+      "relative_return_vs_benchmark_3m": 0.047679,
+      "relative_return_vs_benchmark_6m": 0.15115,
+      "relative_return_vs_benchmark_12m": 0.177805
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 6414884557.5,
+      "trading_value_ma60": 8205882801.666667
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.417709,
+      "corr_120d": 0.808832
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

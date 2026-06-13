@@ -1,0 +1,184 @@
+{
+  "agent": "risk",
+  "company": {
+    "name": "텔레칩스",
+    "ticker": "054450",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "텔레칩스의 공시·감사·소송·시장무결성 리스크 분석 결과, 감사의견 관련 이벤트 4건, 계속기업 관련 표현 104회, 소송·제재 이벤트 2건를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 critical, 신호값은 -0.65입니다.",
+  "domain_label": "critical",
+  "domain_signal": -0.65,
+  "metric_snapshots": [
+    {
+      "name": "audit_opinion",
+      "value": 4.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "감사의견·감사보고서 리스크 이벤트",
+      "source_refs": [
+        "data/반도체/텔레칩스/risk/intake/risk_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "공시·감사·시장무결성 관련 표현/이벤트로, 해소 여부와 실제 hard-gate 해당성을 원문에서 분리 확인해야 함"
+    },
+    {
+      "name": "going_concern",
+      "value": 104.0,
+      "unit": "회",
+      "period": "텍스트/공시 이벤트",
+      "formula": "계속기업 불확실성 이벤트",
+      "source_refs": [
+        "keyword_scan"
+      ],
+      "missing": false,
+      "interpretation": "공시·감사·시장무결성 관련 표현/이벤트로, 해소 여부와 실제 hard-gate 해당성을 원문에서 분리 확인해야 함"
+    },
+    {
+      "name": "litigation_sanction",
+      "value": 2.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "소송·제재·분쟁 이벤트",
+      "source_refs": [
+        "data/반도체/텔레칩스/risk/intake/risk_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "공시·감사·시장무결성 관련 표현/이벤트로, 해소 여부와 실제 hard-gate 해당성을 원문에서 분리 확인해야 함"
+    },
+    {
+      "name": "unfaithful_disclosure",
+      "value": 0.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "불성실공시 관련 이벤트",
+      "source_refs": [
+        "data/반도체/텔레칩스/risk/intake/risk_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "공시·감사·시장무결성 관련 표현/이벤트로, 해소 여부와 실제 hard-gate 해당성을 원문에서 분리 확인해야 함"
+    },
+    {
+      "name": "trading_halt_warning",
+      "value": 0.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "거래정지·관리종목·상장폐지 warning",
+      "source_refs": [
+        "data/반도체/텔레칩스/risk/intake/risk_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "공시·감사·시장무결성 관련 표현/이벤트로, 해소 여부와 실제 hard-gate 해당성을 원문에서 분리 확인해야 함"
+    },
+    {
+      "name": "restatement_correction",
+      "value": 13.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "공시 정정·재무제표 수정 이벤트",
+      "source_refs": [
+        "data/반도체/텔레칩스/risk/intake/risk_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "공시·감사·시장무결성 관련 표현/이벤트로, 해소 여부와 실제 hard-gate 해당성을 원문에서 분리 확인해야 함"
+    }
+  ],
+  "component_signals": {
+    "audit_opinion": {
+      "signal": -0.46,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "going_concern": {
+      "signal": -1.0,
+      "direction": "negative",
+      "confidence": 0.76,
+      "evidence_basis": "text_keyword"
+    },
+    "litigation_sanction": {
+      "signal": -0.24,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "unfaithful_disclosure": {
+      "signal": -0.0,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "trading_halt_warning": {
+      "signal": -0.0,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "restatement_correction": {
+      "signal": -0.93,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "audit_opinion": 0.18,
+    "going_concern": 0.19,
+    "litigation_sanction": 0.15,
+    "unfaithful_disclosure": 0.17,
+    "trading_halt_warning": 0.17,
+    "restatement_correction": 0.15
+  },
+  "key_findings": [
+    "감사의견 관련 이벤트는 4건로, 공시 신뢰도와 시장접근성 검토에서 원문 성격을 구분해야 하는 신호입니다.",
+    "계속기업 관련 표현는 104회로, 공시 신뢰도와 시장접근성 검토에서 원문 성격을 구분해야 하는 신호입니다.",
+    "소송·제재 이벤트는 2건로, 공시 신뢰도와 시장접근성 검토에서 원문 성격을 구분해야 하는 신호입니다.",
+    "불성실공시 이벤트는 0건로, 공시 신뢰도와 시장접근성 검토에서 원문 성격을 구분해야 하는 신호입니다.",
+    "거래정지·관리종목 이벤트는 0건로, 공시 신뢰도와 시장접근성 검토에서 원문 성격을 구분해야 하는 신호입니다."
+  ],
+  "key_risks": [
+    "감사의견 관련 이벤트는 4건로, 적정·한정·부적정·의견거절 중 어느 유형인지가 심사 강도를 좌우합니다.",
+    "계속기업 관련 표현은 104회로, 단순 표준문구인지 실제 불확실성 주석인지 구분해야 합니다.",
+    "정정공시 이벤트는 13건로, 과거 정보의 안정성이 낮아졌을 가능성을 시사합니다.",
+    "소송·제재 이벤트는 2건로, 우발손실과 평판 리스크로 연결될 수 있습니다.",
+    "감사의견 관련 이벤트은 4건로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
+  ],
+  "condition_candidates": [
+    "감사의견 및 계속기업 주석 최신 원문 확인",
+    "거래정지·관리종목·불성실공시 지정 여부 확인",
+    "정정공시의 사유와 재무제표 영향 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [
+    "의견거절",
+    "부적정",
+    "한정의견",
+    "거래정지",
+    "관리종목",
+    "상장폐지",
+    "불성실공시",
+    "횡령",
+    "배임",
+    "영업정지"
+  ],
+  "dma_inputs": {
+    "candidate_model_name": "risk_agent_model",
+    "data_coverage": 0.6,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
+}

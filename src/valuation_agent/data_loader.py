@@ -15,12 +15,26 @@ from .utils import read_csv, read_json, to_float
 PRICE_CANONICAL = "valuation_price_history.csv"
 EVAL_PRICE_HISTORY = "eval_price_history_v45.csv"
 
+# intake에서 새로 추가된 파일
+PEER_MULTIPLES_CSV = "valuation_peer_multiples.csv"
+PEER_MULTIPLES_SUMMARY_JSON = "valuation_peer_multiples_summary.json"
+DILUTION_JSON = "valuation_dilution.json"
+FAIR_VALUE_RANGE_JSON = "valuation_fair_value_range.json"
+VALUATION_IMPACT_JSON = "valuation_impact.json"
+DILUTION_SECURITIES_CSV = "valuation_dilution_securities.csv"
+
 COMPANY_INTAKE_FILE_NAMES = (
     EVAL_PRICE_HISTORY,
     "valuation_market_snapshot.csv",
     PRICE_CANONICAL,
     "valuation_raw_dart_accounts.csv",
     "valuation_share_count.csv",
+    PEER_MULTIPLES_CSV,
+    PEER_MULTIPLES_SUMMARY_JSON,
+    DILUTION_JSON,
+    DILUTION_SECURITIES_CSV,
+    FAIR_VALUE_RANGE_JSON,
+    VALUATION_IMPACT_JSON,
 )
 
 SECTOR_COMMON_FILE_NAMES = (
@@ -626,6 +640,116 @@ def _mark_target_peer_rows(rows: list[dict[str, Any]], *, company_dir: str, comp
     return rows
 
 
+def _first_present(*values: Any) -> Any:
+    for v in values:
+        if not _is_blank(v):
+            return v
+    return None
+
+
+def _normalize_peer_multiples_summary(obj: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(obj, dict):
+        return {}
+    out = dict(obj)
+    target = obj.get("target") if isinstance(obj.get("target"), dict) else {}
+    avgs = obj.get("peer_averages") if isinstance(obj.get("peer_averages"), dict) else {}
+    implied = obj.get("implied_values") if isinstance(obj.get("implied_values"), dict) else {}
+    exit_multiple = obj.get("exit_multiple") if isinstance(obj.get("exit_multiple"), dict) else {}
+    counts = obj.get("peer_counts") if isinstance(obj.get("peer_counts"), dict) else {}
+
+    alias_map = {
+        "target_per": target.get("per_calc"),
+        "target_pbr": target.get("pbr_calc"),
+        "target_psr": target.get("psr_calc"),
+        "target_ev_ebitda": target.get("ev_ebitda_calc"),
+        "target_market_cap": target.get("market_cap"),
+        "target_enterprise_value": target.get("enterprise_value_proxy"),
+        "target_current_price": target.get("current_price"),
+        "target_current_shares": target.get("current_shares"),
+        "peer_count": counts.get("peer_rows"),
+        "peer_avg_per": avgs.get("peer_avg_per"),
+        "peer_median_per": avgs.get("peer_median_per"),
+        "peer_avg_pbr": avgs.get("peer_avg_pbr"),
+        "peer_median_pbr": avgs.get("peer_median_pbr"),
+        "peer_avg_ev_ebitda": _first_present(avgs.get("peer_avg_ev_ebitda"), avgs.get("peer_avg_ev_ebitda_proxy")),
+        "peer_median_ev_ebitda": _first_present(avgs.get("peer_median_ev_ebitda"), avgs.get("peer_median_ev_ebitda_proxy")),
+        "peer_avg_ev_ebitda_proxy": avgs.get("peer_avg_ev_ebitda_proxy"),
+        "peer_median_ev_ebitda_proxy": avgs.get("peer_median_ev_ebitda_proxy"),
+        "peer_avg_psr": avgs.get("peer_avg_psr"),
+        "peer_median_psr": avgs.get("peer_median_psr"),
+        "implied_equity_value_via_ev_ebitda": _first_present(
+            implied.get("equity_value_via_peer_median_ev_ebitda_proxy"),
+            implied.get("enterprise_value_via_peer_median_ev_ebitda_proxy"),
+        ),
+        "exit_multiple": exit_multiple.get("exit_multiple_used"),
+        "exit_equity_value_via_per": exit_multiple.get("exit_equity_value_via_per"),
+    }
+    for k, v in alias_map.items():
+        if k not in out or _is_blank(out.get(k)):
+            out[k] = v
+    out.setdefault("normalized_for_agent", True)
+    return out
+
+
+def _normalize_dilution(obj: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(obj, dict):
+        return {}
+    out = dict(obj)
+    dil = obj.get("dilution") if isinstance(obj.get("dilution"), dict) else {}
+    aliases = {
+        "current_shares": dil.get("current_shares"),
+        "potential_shares": _first_present(dil.get("potential_new_shares_actual"), dil.get("potential_new_shares")),
+        "potential_new_shares": _first_present(dil.get("potential_new_shares_actual"), dil.get("potential_new_shares")),
+        "diluted_shares": dil.get("fully_diluted_shares"),
+        "fully_diluted_shares": dil.get("fully_diluted_shares"),
+        "dilution_ratio": dil.get("post_issuance_dilution_pct"),
+        "dilution_ratio_vs_existing_pct": dil.get("overhang_ratio_pct"),
+        "overhang_ratio_pct": dil.get("overhang_ratio_pct"),
+        "post_issuance_dilution_pct": dil.get("post_issuance_dilution_pct"),
+        "eps_dilution_rate": dil.get("eps_dilution_pct_simple"),
+        "diluted_per": dil.get("diluted_per"),
+        "diluted_price_impact": dil.get("valuation_impact_pct_from_existing_equity_value"),
+    }
+    for k, v in aliases.items():
+        if k not in out or _is_blank(out.get(k)):
+            out[k] = v
+    out.setdefault("normalized_for_agent", True)
+    return out
+
+
+def _normalize_fair_value_range(obj: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(obj, dict):
+        return {}
+    out = dict(obj)
+    aliases = {
+        "fair_value_low": obj.get("floor_price"),
+        "fair_value_high": obj.get("ceiling_price"),
+        "fair_value_basic": obj.get("basic_fair_price"),
+        "fair_value_diluted": obj.get("fully_diluted_fair_price"),
+        "base_price": obj.get("basic_fair_price"),
+        "low_price": obj.get("floor_price"),
+        "high_price": obj.get("ceiling_price"),
+        "primary_method": obj.get("primary_method"),
+        "primary_equity_value": obj.get("primary_equity_value"),
+        "current_price_position": obj.get("current_price_position"),
+    }
+    current = to_float(obj.get("current_stock_price"))
+    floor = to_float(obj.get("floor_price"))
+    ceiling = to_float(obj.get("ceiling_price"))
+    if aliases["current_price_position"] is None and current is not None and floor is not None and ceiling is not None:
+        if current < floor:
+            aliases["current_price_position"] = "below_floor"
+        elif current > ceiling:
+            aliases["current_price_position"] = "above_ceiling"
+        else:
+            aliases["current_price_position"] = "inside_range"
+    for k, v in aliases.items():
+        if k not in out or _is_blank(out.get(k)):
+            out[k] = v
+    out.setdefault("normalized_for_agent", True)
+    return out
+
+
 def _load_peer_rows(
     i: Path,
     sector_dir: Path,
@@ -634,7 +758,13 @@ def _load_peer_rows(
     company_dir: str,
     company: str,
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
-    local_rows, local_path = _read_csv_first_existing([i / "valuation_peer_input.csv", i / "peer_multiples.csv"])
+    # valuation_peer_multiples.csv 우선 (PER/PBR/EV/EBITDA 수집값 포함)
+    # fallback: peer_multiples.csv → valuation_peer_input.csv
+    local_rows, local_path = _read_csv_first_existing([
+        i / PEER_MULTIPLES_CSV,
+        i / "peer_multiples.csv",
+        i / "valuation_peer_input.csv",
+    ])
     local_rows = _filter_rows_by_cutoff(local_rows, cutoff)
     sector_path = sector_dir / "semiconductor_peer_multiples.csv"
     sector_rows = _filter_rows_by_cutoff(read_csv(sector_path), cutoff)
@@ -856,6 +986,10 @@ def load_context(
         template_catalog=read_json(i / "valuation_modeling_template_catalog.json", []) or [],
         source_map=source_map,
         intake_manifest=read_json(i / "valuation_intake_manifest.json", {}) or {},
+        peer_multiples_summary=_normalize_peer_multiples_summary(read_json(i / PEER_MULTIPLES_SUMMARY_JSON, {}) or {}),
+        dilution=_normalize_dilution(read_json(i / DILUTION_JSON, {}) or {}),
+        fair_value_range=_normalize_fair_value_range(read_json(i / FAIR_VALUE_RANGE_JSON, {}) or {}),
+        valuation_impact=read_json(i / VALUATION_IMPACT_JSON, {}) or {},
     )
 
 

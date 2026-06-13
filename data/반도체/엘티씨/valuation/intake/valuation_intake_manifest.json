@@ -1,18 +1,209 @@
 {
   "pipeline": "valuation_intake",
   "status": "OK",
-  "created_at": "2026-05-26T17:55:16",
-  "started_at": "2026-05-26T17:55:16",
+  "created_at": "2026-06-12T17:59:03",
+  "started_at": "2026-06-12T17:55:09",
   "company": "엘티씨",
   "company_dir": "ltc",
-  "skip_network": true,
+  "skip_network": false,
   "years": 5,
   "start_date": "2021-01-01",
-  "end_date": "2025-10-31",
+  "end_date": "2026-06-12",
   "collection_range": {
     "start_date": "2021-01-01",
-    "end_date": "2025-10-31"
+    "end_date": "2026-06-12"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "C:\\Agent_6.9\\data\\반도체\\엘티씨\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "router_policy_version": "jb_affiliate_router_v1.2_dma_connected",
+    "primary_role": "R2_FACILITY_LEASING_FINANCE",
+    "secondary_roles": [],
+    "primary_affiliates": [
+      "JB우리캐피탈"
+    ],
+    "secondary_affiliates": [
+      "전북은행",
+      "광주은행"
+    ],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "joint_review_required": true,
+    "decision_label_scope": "affiliate_routing_only__approval_labels_reserved_for_auditor_and_chair",
+    "router_dma_handoff": {
+      "target_stage": "Auditor Step 3 Policy/Affiliate Fit + Step 4 DMA Reconciliation",
+      "purpose": "0단계 Role prior를 1단계 계열사 routing prior로 연결하여 후속 11개 Intake/Agent 실행 우선순위와 Auditor DMA 조정에 전달",
+      "not_decision_label": true,
+      "upstream_role_priors": {
+        "R1_BANK_CREDIT_SCREENING": 0.0,
+        "R2_FACILITY_LEASING_FINANCE": 0.7241,
+        "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2069,
+        "R4_VENTURE_STRATEGIC_INVESTMENT": 0.069,
+        "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+        "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+      },
+      "affiliate_priors": {
+        "전북은행": 0.1831,
+        "광주은행": 0.1831,
+        "JB우리캐피탈": 0.3521,
+        "JB자산운용": 0.0176,
+        "JB인베스트먼트": 0.007,
+        "JB금융지주": 0.257
+      },
+      "active_affiliates": [
+        "전북은행",
+        "광주은행",
+        "JB우리캐피탈",
+        "JB자산운용",
+        "JB인베스트먼트",
+        "JB금융지주"
+      ],
+      "primary_affiliates": [
+        "JB우리캐피탈"
+      ],
+      "secondary_affiliates": [
+        "전북은행",
+        "광주은행"
+      ],
+      "group_coordinators": [
+        "JB금융지주"
+      ],
+      "quality_inputs": {
+        "upstream_data_coverage": 0.869,
+        "upstream_source_authority_score": 0.55,
+        "router_route_coverage": 1.0,
+        "router_primary_strength": 1.0,
+        "missing_critical_count": 0
+      },
+      "reset_policy": {
+        "forgetting_factor_hint": 0.9,
+        "reset_cycle": "quarterly_or_major_capex_disclosure",
+        "reason": "CAPEX·설비투자·장비 공시가 나오면 role prior를 재평가한다."
+      },
+      "model_space_control": {
+        "prune_if_prior_below": 0.1,
+        "never_prune_if_hard_gate_or_group_risk_triggered": true,
+        "note": "0단계는 role prior만 제공한다. downstream Auditor Step 4에서 agent 품질지표와 결합한다."
+      }
+    },
+    "auditor_handoff": {
+      "use_in_step_1_data_integrity": false,
+      "use_in_step_2_domain_logic": false,
+      "use_in_step_3_policy_affiliate_fit": true,
+      "use_in_step_4_dma_reconciliation": true,
+      "router_output_is_final_decision": false,
+      "upstream_role_priors": {
+        "R1_BANK_CREDIT_SCREENING": 0.0,
+        "R2_FACILITY_LEASING_FINANCE": 0.7241,
+        "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2069,
+        "R4_VENTURE_STRATEGIC_INVESTMENT": 0.069,
+        "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+        "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+      },
+      "router_dma_handoff": {
+        "target_stage": "Auditor Step 3 Policy/Affiliate Fit + Step 4 DMA Reconciliation",
+        "purpose": "0단계 Role prior를 1단계 계열사 routing prior로 연결하여 후속 11개 Intake/Agent 실행 우선순위와 Auditor DMA 조정에 전달",
+        "not_decision_label": true,
+        "upstream_role_priors": {
+          "R1_BANK_CREDIT_SCREENING": 0.0,
+          "R2_FACILITY_LEASING_FINANCE": 0.7241,
+          "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2069,
+          "R4_VENTURE_STRATEGIC_INVESTMENT": 0.069,
+          "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+          "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+        },
+        "affiliate_priors": {
+          "전북은행": 0.1831,
+          "광주은행": 0.1831,
+          "JB우리캐피탈": 0.3521,
+          "JB자산운용": 0.0176,
+          "JB인베스트먼트": 0.007,
+          "JB금융지주": 0.257
+        },
+        "active_affiliates": [
+          "전북은행",
+          "광주은행",
+          "JB우리캐피탈",
+          "JB자산운용",
+          "JB인베스트먼트",
+          "JB금융지주"
+        ],
+        "primary_affiliates": [
+          "JB우리캐피탈"
+        ],
+        "secondary_affiliates": [
+          "전북은행",
+          "광주은행"
+        ],
+        "group_coordinators": [
+          "JB금융지주"
+        ],
+        "quality_inputs": {
+          "upstream_data_coverage": 0.869,
+          "upstream_source_authority_score": 0.55,
+          "router_route_coverage": 1.0,
+          "router_primary_strength": 1.0,
+          "missing_critical_count": 0
+        },
+        "reset_policy": {
+          "forgetting_factor_hint": 0.9,
+          "reset_cycle": "quarterly_or_major_capex_disclosure",
+          "reason": "CAPEX·설비투자·장비 공시가 나오면 role prior를 재평가한다."
+        },
+        "model_space_control": {
+          "prune_if_prior_below": 0.1,
+          "never_prune_if_hard_gate_or_group_risk_triggered": true,
+          "note": "0단계는 role prior만 제공한다. downstream Auditor Step 4에서 agent 품질지표와 결합한다."
+        }
+      },
+      "note": "JB Affiliate Router는 계열사 후보와 공동검토 흐름 및 DMA affiliate prior만 제공한다."
+    }
+  },
+  "valuation_router_bridge": {
+    "bridge_version": "valuation_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "C:\\Agent_6.9\\data\\반도체\\엘티씨\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "primary_role": "R2_FACILITY_LEASING_FINANCE",
+    "primary_affiliates": [
+      "JB우리캐피탈"
+    ],
+    "secondary_affiliates": [
+      "전북은행",
+      "광주은행"
+    ],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "valuation_relevance_score": 0.45,
+    "valuation_output_scope": "valuation_intake_evidence_only_not_final_decision",
+    "required_valuation_evidence_focus": [
+      "PER·PBR·EV/EBITDA peer multiple",
+      "적정가 범위 floor/ceiling 산식과 희석효과",
+      "CB/BW/유상증자/스톡옵션 잠재신주수",
+      "시가총액·주가·발행주식수 정합성",
+      "회수 가능성 판단을 위한 exit multiple 기초자료",
+      "은행여신 관점의 valuation downside 및 담보/회수 여력 보조 신호",
+      "설비금융 회수 시 기업가치 하방·희석 리스크 보조 신호"
+    ],
+    "fair_value_formula_policy": {
+      "floor_equity_value": "expected_metric * peer_average_multiple * (1 - floor_discount_rate)",
+      "floor_price": "floor_equity_value / fully_diluted_shares",
+      "ceiling_equity_value": "expected_metric * peer_average_multiple * (1 + ceiling_premium_rate)",
+      "ceiling_price": "ceiling_equity_value / current_shares",
+      "note": "PER와 EV/EBITDA 중 사용 가능한 공식 출처·데이터 품질이 높은 쪽을 우선하며, 둘 다 부족하면 missing으로 둔다."
+    },
+    "auditor_handoff": {
+      "auditor_stage": "4-step",
+      "use_in_step_1_data_integrity": true,
+      "use_in_step_2_domain_logic": true,
+      "use_in_step_3_policy_affiliate_fit": true,
+      "use_in_step_4_dma_reconciliation": true,
+      "not_final_decision": true,
+      "note": "Valuation Intake는 Router가 지정한 계열사/Role 맥락을 받아 밸류에이션·희석·회수가능성 기초 증거만 제공한다. 승인/조건부 승인/유보/부결은 Auditor와 Chair에서만 정리한다."
+    }
+  },
+  "decision_label_scope": "valuation_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "outputs": {
     "intake_dir": "data/반도체/엘티씨/valuation/intake",
     "valuation_source_map": "data/반도체/엘티씨/valuation/intake/valuation_source_map.json",
@@ -28,50 +219,97 @@
     "market_snapshot_csv": "data/반도체/엘티씨/valuation/intake/valuation_market_snapshot.csv",
     "peer_input_csv": "data/반도체/엘티씨/valuation/intake/valuation_peer_input.csv",
     "assumptions_json": "data/반도체/엘티씨/valuation/intake/valuation_assumptions.json",
+    "peer_multiples_csv": "data/반도체/엘티씨/valuation/intake/valuation_peer_multiples.csv",
+    "peer_multiples_summary_json": "data/반도체/엘티씨/valuation/intake/valuation_peer_multiples_summary.json",
+    "dilution_json": "data/반도체/엘티씨/valuation/intake/valuation_dilution.json",
+    "dilution_securities_csv": "data/반도체/엘티씨/valuation/intake/valuation_dilution_securities.csv",
+    "fair_value_range_json": "data/반도체/엘티씨/valuation/intake/valuation_fair_value_range.json",
     "reference_universe_208_csv": "data/반도체/엘티씨/valuation/intake/valuation_reference_universe_208.csv",
     "reference_universe_focus_csv": "data/반도체/엘티씨/valuation/intake/valuation_reference_universe_focus.csv",
-    "reference_universe_summary_json": "data/반도체/엘티씨/valuation/intake/valuation_reference_universe_summary.json"
+    "reference_universe_summary_json": "data/반도체/엘티씨/valuation/intake/valuation_reference_universe_summary.json",
+    "all_csv_files": [
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\dilution_events.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history_monthly.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history_monthly_v43.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history_monthly_v44.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history_monthly_v45.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history_v43.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history_v44.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\eval_price_history_v45.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\financials_normalized.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\financials_raw.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\peer_multiples.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\price_history.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\shares_outstanding.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_assumptions.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_csv_inventory.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_dilution_securities.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_market_snapshot.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_modeling_template_catalog.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_normalized_financials.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_peer_input.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_peer_multiples.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_raw_dart_accounts.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_reference_universe_208.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_reference_universe_focus.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_share_count.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_시장.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_재무.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_평가.csv"
+    ],
+    "valuation_csv_inventory": "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_csv_inventory.csv",
+    "financial_bundle_csv": "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_재무.csv",
+    "market_bundle_csv": "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_시장.csv",
+    "valuation_bundle_csv": "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_평가.csv"
   },
   "counts": {
-    "raw_dart_accounts": 0,
-    "normalized_financial_years": 3,
-    "price_rows": 1161,
-    "share_count_rows": 0,
-    "market_snapshot_metric_count": 1,
+    "raw_dart_accounts": 844,
+    "normalized_financial_years": 6,
+    "price_rows": 1331,
+    "share_count_rows": 20,
+    "market_snapshot_metric_count": 19,
     "peer_rows": 5,
     "reference_universe_rows": 208,
     "reference_focus_rows": 40,
-    "template_archetypes": 9
+    "template_archetypes": 9,
+    "peer_multiples_rows": 5,
+    "dilution_securities": 0,
+    "dilution_potential_shares": 0,
+    "fair_value_floor": 138625.61528720276,
+    "fair_value_ceiling": 173282.01910900342
   },
   "price_summary": {
-    "latest_close": 19500.0,
+    "latest_close": 56600.0,
     "first_close": 12600.0,
-    "return_total": 0.5476190476190477,
-    "return_1y": 0.9716885743174923,
-    "volatility_annualized": 0.5571726534537883,
+    "return_total": 3.492063492063492,
+    "return_1y": 4.447545717035611,
+    "volatility_annualized": 0.6221590277246185,
     "mdd": -0.5848765432098766,
-    "high_52w": 20200.0,
-    "low_52w": 8070.0,
-    "shares_outstanding": null,
-    "market_cap": null,
-    "latest_volume": 547084.0,
-    "latest_trading_value": 10668138000.0,
-    "avg_trading_value_20d": 10601355914.5,
-    "avg_volume_20d": 585668.6,
-    "turnover_latest": null,
-    "turnover_20d": null,
-    "price_rows": 1161,
+    "high_52w": 57800.0,
+    "low_52w": 9600.0,
+    "shares_outstanding": 10564126.0,
+    "market_cap": 597929531600.0,
+    "latest_volume": 637823.0,
+    "latest_trading_value": 36100781800.0,
+    "avg_trading_value_20d": 18182328422.5,
+    "avg_volume_20d": 389882.05,
+    "turnover_latest": 0.06037631508749517,
+    "turnover_20d": 0.03690622868375481,
+    "price_rows": 1331,
     "price_start": "2021-01-04",
-    "price_end": "2025-09-30"
+    "price_end": "2026-06-12"
   },
   "share_summary": {
-    "shares_outstanding": null,
-    "share_count_year": null,
-    "share_count_source": null
+    "shares_outstanding": 10564126.0,
+    "share_count_year": 2025,
+    "share_count_class": "합계",
+    "share_count_source": "OpenDART_stockTotqySttus"
   },
   "reference_universe_summary": {
     "status": "OK",
-    "created_at": "2026-05-26T17:55:16",
+    "created_at": "2026-06-12T17:55:09",
     "reference_universe_rows": 208,
     "focus_rows": 40,
     "focal_5_rows": 30,
@@ -116,20 +354,44 @@
     },
     "note": "Valuation Agent는 live DCF/PSR 산출과 별도로 208개 반도체 universe의 proxy score를 활용해 상대 위치를 보조 판단합니다.",
     "source_path": "data/반도체/_sector_common/ml_universe/valuation_credit_ml_overlay_candidate.csv",
-    "exported_at": "2026-05-26T17:55:16"
+    "exported_at": "2026-06-12T17:55:09"
   },
   "diagnostics": [
-    "skip_network=True: live DART/price collection skipped by user option.",
-    "local financial fallback loaded rows=3 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\finance\\엘티씨_재무데이터.csv.",
-    "financial rows merged with local fallback: primary=0, fallback=3, merged=3.",
-    "local price fallback loaded rows=1161 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
-    "price rows merged with local fallback: primary=0, fallback=1161, merged=1161.",
-    "Market snapshot enriched with live/derived metrics count=1."
+    "price provider selected: yfinance, rows=1330",
+    "local price fallback loaded rows=1330 from C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_price_history.csv.",
+    "price rows merged with local fallback: primary=1330, fallback=1330, merged=1331.",
+    "DART corp_code resolved from cache for 엘티씨/170920.",
+    "Naver market snapshot collected: per_naver, pbr_naver, eps_naver, dividend_yield_pct_naver, bps_naver",
+    "peer:nepes: local price fallback loaded rows=1330 from C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv.",
+    "peer:nepes: DART corp_code resolved from cache for 네패스/033640.",
+    "peer:hanmi: local price fallback loaded rows=1330 from C:\\Agent_6.9\\data\\반도체\\한미반도체\\valuation\\intake\\valuation_price_history.csv.",
+    "peer:hanmi: DART corp_code resolved from cache for 한미반도체/042700.",
+    "peer:hansol: local price fallback loaded rows=1330 from C:\\Agent_6.9\\data\\반도체\\한솔케미칼\\valuation\\intake\\valuation_price_history.csv.",
+    "peer:hansol: DART corp_code resolved from cache for 한솔케미칼/014680.",
+    "peer:duksan: price rows merged with local fallback: primary=1330, fallback=1330, merged=1331.",
+    "peer:duksan: DART corp_code resolved from cache for 덕산테코피아/317330.",
+    "peer:ltc: price rows merged with local fallback: primary=1330, fallback=1330, merged=1331.",
+    "peer:ltc: DART corp_code resolved from cache for 엘티씨/170920.",
+    "Market snapshot enriched with live/derived metrics count=19.",
+    "KRX fetch failed for 170920: 403 Client Error: Forbidden for url: http://data.krx.co.kr/comm/fileDn/GenerateOTP/generate.cmd",
+    "Naver multiples for 170920: ['per_naver', 'pbr_naver', 'eps_naver']",
+    "KRX fetch failed for 033640: 403 Client Error: Forbidden for url: http://data.krx.co.kr/comm/fileDn/GenerateOTP/generate.cmd",
+    "Naver multiples for 033640: ['per_naver', 'pbr_naver', 'eps_naver']",
+    "KRX fetch failed for 042700: 403 Client Error: Forbidden for url: http://data.krx.co.kr/comm/fileDn/GenerateOTP/generate.cmd",
+    "Naver multiples for 042700: ['per_naver', 'pbr_naver', 'eps_naver']",
+    "KRX fetch failed for 014680: 403 Client Error: Forbidden for url: http://data.krx.co.kr/comm/fileDn/GenerateOTP/generate.cmd",
+    "Naver multiples for 014680: ['per_naver', 'pbr_naver', 'eps_naver']",
+    "KRX fetch failed for 317330: 403 Client Error: Forbidden for url: http://data.krx.co.kr/comm/fileDn/GenerateOTP/generate.cmd",
+    "Naver multiples for 317330: ['pbr_naver', 'eps_naver']",
+    "Peer multiples summary: peer_count=4, avg_per=106.9, avg_ev_ebitda=None",
+    "Dilution: major reports found = 3",
+    "Dilution summary for 170920: 0.00% vs existing",
+    "Fair value range: floor=138,626원, ceiling=173,282원"
   ],
-  "as_of_date": "2025-10-31",
+  "as_of_date": "",
   "eval_valuation_enhancer": {
     "version": "v35",
-    "as_of_date": "2025-10-31",
+    "as_of_date": "",
     "intake_files": [
       "company_profile.json",
       "financials_raw.csv",
@@ -144,9 +406,9 @@
       "cross_agent_signals_for_valuation.json"
     ],
     "row_counts": {
-      "financials_normalized": 2,
-      "price_history": 1161,
-      "shares_outstanding": 16,
+      "financials_normalized": 6,
+      "price_history": 1331,
+      "shares_outstanding": 20,
       "dilution_events": 1,
       "peer_multiples": 5,
       "valuation_assumptions": 1
@@ -154,7 +416,203 @@
     "sector_common_dir": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\valuation",
     "notes": [
       "All dated rows are filtered to VALUATION_AS_OF_DATE / ALPHAPROVE_DATA_CUTOFF_DATE when provided.",
-      "No Buy/Hold/Sell thresholds are applied here; only continuous feature signals are prepared."
+      "No Approval / Conditional Approval / Review Request / Rejection thresholds are applied here; only continuous feature signals are prepared."
+    ]
+  },
+  "csv_repair_patch": {
+    "version": "valuation_csv_consolidator_v1.0",
+    "updated_at": "2026-06-12T17:59:07",
+    "policy": "공식 원천 없는 숫자는 임의 생성하지 않고 상태 행으로 명시",
+    "csv_inventory": "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\valuation_csv_inventory.csv",
+    "consolidated_outputs": [
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_재무.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_시장.csv",
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\intake\\엘티씨_밸류에이션_평가.csv"
+    ],
+    "repaired_details": [
+      {
+        "file_name": "dilution_events.csv",
+        "status": "OK",
+        "rows": 1,
+        "cols": 16
+      },
+      {
+        "file_name": "eval_price_history.csv",
+        "status": "OK",
+        "rows": 998,
+        "cols": 27
+      },
+      {
+        "file_name": "eval_price_history_monthly.csv",
+        "status": "OK",
+        "rows": 49,
+        "cols": 27
+      },
+      {
+        "file_name": "eval_price_history_monthly_v43.csv",
+        "status": "OK",
+        "rows": 49,
+        "cols": 27
+      },
+      {
+        "file_name": "eval_price_history_monthly_v44.csv",
+        "status": "OK",
+        "rows": 49,
+        "cols": 27
+      },
+      {
+        "file_name": "eval_price_history_monthly_v45.csv",
+        "status": "OK",
+        "rows": 49,
+        "cols": 27
+      },
+      {
+        "file_name": "eval_price_history_v43.csv",
+        "status": "OK",
+        "rows": 998,
+        "cols": 27
+      },
+      {
+        "file_name": "eval_price_history_v44.csv",
+        "status": "OK",
+        "rows": 998,
+        "cols": 27
+      },
+      {
+        "file_name": "eval_price_history_v45.csv",
+        "status": "OK",
+        "rows": 998,
+        "cols": 27
+      },
+      {
+        "file_name": "financials_normalized.csv",
+        "status": "OK",
+        "rows": 6,
+        "cols": 25
+      },
+      {
+        "file_name": "financials_raw.csv",
+        "status": "OK",
+        "rows": 844,
+        "cols": 17
+      },
+      {
+        "file_name": "peer_multiples.csv",
+        "status": "OK",
+        "rows": 5,
+        "cols": 46
+      },
+      {
+        "file_name": "price_history.csv",
+        "status": "OK",
+        "rows": 1331,
+        "cols": 31
+      },
+      {
+        "file_name": "shares_outstanding.csv",
+        "status": "OK",
+        "rows": 20,
+        "cols": 19
+      },
+      {
+        "file_name": "valuation_assumptions.csv",
+        "status": "OK",
+        "rows": 1,
+        "cols": 25
+      },
+      {
+        "file_name": "valuation_csv_inventory.csv",
+        "status": "OK",
+        "rows": 30,
+        "cols": 6
+      },
+      {
+        "file_name": "valuation_dilution_securities.csv",
+        "status": "REPAIRED",
+        "rows": 1,
+        "cols": 9
+      },
+      {
+        "file_name": "valuation_market_snapshot.csv",
+        "status": "OK",
+        "rows": 1,
+        "cols": 32
+      },
+      {
+        "file_name": "valuation_modeling_template_catalog.csv",
+        "status": "OK",
+        "rows": 9,
+        "cols": 7
+      },
+      {
+        "file_name": "valuation_normalized_financials.csv",
+        "status": "OK",
+        "rows": 6,
+        "cols": 22
+      },
+      {
+        "file_name": "valuation_peer_input.csv",
+        "status": "OK",
+        "rows": 5,
+        "cols": 24
+      },
+      {
+        "file_name": "valuation_peer_multiples.csv",
+        "status": "OK",
+        "rows": 5,
+        "cols": 32
+      },
+      {
+        "file_name": "valuation_price_history.csv",
+        "status": "OK",
+        "rows": 1331,
+        "cols": 31
+      },
+      {
+        "file_name": "valuation_raw_dart_accounts.csv",
+        "status": "OK",
+        "rows": 844,
+        "cols": 17
+      },
+      {
+        "file_name": "valuation_reference_universe_208.csv",
+        "status": "OK",
+        "rows": 208,
+        "cols": 32
+      },
+      {
+        "file_name": "valuation_reference_universe_focus.csv",
+        "status": "OK",
+        "rows": 40,
+        "cols": 34
+      },
+      {
+        "file_name": "valuation_share_count.csv",
+        "status": "OK",
+        "rows": 20,
+        "cols": 9
+      },
+      {
+        "file_name": "엘티씨_밸류에이션_시장.csv",
+        "status": "OK",
+        "rows": 2658,
+        "cols": 34
+      },
+      {
+        "file_name": "엘티씨_밸류에이션_재무.csv",
+        "status": "OK",
+        "rows": 12,
+        "cols": 33
+      },
+      {
+        "file_name": "엘티씨_밸류에이션_평가.csv",
+        "status": "OK",
+        "rows": 11,
+        "cols": 74
+      }
+    ],
+    "workbook_candidates": [
+      "C:\\Agent_6.9\\data\\반도체\\엘티씨\\valuation\\ltc_valuation_workbook.xlsx"
     ]
   }
 }

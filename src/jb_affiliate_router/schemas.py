@@ -74,7 +74,11 @@ class JBAffiliateRoutingContext:
     auditor_handoff: dict[str, Any] = field(default_factory=dict)
     chair_handoff: dict[str, Any] = field(default_factory=dict)
     role_inputs: dict[str, Any] = field(default_factory=dict)
-    router_policy_version: str = "jb_affiliate_router_v1.0_role_only_no_sources"
+    upstream_deal_role_dma: dict[str, Any] = field(default_factory=dict)
+    router_dma_inputs: dict[str, Any] = field(default_factory=dict)
+    router_dma_handoff: dict[str, Any] = field(default_factory=dict)
+    decision_label_scope: str = "affiliate_routing_only__approval_labels_reserved_for_auditor_and_chair"
+    router_policy_version: str = "jb_affiliate_router_v1.2_dma_connected"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

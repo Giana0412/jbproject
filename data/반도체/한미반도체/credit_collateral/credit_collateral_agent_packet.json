@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "hanmi",
+  "company": "한미반도체",
+  "company_name": "한미반도체",
+  "field": "반도체",
+  "stock_code": "042700",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:32",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "한미반도체 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/한미반도체/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한미반도체/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한미반도체/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한미반도체/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한미반도체/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한미반도체/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한미반도체/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 81,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 81,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 81,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 81,
+    "amount_candidate_numeric_sum_raw_unit": 762032529.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 81,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=81"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "% 14.8% 15.1% - 재고자산회전율(회수) [연환산 매출원가÷{(기초재고＋기말재고)÷2}] 2.8 3.4 1.7 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2021년 9월 30일 (수 ) - 재고 실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 : 외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 42기 3분기말 전기 (41기 연말) 재고자산평가손실 790 2,638 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 2. 재무제표 작성기준 → (3)추정과 판단 → ②공정가치 측정 3. 유의적인 회계정책 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서 상에 기재 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제42기 3분기(당기) 삼정회계법인 - - - 제41기(전기) 삼정회계법인 적정 - 아래 참조 제40기(전전기) 삼정회계법인 적정 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 137 VII. 주주에 관한 사항 ----------------------- 140 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 143 1. 임원 및 직원 등의 현황 ----------------------- 143 2. 임원의 보수 등 ----------------------- 145 IX. 계열회사 등에 관한 사항 ----------------------- 146 X. 대주주 등과의 거래내용 ----------------------- 147 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 148 1. 공시내용 진행 및 변경사항 ----------------------- 148 2. 우발부채 등에 관한 사항 ----------------------- 151 3. 제재 등과 관련된 사항 ----------------------- 152 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 152 XII. 상세표 ----------------------- 153 1. 연결대상 종속회사 현황(상세) ----------------------- 153 2. 계열회사 현황(상세) ----------------------- 153 3. 타법인출자 현황(상세) ----------------------- 154 【 전문가의 확인 】 ----------------------- 155 1. 전문가의 확인 ----------------------- 155 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1,639,116 가중평균유통보통주식수 : 13,681,639,116 ÷ 274일 = 49,932,989주 (*) 전분기 중 자사주 신탁계약을 통하여 취득한 것으로 자기주식취득거래가 빈번하게 이루어져, 개별 거래를 별도로 표시하지 않고 통합하여 표시하였습니다. (3) 희석주당이익 당분기와 전분기 희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:천원) 구 분 거래은행 약정금액 무역금융대출한도설정 중소기업은행 10,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 1,507백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자 (1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴퍼니(주)(구,한미인베스트(주)) 한미네트웍스(주) (주)한빛레이저 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 450 한미네트웍스(주) 150 450 합 계 300 900 ② 전분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 150 한미네트웍스(주) 150 450 합 계 300 600 (3) 주요 경영진에 대한 보상내역은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 단기급"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "% 14.8% 15.1% - 재고자산회전율(회수) [연환산 매출원가÷{(기초재고＋기말재고)÷2}] 2.8 3.4 1.7 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2021년 9월 30일 (수 ) - 재고 실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 : 외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 42기 3분기말 전기 (41기 연말) 재고자산평가손실 790 2,638 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 2. 재무제표 작성기준 → (3)추정과 판단 → ②공정가치 측정 3. 유의적인 회계정책 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서 상에 기재 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제42기 3분기(당기) 삼정회계법인 - - - 제41기(전기) 삼정회계법인 적정 - 아래 참조 제40기(전전기) 삼정회계법인 적정 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 137 VII. 주주에 관한 사항 ----------------------- 140 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 143 1. 임원 및 직원 등의 현황 ----------------------- 143 2. 임원의 보수 등 ----------------------- 145 IX. 계열회사 등에 관한 사항 ----------------------- 146 X. 대주주 등과의 거래내용 ----------------------- 147 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 148 1. 공시내용 진행 및 변경사항 ----------------------- 148 2. 우발부채 등에 관한 사항 ----------------------- 151 3. 제재 등과 관련된 사항 ----------------------- 152 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 152 XII. 상세표 ----------------------- 153 1. 연결대상 종속회사 현황(상세) ----------------------- 153 2. 계열회사 현황(상세) ----------------------- 153 3. 타법인출자 현황(상세) ----------------------- 154 【 전문가의 확인 】 ----------------------- 155 1. 전문가의 확인 ----------------------- 155 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1,639,116 가중평균유통보통주식수 : 13,681,639,116 ÷ 274일 = 49,932,989주 (*) 전분기 중 자사주 신탁계약을 통하여 취득한 것으로 자기주식취득거래가 빈번하게 이루어져, 개별 거래를 별도로 표시하지 않고 통합하여 표시하였습니다. (3) 희석주당이익 당분기와 전분기 희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:천원) 구 분 거래은행 약정금액 무역금융대출한도설정 중소기업은행 10,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 1,507백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자 (1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴퍼니(주)(구,한미인베스트(주)) 한미네트웍스(주) (주)한빛레이저 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 450 한미네트웍스(주) 150 450 합 계 300 900 ② 전분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 150 한미네트웍스(주) 150 450 합 계 300 600 (3) 주요 경영진에 대한 보상내역은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 단기급"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "% 14.8% 15.1% - 재고자산회전율(회수) [연환산 매출원가÷{(기초재고＋기말재고)÷2}] 2.8 3.4 1.7 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2021년 9월 30일 (수 ) - 재고 실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 : 외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 42기 3분기말 전기 (41기 연말) 재고자산평가손실 790 2,638 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 2. 재무제표 작성기준 → (3)추정과 판단 → ②공정가치 측정 3. 유의적인 회계정책 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서 상에 기재 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제42기 3분기(당기) 삼정회계법인 - - - 제41기(전기) 삼정회계법인 적정 - 아래 참조 제40기(전전기) 삼정회계법인 적정 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 137 VII. 주주에 관한 사항 ----------------------- 140 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 143 1. 임원 및 직원 등의 현황 ----------------------- 143 2. 임원의 보수 등 ----------------------- 145 IX. 계열회사 등에 관한 사항 ----------------------- 146 X. 대주주 등과의 거래내용 ----------------------- 147 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 148 1. 공시내용 진행 및 변경사항 ----------------------- 148 2. 우발부채 등에 관한 사항 ----------------------- 151 3. 제재 등과 관련된 사항 ----------------------- 152 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 152 XII. 상세표 ----------------------- 153 1. 연결대상 종속회사 현황(상세) ----------------------- 153 2. 계열회사 현황(상세) ----------------------- 153 3. 타법인출자 현황(상세) ----------------------- 154 【 전문가의 확인 】 ----------------------- 155 1. 전문가의 확인 ----------------------- 155 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1,639,116 가중평균유통보통주식수 : 13,681,639,116 ÷ 274일 = 49,932,989주 (*) 전분기 중 자사주 신탁계약을 통하여 취득한 것으로 자기주식취득거래가 빈번하게 이루어져, 개별 거래를 별도로 표시하지 않고 통합하여 표시하였습니다. (3) 희석주당이익 당분기와 전분기 희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:천원) 구 분 거래은행 약정금액 무역금융대출한도설정 중소기업은행 10,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 1,507백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자 (1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴퍼니(주)(구,한미인베스트(주)) 한미네트웍스(주) (주)한빛레이저 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 450 한미네트웍스(주) 150 450 합 계 300 900 ② 전분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 150 한미네트웍스(주) 150 450 합 계 300 600 (3) 주요 경영진에 대한 보상내역은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 단기급"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".0% 14.8% - 재고자산회전율(회수)[연환산 매출원가÷{(기초재고＋기말재고)÷2}] 1.8 2.4 3.4 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2022년 9월 30일 (금) - 재고실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 :외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 당분기 (43기 3분기말) 전기 (42기 연말) 재고자산평가손실 3,573 1,231 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제43기 3분기(당분기) 삼일회계법인 - - - 제42기(전기) 삼정회계법인 적정 - 아래 참조 제41기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제42기(전기) 핵심감사사항 - 감사보"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 155 VII. 주주에 관한 사항 ----------------------- 156 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 160 1. 임원 및 직원 등의 현황 ----------------------- 160 2. 임원의 보수 등 ----------------------- 162 IX. 계열회사 등에 관한 사항 ----------------------- 163 X. 대주주 등과의 거래내용 ----------------------- 164 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 165 1. 공시내용 진행 및 변경사항 ----------------------- 165 2. 우발부채 등에 관한 사항 ----------------------- 166 3. 제재 등과 관련된 사항 ----------------------- 166 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 166 XII. 상세표 ----------------------- 167 1. 연결대상 종속회사 현황(상세) ----------------------- 167 2. 계열회사 현황(상세) ----------------------- 167 3. 타법인출자 현황(상세) ----------------------- 168 【 전문가의 확인 】 ----------------------- 169 1. 전문가의 확인 ----------------------- 169 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "주) 가중치 적수 기초 98,357,568 273 26,851,616,064 자기주식처분 562,186 121,994,362 합 계 98,919,754 26,973,610,426 가중평균유통보통주식수 : 26,973,610,426÷ 273일 = 98,804,433주 (3) 희석주당이익희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:USD) 구 분 거래은행 화폐 약정금액 매입외환대출한도 약정 신한은행 USD 20,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 5,724백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자(1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴퍼니(주) 한미네트웍스(주) (주)한빛레이저 (주)에이치피에스피 기타특수관계자 한미인터내셔널(주) (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 유형자산매각 임대료수익 지급수수료 등 3개월 누적 3개월 누적 3개월 누적 관계기업: 한미컴퍼니(주) - - 150 450 한미네트웍스(주) - 90,909 150 450 한미인터내셔널(주) 266,000 266,000 합 계 - 90,909 300 900 266,000 266,000 ② 전분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주) 150 450 한미네트웍스(주) 150 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".0% 14.8% - 재고자산회전율(회수)[연환산 매출원가÷{(기초재고＋기말재고)÷2}] 1.8 2.4 3.4 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2022년 9월 30일 (금) - 재고실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 :외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 당분기 (43기 3분기말) 전기 (42기 연말) 재고자산평가손실 3,573 1,231 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제43기 3분기(당분기) 삼일회계법인 - - - 제42기(전기) 삼정회계법인 적정 - 아래 참조 제41기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제42기(전기) 핵심감사사항 - 감사보"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 155 VII. 주주에 관한 사항 ----------------------- 156 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 160 1. 임원 및 직원 등의 현황 ----------------------- 160 2. 임원의 보수 등 ----------------------- 162 IX. 계열회사 등에 관한 사항 ----------------------- 163 X. 대주주 등과의 거래내용 ----------------------- 164 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 165 1. 공시내용 진행 및 변경사항 ----------------------- 165 2. 우발부채 등에 관한 사항 ----------------------- 166 3. 제재 등과 관련된 사항 ----------------------- 166 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 166 XII. 상세표 ----------------------- 167 1. 연결대상 종속회사 현황(상세) ----------------------- 167 2. 계열회사 현황(상세) ----------------------- 167 3. 타법인출자 현황(상세) ----------------------- 168 【 전문가의 확인 】 ----------------------- 169 1. 전문가의 확인 ----------------------- 169 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "주) 가중치 적수 기초 98,357,568 273 26,851,616,064 자기주식처분 562,186 121,994,362 합 계 98,919,754 26,973,610,426 가중평균유통보통주식수 : 26,973,610,426÷ 273일 = 98,804,433주 (3) 희석주당이익희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:USD) 구 분 거래은행 화폐 약정금액 매입외환대출한도 약정 신한은행 USD 20,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 5,724백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자(1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴퍼니(주) 한미네트웍스(주) (주)한빛레이저 (주)에이치피에스피 기타특수관계자 한미인터내셔널(주) (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 유형자산매각 임대료수익 지급수수료 등 3개월 누적 3개월 누적 3개월 누적 관계기업: 한미컴퍼니(주) - - 150 450 한미네트웍스(주) - 90,909 150 450 한미인터내셔널(주) 266,000 266,000 합 계 - 90,909 300 900 266,000 266,000 ② 전분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주) 150 450 한미네트웍스(주) 150 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".0% 14.8% - 재고자산회전율(회수)[연환산 매출원가÷{(기초재고＋기말재고)÷2}] 1.8 2.4 3.4 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2022년 9월 30일 (금) - 재고실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 :외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 당분기 (43기 3분기말) 전기 (42기 연말) 재고자산평가손실 3,573 1,231 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제43기 3분기(당분기) 삼일회계법인 - - - 제42기(전기) 삼정회계법인 적정 - 아래 참조 제41기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제42기(전기) 핵심감사사항 - 감사보"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 155 VII. 주주에 관한 사항 ----------------------- 156 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 160 1. 임원 및 직원 등의 현황 ----------------------- 160 2. 임원의 보수 등 ----------------------- 162 IX. 계열회사 등에 관한 사항 ----------------------- 163 X. 대주주 등과의 거래내용 ----------------------- 164 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 165 1. 공시내용 진행 및 변경사항 ----------------------- 165 2. 우발부채 등에 관한 사항 ----------------------- 166 3. 제재 등과 관련된 사항 ----------------------- 166 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 166 XII. 상세표 ----------------------- 167 1. 연결대상 종속회사 현황(상세) ----------------------- 167 2. 계열회사 현황(상세) ----------------------- 167 3. 타법인출자 현황(상세) ----------------------- 168 【 전문가의 확인 】 ----------------------- 169 1. 전문가의 확인 ----------------------- 169 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "주) 가중치 적수 기초 98,357,568 273 26,851,616,064 자기주식처분 562,186 121,994,362 합 계 98,919,754 26,973,610,426 가중평균유통보통주식수 : 26,973,610,426÷ 273일 = 98,804,433주 (3) 희석주당이익희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:USD) 구 분 거래은행 화폐 약정금액 매입외환대출한도 약정 신한은행 USD 20,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 5,724백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자(1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴퍼니(주) 한미네트웍스(주) (주)한빛레이저 (주)에이치피에스피 기타특수관계자 한미인터내셔널(주) (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 유형자산매각 임대료수익 지급수수료 등 3개월 누적 3개월 누적 3개월 누적 관계기업: 한미컴퍼니(주) - - 150 450 한미네트웍스(주) - 90,909 150 450 한미인터내셔널(주) 266,000 266,000 합 계 - 90,909 300 900 266,000 266,000 ② 전분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주) 150 450 한미네트웍스(주) 150 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "20.0% - 재고자산회전율(회수)[연환산 매출원가÷{(기초재고＋기말재고)÷2}] 0.9 1.7 2.4 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2023년 9월 27일 (수) - 재고실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 :외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 당분기 (44기 3분기말) 전분기 (43기 3분기말) 재고자산평가손실 5,214 4,043 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제44기 3분기(당분기) 삼일회계법인 - - - 제43기(전기) 삼일회계법인 적정 - 아래 참조 제42기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제43기(전기) 핵심감사사항 - 감사보고"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 159 VII. 주주에 관한 사항 ----------------------- 160 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 164 1. 임원 및 직원 등의 현황 ----------------------- 164 2. 임원의 보수 등 ----------------------- 166 IX. 계열회사 등에 관한 사항 ----------------------- 167 X. 대주주 등과의 거래내용 ----------------------- 168 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 169 1. 공시내용 진행 및 변경사항 ----------------------- 169 2. 우발부채 등에 관한 사항 ----------------------- 170 3. 제재 등과 관련된 사항 ----------------------- 170 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 170 XII. 상세표 ----------------------- 171 1. 연결대상 종속회사 현황(상세) ----------------------- 171 2. 계열회사 현황(상세) ----------------------- 171 3. 타법인출자 현황(상세) ----------------------- 172 【 전문가의 확인 】 ----------------------- 174 1. 전문가의 확인 ----------------------- 174 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "919,754 273 27,005,092,842 자기주식취득 (1,580,452) (98,055,888) 합 계 97,339,302 26,907,036,954 가중평균유통보통주식수 : 26,907,036,954 ÷ 273일 = 98,560,575주 (3) 희석주당이익희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 33. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:USD) 구 분 거래은행 약정금액 실행금액 수입신용장(L/C) 개설 한도 신한은행 2,000,000 557,200 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 2,802백만원의 지급보증을 제공받고 있습니다. 34. 특수관계자(1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 곽신홀딩스(주)(구, 한미컴퍼니㈜)(*) 한미네트웍스(주) (*) 기타특수관계자 한미인터내셔널㈜ (*) 당분기 중 보유하고 있던 피투자회사간 합병과 동시에 곽신홀딩스㈜로 사명을 변경하였습니다. (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 임대료수익 지급수수료 등 3개월 누적 3개월 누적 관계기업: 곽신홀딩스(주)(구, 한미컴퍼니㈜) 165 765 - - 소 계 165 765 - - 기타특수관계자: 한미인터내셔널(주) - - - 297,500 합 계 165 765 - 297,500 ② 전분기 (단위:천원) 구 분 유형자산매각 임대료수익 지급수수료 등 3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "20.0% - 재고자산회전율(회수)[연환산 매출원가÷{(기초재고＋기말재고)÷2}] 0.9 1.7 2.4 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2023년 9월 27일 (수) - 재고실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 :외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 당분기 (44기 3분기말) 전분기 (43기 3분기말) 재고자산평가손실 5,214 4,043 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제44기 3분기(당분기) 삼일회계법인 - - - 제43기(전기) 삼일회계법인 적정 - 아래 참조 제42기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제43기(전기) 핵심감사사항 - 감사보고"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 159 VII. 주주에 관한 사항 ----------------------- 160 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 164 1. 임원 및 직원 등의 현황 ----------------------- 164 2. 임원의 보수 등 ----------------------- 166 IX. 계열회사 등에 관한 사항 ----------------------- 167 X. 대주주 등과의 거래내용 ----------------------- 168 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 169 1. 공시내용 진행 및 변경사항 ----------------------- 169 2. 우발부채 등에 관한 사항 ----------------------- 170 3. 제재 등과 관련된 사항 ----------------------- 170 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 170 XII. 상세표 ----------------------- 171 1. 연결대상 종속회사 현황(상세) ----------------------- 171 2. 계열회사 현황(상세) ----------------------- 171 3. 타법인출자 현황(상세) ----------------------- 172 【 전문가의 확인 】 ----------------------- 174 1. 전문가의 확인 ----------------------- 174 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "919,754 273 27,005,092,842 자기주식취득 (1,580,452) (98,055,888) 합 계 97,339,302 26,907,036,954 가중평균유통보통주식수 : 26,907,036,954 ÷ 273일 = 98,560,575주 (3) 희석주당이익희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 33. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:USD) 구 분 거래은행 약정금액 실행금액 수입신용장(L/C) 개설 한도 신한은행 2,000,000 557,200 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 2,802백만원의 지급보증을 제공받고 있습니다. 34. 특수관계자(1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 곽신홀딩스(주)(구, 한미컴퍼니㈜)(*) 한미네트웍스(주) (*) 기타특수관계자 한미인터내셔널㈜ (*) 당분기 중 보유하고 있던 피투자회사간 합병과 동시에 곽신홀딩스㈜로 사명을 변경하였습니다. (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 임대료수익 지급수수료 등 3개월 누적 3개월 누적 관계기업: 곽신홀딩스(주)(구, 한미컴퍼니㈜) 165 765 - - 소 계 165 765 - - 기타특수관계자: 한미인터내셔널(주) - - - 297,500 합 계 165 765 - 297,500 ② 전분기 (단위:천원) 구 분 유형자산매각 임대료수익 지급수수료 등 3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "20.0% - 재고자산회전율(회수)[연환산 매출원가÷{(기초재고＋기말재고)÷2}] 0.9 1.7 2.4 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2023년 9월 27일 (수) - 재고실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 :외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 당분기 (44기 3분기말) 전분기 (43기 3분기말) 재고자산평가손실 5,214 4,043 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제44기 3분기(당분기) 삼일회계법인 - - - 제43기(전기) 삼일회계법인 적정 - 아래 참조 제42기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제43기(전기) 핵심감사사항 - 감사보고"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 159 VII. 주주에 관한 사항 ----------------------- 160 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 164 1. 임원 및 직원 등의 현황 ----------------------- 164 2. 임원의 보수 등 ----------------------- 166 IX. 계열회사 등에 관한 사항 ----------------------- 167 X. 대주주 등과의 거래내용 ----------------------- 168 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 169 1. 공시내용 진행 및 변경사항 ----------------------- 169 2. 우발부채 등에 관한 사항 ----------------------- 170 3. 제재 등과 관련된 사항 ----------------------- 170 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 170 XII. 상세표 ----------------------- 171 1. 연결대상 종속회사 현황(상세) ----------------------- 171 2. 계열회사 현황(상세) ----------------------- 171 3. 타법인출자 현황(상세) ----------------------- 172 【 전문가의 확인 】 ----------------------- 174 1. 전문가의 확인 ----------------------- 174 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "919,754 273 27,005,092,842 자기주식취득 (1,580,452) (98,055,888) 합 계 97,339,302 26,907,036,954 가중평균유통보통주식수 : 26,907,036,954 ÷ 273일 = 98,560,575주 (3) 희석주당이익희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 33. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:USD) 구 분 거래은행 약정금액 실행금액 수입신용장(L/C) 개설 한도 신한은행 2,000,000 557,200 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 2,802백만원의 지급보증을 제공받고 있습니다. 34. 특수관계자(1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 곽신홀딩스(주)(구, 한미컴퍼니㈜)(*) 한미네트웍스(주) (*) 기타특수관계자 한미인터내셔널㈜ (*) 당분기 중 보유하고 있던 피투자회사간 합병과 동시에 곽신홀딩스㈜로 사명을 변경하였습니다. (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 임대료수익 지급수수료 등 3개월 누적 3개월 누적 관계기업: 곽신홀딩스(주)(구, 한미컴퍼니㈜) 165 765 - - 소 계 165 765 - - 기타특수관계자: 한미인터내셔널(주) - - - 297,500 합 계 165 765 - 297,500 ② 전분기 (단위:천원) 구 분 유형자산매각 임대료수익 지급수수료 등 3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "17.5% - 재고자산회전율(회수)[연환산 매출원가÷{(기초재고＋기말재고)÷2}] 2.1 0.9 1.7 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다.- 최근 실사일자 : 2024년 9월 30일 (월) - 재고실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 :외부감사인 입회 없이 자체적으로 수행됨- 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전분기에 인식된 평가손실(환입) 내역은 다음과 같습니다. (단위: 백만원) 구 분 당분기 (45기 3분기말 ) 전분기 (44기 3분기 말) 재고자산평가손실 8,479 5,214 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다.[■ 연결재무제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제45기 3분기(당분기) 삼일회계법인 해당사항 없음 해당사항 없음 해당사항 없음 제44기(전기) 삼일회계법인 적정 - 아래 참조 제43기(전전기) 삼일회계법인 적정 - 아래 참조 [■ 제44기"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 156 VII. 주주에 관한 사항 ----------------------- 159 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 161 1. 임원 및 직원 등의 현황 ----------------------- 161 2. 임원의 보수 등 ----------------------- 162 IX. 계열회사 등에 관한 사항 ----------------------- 164 X. 대주주 등과의 거래내용 ----------------------- 165 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 166 1. 공시내용 진행 및 변경사항 ----------------------- 166 2. 우발부채 등에 관한 사항 ----------------------- 166 3. 제재 등과 관련된 사항 ----------------------- 166 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 166 XII. 상세표 ----------------------- 167 1. 연결대상 종속회사 현황(상세) ----------------------- 167 2. 계열회사 현황(상세) ----------------------- 167 3. 타법인출자 현황(상세) ----------------------- 168 【 전문가의 확인 】 ----------------------- 169 1. 전문가의 확인 ----------------------- 169 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",877 96,180,471,985 지배기업의 보통주희석분기순이익 38,390,586,877 96,180,471,985 가중평균유통보통주식수(주) 95,921,281 96,286,082 희석증권주식수 300,468 289,243 희석주당분기순이익 399 996 ② 전분기전분기말 희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:USD) 구 분 거래은행 화폐 약정금액 수입신용장(L/C) 개설 한도 신한은행 USD 2,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 하자보증계약 등과 관련하여 540백만원 의 지급보증을 제공받고 있습니다. 33. 특수관계자(1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 곽신홀딩스(주)(*) 기타특수관계자 한미인터내셔널(주) (주)도야인터내셔날 기타 그 밖의 특수관계자 (*) 전기 중 보유하고 있던 피투자회사 한미컴퍼니(주)가 한미네트웍스(주)를 흡수합병함과 동시에 사명을 한미컴퍼니(주)에서 곽신홀딩스(주)로 변경하였습니다. (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 유형자산매각 유형자산매입 임대료수익 지급수수료 등 3개월 누적 3개월 누적 3개월 누적 3개월 누적 관계기업: 곽신홀딩스(주) (구:한미컴퍼니(주)) - 108,740 - 5,521,060 - 250 - - 합 계 - 108,740 - 5,521,060"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "한미반도체",
+          "stock_code": "042700",
+          "corp_code": "00161383",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000059",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "% 14.8% 15.1% - 재고자산회전율(회수) [연환산 매출원가÷{(기초재고＋기말재고)÷2}] 2.8 3.4 1.7 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2021년 9월 30일 (수 ) - 재고 실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 : 외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 42기 3분기말 전기 (41기 연말) 재고자산평가손실 790 2,638 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 2. 재무제표 작성기준 → (3)추정과 판단 → ②공정가치 측정 3. 유의적인 회계정책 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서 상에 기재 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제42기 3분기(당기) 삼정회계법인 - - - 제41기(전기) 삼정회계법인 적정 - 아래 참조 제40기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제41기(전기) 핵심감사사항 - 감사보고서상 내용 발췌] 핵심감사사항은 우리의 전문가적 판단에 따라 당기 연결재무제표감사에서 가장 유의적인사항들입니다. 해당 사항들은 연결재무제표 전체에 대한 감사의 관점에서 우리의 의견형성시 다루어졌으며, 우리는 이런 사항에 대하여 별도의 의견을 제공하지는 않습니다. - 재고자산평가충당금 연결회사는 주석4.(3)에 따라 재고자산의 순실현가치에 대한 평가나 진부화된 재고에 대한 평가를 수행하고 있으며, 이러한 평가는 경영진의 판단 및 추정이 개입됩니다. 주석 9에 따르면, 연결회사는 당 보고기간 중 약 26억원의 재고자산평가손실을 인식하였으며, 해당 금액은 연결재무제표에서 중요한 부분을 차지하고 있습니다. 따라서 우리는 관련 재고자산 금액의 중요성, 경영진이 사용한 추정 및 판단의 불확실성을 고려하여 재고자산평가충당금을 핵심감사사항으로 판단하였습니다. 당기말 현재 연결회사의 재고자산 평가충당금의 적정성에 대하여 우리가 수행한 주요 감사절차는 다음과 같습니다. ① 재고자산평가충당금 설정에 대한 회계정책을 확인하고 관련 내부통제에 대한 이해와 평가 수행 ② 재고자산평가충당금 계산의 근거가 되는 경영진의 판단 (재고자산의 순실현가능가치, 장기체화재고의 판단 기준)과 추정 근거를 입수하여 그 적정성을 검토 ③ 재고자산평가충당금 계산 내역을 입수하여 재계산 검증을 수행하여 계산의 적정성을 검토 [■ 제40기(전기) 핵심감사사항 - 감사보고서상 내용 발췌] 핵심감사사항은 우리의 전문가적 판단에 따라 당기 연결재무제표감사에서 가장 유의적인사항들입니다. 해당 사항들은 연결재무제표 전체에 대한 감사의 관점에서 우리의 의견형성시 다루어졌으며, 우리는 이런 사항에 대하여 별도의 의견을 제공하지는 않습니다. - 재고자산평가충당금 연결회사는 (연결재무제표) 주석4.(3)에 따라 재고자산의 순실현가치에 대한 평가나 진부화된 재고에 대한 평가를 수행하고 있으며, 이러한 평가는 경영진의 판단 및 추정이 개입됩니다. 주석 9에 따르면, 연결회사는 당 보고기간 중 약 12억원의 재고자산평가손실을 인식하였으며, 해당 금액은 연결재무제표에서 중요한 부분을 차지하고 있습니다. 따라서 우리는 관련 재고자산 금액의 중요성, 경영진이 사용한 추정 및 판단의 불확실성을 고려하여 재고자산평가충당금을 핵심감사사항으로 판단하였습니다. 당기말 현재 연결회사의 재고자산 평가충당금의 적정성에 대하여 우리가 수행한 주요 감사절차는 다음과 같습니다. ① 재고자산평가충당금 설정에 대한 회계정책을 확인하고 관련 내부통제에 대한 이해와 평가 수행 ② 재고자산평가충당금 계산의 근거가 되는 경영진의 판단 (재고자산의 순실현가능가치, 장기체화재고의 판단 기준)과 추정 근거를 입수하여 그 적정성을 검토 ③ 재고자산평가충당금 계산 내역을 입수하여 재계산 검증을 수행하여 계산의 적정성을 검토 2) 감사용역 체결현황 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제42기 3분기 (당기) 삼정회계법인 재무제표에 대한 외부감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 130,000천원 - 66,000천원 291시간 제41기 (전기) 삼정회계법인 재무제표에 대한 외부감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 130,000천원 - 130,000천원 1,674시간 제40기 (전전기) 삼정회계법인 재무제표에 대한 외부감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 110,000천원 - 110,000천원 1,365시간 ※ 제 42 기 3분기의 보수와 시간은 3분기검토시까지 집행된 보수와 소요시간을 의미함 3) 비감사용역 체결현황 사업연도 계약체결일 용역내용 용역수행기간 용역보수 비고 제42기 3분기(당기) 2021.06.04 세무조정 2021.06.04 - 2022.03.31 13,000천원 - 제41기(전기) 2020.07.22 세무조정 2020.07.22 ~ 2021.03.31 13,000천원 - 제40기(전전기) 2019.08.20 세무조정 2019.08.20 ~ 2020.03.31 12,000천원",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "한미반도체",
+          "stock_code": "042700",
+          "corp_code": "00161383",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000059",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "--------------------- 137 VII. 주주에 관한 사항 ----------------------- 140 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 143 1. 임원 및 직원 등의 현황 ----------------------- 143 2. 임원의 보수 등 ----------------------- 145 IX. 계열회사 등에 관한 사항 ----------------------- 146 X. 대주주 등과의 거래내용 ----------------------- 147 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 148 1. 공시내용 진행 및 변경사항 ----------------------- 148 2. 우발부채 등에 관한 사항 ----------------------- 151 3. 제재 등과 관련된 사항 ----------------------- 152 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 152 XII. 상세표 ----------------------- 153 1. 연결대상 종속회사 현황(상세) ----------------------- 153 2. 계열회사 현황(상세) ----------------------- 153 3. 타법인출자 현황(상세) ----------------------- 154 【 전문가의 확인 】 ----------------------- 155 1. 전문가의 확인 ----------------------- 155 2. 전문가와의 이해관계 ----------------------- 155 【 대표이사 등의 확인 】 3q21 대표이사 등의 확인.jpg 대표이사등의확인서(분기보고서) I. 회사의 개요 1. 회사의 개요 1-1) 연결대상 종속회사 현황(요약) (단위 : 사) 구분 연결대상회사수 주요 종속회사수 기초 증가 감소 기말 상장 - - - - - 비상장 1 - - 1 1 합계 1 - - 1 1 ※상세 현황은 '상세표-1. 연결대상 종속회사 현황(상세)' 참조 1-2) 연결대상회사의 변동내용 구 분 자회사 사 유 신규 연결 - - - - 연결 제외 - - - - 2) 회사의 법적, 상업 적 명칭 - 당사는 한미반도체 주식회사라고 호칭합니다. - 영문의 경우 HANMI Semiconductor Co., Ltd.라 표기합니다. 3) 본사의 주소, 전화번호, 홈페이지 주소 주소 : 인천광역시 서구 가좌로30번길 14 (가좌동) 전화번호 : 032-571-9100 홈페이지 : http://www.hanmisemi.com 4) 중소기업 등 해당 여부 중소기업 해당 여부 미해당 벤처기업 해당 여부 미해당 중견기업 해당 여부 해당 5) 설립일자 당사는 반도체 자동화 장비의 제조 및 판매 등을 영위할 목적으로 1980년 12월 24일에 설립되었습니다. 6) 회사의 주권상장 (또는 등록ㆍ지정) 여부 및 특례상장에 관한 사항 주권상장 (또는 등록ㆍ지정)여부 주권상장 (또는 등록ㆍ지정)일자 특례상장 등 여부 특례상장 등 적용법규 유가증권시장 (KOSPI) 상장 2005년 07월 22일 - - 7) 주요 사업 의 내용 한미반도체는 1980년 설립 이래, 반도체 제조용 장비의 자체 개발 및 출시를 시작으로 최첨단 자동화장비에 이르기까지 자체 기술로 설계, 제작, 조립, 검사, Test하는 Turn-Key 방식의 일괄 생산라인을 갖추고 세계적인 경쟁력을 확보하여 국내외 글로벌 반도체 관련 제조업체( IDM, OSAT 등 )에 장비를 공급해 오고 있습니다. 1998년 출시한 '비전플레이스먼트(VISION PLACEMENT)'는 반도체 패키지의 절단 → 세척 → 건조 → 2D / 3D VISION 검사 → 선별 → 적재까지 처리해 주는 반도체 제조공정의 필수 장비로서 당사의 장비가 2000년대 중반부터 세계시장 점유율 1위를 지키고 있으며 2016년부터 글로벌 고객사에 공급하기 시작했던 EMI Shield (전자기파 차폐) 장비 라인의 경우 코로나19 확산에 따른 비대면ㆍ온라인 시장의 성장과 함께 차폐의 적용 영역이 스마트 기기에서 자율주행차 등 차량용 반도체 칩까지 확산되어 적용되고 있는 것으로 파악됩니다. 이로 인해 관련 고객사의 투자가 증가하는 추이를 보이고 있으며 EMI Shield 장비 부문에서도 한미반도체의 장비가 세계 점유율 1위를 기록하며 회사 가치 성장에 크게 기여하고 있습니다. ※ 기타 자세한 사항은 본 보고서의 \"Ⅱ. 사업의 내용\"을 참조하시기 바랍니다 8) 계열회사 관련사항 당사는 본 보고서 작성기준일 현재, 총 3개의 계열회사(지분율 30% 이상)를 보유하고 있으며, 자세한 사항은 본 보고서 IX. 계열회사와 XII. 상세표를 참고하시길 바랍니다. 9) 신용평가에 관한 사항 (1) 재무결산기준일: 2020. 12. 31 (2) 등급평가일 : 2021. 04. 14 (3) 평가기관명 : (주)나이스디앤비 (4) 신용등급 : AA- (5) 유효기간 : 2021. 04. 14 - 2022. 04. 14 동 평가와 관련하여 신용평가전문기관의 신용등급체계와 해당 신용등급에 부여된 의미는 다음과 같습니다. 등급 등급정의 AAA 최상위의 상거래 신용도를 보유한 수준 AA 우량한 상거래 신용도를 보유하여, 환경변화에 대한 대처능력이 충분한 수준 A 양호한 상거래 신용도를 보유하여, 환경변화에 대한 대처능력이 상당한 수준 BBB 양호한 상거래 신용도가 인정되나, 환경변화에 대한 대처능력은 다소 제한적인 수준 BB 단기적 상거래 신용도가 인정되나, 환경변화에 대한 대처능력은 제한적인 수준 B 단기적 상거래 신용도가 인정되나, 환경변화에 대한 대처능력은 미흡한",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "한미반도체",
+          "stock_code": "042700",
+          "corp_code": "00161383",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000059",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "1,639,116 가중평균유통보통주식수 : 13,681,639,116 ÷ 274일 = 49,932,989주 (*) 전분기 중 자사주 신탁계약을 통하여 취득한 것으로 자기주식취득거래가 빈번하게 이루어져, 개별 거래를 별도로 표시하지 않고 통합하여 표시하였습니다. (3) 희석주당이익 당분기와 전분기 희석주당이익은 잠재적 보통주가 존재하지 않아 희석주당손익을 산출하지 아니하였습니다. 32. 우발부채와 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:천원) 구 분 거래은행 약정금액 무역금융대출한도설정 중소기업은행 10,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 1,507백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자 (1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴퍼니(주)(구,한미인베스트(주)) 한미네트웍스(주) (주)한빛레이저 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. ① 당분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 450 한미네트웍스(주) 150 450 합 계 300 900 ② 전분기 (단위:천원) 구 분 임대료수익 3개월 누적 관계기업: 한미컴퍼니(주)(구,한미인베스트(주)) 150 150 한미네트웍스(주) 150 450 합 계 300 600 (3) 주요 경영진에 대한 보상내역은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 단기급여 745,439 2,511,611 710,488 2,122,551 퇴직급여 4,393 13,179 4,225 12,673 주식보상비용 - 68,212 - - 합계 749,832 2,593,002 714,713 2,135,224 상기의 주요 경영진에는 연결실체 활동의 계획ㆍ운영ㆍ통제에 대한 중요한 권한과 책임을 가진 이사(사외이사 포함) 및 감사가 포함되어 있습니다. 34. 영업부문 연결실체의 영업부문은 단일의 영업부문을 가지고 있으며, 경영진에게 보고되는 지역부문별 매출에 한하여 공시하고 있습니다. 경영진은 영업부문에 배부될 자원과 영업부문의 성과를 평가하는데 책임이 있습니다. (1) 지역부문별 정보 연결실체는 시장 및 판매방법의 특징 등을 고려하여 지역별로 적절히 관리하기 위하여 부문수익을 국내매출과 해외매출로 분류하고 있으며, 단일 영업부문이므로 부문자산과 부문부채는 별도로 분류하고 있지 않습니다. 당분기와 전분기 연결실체의 지역부문별 매출액은 다음과 같습니다. 구 분 (단위:원) 당분기 전분기 3개월 누적 3개월 누적 아시아 88,179,879 253,812,669 63,528,098 154,480,455 남아메리카 427,575 3,828,643 13,122,206 22,890,042 유럽 2,181,469 4,928,687 1,163,023 1,635,823 기타 909,353 8,955,355 89,305 422,970 합 계 91,698,276 271,525,354 77,902,632 179,429,290 (2) 주요 고객에 대한 정보 당분기와 전분기 연결실체 매출액의 10% 이상을 차지하는 주요 거래처 및 해당 거래처에 대한 매출액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 금액 비율(%) 금액 비율(%) 거래처 A 42,392,094 15.61% 24,236,454 13.51% 거래처 B 42,209,872 15.55% 23,778,205 13.25% 합 계 84,601,966 31.16% 48,014,659 26.76% 35. 현금흐름표 당분기와 전분기의 재무활동 및 투자활동 중 현금의 유입과 유출이 없는 중요한 거래내역은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 투자활동: 건설중인자산 본계정대체 13,523,818 445,100 36. 리스 (1) 리스이용자(기업회계기준서 제1116호) 연결실체는 차량운반구를 리스하고 있습니다. 리스는 일반적으로 최소 1년에서 최대4년간 지속됩니다. 특정 리스의 경우 연결실체는 전대리스 계약을 체결할 수 없습니다. 차량운반구 리스는 수년전에 체결되었습니다. 종전에 기업회계기준서 제1017호에 따라 이러한 리스들은 운용리스로 분류되었습니다. 연결실체는 사무실 및 사무기기를 1년간 리스하고 있습니다. 이러한 리스는 단기리스이거나 소액자산 리스에 해당합니다. 연결실체는 이러한 리스에 사용권자산과 리스부채를 인식하지 않는 실무적 간편법을 적용합니다. 연결실체가 리스이용자인 리스에 관련된 정보는 다음과 같습니다. ① 당분기와 전기 중 사용권자산의 변동내역은 다음과 같습니다. (단위:천원) 구분 차량운반구 당분기 전기 기초금액 280,596 185,388 사용권자산 추가 315,380 266,282 감가상각비 (110,361) (100,773) 해지 (1,420) (70,301) 기말금액 484,196 280,596 ② 당분기말와 전기말 현재 리스부채의 내역은 다음과 같습니다. (단위:천원) 구 분 당분기말 전기말 리스부채 유동 182,747 91,034 비유동 305,760 190,551 ③ 당분기말 현재 리스계약에 따라 미래에 지급해야 할 리스료는 다음과 같습니다. (단위:천원) 구 분 당분기말 리스료 1년 이내 210,547 1년 초과 5년이내 366,189 합 계 576,736 ④ 당분기와 전분기 중 당기손익으로 인식한 금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 리스부채에 대한 이자비용 5,839 2,932 단기리스와 관련된 비용 48,601 27,837 소액자산 리스 중 단기리스를 제외한 리스에 관련된 비용 14,015",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "한미반도체",
+          "stock_code": "042700",
+          "corp_code": "00161383",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000059",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "% 14.8% 15.1% - 재고자산회전율(회수) [연환산 매출원가÷{(기초재고＋기말재고)÷2}] 2.8 3.4 1.7 - (2) 재고자산의 실사내용 재고자산의 수량은 계속기록법에 의하여 파악하고, 매기말 실지 재고조사에 의하여 확정하며, 재고자산 평가손실이 발생할 경우 매출원가에 포함하고 있습니다. - 최근 실사일자 : 2021년 9월 30일 (수 ) - 재고 실사시 독립적인 전문가 또는 전문기관, 감사인 등의 참여 및 입회여부 등 : 외부감사인 입회 없이 자체적으로 수행됨 - 재고자산의 평가손실과 환입은 매출원가에 포함됩니다. 당분기 및 전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 42기 3분기말 전기 (41기 연말) 재고자산평가손실 790 2,638 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길 바랍니다. [■ 연결재무제표 주석 上] 2. 재무제표 작성기준 → (3)추정과 판단 → ②공정가치 측정 3. 유의적인 회계정책 6. 금융상품 → (1)금융상품의 범주별 분류 및 공정가치 (전체) 11. 기타투자자산 (전체) IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서 상에 기재 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제42기 3분기(당기) 삼정회계법인 - - - 제41기(전기) 삼정회계법인 적정 - 아래 참조 제40기(전전기) 삼정회계법인 적정 - 아래 참조 [■ 제41기(전기) 핵심감사사항 - 감사보고서상 내용 발췌] 핵심감사사항은 우리의 전문가적 판단에 따라 당기 연결재무제표감사에서 가장 유의적인사항들입니다. 해당 사항들은 연결재무제표 전체에 대한 감사의 관점에서 우리의 의견형성시 다루어졌으며, 우리는 이런 사항에 대하여 별도의 의견을 제공하지는 않습니다. - 재고자산평가충당금 연결회사는 주석4.(3)에 따라 재고자산의 순실현가치에 대한 평가나 진부화된 재고에 대한 평가를 수행하고 있으며, 이러한 평가는 경영진의 판단 및 추정이 개입됩니다. 주석 9에 따르면, 연결회사는 당 보고기간 중 약 26억원의 재고자산평가손실을 인식하였으며, 해당 금액은 연결재무제표에서 중요한 부분을 차지하고 있습니다. 따라서 우리는 관련 재고자산 금액의 중요성, 경영진이 사용한 추정 및 판단의 불확실성을 고려하여 재고자산평가충당금을 핵심감사사항으로 판단하였습니다. 당기말 현재 연결회사의 재고자산 평가충당금의 적정성에 대하여 우리가 수행한 주요 감사절차는 다음과 같습니다. ① 재고자산평가충당금 설정에 대한 회계정책을 확인하고 관련 내부통제에 대한 이해와 평가 수행 ② 재고자산평가충당금 계산의 근거가 되는 경영진의 판단 (재고자산의 순실현가능가치, 장기체화재고의 판단 기준)과 추정 근거를 입수하여 그 적정성을 검토 ③ 재고자산평가충당금 계산 내역을 입수하여 재계산 검증을 수행하여 계산의 적정성을 검토 [■ 제40기(전기) 핵심감사사항 - 감사보고서상 내용 발췌] 핵심감사사항은 우리의 전문가적 판단에 따라 당기 연결재무제표감사에서 가장 유의적인사항들입니다. 해당 사항들은 연결재무제표 전체에 대한 감사의 관점에서 우리의 의견형성시 다루어졌으며, 우리는 이런 사항에 대하여 별도의 의견을 제공하지는 않습니다. - 재고자산평가충당금 연결회사는 (연결재무제표) 주석4.(3)에 따라 재고자산의 순실현가치에 대한 평가나 진부화된 재고에 대한 평가를 수행하고 있으며, 이러한 평가는 경영진의 판단 및 추정이 개입됩니다. 주석 9에 따르면, 연결회사는 당 보고기간 중 약 12억원의 재고자산평가손실을 인식하였으며, 해당 금액은 연결재무제표에서 중요한 부분을 차지하고 있습니다. 따라서 우리는 관련 재고자산 금액의 중요성, 경영진이 사용한 추정 및 판단의 불확실성을 고려하여 재고자산평가충당금을 핵심감사사항으로 판단하였습니다. 당기말 현재 연결회사의 재고자산 평가충당금의 적정성에 대하여 우리가 수행한 주요 감사절차는 다음과 같습니다. ① 재고자산평가충당금 설정에 대한 회계정책을 확인하고 관련 내부통제에 대한 이해와 평가 수행 ② 재고자산평가충당금 계산의 근거가 되는 경영진의 판단 (재고자산의 순실현가능가치, 장기체화재고의 판단 기준)과 추정 근거를 입수하여 그 적정성을 검토 ③ 재고자산평가충당금 계산 내역을 입수하여 재계산 검증을 수행하여 계산의 적정성을 검토 2) 감사용역 체결현황 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제42기 3분기 (당기) 삼정회계법인 재무제표에 대한 외부감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 130,000천원 - 66,000천원 291시간 제41기 (전기) 삼정회계법인 재무제표에 대한 외부감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 130,000천원 - 130,000천원 1,674시간 제40기 (전전기) 삼정회계법인 재무제표에 대한 외부감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 110,000천원 - 110,000천원 1,365시간 ※ 제 42 기 3분기의 보수와 시간은 3분기검토시까지 집행된 보수와 소요시간을 의미함 3) 비감사용역 체결현황 사업연도 계약체결일 용역내용 용역수행기간 용역보수 비고 제42기 3분기(당기) 2021.06.04 세무조정 2021.06.04 - 2022.03.31 13,000천원 - 제41기(전기) 2020.07.22 세무조정 2020.07.22 ~ 2021.03.31 13,000천원 - 제40기(전전기) 2019.08.20 세무조정 2019.08.20 ~ 2020.03.31 12,000천원",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:38"
+        },
+        {
+          "company": "한미반도체",
+          "stock_code": "042700",
+          "corp_code": "00161383",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000059",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "--------------------- 137 VII. 주주에 관한 사항 ----------------------- 140 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 143 1. 임원 및 직원 등의 현황 ----------------------- 143 2. 임원의 보수 등 ----------------------- 145 IX. 계열회사 등에 관한 사항 ----------------------- 146 X. 대주주 등과의 거래내용 ----------------------- 147 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 148 1. 공시내용 진행 및 변경사항 ----------------------- 148 2. 우발부채 등에 관한 사항 ----------------------- 151 3. 제재 등과 관련된 사항 ----------------------- 152 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 152 XII. 상세표 ----------------------- 153 1. 연결대상 종속회사 현황(상세) ----------------------- 153 2. 계열회사 현황(상세) ----------------------- 153 3. 타법인출자 현황(상세) ----------------------- 154 【 전문가의 확인 】 ----------------------- 155 1. 전문가의 확인 ----------------------- 155 2. 전문가와의 이해관계 ----------------------- 155 【 대표이사 등의 확인 】 3q21 대표이사 등의 확인.jpg 대표이사등의확인서(분기보고서) I. 회사의 개요 1. 회사의 개요 1-1) 연결대상 종속회사 현황(요약) (단위 : 사) 구분 연결대상회사수 주요 종속회사수 기초 증가 감소 기말 상장 - - - - - 비상장 1 - - 1 1 합계 1 - - 1 1 ※상세 현황은 '상세표-1. 연결대상 종속회사 현황(상세)' 참조 1-2) 연결대상회사의 변동내용 구 분 자회사 사 유 신규 연결 - - - - 연결 제외 - - - - 2) 회사의 법적, 상업 적 명칭 - 당사는 한미반도체 주식회사라고 호칭합니다. - 영문의 경우 HANMI Semiconductor Co., Ltd.라 표기합니다. 3) 본사의 주소, 전화번호, 홈페이지 주소 주소 : 인천광역시 서구 가좌로30번길 14 (가좌동) 전화번호 : 032-571-9100 홈페이지 : http://www.hanmisemi.com 4) 중소기업 등 해당 여부 중소기업 해당 여부 미해당 벤처기업 해당 여부 미해당 중견기업 해당 여부 해당 5) 설립일자 당사는 반도체 자동화 장비의 제조 및 판매 등을 영위할 목적으로 1980년 12월 24일에 설립되었습니다. 6) 회사의 주권상장 (또는 등록ㆍ지정) 여부 및 특례상장에 관한 사항 주권상장 (또는 등록ㆍ지정)여부 주권상장 (또는 등록ㆍ지정)일자 특례상장 등 여부 특례상장 등 적용법규 유가증권시장 (KOSPI) 상장 2005년 07월 22일 - - 7) 주요 사업 의 내용 한미반도체는 1980년 설립 이래, 반도체 제조용 장비의 자체 개발 및 출시를 시작으로 최첨단 자동화장비에 이르기까지 자체 기술로 설계, 제작, 조립, 검사, Test하는 Turn-Key 방식의 일괄 생산라인을 갖추고 세계적인 경쟁력을 확보하여 국내외 글로벌 반도체 관련 제조업체( IDM, OSAT 등 )에 장비를 공급해 오고 있습니다. 1998년 출시한 '비전플레이스먼트(VISION PLACEMENT)'는 반도체 패키지의 절단 → 세척 → 건조 → 2D / 3D VISION 검사 → 선별 → 적재까지 처리해 주는 반도체 제조공정의 필수 장비로서 당사의 장비가 2000년대 중반부터 세계시장 점유율 1위를 지키고 있으며 2016년부터 글로벌 고객사에 공급하기 시작했던 EMI Shield (전자기파 차폐) 장비 라인의 경우 코로나19 확산에 따른 비대면ㆍ온라인 시장의 성장과 함께 차폐의 적용 영역이 스마트 기기에서 자율주행차 등 차량용 반도체 칩까지 확산되어 적용되고 있는 것으로 파악됩니다. 이로 인해 관련 고객사의 투자가 증가하는 추이를 보이고 있으며 EMI Shield 장비 부문에서도 한미반도체의 장비가 세계 점유율 1위를 기록하며 회사 가치 성장에 크게 기여하고 있습니다. ※ 기타 자세한 사항은 본 보고서의 \"Ⅱ. 사업의 내용\"을 참조하시기 바랍니다 8) 계열회사 관련사항 당사는 본 보고서 작성기준일 현재, 총 3개의 계열회사(지분율 30% 이상)를 보유하고 있으며, 자세한 사항은 본 보고서 IX. 계열회사와 XII. 상세표를 참고하시길 바랍니다. 9) 신용평가에 관한 사항 (1) 재무결산기준일: 2020. 12. 31 (2) 등급평가일 : 2021. 04. 14 (3) 평가기관명 : (주)나이스디앤비 (4) 신용등급 : AA- (5) 유효기간 : 2021. 04. 14 - 2022. 04. 14 동 평가와 관련하여 신용평가전문기관의 신용등급체계와 해당 신용등급에 부여된 의미는 다음과 같습니다. 등급 등급정의 AAA 최상위의 상거래 신용도를 보유한 수준 AA 우량한 상거래 신용도를 보유하여, 환경변화에 대한 대처능력이 충분한 수준 A 양호한 상거래 신용도를 보유하여, 환경변화에 대한 대처능력이 상당한 수준 BBB 양호한 상거래 신용도가 인정되나, 환경변화에 대한 대처능력은 다소 제한적인 수준 BB 단기적 상거래 신용도가 인정되나, 환경변화에 대한 대처능력은 제한적인 수준 B 단기적 상거래 신용도가 인정되나, 환경변화에 대한 대처능력은 미흡한",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:38"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 81,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "한미반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000059",
+          "note_type": "collateral",
+          "raw_amount": "2,638",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2638",
+          "context_excerpt": "전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 42기 3분기말 전기 (41기 연말) 재고자산평가손실 790 2,638 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한미반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000059",
+          "note_type": "related_party_guarantee",
+          "raw_amount": "10,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "10000000",
+          "context_excerpt": "당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:천원) 구 분 거래은행 약정금액 무역금융대출한도설정 중소기업은행 10,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 1,507백만원의 지급보증을 제공받고 있습니다. 33. 특수관",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한미반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000059",
+          "note_type": "related_party_guarantee",
+          "raw_amount": "1,507",
+          "unit": "백만원",
+          "numeric_value_raw_unit": "1507",
+          "context_excerpt": "약정금액 무역금융대출한도설정 중소기업은행 10,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 1,507백만원의 지급보증을 제공받고 있습니다. 33. 특수관계자 (1) 당분기말 현재 연결실체의 특수관계자는 다음과 같습니다. 구 분 회사명 관계기업 한미컴",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한미반도체",
+          "year": "2021",
+          "report_type": "A002",
+          "rcept_no": "20211115000059",
+          "note_type": "collateral",
+          "raw_amount": "2,638",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2638",
+          "context_excerpt": "전기에 반영한 평가손실(환입)내역은 다음과 같습니다. (단위 : 백만원) 구 분 42기 3분기말 전기 (41기 연말) 재고자산평가손실 790 2,638 - 손상재고 및 담보제공재고는 없습니다. 3) 금융상품의 공정가치평가 내역 등 금융상품의 공정가치와 그 평가방법 등에 대해서는 다음을 참고하시길",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한미반도체",
+          "year": "2021",
+          "report_type": "A002",
+          "rcept_no": "20211115000059",
+          "note_type": "related_party_guarantee",
+          "raw_amount": "10,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "10000000",
+          "context_excerpt": "당분기말 현재 연결실체와 금융기관과의 주요 약정내용은 다음과 같습니다. (단위:천원) 구 분 거래은행 약정금액 무역금융대출한도설정 중소기업은행 10,000,000 (2) 당분기말 현재 연결실체는 서울보증보험(주)로부터 이행하자계약 등과 관련하여 1,507백만원의 지급보증을 제공받고 있습니다. 33. 특수관",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/한미반도체/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/한미반도체/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/한미반도체/credit_collateral/hanmi_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/한미반도체/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/한미반도체/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/한미반도체/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

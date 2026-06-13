@@ -1,0 +1,92 @@
+{
+  "agent": "liquidity",
+  "intake": "liquidity_intake",
+  "display_name": "Liquidity",
+  "status": "OK",
+  "created_at": "2026-06-12T18:26:50",
+  "company_dir": "dbhitek",
+  "company": "DB하이텍",
+  "field": "반도체",
+  "ticker": "000990",
+  "market": "KOSPI",
+  "collection_mode": "pykrx_krx",
+  "data_ownership": [
+    "일평균 거래대금 20/60/120일, 거래량, 회전율",
+    "시가총액, 상장주식수, 변동성, MDD, 베타",
+    "포트폴리오 편입 가능 금액 = ADV × participation_rate",
+    "스프레드 대체지표((high-low)/close), Amihud, zero-return/zero-volume proxy"
+  ],
+  "normalized": {
+    "metrics": {
+      "daily_record_count": 1333,
+      "latest_trade_date": "2026-06-12",
+      "latest_close": 174300.0,
+      "latest_volume": 2574585,
+      "latest_trading_value_krw": 448750165500.0,
+      "adv_20d_krw": 147663784785.0,
+      "adv_60d_krw": 100510645155.0,
+      "adv_120d_krw": 70862118495.0,
+      "avg_volume_20d": 834895.4,
+      "avg_volume_60d": 675525.0833333334,
+      "volatility_20d": 1.3022925130278116,
+      "volatility_60d": 1.053071148358368,
+      "volatility_120d": 0.9264039504352891,
+      "mdd_1y": -0.5406360424028283,
+      "latest_market_cap_krw": 7582849688400.0,
+      "latest_shares_outstanding": 43504588,
+      "turnover_20d": 0.01919097360489887,
+      "hlc_spread_proxy_20d": 0.10499605732650533,
+      "zero_return_ratio_20d": 0.0,
+      "zero_volume_ratio_20d": 0.0,
+      "amihud_20d": 0.000516038550498322,
+      "participation_rate": 0.05,
+      "position_capacity_20d_krw": 7383189239.25,
+      "position_capacity_60d_krw": 5025532257.75,
+      "capacity_to_market_cap": 0.0009736694702711259,
+      "beta_1y": 1.0768408928601085
+    },
+    "data_quality": {
+      "daily_record_count": 1333,
+      "adv_available": true,
+      "beta_available": true,
+      "market_cap_available": true,
+      "finance_fallback_used": true,
+      "validation_issues_count": 0
+    }
+  },
+  "validation_issues": [],
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "C:\\Agent_6.9\\data\\반도체\\DB하이텍\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": []
+  },
+  "liquidity_router_bridge": {
+    "router_status": "FOUND",
+    "use_in_asset_management_portfolio_fit": true,
+    "use_in_jb_investment_recoverability": true,
+    "use_in_auditor_step_4_dma_reconciliation": true,
+    "liquidity_output_is_final_decision": false,
+    "key_metrics_for_downstream": [
+      "adv_20d_krw",
+      "adv_60d_krw",
+      "position_capacity_20d_krw",
+      "volatility_60d",
+      "mdd_1y",
+      "beta_1y",
+      "turnover_20d"
+    ]
+  },
+  "decision_label_scope": "liquidity_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "output_files": {
+    "manifest_json": "C:\\Agent_6.9\\data\\반도체\\DB하이텍\\liquidity\\intake\\liquidity_intake_manifest.json",
+    "raw_json": "C:\\Agent_6.9\\data\\반도체\\DB하이텍\\liquidity\\intake\\liquidity_raw.json",
+    "daily_ohlcv_csv": "C:\\Agent_6.9\\data\\반도체\\DB하이텍\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+    "metrics_csv": "C:\\Agent_6.9\\data\\반도체\\DB하이텍\\liquidity\\intake\\liquidity_metrics.csv"
+  },
+  "source_policy": {
+    "primary_source": "KRX daily OHLCV and market cap via pykrx when available",
+    "fallback_source": "yfinance OHLCV plus Finance Intake stock CSV for shares/market-cap bridge",
+    "no_imputed_final_decision": true
+  }
+}

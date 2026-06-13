@@ -6,7 +6,7 @@
 # 한미반도체 Tech Chair Compact Summary
 
 ## 1. Chair 반영용 핵심 판단
-- **의견:** 매수
+- **Tech 전문 검토 의견:** 승인
 - **Tech-to-Value:** base 79.00/100 / 가치 전환 확인형(VALUE_CONVERSION_CONFIRMED)
 - **Peer-adjusted:** 80.85/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **IP Evidence Composite:** 48.12/100 / IP 근거 중립형(IP_EVIDENCE_NEUTRAL)

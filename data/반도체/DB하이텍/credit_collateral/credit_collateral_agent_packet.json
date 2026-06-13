@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "dbhitek",
+  "company": "DB하이텍",
+  "company_name": "DB하이텍",
+  "field": "반도체",
+  "stock_code": "000990",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:34",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "DB하이텍 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/DB하이텍/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/DB하이텍/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/DB하이텍/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/DB하이텍/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/DB하이텍/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/DB하이텍/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/DB하이텍/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 390,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 6
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 390,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 390,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 6,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 390,
+    "amount_candidate_numeric_sum_raw_unit": 89382198.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 390,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=390"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 133,053 126,475 6,086 280,458 7,216 10,213 53,073 616,574 취득 38,713 173 - - 81 309 128,051 167,327 처분 (1,277) - (269) (309) (2) (37) - (1,894) 감가상각 - (12,173) (2,469) (85,908) (2,736) (3,311) - (106,597) 대체 102 - 301 78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 69(당) 기 3분기 말 제 68(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 단기금융상품 - 12,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다. 1) 사용권자산 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 생산설비 3,974 6,096 IT장비 183 325 기타 650 753 합 계 4,807 7,174 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다. 2) 리스부채 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "기간 중 거래금액 보고기간 종료일잔액 거래조건 비 고 DB메탈(*) (계열회사) 담보제공 2017.12.29 (주)DB메탈 경영정상화 계획,약정 등에따라 당사가 보유한 (주)DB메탈 보통주9,590,665주를 KEB하나은행 등 8개 금융기관[(주)DB메탈 채권금융기관협의회]에 담보제공 - - - 이사회 (*) 상기 거래는 2021년 6월 29일 DB메탈 채무 전액 상환에 따라 담보해지가 완료되었습니다. 2. 대주주등과의 자산양수도 등 해 당사항 없음. 3. 대주주등과의 영업거래 해 당사항 없음. 4. 대주주 이외의 이해관계자와의 거래 해 당사항 없음. 5. 기업인수목적회사의 추가기재사항 해 당사항 없음. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없음. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당 사가 당사자인 소송사건은 아래와 같습니다. 기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 영향 및 예측 손해배상 피소 서울중앙지방법원 2015가합529503 강경구 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금205백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 - 21.09.09. 변론기일 - 21.12.16. 변론기일 - 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 손해배상 금438"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "고객과의 계약에서 약속된 대가를 기초로 측정됩니다. 고객과의 계약에서의 수행의무의 특성과 이행시기, 유의적인 대금 지급조건과 관련 수익인식 정책은 다음과 같습니다. 재화/용역 구분 재화나 용역의 특성, 수행의무 이행시기 유의적인 지급조건 기업회계기준서 제1115호 하에서 수익인식 제품 생산 및 판매 연결실체의 제품은 제품 특성상 다른 고객에게 판매하는 등의 대체 용도가 불가능하며, 공정 단계별 거래가액 기준 지급청구권이 존재합니다. 기간에 걸쳐 인식되는 수익인식 대상으로 진행률을 측정하여 수익을 인식합니다. 용역의 제공 연결실체는 용역의 제공이 완료된 시점에 고객에게통제가 이전되며, 이 시점에 청구서를 발행하고 수익이 인식됩니다. 용역의 제공이 완료되어 고객에게 통제가 이전된 때 수익을 인식합니다. 22. 특수관계자와의 거래 (1) 지배종속관계 보고기간말 현재 연결실체의 지배회사는 없으며, 지배기업의 종속기업에는 DB HITEK USA, INC.가 있습니다 . 보고기간말 현재 종속기업 현황은 다음과 같습니다. 회사명 지분율(%) 제 69(당) 기 3분기 말 제 68(전) 기 말 DB HITEK USA, INC. 100 100 (2) 당분기말과 전기말 현재 연결실체와 매출 등 거래 또는 채권ㆍ채무 잔액이 있는 관계기업 및 기타 특수관계자는 다음과 같습니다. 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 관계기업 (주)디비메탈 (주)디비메탈 기타 특수관계자 (주)DB Inc. (주)DB Inc. DB손해보험(주) DB손해보험(주) DB생명보험(주) DB생명보험(주) (주)디비월드 (주)디비월드 (주)코"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 133,053 126,475 6,086 280,458 7,216 10,213 53,073 616,574 취득 38,713 173 - - 81 309 128,051 167,327 처분 (1,277) - (269) (309) (2) (37) - (1,894) 감가상각 - (12,173) (2,469) (85,908) (2,736) (3,311) - (106,597) 대체 102 - 301 78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 69(당) 기 3분기 말 제 68(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 단기금융상품 - 12,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다. 1) 사용권자산 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 생산설비 3,974 6,096 IT장비 183 325 기타 650 753 합 계 4,807 7,174 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다. 2) 리스부채 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "기간 중 거래금액 보고기간 종료일잔액 거래조건 비 고 DB메탈(*) (계열회사) 담보제공 2017.12.29 (주)DB메탈 경영정상화 계획,약정 등에따라 당사가 보유한 (주)DB메탈 보통주9,590,665주를 KEB하나은행 등 8개 금융기관[(주)DB메탈 채권금융기관협의회]에 담보제공 - - - 이사회 (*) 상기 거래는 2021년 6월 29일 DB메탈 채무 전액 상환에 따라 담보해지가 완료되었습니다. 2. 대주주등과의 자산양수도 등 해 당사항 없음. 3. 대주주등과의 영업거래 해 당사항 없음. 4. 대주주 이외의 이해관계자와의 거래 해 당사항 없음. 5. 기업인수목적회사의 추가기재사항 해 당사항 없음. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없음. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당 사가 당사자인 소송사건은 아래와 같습니다. 기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 영향 및 예측 손해배상 피소 서울중앙지방법원 2015가합529503 강경구 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금205백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 - 21.09.09. 변론기일 - 21.12.16. 변론기일 - 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 손해배상 금438"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "고객과의 계약에서 약속된 대가를 기초로 측정됩니다. 고객과의 계약에서의 수행의무의 특성과 이행시기, 유의적인 대금 지급조건과 관련 수익인식 정책은 다음과 같습니다. 재화/용역 구분 재화나 용역의 특성, 수행의무 이행시기 유의적인 지급조건 기업회계기준서 제1115호 하에서 수익인식 제품 생산 및 판매 연결실체의 제품은 제품 특성상 다른 고객에게 판매하는 등의 대체 용도가 불가능하며, 공정 단계별 거래가액 기준 지급청구권이 존재합니다. 기간에 걸쳐 인식되는 수익인식 대상으로 진행률을 측정하여 수익을 인식합니다. 용역의 제공 연결실체는 용역의 제공이 완료된 시점에 고객에게통제가 이전되며, 이 시점에 청구서를 발행하고 수익이 인식됩니다. 용역의 제공이 완료되어 고객에게 통제가 이전된 때 수익을 인식합니다. 22. 특수관계자와의 거래 (1) 지배종속관계 보고기간말 현재 연결실체의 지배회사는 없으며, 지배기업의 종속기업에는 DB HITEK USA, INC.가 있습니다 . 보고기간말 현재 종속기업 현황은 다음과 같습니다. 회사명 지분율(%) 제 69(당) 기 3분기 말 제 68(전) 기 말 DB HITEK USA, INC. 100 100 (2) 당분기말과 전기말 현재 연결실체와 매출 등 거래 또는 채권ㆍ채무 잔액이 있는 관계기업 및 기타 특수관계자는 다음과 같습니다. 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 관계기업 (주)디비메탈 (주)디비메탈 기타 특수관계자 (주)DB Inc. (주)DB Inc. DB손해보험(주) DB손해보험(주) DB생명보험(주) DB생명보험(주) (주)디비월드 (주)디비월드 (주)코"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 133,053 126,475 6,086 280,458 7,216 10,213 53,073 616,574 취득 38,713 173 - - 81 309 128,051 167,327 처분 (1,277) - (269) (309) (2) (37) - (1,894) 감가상각 - (12,173) (2,469) (85,908) (2,736) (3,311) - (106,597) 대체 102 - 301 78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 69(당) 기 3분기 말 제 68(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 단기금융상품 - 12,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다. 1) 사용권자산 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 생산설비 3,974 6,096 IT장비 183 325 기타 650 753 합 계 4,807 7,174 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다. 2) 리스부채 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "기간 중 거래금액 보고기간 종료일잔액 거래조건 비 고 DB메탈(*) (계열회사) 담보제공 2017.12.29 (주)DB메탈 경영정상화 계획,약정 등에따라 당사가 보유한 (주)DB메탈 보통주9,590,665주를 KEB하나은행 등 8개 금융기관[(주)DB메탈 채권금융기관협의회]에 담보제공 - - - 이사회 (*) 상기 거래는 2021년 6월 29일 DB메탈 채무 전액 상환에 따라 담보해지가 완료되었습니다. 2. 대주주등과의 자산양수도 등 해 당사항 없음. 3. 대주주등과의 영업거래 해 당사항 없음. 4. 대주주 이외의 이해관계자와의 거래 해 당사항 없음. 5. 기업인수목적회사의 추가기재사항 해 당사항 없음. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없음. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당 사가 당사자인 소송사건은 아래와 같습니다. 기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 영향 및 예측 손해배상 피소 서울중앙지방법원 2015가합529503 강경구 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금205백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 - 21.09.09. 변론기일 - 21.12.16. 변론기일 - 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 손해배상 금438"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "고객과의 계약에서 약속된 대가를 기초로 측정됩니다. 고객과의 계약에서의 수행의무의 특성과 이행시기, 유의적인 대금 지급조건과 관련 수익인식 정책은 다음과 같습니다. 재화/용역 구분 재화나 용역의 특성, 수행의무 이행시기 유의적인 지급조건 기업회계기준서 제1115호 하에서 수익인식 제품 생산 및 판매 연결실체의 제품은 제품 특성상 다른 고객에게 판매하는 등의 대체 용도가 불가능하며, 공정 단계별 거래가액 기준 지급청구권이 존재합니다. 기간에 걸쳐 인식되는 수익인식 대상으로 진행률을 측정하여 수익을 인식합니다. 용역의 제공 연결실체는 용역의 제공이 완료된 시점에 고객에게통제가 이전되며, 이 시점에 청구서를 발행하고 수익이 인식됩니다. 용역의 제공이 완료되어 고객에게 통제가 이전된 때 수익을 인식합니다. 22. 특수관계자와의 거래 (1) 지배종속관계 보고기간말 현재 연결실체의 지배회사는 없으며, 지배기업의 종속기업에는 DB HITEK USA, INC.가 있습니다 . 보고기간말 현재 종속기업 현황은 다음과 같습니다. 회사명 지분율(%) 제 69(당) 기 3분기 말 제 68(전) 기 말 DB HITEK USA, INC. 100 100 (2) 당분기말과 전기말 현재 연결실체와 매출 등 거래 또는 채권ㆍ채무 잔액이 있는 관계기업 및 기타 특수관계자는 다음과 같습니다. 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 관계기업 (주)디비메탈 (주)디비메탈 기타 특수관계자 (주)DB Inc. (주)DB Inc. DB손해보험(주) DB손해보험(주) DB생명보험(주) DB생명보험(주) (주)디비월드 (주)디비월드 (주)코"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "(전) 기 (단위: 백만원) 구 분 토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 취득 - - - - 179 126 122,107 122,412 처분 (54) (27) - (124) - (11) - (216) 감가상각 - (12,177) (514) (118,857) (3,084) (3,266) - (137,898) 대체 - 563 367 107,680 4,231 - (114,029) (1,188) 환산차이 - - - - 1 - - 1 기말 170,537 102,834 3,502 261,627 11,239 4,023 104,033 657,795 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 70(당) 기 3분기 말 제 69(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 70(당) 기 3분기 말 제 69(전) 기 말 생산설비 1,435 3,357 IT장비 15 112 기타 388 554 합 계 1,838 4,023 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위: 백만원) 구 분 제 70(당) 기 3분기 말 제 69(전) 기 말 유동 2,1"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".(반기/사업보고서에 기재 예정) 2. 임원의 보수 등 임원의 보수 등은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) IX. 계열회사 등에 관한 사항 계열회사 등에 관한 사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) X. 대주주 등과의 거래내용 1. 대주주등에 대한 신용공여등 해당사항 없습니다. 2. 대주주등과의 자산양수도 등 해당사항 없습니다. 3. 대주주등과의 영업거래 해당사항 없습니다. 4. 대주주 이외의 이해관계자와의 거래 해당사항 없습니다. 5. 기업인수목적회사의 추가기재사항 해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없습니다. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당사가 당사자인 소송사건은 아래와 같습니다.기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 (손해액 산정 후 조정) - 21.09.09. 변론기일 (원고 자료 제출을 위한 속행)- 22.04.28. 변론기일 (문서제출명령 회신 위한 속행)- 22.09.2"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "공정가치 측정치의 서열체계 수준 간 이동연결실체는 공정가치 서열체계의 수준 간 이동을 보고기간 말에 인식합니다. 당기 중수준1, 수준2 및 수준3 간의 대체는 없으며, 수준3 공정가치 측정으로 분류되는 금융상품의 당기 중 변동내역은 다음과 같습니다.① 금융자산 (단위:백만원) 구 분 제 70(당) 기 3분기 제 69(전) 기 기초금액 12,170 8,282 기타포괄손익인식액 - 3,888 기말금액 12,170 12,170 ② 금융부채 (단위:백만원) 구 분 제 70(당) 기 3분기 제 69(전) 기 기초금액 - 2,023 평가금액 등 - (2,023) 기말금액(*) - - (*) (주)디비월드 주식에 대한 옵션계약에서 발생한 누적평가손실 2,023백만원을 파생상품부채(유동)으로 계상하였으며, 전기 중 기타특수관계자 (주)DB Inc.가 콜옵션 권리를 행사함에 따라, 연결실체 및 거래상대방이 보유한 옵션은 모두 소멸하였습니다. 5) 공정가치 서열체계 수준2로 분류되는 금융자산과 금융부채공정가치 서열체계 수준2로 분류되는 금융자산 및 금융부채 중 단기투자상품은 직접또는 간접적으로 관측 가능한 투입변수를 고려하여 평가한 금융기관의 평가금액으로산정하고 있으며, 파생상품의 공정가치는 시장접근법 등의 파생상품 평가모형을 사용하여 산정하고 있습니다. 파생상품평가모형의 주요 투입변수는 환율 등이 있으며, 파생상품의 유형과 기초자산의 성격에 따라 달라질 수 있습니다. 6) 공정가치 서열체계 수준3으로 분류되는 금융자산과 금융부채수준3의 공정가치 측정을 위해 사용된 평가기법과 유의적이지만 관측가능하지 않은 투입변수는 다음과 같"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "(전) 기 (단위: 백만원) 구 분 토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 취득 - - - - 179 126 122,107 122,412 처분 (54) (27) - (124) - (11) - (216) 감가상각 - (12,177) (514) (118,857) (3,084) (3,266) - (137,898) 대체 - 563 367 107,680 4,231 - (114,029) (1,188) 환산차이 - - - - 1 - - 1 기말 170,537 102,834 3,502 261,627 11,239 4,023 104,033 657,795 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 70(당) 기 3분기 말 제 69(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 70(당) 기 3분기 말 제 69(전) 기 말 생산설비 1,435 3,357 IT장비 15 112 기타 388 554 합 계 1,838 4,023 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위: 백만원) 구 분 제 70(당) 기 3분기 말 제 69(전) 기 말 유동 2,1"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".(반기/사업보고서에 기재 예정) 2. 임원의 보수 등 임원의 보수 등은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) IX. 계열회사 등에 관한 사항 계열회사 등에 관한 사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) X. 대주주 등과의 거래내용 1. 대주주등에 대한 신용공여등 해당사항 없습니다. 2. 대주주등과의 자산양수도 등 해당사항 없습니다. 3. 대주주등과의 영업거래 해당사항 없습니다. 4. 대주주 이외의 이해관계자와의 거래 해당사항 없습니다. 5. 기업인수목적회사의 추가기재사항 해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없습니다. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당사가 당사자인 소송사건은 아래와 같습니다.기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 (손해액 산정 후 조정) - 21.09.09. 변론기일 (원고 자료 제출을 위한 속행)- 22.04.28. 변론기일 (문서제출명령 회신 위한 속행)- 22.09.2"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "공정가치 측정치의 서열체계 수준 간 이동연결실체는 공정가치 서열체계의 수준 간 이동을 보고기간 말에 인식합니다. 당기 중수준1, 수준2 및 수준3 간의 대체는 없으며, 수준3 공정가치 측정으로 분류되는 금융상품의 당기 중 변동내역은 다음과 같습니다.① 금융자산 (단위:백만원) 구 분 제 70(당) 기 3분기 제 69(전) 기 기초금액 12,170 8,282 기타포괄손익인식액 - 3,888 기말금액 12,170 12,170 ② 금융부채 (단위:백만원) 구 분 제 70(당) 기 3분기 제 69(전) 기 기초금액 - 2,023 평가금액 등 - (2,023) 기말금액(*) - - (*) (주)디비월드 주식에 대한 옵션계약에서 발생한 누적평가손실 2,023백만원을 파생상품부채(유동)으로 계상하였으며, 전기 중 기타특수관계자 (주)DB Inc.가 콜옵션 권리를 행사함에 따라, 연결실체 및 거래상대방이 보유한 옵션은 모두 소멸하였습니다. 5) 공정가치 서열체계 수준2로 분류되는 금융자산과 금융부채공정가치 서열체계 수준2로 분류되는 금융자산 및 금융부채 중 단기투자상품은 직접또는 간접적으로 관측 가능한 투입변수를 고려하여 평가한 금융기관의 평가금액으로산정하고 있으며, 파생상품의 공정가치는 시장접근법 등의 파생상품 평가모형을 사용하여 산정하고 있습니다. 파생상품평가모형의 주요 투입변수는 환율 등이 있으며, 파생상품의 유형과 기초자산의 성격에 따라 달라질 수 있습니다. 6) 공정가치 서열체계 수준3으로 분류되는 금융자산과 금융부채수준3의 공정가치 측정을 위해 사용된 평가기법과 유의적이지만 관측가능하지 않은 투입변수는 다음과 같"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "(전) 기 (단위: 백만원) 구 분 토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 취득 - - - - 179 126 122,107 122,412 처분 (54) (27) - (124) - (11) - (216) 감가상각 - (12,177) (514) (118,857) (3,084) (3,266) - (137,898) 대체 - 563 367 107,680 4,231 - (114,029) (1,188) 환산차이 - - - - 1 - - 1 기말 170,537 102,834 3,502 261,627 11,239 4,023 104,033 657,795 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 70(당) 기 3분기 말 제 69(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 70(당) 기 3분기 말 제 69(전) 기 말 생산설비 1,435 3,357 IT장비 15 112 기타 388 554 합 계 1,838 4,023 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위: 백만원) 구 분 제 70(당) 기 3분기 말 제 69(전) 기 말 유동 2,1"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".(반기/사업보고서에 기재 예정) 2. 임원의 보수 등 임원의 보수 등은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) IX. 계열회사 등에 관한 사항 계열회사 등에 관한 사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) X. 대주주 등과의 거래내용 1. 대주주등에 대한 신용공여등 해당사항 없습니다. 2. 대주주등과의 자산양수도 등 해당사항 없습니다. 3. 대주주등과의 영업거래 해당사항 없습니다. 4. 대주주 이외의 이해관계자와의 거래 해당사항 없습니다. 5. 기업인수목적회사의 추가기재사항 해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없습니다. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당사가 당사자인 소송사건은 아래와 같습니다.기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 (손해액 산정 후 조정) - 21.09.09. 변론기일 (원고 자료 제출을 위한 속행)- 22.04.28. 변론기일 (문서제출명령 회신 위한 속행)- 22.09.2"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "공정가치 측정치의 서열체계 수준 간 이동연결실체는 공정가치 서열체계의 수준 간 이동을 보고기간 말에 인식합니다. 당기 중수준1, 수준2 및 수준3 간의 대체는 없으며, 수준3 공정가치 측정으로 분류되는 금융상품의 당기 중 변동내역은 다음과 같습니다.① 금융자산 (단위:백만원) 구 분 제 70(당) 기 3분기 제 69(전) 기 기초금액 12,170 8,282 기타포괄손익인식액 - 3,888 기말금액 12,170 12,170 ② 금융부채 (단위:백만원) 구 분 제 70(당) 기 3분기 제 69(전) 기 기초금액 - 2,023 평가금액 등 - (2,023) 기말금액(*) - - (*) (주)디비월드 주식에 대한 옵션계약에서 발생한 누적평가손실 2,023백만원을 파생상품부채(유동)으로 계상하였으며, 전기 중 기타특수관계자 (주)DB Inc.가 콜옵션 권리를 행사함에 따라, 연결실체 및 거래상대방이 보유한 옵션은 모두 소멸하였습니다. 5) 공정가치 서열체계 수준2로 분류되는 금융자산과 금융부채공정가치 서열체계 수준2로 분류되는 금융자산 및 금융부채 중 단기투자상품은 직접또는 간접적으로 관측 가능한 투입변수를 고려하여 평가한 금융기관의 평가금액으로산정하고 있으며, 파생상품의 공정가치는 시장접근법 등의 파생상품 평가모형을 사용하여 산정하고 있습니다. 파생상품평가모형의 주요 투입변수는 환율 등이 있으며, 파생상품의 유형과 기초자산의 성격에 따라 달라질 수 있습니다. 6) 공정가치 서열체계 수준3으로 분류되는 금융자산과 금융부채수준3의 공정가치 측정을 위해 사용된 평가기법과 유의적이지만 관측가능하지 않은 투입변수는 다음과 같"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "831,907 2) 제 70(전) 기 3분기 (단위:백만원) 구 분 토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 170,537 102,834 3,501 261,627 11,239 4,023 104,033 657,794 취득 - - 19 31 3 183 137,805 138,041 처분 (28) (26) - (125) (5) (7) (744) (935) 감가상각 - (8,599) (197) (70,174) (2,713) (2,361) - (84,044) 대체 - 4,184 741 67,205 3,925 - (78,576) (2,521) 기말 170,509 98,393 4,064 258,564 12,449 1,838 162,518 708,335 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위:백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 71(당) 기 3분기 말 제 70(전) 기 말 한국산업은행 토지, 건물 및 기계장치 및 집기비품 USD 24,000 USD 24,000 210,000 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 분기연결재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 생산설비 9,031 749 기타 3,004 457 합 계 12,035 1,206 사용권자산은 분기연결재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위:"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "업보고서에 기재 예정) 2. 임원의 보수 등 임원의 보수 등은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) IX. 계열회사 등에 관한 사항 계열회사 등에 관한 사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) X. 대주주 등과의 거래내용 1. 대주주등에 대한 신용공여등 해당사항 없습 니다. 2. 대주주등과의 자산양수도 등 해당사항 없습 니다. 3. 대주주등과의 영업거래 해당사항 없습 니다. 4. 대주주 이외의 이해관계자와의 거래 해당사항 없습 니다. 5. 기업인수목적회사의 추가기재사항 해당사항 없습 니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없습 니다. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당사가 당사자인 소송사건은 아래와 같습니다.보고서작성기준일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 (손해액 산정 후 조정) - 21.09.09. 변론기일 (원고 자료 제출을 위한 속행)- 22.04.28. 변론기일 (문서제출명령 회신 위한 속행)- 22.0"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "37,805 138,041 처분 (28) (26) - (125) (5) (7) (744) (935) 감가상각 - (8,599) (197) (70,174) (2,713) (2,361) - (84,044) 대체 - 4,184 741 67,205 3,925 - (78,576) (2,521) 기말 170,509 98,393 4,064 258,564 12,449 1,838 162,518 708,335 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위:백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 71(당) 기 3분기 말 제 70(전) 기 말 한국산업은행 토지, 건물 및 기계장치 및 집기비품 USD 24,000 USD 24,000 210,000 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 분기연결재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 생산설비 9,031 749 기타 3,004 457 합 계 12,035 1,206 사용권자산은 분기연결재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 유동 3,809 1,251 비유동 8,312 275 합 계 12,121 1,526 리스부채는 분기연결재무상태표의 '기타금융부채' 항목에 포함되어 있습니다.(2) 당분기와 전분기 중 리스와 관련하여 분기연결손익계산서에 인식한 금"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "831,907 2) 제 70(전) 기 3분기 (단위:백만원) 구 분 토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 170,537 102,834 3,501 261,627 11,239 4,023 104,033 657,794 취득 - - 19 31 3 183 137,805 138,041 처분 (28) (26) - (125) (5) (7) (744) (935) 감가상각 - (8,599) (197) (70,174) (2,713) (2,361) - (84,044) 대체 - 4,184 741 67,205 3,925 - (78,576) (2,521) 기말 170,509 98,393 4,064 258,564 12,449 1,838 162,518 708,335 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위:백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 71(당) 기 3분기 말 제 70(전) 기 말 한국산업은행 토지, 건물 및 기계장치 및 집기비품 USD 24,000 USD 24,000 210,000 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 분기연결재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 생산설비 9,031 749 기타 3,004 457 합 계 12,035 1,206 사용권자산은 분기연결재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위:"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "업보고서에 기재 예정) 2. 임원의 보수 등 임원의 보수 등은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) IX. 계열회사 등에 관한 사항 계열회사 등에 관한 사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) X. 대주주 등과의 거래내용 1. 대주주등에 대한 신용공여등 해당사항 없습 니다. 2. 대주주등과의 자산양수도 등 해당사항 없습 니다. 3. 대주주등과의 영업거래 해당사항 없습 니다. 4. 대주주 이외의 이해관계자와의 거래 해당사항 없습 니다. 5. 기업인수목적회사의 추가기재사항 해당사항 없습 니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없습 니다. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당사가 당사자인 소송사건은 아래와 같습니다.보고서작성기준일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 (손해액 산정 후 조정) - 21.09.09. 변론기일 (원고 자료 제출을 위한 속행)- 22.04.28. 변론기일 (문서제출명령 회신 위한 속행)- 22.0"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "37,805 138,041 처분 (28) (26) - (125) (5) (7) (744) (935) 감가상각 - (8,599) (197) (70,174) (2,713) (2,361) - (84,044) 대체 - 4,184 741 67,205 3,925 - (78,576) (2,521) 기말 170,509 98,393 4,064 258,564 12,449 1,838 162,518 708,335 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위:백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 71(당) 기 3분기 말 제 70(전) 기 말 한국산업은행 토지, 건물 및 기계장치 및 집기비품 USD 24,000 USD 24,000 210,000 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 분기연결재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 생산설비 9,031 749 기타 3,004 457 합 계 12,035 1,206 사용권자산은 분기연결재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 유동 3,809 1,251 비유동 8,312 275 합 계 12,121 1,526 리스부채는 분기연결재무상태표의 '기타금융부채' 항목에 포함되어 있습니다.(2) 당분기와 전분기 중 리스와 관련하여 분기연결손익계산서에 인식한 금"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "831,907 2) 제 70(전) 기 3분기 (단위:백만원) 구 분 토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 170,537 102,834 3,501 261,627 11,239 4,023 104,033 657,794 취득 - - 19 31 3 183 137,805 138,041 처분 (28) (26) - (125) (5) (7) (744) (935) 감가상각 - (8,599) (197) (70,174) (2,713) (2,361) - (84,044) 대체 - 4,184 741 67,205 3,925 - (78,576) (2,521) 기말 170,509 98,393 4,064 258,564 12,449 1,838 162,518 708,335 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위:백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 71(당) 기 3분기 말 제 70(전) 기 말 한국산업은행 토지, 건물 및 기계장치 및 집기비품 USD 24,000 USD 24,000 210,000 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 분기연결재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 생산설비 9,031 749 기타 3,004 457 합 계 12,035 1,206 사용권자산은 분기연결재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위:"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "업보고서에 기재 예정) 2. 임원의 보수 등 임원의 보수 등은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) IX. 계열회사 등에 관한 사항 계열회사 등에 관한 사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.(반기/사업보고서에 기재 예정) X. 대주주 등과의 거래내용 1. 대주주등에 대한 신용공여등 해당사항 없습 니다. 2. 대주주등과의 자산양수도 등 해당사항 없습 니다. 3. 대주주등과의 영업거래 해당사항 없습 니다. 4. 대주주 이외의 이해관계자와의 거래 해당사항 없습 니다. 5. 기업인수목적회사의 추가기재사항 해당사항 없습 니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없습 니다. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당사가 당사자인 소송사건은 아래와 같습니다.보고서작성기준일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 (손해액 산정 후 조정) - 21.09.09. 변론기일 (원고 자료 제출을 위한 속행)- 22.04.28. 변론기일 (문서제출명령 회신 위한 속행)- 22.0"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "37,805 138,041 처분 (28) (26) - (125) (5) (7) (744) (935) 감가상각 - (8,599) (197) (70,174) (2,713) (2,361) - (84,044) 대체 - 4,184 741 67,205 3,925 - (78,576) (2,521) 기말 170,509 98,393 4,064 258,564 12,449 1,838 162,518 708,335 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위:백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 71(당) 기 3분기 말 제 70(전) 기 말 한국산업은행 토지, 건물 및 기계장치 및 집기비품 USD 24,000 USD 24,000 210,000 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 분기연결재무상태표에 인식한 금액은 다음과 같습니다.1) 사용권자산 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 생산설비 9,031 749 기타 3,004 457 합 계 12,035 1,206 사용권자산은 분기연결재무상태표의 '유형자산' 항목에 포함되어 있습니다.2) 리스부채 (단위: 백만원) 구 분 제 71(당) 기 3분기말 제 70(전) 기말 유동 3,809 1,251 비유동 8,312 275 합 계 12,121 1,526 리스부채는 분기연결재무상태표의 '기타금융부채' 항목에 포함되어 있습니다.(2) 당분기와 전분기 중 리스와 관련하여 분기연결손익계산서에 인식한 금"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "기 (단위: 백만원) 구 분 토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 170,509 97,107 4,001 278,679 13,765 11,385 177,500 752,946 취득 9,503 83 - 40 - 3,210 168,356 181,192 처분 - (11) - (337) - (26) (6) (380) 감가상각 - (3,862) (199) (82,556) (3,501) (2,911) - (93,029) 대체 - 227 130 174,211 4,278 - (181,594) (2,748) 환산차이 - - - - 7 - - 7 기말 180,012 93,544 3,932 370,037 14,549 11,658 164,256 837,988 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 72(당) 기 3분기말 제 71(전) 기말 한국산업은행 토지, 건물, 코스 및 기계장치 USD 24,000 USD 24,000 254,400 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. (4) 당분기 중 적격 자산인 유형자산에 대해 자본화된 차입원가는 1,991백만원(전분기: 1,879백만원)이며, 자본화가능차입원가를 산정하기 위해 사용된 자본화차입이자율은 당분기 중 연결회사의 일반차입금에 적용된 가중평균이자율로 3.10%(전분기: 3.14%) 입니다. 자본화된 차입원가를 포함한 총 이자지급액은 3,893백만원(전분기: 2,807백만원) 입니다. 9. 리"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "계열회사 현황(요약) -------------------------- 2. 타법인출자 현황 -------------------------- Ⅹ. 대주주 등과의 거래 내용 1. 대주주등에 대한 신용공여 등 -------------------------- 2. 대주주등과의 자산양수도 등 -------------------------- 3. 대주주등과의 영업거래 -------------------------- 4. 대주주 이외의 이해관계자와의 거래 -------------------------- 5. 기업인수목적회사의 추가기재사항 -------------------------- XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 -------------------------- 2. 우발부채 등에 관한 사항 -------------------------- 3. 제재 등과 관련된 사항 -------------------------- 4. 작성기준일 이후 발생한 주요사항 -------------------------- XII. 상세표 1. 연결대상 종속회사 현황(상세) -------------------------- 2. 계열회사 현황(상세) -------------------------- 3. 타법인출자 현황(상세) -------------------------- 【 전문가의 확인 】 -------------------------- 【 대표이사 등의 확인 】 대표이사 등의 확인서.jpg 대표이사 등의 확인서 I. 회사의 개요 1. 회사의 개요 회사의 개요는 기업공시서식 작성기준에 따라 분"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "92 처분 - (11) - (337) - (26) (6) (380) 감가상각 - (3,862) (199) (82,556) (3,501) (2,911) - (93,029) 대체 - 227 130 174,211 4,278 - (181,594) (2,748) 환산차이 - - - - 7 - - 7 기말 180,012 93,544 3,932 370,037 14,549 11,658 164,256 837,988 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 72(당) 기 3분기말 제 71(전) 기말 한국산업은행 토지, 건물, 코스 및 기계장치 USD 24,000 USD 24,000 254,400 210,000 한편, 연결회사가 특수관계자를 위하여 제공하고 있는 담보의 내역은 없습니다. (4) 당분기 중 적격 자산인 유형자산에 대해 자본화된 차입원가는 1,991백만원(전분기: 1,879백만원)이며, 자본화가능차입원가를 산정하기 위해 사용된 자본화차입이자율은 당분기 중 연결회사의 일반차입금에 적용된 가중평균이자율로 3.10%(전분기: 3.14%) 입니다. 자본화된 차입원가를 포함한 총 이자지급액은 3,893백만원(전분기: 2,807백만원) 입니다. 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 분기연결재무상태표에 인식한 금액은 다음과 같습니다. 1) 사용권자산 (단위: 백만원) 구 분 제 72(당) 기 3분기말 제 71(전) 기말 생산설비 19,128 20,095 IT설비 164 201 기타 9,830 7,745 합 계 2"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "DB하이텍",
+          "stock_code": "000990",
+          "corp_code": "00160843",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000565",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 133,053 126,475 6,086 280,458 7,216 10,213 53,073 616,574 취득 38,713 173 - - 81 309 128,051 167,327 처분 (1,277) - (269) (309) (2) (37) - (1,894) 감가상각 - (12,173) (2,469) (85,908) (2,736) (3,311) - (106,597) 대체 102 - 301 78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 69(당) 기 3분기 말 제 68(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 단기금융상품 - 12,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다. 1) 사용권자산 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 생산설비 3,974 6,096 IT장비 183 325 기타 650 753 합 계 4,807 7,174 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다. 2) 리스부채 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 유동 4,053 4,158 비유동 2,120 4,900 합 계 6,173 9,058 리스부채는 재무상태표의 '기타금융부채' 항목에 포함되어 있습니다. (2) 당분기와 전분기 중 리스와 관련하여 손익계산서에 인식한 금액은 다음과 같습니다. (단위: 백만원) 구 분 제 69(당) 기 3분기 제 68(전) 기 3분기 리스부채에 대한 이자비용 238 299 단기리스와 관련된 비용 388 205 리스부채에 포함되지 않은 변동리스료와관련된 비용 1,586 1,569 사용권자산의 감가상각비 2,458 2,497 합 계 4,670 4,570 (3) 당분기말 현재 리스부채의 만기별 상환계획은 다음과 같습니다. (단위: 백만원) 구 분 금 액 1년 이내 4,142 1년 초과 2년 이내 2,183 2년 초과 3년 이내 54 3년 초과 4년 이내 12 합 계 6,391 (4) 당 분기 중 리스와 관련한 총 현금유출액은 5,188백만원 입니다. 10. 무형자산 (1) 당분기말과 전기말 현재 무형자산 장부금액의 구성내역은 다음과 같습니다. 1) 제 69(당) 기 3분기 말 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 취득원가 32,072 111,823 57,700 201,595 정부보조금 - (496) - (496) 상각누계액 (14,986) (52,647) (45,527) (113,160) 손상차손누계액 (16,057) (44,022) (8,394) (68,473) 장부금액 1,029 14,658 3,779 19,466 2) 제 68(전) 기 말 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 취득원가 31,987 109,103 57,669 198,759 정부보조금 - (639) - (639) 상각누계액 (14,877) (48,831) (44,459) (108,167) 손상차손누계액 (16,037) (44,022) (8,394) (68,453) 장부금액 1,073 15,611 4,816 21,500 (2) 당분기와 전기 중 무형자산의 주요 변동내역은 다음과 같습니다. 1) 제 69(당) 기 3분기 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 기초 1,073 15,611 4,816 21,500 취득 - 2,720 542 3,262 처분 (6) - (133) (139) 상각 (165) (3,678) (1,235) (5,078) 손상차손(*) (20) - - (20) 대체 147 - (211) (64) 정부보조금 - 5 - 5 기말 1,029 14,658 3,779 19,466 (*) 당분기 중 인식한 무형자산손상차손은 연결손익계산서상 기타영업외비용에 포함되어 있습니다. 2) 제 68(전) 기 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 기초 1,078 16,118 6,221 23,417 취득 - 3,428 1,243 4,671 상각 (231) (3,572) (1,726) (5,529) 손상차손(*) (62) (262) - (324) 대체 288 - (922) (634) 정부보조금 - (101) - (101) 기말 1,073 15,611 4,816 21,500 (*) 전기 중 인식한 무형자산손상차손은 연결손익계산서상 기타영업외비용에 포함되어 있습니다. 11. 차 입금 (1) 당분기말과 전기말 현재 차입금의 구성내역 은 다음과 같습니다. (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 유동성 단기차입금 34,856 15,210 유동성장기차입금 37,339 56,877 소 계 72,195 72,087 비유동성 장기차입금 69,083 96,717 합 계 141,278 168,804 (2) 당분기말과 전기말 현재 단기차입금의 내역 은 다음과 같습니다. (단위: 백만원) 구 분 차입처 이자율(%) 제 69(당) 기 3분기 말 제 68(전) 기 말 Usance 차입금 (주)한국씨티은행 등 0.35 ~ 1.10 14,856 15,034 일반차입금 (주)우리은행 2.08 20,000 - Comerica Bank - - 176 합 계",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:54:31"
+        },
+        {
+          "company": "DB하이텍",
+          "stock_code": "000990",
+          "corp_code": "00160843",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000565",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "기간 중 거래금액 보고기간 종료일잔액 거래조건 비 고 DB메탈(*) (계열회사) 담보제공 2017.12.29 (주)DB메탈 경영정상화 계획,약정 등에따라 당사가 보유한 (주)DB메탈 보통주9,590,665주를 KEB하나은행 등 8개 금융기관[(주)DB메탈 채권금융기관협의회]에 담보제공 - - - 이사회 (*) 상기 거래는 2021년 6월 29일 DB메탈 채무 전액 상환에 따라 담보해지가 완료되었습니다. 2. 대주주등과의 자산양수도 등 해 당사항 없음. 3. 대주주등과의 영업거래 해 당사항 없음. 4. 대주주 이외의 이해관계자와의 거래 해 당사항 없음. 5. 기업인수목적회사의 추가기재사항 해 당사항 없음. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없음. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당 사가 당사자인 소송사건은 아래와 같습니다. 기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 영향 및 예측 손해배상 피소 서울중앙지방법원 2015가합529503 강경구 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금205백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 - 21.09.09. 변론기일 - 21.12.16. 변론기일 - 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.02.04. 변론기일 - 21.08.19. 변론기일 - 추정기일 (추정사유: 추가서면공방) - 손해배상 피소 서울중앙지방법원 2012가합518618 김윤식 외 손해배상 금427백만원 - 15.04.29. 소제기 - 16.04.07. 소장 수령 - 16.07.07. 변론기일 (감정결과를 위해 기일 추정) - 21.01.28. 변론기일 (조정회부) - 21.05.18. 조정기일 (조정불성립) - 21.11.11. 변론기일 - 손해배상 피소 서울중앙지방법원 2015가단5121181 구종서 외 손해배상 금77백만원 - 15.04.29. 소제기 - 15.12.08. 변론기일 - 21.01.28. 변론기일 - 21.08.26. 변론기일 - 추정기일 (추정사유: 관련 사건결과 도착) - (*)소송가액 10억원 이상의 소송사건만 기재하였습니다 사건명 당사자(피고) 내용 소송가액 진행상황 영향 및 예측 법인세부과취소 서울행정법원 2020구합79431 (주)디비하이텍 계열사 상표권 미수취에 따른 법인세부과처분 취소 소송 금1,098백만원 - 20.09.25 소제기 - 21.06.23 피고 답변서 제출 - 21.08.19 변론기일 - 21.10.14 변론종결 - 21.11.25 판결선고기일 - (*)소송가액 10억원 이상의 소송사건만 기재하였습니다 나. 견질 또는 담보용 어음ㆍ수표 현황 (기준일 : 2021년 9월 30일) (단위 : 매, 백만원) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) 4 백지 새한종금 어음 3매/수표 1매 법 인 - - - 기타(개인) - - - (*) 당사는 제일종합금융㈜의 대위변제와 관련된 지급의무를 종결하였으며, 담보로 제공된 수표는 회수절차 진행중 입니다. 다. 채무보증 현황 해당사항 없음 . 라. 채무인수약정 현황 해당사항 없음 . 마. 그 밖의 우발채무 등 (1) 신용보강 제공 현황 (단위 : 백만원) 발행회사 (SPC) 증권종류 PF 사업장 구분 발행일자 발행금액 미상환 잔액 신용보강 유형 조기상환 조항 - - - - - - - - 해당사항 없음 . (2) 장래매출채권 유동화 현황 (단위 : 백만원) 발행회사 (SPC) 기초자산 증권종류 발행일자 발행금액 미상환잔액 - - - - - - 해당사항 없음 . (3) 장래매출채권 유동화채무 비중 (단위 : 백만원) 당기말 전기말 증감 금액(A) (비중,%) 금액(B) (비중,%) (A-B) 유동화채무 - - - - - 총차입금 - - - - - 매출액 - - - - - 매출채권 - - - - - 해당사항 없음 . (4) 기타의 우발부채 등 당분기 별도/연결 검토보고서 주석 사항을 참조하여 주시기 바랍니다. 3. 제재 등과 관련된 사항 가. 제재현황 1) 수사ㆍ사법기관의 제재현황 해당사항 없음. 2) 행정기관의 제재현황 (1) 금 융감독당국의 제재현황 해당사항 없음. (2)공정거래위원회의 제재현황 해당사항 없음. (3) 과세당국(국세청, 관세청 등)의 제재현황 구분 내용 비고 제재일자 2021년 5월 10일 - 처벌 또는 조치대상자 (주)DB하이텍 (부과기관 : 서울지방국세청) - 처벌 및 조치내용 법인세 통합조사 결과 관련제세 경정 결정함 - 사유 및 근거법령 국세기본법 제82조의 12 및 동법 시행령 제63조의 13 - 처벌 또는 조치에 대한 회사의 이행현황 세무조사 결과에 따라 부과된 법인세 및 가산세 등 8,209백만원의 세액 납부 - 재발방지를 위한 회사의 대책 세무조사 결과에 따라 법인세 등 신고 및 납부 - (4) 기타 행정ㆍ공공기관의 제재현황 해당사항 없음. 나. 한국거래소 등으로부터 받은 제재 당사는 한국거래소 및 한국금융투자협회로부터 불성실공시법인 지정받은 사실(벌점 또는 제재금 포함) 내역이 없습니다. 다. 단 기매매차익 미환수 현황 단기매매차익 발생 및 환수현황 (대상기간 : 2021.01.01. ~ 2021.09.30.) (단위 : 건, 원) 증권선물위원회(금융감독원장)으로부터 통보받은 단기매매차익 현황",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:54:31"
+        },
+        {
+          "company": "DB하이텍",
+          "stock_code": "000990",
+          "corp_code": "00160843",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000565",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "고객과의 계약에서 약속된 대가를 기초로 측정됩니다. 고객과의 계약에서의 수행의무의 특성과 이행시기, 유의적인 대금 지급조건과 관련 수익인식 정책은 다음과 같습니다. 재화/용역 구분 재화나 용역의 특성, 수행의무 이행시기 유의적인 지급조건 기업회계기준서 제1115호 하에서 수익인식 제품 생산 및 판매 연결실체의 제품은 제품 특성상 다른 고객에게 판매하는 등의 대체 용도가 불가능하며, 공정 단계별 거래가액 기준 지급청구권이 존재합니다. 기간에 걸쳐 인식되는 수익인식 대상으로 진행률을 측정하여 수익을 인식합니다. 용역의 제공 연결실체는 용역의 제공이 완료된 시점에 고객에게통제가 이전되며, 이 시점에 청구서를 발행하고 수익이 인식됩니다. 용역의 제공이 완료되어 고객에게 통제가 이전된 때 수익을 인식합니다. 22. 특수관계자와의 거래 (1) 지배종속관계 보고기간말 현재 연결실체의 지배회사는 없으며, 지배기업의 종속기업에는 DB HITEK USA, INC.가 있습니다 . 보고기간말 현재 종속기업 현황은 다음과 같습니다. 회사명 지분율(%) 제 69(당) 기 3분기 말 제 68(전) 기 말 DB HITEK USA, INC. 100 100 (2) 당분기말과 전기말 현재 연결실체와 매출 등 거래 또는 채권ㆍ채무 잔액이 있는 관계기업 및 기타 특수관계자는 다음과 같습니다. 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 관계기업 (주)디비메탈 (주)디비메탈 기타 특수관계자 (주)DB Inc. (주)DB Inc. DB손해보험(주) DB손해보험(주) DB생명보험(주) DB생명보험(주) (주)디비월드 (주)디비월드 (주)코메(*) - (*) 연결실체의 관계기업인 (주)디비메탈이 100% 출자하여 설립한 관계기업의 종속회사입니다. (3) 당분기말과 전기말 현재 특수관계자에 대한 채권ㆍ채무의 내용은 다음과 같습니다. 1) 채권 (단위:백만원) 구 분 회사명 제 69(당) 기 3분기 말 제 68(전) 기 말 기타채권 기타채권 관계기업 (주)디비메탈 6,855 3,198 2) 채무 (단위:백만원) 구 분 회사명 제 69(당) 3분기 말 제 68(전) 기 말 미지급금 미지급금 기타 (주)DB Inc. 2,180 2,278 (주)디비월드 4 - (주)코메 1,745 - 합 계 3,929 2,278 (4) 당분기와 전분기 중 특수관계자와의 매출ㆍ매입거래 등의 내역은 다음과 같습니다. (단위: 백만원) 구 분 회사명 기타수익 지급수수료 등 제 69(당) 기 3분기 제 68(전) 기 3분기 제 69(당) 기 3분기 제 68(전) 기 3분기 관계기업 (주)디비메탈 126 20 - - 기타 (주)DB Inc. - - 11,066 12,163 DB손해보험(주) - - 1,498 1,267 DB생명보험(주) - - 19 18 (주)디비월드 - - 143 85 (주)코메 - - 13,415 - 합 계 126 20 26,141 13,533 (5) 당분기와 전분기 중 주요경영진에 대한 보상내용은 다음과 같습니다. (단위: 백만원) 구 분 제 69(당) 기 3분기 제 68(전) 기 3분기 급여 11,940 7,516 퇴직급여 527 553 상기의 주요경영진에는 연결실체의 활동의 계획ㆍ운영ㆍ통제에 대한 중요한 권한과 책임을 가진 이사(비상임 포함) 및 감사가 포함되어 있습니다. (6) 당분기와 전분기 중 특수관계자와의 자금거래는 없습니다. (7) 당분기말 현재 특수관계자를 위하여 제공한 담보내역은 없습니다. (8) 당분기말 현재 특수관계자로부터 제공받은 담보내역은 없습니다. 23. 수 주계약현황 (1) 당분기와 전분기 매출액의 상세 내역은 다음과 같습니다. (단위: 백만원) 구 분 제 69(당) 기 3분기 제 68(전) 기 3분기 수주계약 822,993 686,380 용역의 제공 23,834 21,721 합 계 846,827 708,101 (2) 당분기 중 수주한 계약 등의 변동내역은 다음과 같습니다. (단위:백만원) 구 분 제 69(당) 기 3분기 제 68(전) 기 기초계약잔액(*) 67,857 66,919 신규계약액 859,109 908,401 매출액 (822,993) (907,463) 기말계약잔액(*) 103,973 67,857 (*) 기초 및 기말 계약잔액은 보고기간말 현재 외화금액기준 수주잔량을 적절한 환율로 재계산한 금액입니다. (3) 당분기말 현재 진행중인 수주계약과 관련된 누적계약수익 등의 내역은 다음과 같습니다. (단위: 백만원) 누적계약수익 누적계약원가 누적계약이익 계약미수금 손실계약 충당부채 청구분 미청구분 822,993 (487,068) 335,925 129,907 106,583 2 4. 재무제표 재무상태표 제 69 기 3분기말 2021.09.30 현재 제 68 기말 2020.12.31 현재 (단위 : 원) 제 69 기 3분기말 제 68 기말 자산 유동자산 660,114,624,104 455,642,915,694 현금및현금성자산 45,772,206,939 47,731,453,775 단기금융상품 17,232,944,378 35,331,435,778 기타금융자산 261,039,109,833 131,475,314,401 매출채권 135,320,589,182 102,419,518,776 기타채권 19,128,205,862 11,118,207,168 미청구공사 106,582,787,805 68,922,504,219 재고자산 59,273,430,696 51,848,769,524 기타유동자산 15,765,349,409 6,795,712,053 비유동자산 697,559,957,943 723,614,020,167 장기금융자산 8,000,000 8,000,000 장기기타채권 1,652,422,631 1,484,297,389 기타포괄손익-공정가치 측정 금융자산",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:54:31"
+        },
+        {
+          "company": "DB하이텍",
+          "stock_code": "000990",
+          "corp_code": "00160843",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000565",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "토 지 건 물 구축물 기계장치 기타의유형자산 사용권자산 건설중인자산 합 계 기초 133,053 126,475 6,086 280,458 7,216 10,213 53,073 616,574 취득 38,713 173 - - 81 309 128,051 167,327 처분 (1,277) - (269) (309) (2) (37) - (1,894) 감가상각 - (12,173) (2,469) (85,908) (2,736) (3,311) - (106,597) 대체 102 - 301 78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제공처 담보제공자산 담보 설정액 제 69(당) 기 3분기 말 제 68(전) 기 말 한국산업은행 토지, 건물 및 기계장치 USD 24,000 USD 24,000 210,000 210,000 단기금융상품 - 12,000 9. 리스 (1) 당분기말과 전기말 현재 리스와 관련하여 재무상태표에 인식한 금액은 다음과 같습니다. 1) 사용권자산 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 생산설비 3,974 6,096 IT장비 183 325 기타 650 753 합 계 4,807 7,174 사용권자산은 재무상태표의 '유형자산' 항목에 포함되어 있습니다. 2) 리스부채 (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 유동 4,053 4,158 비유동 2,120 4,900 합 계 6,173 9,058 리스부채는 재무상태표의 '기타금융부채' 항목에 포함되어 있습니다. (2) 당분기와 전분기 중 리스와 관련하여 손익계산서에 인식한 금액은 다음과 같습니다. (단위: 백만원) 구 분 제 69(당) 기 3분기 제 68(전) 기 3분기 리스부채에 대한 이자비용 238 299 단기리스와 관련된 비용 388 205 리스부채에 포함되지 않은 변동리스료와관련된 비용 1,586 1,569 사용권자산의 감가상각비 2,458 2,497 합 계 4,670 4,570 (3) 당분기말 현재 리스부채의 만기별 상환계획은 다음과 같습니다. (단위: 백만원) 구 분 금 액 1년 이내 4,142 1년 초과 2년 이내 2,183 2년 초과 3년 이내 54 3년 초과 4년 이내 12 합 계 6,391 (4) 당 분기 중 리스와 관련한 총 현금유출액은 5,188백만원 입니다. 10. 무형자산 (1) 당분기말과 전기말 현재 무형자산 장부금액의 구성내역은 다음과 같습니다. 1) 제 69(당) 기 3분기 말 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 취득원가 32,072 111,823 57,700 201,595 정부보조금 - (496) - (496) 상각누계액 (14,986) (52,647) (45,527) (113,160) 손상차손누계액 (16,057) (44,022) (8,394) (68,473) 장부금액 1,029 14,658 3,779 19,466 2) 제 68(전) 기 말 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 취득원가 31,987 109,103 57,669 198,759 정부보조금 - (639) - (639) 상각누계액 (14,877) (48,831) (44,459) (108,167) 손상차손누계액 (16,037) (44,022) (8,394) (68,453) 장부금액 1,073 15,611 4,816 21,500 (2) 당분기와 전기 중 무형자산의 주요 변동내역은 다음과 같습니다. 1) 제 69(당) 기 3분기 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 기초 1,073 15,611 4,816 21,500 취득 - 2,720 542 3,262 처분 (6) - (133) (139) 상각 (165) (3,678) (1,235) (5,078) 손상차손(*) (20) - - (20) 대체 147 - (211) (64) 정부보조금 - 5 - 5 기말 1,029 14,658 3,779 19,466 (*) 당분기 중 인식한 무형자산손상차손은 연결손익계산서상 기타영업외비용에 포함되어 있습니다. 2) 제 68(전) 기 (단위: 백만원) 구 분 산업재산권 개발비 기타의무형자산 합 계 기초 1,078 16,118 6,221 23,417 취득 - 3,428 1,243 4,671 상각 (231) (3,572) (1,726) (5,529) 손상차손(*) (62) (262) - (324) 대체 288 - (922) (634) 정부보조금 - (101) - (101) 기말 1,073 15,611 4,816 21,500 (*) 전기 중 인식한 무형자산손상차손은 연결손익계산서상 기타영업외비용에 포함되어 있습니다. 11. 차 입금 (1) 당분기말과 전기말 현재 차입금의 구성내역 은 다음과 같습니다. (단위: 백만원) 구 분 제 69(당) 기 3분기 말 제 68(전) 기 말 유동성 단기차입금 34,856 15,210 유동성장기차입금 37,339 56,877 소 계 72,195 72,087 비유동성 장기차입금 69,083 96,717 합 계 141,278 168,804 (2) 당분기말과 전기말 현재 단기차입금의 내역 은 다음과 같습니다. (단위: 백만원) 구 분 차입처 이자율(%) 제 69(당) 기 3분기 말 제 68(전) 기 말 Usance 차입금 (주)한국씨티은행 등 0.35 ~ 1.10 14,856 15,034 일반차입금 (주)우리은행 2.08 20,000 - Comerica Bank - - 176 합 계",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:54:33"
+        },
+        {
+          "company": "DB하이텍",
+          "stock_code": "000990",
+          "corp_code": "00160843",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000565",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "기간 중 거래금액 보고기간 종료일잔액 거래조건 비 고 DB메탈(*) (계열회사) 담보제공 2017.12.29 (주)DB메탈 경영정상화 계획,약정 등에따라 당사가 보유한 (주)DB메탈 보통주9,590,665주를 KEB하나은행 등 8개 금융기관[(주)DB메탈 채권금융기관협의회]에 담보제공 - - - 이사회 (*) 상기 거래는 2021년 6월 29일 DB메탈 채무 전액 상환에 따라 담보해지가 완료되었습니다. 2. 대주주등과의 자산양수도 등 해 당사항 없음. 3. 대주주등과의 영업거래 해 당사항 없음. 4. 대주주 이외의 이해관계자와의 거래 해 당사항 없음. 5. 기업인수목적회사의 추가기재사항 해 당사항 없음. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없음. 2. 우발부채 등에 관한 사항 가. 중요한 소송사건 당 사가 당사자인 소송사건은 아래와 같습니다. 기간종료일 현재 당사의 경영진은 우발충당부채가 계상되지 않은 잔여 소송의 결과가 당사의 재무상태에 중요한 영향을 미치지 아니할 것으로 판단하고 있습니다. 사건명 당사자(원고) 내용 소송가액 진행상황 영향 및 예측 손해배상 피소 서울중앙지방법원 2015가합529503 강경구 외 비료 값 담합행위로 발생한 손실을 주장하는 손해배상 청구 손해배상 금205백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.01.21. 변론기일 - 21.09.09. 변론기일 - 21.12.16. 변론기일 - 손해배상 피소 서울중앙지방법원 2012가합518601 유덕상 외 손해배상 금438백만원 - 12.06.18. 소제기 - 14.10.29. 변론기일 (감정결과를 위해 기일 추정) - 21.02.04. 변론기일 - 21.08.19. 변론기일 - 추정기일 (추정사유: 추가서면공방) - 손해배상 피소 서울중앙지방법원 2012가합518618 김윤식 외 손해배상 금427백만원 - 15.04.29. 소제기 - 16.04.07. 소장 수령 - 16.07.07. 변론기일 (감정결과를 위해 기일 추정) - 21.01.28. 변론기일 (조정회부) - 21.05.18. 조정기일 (조정불성립) - 21.11.11. 변론기일 - 손해배상 피소 서울중앙지방법원 2015가단5121181 구종서 외 손해배상 금77백만원 - 15.04.29. 소제기 - 15.12.08. 변론기일 - 21.01.28. 변론기일 - 21.08.26. 변론기일 - 추정기일 (추정사유: 관련 사건결과 도착) - (*)소송가액 10억원 이상의 소송사건만 기재하였습니다 사건명 당사자(피고) 내용 소송가액 진행상황 영향 및 예측 법인세부과취소 서울행정법원 2020구합79431 (주)디비하이텍 계열사 상표권 미수취에 따른 법인세부과처분 취소 소송 금1,098백만원 - 20.09.25 소제기 - 21.06.23 피고 답변서 제출 - 21.08.19 변론기일 - 21.10.14 변론종결 - 21.11.25 판결선고기일 - (*)소송가액 10억원 이상의 소송사건만 기재하였습니다 나. 견질 또는 담보용 어음ㆍ수표 현황 (기준일 : 2021년 9월 30일) (단위 : 매, 백만원) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) 4 백지 새한종금 어음 3매/수표 1매 법 인 - - - 기타(개인) - - - (*) 당사는 제일종합금융㈜의 대위변제와 관련된 지급의무를 종결하였으며, 담보로 제공된 수표는 회수절차 진행중 입니다. 다. 채무보증 현황 해당사항 없음 . 라. 채무인수약정 현황 해당사항 없음 . 마. 그 밖의 우발채무 등 (1) 신용보강 제공 현황 (단위 : 백만원) 발행회사 (SPC) 증권종류 PF 사업장 구분 발행일자 발행금액 미상환 잔액 신용보강 유형 조기상환 조항 - - - - - - - - 해당사항 없음 . (2) 장래매출채권 유동화 현황 (단위 : 백만원) 발행회사 (SPC) 기초자산 증권종류 발행일자 발행금액 미상환잔액 - - - - - - 해당사항 없음 . (3) 장래매출채권 유동화채무 비중 (단위 : 백만원) 당기말 전기말 증감 금액(A) (비중,%) 금액(B) (비중,%) (A-B) 유동화채무 - - - - - 총차입금 - - - - - 매출액 - - - - - 매출채권 - - - - - 해당사항 없음 . (4) 기타의 우발부채 등 당분기 별도/연결 검토보고서 주석 사항을 참조하여 주시기 바랍니다. 3. 제재 등과 관련된 사항 가. 제재현황 1) 수사ㆍ사법기관의 제재현황 해당사항 없음. 2) 행정기관의 제재현황 (1) 금 융감독당국의 제재현황 해당사항 없음. (2)공정거래위원회의 제재현황 해당사항 없음. (3) 과세당국(국세청, 관세청 등)의 제재현황 구분 내용 비고 제재일자 2021년 5월 10일 - 처벌 또는 조치대상자 (주)DB하이텍 (부과기관 : 서울지방국세청) - 처벌 및 조치내용 법인세 통합조사 결과 관련제세 경정 결정함 - 사유 및 근거법령 국세기본법 제82조의 12 및 동법 시행령 제63조의 13 - 처벌 또는 조치에 대한 회사의 이행현황 세무조사 결과에 따라 부과된 법인세 및 가산세 등 8,209백만원의 세액 납부 - 재발방지를 위한 회사의 대책 세무조사 결과에 따라 법인세 등 신고 및 납부 - (4) 기타 행정ㆍ공공기관의 제재현황 해당사항 없음. 나. 한국거래소 등으로부터 받은 제재 당사는 한국거래소 및 한국금융투자협회로부터 불성실공시법인 지정받은 사실(벌점 또는 제재금 포함) 내역이 없습니다. 다. 단 기매매차익 미환수 현황 단기매매차익 발생 및 환수현황 (대상기간 : 2021.01.01. ~ 2021.09.30.) (단위 : 건, 원) 증권선물위원회(금융감독원장)으로부터 통보받은 단기매매차익 현황",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:54:33"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 390,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "DB하이텍",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000565",
+          "note_type": "collateral",
+          "raw_amount": "170,591",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "170591",
+          "context_excerpt": "97) 대체 102 - 301 78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "DB하이텍",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000565",
+          "note_type": "collateral",
+          "raw_amount": "114,475",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "114475",
+          "context_excerpt": "02 - 301 78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다.",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "DB하이텍",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000565",
+          "note_type": "collateral",
+          "raw_amount": "3,649",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "3649",
+          "context_excerpt": "78,987 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위:",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "DB하이텍",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000565",
+          "note_type": "collateral",
+          "raw_amount": "272,928",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "272928",
+          "context_excerpt": "7 5,353 - (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천US",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "DB하이텍",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000565",
+          "note_type": "collateral",
+          "raw_amount": "9,912",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "9912",
+          "context_excerpt": "- (85,169) (426) 정부보조금 - - - (300) - - - (300) 기말 170,591 114,475 3,649 272,928 9,912 7,174 95,955 674,684 (3) 당분기말과 전기말 현재 담보제공자산 구성내역은 다음과 같습니다. (단위: 백만원, 천USD) 담보제",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/DB하이텍/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/DB하이텍/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/DB하이텍/credit_collateral/dbhitek_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/DB하이텍/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/DB하이텍/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/DB하이텍/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

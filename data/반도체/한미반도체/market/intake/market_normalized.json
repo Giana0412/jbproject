@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "한미반도체",
+    "company_dir": "hanmi",
+    "stock_code": "042700",
+    "ticker": "042700.KS",
+    "market": "KOSPI",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 361000.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KS11",
+    "return_1m": -0.043709,
+    "relative_return_vs_benchmark_1m": -0.106571,
+    "return_3m": 0.1552,
+    "relative_return_vs_benchmark_3m": -0.292873,
+    "return_6m": 1.980399,
+    "relative_return_vs_benchmark_6m": 0.967759,
+    "return_12m": 3.290504,
+    "relative_return_vs_benchmark_12m": 1.24812,
+    "ma20_gap": 0.173221,
+    "ma60_gap": 0.165205,
+    "trading_value_ma20": 473913715525.0,
+    "trading_value_ma60": 375933451450.0,
+    "beta_120d": 1.343028,
+    "corr_120d": 0.623192,
+    "price_to_52w_high": -0.118437,
+    "price_to_52w_low": 3.5125
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.043709,
+      "return_3m": 0.1552,
+      "return_6m": 1.980399,
+      "return_12m": 3.290504
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": -0.106571,
+      "relative_return_vs_benchmark_3m": -0.292873,
+      "relative_return_vs_benchmark_6m": 0.967759,
+      "relative_return_vs_benchmark_12m": 1.24812
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 473913715525.0,
+      "trading_value_ma60": 375933451450.0
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.343028,
+      "corr_120d": 0.623192
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

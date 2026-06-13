@@ -8,6 +8,25 @@ from typing import Any, Dict, List, Optional
 
 from common.output_paths import agent_output_dir, output_candidates, read_json_first
 
+try:
+    from .decision_labels import (
+        sanitize_tech_payload,
+        normalize_tech_opinion,
+        tech_domain_label_from_opinion,
+        tech_domain_signal_from_opinion,
+        STOCK_RECOMMENDATION_POLICY,
+        DECISION_BOUNDARY_NOTE,
+    )
+except Exception:  # pragma: no cover - script fallback
+    from tech_agent.decision_labels import (
+        sanitize_tech_payload,
+        normalize_tech_opinion,
+        tech_domain_label_from_opinion,
+        tech_domain_signal_from_opinion,
+        STOCK_RECOMMENDATION_POLICY,
+        DECISION_BOUNDARY_NOTE,
+    )
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -890,6 +909,8 @@ def _build_tech_chair_summary_original(
         "IP Evidence Composite는 등록·존속 안정성, 청구항 방어력, 인용 영향력, 해외 패밀리 확장성을 종합해 Chair 요약에 반영합니다."
     )
 
+    opinion = normalize_tech_opinion(opinion)
+
     summary: Dict[str, Any] = {
         "agent": "tech",
         "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
@@ -900,6 +921,11 @@ def _build_tech_chair_summary_original(
         "company_dir": company_dir,
         "company_slug": company_dir,
         "opinion": opinion,
+        "tech_review_opinion": opinion,
+        "domain_label": tech_domain_label_from_opinion(opinion),
+        "domain_signal": tech_domain_signal_from_opinion(opinion),
+        "stock_recommendation_policy": STOCK_RECOMMENDATION_POLICY,
+        "decision_boundary_note": DECISION_BOUNDARY_NOTE,
         "tech_to_value": {
             "tech_agent_raw_score": raw_score,
             "auditor_adjusted_score": auditor_score,
@@ -971,6 +997,7 @@ def _build_tech_chair_summary_original(
     summary_md = out_dir / f"{company_dir}_tech_chair_summary.md"
     deep_dive_md = out_dir / f"{company_dir}_tech_deep_dive.md"
 
+    summary = sanitize_tech_payload(summary)
     _write_json(summary_json, summary)
 
     md_text = render_tech_chair_summary_md(summary)
@@ -1019,11 +1046,14 @@ def render_tech_chair_summary_md(summary: Dict[str, Any]) -> str:
 
     ip = summary.get("ip_quant_signals") or {}
 
+    opinion = normalize_tech_opinion(summary.get('opinion') or summary.get('tech_review_opinion'))
+
     lines: List[str] = [
         f"# {c} Tech Chair Compact Summary",
         "",
         "## 1. Chair 반영용 핵심 판단",
-        f"- **의견:** {summary.get('opinion') or '확인 제한'}",
+        f"- **Tech 전문 검토 의견:** {opinion}",
+        f"- **domain_label:** {tech_domain_label_from_opinion(opinion)} / **domain_signal:** {tech_domain_signal_from_opinion(opinion)}",
         f"- **Tech-to-Value:** base {_fmt_score(tv.get('base_bridge_score'))} / {_label_grade(tv.get('base_bridge_grade'))}",
         f"- **Peer-adjusted:** {_fmt_score(tv.get('peer_adjusted_bridge_score'))} / {_label_grade(tv.get('peer_adjusted_grade'))}",
         f"- **IP Evidence Composite:** {_fmt_score(ip_composite.get('ip_evidence_composite_score'))} / {_label_grade(ip_composite.get('bridge_signal'))}",
@@ -1576,6 +1606,7 @@ if callable(_ipev_original_build_tech_chair_summary):
         summary = _ipev_original_build_tech_chair_summary(*args, **kwargs)
 
         if isinstance(summary, dict):
+            summary = sanitize_tech_payload(summary)
             summary = _ipev_apply_to_summary(summary, args=args, kwargs=kwargs)
             _ipev_persist_summary(summary, args=args, kwargs=kwargs)
 
@@ -1595,6 +1626,8 @@ try:  # pragma: no cover - runtime compatibility wrapper
 
     def build_tech_chair_summary(*args, **kwargs):  # type: ignore[no-redef]
         summary = _ap_original_build_tech_chair_summary(*args, **kwargs)
+        if isinstance(summary, dict):
+            summary = sanitize_tech_payload(summary)
         try:
             company_dir = kwargs.get("company_dir")
             company_name = kwargs.get("company_name") or kwargs.get("company")
@@ -1632,6 +1665,8 @@ try:  # pragma: no cover - runtime compatibility wrapper
 
     def build_tech_chair_summary(*args, **kwargs):  # type: ignore[no-redef]
         summary = _ap_value_evidence_original_build_tech_chair_summary(*args, **kwargs)
+        if isinstance(summary, dict):
+            summary = sanitize_tech_payload(summary)
         if not isinstance(summary, dict):
             return summary
         try:
@@ -1720,6 +1755,8 @@ try:  # pragma: no cover - runtime compatibility wrapper
 
     def build_tech_chair_summary(*args, **kwargs):  # type: ignore[no-redef]
         summary = _ap_lifecycle_original_build_tech_chair_summary(*args, **kwargs)
+        if isinstance(summary, dict):
+            summary = sanitize_tech_payload(summary)
         if not isinstance(summary, dict):
             return summary
         try:
@@ -1795,6 +1832,8 @@ try:  # pragma: no cover - runtime compatibility wrapper
 
     def build_tech_chair_summary(*args, **kwargs):  # type: ignore[no-redef]
         summary = _ap_certification_original_build_tech_chair_summary(*args, **kwargs)
+        if isinstance(summary, dict):
+            summary = sanitize_tech_payload(summary)
         if not isinstance(summary, dict):
             return summary
         try:

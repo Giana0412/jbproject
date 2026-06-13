@@ -3,7 +3,7 @@
   "version": "v11_excel_frame_actual_source_concise_quantification",
   "company": "원익머트리얼즈",
   "company_dir": "wonik_materials",
-  "opinion": "보유",
+  "opinion": "유보·보완요청",
   "tech_score": 21,
   "score_report": {
     "company_name": "원익머트리얼즈",
@@ -1393,5 +1393,19 @@
       "KIPRIS Tech ML features merged into Tech Agent runtime outputs."
     ],
     "template_usage": "framework_only: base/formula sheet source plan, no company-example content copied as evidence"
-  }
+  },
+  "tech_review_opinion": "유보·보완요청",
+  "domain_label": "caution",
+  "domain_signal": 0.0,
+  "stock_recommendation_policy": "Tech Agent는 주식 추천 모듈이 아니므로 매수/보유/매도 라벨을 출력하지 않는다. Chair/Auditor 전달용 opinion은 승인/유보·보완요청/부결 중 하나로만 정규화한다. 이 값은 Tech 전문 신호이며 최종 여신·투자·편입 확정 판단은 Auditor와 Chair가 수행한다.",
+  "decision_boundary_note": "Tech Agent는 기술/IP·사업화 근거를 정리하는 specialist agent이다. 최종 승인, 투자 확정, 여신 실행, 포트폴리오 편입 확정은 수행하지 않는다.",
+  "legacy_decision_label_migrations": [
+    {
+      "path": "$.opinion",
+      "from": "유보·보완요청",
+      "to": "유보·보완요청"
+    }
+  ],
+  "legacy_stock_labels_removed": true,
+  "label_sanitized_at": "2026-06-09T23:01:44"
 }

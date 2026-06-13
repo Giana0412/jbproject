@@ -1,22 +1,22 @@
 {
-  "status": "PASS",
+  "status": "PASS_WITH_WARNINGS",
   "issues": [
     {
-      "severity": "INFO",
-      "code": "NO_MAJOR_WARNINGS",
-      "message": "주요 validation warning 없음"
+      "severity": "MEDIUM",
+      "code": "NEGATIVE_EQUITY_VALUE",
+      "message": "DCF 지분가치가 음수입니다. net_debt와 현금흐름 가정을 확인하세요."
     }
   ],
   "audit_trail": [
     {
       "step": "normalized_financials",
       "status": "OK",
-      "rows": 5
+      "rows": 4
     },
     {
       "step": "price_history",
       "status": "OK",
-      "rows": 1221
+      "rows": 1080
     },
     {
       "step": "share_count",
@@ -31,17 +31,22 @@
     {
       "step": "market_cap",
       "status": "OK",
-      "market_cap": 211413153170.0
+      "market_cap": 193276785110.0
     },
     {
       "step": "liquidity_proxy",
       "status": "OK",
-      "avg_trading_value_20d": 18328562775.5
+      "avg_trading_value_20d": 5028245234.5
     },
     {
-      "step": "workbook_created",
+      "step": "dilution_check",
       "status": "OK",
-      "path": "C:\\Agent_6.8\\data\\반도체\\어보브반도체\\valuation\\abov_valuation_workbook.xlsx"
+      "dilution_ratio_vs_existing_pct": 0.0
+    },
+    {
+      "step": "workbook_available",
+      "status": "OK",
+      "path": "C:\\Agent_6.9\\data\\반도체\\어보브반도체\\valuation\\abov_valuation_workbook.xlsx"
     }
   ],
   "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"

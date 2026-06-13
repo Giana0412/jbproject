@@ -34,6 +34,34 @@ thresholds:
   # BSI (100 기준선)
   bsi_전산업_전망:   { high: 102,   low: 98    }
 
+  # ── 2026-06-08 추가: 반도체 업황 직접 지표 ──────────────────────────
+  # semicon_cycle_signal / semicon_demand_score / semicon_equipment_score: 0~1 범위
+  # 0.6 이상 = recovery, 0.4 미만 = downturn
+  semicon_cycle_signal:      { high: 0.6,   low: 0.4   }
+  semicon_demand_score:      { high: 0.6,   low: 0.4   }
+  semicon_equipment_score:   { high: 0.6,   low: 0.4   }
+
+  # 개별 종목 20일 수익률 임계값 (%)
+  엔비디아_20d_pct:          { high: 10.0,  low: -10.0 }
+  tsmc_20d_pct:              { high: 8.0,   low: -8.0  }
+  sk하이닉스_20d_pct:        { high: 10.0,  low: -10.0 }
+  삼성전자_20d_pct:          { high: 8.0,   low: -8.0  }
+  asml_20d_pct:              { high: 8.0,   low: -8.0  }
+  appliedmaterials_20d_pct:  { high: 8.0,   low: -8.0  }
+
+  # 반도체 생산지수·PPI·수출금액지수 (FRED/ECOS 기준, 전기 대비 % 변화)
+  미국_반도체생산지수:        { high: 2.0,   low: -2.0  }
+  미국_반도체ppi:             { high: 2.0,   low: -2.0  }
+  반도체_수출금액지수:        { high: 5.0,   low: -5.0  }
+
+  # ── 2026-06-08 추가: TAM/SAM/SOM ────────────────────────────────────
+  # som_share_of_tam_pct: % 단위 (0.229 → 0.229%)
+  # competitiveness_flag: 0 또는 1
+  som_share_of_tam_pct:      { high: 0.5,   low: 0.1   }
+  market_position_score:     { high: 0.6,   low: 0.4   }
+  revenue_yoy_pct:           { high: 15.0,  low: -5.0  }
+  op_margin_pct:             { high: 15.0,  low: 5.0   }
+
 # ============================================================
 # 섹터별 가중치 (Sector Weights)
 # 기본값(default)을 기준으로 섹터별로 조정한다.
@@ -85,6 +113,31 @@ sector_weights:
       up_weight: -1
       down_weight: 1
       high_multiplier: 2
+    # 2026-06-08 추가: 반도체 업황 직접 지표
+    # semicon_cycle_signal: 0~1 값. 상승(업황 호조) = 우호 → up_weight 양수
+    semicon_cycle_signal:
+      up_weight: 1        # 업황 회복 → 수요 우호
+      down_weight: -1     # 업황 둔화 → 수요 부담
+      high_multiplier: 1  # 0.6 이상 구간에서도 1배 유지 (보조 맥락 원칙)
+    semicon_demand_score:
+      up_weight: 1
+      down_weight: -1
+      high_multiplier: 1
+    semicon_equipment_score:
+      up_weight: 1
+      down_weight: -1
+      high_multiplier: 1
+    # 2026-06-08 추가: TAM/SAM/SOM
+    # market_position_score: 0~1. 상승(점유율 확장) = 우호
+    market_position_score:
+      up_weight: 1
+      down_weight: -1
+      high_multiplier: 1
+    # revenue_yoy_pct: 분기 매출 YoY. 상승 = 우호
+    revenue_yoy_pct:
+      up_weight: 1
+      down_weight: -1
+      high_multiplier: 1
 
   바이오:
     원달러:

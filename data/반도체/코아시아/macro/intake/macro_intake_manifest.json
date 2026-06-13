@@ -1,10 +1,77 @@
 {
   "agent": "macro",
-  "status": "OK",
+  "status": "OK_WITH_DATA_QC",
   "created_at": "2026-05-26T05:15:35",
   "company_dir": "coasia",
   "company": "코아시아",
-  "result_type": "NoneType",
+  "result_type": "SOM_INTAKE_CSV",
   "error": null,
-  "principle": "macro_intake 기존 run()을 unified data_intake에서 호출"
+  "principle": "macro_intake SOM patched from local Finance DART CSV only for annual Q4 and available Q1 interim; Q2/Q3 remain missing without source.",
+  "latest_som_file": "som_intake_20260610.csv",
+  "previous_som_file": "som_intake_20260608.csv",
+  "company_name": "코아시아",
+  "qc": {
+    "rows": 20,
+    "rows_with_any_numeric_before_patch": 0,
+    "rows_with_any_numeric_after_patch": 6,
+    "rows_filled_from_finance_csv": 6,
+    "remaining_missing_rows": 14,
+    "no_fabricated_quarterly_split": true
+  },
+  "field": "반도체",
+  "restored_from": "JB-VER2-feature-path-restructure.zip",
+  "restored_at": "2026-06-11T11:03:07",
+  "latest_structure_patch": "macro_legacy_restore_latest_v1.0",
+  "decision_label_scope": "macro_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "global_macro_outputs": [
+    "data/_global_common/macro/macro_공통_latest.csv",
+    "data/_global_common/macro/macro_월별_latest.csv",
+    "data/_global_common/macro/macro_일별_latest.csv"
+  ],
+  "restored_file_count": 16,
+  "restored_files": [
+    "data/반도체/코아시아/macro/coasia_macro.json",
+    "data/반도체/코아시아/macro/coasia_macro_agent_packet.json",
+    "data/반도체/코아시아/macro/coasia_macro_agent_packet.md",
+    "data/반도체/코아시아/macro/intake/legacy_intake_backfill_report.json",
+    "data/반도체/코아시아/macro/intake/macro_intake_manifest.json",
+    "data/반도체/코아시아/macro/intake/som_intake_20260610.csv",
+    "data/반도체/코아시아/macro/macro_agent_manifest.json",
+    "data/반도체/코아시아/macro/macro_agent_packet.json",
+    "data/반도체/코아시아/macro/macro_agent_packet.md",
+    "data/반도체/코아시아/macro/macro_agent_summary.json",
+    "data/반도체/코아시아/macro/macro_report_20260610.md",
+    "data/반도체/코아시아/macro/macro_report_20260612.md",
+    "data/반도체/코아시아/macro/macro_signal_20260610.csv",
+    "data/반도체/코아시아/macro/macro_signal_20260610.json",
+    "data/반도체/코아시아/macro/macro_signal_20260612.csv",
+    "data/반도체/코아시아/macro/macro_signal_20260612.json"
+  ],
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/코아시아/jb_affiliate_router/jb_affiliate_routing_context.json"
+  },
+  "ticker": "045970",
+  "market": "KOSDAQ",
+  "updated_at": "2026-06-12T18:48:39",
+  "legacy_backfill": {
+    "tool": "legacy_intake_backfill_v1",
+    "legacy_source": "C:\\Agent_6.9\\data\\반도체\\_sector_common\\intake_backfill_cache\\team-a-JB-main-intake-cache.zip",
+    "updated_at": "2026-06-12T16:26:15",
+    "stats": {
+      "company": "코아시아",
+      "intake": "macro",
+      "files_seen": 4,
+      "copied_files": 0,
+      "csv_files_changed": 0,
+      "csv_cells_filled": 0,
+      "csv_rows_appended": 0,
+      "json_files_changed": 0,
+      "json_values_filled": 0,
+      "skipped_files": 4,
+      "error_count": 0,
+      "errors": ""
+    },
+    "report_file": "C:\\Agent_6.9\\data\\반도체\\코아시아\\macro\\intake\\legacy_intake_backfill_report.json"
+  }
 }

@@ -1,0 +1,130 @@
+# JB Business Liquidity Bridge Universe Summary
+
+- status: JB_BUSINESS_LIQUIDITY_BRIDGE_UNIVERSE_READY
+- field: 반도체
+- created_at: 2026-06-10T20:10:35
+- target_count: 30
+- success_count: 30
+- error_count: 0
+
+## Rows
+- 네패스 (nepes): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=positive / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.3494 / ip_score=67.47 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=positive
+  - market_bridge=ready / market=positive signal=0.52 / rel_peer_3m=0.976374 / rel_sox_3m=0.730971 / beta_sox=0.479992
+  - portfolio_fit_score=40.16 / weights L/R/M=0.35/0.3/0.15
+- 한미반도체 (hanmi): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=positive / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2192 / ip_score=60.96 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=neutral signal=-0.08 / rel_peer_3m=-0.289517 / rel_sox_3m=-0.53492 / beta_sox=0.102811
+  - portfolio_fit_score=46.87 / weights L/R/M=0.35/0.3/0.15
+- 한솔케미칼 (hansol): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=positive / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2846 / ip_score=64.23 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=critical signal=-0.38 / rel_peer_3m=-0.477419 / rel_sox_3m=-0.722822 / beta_sox=0.040439
+  - portfolio_fit_score=36.17 / weights L/R/M=0.35/0.3/0.15
+- 덕산테코피아 (duksan): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2716 / ip_score=63.58 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=caution signal=-0.35 / rel_peer_3m=-0.296347 / rel_sox_3m=-0.54175 / beta_sox=-0.017858
+  - portfolio_fit_score=32.05 / weights L/R/M=0.35/0.3/0.15
+- 엘티씨 (ltc): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=caution / tech_bridge=ready / tech=positive / portfolio_fit=조건부 편입 검토
+  - tech_bridge=ready / tech=positive signal=0.2908 / ip_score=64.54 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=positive signal=0.48 / rel_peer_3m=0.96749 / rel_sox_3m=0.722087 / beta_sox=0.392511
+  - portfolio_fit_score=47.42 / weights L/R/M=0.35/0.3/0.15
+- DB하이텍 (dbhitek): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=caution / tech_bridge=ready / tech=neutral / portfolio_fit=조건부 편입 검토
+  - tech_bridge=ready / tech=neutral signal=-0.0568 / ip_score=47.16 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=caution / group_fit=caution
+  - market_bridge=ready / market=positive signal=0.42 / rel_peer_3m=0.866202 / rel_sox_3m=0.620799 / beta_sox=0.451229
+  - portfolio_fit_score=52.86 / weights L/R/M=0.35/0.3/0.15
+- 미코 (mico): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=positive / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=0.1982 / ip_score=59.91 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=positive signal=0.36 / rel_peer_3m=0.296476 / rel_sox_3m=0.051073 / beta_sox=0.26739
+  - portfolio_fit_score=42.51 / weights L/R/M=0.35/0.3/0.15
+- LX세미콘 (lxsemicon): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=caution / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.3248 / ip_score=66.24 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=positive
+  - market_bridge=ready / market=caution signal=-0.13 / rel_peer_3m=-0.282605 / rel_sox_3m=-0.528008 / beta_sox=0.198121
+  - portfolio_fit_score=35.66 / weights L/R/M=0.35/0.3/0.15
+- 제주반도체 (jeju_semicon): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=positive / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=caution / portfolio_fit=조건부 편입 검토
+  - tech_bridge=ready / tech=caution signal=-0.1206 / ip_score=43.97 / ip_bridge=IP_EVIDENCE_NEUTRAL / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=caution / group_fit=caution
+  - market_bridge=ready / market=positive signal=0.42 / rel_peer_3m=1.155132 / rel_sox_3m=0.909729 / beta_sox=0.278361
+  - portfolio_fit_score=58.63 / weights L/R/M=0.35/0.3/0.15
+- 어보브반도체 (abov): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=caution / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2324 / ip_score=61.62 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=critical signal=-0.39 / rel_peer_3m=-0.35698 / rel_sox_3m=-0.602383 / beta_sox=0.294695
+  - portfolio_fit_score=34.88 / weights L/R/M=0.35/0.3/0.15
+- 텔레칩스 (telechips): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=0.1878 / ip_score=59.39 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=caution signal=-0.29 / rel_peer_3m=-0.289847 / rel_sox_3m=-0.53525 / beta_sox=0.293788
+  - portfolio_fit_score=41.18 / weights L/R/M=0.35/0.3/0.15
+- 코아시아 (coasia): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.28 / ip_score=64.0 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=critical signal=-0.4 / rel_peer_3m=-0.51231 / rel_sox_3m=-0.757713 / beta_sox=0.194415
+  - portfolio_fit_score=24.69 / weights L/R/M=0.35/0.3/0.15
+- 가온칩스 (gaochips): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.3838 / ip_score=69.19 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=positive
+  - market_bridge=ready / market=critical signal=-0.41 / rel_peer_3m=-0.435211 / rel_sox_3m=-0.680614 / beta_sox=0.271263
+  - portfolio_fit_score=27.44 / weights L/R/M=0.35/0.3/0.15
+- 원익IPS (wonik_ips): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=positive / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=0.1132 / ip_score=55.66 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=neutral signal=0.19 / rel_peer_3m=-0.147763 / rel_sox_3m=-0.393166 / beta_sox=0.101665
+  - portfolio_fit_score=47.22 / weights L/R/M=0.35/0.3/0.15
+- 유진테크 (eugene_tech): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.212 / ip_score=60.6 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=neutral signal=0.21 / rel_peer_3m=-0.051392 / rel_sox_3m=-0.296795 / beta_sox=0.271248
+  - portfolio_fit_score=36.09 / weights L/R/M=0.35/0.3/0.15
+- 피에스케이 (psk): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=caution / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2076 / ip_score=60.38 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=positive signal=0.5 / rel_peer_3m=0.943186 / rel_sox_3m=0.697784 / beta_sox=-0.024112
+  - portfolio_fit_score=44.17 / weights L/R/M=0.35/0.3/0.15
+- 테스 (tes): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=positive / tech_bridge=ready / tech=positive / portfolio_fit=조건부 편입 검토
+  - tech_bridge=ready / tech=positive signal=0.3212 / ip_score=66.06 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=positive
+  - market_bridge=ready / market=positive signal=0.5 / rel_peer_3m=0.918645 / rel_sox_3m=0.673242 / beta_sox=0.228634
+  - portfolio_fit_score=51.23 / weights L/R/M=0.35/0.3/0.15
+- GST (gst): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=caution / tech_bridge=ready / tech=neutral / portfolio_fit=조건부 편입 검토
+  - tech_bridge=ready / tech=neutral signal=-0.0024 / ip_score=49.88 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=caution / group_fit=caution
+  - market_bridge=ready / market=positive signal=0.52 / rel_peer_3m=0.568762 / rel_sox_3m=0.323359 / beta_sox=0.245429
+  - portfolio_fit_score=48.37 / weights L/R/M=0.35/0.3/0.15
+- 에스티아이 (sti): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=-0.0596 / ip_score=47.02 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=caution / group_fit=caution
+  - market_bridge=ready / market=critical signal=-0.41 / rel_peer_3m=-0.424916 / rel_sox_3m=-0.670319 / beta_sox=0.205195
+  - portfolio_fit_score=34.39 / weights L/R/M=0.35/0.3/0.15
+- 넥스틴 (nextin): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2608 / ip_score=63.04 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=critical signal=-0.51 / rel_peer_3m=-0.473602 / rel_sox_3m=-0.719005 / beta_sox=0.094293
+  - portfolio_fit_score=27.44 / weights L/R/M=0.35/0.3/0.15
+- 솔브레인 (soulbrain): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=neutral / customer_contract=neutral / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=0.0648 / ip_score=53.24 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=critical signal=-0.41 / rel_peer_3m=-0.390378 / rel_sox_3m=-0.635781 / beta_sox=0.166051
+  - portfolio_fit_score=39.43 / weights L/R/M=0.35/0.3/0.15
+- 동진쎄미켐 (dongjin_semichem): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=caution / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=0.194 / ip_score=59.7 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=neutral signal=0.07 / rel_peer_3m=-0.166234 / rel_sox_3m=-0.411637 / beta_sox=0.200899
+  - portfolio_fit_score=49.23 / weights L/R/M=0.35/0.3/0.15
+- 원익머트리얼즈 (wonik_materials): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=critical / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=편입 부적합
+  - tech_bridge=ready / tech=positive signal=0.2894 / ip_score=64.47 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=caution signal=-0.28 / rel_peer_3m=-0.369866 / rel_sox_3m=-0.615269 / beta_sox=0.143085
+  - portfolio_fit_score=20.0 / weights L/R/M=0.35/0.3/0.15
+- 이엔에프테크놀로지 (enf_tech): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=caution / customer_contract=positive / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2578 / ip_score=62.89 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=caution signal=-0.33 / rel_peer_3m=-0.56222 / rel_sox_3m=-0.807623 / beta_sox=0.278038
+  - portfolio_fit_score=29.65 / weights L/R/M=0.35/0.3/0.15
+- 티씨케이 (tck): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.2776 / ip_score=63.88 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=neutral_positive
+  - market_bridge=ready / market=neutral signal=0.13 / rel_peer_3m=-0.058873 / rel_sox_3m=-0.304276 / beta_sox=0.14727
+  - portfolio_fit_score=33.23 / weights L/R/M=0.35/0.3/0.15
+- 월덱스 (woldex): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=critical / risk=caution / customer_contract=caution / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=0.1548 / ip_score=57.74 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=caution signal=-0.33 / rel_peer_3m=-0.48363 / rel_sox_3m=-0.729033 / beta_sox=0.17064
+  - portfolio_fit_score=28.7 / weights L/R/M=0.35/0.3/0.15
+- ISC (isc): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=caution / risk=caution / customer_contract=caution / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.4496 / ip_score=72.48 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=positive
+  - market_bridge=ready / market=neutral signal=0.02 / rel_peer_3m=-0.149722 / rel_sox_3m=-0.395125 / beta_sox=0.295875
+  - portfolio_fit_score=34.99 / weights L/R/M=0.35/0.3/0.15
+- SFA반도체 (sfa_semicon): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=positive / risk=caution / customer_contract=caution / tech_bridge=ready / tech=neutral / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=neutral signal=0.0078 / ip_score=50.39 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=neutral signal=0.02 / rel_peer_3m=-0.191468 / rel_sox_3m=-0.436871 / beta_sox=0.256529
+  - portfolio_fit_score=52.91 / weights L/R/M=0.35/0.3/0.15
+- 두산테스나 (doosan_tesna): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=positive / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=neutral / portfolio_fit=조건부 편입 검토
+  - tech_bridge=ready / tech=neutral signal=0.1614 / ip_score=58.07 / ip_bridge=IP_EVIDENCE_NEUTRAL_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=neutral_positive / group_fit=neutral_positive
+  - market_bridge=ready / market=positive signal=0.52 / rel_peer_3m=1.115056 / rel_sox_3m=0.869653 / beta_sox=0.392656
+  - portfolio_fit_score=53.59 / weights L/R/M=0.35/0.3/0.15
+- 리노공업 (leeno): JB=PRELIMINARY_POLICY_PRECHECK_READY / liquidity_bridge=ready / risk_bridge=ready / customer_contract_bridge=ready / liquidity=neutral / risk=caution / customer_contract=neutral / tech_bridge=ready / tech=positive / portfolio_fit=유보·보완요청
+  - tech_bridge=ready / tech=positive signal=0.3048 / ip_score=65.24 / ip_bridge=IP_EVIDENCE_POSITIVE / citation=BACKFILLED_FROM_KIPRIS_PLUS / investment_fit=positive / group_fit=positive
+  - market_bridge=ready / market=critical signal=-0.43 / rel_peer_3m=-0.449575 / rel_sox_3m=-0.694978 / beta_sox=0.098019
+  - portfolio_fit_score=45.25 / weights L/R/M=0.35/0.3/0.15

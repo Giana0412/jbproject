@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "두산테스나",
+    "company_dir": "doosan_tesna",
+    "stock_code": "131970",
+    "ticker": "131970.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 175000.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": 0.208564,
+    "relative_return_vs_benchmark_1m": 0.335962,
+    "return_3m": 1.725856,
+    "relative_return_vs_benchmark_3m": 1.820663,
+    "return_6m": 2.856381,
+    "relative_return_vs_benchmark_6m": 2.752262,
+    "return_12m": 6.571168,
+    "relative_return_vs_benchmark_12m": 6.15917,
+    "ma20_gap": 0.106579,
+    "ma60_gap": 0.377212,
+    "trading_value_ma20": 66842986705.0,
+    "trading_value_ma60": 60240947670.0,
+    "beta_120d": 1.013001,
+    "corr_120d": 0.547638,
+    "price_to_52w_high": -0.079432,
+    "price_to_52w_low": 6.494647
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.208564,
+      "return_3m": 1.725856,
+      "return_6m": 2.856381,
+      "return_12m": 6.571168
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.335962,
+      "relative_return_vs_benchmark_3m": 1.820663,
+      "relative_return_vs_benchmark_6m": 2.752262,
+      "relative_return_vs_benchmark_12m": 6.15917
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 66842986705.0,
+      "trading_value_ma60": 60240947670.0
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.013001,
+      "corr_120d": 0.547638
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

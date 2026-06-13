@@ -7,7 +7,7 @@ from typing import Any
 
 from .schemas import DealRolePolicyContext, RoleDefinition
 
-POLICY_VERSION = "deal_role_v1.1_no_evidence_fields"
+POLICY_VERSION = "deal_role_v2.0_dma_role_lens"
 
 # -----------------------------------------------------------------------------
 # JB 계열사 연결 힌트
@@ -578,7 +578,7 @@ def _auditor_handoff(
         "use_in_step_1_data_integrity": False,
         "use_in_step_2_domain_logic": True,
         "use_in_step_3_policy_affiliate_fit": True,
-        "use_in_step_4_dma_reconciliation": False,
+        "use_in_step_4_dma_reconciliation": True,
         "role_codes_for_policy_fit": active_roles,
         "role_scores": role_scores,
         "role_trigger_hits": role_trigger_hits,
@@ -590,7 +590,145 @@ def _auditor_handoff(
             }
             for code in active_roles
         },
-        "note": "0단계는 업무 역할과 계열사 라우팅 맥락만 제공한다. 세부 도메인 판단과 최종 의사결정은 기존 11개 Agent, Auditor, Chair가 수행한다.",
+        "note": "0단계는 업무 역할과 계열사 라우팅 맥락 및 DMA role prior만 제공한다. 세부 도메인 판단과 최종 의사결정은 기존 11개 Agent, Auditor, Chair가 수행한다.",
+    }
+
+
+def _dma_role_priors(role_scores: dict[str, int]) -> dict[str, float]:
+    """Convert deterministic routing scores into DMA-ready role prior weights.
+
+    This is not a probability of approval. It is only a routing prior for Auditor
+    Step 4 and later DMA reconciliation. The priors intentionally keep zero-score
+    roles at 0.0 so Dynamic Occam's Window can prune inactive roles downstream.
+    """
+    scores = {code: max(0, int(role_scores.get(code, 0))) for code in ROLE_DEFINITIONS}
+    total = sum(scores.values())
+    if total <= 0:
+        return {code: 0.0 for code in ROLE_DEFINITIONS}
+    return {code: round(score / total, 4) for code, score in scores.items()}
+
+
+def _dma_reset_policy(primary_role: str) -> dict[str, Any]:
+    """Role-specific DMA reset/forgetting guidance from the planning document.
+
+    Fast-changing market/liquidity roles get shorter reset cycles. Slower
+    financial/IP/policy roles keep longer memory but still use a conservative
+    forgetting factor to avoid overfitting to stale evidence.
+    """
+    table: dict[str, dict[str, Any]] = {
+        "R1_BANK_CREDIT_SCREENING": {
+            "forgetting_factor_hint": 0.90,
+            "reset_cycle": "quarterly_or_new_financial_statement",
+            "reason": "재무제표·차입금·현금흐름 갱신 주기를 반영한다.",
+        },
+        "R2_FACILITY_LEASING_FINANCE": {
+            "forgetting_factor_hint": 0.90,
+            "reset_cycle": "quarterly_or_major_capex_disclosure",
+            "reason": "CAPEX·설비투자·장비 공시가 나오면 role prior를 재평가한다.",
+        },
+        "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": {
+            "forgetting_factor_hint": 0.85,
+            "reset_cycle": "weekly_to_monthly_or_volatility_shock",
+            "reason": "거래대금·변동성·MDD는 빠르게 변하므로 짧은 기억을 사용한다.",
+        },
+        "R4_VENTURE_STRATEGIC_INVESTMENT": {
+            "forgetting_factor_hint": 0.92,
+            "reset_cycle": "quarterly_or_ip_customer_event",
+            "reason": "특허/IP·고객채택·회수전략은 비교적 느리게 바뀌지만 이벤트 발생 시 즉시 갱신한다.",
+        },
+        "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": {
+            "forgetting_factor_hint": 0.88,
+            "reset_cycle": "monthly_or_contract_receivable_event",
+            "reason": "수주·매출채권·고객사 지급조건은 계약/회수 이벤트에 민감하다.",
+        },
+        "R6_GROUP_STRATEGIC_ALLOCATION": {
+            "forgetting_factor_hint": 0.90,
+            "reset_cycle": "monthly_or_cross_affiliate_risk_event",
+            "reason": "계열사 배분·그룹 리스크·내부통제 이벤트 발생 시 재조정한다.",
+        },
+    }
+    return table.get(primary_role, {
+        "forgetting_factor_hint": 0.80,
+        "reset_cycle": "manual_review_required",
+        "reason": "role trigger가 부족하므로 자동 가중치보다 수동검토를 우선한다.",
+    })
+
+
+def _payload_signal_presence(payload: dict[str, Any]) -> dict[str, bool]:
+    text = collect_routing_text(payload)
+    return {
+        "has_company": bool(str(payload.get("company") or "").strip()),
+        "has_field": bool(str(payload.get("field") or "").strip()),
+        "has_deal_summary": bool(str(payload.get("deal_summary") or payload.get("summary") or "").strip()),
+        "has_routing_signals": bool(payload.get("routing_signals") or payload.get("signals") or payload.get("deal_signals")),
+        "has_seed_basis": bool(payload.get("seed_basis")),
+        "has_source_refs": bool(payload.get("source_refs") or payload.get("sources")),
+        "has_as_of": bool(payload.get("as_of") or payload.get("as_of_date") or payload.get("period")),
+        "has_any_routing_text": bool(text),
+    }
+
+
+def _dma_inputs(
+    payload: dict[str, Any],
+    primary_role: str,
+    secondary_roles: list[str],
+    role_scores: dict[str, int],
+    role_trigger_hits: dict[str, list[str]],
+) -> dict[str, Any]:
+    pres = _payload_signal_presence(payload)
+    present_ratio = sum(1 for v in pres.values() if v) / max(1, len(pres))
+    total_hits = sum(len(v) for v in role_trigger_hits.values())
+    signal_strength = min(1.0, total_hits / 12.0)
+    nonzero_scores = [s for s in role_scores.values() if s > 0]
+    max_score = max(nonzero_scores) if nonzero_scores else 0
+    close_competitors = sum(1 for s in nonzero_scores if max_score and s >= max_score * 0.7) - (1 if max_score else 0)
+    data_coverage = round(min(1.0, 0.20 + 0.35 * present_ratio + 0.45 * signal_strength), 3)
+    source_authority_score = 0.65 if pres.get("has_seed_basis") else 0.55
+    if pres.get("has_source_refs"):
+        source_authority_score = 0.75
+    recency_score = 0.65 if pres.get("has_as_of") else 0.50
+    if primary_role == "UNCLASSIFIED_REQUIRES_REVIEW":
+        data_coverage = min(data_coverage, 0.35)
+    return {
+        "data_coverage": data_coverage,
+        "source_authority_score": round(source_authority_score, 3),
+        "recency_score": round(recency_score, 3),
+        "signal_strength": round(signal_strength, 3),
+        "conflict_count": max(0, close_competitors),
+        "missing_critical_count": 1 if primary_role == "UNCLASSIFIED_REQUIRES_REVIEW" else 0,
+        "active_role_count": len([primary_role, *secondary_roles]) if primary_role != "UNCLASSIFIED_REQUIRES_REVIEW" else 0,
+        "input_signal_presence": pres,
+        "reset_policy": _dma_reset_policy(primary_role),
+        "dynamic_occams_window_hint": {
+            "prune_if_prior_below": 0.10,
+            "never_prune_if_hard_gate_or_group_risk_triggered": True,
+            "note": "0단계는 role prior만 제공한다. downstream Auditor Step 4에서 agent 품질지표와 결합한다.",
+        },
+    }
+
+
+def _dma_handoff(
+    primary_role: str,
+    secondary_roles: list[str],
+    role_priors: dict[str, float],
+    dma_inputs: dict[str, Any],
+) -> dict[str, Any]:
+    active_roles = [role for role in [primary_role, *secondary_roles] if role in ROLE_DEFINITIONS]
+    return {
+        "target_stage": "Auditor Step 4 - DMA Reconciliation",
+        "purpose": "role routing prior와 데이터 품질 신호를 후속 11개 Specialist Agent의 domain_signal 가중치 계산에 전달",
+        "not_decision_label": True,
+        "active_roles": active_roles,
+        "role_priors": role_priors,
+        "quality_inputs": {
+            "data_coverage": dma_inputs.get("data_coverage"),
+            "source_authority_score": dma_inputs.get("source_authority_score"),
+            "recency_score": dma_inputs.get("recency_score"),
+            "conflict_count": dma_inputs.get("conflict_count"),
+            "missing_critical_count": dma_inputs.get("missing_critical_count"),
+        },
+        "reset_policy": dma_inputs.get("reset_policy", {}),
+        "model_space_control": dma_inputs.get("dynamic_occams_window_hint", {}),
     }
 
 
@@ -599,6 +737,9 @@ def build_policy_context(payload: dict[str, Any]) -> DealRolePolicyContext:
     business_tags = _business_tags(primary_role, secondary_roles, payload)
     mapping = _affiliate_mapping_hint(primary_role, secondary_roles)
     alignment = _jb_affiliate_alignment(primary_role, secondary_roles)
+    dma_role_priors = _dma_role_priors(role_scores)
+    dma_inputs = _dma_inputs(payload, primary_role, secondary_roles, role_scores, role_trigger_hits)
+    dma_handoff = _dma_handoff(primary_role, secondary_roles, dma_role_priors, dma_inputs)
 
     if primary_role in ROLE_DEFINITIONS:
         primary_def = ROLE_DEFINITIONS[primary_role]
@@ -631,6 +772,10 @@ def build_policy_context(payload: dict[str, Any]) -> DealRolePolicyContext:
         auditor_handoff=_auditor_handoff(primary_role, secondary_roles, role_scores, role_trigger_hits),
         role_scores=role_scores,
         role_trigger_hits=role_trigger_hits,
+        dma_role_priors=dma_role_priors,
+        dma_inputs=dma_inputs,
+        dma_handoff=dma_handoff,
+        decision_label_scope="role_routing_only__approval_labels_reserved_for_auditor_and_chair",
         source_policy_version=POLICY_VERSION,
     )
 

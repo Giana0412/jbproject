@@ -1,0 +1,69 @@
+{
+  "agent": "market_agent",
+  "status": "READY_WITH_MARKET_INTAKE",
+  "created_at": "2026-06-12T20:10:37",
+  "company": "동진쎄미켐",
+  "company_dir": "dongjin_semichem",
+  "field": "반도체",
+  "domain_label": "positive",
+  "domain_signal": 0.44,
+  "input_manifest_count": 13,
+  "market_primary_files": {
+    "market_price_timeseries_csv": "data/반도체/동진쎄미켐/market/intake/market_price_timeseries.csv",
+    "market_metrics_csv": "data/반도체/동진쎄미켐/market/intake/market_metrics.csv",
+    "market_attention_events_csv": "data/반도체/동진쎄미켐/market/intake/market_attention_events.csv",
+    "market_normalized_json": "data/반도체/동진쎄미켐/market/intake/market_normalized.json",
+    "market_source_map_json": "data/반도체/동진쎄미켐/market/intake/market_source_map.json"
+  },
+  "market_csv_input_context": {
+    "csv_enrichment_version": "market_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "price_timeseries_csv": "data/반도체/동진쎄미켐/market/intake/market_price_timeseries.csv",
+      "metrics_csv": "data/반도체/동진쎄미켐/market/intake/market_metrics.csv",
+      "attention_events_csv": "data/반도체/동진쎄미켐/market/intake/market_attention_events.csv"
+    },
+    "market_metrics_loaded_count": 18,
+    "price_series_features": {
+      "price_history_rows": 1330,
+      "last_close": 59000.0,
+      "return_1m": 0.04982206405693956,
+      "return_3m": 0.17296222664015914,
+      "return_6m": 0.530479896238651,
+      "return_12m": 1.0557491289198606,
+      "moving_average_gap_20d": 0.04152875237212594,
+      "moving_average_gap_60d": 0.09230603082524658,
+      "trading_value_ma20": 57106714690.0,
+      "trading_value_ma60": 56361159586.666664,
+      "beta_120d": 1.2761203019139868,
+      "corr_120d": 0.7177200177059794
+    },
+    "attention_features": {
+      "attention_source_status": "csv_events_loaded",
+      "news_count_30d": 1,
+      "news_count_90d": 1,
+      "attention_event_rows": 1,
+      "attention_spike_30d": false,
+      "abnormal_attention_flag": false
+    },
+    "mapped_values": {
+      "return_1m": 0.0498220640569395,
+      "return_3m": 0.1729622266401591,
+      "return_6m": 0.557008103369504,
+      "return_12m": 1.0913820699850048,
+      "relative_return_vs_benchmark_3m_as_peer_proxy": 0.2677696397035933,
+      "ma20_gap": 0.0415287523721259,
+      "ma60_gap": 0.0923060308252465,
+      "beta_120d": 1.2555115972976238,
+      "corr_120d": 0.7704718005064013,
+      "trading_value_ma20": 57106714690.0,
+      "trading_value_ma60": 56361159586.66666
+    }
+  },
+  "output_files": {
+    "packet_json": "data/반도체/동진쎄미켐/market/market_agent_packet.json",
+    "summary_json": "data/반도체/동진쎄미켐/market/market_agent_summary.json",
+    "packet_md": "data/반도체/동진쎄미켐/market/market_agent_packet.md",
+    "compat_packet_json": "data/반도체/동진쎄미켐/market/dongjin_semichem_market_agent_packet.json"
+  },
+  "decision_label_scope": "market_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
+}

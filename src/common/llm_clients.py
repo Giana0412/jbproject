@@ -214,6 +214,8 @@ def build_gemini_chat_client(
     max_tokens_env_names: tuple[str, ...] = (),
     max_retries_env_names: tuple[str, ...] = (),
     temperature: float | None = None,
+    timeout_env_names: tuple[str, ...] = (),
+    **_: Any,
 ) -> GeminiChatClient:
     """Build Gemini client using common and agent-specific env variables."""
 

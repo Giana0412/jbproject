@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "솔브레인",
+    "company_dir": "soulbrain",
+    "stock_code": "357780",
+    "ticker": "357780.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 441500.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": 0.03517,
+    "relative_return_vs_benchmark_1m": 0.162569,
+    "return_3m": 0.004832,
+    "relative_return_vs_benchmark_3m": 0.099639,
+    "return_6m": 0.558371,
+    "relative_return_vs_benchmark_6m": 0.454252,
+    "return_12m": 1.775848,
+    "relative_return_vs_benchmark_12m": 1.36385,
+    "ma20_gap": 0.117934,
+    "ma60_gap": 0.057358,
+    "trading_value_ma20": 37417490825.0,
+    "trading_value_ma60": 25955550091.666668,
+    "beta_120d": 1.413566,
+    "corr_120d": 0.739035,
+    "price_to_52w_high": -0.118762,
+    "price_to_52w_low": 1.766291
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.03517,
+      "return_3m": 0.004832,
+      "return_6m": 0.558371,
+      "return_12m": 1.775848
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.162569,
+      "relative_return_vs_benchmark_3m": 0.099639,
+      "relative_return_vs_benchmark_6m": 0.454252,
+      "relative_return_vs_benchmark_12m": 1.36385
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 37417490825.0,
+      "trading_value_ma60": 25955550091.666668
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.413566,
+      "corr_120d": 0.739035
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

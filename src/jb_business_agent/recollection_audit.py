@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 try:
-    from common.data_paths import DATA_DIR, normalize_field_name, safe_name
+    from common.data_paths import DATA_DIR, normalize_field_name, safe_name, company_root as canonical_company_root
 except Exception:  # pragma: no cover
     DATA_DIR = Path.cwd() / "data"
 
@@ -102,7 +102,10 @@ def _field_dir(field: str) -> Path:
 
 
 def _company_root(company_dir: str, field: str) -> Path:
-    return _field_dir(field) / safe_name(company_dir, company_dir or "company")
+    try:
+        return canonical_company_root(company_dir, field=field, create=True)
+    except Exception:
+        return _field_dir(field) / safe_name(company_dir, company_dir or "company")
 
 
 def _find_company_root(company_dir: str, field: str) -> Path:
@@ -110,7 +113,12 @@ def _find_company_root(company_dir: str, field: str) -> Path:
     if canonical.exists():
         return canonical
     safe_company = safe_name(company_dir, company_dir or "company")
-    candidates = sorted(DATA_DIR.glob(f"*/{safe_company}"))
+    candidates = []
+    try:
+        candidates.append(_field_dir(field) / safe_company)  # legacy slug folder
+    except Exception:
+        pass
+    candidates.extend(sorted(DATA_DIR.glob(f"*/{safe_company}")))
     for candidate in candidates:
         if (candidate / "jb_business").exists():
             return candidate

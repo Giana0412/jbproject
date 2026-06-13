@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "어보브반도체",
+    "company_dir": "abov",
+    "stock_code": "102120",
+    "ticker": "102120.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 10870.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.167688,
+    "relative_return_vs_benchmark_1m": -0.040289,
+    "return_3m": -0.086555,
+    "relative_return_vs_benchmark_3m": 0.008253,
+    "return_6m": -0.016939,
+    "relative_return_vs_benchmark_6m": -0.121058,
+    "return_12m": 0.057237,
+    "relative_return_vs_benchmark_12m": -0.354762,
+    "ma20_gap": -0.064141,
+    "ma60_gap": -0.101814,
+    "trading_value_ma20": 5028915913.5,
+    "trading_value_ma60": 9044467794.5,
+    "beta_120d": 1.216628,
+    "corr_120d": 0.846619,
+    "price_to_52w_high": -0.287213,
+    "price_to_52w_low": 0.185387
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.167688,
+      "return_3m": -0.086555,
+      "return_6m": -0.016939,
+      "return_12m": 0.057237
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": -0.040289,
+      "relative_return_vs_benchmark_3m": 0.008253,
+      "relative_return_vs_benchmark_6m": -0.121058,
+      "relative_return_vs_benchmark_12m": -0.354762
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 5028915913.5,
+      "trading_value_ma60": 9044467794.5
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.216628,
+      "corr_120d": 0.846619
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

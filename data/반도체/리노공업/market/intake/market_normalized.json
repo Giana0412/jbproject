@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "리노공업",
+    "company_dir": "leeno",
+    "stock_code": "058470",
+    "ticker": "058470.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 104500.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.035978,
+    "relative_return_vs_benchmark_1m": 0.091421,
+    "return_3m": -0.080915,
+    "relative_return_vs_benchmark_3m": 0.013893,
+    "return_6m": 0.604339,
+    "relative_return_vs_benchmark_6m": 0.50022,
+    "return_12m": 1.627454,
+    "relative_return_vs_benchmark_12m": 1.215456,
+    "ma20_gap": 0.047882,
+    "ma60_gap": -0.029982,
+    "trading_value_ma20": 116148857870.0,
+    "trading_value_ma60": 108373841500.0,
+    "beta_120d": 1.101091,
+    "corr_120d": 0.689294,
+    "price_to_52w_high": -0.177165,
+    "price_to_52w_low": 1.638889
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.035978,
+      "return_3m": -0.080915,
+      "return_6m": 0.604339,
+      "return_12m": 1.627454
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.091421,
+      "relative_return_vs_benchmark_3m": 0.013893,
+      "relative_return_vs_benchmark_6m": 0.50022,
+      "relative_return_vs_benchmark_12m": 1.215456
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 116148857870.0,
+      "trading_value_ma60": 108373841500.0
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.101091,
+      "corr_120d": 0.689294
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

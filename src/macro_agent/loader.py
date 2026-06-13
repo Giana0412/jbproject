@@ -8,7 +8,7 @@ from typing import Dict, Iterable
 import pandas as pd
 
 try:
-    from common.data_paths import DATA_DIR, ROOT_DIR, DEFAULT_FIELD, normalize_field_name
+    from common.data_paths import DATA_DIR, ROOT_DIR, DEFAULT_FIELD, normalize_field_name, company_agent_dir, company_name
 except Exception:  # pragma: no cover - standalone fallback
     ROOT_DIR = Path(__file__).resolve().parents[2]
     DATA_DIR = ROOT_DIR / "data"
@@ -43,6 +43,13 @@ _KEY_ALIAS: dict[str, str] = {
     "규제": "규제",
     "희토류": "희토류",
     "헬륨": "헬륨",
+    # TAM/SAM/SOM 시장 규모 (2026-06-08 추가)
+    # _sector_common/macro/ 에 저장되는 통합 요약 파일
+    "market_size_summary": "market_size_summary",
+    # tam_raw / sam_raw 는 sector_common 전용이라 직접 로드하지 않고
+    # market_size_summary에 합산된 형태로 사용한다.
+    # 회사별 SOM (DART API → <회사명>/macro/intake/ 에 저장)
+    "som_intake": "som_intake",
 }
 
 _RAW_PREFIXES = tuple(_KEY_ALIAS.keys())
@@ -90,6 +97,21 @@ def _env_candidate_dirs() -> list[Path]:
     return out
 
 
+def _field_dir_candidates(field: str) -> list[Path]:
+    """Return canonical and zip-escaped field directories without creating duplicates."""
+    decoded = normalize_field_name(field, "반도체")
+    escaped = "".join(f"#U{ord(ch):04x}" if ord(ch) > 127 else ch for ch in decoded)
+    candidates = [DATA_DIR / decoded, DATA_DIR / escaped]
+    out: list[Path] = []
+    seen: set[str] = set()
+    for p in candidates:
+        key = str(p)
+        if key not in seen:
+            seen.add(key)
+            out.append(p)
+    return out
+
+
 def _candidate_input_dirs(input_dir: Path) -> list[Path]:
     """Return candidate macro raw-data directories, best candidates first.
 
@@ -100,13 +122,14 @@ def _candidate_input_dirs(input_dir: Path) -> list[Path]:
     """
     field = normalize_field_name(os.getenv("ALPHAPROVE_DATA_FIELD", str(DEFAULT_FIELD or "반도체")), "반도체")
 
+    field_dirs = _field_dir_candidates(field)
     base_candidates = [
         *(_env_candidate_dirs()),
         input_dir,
         DATA_DIR / "_global_common" / "macro",
-        DATA_DIR / field / "_sector_common" / "macro",
-        DATA_DIR / field / "_sector_common" / "data" / "macro",
-        DATA_DIR / field / "_sector_common" / "data",
+        *[fd / "_sector_common" / "macro" for fd in field_dirs],
+        *[fd / "_sector_common" / "data" / "macro" for fd in field_dirs],
+        *[fd / "_sector_common" / "data" for fd in field_dirs],
         DATA_DIR / "common" / "macro",              # very old compatibility
         ROOT_DIR / "workspace" / "macro_data",      # old workspace compatibility
         ROOT_DIR / "workspace" / "data" / "macro", # old workspace compatibility
@@ -122,6 +145,8 @@ def _candidate_input_dirs(input_dir: Path) -> list[Path]:
                 "**/macro_공통_*.csv",
                 "**/ecos_일별_*.csv",
                 "**/ext_일별_*.csv",
+                # TAM/SAM/SOM 통합 요약 파일도 탐색 대상에 포함
+                "**/market_size_summary_*.csv",
             ]
             seen_parents: set[str] = set()
             for pattern in patterns:
@@ -242,6 +267,19 @@ def _attach_frame(data_dict: Dict[str, pd.DataFrame], raw_key: str, df: pd.DataF
         data_dict["헬륨"] = df.copy()
         return "macro_공통"
 
+    if raw_key == "market_size_summary":
+        # TAM/SAM/SOM 통합 요약.  _sector_common/macro/ 에 위치한 파일.
+        # 연도(year) 컬럼 기반이므로 date alias 처리만 한다.
+        # preprocessor에서 year → date 변환을 담당한다.
+        data_dict["market_size_summary"] = df.copy()
+        return "market_size_summary"
+
+    if raw_key == "som_intake":
+        # 기업별 SOM 분기 매출.  <회사명>/macro/intake/ 에 위치한 파일.
+        # Q4 누적 처리는 preprocessor에서 수행한다.
+        data_dict["som_intake"] = df.copy()
+        return "som_intake"
+
     data_dict[key] = df
     return key
 
@@ -287,6 +325,15 @@ def load_macro_data(input_dir: Path, date: str = "latest", cutoff: str | None = 
         except Exception as e:
             print(f"  {file.name} 로드 실패: {e}")
 
+    # ----------------------------------------------------------------
+    # TAM/SAM/SOM 보조 로드
+    # market_size_summary 는 _sector_common/macro/ 에 있고,
+    # som_intake 는 input_dir 기준 상위의 intake/ 폴더에 있다.
+    # 메인 루프에서 아직 로드되지 않은 경우에만 탐색한다.
+    # ----------------------------------------------------------------
+    _try_load_market_size(data_dict, actual_dir, date, cutoff)
+    _try_load_som_intake(data_dict, actual_dir, date, cutoff)
+
     recognized = [k for k in data_dict if k in _KEY_ALIAS.values()]
     unrecognized = [k for k in data_dict if k not in _KEY_ALIAS.values()]
 
@@ -296,3 +343,100 @@ def load_macro_data(input_dir: Path, date: str = "latest", cutoff: str | None = 
         print(f"  미등록 key (scorer 미사용 가능): {unrecognized}")
 
     return data_dict
+
+
+def _try_load_market_size(
+    data_dict: Dict[str, pd.DataFrame],
+    actual_dir: Path,
+    date: str,
+    cutoff: str | None,
+) -> None:
+    """_sector_common/macro/ 에서 market_size_summary 파일을 탐색·로드한다."""
+    if "market_size_summary" in data_dict:
+        return  # 이미 메인 루프에서 로드됨
+
+    field = normalize_field_name(os.getenv("ALPHAPROVE_DATA_FIELD", str(DEFAULT_FIELD or "반도체")), "반도체")
+    field_dirs = _field_dir_candidates(field)
+    candidate_dirs = [
+        actual_dir,                                              # 혹시 같은 폴더에 있을 경우
+        *[fd / "_sector_common" / "macro" for fd in field_dirs],
+        DATA_DIR / "_global_common" / "macro",
+    ]
+    for d in candidate_dirs:
+        if not d.exists():
+            continue
+        files = sorted(d.glob("market_size_summary_*.csv"), reverse=True)
+        if not files:
+            continue
+        # date 필터 적용 (latest 또는 특정 날짜)
+        target = files[0]
+        if date and date != "latest":
+            matched = [f for f in files if date in f.stem]
+            target = matched[0] if matched else files[0]
+        try:
+            df = _read_csv_safely(target)
+            df.columns = df.columns.map(lambda x: str(x).strip().lower())
+            df["source_file"] = target.name
+            _, file_date = _split_name_and_date(target.stem)
+            df["source_file_date"] = file_date
+            data_dict["market_size_summary"] = df
+            print(f"  market_size_summary 로드 완료 ({len(df)}행 / file={target.name})")
+            return
+        except Exception as e:
+            print(f"  market_size_summary 로드 실패 ({target}): {e}")
+
+
+def _try_load_som_intake(
+    data_dict: Dict[str, pd.DataFrame],
+    actual_dir: Path,
+    date: str,
+    cutoff: str | None,
+) -> None:
+    """<회사명>/macro/intake/ 에서 som_intake 파일을 탐색·로드한다."""
+    if "som_intake" in data_dict:
+        return  # 이미 메인 루프에서 로드됨
+
+    # actual_dir 이 .../macro/intake/ 이거나 .../macro/ 일 수 있다.
+    candidate_dirs = [
+        actual_dir / "intake",
+        actual_dir,
+        actual_dir.parent / "intake",
+    ]
+
+    # Company-aware fallback: runner sets MACRO_COMPANY_DIR/MACRO_COMPANY_NAME.
+    # This is required because raw macro CSVs live in data/_global_common/macro
+    # while company SOM files live in data/<field>/<company>/macro/intake.
+    company_key = os.getenv("MACRO_COMPANY_DIR") or os.getenv("ALPHAPROVE_COMPANY_DIR") or os.getenv("MACRO_COMPANY_NAME")
+    if company_key:
+        try:
+            candidate_dirs.append(company_agent_dir(company_key, "macro", create=False) / "intake")
+        except Exception:
+            pass
+        try:
+            comp_name = company_name(company_key)
+            for fd in _field_dir_candidates(field):
+                candidate_dirs.append(fd / comp_name / "macro" / "intake")
+                candidate_dirs.append(fd / str(company_key) / "macro" / "intake")
+        except Exception:
+            pass
+    for d in candidate_dirs:
+        if not d.exists():
+            continue
+        files = sorted(d.glob("som_intake_*.csv"), reverse=True)
+        if not files:
+            continue
+        target = files[0]
+        if date and date != "latest":
+            matched = [f for f in files if date in f.stem]
+            target = matched[0] if matched else files[0]
+        try:
+            df = _read_csv_safely(target)
+            df.columns = df.columns.map(lambda x: str(x).strip().lower())
+            df["source_file"] = target.name
+            _, file_date = _split_name_and_date(target.stem)
+            df["source_file_date"] = file_date
+            data_dict["som_intake"] = df
+            print(f"  som_intake 로드 완료 ({len(df)}행 / file={target.name})")
+            return
+        except Exception as e:
+            print(f"  som_intake 로드 실패 ({target}): {e}")

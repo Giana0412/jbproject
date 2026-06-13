@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 try:
-    from common.data_paths import DATA_DIR, field_dir, normalize_field_name, safe_name
+    from common.data_paths import DATA_DIR, field_dir, normalize_field_name, safe_name, company_root as canonical_company_root
 except Exception:  # pragma: no cover - isolated execution fallback
     DATA_DIR = Path.cwd() / "data"
 
@@ -32,6 +32,12 @@ try:
 except Exception:  # pragma: no cover - optional literature bridge fallback
     apply_affiliate_fit_literature_bridge = None  # type: ignore
     build_affiliate_fit_literature_metric_value = None  # type: ignore
+
+try:
+    from .group_risk import build_group_risk_assessment, group_risk_source_refs
+except Exception:  # pragma: no cover - optional group risk bridge fallback
+    build_group_risk_assessment = None  # type: ignore
+    group_risk_source_refs = None  # type: ignore
 from .schemas import (
     AGENT_DISPLAY_NAME,
     AGENT_NAME,
@@ -57,7 +63,7 @@ from .schemas import (
     validate_jb_business_packet,
 )
 
-RULES_VERSION = "jb_business_rules_v1.7_internal_control_detail_alignment"
+RULES_VERSION = "jb_business_rules_v2.0_group_risk_top_level_auditor_chair"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 # Internal Agent keys used by agent_summary_file_hints in the intake bundle.
@@ -167,7 +173,12 @@ CONDITION_KEYWORDS: tuple[str, ...] = (
 
 
 def _canonical_company_root(company_dir: str, field: str) -> Path:
-    return field_dir(field, create=True) / safe_name(company_dir, company_dir or "company")
+    """Return canonical display-name company root, e.g. data/반도체/네패스."""
+
+    try:
+        return canonical_company_root(company_dir, field=field, create=True)
+    except Exception:
+        return field_dir(field, create=True) / safe_name(company_dir, company_dir or "company")
 
 
 def infer_intake_bundle_path(*, company_dir: str, field: str = "반도체") -> Path:
@@ -517,14 +528,14 @@ def _router_source_path_for_packet(
     company_dir: str | None = None,
     field: str | None = None,
 ) -> str:
-    """Return a canonical company_dir-based router source path.
+    """Return the canonical display-name router source path.
 
-    Older pipeline runs sometimes placed the router result under the company
-    display name folder, for example ``data/<field>/네패스/...``.  The JB
-    Business packet should still point to the canonical ``company_dir`` folder,
-    for example ``data/<field>/nepes/...``.  If the bundle already contains a
-    router payload but the canonical file is missing, write a copy there so
-    downstream Auditor/Chair steps can follow one stable path.
+    Older pipeline runs sometimes placed 0/1/JB Business outputs under the
+    slug folder, for example ``data/<field>/nepes``.  The canonical folder is
+    now the display-name universe folder, for example ``data/<field>/네패스``.
+    If the bundle already contains a router payload but the canonical file is
+    missing, write a copy there so downstream Auditor/Chair steps can follow
+    one stable path.
     """
 
     company_dir_value = str(company_dir or bundle.get("company_dir") or "").strip()
@@ -834,6 +845,8 @@ def _group_strategy_results(bundle: Mapping[str, Any]) -> dict[str, Any]:
     field_value = normalize_field_name(bundle.get("field") or "반도체", "반도체")
     company_dir_value = str(bundle.get("company_dir") or "").strip()
     if company_dir_value:
+        candidate_paths.append(str(_canonical_company_root(company_dir_value, field_value) / "jb_business" / "group_strategy_results.json"))
+        # Legacy slug folder fallback.
         candidate_paths.append(str(field_dir(field_value, create=False) / safe_name(company_dir_value, company_dir_value) / "jb_business" / "group_strategy_results.json"))
 
     for path_value in candidate_paths:
@@ -1683,6 +1696,386 @@ def _summary_text(precheck: Mapping[str, Any], routing_alignment: RoutingAlignme
     return "JB Business Agent는 계열사별 preliminary candidate opinion을 생성했습니다. " + "; ".join(parts) + f". Router 기준 {joint}."
 
 
+
+# -----------------------------------------------------------------------------
+# Full group-risk integration surfaces for Auditor / Chair / Dashboard
+# -----------------------------------------------------------------------------
+# PATCH_MARKER_JB_GROUP_RISK_FULL_INTEGRATION_START
+
+GROUP_RISK_METRIC_NAMES: tuple[str, ...] = (
+    "group_reputation_risk",
+    "group_regulatory_risk",
+    "group_financial_risk",
+    "group_operational_event_risk",
+    "group_reporting_control_risk",
+    "group_legal_enforcement_risk",
+    "group_market_integrity_disclosure_risk",
+    "group_capital_market_financing_risk",
+)
+
+
+def _dedupe_dict_refs(value: Any) -> list[dict[str, Any]]:
+    refs: list[dict[str, Any]] = []
+    for item in _as_list(value):
+        ref = _as_dict(item)
+        if ref and ref not in refs:
+            refs.append(ref)
+    return refs
+
+
+def _group_risk_block_by_metric_name(group_risk_assessment: Mapping[str, Any], metric_name: str) -> dict[str, Any]:
+    gra = _as_dict(group_risk_assessment)
+    direct_map = {
+        "group_reputation_risk": "reputation_risk",
+        "group_regulatory_risk": "regulatory_risk",
+        "group_financial_risk": "financial_risk",
+    }
+    if metric_name in direct_map:
+        return _as_dict(gra.get(direct_map[metric_name]))
+    for lane in _as_dict(gra.get("risk_only_group_risks")).values():
+        lane_dict = _as_dict(lane)
+        if str(lane_dict.get("metric_name") or "") == metric_name:
+            return lane_dict
+    return {}
+
+
+def _build_group_risk_top_level(group_risk_assessment: Mapping[str, Any]) -> dict[str, Any]:
+    """Normalize all eight group-risk KRI lanes into one top-level block."""
+    gra = _as_dict(group_risk_assessment)
+    lanes: dict[str, Any] = {
+        "reputation_risk": _as_dict(gra.get("reputation_risk")),
+        "regulatory_risk": _as_dict(gra.get("regulatory_risk")),
+        "financial_risk": _as_dict(gra.get("financial_risk")),
+        "risk_only_group_risks": _as_dict(gra.get("risk_only_group_risks")),
+    }
+    source_refs: list[dict[str, Any]] = []
+    followups: list[str] = []
+    data_gaps: list[str] = []
+    for block in [lanes["reputation_risk"], lanes["regulatory_risk"], lanes["financial_risk"], *_as_dict(lanes["risk_only_group_risks"]).values()]:
+        block_dict = _as_dict(block)
+        source_refs.extend(_dedupe_dict_refs(block_dict.get("source_refs")))
+        followups.extend(_str_list(block_dict.get("required_followups")))
+        data_gaps.extend(_str_list(block_dict.get("data_gaps")))
+    source_refs = list(dict.fromkeys([json.dumps(ref, ensure_ascii=False, sort_keys=True) for ref in source_refs]))
+    source_refs = [json.loads(item) for item in source_refs]
+    return {
+        "status": "GROUP_RISK_ASSESSMENT_READY" if gra.get("status") == "GROUP_RISK_ASSESSMENT_READY" else str(gra.get("status") or "GROUP_RISK_ASSESSMENT_READY"),
+        "version": gra.get("version"),
+        "scope": gra.get("scope") or "JB금융지주 그룹 리스크 8개 KRI top-level block",
+        "risk_packet_found": bool(gra.get("risk_packet_found", True)),
+        "risk_packet_path": gra.get("risk_packet_path"),
+        "risk_agent_status": gra.get("risk_agent_status"),
+        "risk_agent_domain_label": gra.get("risk_agent_domain_label"),
+        "risk_agent_domain_signal": gra.get("risk_agent_domain_signal"),
+        **lanes,
+        "kri_metric_names": list(GROUP_RISK_METRIC_NAMES),
+        "source_refs": source_refs,
+        "required_followups": list(dict.fromkeys(_str_list(gra.get("required_followups")) + followups)),
+        "data_gaps": list(dict.fromkeys(_str_list(gra.get("data_gaps")) + data_gaps)),
+        "decision_boundary": gra.get("decision_boundary") or {
+            "final_decision_allowed": False,
+            "owner": "Auditor Step 3~4 and Chair",
+        },
+        "dashboard_usage": "Dashboard can read this top-level block directly without scanning metric_snapshots.",
+        "chair_usage": "Chair should render JB금융지주 그룹 리스크 관제 section from this block.",
+        "auditor_usage": "Auditor validates each KRI lane as a separate group-risk block.",
+    }
+
+
+def _level_rank(level: Any) -> int:
+    return {"insufficient": 0, "neutral": 1, "watch": 2, "caution": 3, "critical": 4}.get(str(level or "").lower(), 0)
+
+
+def _build_group_financial_risk_effect(group_risk_assessment: Mapping[str, Any]) -> dict[str, Any]:
+    financial = _as_dict(_as_dict(group_risk_assessment).get("financial_risk"))
+    level = str(financial.get("risk_level") or "insufficient").lower()
+    reasons = _str_list(financial.get("finance_score_reasons"))
+    metric_overview = _as_dict(financial.get("finance_metric_overview"))
+    source_refs = _dedupe_dict_refs(financial.get("source_refs"))
+    if level == "critical":
+        bank_effect = "supplement_request_candidate"
+        capital_effect = "conditional_or_supplement_request_candidate"
+        group_effect = "group_risk_committee_review_required"
+        severity = "high"
+    elif level == "caution":
+        bank_effect = "conditional_or_supplement_request_candidate"
+        capital_effect = "conditional_candidate_with_collateral_check"
+        group_effect = "group_risk_watch_required"
+        severity = "medium_high"
+    elif level == "watch":
+        bank_effect = "watch_candidate"
+        capital_effect = "watch_candidate"
+        group_effect = "group_monitoring_required"
+        severity = "medium"
+    else:
+        bank_effect = "no_direct_downgrade_candidate"
+        capital_effect = "no_direct_downgrade_candidate"
+        group_effect = "routine_monitoring"
+        severity = "low"
+    reason_text = ", ".join(reasons[:6]) if reasons else "Finance + Risk group KRI"
+    followups = _str_list(financial.get("required_followups"))
+    if level in {"critical", "caution"}:
+        followups.extend([
+            "전북은행·광주은행 여신 검토 시 차입금 만기구조, 차환 가능성, OCF coverage, 담보/보증 보강 조건을 확인한다.",
+            "JB우리캐피탈 설비금융 검토 시 한도 축소, 담보권/보험/소유권, 장비 회수가능성 조건을 병행 확인한다.",
+            "JB금융지주는 평판·규제 리스크와 함께 그룹 리스크 위원회/공동검토 필요 여부를 확인한다.",
+        ])
+    return {
+        "status": "ready" if financial.get("status") == "ready" else "missing",
+        "source_metric": "group_financial_risk",
+        "risk_level": level,
+        "group_signal": financial.get("group_signal"),
+        "candidate_label_effect": financial.get("candidate_label_effect"),
+        "severity": severity,
+        "bank_fit_effect": bank_effect,
+        "capital_fit_effect": capital_effect,
+        "group_fit_effect": group_effect,
+        "reason": reason_text,
+        "finance_score_reasons": reasons,
+        "finance_metric_overview": metric_overview,
+        "required_followups": list(dict.fromkeys(followups)),
+        "source_refs": source_refs,
+        "decision_boundary": {
+            "final_decision_allowed": False,
+            "effect_type": "candidate_label_effect_only",
+            "owner": "Auditor Step 3~4 and Chair",
+            "note": "이 효과는 계열사 후보조건/보완요청 강화를 위한 신호이며, 즉시 부결을 만들지 않는다.",
+        },
+    }
+
+
+def _append_unique_attr(obj: Any, attr: str, text: str) -> None:
+    if not text:
+        return
+    current = getattr(obj, attr, None)
+    if current is None:
+        try:
+            setattr(obj, attr, [text])
+        except Exception:
+            return
+        return
+    if isinstance(current, list):
+        if text not in current:
+            current.append(text)
+    else:
+        try:
+            setattr(obj, attr, list(dict.fromkeys(_str_list(current) + [text])))
+        except Exception:
+            pass
+
+
+def _append_unique_dict_list(obj: dict[str, Any], key: str, text: str) -> None:
+    if not text:
+        return
+    values = _str_list(obj.get(key))
+    if text not in values:
+        values.append(text)
+    obj[key] = values
+
+
+def _set_nested_effect(container: dict[str, Any], key: str, effect: Mapping[str, Any]) -> None:
+    block = container.get(key)
+    if not isinstance(block, dict):
+        return
+    block["group_financial_risk_effect"] = dict(effect)
+    block.setdefault("risk_adjustment_policy", "candidate_label_effect_only; no final rejection by JB Business Agent")
+
+
+def _apply_group_financial_risk_effect_to_packet_inputs(
+    precheck: Mapping[str, Any],
+    affiliate_category_fit: dict[str, Any],
+    group_risk_assessment: Mapping[str, Any],
+) -> dict[str, Any]:
+    effect = _build_group_financial_risk_effect(group_risk_assessment)
+    financial = _as_dict(_as_dict(group_risk_assessment).get("financial_risk"))
+    level = str(effect.get("risk_level") or "insufficient").lower()
+    if effect.get("status") != "ready":
+        return effect
+
+    risk_note = f"그룹 재무 리스크 {level}: {effect.get('reason')}"
+    bank_followup = "그룹 재무 리스크 반영: 은행 여신 검토 시 차입금 만기구조, 차환 가능성, OCF coverage, 담보/보증 보강 조건을 확인한다."
+    capital_followup = "그룹 재무 리스크 반영: 캐피탈 설비금융 검토 시 한도 축소, 담보권/보험/소유권, 장비 회수가능성 조건을 확인한다."
+    group_followup = "그룹 재무 리스크 반영: JB금융지주 관점에서 공동검토·리스크위원회 review 필요 여부를 확인한다."
+
+    if level in {"critical", "caution", "watch"}:
+        for affiliate in ("전북은행", "광주은행"):
+            item = precheck.get(affiliate) if isinstance(precheck, Mapping) else None
+            if item is not None:
+                _append_unique_attr(item, "risk_notes", risk_note)
+                _append_unique_attr(item, "followups", bank_followup)
+                _append_unique_attr(item, "conditions", "재무 리스크 수준에 따라 한도·만기·담보·보증 조건을 보수적으로 조정한다.")
+        item = precheck.get("JB우리캐피탈") if isinstance(precheck, Mapping) else None
+        if item is not None:
+            _append_unique_attr(item, "risk_notes", risk_note)
+            _append_unique_attr(item, "followups", capital_followup)
+            _append_unique_attr(item, "conditions", "설비금융 조건에 담보권 설정, 보험, 소유권, 잔존가치, 선수금 또는 보증 조건을 반영한다.")
+        item = precheck.get("JB금융지주") if isinstance(precheck, Mapping) else None
+        if item is not None:
+            _append_unique_attr(item, "risk_notes", risk_note)
+            _append_unique_attr(item, "followups", group_followup)
+            _append_unique_attr(item, "conditions", "그룹 평판·규제·재무 리스크를 함께 본 뒤 주관 계열사와 공동검토 구조를 확정한다.")
+
+    affiliate_category_fit.setdefault("group_financial_risk_effect", effect)
+    affiliate_category_fit.setdefault("risk_adjustment_effects", {})["group_financial_risk"] = effect
+    _set_nested_effect(affiliate_category_fit, "bank_fit", effect)
+    _set_nested_effect(affiliate_category_fit, "capital_fit", effect)
+    _set_nested_effect(affiliate_category_fit, "group_fit", effect)
+    _set_nested_effect(affiliate_category_fit, "holding_company_fit", effect)
+
+    # Preserve a compact summary for dashboards that do not inspect nested fit maps.
+    affiliate_category_fit.setdefault("group_risk_dashboard_fields", {})["financial_risk"] = {
+        "risk_level": level,
+        "group_signal": financial.get("group_signal"),
+        "finance_points": financial.get("finance_points"),
+        "hard_gate_count": financial.get("hard_gate_count"),
+        "elevated_count": financial.get("elevated_count"),
+        "watch_event_count": financial.get("watch_event_count"),
+        "bank_fit_effect": effect.get("bank_fit_effect"),
+        "capital_fit_effect": effect.get("capital_fit_effect"),
+        "group_fit_effect": effect.get("group_fit_effect"),
+    }
+    return effect
+
+
+def _build_group_risk_auditor_rules(group_risk_assessment: Mapping[str, Any]) -> list[dict[str, Any]]:
+    financial = _as_dict(_as_dict(group_risk_assessment).get("financial_risk"))
+    overview = _as_dict(financial.get("finance_metric_overview"))
+    critical_core_missing = [k for k in ("debt_ratio", "current_ratio", "ocf_coverage", "debt_due_within_1y_ratio") if overview.get(k) in (None, "", "nan", "NaN")]
+    return [
+        {
+            "rule_id": "GFR_CONFLICT_FINANCE_POSITIVE_BUT_GROUP_CRITICAL",
+            "target": "group_financial_risk + finance_bridge",
+            "status": "watch" if financial.get("risk_level") == "critical" and str(financial.get("finance_domain_label") or "").lower() == "positive" else "not_triggered",
+            "failure_action": "Finance positive와 그룹 재무리스크 critical 충돌 사유를 key_risks/Chair에 노출",
+        },
+        {
+            "rule_id": "GFR_CRITICAL_REQUIRES_SOURCE_REFS",
+            "target": "group_financial_risk.source_refs",
+            "status": "pass" if financial.get("risk_level") not in {"critical", "caution"} or bool(_as_list(financial.get("source_refs"))) else "fail",
+            "failure_action": "source_refs 보완 전까지 group_financial_risk를 insufficient로 취급",
+        },
+        {
+            "rule_id": "GFR_CORE_FINANCE_METRICS_NOT_NULL",
+            "target": "group_financial_risk.finance_metric_overview",
+            "status": "pass" if not critical_core_missing else "fail",
+            "missing_metrics": critical_core_missing,
+            "failure_action": "핵심 재무지표 결측 시 Finance 재수집/재실행",
+        },
+        {
+            "rule_id": "GFR_RISK_EVENT_REQUIRES_EVENT_SOURCE",
+            "target": "group_financial_risk.representative_events/source_refs",
+            "status": "pass" if financial.get("risk_level") not in {"critical", "caution"} or bool(_as_list(financial.get("source_refs")) or _as_list(financial.get("representative_events"))) else "fail",
+            "failure_action": "Risk event 근거가 없으면 Risk Agent packet 재검증",
+        },
+        {
+            "rule_id": "CHAIR_INCLUDE_GROUP_FINANCIAL_RISK_IF_CRITICAL",
+            "target": "chair_report",
+            "status": "required" if financial.get("risk_level") == "critical" else "optional",
+            "failure_action": "Chair JB금융지주 그룹 리스크 관제 섹션에 재무 리스크를 강제 삽입",
+        },
+    ]
+
+# PATCH_MARKER_JB_GROUP_RISK_FULL_INTEGRATION_END
+
+
+# -----------------------------------------------------------------------------
+# Portable output sanitizer for group-risk / JB packet source references
+# -----------------------------------------------------------------------------
+# PATCH_MARKER_JB_GROUP_RISK_SAFE_OUTPUT_START
+
+def _portable_project_path(value: Any) -> Any:
+    """Convert local absolute project paths to portable repo-relative paths.
+
+    Examples:
+    - C:\\Agent_6.9\\data\\반도체\\네패스\\risk\\... -> data/반도체/네패스/risk/...
+    - /home/user/team-a-JB-main/data/... -> data/...
+    URLs and ordinary text are preserved.
+    """
+    if not isinstance(value, str):
+        return value
+    raw = value
+    if raw.startswith(("http://", "https://", "mailto:")):
+        return raw
+    s = raw.replace("\\", "/")
+    # Normalize common project-root segments while staying OS agnostic.
+    markers = (
+        "/data/",
+        "/src/",
+        "/scripts/",
+        "/workspace/",
+        "data/",
+        "src/",
+        "scripts/",
+        "workspace/",
+    )
+    for marker in markers:
+        idx = s.find(marker)
+        if idx >= 0:
+            rel = s[idx + (1 if marker.startswith("/") else 0):]
+            return rel.lstrip("/")
+    # As an extra guard, strip well-known Windows drive prefix only when a
+    # repository folder marker follows. Otherwise leave ordinary text intact.
+    lowered = s.lower()
+    for project_marker in ("agent_6.9/", "team-a-jb-main/", "team-a-jb/"):
+        idx = lowered.find(project_marker)
+        if idx >= 0:
+            tail = s[idx + len(project_marker):]
+            for prefix in ("data/", "src/", "scripts/", "workspace/"):
+                pidx = tail.find(prefix)
+                if pidx >= 0:
+                    return tail[pidx:].lstrip("/")
+    return raw
+
+
+def _sanitize_portable_paths(value: Any) -> Any:
+    """Recursively sanitize dict/list/dataclass paths in a packet object."""
+    if isinstance(value, dict):
+        return {k: _sanitize_portable_paths(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_sanitize_portable_paths(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(_sanitize_portable_paths(v) for v in value)
+    if isinstance(value, str):
+        return _portable_project_path(value)
+    # Dataclass packets are mutable; sanitize their attributes in place.
+    fields = getattr(value, "__dataclass_fields__", None)
+    if fields:
+        for field_name in fields:
+            try:
+                setattr(value, field_name, _sanitize_portable_paths(getattr(value, field_name)))
+            except Exception:
+                pass
+        return value
+    return value
+
+
+def _sanitize_group_risk_output_packet(packet: Any) -> Any:
+    """Final safety pass before packet validation/serialization."""
+    packet = _sanitize_portable_paths(packet)
+    # If a prior version already emitted the too-strong wording, normalize it
+    # even inside nested dictionaries/lists.
+    def normalize_label(v: Any) -> Any:
+        if isinstance(v, dict):
+            return {k: normalize_label(val) for k, val in v.items()}
+        if isinstance(v, list):
+            return [normalize_label(x) for x in v]
+        if isinstance(v, tuple):
+            return tuple(normalize_label(x) for x in v)
+        if isinstance(v, str) and v == "reject_candidate":
+            return "group_risk_committee_review_candidate"
+        fields = getattr(v, "__dataclass_fields__", None)
+        if fields:
+            for field_name in fields:
+                try:
+                    setattr(v, field_name, normalize_label(getattr(v, field_name)))
+                except Exception:
+                    pass
+            return v
+        return v
+    return normalize_label(packet)
+
+# PATCH_MARKER_JB_GROUP_RISK_SAFE_OUTPUT_END
+
 def build_jb_business_agent_packet_from_bundle(
     bundle: Mapping[str, Any],
     *,
@@ -1743,6 +2136,32 @@ def build_jb_business_agent_packet_from_bundle(
     group_strategy_source_refs = _group_strategy_source_refs(bundle)
     group_strategy_detail_source_refs = _group_strategy_detail_refs(bundle)
     internal_control_status = _internal_control_collection_status(bundle)
+    group_risk_assessment = (
+        build_group_risk_assessment(
+            bundle,
+            law_policy_alignment={affiliate: item.to_dict() for affiliate, item in law_alignments.items()},
+            internal_control_status=internal_control_status,
+        )
+        if build_group_risk_assessment is not None
+        else {
+            "status": "GROUP_RISK_BRIDGE_UNAVAILABLE",
+            "reputation_risk": {"status": "unavailable", "risk_level": "insufficient", "group_signal": 0.0},
+            "regulatory_risk": {"status": "unavailable", "risk_level": "insufficient", "group_signal": 0.0},
+            "financial_risk": {"status": "deferred"},
+            "risk_only_group_risks": {},
+            "source_refs": [],
+            "required_followups": ["jb_business_agent.group_risk import 실패"],
+            "data_gaps": ["group_risk_bridge_unavailable"],
+        }
+    )
+    group_risk_assessment_top_level = _build_group_risk_top_level(group_risk_assessment)
+    group_financial_risk_effect = _apply_group_financial_risk_effect_to_packet_inputs(
+        precheck,
+        affiliate_category_fit,
+        group_risk_assessment,
+    )
+    group_risk_auditor_rules = _build_group_risk_auditor_rules(group_risk_assessment)
+    group_risk_refs = (group_risk_source_refs(group_risk_assessment) if group_risk_source_refs is not None else [])
     affiliate_category_fit_source_refs = _affiliate_category_fit_source_refs(precheck, group_strategy_source_refs)
     compact_sample_count = sum(
         int(_as_dict(item).get("usable_sample_summary_count") or 0)
@@ -1765,6 +2184,10 @@ def build_jb_business_agent_packet_from_bundle(
         if ref_dict and ref_dict not in source_refs:
             source_refs.append(ref_dict)
     for ref in group_strategy_detail_source_refs:
+        ref_dict = _as_dict(ref)
+        if ref_dict and ref_dict not in source_refs:
+            source_refs.append(ref_dict)
+    for ref in group_risk_refs:
         ref_dict = _as_dict(ref)
         if ref_dict and ref_dict not in source_refs:
             source_refs.append(ref_dict)
@@ -1844,6 +2267,49 @@ def build_jb_business_agent_packet_from_bundle(
             interpretation="내부통제/법령·감독규정·내부통제 기준 정합성 항목의 source_ref, 조문 snippet, 공개문서 snippet 수집 상태를 분리한 Auditor Step 3 확인용 metric",
         ),
         make_metric_snapshot(
+            name="group_reputation_risk",
+            value=_as_dict(group_risk_assessment.get("reputation_risk")),
+            unit="holding_company_reputation_risk",
+            period="current_run",
+            formula="Risk Agent hard_gate/elevated/watch events grouped by reputation metrics",
+            source_refs=_as_list(_as_dict(group_risk_assessment.get("reputation_risk")).get("source_refs")),
+            missing=not bool(_as_dict(group_risk_assessment.get("reputation_risk")).get("status") == "ready"),
+            interpretation="JB금융지주 관점의 평판 리스크 1차 연결 metric. 최종 취급 제한 판단은 Auditor/Chair가 수행한다.",
+        ),
+        make_metric_snapshot(
+            name="group_regulatory_risk",
+            value=_as_dict(group_risk_assessment.get("regulatory_risk")),
+            unit="holding_company_regulatory_risk",
+            period="current_run",
+            formula="Risk Agent regulatory event metrics + JB Business law/internal-control alignment",
+            source_refs=_as_list(_as_dict(group_risk_assessment.get("regulatory_risk")).get("source_refs")),
+            missing=not bool(_as_dict(group_risk_assessment.get("regulatory_risk")).get("status") == "ready"),
+            interpretation="Risk Agent 결과와 JB Business 법령/API·내부통제 alignment를 결합한 규제 리스크 1차 연결 metric. 최종 판단은 Auditor/Chair가 수행한다.",
+        ),
+        make_metric_snapshot(
+            name="group_financial_risk",
+            value=_as_dict(group_risk_assessment.get("financial_risk")),
+            unit="holding_company_financial_risk",
+            period="current_run",
+            formula="Finance Agent repayment/debt-structure/stability metrics + Risk Agent financial-reporting/capital-market events",
+            source_refs=_as_list(_as_dict(group_risk_assessment.get("financial_risk")).get("source_refs")),
+            missing=not bool(_as_dict(group_risk_assessment.get("financial_risk")).get("status") == "ready"),
+            interpretation="기획안 Step 2의 JB금융지주 그룹 리스크 중 재무 리스크를 Finance + Risk 결과로 결합한 Auditor/Chair handoff metric",
+        ),
+        *[
+            make_metric_snapshot(
+                name=str(_as_dict(lane).get("metric_name") or f"group_{lane_key}"),
+                value=_as_dict(lane),
+                unit=str(_as_dict(lane).get("unit") or "risk_agent_only_group_risk"),
+                period="current_run",
+                formula="Risk Agent packet only: hard_gate/elevated/watch events grouped by literature-grounded risk lane",
+                source_refs=_as_list(_as_dict(lane).get("source_refs")),
+                missing=not bool(_as_dict(lane).get("status") == "ready"),
+                interpretation=str(_as_dict(lane).get("interpretation") or "Risk Agent 사건만으로 산출한 문헌 근거형 그룹 리스크 보조 metric"),
+            )
+            for lane_key, lane in _as_dict(group_risk_assessment.get("risk_only_group_risks")).items()
+        ],
+        make_metric_snapshot(
             name="affiliate_category_fit",
             value=affiliate_category_fit,
             unit="affiliate_category_fit_map",
@@ -1899,6 +2365,10 @@ def build_jb_business_agent_packet_from_bundle(
         f"금융통계정보시스템/FISIS source_ref {len(financial_statistics_source_refs)}건을 업권 여력 후보 근거로 연결했다.",
         f"FISIS statisticsInfoSearch compact sample {compact_sample_count}건을 metric snapshot으로 정규화했다.",
         f"JB금융지주 그룹 전략성 public disclosure source_ref {len(group_strategy_source_refs)}건을 기업금융/투자사업 연결성 근거로 연결했다.",
+        f"그룹 평판 리스크는 {_as_dict(group_risk_assessment.get('reputation_risk')).get('risk_level', 'insufficient')}로 1차 연결했다.",
+        f"그룹 규제 리스크는 {_as_dict(group_risk_assessment.get('regulatory_risk')).get('risk_level', 'insufficient')}로 1차 연결했다.",
+        f"그룹 재무 리스크는 {_as_dict(group_risk_assessment.get('financial_risk')).get('risk_level', 'insufficient')}로 Finance + Risk 결과를 결합해 연결했다.",
+        f"Risk Agent만으로 산출한 추가 그룹 리스크 {len(_as_dict(group_risk_assessment.get('risk_only_group_risks')))}개를 문헌 근거형 KRI로 추가했다.",
         "계열사 배분 category fit을 bank_fit/capital_fit/asset_management_fit/investment_fit 4개 축으로 정규화했다.",
         f"최적 담당 계열사 후보는 {affiliate_category_fit.get('optimal_allocation', {}).get('recommended_primary_affiliate', '') or '미정'}로 정규화했다.",
         f"Specialist Agent summary coverage는 {coverage['found_count']}/{coverage['total_count']}이다.",
@@ -1911,10 +2381,32 @@ def build_jb_business_agent_packet_from_bundle(
         key_findings.append("그룹 관제 후보: " + ", ".join(routing_alignment.group_coordinator_candidates))
 
     internal_unresolved = [str(x) for x in _as_list(internal_control_status.get("unresolved_items")) if str(x)]
-    data_gaps = list(dict.fromkeys(all_data_gaps + internal_unresolved))
+    group_risk_gaps = _str_list(group_risk_assessment.get("data_gaps"))
+    group_risk_followups = _str_list(group_risk_assessment.get("required_followups"))
+    risk_only_group_risks = _as_dict(group_risk_assessment.get("risk_only_group_risks"))
+    group_risk_key_risks = (
+        _str_list(_as_dict(group_risk_assessment.get("reputation_risk")).get("key_risks"))
+        + _str_list(_as_dict(group_risk_assessment.get("regulatory_risk")).get("key_risks"))
+        + _str_list(_as_dict(group_risk_assessment.get("financial_risk")).get("key_risks"))
+        + [risk for lane in risk_only_group_risks.values() for risk in _str_list(_as_dict(lane).get("key_risks"))]
+    )
+    data_gaps = list(dict.fromkeys(all_data_gaps + internal_unresolved + group_risk_gaps))
     condition_candidates = list(dict.fromkeys(all_conditions))
-    required_followups = list(dict.fromkeys(all_followups + _as_list(internal_control_status.get("required_followups")) + data_gaps))
-    key_risks = list(dict.fromkeys(all_risks))
+    required_followups = list(
+        dict.fromkeys(
+            all_followups
+            + _as_list(internal_control_status.get("required_followups"))
+            + group_risk_followups
+            + _str_list(group_financial_risk_effect.get("required_followups"))
+            + [
+                f"Auditor group-risk rule 확인: {rule.get('rule_id')} -> {rule.get('failure_action')}"
+                for rule in group_risk_auditor_rules
+                if _as_dict(rule).get("status") in {"fail", "watch", "required"}
+            ]
+            + data_gaps
+        )
+    )
+    key_risks = list(dict.fromkeys(all_risks + group_risk_key_risks))
 
     packet = JBBusinessAgentPacket(
         status="PRELIMINARY_POLICY_PRECHECK_READY",
@@ -1933,6 +2425,9 @@ def build_jb_business_agent_packet_from_bundle(
         financial_statistics_alignment=financial_statistics_alignment,
         group_strategy_alignment=group_strategy_alignment,
         affiliate_category_fit=affiliate_category_fit,
+        group_risk_assessment=group_risk_assessment_top_level,
+        group_financial_risk_effect=group_financial_risk_effect,
+        group_risk_auditor_rules=group_risk_auditor_rules,
         metric_snapshots=metric_snapshots,
         key_findings=key_findings,
         key_risks=key_risks,
@@ -1947,11 +2442,24 @@ def build_jb_business_agent_packet_from_bundle(
             missing_critical_count=missing_critical_count,
             notes=[
                 "JB Business Agent는 최종 판단을 하지 않는다.",
+                "그룹 평판/규제/재무 리스크와 추가 Risk-only 그룹 리스크는 Auditor/Chair로 넘기는 후보 KRI이며 최종 판단이 아니다.",
+                "Finance + Risk 기반 재무 리스크는 Finance Agent 재무비율·상환능력과 Risk Agent 재무보고/자금조달 이벤트를 결합한 그룹 관제 신호다.",
                 "missing_critical_count는 법령/FISIS source_ref 및 required agent summary 부족 기준으로 산정했다. JB Business Agent 자기 자신은 coverage/missing check에서 제외했다.",
             ],
         ),
         source_refs=source_refs,
     )
+    if group_financial_risk_effect:
+        effect_level = str(group_financial_risk_effect.get("risk_level") or "insufficient")
+        effect_summary = (
+            f"그룹 재무 리스크 효과는 {effect_level}이며 "
+            f"은행={group_financial_risk_effect.get('bank_fit_effect')}, "
+            f"캐피탈={group_financial_risk_effect.get('capital_fit_effect')}, "
+            f"지주={group_financial_risk_effect.get('group_fit_effect')}로 후보조건에 반영했다."
+        )
+        if effect_summary not in packet.key_findings:
+            packet.key_findings.append(effect_summary)
+    packet = _sanitize_group_risk_output_packet(packet)
     warnings = validate_jb_business_packet(packet)
     if warnings:
         packet.data_gaps.extend([f"schema_warning: {warning}" for warning in warnings])

@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "sfa_semicon",
+  "company": "SFA반도체",
+  "company_name": "SFA반도체",
+  "field": "반도체",
+  "stock_code": "036540",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:47",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "SFA반도체 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/SFA반도체/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/SFA반도체/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/SFA반도체/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/SFA반도체/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/SFA반도체/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/SFA반도체/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/SFA반도체/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 633,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 633,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 633,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 633,
+    "amount_candidate_numeric_sum_raw_unit": 12141858273.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 633,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=633"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 50,000,000 - 50,000,000 30,000,000 Banco de Oro Unibank 1,184,900 - 1,088,000 1,088,000 중국농업은행 10,981,800 7,390,294 10,017,600 6,796,998 우리은행 4,000,000 - 4,000,000 - 하나은행 10,000,000 - 10,000,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 재고자산 재공품 및 관련보험금 6,000,000 SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "이러한 재분류는 전분기에 보고된 순손익이나 순자산가액에 영향을 미치지 아니합니다. 2.3 연결 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다. (6) 온실가스배출권 당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는 다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 26,797 (7) 소송사건 당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자 (1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), (주)둔포기계, 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. 1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 186,110 - 253,005 - 기타특수관계자 에스에프에이서비스㈜ 115,356 - - - 합계 301,466 - 253,005 - 2) 전분기 (단위 : 천원) 구분 특수관계자명"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 50,000,000 - 50,000,000 30,000,000 Banco de Oro Unibank 1,184,900 - 1,088,000 1,088,000 중국농업은행 10,981,800 7,390,294 10,017,600 6,796,998 우리은행 4,000,000 - 4,000,000 - 하나은행 10,000,000 - 10,000,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 재고자산 재공품 및 관련보험금 6,000,000 SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "이러한 재분류는 전분기에 보고된 순손익이나 순자산가액에 영향을 미치지 아니합니다. 2.3 연결 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다. (6) 온실가스배출권 당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는 다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 26,797 (7) 소송사건 당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자 (1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), (주)둔포기계, 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. 1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 186,110 - 253,005 - 기타특수관계자 에스에프에이서비스㈜ 115,356 - - - 합계 301,466 - 253,005 - 2) 전분기 (단위 : 천원) 구분 특수관계자명"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 50,000,000 - 50,000,000 30,000,000 Banco de Oro Unibank 1,184,900 - 1,088,000 1,088,000 중국농업은행 10,981,800 7,390,294 10,017,600 6,796,998 우리은행 4,000,000 - 4,000,000 - 하나은행 10,000,000 - 10,000,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 재고자산 재공품 및 관련보험금 6,000,000 SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "이러한 재분류는 전분기에 보고된 순손익이나 순자산가액에 영향을 미치지 아니합니다. 2.3 연결 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다. (6) 온실가스배출권 당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는 다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 26,797 (7) 소송사건 당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자 (1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), (주)둔포기계, 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. 1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 186,110 - 253,005 - 기타특수관계자 에스에프에이서비스㈜ 115,356 - - - 합계 301,466 - 253,005 - 2) 전분기 (단위 : 천원) 구분 특수관계자명"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "융한도약정과 일반대출약정 등을 맺고 있으며, 당분기말과 전기말 현재 무역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 30,000,000 - 50,000,000 - Banco de Oro Unibank 1,434,800 - 1,185,500 - 중국농업은행 11,979,600 3,047,466 11,175,600 7,495,336 우리은행 - - 4,000,000 - 하나은행 - - 10,000,000 - KDB산업은행 92,800,000 92,800,000 98,200,000 98,200,000 합계 136,214,400 95,847,466 174,561,100 105,695,336 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 토지,건물 11,266,886 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 134,266,886 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 5,315백만원, 220백만원입니다. ("
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 연결연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다.(1) 종속기업종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다.영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다.연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 134,266,886 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 5,315백만원, 220백만원입니다. (6) 온실가스배출권당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 기초 8,313 무상할당 배출권 31,672 배출량 추정치 37,767 (7) 소송사건당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자(1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다.1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다.1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 235,745 12,500 82,537 - 기타특수관계자 에스에프에이서비스㈜ 130,618 - - - 합계 366,363 12,500 82,537 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "융한도약정과 일반대출약정 등을 맺고 있으며, 당분기말과 전기말 현재 무역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 30,000,000 - 50,000,000 - Banco de Oro Unibank 1,434,800 - 1,185,500 - 중국농업은행 11,979,600 3,047,466 11,175,600 7,495,336 우리은행 - - 4,000,000 - 하나은행 - - 10,000,000 - KDB산업은행 92,800,000 92,800,000 98,200,000 98,200,000 합계 136,214,400 95,847,466 174,561,100 105,695,336 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 토지,건물 11,266,886 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 134,266,886 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 5,315백만원, 220백만원입니다. ("
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 연결연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다.(1) 종속기업종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다.영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다.연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 134,266,886 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 5,315백만원, 220백만원입니다. (6) 온실가스배출권당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 기초 8,313 무상할당 배출권 31,672 배출량 추정치 37,767 (7) 소송사건당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자(1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다.1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다.1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 235,745 12,500 82,537 - 기타특수관계자 에스에프에이서비스㈜ 130,618 - - - 합계 366,363 12,500 82,537 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "융한도약정과 일반대출약정 등을 맺고 있으며, 당분기말과 전기말 현재 무역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 30,000,000 - 50,000,000 - Banco de Oro Unibank 1,434,800 - 1,185,500 - 중국농업은행 11,979,600 3,047,466 11,175,600 7,495,336 우리은행 - - 4,000,000 - 하나은행 - - 10,000,000 - KDB산업은행 92,800,000 92,800,000 98,200,000 98,200,000 합계 136,214,400 95,847,466 174,561,100 105,695,336 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 토지,건물 11,266,886 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 134,266,886 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 5,315백만원, 220백만원입니다. ("
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 연결연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다.(1) 종속기업종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다.영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다.연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 134,266,886 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 5,315백만원, 220백만원입니다. (6) 온실가스배출권당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 기초 8,313 무상할당 배출권 31,672 배출량 추정치 37,767 (7) 소송사건당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자(1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다.1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다.1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 235,745 12,500 82,537 - 기타특수관계자 에스에프에이서비스㈜ 130,618 - - - 합계 366,363 12,500 82,537 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "495,304 2,102,545 17. 우발상황 및 약정사항(1) 연결회사는 수출입은행 등과 무역금융한도약정과 일반대출약정 등을 맺고 있으며, 당분기말과 전기말 현재 무역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 30,000,000 - 30,000,000 - Banco de Oro Unibank 1,344,800 - 1,267,300 - 중국농업은행 11,056,200 - 10,886,400 2,721,600 산업은행 70,600,000 70,600,000 91,000,000 91,000,000 합계 113,001,000 70,600,000 133,153,700 93,721,600 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 토지,건물 10,036,915 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 133,036,915 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,359백만원입니다. (6) 온실가스배출권당분기말 현재"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 연결연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다.(1) 종속기업종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다.영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다.연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "건물 10,036,915 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 133,036,915 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,359백만원입니다. (6) 온실가스배출권당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 29,353 (7) 소송사건당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 18. 특수관계자(1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다.1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다.1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 535,238 - 73,511 - 기타특수관계자 에스에프에이서비스㈜ 149,876 - - - 합계 685,114 - 73,511 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "495,304 2,102,545 17. 우발상황 및 약정사항(1) 연결회사는 수출입은행 등과 무역금융한도약정과 일반대출약정 등을 맺고 있으며, 당분기말과 전기말 현재 무역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 30,000,000 - 30,000,000 - Banco de Oro Unibank 1,344,800 - 1,267,300 - 중국농업은행 11,056,200 - 10,886,400 2,721,600 산업은행 70,600,000 70,600,000 91,000,000 91,000,000 합계 113,001,000 70,600,000 133,153,700 93,721,600 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 토지,건물 10,036,915 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 133,036,915 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,359백만원입니다. (6) 온실가스배출권당분기말 현재"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 연결연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다.(1) 종속기업종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다.영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다.연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "건물 10,036,915 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 133,036,915 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,359백만원입니다. (6) 온실가스배출권당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 29,353 (7) 소송사건당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 18. 특수관계자(1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다.1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다.1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 535,238 - 73,511 - 기타특수관계자 에스에프에이서비스㈜ 149,876 - - - 합계 685,114 - 73,511 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "495,304 2,102,545 17. 우발상황 및 약정사항(1) 연결회사는 수출입은행 등과 무역금융한도약정과 일반대출약정 등을 맺고 있으며, 당분기말과 전기말 현재 무역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 30,000,000 - 30,000,000 - Banco de Oro Unibank 1,344,800 - 1,267,300 - 중국농업은행 11,056,200 - 10,886,400 2,721,600 산업은행 70,600,000 70,600,000 91,000,000 91,000,000 합계 113,001,000 70,600,000 133,153,700 93,721,600 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 토지,건물 10,036,915 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 133,036,915 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,359백만원입니다. (6) 온실가스배출권당분기말 현재"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 연결연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다.(1) 종속기업종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다.영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다.연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "건물 10,036,915 농업은행 재고자산 재공품과 관련보험금 3,000,000 에스케이하이닉스(주) 합계 133,036,915 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,359백만원입니다. (6) 온실가스배출권당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 29,353 (7) 소송사건당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 18. 특수관계자(1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다.1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다.1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 535,238 - 73,511 - 기타특수관계자 에스에프에이서비스㈜ 149,876 - - - 합계 685,114 - 73,511 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "495,304 2,102,545 495,304 2,102,545 17. 우발상황 및 약정사항(1) 연결회사는 수출입은행 등과 무역금융한도약정과 일반대출약정 등을 맺고 있으며, 당분기말과 전기말 현재 무역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 30,000,000 - 30,000,000 - Banco de Oro Unibank 2,639,200 - 1,289,400 - 중국농업은행 - - 10,850,400 - 산업은행 63,400,000 63,400,000 68,800,000 68,800,000 합계 96,039,200 63,400,000 110,939,800 68,800,000 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장ㆍ단기차입금과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지,건물,기계기구 및 관련보험금 120,000,000 산업은행 재고자산 재공품 및 관련보험금 100,000 에스케이하이닉스(주) 합 계 120,100,000 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,197백만원입니다. (6) 온실가스배출권당분기말 현재 무상할당 배출권 및 온실가스 배출량 추정치는 다음"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 연결연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다.(1) 종속기업종속기업은 지배회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다.영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다.연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지,건물,기계기구 및 관련보험금 120,000,000 산업은행 재고자산 재공품 및 관련보험금 100,000 에스케이하이닉스(주) 합 계 120,100,000 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다.(5) 자산취득 및 자본적지출 약정당분기말 현재 발생하지 않은 유형자산의 취득 및 자본적 지출 약정 금액은 1,197백만원입니다. (6) 온실가스배출권당분기말 현재 무상할당 배출권 및 온실가스 배출량 추정치는 다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,375 배출량 추정치 30,335 18. 특수관계자(1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다.1) 지배기업 지배기업 명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다.1) 당분기 (단위 : 천원) 구분 특수관계자 명 매출 등 비유동자산처분 매입 등 비유동자산매입 지배기업 ㈜에스에프에이 1,953,939 - 34,300 - 기타특수관계자 에스에프에이서비스㈜ 148,226 - - - 합 계 2,102,165 - 34,300 - 2) 전분기 (단위 : 천원) 구분 특수관계자 명 매출 등 비유동자산처분 매입 등 "
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "SFA반도체",
+          "stock_code": "036540",
+          "corp_code": "00301246",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000149",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 50,000,000 - 50,000,000 30,000,000 Banco de Oro Unibank 1,184,900 - 1,088,000 1,088,000 중국농업은행 10,981,800 7,390,294 10,017,600 6,796,998 우리은행 4,000,000 - 4,000,000 - 하나은행 10,000,000 - 10,000,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 재고자산 재공품 및 관련보험금 6,000,000 SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다. (6) 온실가스배출권 당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는 다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 26,797 (7) 소송사건 당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자 (1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), (주)둔포기계, 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. 1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 186,110 - 253,005 - 기타특수관계자 에스에프에이서비스㈜ 115,356 - - - 합계 301,466 - 253,005 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 460,575 - 635,061 - 기타특수관계자 에스에프에이서비스㈜ 109,042 - - - 합계 569,617 - 635,061 - (3) 당분기말과 전기말 현재 특수관계자와의 채권ㆍ채무 잔액은 다음과 같습니다. 1) 당분기말 (단위 : 천원) 구분 특수관계자 명 채권 채무 매출채권 기타채권 매입채무 기타채무 지배기업 ㈜에스에프에이 - 69,228 - 581,547 기타특수관계자 에스에프에이서비스(주) - - - 78,300 합계 - 69,228 - 659,847 2) 전기말 (단위 : 천원) 구분 특수관계자 명 채권 채무 매출채권 기타채권 매입채무 기타채무 지배기업 ㈜에스에프에이 - - - 37,969 기타특수관계자 에스에프에이서비스(주) - - - 78,300 합계 - - - 116,269 (4) 자금거래 당분기와 전분기 중 특수관계자와의 중요한 자금거래는 없습니다. (5) 연결회사는 기업 활동의 계획ㆍ운영ㆍ통제에 대하여 중요한 권한과 책임을 가진 등기임원, 비등기임원 및 각 사업부문장을 주요 경영진으로 판단하였으며, 당분기와 전분기 중 주요 경영진에 대한 보상을 위해 지급한 금액은 다음과 같습니다. (단위 : 천원) 구분 당분기 전분기 단기급여 1,963,671 5,153,966 퇴직급여 314,471 322,047 주식보상비용 223,883 116,287 합계 2,502,025 5,592,300 (6) 당분기말 현재 연결회사가 특수관계자를 위하여 제공하고 있는 지급보증내역은 없습니다. (7) 당분기말 현재 연결회사의 자금조달 등을 위하여 제공받고 있는 지급보증내역은 없습니다. (8) 전분기 중 지배기업은 보유중인 제27회 신주인수권부사채의 신주인수권을 행사하여, 사채의 원금으로 주금을 대용납입하였습니다. 20. 영업부문 정보 연결회사는 한국채택국제회계기준 제1108호(영업부문)에 따라 부문에 대한 자원배분의 의사결정과 보고부문의 성과평가를 위하여 최고영업의사결정자가 정기적으로 검토하는 당사 실체 내 단위에 대한 내부보고를 기초로 영업부문을 채택하였습니다. 당사의 보고부문은 단일영업부문입니다. (1) 부문별 손익은 다음과 같습니다. (단위 : 천원) 구분 당분기 전분기 에스에프에이 반도체 SFA SEMICON Philippines Corp. SFA SEMICON (Suzhou) Co., Ltd 에스에프에이 반도체 SFA SEMICON Philippines Corp. SFA SEMICON (Suzhou) Co., Ltd 총 매출액 433,787,345 148,584,778 28,259,002 414,237,409 173,762,286 20,161,839 내부 매출액 (294,310) (147,383,499) - (81,573) (171,788,831) - 순 매출액 433,493,035 1,201,279 28,259,00",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:59"
+        },
+        {
+          "company": "SFA반도체",
+          "stock_code": "036540",
+          "corp_code": "00301246",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000149",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "이러한 재분류는 전분기에 보고된 순손익이나 순자산가액에 영향을 미치지 아니합니다. 2.3 연결 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 제거됩니다. 또한 종속기업의 회계정책은 연결회사에서 채택한 회계정책을 일관성 있게 적용하기 위해 차이가 나는 경우 수정됩니다. 3. 중요한 회계추정 및 가정 연결회사는 미래에 대하여 추정 및 가정을 하고 있습니다. 추정 및 가정은 지속적으로 평가되며, 과거 경험과 현재의 상황에서 합리적으로 예측가능한 미래의 사건과 같은 다른 요소들을 고려하여 이루어집니다. 이러한 회계추정은 실제 결과와 다를 수도있습니다. 분기연결재무제표 작성시 사용된 중요한 회계추정 및 가정은 법인세비용을 결정하는데 사용된 추정의 방법을 제외하고는 전기 연결재무제표의 작성시 적용된 회계추정 및 가정과 동일합니다. 4. 공정가치 당분기 중 연결회사의 금융자산과 금융부채의 공정가치에 영향을 미치는 사업환경 및 경제적인 환경의 유의적인 변동은 없습니다. (1) 금융상품 종류별 공정가치 금융상품의 종류별 장부금액 및 공정가치는 다음과 같습니다. (단위 : 천원) 구분 당분기말 전기말 장부금액 공정가치 장부금액 공정가치 금융자산: 당기손익-공정가치 측정 금융자산(유동) 522,466 522,466 - - 당기손익-공정가치 측정 금융자산(비유동) - - 457,463 457,463 이외 금융상품의 경우 장부금액이 공정가치의 합리적인 근사치이므로 공정가치 공시에서 제외하였습니다. (2) 공정가치 서열체계 1) 공정가치로 측정되는 금융상품은 공정가치 서열체계에 따라 구분되며 정의된 수준들은 다음과 같습니다. - 측정일에 동일한 자산이나 부채에 대해 접근할 수 있는 활성시장의 (조정하지 않은) 공시가격 (수준 1) - 수준 1의 공시가격 외에 자산이나 부채에 대해 직접적으로나 간접적으로 관측할 수 있는 투입변수 (수준 2) - 자산이나 부채에 대한 관측할 수 없는 투입변수 (수준 3) 2) 반복적으로 공정가치로 측정되고 인식된 금융상품의 공정가치 서열체계 구분은 다음과 같습니다. (단위 : 천원) 구분 당분기말 수준 1 수준 2 수준 3 합계 반복적인 공정가치 측정치 당기손익-공정가치 측정 금융자산(유동) - - 522,466 522,466 (단위 : 천원) 구분 전기말 수준 1 수준 2 수준 3 합계 반복적인 공정가치 측정치 당기손익-공정가치 측정 금융자산(비유동) - - 457,463 457,463 (3) 반복적인 공정가치 측정치의 서열체계 수준 간 이동 연 결회사는 금융상품의 공정가치 서열체계 수준 간 이동을 발생시킨 사건이나 상황의 변동이 일어난 날짜에 인식하고 있습니다. 당분기와 전분기 중 금융상품의 각 공정가치 서열처계의 수준 간 이동은 발생하지 아니하였습니다. (4) 가치평가기법 및 투입변수 연결회사는 공정가치 서열체계에서 수준 3으로 분류되는 금융상품의 공정가치에 대하여 다음의 가치평가기법과 투입 변수를 사용하고 있습니다. (단위 : 천원) 구분 당분기말 공정가치 수준 가치평가기법 주요투입변수 당기손익-공정가치 측정 금융자산 수익증권 522,466 3 순자산가치평가기법 해당사항 없음 (단위 : 천원) 구분 전기말 공정가치 수준 가치평가기법 주요투입변수 당기손익-공정가치 측정 금융자산 수익증권 457,463 3 순자산가치평가기법 해당사항 없음 (5) 수준 3으로 분류된 공정가치 측정치의 가치평가과정 연 결회사는 재무보고 목적의 공정가치 측정을 위해 외부전문가를 이용하고 있습니 다. 외부전문가의 공정가치 측정 결과는 재무그룹 담당자에게 직접 보고되며, 연결회사의 결산 일정에 맞추어 공정가치 평가과정 및 그 결과에 대해 재무그룹 담당자와 협의를 하고 있습니다. 5. 범주별 금융상품 (1) 당분기말과 전기말 금융상품 범주별 장부금액은 다음과 같습니다. 1) 당분기말 (단위 : 천원) 구분 당기손익-공정가치 측정 금융자산 상각후원가 측정 금융자산 합계 금융자산: 현금및현금성자산 - 64,084,147 64,084,147 기타금융자산 - 27,997,345 27,997,345 매출채권 - 64,154,698 64,154,698 기타채권 - 4,062,820 4,062,820 당기손익-공정가치 측정 금융자산 522,466 - 522,466 합계 522,46",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:59"
+        },
+        {
+          "company": "SFA반도체",
+          "stock_code": "036540",
+          "corp_code": "00301246",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000149",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다. (6) 온실가스배출권 당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는 다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 26,797 (7) 소송사건 당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자 (1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), (주)둔포기계, 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. 1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 186,110 - 253,005 - 기타특수관계자 에스에프에이서비스㈜ 115,356 - - - 합계 301,466 - 253,005 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 460,575 - 635,061 - 기타특수관계자 에스에프에이서비스㈜ 109,042 - - - 합계 569,617 - 635,061 - (3) 당분기말과 전기말 현재 특수관계자와의 채권ㆍ채무 잔액은 다음과 같습니다. 1) 당분기말 (단위 : 천원) 구분 특수관계자 명 채권 채무 매출채권 기타채권 매입채무 기타채무 지배기업 ㈜에스에프에이 - 69,228 - 581,547 기타특수관계자 에스에프에이서비스(주) - - - 78,300 합계 - 69,228 - 659,847 2) 전기말 (단위 : 천원) 구분 특수관계자 명 채권 채무 매출채권 기타채권 매입채무 기타채무 지배기업 ㈜에스에프에이 - - - 37,969 기타특수관계자 에스에프에이서비스(주) - - - 78,300 합계 - - - 116,269 (4) 자금거래 당분기와 전분기 중 특수관계자와의 중요한 자금거래는 없습니다. (5) 연결회사는 기업 활동의 계획ㆍ운영ㆍ통제에 대하여 중요한 권한과 책임을 가진 등기임원, 비등기임원 및 각 사업부문장을 주요 경영진으로 판단하였으며, 당분기와 전분기 중 주요 경영진에 대한 보상을 위해 지급한 금액은 다음과 같습니다. (단위 : 천원) 구분 당분기 전분기 단기급여 1,963,671 5,153,966 퇴직급여 314,471 322,047 주식보상비용 223,883 116,287 합계 2,502,025 5,592,300 (6) 당분기말 현재 연결회사가 특수관계자를 위하여 제공하고 있는 지급보증내역은 없습니다. (7) 당분기말 현재 연결회사의 자금조달 등을 위하여 제공받고 있는 지급보증내역은 없습니다. (8) 전분기 중 지배기업은 보유중인 제27회 신주인수권부사채의 신주인수권을 행사하여, 사채의 원금으로 주금을 대용납입하였습니다. 20. 영업부문 정보 연결회사는 한국채택국제회계기준 제1108호(영업부문)에 따라 부문에 대한 자원배분의 의사결정과 보고부문의 성과평가를 위하여 최고영업의사결정자가 정기적으로 검토하는 당사 실체 내 단위에 대한 내부보고를 기초로 영업부문을 채택하였습니다. 당사의 보고부문은 단일영업부문입니다. (1) 부문별 손익은 다음과 같습니다. (단위 : 천원) 구분 당분기 전분기 에스에프에이 반도체 SFA SEMICON Philippines Corp. SFA SEMICON (Suzhou) Co., Ltd 에스에프에이 반도체 SFA SEMICON Philippines Corp. SFA SEMICON (Suzhou) Co., Ltd 총 매출액 433,787,345 148,584,778 28,259,002 414,237,409 173,762,286 20,161,839 내부 매출액 (294,310) (147,383,499) - (81,573) (171,788,831) - 순 매출액 433,493,035 1,201,279 28,259,002 414,155,836 1,973,455 20,161,839 영업이익 34,060,832 14,170,678 1,856,649 10,095,043 13,303,096 909,399 (2) 당 분기 와 전 분기 의 지역 별 매출은 다음과 같습니다. (단위 : 천원) 구분 당 분기 전 분기 국내매출(*) 406,513,451 401,028,194 미국 36,576,130 26,490,995 동남아 5,017,367 1,622,962 일본 315,018 401,299 기타 11,561,059 6,747,680 합계 459,983,025 436,291,130 (*) 국내매출은 Local L/C가 포함된 금액입니다. (3) 당분기와 전분기 중 연결회사 매출액의 10% 이상을 차지하는 주요 외부고객과 관련된 정보는 다음과 같습니다. (단위 : 천원) 회사명 매출 등 매입 등 채권 등 채무 등 당분기 전분기 당분기 전분기 당분기말 전기말 당분기말 전기말 삼성전자(주) 356,373,974 337,809,270 2,621,323 1,827,885 46,555,362 33,605,165 1,159,871 384,854 21 .영업",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:59"
+        },
+        {
+          "company": "SFA반도체",
+          "stock_code": "036540",
+          "corp_code": "00301246",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000149",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 50,000,000 - 50,000,000 30,000,000 Banco de Oro Unibank 1,184,900 - 1,088,000 1,088,000 중국농업은행 10,981,800 7,390,294 10,017,600 6,796,998 우리은행 4,000,000 - 4,000,000 - 하나은행 10,000,000 - 10,000,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가 장기차입금 및 재공품과 관련하여 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 지급보증대상 보증내용 보증금액 보증처 유형자산 토지, 건물, 기계기구 및 관련보험금 120,000,000 산업은행 재고자산 재공품 및 관련보험금 6,000,000 SK하이닉스 토지,건물 관련 보험금 10,687,524 농업은행 합계 136,687,524 (4) 연결회사는 고객사가 제공한 공급자재, 장비 등 고객사 재산에 대한 멸실, 훼손,도난 등 위험을 보호하기 위하여 동산종합보험에 가입하고 있습니다. (5) 자산취득 및 자본적지출 약정 당분기말 현재 발생하지 않은 유형자산과 무형자산의 취득 및 자본적 지출 약정 금액은 각각 158백만원, 59백만원 입니다. (6) 온실가스배출권 당분기말 현재 당기 이행연도에 대한 무상할당 배출권 및 온실가스 배출량 추정치는 다음과 같습니다. (단위 : tCO2eq) 구분 당분기말 무상할당 배출권 31,672 배출량 추정치 26,797 (7) 소송사건 당분기말 현재 연결회사가 진행중인 중요한 소송사건은 존재하지 아니합니다. 19. 특수관계자 (1) 당분기말과 전기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 1) 지배기업 지배기업명 지분율(%) 당분기말 전기말 (주)에스에프에이 54.95 54.95 2) 연결회사와 매출 등 거래 또는 채권, 채무 잔액이 있는 기타 특수관계자 구분 회사명 기타특수관계자 비케이이엔티(주), (주)둔포기계, 에스에프에이서비스(주) (2) 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. 1) 당분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 186,110 - 253,005 - 기타특수관계자 에스에프에이서비스㈜ 115,356 - - - 합계 301,466 - 253,005 - 2) 전분기 (단위 : 천원) 구분 특수관계자명 매출 등 비유동자산 처분 매입 등 비유동자산 매입 지배기업 ㈜에스에프에이 460,575 - 635,061 - 기타특수관계자 에스에프에이서비스㈜ 109,042 - - - 합계 569,617 - 635,061 - (3) 당분기말과 전기말 현재 특수관계자와의 채권ㆍ채무 잔액은 다음과 같습니다. 1) 당분기말 (단위 : 천원) 구분 특수관계자 명 채권 채무 매출채권 기타채권 매입채무 기타채무 지배기업 ㈜에스에프에이 - 69,228 - 581,547 기타특수관계자 에스에프에이서비스(주) - - - 78,300 합계 - 69,228 - 659,847 2) 전기말 (단위 : 천원) 구분 특수관계자 명 채권 채무 매출채권 기타채권 매입채무 기타채무 지배기업 ㈜에스에프에이 - - - 37,969 기타특수관계자 에스에프에이서비스(주) - - - 78,300 합계 - - - 116,269 (4) 자금거래 당분기와 전분기 중 특수관계자와의 중요한 자금거래는 없습니다. (5) 연결회사는 기업 활동의 계획ㆍ운영ㆍ통제에 대하여 중요한 권한과 책임을 가진 등기임원, 비등기임원 및 각 사업부문장을 주요 경영진으로 판단하였으며, 당분기와 전분기 중 주요 경영진에 대한 보상을 위해 지급한 금액은 다음과 같습니다. (단위 : 천원) 구분 당분기 전분기 단기급여 1,963,671 5,153,966 퇴직급여 314,471 322,047 주식보상비용 223,883 116,287 합계 2,502,025 5,592,300 (6) 당분기말 현재 연결회사가 특수관계자를 위하여 제공하고 있는 지급보증내역은 없습니다. (7) 당분기말 현재 연결회사의 자금조달 등을 위하여 제공받고 있는 지급보증내역은 없습니다. (8) 전분기 중 지배기업은 보유중인 제27회 신주인수권부사채의 신주인수권을 행사하여, 사채의 원금으로 주금을 대용납입하였습니다. 20. 영업부문 정보 연결회사는 한국채택국제회계기준 제1108호(영업부문)에 따라 부문에 대한 자원배분의 의사결정과 보고부문의 성과평가를 위하여 최고영업의사결정자가 정기적으로 검토하는 당사 실체 내 단위에 대한 내부보고를 기초로 영업부문을 채택하였습니다. 당사의 보고부문은 단일영업부문입니다. (1) 부문별 손익은 다음과 같습니다. (단위 : 천원) 구분 당분기 전분기 에스에프에이 반도체 SFA SEMICON Philippines Corp. SFA SEMICON (Suzhou) Co., Ltd 에스에프에이 반도체 SFA SEMICON Philippines Corp. SFA SEMICON (Suzhou) Co., Ltd 총 매출액 433,787,345 148,584,778 28,259,002 414,237,409 173,762,286 20,161,839 내부 매출액 (294,310) (147,383,499) - (81,573) (171,788,831) - 순 매출액 433,493,035 1,201,279 28,259,00",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:01:02"
+        },
+        {
+          "company": "SFA반도체",
+          "stock_code": "036540",
+          "corp_code": "00301246",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000149",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "이러한 재분류는 전분기에 보고된 순손익이나 순자산가액에 영향을 미치지 아니합니다. 2.3 연결 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 지배기업이 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대해 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식됩니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 제거됩니다. 또한 종속기업의 회계정책은 연결회사에서 채택한 회계정책을 일관성 있게 적용하기 위해 차이가 나는 경우 수정됩니다. 3. 중요한 회계추정 및 가정 연결회사는 미래에 대하여 추정 및 가정을 하고 있습니다. 추정 및 가정은 지속적으로 평가되며, 과거 경험과 현재의 상황에서 합리적으로 예측가능한 미래의 사건과 같은 다른 요소들을 고려하여 이루어집니다. 이러한 회계추정은 실제 결과와 다를 수도있습니다. 분기연결재무제표 작성시 사용된 중요한 회계추정 및 가정은 법인세비용을 결정하는데 사용된 추정의 방법을 제외하고는 전기 연결재무제표의 작성시 적용된 회계추정 및 가정과 동일합니다. 4. 공정가치 당분기 중 연결회사의 금융자산과 금융부채의 공정가치에 영향을 미치는 사업환경 및 경제적인 환경의 유의적인 변동은 없습니다. (1) 금융상품 종류별 공정가치 금융상품의 종류별 장부금액 및 공정가치는 다음과 같습니다. (단위 : 천원) 구분 당분기말 전기말 장부금액 공정가치 장부금액 공정가치 금융자산: 당기손익-공정가치 측정 금융자산(유동) 522,466 522,466 - - 당기손익-공정가치 측정 금융자산(비유동) - - 457,463 457,463 이외 금융상품의 경우 장부금액이 공정가치의 합리적인 근사치이므로 공정가치 공시에서 제외하였습니다. (2) 공정가치 서열체계 1) 공정가치로 측정되는 금융상품은 공정가치 서열체계에 따라 구분되며 정의된 수준들은 다음과 같습니다. - 측정일에 동일한 자산이나 부채에 대해 접근할 수 있는 활성시장의 (조정하지 않은) 공시가격 (수준 1) - 수준 1의 공시가격 외에 자산이나 부채에 대해 직접적으로나 간접적으로 관측할 수 있는 투입변수 (수준 2) - 자산이나 부채에 대한 관측할 수 없는 투입변수 (수준 3) 2) 반복적으로 공정가치로 측정되고 인식된 금융상품의 공정가치 서열체계 구분은 다음과 같습니다. (단위 : 천원) 구분 당분기말 수준 1 수준 2 수준 3 합계 반복적인 공정가치 측정치 당기손익-공정가치 측정 금융자산(유동) - - 522,466 522,466 (단위 : 천원) 구분 전기말 수준 1 수준 2 수준 3 합계 반복적인 공정가치 측정치 당기손익-공정가치 측정 금융자산(비유동) - - 457,463 457,463 (3) 반복적인 공정가치 측정치의 서열체계 수준 간 이동 연 결회사는 금융상품의 공정가치 서열체계 수준 간 이동을 발생시킨 사건이나 상황의 변동이 일어난 날짜에 인식하고 있습니다. 당분기와 전분기 중 금융상품의 각 공정가치 서열처계의 수준 간 이동은 발생하지 아니하였습니다. (4) 가치평가기법 및 투입변수 연결회사는 공정가치 서열체계에서 수준 3으로 분류되는 금융상품의 공정가치에 대하여 다음의 가치평가기법과 투입 변수를 사용하고 있습니다. (단위 : 천원) 구분 당분기말 공정가치 수준 가치평가기법 주요투입변수 당기손익-공정가치 측정 금융자산 수익증권 522,466 3 순자산가치평가기법 해당사항 없음 (단위 : 천원) 구분 전기말 공정가치 수준 가치평가기법 주요투입변수 당기손익-공정가치 측정 금융자산 수익증권 457,463 3 순자산가치평가기법 해당사항 없음 (5) 수준 3으로 분류된 공정가치 측정치의 가치평가과정 연 결회사는 재무보고 목적의 공정가치 측정을 위해 외부전문가를 이용하고 있습니 다. 외부전문가의 공정가치 측정 결과는 재무그룹 담당자에게 직접 보고되며, 연결회사의 결산 일정에 맞추어 공정가치 평가과정 및 그 결과에 대해 재무그룹 담당자와 협의를 하고 있습니다. 5. 범주별 금융상품 (1) 당분기말과 전기말 금융상품 범주별 장부금액은 다음과 같습니다. 1) 당분기말 (단위 : 천원) 구분 당기손익-공정가치 측정 금융자산 상각후원가 측정 금융자산 합계 금융자산: 현금및현금성자산 - 64,084,147 64,084,147 기타금융자산 - 27,997,345 27,997,345 매출채권 - 64,154,698 64,154,698 기타채권 - 4,062,820 4,062,820 당기손익-공정가치 측정 금융자산 522,466 - 522,466 합계 522,46",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:01:02"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 633,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "SFA반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000149",
+          "note_type": "collateral",
+          "raw_amount": "50,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "50000000",
+          "context_excerpt": "역금융한도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 50,000,000 - 50,000,000 30,000,000 Banco de Oro Unibank 1,184,900 - 1,088,000 1,088,000 중국농",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "SFA반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000149",
+          "note_type": "collateral",
+          "raw_amount": "50,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "50000000",
+          "context_excerpt": "도 등의 약정내용은 다음과 같습니다. (단위 : 천원) 금융기관 당분기말 전기말 한도액 실행액 한도액 실행액 수출입은행 50,000,000 - 50,000,000 30,000,000 Banco de Oro Unibank 1,184,900 - 1,088,000 1,088,000 중국농업은행 10,981,80",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "SFA반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000149",
+          "note_type": "collateral",
+          "raw_amount": "100,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "100000000",
+          "context_excerpt": "00 - 하나은행 10,000,000 - 10,000,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "SFA반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000149",
+          "note_type": "collateral",
+          "raw_amount": "176,166,700",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "176166700",
+          "context_excerpt": "0,000 - 10,000,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "SFA반도체",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000149",
+          "note_type": "collateral",
+          "raw_amount": "107,390,294",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "107390294",
+          "context_excerpt": "00,000 - KDB산업은행 100,000,000 100,000,000 100,000,000 100,000,000 합계 176,166,700 107,390,294 175,105,600 137,884,998 (2) 연결회사의 타회사에 대한 지급보증 및 담보제공내역은 없습니다. (3) 당분기말 현재 연결회사가",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/SFA반도체/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/SFA반도체/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/SFA반도체/credit_collateral/sfa_semicon_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/SFA반도체/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/SFA반도체/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/SFA반도체/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

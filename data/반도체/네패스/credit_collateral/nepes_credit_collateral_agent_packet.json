@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "nepes",
+  "company": "네패스",
+  "company_name": "네패스",
+  "field": "반도체",
+  "stock_code": "033640",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:32",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "네패스 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/네패스/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/네패스/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/네패스/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/네패스/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/네패스/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/네패스/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/네패스/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/네패스/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/네패스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/네패스/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/네패스/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 426,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 426,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 426,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 426,
+    "amount_candidate_numeric_sum_raw_unit": 53383013847.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 426,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=426"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "보험회사 재산종합보험 건물,기계장치,기타의유형자산등 278,068,603 109,437 2021.9.29 ~ 2022.9.29 메리츠화재보험 재산종합보험 기계장치 등 217,420,545 40,086 재산종합보험 기계장치 등 4,970,514 1,956 산업재해보상보험 생산물책임보험 5,000,000 64,943 2021.9.29 ~ 2022.9.29 재산종합보험 토지,건물등 123,573,861 22,077 2020.11.25~ 2021.11.25 - 합 계 629,033,523 238,499 - - 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,305,390 공장토지(오창1.2) 4,361,219 JPY 5,000,000,000 22,000,000 35,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 34,433,216 기계장치(오창1.2) 61,414,508 기계장치(아크) 89,670,303 129,433,390 한국산업은행 장/단기 차입금 담보 기계장치(아크) 30,464,076 24,000"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- (4,121,936) 순금융수익(비용) 1,970,254 (14,683,100) 36. 법인세비용 당분기 및 전분기 중 법인세비용(이익)의 구성내역은 다음과 같습니다. (단위 : 천원) 구 분 당 분 기 전 분 기 당기 법인세부담액(주민세포함) 5,547,263 1,844,181 (±) 일시적차이로 인한 이연법인세 변동액 (1,300,811) (5,316,145) (＝) 총 법인세효과 4,246,452 (3,471,964) (±) 자본에 직접 반영된 법인세비용 - 30,532 (＝) 계속사업손익법인세비용 4,246,452 (3,441,432) 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 37. 특수관계자 공시 가. 특수관계자 현황 관 계 지배.종속회사의 명칭 최상위지배회사 (주)네패스 종속회사 (주)네패스아크 , (주)네패스라웨 , (주)네패스야하드 , (주)네패스엘이디 , Nepes Energy Holdings Ltd. , Nepes US, Inc. , PT.NEPES ABADI INDONESIA , nepes Hokmah 관계기업 이리도스(주), Nepes Air Tech , Jiangsu nepes Semiconductor Co., Ltd , (주)에이엘텍 , Deca Technologies Inc 유의적인 영향력을 행사하는 기업 아이비케이비엔더블유 기술금융 2018 사모투자 합자회사(*1) 비엔더블류 기술혁신 사모투자합자회사(*1), 케이디비중소중견메자닌 사모투자합자회사(*1) 기타 특수관"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "보험회사 재산종합보험 건물,기계장치,기타의유형자산등 278,068,603 109,437 2021.9.29 ~ 2022.9.29 메리츠화재보험 재산종합보험 기계장치 등 217,420,545 40,086 재산종합보험 기계장치 등 4,970,514 1,956 산업재해보상보험 생산물책임보험 5,000,000 64,943 2021.9.29 ~ 2022.9.29 재산종합보험 토지,건물등 123,573,861 22,077 2020.11.25~ 2021.11.25 - 합 계 629,033,523 238,499 - - 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,305,390 공장토지(오창1.2) 4,361,219 JPY 5,000,000,000 22,000,000 35,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 34,433,216 기계장치(오창1.2) 61,414,508 기계장치(아크) 89,670,303 129,433,390 한국산업은행 장/단기 차입금 담보 기계장치(아크) 30,464,076 24,000"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- (4,121,936) 순금융수익(비용) 1,970,254 (14,683,100) 36. 법인세비용 당분기 및 전분기 중 법인세비용(이익)의 구성내역은 다음과 같습니다. (단위 : 천원) 구 분 당 분 기 전 분 기 당기 법인세부담액(주민세포함) 5,547,263 1,844,181 (±) 일시적차이로 인한 이연법인세 변동액 (1,300,811) (5,316,145) (＝) 총 법인세효과 4,246,452 (3,471,964) (±) 자본에 직접 반영된 법인세비용 - 30,532 (＝) 계속사업손익법인세비용 4,246,452 (3,441,432) 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 37. 특수관계자 공시 가. 특수관계자 현황 관 계 지배.종속회사의 명칭 최상위지배회사 (주)네패스 종속회사 (주)네패스아크 , (주)네패스라웨 , (주)네패스야하드 , (주)네패스엘이디 , Nepes Energy Holdings Ltd. , Nepes US, Inc. , PT.NEPES ABADI INDONESIA , nepes Hokmah 관계기업 이리도스(주), Nepes Air Tech , Jiangsu nepes Semiconductor Co., Ltd , (주)에이엘텍 , Deca Technologies Inc 유의적인 영향력을 행사하는 기업 아이비케이비엔더블유 기술금융 2018 사모투자 합자회사(*1) 비엔더블류 기술혁신 사모투자합자회사(*1), 케이디비중소중견메자닌 사모투자합자회사(*1) 기타 특수관"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "보험회사 재산종합보험 건물,기계장치,기타의유형자산등 278,068,603 109,437 2021.9.29 ~ 2022.9.29 메리츠화재보험 재산종합보험 기계장치 등 217,420,545 40,086 재산종합보험 기계장치 등 4,970,514 1,956 산업재해보상보험 생산물책임보험 5,000,000 64,943 2021.9.29 ~ 2022.9.29 재산종합보험 토지,건물등 123,573,861 22,077 2020.11.25~ 2021.11.25 - 합 계 629,033,523 238,499 - - 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,305,390 공장토지(오창1.2) 4,361,219 JPY 5,000,000,000 22,000,000 35,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 34,433,216 기계장치(오창1.2) 61,414,508 기계장치(아크) 89,670,303 129,433,390 한국산업은행 장/단기 차입금 담보 기계장치(아크) 30,464,076 24,000"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- (4,121,936) 순금융수익(비용) 1,970,254 (14,683,100) 36. 법인세비용 당분기 및 전분기 중 법인세비용(이익)의 구성내역은 다음과 같습니다. (단위 : 천원) 구 분 당 분 기 전 분 기 당기 법인세부담액(주민세포함) 5,547,263 1,844,181 (±) 일시적차이로 인한 이연법인세 변동액 (1,300,811) (5,316,145) (＝) 총 법인세효과 4,246,452 (3,471,964) (±) 자본에 직접 반영된 법인세비용 - 30,532 (＝) 계속사업손익법인세비용 4,246,452 (3,441,432) 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 37. 특수관계자 공시 가. 특수관계자 현황 관 계 지배.종속회사의 명칭 최상위지배회사 (주)네패스 종속회사 (주)네패스아크 , (주)네패스라웨 , (주)네패스야하드 , (주)네패스엘이디 , Nepes Energy Holdings Ltd. , Nepes US, Inc. , PT.NEPES ABADI INDONESIA , nepes Hokmah 관계기업 이리도스(주), Nepes Air Tech , Jiangsu nepes Semiconductor Co., Ltd , (주)에이엘텍 , Deca Technologies Inc 유의적인 영향력을 행사하는 기업 아이비케이비엔더블유 기술금융 2018 사모투자 합자회사(*1) 비엔더블류 기술혁신 사모투자합자회사(*1), 케이디비중소중견메자닌 사모투자합자회사(*1) 기타 특수관"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사보험 39,700,000 31,840 2022.1.25 ~ 2023.2.28 DB손해보험 100% 재산종합보험 건물, 토지, 기계장치 123,573,861 45,030 2021.11.26~ 2022.11.25 메리츠해상화재보험 재산종합보험 기계장치,기타의유형자산등 12,277,147 4,429 2022.9.29 ~ 2023.9.29 DB손해보험 산업재해보상보험 생산물책임보험 5,000,000 621,274 2022.9.08 ~ 2023.9.08 메리츠 화재보험 합 계 924,057,182 988,713 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,0002,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 17,757,546 기계장치(음성) 5,931,180 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,227,527 공장토지(오창1.2) 4,361,219 JPY 5,000,000,00022,000,00035,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 35,218,761 기계장치(오창1.2) 95,671,024 기계장치(아크) 115,204,292 190,544,720 한국산업은행 장/단기 차입금 담보 기계장치(아크) 21,564,325 24,000"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2 1,890,896 합 계 153,929,478 37,512,412 191,441,890 39,817,057 42,117,215 이월세액공제 1,445,216 10,865,874 이연법인세 미인식 (35,694,497) (41,893,570) 이연법인세자산 인식액 5,567,776 11,092,649 이연법인세부채 인식액 - (3,130) 마. 이연법인세자산(부채)로 인식하지 않은 차감(가산)할 일시적차이의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당 분 기 말 전 기 말 종속회사 투자지분 14,791,849 14,905,316 차감할 일시적 차이 12,826,022 12,824,733 미사용결손금 141,064,222 141,065,460 이월세액공제 4,976,729 4,758,558 36. 특수관계자 공시가. 특수관계자 현황 관 계 지배.종속회사의 명칭 최상위지배회사 (주)네패스 종속회사 (주)네패스아크 , (주)네패스라웨 , (주)네패스야하드 , Nepes US, Inc. , PT.NEPES ABADI INDONESIA , nepes Hokmah , nepes hayyim, Nepes Air Tech 관계기업 이리도스(주),Jiangsu nepes Semiconductor Co., Ltd , (주)에이엘텍 ,Deca Technologies Inc 유의적인 영향력을 행사하는 기업(*1) 아이비케이비엔더블유 기술금융 2018 사모투자 합자회사, 비엔더블류 기술혁신 사모투자합자회사, 케이디비중소중견메자닌 사모투자합자회사에스지코어 유한회사, 한투에스지제이호 유한회사, 에스케이에스한국투자제1호사모투자"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사보험 39,700,000 31,840 2022.1.25 ~ 2023.2.28 DB손해보험 100% 재산종합보험 건물, 토지, 기계장치 123,573,861 45,030 2021.11.26~ 2022.11.25 메리츠해상화재보험 재산종합보험 기계장치,기타의유형자산등 12,277,147 4,429 2022.9.29 ~ 2023.9.29 DB손해보험 산업재해보상보험 생산물책임보험 5,000,000 621,274 2022.9.08 ~ 2023.9.08 메리츠 화재보험 합 계 924,057,182 988,713 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,0002,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 17,757,546 기계장치(음성) 5,931,180 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,227,527 공장토지(오창1.2) 4,361,219 JPY 5,000,000,00022,000,00035,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 35,218,761 기계장치(오창1.2) 95,671,024 기계장치(아크) 115,204,292 190,544,720 한국산업은행 장/단기 차입금 담보 기계장치(아크) 21,564,325 24,000"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2 1,890,896 합 계 153,929,478 37,512,412 191,441,890 39,817,057 42,117,215 이월세액공제 1,445,216 10,865,874 이연법인세 미인식 (35,694,497) (41,893,570) 이연법인세자산 인식액 5,567,776 11,092,649 이연법인세부채 인식액 - (3,130) 마. 이연법인세자산(부채)로 인식하지 않은 차감(가산)할 일시적차이의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당 분 기 말 전 기 말 종속회사 투자지분 14,791,849 14,905,316 차감할 일시적 차이 12,826,022 12,824,733 미사용결손금 141,064,222 141,065,460 이월세액공제 4,976,729 4,758,558 36. 특수관계자 공시가. 특수관계자 현황 관 계 지배.종속회사의 명칭 최상위지배회사 (주)네패스 종속회사 (주)네패스아크 , (주)네패스라웨 , (주)네패스야하드 , Nepes US, Inc. , PT.NEPES ABADI INDONESIA , nepes Hokmah , nepes hayyim, Nepes Air Tech 관계기업 이리도스(주),Jiangsu nepes Semiconductor Co., Ltd , (주)에이엘텍 ,Deca Technologies Inc 유의적인 영향력을 행사하는 기업(*1) 아이비케이비엔더블유 기술금융 2018 사모투자 합자회사, 비엔더블류 기술혁신 사모투자합자회사, 케이디비중소중견메자닌 사모투자합자회사에스지코어 유한회사, 한투에스지제이호 유한회사, 에스케이에스한국투자제1호사모투자"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사보험 39,700,000 31,840 2022.1.25 ~ 2023.2.28 DB손해보험 100% 재산종합보험 건물, 토지, 기계장치 123,573,861 45,030 2021.11.26~ 2022.11.25 메리츠해상화재보험 재산종합보험 기계장치,기타의유형자산등 12,277,147 4,429 2022.9.29 ~ 2023.9.29 DB손해보험 산업재해보상보험 생산물책임보험 5,000,000 621,274 2022.9.08 ~ 2023.9.08 메리츠 화재보험 합 계 924,057,182 988,713 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,0002,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 17,757,546 기계장치(음성) 5,931,180 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,227,527 공장토지(오창1.2) 4,361,219 JPY 5,000,000,00022,000,00035,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 35,218,761 기계장치(오창1.2) 95,671,024 기계장치(아크) 115,204,292 190,544,720 한국산업은행 장/단기 차입금 담보 기계장치(아크) 21,564,325 24,000"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2 1,890,896 합 계 153,929,478 37,512,412 191,441,890 39,817,057 42,117,215 이월세액공제 1,445,216 10,865,874 이연법인세 미인식 (35,694,497) (41,893,570) 이연법인세자산 인식액 5,567,776 11,092,649 이연법인세부채 인식액 - (3,130) 마. 이연법인세자산(부채)로 인식하지 않은 차감(가산)할 일시적차이의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당 분 기 말 전 기 말 종속회사 투자지분 14,791,849 14,905,316 차감할 일시적 차이 12,826,022 12,824,733 미사용결손금 141,064,222 141,065,460 이월세액공제 4,976,729 4,758,558 36. 특수관계자 공시가. 특수관계자 현황 관 계 지배.종속회사의 명칭 최상위지배회사 (주)네패스 종속회사 (주)네패스아크 , (주)네패스라웨 , (주)네패스야하드 , Nepes US, Inc. , PT.NEPES ABADI INDONESIA , nepes Hokmah , nepes hayyim, Nepes Air Tech 관계기업 이리도스(주),Jiangsu nepes Semiconductor Co., Ltd , (주)에이엘텍 ,Deca Technologies Inc 유의적인 영향력을 행사하는 기업(*1) 아이비케이비엔더블유 기술금융 2018 사모투자 합자회사, 비엔더블류 기술혁신 사모투자합자회사, 케이디비중소중견메자닌 사모투자합자회사에스지코어 유한회사, 한투에스지제이호 유한회사, 에스케이에스한국투자제1호사모투자"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "투자부동산의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 유형자산 무형자산 투자부동산 기 초 691,132,807 18,521,313 941,321 취득 및 자본적지출 245,545,281 2,994,652 - 국고보조금 (7,476,430) (22,052) - 처분 및 폐기 (2,568,748) (29,604) - 손상차손 (122,607) (26,896) - 감가상각비 (136,840,461) (3,737,370) (11,052) 대 체 증 감 (1,055,496) 930,035 - 기 타 1,687,122 27,104 - 기 말 790,301,468 18,657,182 930,269 다. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 천엔, 천원) 제공한 기업 담보제공자산 장부금액 설정금액 설정권자 내 용 ㈜네패스 공장토지(음성) 806,580 JPY 490,0002,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 9,914,874 기계장치(음성) 2,418,981 공장토지(왜관) 620,600 JPY 490,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,189,814 공장토지(오창1.2) 4,361,219 JPY 5,000,00022,000,00035,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 33,809,486 기계장치(오창1.2) 82,868,861 공장토지(청안) 3,807,866 공장건물(청안) 8,478,313 기계장치(청안) 4,947,536 ㈜네패스아크 기계장치 84,434,370 190,384"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "수 익 901,763 2,154,666 310,240 747,783 - 매도가능증권처분이익 14,124 40,124 - - - 파생상품평가이익 1,316,833 1,316,833 - 971,584 금 융 비 용 : - 이 자 비 용 (1,974,900) (5,275,688) (1,110,723) (2,917,537) - 만기보유증권손상차손 - - (107,095) (317,791) 순금융수익(비용) 257,820 (1,764,065) (907,578) (1,515,961) 26. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간 유효법인세율의 추정에 기초하여 인식하였습니다. 이에 따라 추정된 당분기 법인세비용(수익)은(-) 3,651백만원(전분기: 3,019백만원)입니다. 27. 특수관계자 거래가. 특수관계자 현황 관 계 특수관계자의 명칭 최상위지배회사 ㈜네패스 종속기업 ㈜네패스아크, ㈜네패스라웨, ㈜네패스야하드, ㈜네패스루아, Nepes US, Inc., PT.NEPESABADI INDONESIA, Nepes Hokmah, Nepes hayyim, Nepes Air Tech 관계기업 이리도스㈜, Jiangsu nepes Semiconductor Co., Ltd, ㈜에이엘텍, Deca Technologies Inc 기타 특수관계자 ㈜씨앤씨, ㈜네패스이앤씨, 임직원 나. 당사는 특수관계자와 재화의 판매 및 용역의 제공 등의 거래를 하고 있는 바, 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. (단위 : 천원) 구분 회사명 매출 등 매입 등 종속기업 ㈜네패스아크(*) 3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "투자부동산의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 유형자산 무형자산 투자부동산 기 초 691,132,807 18,521,313 941,321 취득 및 자본적지출 245,545,281 2,994,652 - 국고보조금 (7,476,430) (22,052) - 처분 및 폐기 (2,568,748) (29,604) - 손상차손 (122,607) (26,896) - 감가상각비 (136,840,461) (3,737,370) (11,052) 대 체 증 감 (1,055,496) 930,035 - 기 타 1,687,122 27,104 - 기 말 790,301,468 18,657,182 930,269 다. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 천엔, 천원) 제공한 기업 담보제공자산 장부금액 설정금액 설정권자 내 용 ㈜네패스 공장토지(음성) 806,580 JPY 490,0002,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 9,914,874 기계장치(음성) 2,418,981 공장토지(왜관) 620,600 JPY 490,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,189,814 공장토지(오창1.2) 4,361,219 JPY 5,000,00022,000,00035,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 33,809,486 기계장치(오창1.2) 82,868,861 공장토지(청안) 3,807,866 공장건물(청안) 8,478,313 기계장치(청안) 4,947,536 ㈜네패스아크 기계장치 84,434,370 190,384"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "수 익 901,763 2,154,666 310,240 747,783 - 매도가능증권처분이익 14,124 40,124 - - - 파생상품평가이익 1,316,833 1,316,833 - 971,584 금 융 비 용 : - 이 자 비 용 (1,974,900) (5,275,688) (1,110,723) (2,917,537) - 만기보유증권손상차손 - - (107,095) (317,791) 순금융수익(비용) 257,820 (1,764,065) (907,578) (1,515,961) 26. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간 유효법인세율의 추정에 기초하여 인식하였습니다. 이에 따라 추정된 당분기 법인세비용(수익)은(-) 3,651백만원(전분기: 3,019백만원)입니다. 27. 특수관계자 거래가. 특수관계자 현황 관 계 특수관계자의 명칭 최상위지배회사 ㈜네패스 종속기업 ㈜네패스아크, ㈜네패스라웨, ㈜네패스야하드, ㈜네패스루아, Nepes US, Inc., PT.NEPESABADI INDONESIA, Nepes Hokmah, Nepes hayyim, Nepes Air Tech 관계기업 이리도스㈜, Jiangsu nepes Semiconductor Co., Ltd, ㈜에이엘텍, Deca Technologies Inc 기타 특수관계자 ㈜씨앤씨, ㈜네패스이앤씨, 임직원 나. 당사는 특수관계자와 재화의 판매 및 용역의 제공 등의 거래를 하고 있는 바, 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. (단위 : 천원) 구분 회사명 매출 등 매입 등 종속기업 ㈜네패스아크(*) 3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "투자부동산의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 유형자산 무형자산 투자부동산 기 초 691,132,807 18,521,313 941,321 취득 및 자본적지출 245,545,281 2,994,652 - 국고보조금 (7,476,430) (22,052) - 처분 및 폐기 (2,568,748) (29,604) - 손상차손 (122,607) (26,896) - 감가상각비 (136,840,461) (3,737,370) (11,052) 대 체 증 감 (1,055,496) 930,035 - 기 타 1,687,122 27,104 - 기 말 790,301,468 18,657,182 930,269 다. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 천엔, 천원) 제공한 기업 담보제공자산 장부금액 설정금액 설정권자 내 용 ㈜네패스 공장토지(음성) 806,580 JPY 490,0002,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 9,914,874 기계장치(음성) 2,418,981 공장토지(왜관) 620,600 JPY 490,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,189,814 공장토지(오창1.2) 4,361,219 JPY 5,000,00022,000,00035,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 33,809,486 기계장치(오창1.2) 82,868,861 공장토지(청안) 3,807,866 공장건물(청안) 8,478,313 기계장치(청안) 4,947,536 ㈜네패스아크 기계장치 84,434,370 190,384"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "수 익 901,763 2,154,666 310,240 747,783 - 매도가능증권처분이익 14,124 40,124 - - - 파생상품평가이익 1,316,833 1,316,833 - 971,584 금 융 비 용 : - 이 자 비 용 (1,974,900) (5,275,688) (1,110,723) (2,917,537) - 만기보유증권손상차손 - - (107,095) (317,791) 순금융수익(비용) 257,820 (1,764,065) (907,578) (1,515,961) 26. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간 유효법인세율의 추정에 기초하여 인식하였습니다. 이에 따라 추정된 당분기 법인세비용(수익)은(-) 3,651백만원(전분기: 3,019백만원)입니다. 27. 특수관계자 거래가. 특수관계자 현황 관 계 특수관계자의 명칭 최상위지배회사 ㈜네패스 종속기업 ㈜네패스아크, ㈜네패스라웨, ㈜네패스야하드, ㈜네패스루아, Nepes US, Inc., PT.NEPESABADI INDONESIA, Nepes Hokmah, Nepes hayyim, Nepes Air Tech 관계기업 이리도스㈜, Jiangsu nepes Semiconductor Co., Ltd, ㈜에이엘텍, Deca Technologies Inc 기타 특수관계자 ㈜씨앤씨, ㈜네패스이앤씨, 임직원 나. 당사는 특수관계자와 재화의 판매 및 용역의 제공 등의 거래를 하고 있는 바, 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. (단위 : 천원) 구분 회사명 매출 등 매입 등 종속기업 ㈜네패스아크(*) 3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "손상차손을 인식하였습니다. 나. 전반기 중 유형자산, 무형자산 및 투자부동산의 변동내역은 다음과 같습니다. (단위 : 천원) 전반기 유형자산 무형자산 투자부동산 전기초 790,301,468 18,657,182 930,269 취득 및 자본적지출 54,213,117 760,668 - 국고보조금 (1,951,687) - - 처분 및 폐기 (430,690) - - 손상차손 - 25,976 - 감가상각비 (113,311,388) (3,075,226) (8,289) 대체증감 (575,835) 338,692 - 기타 1,351,870 32,883 - 전분기말 729,596,855 16,740,175 921,980 다. 담보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 천엔, 천원) 제공한 기업 담보제공자산 장부금액 설정금액 설정권자 내용 ㈜네패스 공장토지(음성) 806,580 JPY 490,0002,000,000 한국산업은행 장/단기차입금 담보 공장건물(음성) 10,408,374 기계장치(음성) 6,114,561 공장토지(왜관) 620,600 JPY 490,000 공장건물(왜관) 1,109,883 공장토지(오창1,2) 4,361,219 JPY 5,000,00022,000,00035,000,000 공장건물(오창1,2) 32,390,064 기계장치(오창1,2) 59,424,030 공장토지(청안) 3,807,866 공장건물(청안) 8,258,063 기계장치(청안) 4,223,550 ㈜네패스아크 기계장치 33,227,196 108,989,597 한국산업은행 장/단기차입금 담보 기계장치 14,434,314"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3,737) - 1,316,833 1,316,833 금융비용 : - 이자비용 (2,811,881) (8,849,564) (1,974,900) (5,275,688) - 상각후원가측정금융자산평가손실 (1,423,462) (1,423,462) - - - 기타금융비용(*) - (48,311,122) - - 순금융수익(비용) (5,098,210) (57,486,431) 257,820 (1,764,065) (*) 금융보증계약과 관련하여 측정된 금융보증부채 비용입니다(주석26 참조). 25. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간 유효법인세율의 추정에 기초하여 인식하였습니다. 이에 따라 추정된 당분기 법인세비용(수익)은4,880백만원(전분기: (-) 3,651백만원)입니다. 26. 특수관계자 거래 가. 특수관계자 현황 관계 당분기말 전기말 최상위지배회사 ㈜네패스 ㈜네패스 종속회사 ㈜네패스아크, ㈜네패스라웨, ㈜네패스야하드, ㈜네패스루아, Nepes US, Inc., PT.NEPES ABADI INDONESIA, Nepes Hokmah, Nepes hayyim ㈜네패스아크, ㈜네패스라웨, ㈜네패스야하드, ㈜네패스루아, Nepes US, Inc., PT.NEPES ABADI INDONESIA, Nepes Hokmah, Nepes hayyim 관계기업 이리도스㈜, Jiangsu nepes Semiconductor Co., Ltd., ㈜에이엘텍, Deca Technologies Inc. 이리도스㈜, Jiangsu nepes Semiconductor Co., Ltd., ㈜에이엘텍, Deca T"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/네패스/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/네패스/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/네패스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/네패스/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/네패스/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/네패스/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "네패스",
+          "stock_code": "033640",
+          "corp_code": "00227333",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000856",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "보험회사 재산종합보험 건물,기계장치,기타의유형자산등 278,068,603 109,437 2021.9.29 ~ 2022.9.29 메리츠화재보험 재산종합보험 기계장치 등 217,420,545 40,086 재산종합보험 기계장치 등 4,970,514 1,956 산업재해보상보험 생산물책임보험 5,000,000 64,943 2021.9.29 ~ 2022.9.29 재산종합보험 토지,건물등 123,573,861 22,077 2020.11.25~ 2021.11.25 - 합 계 629,033,523 238,499 - - 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,305,390 공장토지(오창1.2) 4,361,219 JPY 5,000,000,000 22,000,000 35,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 34,433,216 기계장치(오창1.2) 61,414,508 기계장치(아크) 89,670,303 129,433,390 한국산업은행 장/단기 차입금 담보 기계장치(아크) 30,464,076 24,000,000 하나은행 장/단기 차입금 담보 건물(라웨) 48,201,096 117,000,000 한국산업은행 장/단기 차입금 담보 토지(라웨) 3,734,125 한국산업은행 장/단기 차입금 담보 기계장치(라웨) 50,026,602 한국산업은행 장/단기 차입금 담보 기계장치(야하드) 3,756,643 5,518,000 한국산업은행 단기차입금 합 계 335,013,995 1 4. 사용권자산 가. 당분기 중 사용권자산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 취 득 기타증감 처분 및 폐기 감가상각비 환율차이 기말잔액 건 물 10,623,566 1,455,174 - (1,606,741) (2,334,490) 649,354 8,786,863 기계장치 1,203,647 2,185,727 - (207,761) (941,996) - 2,239,617 차량운반수구 149,617 186,636 - (2,172) (136,552) - 197,529 기타의유형자산 154,065 - - - (43,331) - 110,734 합 계 12,130,895 3,827,537 - (1,816,674) (3,456,369) 649,354 11,334,743 나. 당분기 중 리스부채의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 기초장부가액 취득 해지 이자비용 리스료지급 환율차이 기말장부가액 리스부채 10,073,611 3,773,020 (1,813,159) (22,937) (1,791,528) 548,165 10,767,172 다. 당분기 중 현재가치할인차금(보증금)의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 기초장부가액 취득 해지 이자수익 기말장부가액 현재가치할인차금(보증금) 45,415 54,516 (2,318) (48,253) 49,360 라. 당분기 중 리스료의 총 현금유출내역은 다음과 같습니다 (단위 : 천원) 구 분 당 기 리스부채에서 발생한 현금유출 1,791,528 단기리스 관련 비용 1,176,364 총현금유출액 2,967,892 마. 당분기말 현재 리스부채의 만기별 잔액은 다음과 같습니다. (단위 : 천원) 구분 1년미만 1년이상 5년미만 5년이상 합계 리스부채 4,884,864 5,625,492 256,816 10,767,172 1 5. 투자부동 산 가. 당 분기 중 투자부동산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 처분및폐기 감가상각비 기말잔액 토 지 813,151 - - 813,151 건 물 139,221 - (8,288) 130,933 합 계 952,372 - (8,288) 944,084 나. 전기 중 투자부동산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 처분및폐기 감가상각비 기말잔액 토 지 983,135 (169,984) - 813,151 건 물 150,274 - (11,053) 139,221 합 계 1,133,409 (169,984) (11,053) 952,372 다. 동 투자부동산 관련 임대수익 및 임대비용은 없습니다. 16. 무형자산 가. 당분기 중 무형자산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 취 득 대체증감 처분및폐기 손상차손 (환입) 상 각 국고보조금 기타 기말잔액 시 설 이 용 권 1,469,589 616,484 - - - - - - 2,086,073 영 업 권 11,650 - - - - - - (11,650) - 산 업 재 산 권 451,189 - 103,459 (545) - (69,473) (11,641) - 472,989 소 프 트 웨 어 6,514,607 1,175,286 1,939,000 - - (1,393,170) (20,000) 30,340 8,246,063 라 이 센 스 8,986,722 - - - - (916,724) - - 8,069,998 합 계 17,433,757 1,791,770 2,042,459 (545) - (2,379,367) (31,641) 18,690 18,875,123 나. 전기 중 무형자산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 취 득 대체증감 처분및폐",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "네패스",
+          "stock_code": "033640",
+          "corp_code": "00227333",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000856",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와의 이해관계 ----------------------- 230 【 대표이사 등의 확인 】 공시서류 확인서.jpg 공시서류 확인서 I. 회사의 개요 1. 회사의 개요 가. 연결대상 종속회사 개황 (1) 연결대상 종속회사 현황(요약) (단위 : 사) 구분 연결대상회사수 주요 종속회사수 기초 증가 감소 기말 상장 1 - - 1 1 비상장 7 - - 7 1 합계 8 - - 8 2 ※상세 현황은 '상세표-1. 연결대상 종속회사 현황(상세)' 참조 (2) 연결대상회사의 변동내용 구 분 자회사 사 유 신규 연결 - - - - 연결 제외 - - - - 나. 회사의 법적, 상업적 명칭 지배회사의 명칭은 주식회사 네패스이며, 영문으로는 NEPES Corporation으로 표기합니 다. 단, 약식으로 표기할 경우에는 (주)네패스 또는 nepes Corp. 라고 표기합니다. 다. 설립일자 및 존속기간 지배회사는 반도체 및 전자관련 부품, 전자재료 및 화학제품 제조, 판매를 영위할 목적 으로 1990년 12월 27일에 설립되었습니다. 또한 회사의 주식이 1999년 12월 14일자로 상장되어 코스닥시장에서 매매가 개시되었습니다. 라. 본점의 주소, 전화번호 및 홈페이지 1) 주 소 : 충청북도 음성군 삼성면 금일로 965 번길 105 2) 전 화 : 043 - 877 - 3040 3) 홈페이지 : http://www.nepes.co.kr 마. 중소기업 등 해당 여부 중소기업 해당 여부 미해당 벤처기업 해당 여부 미해당 중견기업 해당 여부 해당 바 . 주요사업의 내용 지배회사는 반도체 및 전자관련 부품, 재료 및 화학제품 제조, 판매업을 하고 있습니다. 기타의 자세한 사항은 동 보고서의 'Ⅱ. 사업의 내용'을 참조하시길 바랍니다. 사. 신용평가에 관한 사항 평가일 평가대상 유가증권 등 신용등급 평가회사 (신용평가등급범위) 2019-04-17 기업신용평가 BBB- 이크레더블 2020-04-26 기업신용평가 BBB- 이크레더블 2021-04-26 기업신용평가 BBB- 이크레더블 아. 회사의 주권상장(또는 등록ㆍ지정)여부 및 특례상장에 관한 사항 주권상장 (또는 등록ㆍ지정)여부 주권상장 (또는 등록ㆍ지정)일자 특례상장 등 여부 특례상장 등 적용법규 코스닥 상장 1999년 12월 14일 - - 2. 회사의 연혁 가. 회사의 본점소재지 및 그 변경 충청북도 음성군 삼성면 금일로 965 번길 105 (구주소 : 충북 음성군 삼성면 용성리 74-10) 나. 경영진의 중요한 변동 변동일자 주총종류 선임 임기만료 또는 해임 신규 재선임 2021년 03월 30일 정기주총 - 대표이사 이병구 감사 윤종훈 - 2020년 03월 30일 정기주총 사외이사 김원호 - 사외이사 김건우 2019년 03월 29일 정기주총 사내이사 김남철 사내이사 김태훈 사내이사 정갑태 사외이사 황태영 사내이사 김경태 사내이사 이창우 사외이사 박형건 다. 최대주주의 변동 해당사항없음. 라. 상호의 변경 해당사항없음. 공 시대상기간('06.1.1. ~ '21.9.30.)중 회사의 주된 변동내용은 다음과 같습니다. 2006년 1월 종속회사 Nepes Pte 공장 준공 2006년 4월 반도체 오창 2공장 준공 2006년 5월 기능성 케미칼 오창 3공장 준공 2006년 7월 종속회사 Nepes Pte 양산 개시 2008년 11월 계열회사 네패스엘이디 설립 2009년 6월 계열회사 이리도스 설립 2009년 7월 계열회사 네패스리그마 설립 2010년 4월 계열회사 네패스디스플레이 설립 2011년 7월 반도체 12\" WLP 공장 양산 개시 2012년 10월 종속회사 Nepes Energy Holdings 설립 2014년 6월 중국 합작법인 Jiangsu nepes Semiconductor Co., Ltd 설립 2014년 7월 종속회사 Nepes Pte 매각 2015년 6월 중국 합작법인 Jiangsu nepes 중국 공장 준공 2016년 12월 웨이퍼레벨패키지(WLP)차세대 세계 일류 상품 선정 2017년 7월 수출입 안전 관리 우수업체(AEO) 인증 획득 2018년 4월 종속회사 네패스 신소재 매각",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "네패스",
+          "stock_code": "033640",
+          "corp_code": "00227333",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000856",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "- (4,121,936) 순금융수익(비용) 1,970,254 (14,683,100) 36. 법인세비용 당분기 및 전분기 중 법인세비용(이익)의 구성내역은 다음과 같습니다. (단위 : 천원) 구 분 당 분 기 전 분 기 당기 법인세부담액(주민세포함) 5,547,263 1,844,181 (±) 일시적차이로 인한 이연법인세 변동액 (1,300,811) (5,316,145) (＝) 총 법인세효과 4,246,452 (3,471,964) (±) 자본에 직접 반영된 법인세비용 - 30,532 (＝) 계속사업손익법인세비용 4,246,452 (3,441,432) 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 37. 특수관계자 공시 가. 특수관계자 현황 관 계 지배.종속회사의 명칭 최상위지배회사 (주)네패스 종속회사 (주)네패스아크 , (주)네패스라웨 , (주)네패스야하드 , (주)네패스엘이디 , Nepes Energy Holdings Ltd. , Nepes US, Inc. , PT.NEPES ABADI INDONESIA , nepes Hokmah 관계기업 이리도스(주), Nepes Air Tech , Jiangsu nepes Semiconductor Co., Ltd , (주)에이엘텍 , Deca Technologies Inc 유의적인 영향력을 행사하는 기업 아이비케이비엔더블유 기술금융 2018 사모투자 합자회사(*1) 비엔더블류 기술혁신 사모투자합자회사(*1), 케이디비중소중견메자닌 사모투자합자회사(*1) 기타 특수관계자 (주)씨앤씨, (주)네패스이앤씨, 임직원 (*1) 투자자가 (주)네패스라웨 이사 선임권을 보유함에 따라 유의적인 영향력이 존재하는 것으로 판단하였습니다.. 나. 당사는 특수관계자와 재화의 판매 및 용역의 제공 등의 거래를 하고 있는 바, 당분기와 전분기 중 특수관계자와의 거래내역은 다음과 같습니다. (단위 : 천원) 거래회사 거래내역 당 분 기 전 분 기 ㈜에이엘텍 재화/용역의 매출 27,255 26,459 이리도스㈜ 재화/용역의 매출 68,747 - ㈜씨앤씨 재화/용역의 매출 330,741 157,775 ㈜네패스이앤씨 재화/용역의 매출 9,484 7,310 Jiangsu nepes Semiconductor Co., Ltd 재화/용역의 매출 2,103,037 451,117 연결회사가 매출(수익)한 거래의 합계 2,539,264 642,661 ㈜에이엘텍 재화/용역의 매입 30,411 2,194 ㈜씨앤씨 재화/용역의 매입 1,699,245 2,351,635 ㈜네패스이앤씨 재화/용역의 매입 11,132,622 2,361,743 이리도스㈜ 재화/용역의 매입 - 연결회사가 매입(비용)한 거래의 합계 12,862,278 4,715,572 다. 당분기와 전기 중 특수관계자에 대한 지분법손익 금액은 다음과 같습니다. (단위 : 천원) 특수관계자 당 분 기 전 분 기 지분법손익 지분법손익 이리도스(주) 275,719 6,837 Nepes Airtech 213,671 (40,099) Deca Technologies Inc. (688,684) (753,868) Jiangsu nepes Semiconductor Co., Ltd (1,390,655) (1,537,638) (주)에이엘텍 42,138 67,496 합 계 (1,547,811) (2,257,272) 라. 당 분기말과 전기말 현재 특수관계자에 대한 채권ㆍ채무내역은 다음과 같습니다. 기> (단위 : 천원) 채권보유회사 채무보유회사 기 초 증가 감소 기 말 ㈜네패스 에이엘텍 3,176 35,480 (35,421) 3,235 ㈜네패스 ㈜씨엔씨 84,080 248,402 (187,753) 144,729 ㈜네패스 ㈜네패스이앤씨 2,360,935 11,278 (11,488) 2,360,725 ㈜네패스 이리도스㈜ 40,220 268,290 (293,245) 15,265 ㈜네패스 Jiangsu nepes 1,757,361 3,791,823 (3,380,816) 2,168,368 채 권(*1) 합 계 4,245,772 4,355,273 (3,908,723) 4,692,322 에이엘텍 ㈜네패스 4,114 12,003 (14,500) 1,617 ㈜씨엔씨 ㈜네패스 539,413 3,149,195 (3,101,002) 587,606 ㈜네패스이앤씨 ㈜네패스 291,345 12,901,312 (10,831,906) 2,360,751 채 무(*2) 합 계 834,872 16,062,510 (13,947,408) 2,949,974 *1) 외상매출금(원화 및 외화), 미수금(원화 및 외화)을 포함하고 있습니다 (*2) 외상매입금(원화 및 외화), 미지급금(원화 및 외화)을 포함하고 있습니다 (단위 : 천원) 채권보유회사 채무보유회사 기 초 증가 감소 기 말 ㈜네패스 에이엘텍 3,265 38,382 (38,471) 3,176 ㈜네패스 ㈜씨엔씨 84,090 230,603 (230,613) 84,080 ㈜네패스 ㈜네패스이앤씨 2,362,400 9,789 (11,254) 2,360,935 ㈜네패스 이리도스㈜ 87,103 477,583 (524,466) 40,220 ㈜네패스 Jiangsu nepes 1,924,854 385,797 (553,290) 1,757,361 채 권(*1) 합 계 4,461,712 1,142,154 -1,358,094 4,245,772 에이엘텍 ㈜네패스 - 10,317 (6,203) 4,114 ㈜씨엔씨 ㈜네패스 629,865 3,586,955 (3,677,407) 539,413 ㈜네패스이앤씨 ㈜네패스 7,775,497 4,273,200 (11,757,352) 291,345 채 무(*2) 합",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "네패스",
+          "stock_code": "033640",
+          "corp_code": "00227333",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000856",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "보험회사 재산종합보험 건물,기계장치,기타의유형자산등 278,068,603 109,437 2021.9.29 ~ 2022.9.29 메리츠화재보험 재산종합보험 기계장치 등 217,420,545 40,086 재산종합보험 기계장치 등 4,970,514 1,956 산업재해보상보험 생산물책임보험 5,000,000 64,943 2021.9.29 ~ 2022.9.29 재산종합보험 토지,건물등 123,573,861 22,077 2020.11.25~ 2021.11.25 - 합 계 629,033,523 238,499 - - 연결회사는 상기 보험이외에 산업재해보상보험, 자동차종합보험, 국민건강보험 및 고용보험 등에 가입하고 있습니다. 바. 담 보 당분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,305,390 공장토지(오창1.2) 4,361,219 JPY 5,000,000,000 22,000,000 35,000,000 한국산업은행 장/단기 차입금 담보 공장건물(오창1.2) 34,433,216 기계장치(오창1.2) 61,414,508 기계장치(아크) 89,670,303 129,433,390 한국산업은행 장/단기 차입금 담보 기계장치(아크) 30,464,076 24,000,000 하나은행 장/단기 차입금 담보 건물(라웨) 48,201,096 117,000,000 한국산업은행 장/단기 차입금 담보 토지(라웨) 3,734,125 한국산업은행 장/단기 차입금 담보 기계장치(라웨) 50,026,602 한국산업은행 장/단기 차입금 담보 기계장치(야하드) 3,756,643 5,518,000 한국산업은행 단기차입금 합 계 335,013,995 1 4. 사용권자산 가. 당분기 중 사용권자산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 취 득 기타증감 처분 및 폐기 감가상각비 환율차이 기말잔액 건 물 10,623,566 1,455,174 - (1,606,741) (2,334,490) 649,354 8,786,863 기계장치 1,203,647 2,185,727 - (207,761) (941,996) - 2,239,617 차량운반수구 149,617 186,636 - (2,172) (136,552) - 197,529 기타의유형자산 154,065 - - - (43,331) - 110,734 합 계 12,130,895 3,827,537 - (1,816,674) (3,456,369) 649,354 11,334,743 나. 당분기 중 리스부채의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 기초장부가액 취득 해지 이자비용 리스료지급 환율차이 기말장부가액 리스부채 10,073,611 3,773,020 (1,813,159) (22,937) (1,791,528) 548,165 10,767,172 다. 당분기 중 현재가치할인차금(보증금)의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 기초장부가액 취득 해지 이자수익 기말장부가액 현재가치할인차금(보증금) 45,415 54,516 (2,318) (48,253) 49,360 라. 당분기 중 리스료의 총 현금유출내역은 다음과 같습니다 (단위 : 천원) 구 분 당 기 리스부채에서 발생한 현금유출 1,791,528 단기리스 관련 비용 1,176,364 총현금유출액 2,967,892 마. 당분기말 현재 리스부채의 만기별 잔액은 다음과 같습니다. (단위 : 천원) 구분 1년미만 1년이상 5년미만 5년이상 합계 리스부채 4,884,864 5,625,492 256,816 10,767,172 1 5. 투자부동 산 가. 당 분기 중 투자부동산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 처분및폐기 감가상각비 기말잔액 토 지 813,151 - - 813,151 건 물 139,221 - (8,288) 130,933 합 계 952,372 - (8,288) 944,084 나. 전기 중 투자부동산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 처분및폐기 감가상각비 기말잔액 토 지 983,135 (169,984) - 813,151 건 물 150,274 - (11,053) 139,221 합 계 1,133,409 (169,984) (11,053) 952,372 다. 동 투자부동산 관련 임대수익 및 임대비용은 없습니다. 16. 무형자산 가. 당분기 중 무형자산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 취 득 대체증감 처분및폐기 손상차손 (환입) 상 각 국고보조금 기타 기말잔액 시 설 이 용 권 1,469,589 616,484 - - - - - - 2,086,073 영 업 권 11,650 - - - - - - (11,650) - 산 업 재 산 권 451,189 - 103,459 (545) - (69,473) (11,641) - 472,989 소 프 트 웨 어 6,514,607 1,175,286 1,939,000 - - (1,393,170) (20,000) 30,340 8,246,063 라 이 센 스 8,986,722 - - - - (916,724) - - 8,069,998 합 계 17,433,757 1,791,770 2,042,459 (545) - (2,379,367) (31,641) 18,690 18,875,123 나. 전기 중 무형자산의 변동은 다음과 같습니다. (단위 : 천원) 과 목 기초잔액 취 득 대체증감 처분및폐",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:38"
+        },
+        {
+          "company": "네패스",
+          "stock_code": "033640",
+          "corp_code": "00227333",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000856",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "--------------------- 209 VII. 주주에 관한 사항 ----------------------- 213 VIII. 임원 및 직원 등에 관한 사항 ----------------------- 215 1. 임원 및 직원 등의 현황 ----------------------- 215 2. 임원의 보수 등 ----------------------- 218 IX. 계열회사 등에 관한 사항 ----------------------- 221 X. 대주주 등과의 거래내용 ----------------------- 222 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 224 1. 공시내용 진행 및 변경사항 ----------------------- 224 2. 우발부채 등에 관한 사항 ----------------------- 224 3. 제재 등과 관련된 사항 ----------------------- 224 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 224 XII. 상세표 ----------------------- 227 1. 연결대상 종속회사 현황(상세) ----------------------- 227 2. 계열회사 현황(상세) ----------------------- 227 3. 타법인출자 현황(상세) ----------------------- 229 【 전문가의 확인 】 ----------------------- 230 1. 전문가의 확인 ----------------------- 230 2. 전문가와의 이해관계 ----------------------- 230 【 대표이사 등의 확인 】 공시서류 확인서.jpg 공시서류 확인서 I. 회사의 개요 1. 회사의 개요 가. 연결대상 종속회사 개황 (1) 연결대상 종속회사 현황(요약) (단위 : 사) 구분 연결대상회사수 주요 종속회사수 기초 증가 감소 기말 상장 1 - - 1 1 비상장 7 - - 7 1 합계 8 - - 8 2 ※상세 현황은 '상세표-1. 연결대상 종속회사 현황(상세)' 참조 (2) 연결대상회사의 변동내용 구 분 자회사 사 유 신규 연결 - - - - 연결 제외 - - - - 나. 회사의 법적, 상업적 명칭 지배회사의 명칭은 주식회사 네패스이며, 영문으로는 NEPES Corporation으로 표기합니 다. 단, 약식으로 표기할 경우에는 (주)네패스 또는 nepes Corp. 라고 표기합니다. 다. 설립일자 및 존속기간 지배회사는 반도체 및 전자관련 부품, 전자재료 및 화학제품 제조, 판매를 영위할 목적 으로 1990년 12월 27일에 설립되었습니다. 또한 회사의 주식이 1999년 12월 14일자로 상장되어 코스닥시장에서 매매가 개시되었습니다. 라. 본점의 주소, 전화번호 및 홈페이지 1) 주 소 : 충청북도 음성군 삼성면 금일로 965 번길 105 2) 전 화 : 043 - 877 - 3040 3) 홈페이지 : http://www.nepes.co.kr 마. 중소기업 등 해당 여부 중소기업 해당 여부 미해당 벤처기업 해당 여부 미해당 중견기업 해당 여부 해당 바 . 주요사업의 내용 지배회사는 반도체 및 전자관련 부품, 재료 및 화학제품 제조, 판매업을 하고 있습니다. 기타의 자세한 사항은 동 보고서의 'Ⅱ. 사업의 내용'을 참조하시길 바랍니다. 사. 신용평가에 관한 사항 평가일 평가대상 유가증권 등 신용등급 평가회사 (신용평가등급범위) 2019-04-17 기업신용평가 BBB- 이크레더블 2020-04-26 기업신용평가 BBB- 이크레더블 2021-04-26 기업신용평가 BBB- 이크레더블 아. 회사의 주권상장(또는 등록ㆍ지정)여부 및 특례상장에 관한 사항 주권상장 (또는 등록ㆍ지정)여부 주권상장 (또는 등록ㆍ지정)일자 특례상장 등 여부 특례상장 등 적용법규 코스닥 상장 1999년 12월 14일 - - 2. 회사의 연혁 가. 회사의 본점소재지 및 그 변경 충청북도 음성군 삼성면 금일로 965 번길 105 (구주소 : 충북 음성군 삼성면 용성리 74-10) 나. 경영진의 중요한 변동 변동일자 주총종류 선임 임기만료 또는 해임 신규 재선임 2021년 03월 30일 정기주총 - 대표이사 이병구 감사 윤종훈 - 2020년 03월 30일 정기주총 사외이사 김원호 - 사외이사 김건우 2019년 03월 29일 정기주총 사내이사 김남철 사내이사 김태훈 사내이사 정갑태 사외이사 황태영 사내이사 김경태 사내이사 이창우 사외이사 박형건 다. 최대주주의 변동 해당사항없음. 라. 상호의 변경 해당사항없음. 공 시대상기간('06.1.1. ~ '21.9.30.)중 회사의 주된 변동내용은 다음과 같습니다. 2006년 1월 종속회사 Nepes Pte 공장 준공 2006년 4월 반도체 오창 2공장 준공 2006년 5월 기능성 케미칼 오창 3공장 준공 2006년 7월 종속회사 Nepes Pte 양산 개시 2008년 11월 계열회사 네패스엘이디 설립 2009년 6월 계열회사 이리도스 설립 2009년 7월 계열회사 네패스리그마 설립 2010년 4월 계열회사 네패스디스플레이 설립 2011년 7월 반도체 12\" WLP 공장 양산 개시 2012년 10월 종속회사 Nepes Energy Holdings 설립 2014년 6월 중국 합작법인 Jiangsu nepes Semiconductor Co., Ltd 설립 2014년 7월 종속회사 Nepes Pte 매각 2015년 6월 중국 합작법인 Jiangsu nepes 중국 공장 준공 2016년 12월 웨이퍼레벨패키지(WLP)차세대 세계 일류 상품 선정 2017년 7월 수출입 안전 관리 우수업체(AEO) 인증 획득 2018년 4월 종속회사 네패스 신소재 매각",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:38"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/네패스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 426,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "네패스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000856",
+          "note_type": "collateral",
+          "raw_amount": "806,580",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "806580",
+          "context_excerpt": "분기말 현재 연결회사의 담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,6",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "네패스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000856",
+          "note_type": "collateral",
+          "raw_amount": "490,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "490000000",
+          "context_excerpt": "담보제공 내역은 다음과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "네패스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000856",
+          "note_type": "collateral",
+          "raw_amount": "2,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2000000",
+          "context_excerpt": "과 같습니다. (단위 : 엔, 천원) 담보제공자산 장부금액 설정금액 설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 49",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "네패스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000856",
+          "note_type": "collateral",
+          "raw_amount": "2,874,943",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2874943",
+          "context_excerpt": "설정권자 내 용 공장토지(음성) 806,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관)",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "네패스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000856",
+          "note_type": "collateral",
+          "raw_amount": "3,344,694",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "3344694",
+          "context_excerpt": "06,580 JPY 490,000,000 2,000,000 한국산업은행 장/단기 차입금 담보 공장건물(음성) 2,874,943 기계장치(음성) 3,344,694 공장토지(왜관) 620,600 JPY 490,000,000 한국산업은행 장/단기 차입금 담보 공장건물(왜관) 1,305,390 공장토지(오창1.",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/네패스/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/네패스/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/네패스/credit_collateral/nepes_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/네패스/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/네패스/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/네패스/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

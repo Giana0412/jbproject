@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-06-10T08:47:16",
+  "scope": "valuation_intake_pre_agent_only",
+  "companies": 30,
+  "expected_files_generated_per_company": [
+    "valuation_peer_multiples.csv",
+    "valuation_peer_multiples_summary.json",
+    "valuation_dilution.json",
+    "valuation_dilution_securities.csv",
+    "valuation_fair_value_range.json",
+    "valuation_impact.json"
+  ],
+  "counts": {
+    "companies_with_valid_pbr": 29,
+    "companies_with_valid_ev_ebitda_proxy": 29,
+    "companies_with_fair_value_floor": 29,
+    "companies_with_actual_potential_new_shares": 0
+  },
+  "formula_validation": {
+    "PER": "market capitalization / positive net income",
+    "PBR": "market capitalization / book equity",
+    "EV_EBITDA": "enterprise value / EBITDA; in this patch marked proxy if EBITDA or net debt is estimated from intake artifacts",
+    "Overhang": "potential new shares / current shares",
+    "Post issuance dilution": "potential new shares / (current shares + potential new shares)",
+    "Valuation impact positive loss": "(basic fair price - fully diluted fair price) / basic fair price"
+  },
+  "important_limitations": [
+    "EBITDA was not available in current normalized financials; operating profit is used only as a clearly flagged EBITDA proxy.",
+    "Interest-bearing debt and cash details are incomplete; EV may use market-cap proxy rather than audited net debt.",
+    "share_count_increase_proxy rows are not counted as future dilution because they may already be reflected in current shares.",
+    "No valuation_agent output, prompt, compact packet, or JB bridge file was modified in this patch."
+  ]
+}

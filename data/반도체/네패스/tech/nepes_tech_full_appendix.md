@@ -1,18 +1,18 @@
 # 네패스 Tech Agent Full Appendix
 
-- **생성 시각:** 2026-05-27T09:14:52
+- **생성 시각:** 2026-06-11T12:34:52
 - **목적:** Chair 보고서에는 compact summary만 전달하고, Excel-frame·KIPRIS/IP·Tech ML 상세 산출물은 Tech Agent가 소유하는 풀버전 부록입니다.
 - **검증 원칙:** 이 부록은 미래수익률 예측이 아니라 특허/IP·사업화 근거·peer 상대위치 기반 return-free 기술 설명 지표를 정리합니다.
 
 ## Shared Tech Rubric Alignment
 
 - **원천 파일:** `src/tech_agent/prompts.py`
-- **최종 점수 정책:** 개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
+- **최종 점수 정책:** JB 심사용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.
 - **가중치:** {'tech_to_value_bridge': 0.4, 'ip_evidence_composite': 0.2, 'excel_quantified_evidence': 0.15, 'evidence_confidence': 0.15, 'commercialization_and_funding_signal': 0.1}
 - **판정 임계값:** {'INVESTOR_TECH_CONVICTION': 82, 'TECH_TO_VALUE_READY': 68, 'COMMERCIALIZATION_WATCH': 52, 'EVIDENCE_WEAK_OR_EARLY': 0}
 - **Tech-to-Value 원칙:** Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다. 판단 순서는 다음과 같다. 1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가? 2. 양산성과 확장성이 확인되는가? 3. 고객 채택 또는 매출 전환 가능성을 설명할 수 있는가? 4. 특허/IP가 방어력, 협상력, 라이선스 가능성, 공급망 지위로 작동할 수 있는가? 5. R&D와 특허가 단순 투입/산출에 머무르지 않고 상업화 결과...
-- **논문/IB/사업타당성 반영:** 논문·IB·사업타당성 자료 반영 원칙: - Financing Deep Tech / Deep Tech Revolution / Missing Middle 계열 자료의 핵심은 딥테크의 자금공백, 긴 개발주기, 높은 CAPEX, 정보비대칭이다. 따라서 기술이 “투자 가능한 기업가치”로 전환되려면 기술성뿐 아니라 양산·고객·자금조달·시장 수요가 함께 확인되어야 한다. - R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 ...
-- **데이터 품질 원칙:** 데이터 품질 판정 기준: - OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨 - FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨 - PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요 - MISSING: 필수 원천 파일 또는 필수 수치가 없음 - API_PER...
+- **논문/IB/사업타당성 반영:** 논문·공식자료 반영 원칙: - Harhoff, Scherer & Vopel (2003)의 특허가치 연구는 인용, 패밀리, opposition 등이 특허권 가치와 관련될 수 있음을 보여준다. 따라서 KIPRIS Plus citation/family는 IP 품질 proxy로 사용하되, citation 수만으로 기술사업화 성공을 단정하지 않는다. - OECD Measuring Patent Quality(2013)는 특허 품질을 fo...
+- **데이터 품질 원칙:** 데이터 품질 판정 기준: - OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨 - BACKFILLED_FROM_KIPRIS_PLUS: 기존 fallback citation/family/claim feature를 KIPRIS Plus API 원천 데이터로 별도 보강한 상태 - FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨 - PARTIAL...
 - **자금조달·희석 리스크 원칙:** 딥테크 자금조달·희석 리스크 해석 원칙: - CB/BW, 유상증자, 정부과제, 기술이전은 Tech Agent의 핵심 기술점수에 직접 과대 반영하지 않고 투자 지속성·사업화 가능성의 보조 신호로 사용한다. - CB/BW 발행잔액/시가총액, 전환가액/현재주가, 최근 1년 메자닌 발행, 최근 2년 유상증자 횟수, 증자규모/기존주식수, 3자배정/주주배정 여부는 희석·오버행 watch point로 분리한다. - 희석성 자금조달이라도 시...
 
 | 근거 우선순위 | 설명 |

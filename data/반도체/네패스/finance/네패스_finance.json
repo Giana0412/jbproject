@@ -1,22 +1,192 @@
 {
   "agent": "finance",
-  "company_name": "네패스",
-  "industry_type": "deeptech_semiconductor",
-  "summary": "네패스는 2023년 매출이 감소했으나 2024년에는 소폭 반등하며 영업이익이 흑자 전환했다. 그러나 순이익은 여전히 큰 폭의 적자를 기록하고 있으며, ROE 또한 마이너스 상태를 유지하고 있다. 최근 1개월 주가는 상당한 변동성을 보이며 상승과 하락을 반복하는 모습을 나타내고 있다.",
-  "key_thesis": [
-    "2024년 영업이익이 흑자 전환하며 수익성 개선의 초기 신호가 나타났다.",
-    "2021년 이후 지속된 매출 감소세가 2024년에 소폭 반등하며 전환 가능성을 시사한다.",
-    "자유현금흐름(FCF)은 2021년 이후 꾸준히 양수 값을 유지하며 현금 창출 능력을 보여주고 있다.",
-    "2025년 1개월간 주가는 상당한 상승세를 보이며 연수익률이 크게 개선되었다."
+  "company": {
+    "name": "네패스",
+    "ticker": "033640",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "네패스의 재무 안정성·상환능력 분석 결과, 매출성장률 12.30%, 영업이익률 8.11%, 이자보상배율 3.12배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 neutral, 신호값은 0.1504입니다.",
+  "domain_label": "neutral",
+  "domain_signal": 0.15,
+  "metric_snapshots": [
+    {
+      "name": "sales_growth",
+      "value": 12.3,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "최근 매출 성장률 또는 전년 대비 매출 변화율",
+      "source_refs": [
+        "data/반도체/네패스/finance/네패스_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "operating_margin",
+      "value": 8.11,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "영업이익 / 매출액",
+      "source_refs": [
+        "data/반도체/네패스/finance/네패스_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "interest_coverage",
+      "value": 3.12,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업이익 / 이자비용",
+      "source_refs": [
+        "data/반도체/네패스/finance/네패스_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "ocf_coverage",
+      "value": 0.1,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업현금흐름 / 이자성차입금",
+      "source_refs": [
+        "data/반도체/네패스/finance/네패스_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "debt_ratio",
+      "value": 185.2,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "부채총계 / 자본총계",
+      "source_refs": [
+        "data/반도체/네패스/finance/네패스_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "current_ratio",
+      "value": 87.26,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "유동자산 / 유동부채",
+      "source_refs": [
+        "data/반도체/네패스/finance/네패스_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "net_debt_ebitda",
+      "value": 6.06,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "순차입금 / EBITDA",
+      "source_refs": [
+        "data/반도체/네패스/finance/네패스_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    }
+  ],
+  "component_signals": {
+    "sales_growth": {
+      "signal": 0.99,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "operating_margin": {
+      "signal": 0.92,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "interest_coverage": {
+      "signal": 0.55,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ocf_coverage": {
+      "signal": 0.02,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "debt_ratio": {
+      "signal": -0.23,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "current_ratio": {
+      "signal": -0.13,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "net_debt_ebitda": {
+      "signal": -0.77,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "sales_growth": 0.12,
+    "operating_margin": 0.13,
+    "interest_coverage": 0.15,
+    "ocf_coverage": 0.16,
+    "debt_ratio": 0.15,
+    "current_ratio": 0.14,
+    "net_debt_ebitda": 0.15
+  },
+  "key_findings": [
+    "매출성장률은 12.30%, 영업이익률은 8.11%로, 외형 성장과 본업 수익성이 동시에 양수인지 확인할 수 있습니다.",
+    "이자보상배율은 3.12배로, 영업이익이 이자비용을 어느 정도 흡수하는지 보여줍니다.",
+    "영업현금흐름/이자성차입금은 0.10배로, 회계상 이익이 아니라 현금흐름으로 차입 부담을 감당하는 정도를 보여줍니다.",
+    "부채비율은 185.20%, 유동비율은 87.26%로, 장기 레버리지와 단기 지급여력을 동시에 봐야 하는 구조입니다.",
+    "순차입금/EBITDA는 6.06배로, 영업창출력 대비 차입금 회수 부담을 나타냅니다."
   ],
   "key_risks": [
-    "2023년 및 2024년 순이익이 큰 폭의 적자를 기록하고 있으며, ROE 또한 마이너스 상태로 수익성 회복에 대한 불확실성이 크다.",
-    "2023년 부채비율이 240%를 상회하는 높은 수준으로 재무 건전성에 대한 우려가 존재한다.",
-    "최근 1개월 주가 데이터에서 높은 변동성과 함께 MDD가 상당한 수준으로 관찰되어 투자 위험이 높다.",
-    "2024년 매출 성장률이 마이너스를 기록하며 매출 회복세가 아직 견고하지 않음을 보여준다.",
-    "2024년 영업이익률이 0.73%로 매우 낮은 수준이며, 흑자 전환 초기 단계임을 감안할 때 지속 가능성 확인이 필요하다.",
-    "부채비율 242.66%로 재무 레버리지 부담을 확인해야 합니다.",
-    "연간 MDD -28.67%로 주가 낙폭 리스크를 확인해야 합니다."
+    "부채비율은 185.20%로, 자본 대비 부채 부담이 큰 구간이어서 여신 한도와 담보 조건을 보수적으로 볼 필요가 있습니다.",
+    "유동비율은 87.26%로 100% 미만이어서 단기부채 대비 유동자산 완충이 부족할 수 있습니다.",
+    "영업현금흐름/이자성차입금은 0.10배로 낮아 현금 상환재원보다 차환 계획 확인이 중요합니다.",
+    "순차입금/EBITDA는 6.06배로, 영업창출력 대비 차입금 회수기간이 길어질 수 있습니다.",
+    "매출성장률은 12.30%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
   ],
-  "warning_note": null
+  "condition_candidates": [
+    "차입금 만기구조와 1년 내 상환부담 확인",
+    "영업현금흐름과 이자보상배율의 원천 주석 대조",
+    "담보·보증 보강 필요 여부 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "finance_agent_model",
+    "data_coverage": 0.4,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
 }

@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "한솔케미칼",
+    "company_dir": "hansol",
+    "stock_code": "014680",
+    "ticker": "014680.KS",
+    "market": "KOSPI",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 282500.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KS11",
+    "return_1m": -0.058333,
+    "relative_return_vs_benchmark_1m": -0.121196,
+    "return_3m": -0.023547,
+    "relative_return_vs_benchmark_3m": -0.471621,
+    "return_6m": 0.159041,
+    "relative_return_vs_benchmark_6m": -0.853599,
+    "return_12m": 1.301244,
+    "relative_return_vs_benchmark_12m": -0.741139,
+    "ma20_gap": 0.000443,
+    "ma60_gap": 0.000561,
+    "trading_value_ma20": 25556254950.0,
+    "trading_value_ma60": 23106156383.333332,
+    "beta_120d": 0.727669,
+    "corr_120d": 0.544229,
+    "price_to_52w_high": -0.164201,
+    "price_to_52w_low": 1.274557
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.058333,
+      "return_3m": -0.023547,
+      "return_6m": 0.159041,
+      "return_12m": 1.301244
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": -0.121196,
+      "relative_return_vs_benchmark_3m": -0.471621,
+      "relative_return_vs_benchmark_6m": -0.853599,
+      "relative_return_vs_benchmark_12m": -0.741139
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 25556254950.0,
+      "trading_value_ma60": 23106156383.333332
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 0.727669,
+      "corr_120d": 0.544229
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

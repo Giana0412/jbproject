@@ -1,0 +1,35 @@
+# JB Business Agent 30 Run Summary
+
+- pass_count: 30
+- fail_count: 0
+
+- 네패스: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1831 / bridge=10/10 / error=
+- 한미반도체: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1046 / bridge=10/10 / error=
+- 한솔케미칼: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1022 / bridge=10/10 / error=
+- 덕산테코피아: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=caution -0.0281 / bridge=10/10 / error=
+- 엘티씨: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1291 / bridge=10/10 / error=
+- DB하이텍: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.2177 / bridge=10/10 / error=
+- 미코: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1298 / bridge=10/10 / error=
+- LX세미콘: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.0973 / bridge=10/10 / error=
+- 제주반도체: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1203 / bridge=10/10 / error=
+- 어보브반도체: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=caution 0.01 / bridge=10/10 / error=
+- 텔레칩스: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=caution -0.015 / bridge=10/10 / error=
+- 코아시아: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=caution -0.0816 / bridge=10/10 / error=
+- 가온칩스: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.0569 / bridge=10/10 / error=
+- 원익IPS: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1485 / bridge=10/10 / error=
+- 유진테크: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1648 / bridge=10/10 / error=
+- 피에스케이: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1572 / bridge=10/10 / error=
+- 테스: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1875 / bridge=10/10 / error=
+- GST: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1924 / bridge=10/10 / error=
+- 에스티아이: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1006 / bridge=10/10 / error=
+- 넥스틴: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.0564 / bridge=10/10 / error=
+- 솔브레인: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.2287 / bridge=10/10 / error=
+- 동진쎄미켐: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1328 / bridge=10/10 / error=
+- 원익머트리얼즈: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1754 / bridge=10/10 / error=
+- 이엔에프테크놀로지: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.133 / bridge=10/10 / error=
+- 티씨케이: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1707 / bridge=10/10 / error=
+- 월덱스: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1934 / bridge=10/10 / error=
+- ISC: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1934 / bridge=10/10 / error=
+- SFA반도체: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.0616 / bridge=10/10 / error=
+- 두산테스나: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1863 / bridge=10/10 / error=
+- 리노공업: status=PRELIMINARY_POLICY_PRECHECK_READY / original=neutral 0.47 / post_bridge=neutral 0.1491 / bridge=10/10 / error=

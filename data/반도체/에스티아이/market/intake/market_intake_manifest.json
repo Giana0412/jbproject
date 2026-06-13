@@ -1,40 +1,66 @@
 {
+  "intake": "market_intake",
   "agent": "market",
   "status": "OK",
-  "started_at": "2026-05-26T23:58:26",
-  "ended_at": "2026-05-26T23:58:36",
-  "company_dir": "sti",
-  "company": "에스티아이",
-  "field": "반도체",
-  "start_date": "2021-01-01",
-  "end_date": "2025-10-31",
-  "market_semiconductor_daily": {
-    "status": "OK",
-    "daily_csv": "data/market_excel/market_semiconductor_daily.csv",
-    "monthly_csv": "data/market_excel/market_semiconductor_monthly.csv",
-    "sector_daily_csv": "data/반도체/_sector_common/market/market_semiconductor_daily.csv",
-    "sector_monthly_csv": "data/반도체/_sector_common/market/market_semiconductor_monthly.csv",
-    "manifest_json": "data/market_excel/market_semiconductor_manifest.json",
-    "start_date": "2021-01-01",
-    "end_date": "2025-10-31",
-    "rows_daily": 1765,
-    "rows_monthly": 58,
-    "source_files": [
-      "data/market_excel/market_external_daily_v44.csv",
-      "data/market_excel/market_news_attention_daily.csv",
-      "data/market_excel/semiconductor_cycle_daily.csv"
+  "created_at": "2026-06-12T18:27:59",
+  "company": {
+    "name": "에스티아이",
+    "company_dir": "sti",
+    "stock_code": "039440",
+    "ticker": "039440.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "collection_range": {
+    "start": "2021-01-01",
+    "end": "2026-06-12"
+  },
+  "counts": {
+    "price_rows": 1330,
+    "metric_rows": 18,
+    "attention_event_rows": 1,
+    "warnings": 0
+  },
+  "output_files": {
+    "market_price_timeseries_csv": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_price_timeseries.csv",
+    "market_metrics_csv": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_metrics.csv",
+    "market_attention_events_csv": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_attention_events.csv",
+    "market_normalized_json": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_normalized.json",
+    "market_source_map_json": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_source_map.json",
+    "market_intake_bundle_json": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_intake_bundle.json",
+    "manifest_json": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_intake_manifest.json",
+    "market_intake_summary_md": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\market\\intake\\market_intake_summary.md"
+  },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "C:\\Agent_6.9\\data\\반도체\\에스티아이\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": null
+  },
+  "market_router_bridge": {
+    "uses_router_for_affiliate_context": true,
+    "market_output_is_final_decision": false,
+    "use_in_auditor_step_3_domain_logic": true,
+    "use_in_auditor_step_4_dma_reconciliation": true
+  },
+  "decision_label_scope": "market_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "data_ownership": [
+    "주가 반응: 일별 OHLCV, 수익률, 누적수익률, 이동평균 괴리율",
+    "시장 상대성과: KOSPI/KOSDAQ benchmark 대비 초과수익률, beta/correlation proxy",
+    "업종/peer 시장 반응: peer group, semiconductor proxy, relative momentum",
+    "시장 관심도/이벤트: 뉴스·검색 관심도는 optional source로 분리하고 미수집 시 명시",
+    "M&A 가능성 보조: 거래대금·시가총액·시장성 신호만 제공, 최종 회수가능성은 Valuation/Auditor로 이관"
+  ],
+  "source_policy": {
+    "priority": [
+      "yfinance market data",
+      "local finance/liquidity/valuation CSV fallback"
     ],
-    "source_min_date": "2021-01-01",
-    "source_max_date": "2025-10-31",
-    "notes": [
-      "Source files are copied, not deleted, from sector_common/market to data/market_excel.",
-      "Daily calendar is guaranteed from start_date to end_date. Rows after the latest actual source date are flagged as calendar_extended_ffill.",
-      "market_external_daily_v44.csv calendar-normalized to 2021-01-01~2025-10-31 (original 2021-01-01~2025-10-31, filled_rows=0).",
-      "market_news_attention_daily.csv calendar-normalized to 2021-01-01~2025-10-31 (original 2021-01-01~2025-10-31, filled_rows=1765).",
-      "semiconductor_cycle_daily.csv calendar-normalized to 2021-01-01~2025-10-31 (original 2021-01-01~2025-10-31, filled_rows=0)."
+    "no_investment_recommendation": true,
+    "approval_labels_reserved_for": [
+      "auditor",
+      "chair"
     ]
   },
-  "legacy_collection_csv": "data/market_excel/market_dataset.csv",
-  "errors": [],
-  "principle": "market_intake now runs before market_agent, mirrors sector market sources to data/market_excel, and builds market_semiconductor_daily.csv."
+  "warnings": []
 }

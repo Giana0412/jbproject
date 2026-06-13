@@ -4,19 +4,50 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:28:51",
+  "created_at": "2026-06-12T18:50:18",
   "company": {
     "name": "LX세미콘",
     "company_dir": "lxsemicon",
     "stock_code": "108320",
-    "ticker": "108320.KS",
-    "market": "KOSPI",
+    "ticker": "108320.KQ",
+    "market": "",
     "field": "반도체"
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/LX세미콘/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/LX세미콘/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -516,13 +547,13 @@
       "stock_code": "108320",
       "disclosure_rows_count": 199,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 3,
         "business_doc_candidates": 5,
         "risk_title_doc_candidates": 8,
         "quarterly_doc_candidates": 10,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -556,12 +587,6 @@
           "text_chars": 214747
         },
         {
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "status": "text_extracted",
-          "text_chars": 212283
-        },
-        {
           "rcept_no": "20260213000242",
           "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
           "status": "text_extracted",
@@ -578,46 +603,29 @@
           "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
           "status": "text_extracted",
           "text_chars": 607
-        },
-        {
-          "rcept_no": "20240814003194",
-          "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
-          "status": "text_extracted",
-          "text_chars": 761
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -642,8 +650,8 @@
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -660,7 +668,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 7,
+      "value": 6,
       "risk_label": "caution",
       "hard_gate_count": 0,
       "elevated_count": 1,
@@ -668,7 +676,7 @@
     },
     "internal_control_weakness_event_collection": {
       "status": "정상_내부회계_실제취약점_evidence_확인",
-      "value": 11,
+      "value": 8,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -681,20 +689,20 @@
     },
     "trading_halt_warning_direct_evidence": {
       "status": "직접_evidence_확인",
-      "value": 2,
+      "value": 1,
       "interpretation": "watch_keyword_or_source_ref_found"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
       "status": "정상_섹션제목은_watch_처리",
-      "value": 3,
+      "value": 2,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -1032,31 +1040,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1068,38 +1054,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -3232,635 +3189,6 @@
     },
     {
       "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 재작성",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "- - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 7-2. 증권의 발행을 통해 조달된 자금의 사용실적 공시서류작성대상기간 중 증권발행을 통해 자금을 조달한 실적이 없으므로 해당사항 없습니다. 8. 기타 재무에 관한 사항 가. 재무제표 재작성 등 유의사항 (1) (연결)재무제표를 재작성한 경우 재작성사유, 내용 및 (연결)재무제표에 미치는 영향 보고서 작성기준일 현재 해당사항 없습니다. (2) 합병, 분할, 자산양수도, 영업양수도 보고서 작성기준일 현재 해당사항 없습니다. 나. 대손충당금 설정현황 (1) 계정과목별 대손충당금 설정내용 [기준",
-      "matched_keywords": [
-        "재작성"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "재작성",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 내부회계관리제도",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "진회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 나. 감사용역 체결현황 (단위 : 백만원, 시간) (단위 : 백만원, 시간) 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제26기(당기) 삼일회계법인 분,반기 검토 / 별도 및 연결재무제표에 대한 감사 내부회계관리제도에 대한 감사 300 3,200 300 3,040 제25기(전기) 삼일회계법인 분,반기 검토/별도 및 연결재무제표에 대한 감사내부회계관리제도에 대한 감사 280 3,200 280 3,046 제24기(전전기) 안진회계법인 분,반기 검토/별도 및 연결재무제표에 대한 감사내부회계관리제도에 대한 감사 460 3",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "내부회계관리제도",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 내부통제",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "에 따라 감사위원회에서 삼일회계법인을 제25기-제27기 감사인으로 선임하였습니다. 사. 전ㆍ당기 재무제표 불일치 세부정보 및 의견불일치 조정협의회의 주요 협의내용 보고서 작성기준일 현재 전ㆍ당기 감사인간 의견불일치로 전기 재무제표의 오류 여부 및 수정 등에 대한 사항이 없으므로 해당사항 없습니다. 2. 내부통제에 관한 사항 가. 내부통제 당사는 2025년 2월 18일 감사위원회의 내부감시장치에 대한 평가에 따라 당사의 내부통제는 효과적으로 운영되고 있다는 의견을 확인하였으므로 기재를 생략합니다. 나. 내부회계관리제도의 운영 실태 (1) 내부회계관리자가 내부회계관리제도에 대한 문제점 또는 개선방안 등을 제시한",
-      "matched_keywords": [
-        "내부회계관리제도",
-        "내부통제"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "내부통제",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 중대한 취약점",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "으므로 기재를 생략합니다. 나. 내부회계관리제도의 운영 실태 (1) 내부회계관리자가 내부회계관리제도에 대한 문제점 또는 개선방안 등을 제시한 경우 그 내용 및 후속 대책 보고서 작성기준일 현재 해당사항이 없습니다. (2) 공시대상기간중 회계감사인이 내부회계관리제도에 대하여 의견표명을 한 경우 그 의견, 중대한 취약점이 있다고 지적한 경우 그 내용 및 개선 대책 보고서 작성기준일 현재 해당사항이 없습니다. [내부회계관리자가 보고한 내용] 사업연도 보고일자 보고내용 비고 제26기 2025.01.22 2024년 12월 31일 현재 당사의 내부회계관리제도는 내부회계관리제도 모범규준에 근거하여 볼 때, 중요성의 관점에서 효",
-      "matched_keywords": [
-        "내부회계관리제도",
-        "중대한 취약점"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "중대한 취약점",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 감사의견",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "관련된 사항』을 참조하시기 바랍니다. (4) 파생상품 및 위험관리정책에 관한 사항 당사의 주요 파생상품 및 위험관리정책은 『II. 사업의 내용』의 『5. 위험관리 및 파생거래』와 『Ⅲ. 재무에 관한 사항』의 『3. 연결재무제표 주석』 및 『5. 재무제표 주석』을 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제26기(당기) 감사보고서 삼일회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 연결감사보고서 삼일회계법인 적정의견 해",
-      "matched_keywords": [
-        "감사의견",
-        "적정의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 적정의견",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "『3. 연결재무제표 주석』 및 『5. 재무제표 주석』을 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제26기(당기) 감사보고서 삼일회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 연결감사보고서 삼일회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 제25기(전기) 감사보고서 삼일회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 연결감사보고서 삼일회계법인 적정의견 해당사항 없",
-      "matched_keywords": [
-        "감사의견",
-        "적정의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "적정의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 내부회계관리제도",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "진회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 나. 감사용역 체결현황 (단위 : 백만원, 시간) (단위 : 백만원, 시간) 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제26기(당기) 삼일회계법인 분,반기 검토 / 별도 및 연결재무제표에 대한 감사 내부회계관리제도에 대한 감사 300 3,200 300 3,040 제25기(전기) 삼일회계법인 분,반기 검토/별도 및 연결재무제표에 대한 감사내부회계관리제도에 대한 감사 280 3,200 280 3,046 제24기(전전기) 안진회계법인 분,반기 검토/별도 및 연결재무제표에 대한 감사내부회계관리제도에 대한 감사 460 3",
-      "matched_keywords": [
-        "적정의견",
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "내부회계관리제도"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 계속기업",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "기말 (5% 변동시) (5% 변동시) USD ±210.6 ±3,822.4 (2) 이자율위험 연결실체는 고정이자율 금융상품을 당기손익인식금융상품으로 처리하고 있지 않습니다. 따라서 연결실체의 수익 및 영업 현금흐름은 시장이자율의 변동으로부터 실질적으로 독립적입니다. 라. 자본위험관리 연결실체의 자본관리는 계속기업으로서의 존속능력을 유지하는 한편, 자본조달비용을 최소화하여 주주이익을 극대화하며 적정한 자본구조를 유지하는 것을 목표로 하고 있습니다. 연결실체는 부채비율을 기초로 자본을 관리하고 있으며 부채비율은 재무상태표상 총부채를 자본으로 나누어 산출됩니다. 당기말 현재 연결실체는 38.9%의 적절한 부채비율을",
-      "matched_keywords": [
-        "계속기업",
-        "존속능력"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "계속기업"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 중요한 불확실성",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "사업의 내용』의 『5. 위험관리 및 파생거래』와 『Ⅲ. 재무에 관한 사항』의 『3. 연결재무제표 주석』 및 『5. 재무제표 주석』을 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 가. 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제26기(당기) 감사보고서 삼일회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 연결감사보고서 삼일회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 제25기(전기) 감사보고서 삼일회계법인 적정의견 해당사항 없음 해당사항 없음 해당사",
-      "matched_keywords": [
-        "계속기업",
-        "중요한 불확실성"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "중요한 불확실성"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 존속능력",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "시) (5% 변동시) USD ±210.6 ±3,822.4 (2) 이자율위험 연결실체는 고정이자율 금융상품을 당기손익인식금융상품으로 처리하고 있지 않습니다. 따라서 연결실체의 수익 및 영업 현금흐름은 시장이자율의 변동으로부터 실질적으로 독립적입니다. 라. 자본위험관리 연결실체의 자본관리는 계속기업으로서의 존속능력을 유지하는 한편, 자본조달비용을 최소화하여 주주이익을 극대화하며 적정한 자본구조를 유지하는 것을 목표로 하고 있습니다. 연결실체는 부채비율을 기초로 자본을 관리하고 있으며 부채비율은 재무상태표상 총부채를 자본으로 나누어 산출됩니다. 당기말 현재 연결실체는 38.9%의 적절한 부채비율을 유지하고 있습니다",
-      "matched_keywords": [
-        "계속기업",
-        "존속능력"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "존속능력"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 유동성 위험",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "것을 원칙으로 하고 있습니다. 신탁예금 등 신용위험이 발생할 가능성이 많은 예금은 담당 임원의 승인을 득한 후에 신규 거래를 하도록 규정하고 있습니다. 당기말 연결실체의 신용위험에 대한 노출 정도는 현금 및 현금성자산, 단기금융상품, 매출채권, 그리고 기타채권을 포함해 최대 8,624억원 입니다. 나. 유동성 위험관리 회사에 있어서 적정 유동성 유지 및 관리는 경영상 매우 중요한 사항입니다. 당사는 현재 무차입 경영을 유지하고 있으며 적정한 현금 수준도 확보되어 있습니다. 또한 당사는 주기적인 자금수지 예측, 필요 현금 수준 추정 및 수입, 지출 관리 등을 통하여 적정 유동성 유지 및 관리에 만전을 다하고 있습니",
-      "matched_keywords": [
-        "유동성 위험"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "유동성 위험"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 소송",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "화선도 원화 USD 채권의 팩토링 원화 0 USD 130,000,000 ING 은행 차입한도 원화 USD 매입외환 원화 USD 통화선도 원화 USD 채권의 팩토링 원화 0 USD 95,000,000 담보로 제공된 자산에 대한 공시 당기말 현재 연결실체는 금융자산 등에 대한 담보제공 내역이 없습니다. 법적소송우발부채에 대한 공시 당기말 현재 연결실체는 진행중인 소송 및 분쟁사항이 없습니다. 특수관계자와의 약정에 대한 공시 당기 (단위 : 원) 출자약정금액 출자금액 추가출자예정금액 거래상대방 엘엑스벤처스신기술사업투자조합 1호 7,000,000,000 2,800,000,000 4,200,000,000 전기 (단",
-      "matched_keywords": [
-        "소송",
-        "분쟁",
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "소송"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 분쟁",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "00 ING 은행 차입한도 원화 USD 매입외환 원화 USD 통화선도 원화 USD 채권의 팩토링 원화 0 USD 95,000,000 담보로 제공된 자산에 대한 공시 당기말 현재 연결실체는 금융자산 등에 대한 담보제공 내역이 없습니다. 법적소송우발부채에 대한 공시 당기말 현재 연결실체는 진행중인 소송 및 분쟁사항이 없습니다. 특수관계자와의 약정에 대한 공시 당기 (단위 : 원) 출자약정금액 출자금액 추가출자예정금액 거래상대방 엘엑스벤처스신기술사업투자조합 1호 7,000,000,000 2,800,000,000 4,200,000,000 전기 (단위 : 원) 출자약정금액 출자금액 추가출자예정금액 거래상대방 엘엑스",
-      "matched_keywords": [
-        "소송",
-        "분쟁",
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "분쟁"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 우발부채",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 연결실체가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결실체의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결실체는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그 밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기",
-      "matched_keywords": [
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "우발부채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 우발채무",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "나. 견질 또는 담보용 어음ㆍ수표 현황 (기준일 : 2024년 12월 31일) (단위 : 매, 백만원) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - 다. 채무보증 현황 보고서 작성기준일 현재 해당사항 없습니다. 라. 그 밖의 우발채무 등 보고서 작성기준일 현재 해당사항 없습니다. 3. 제재 등과 관련된 사항 가. 제재현황 당사 또는 당사의 임직원이 공시대상기간에 회사의 업무수행과 관련하여 상법, 자본시장과 금융투자업에 관한 법률(자본시장법), 주식회사 등의 외부감사에 관한 법률(외감법), 독점규제 및 공정거래에 관한 법률(공정거래법",
-      "matched_keywords": [
-        "우발채무"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "우발채무"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "sanction",
-      "event_type": "section_or_no_adverse_evidence_snippet",
-      "title": "사업보고서 (2024.12) / 제재",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "고하시기 바랍니다. 바. 그 밖에 투자의사결정에 필요한 사항 (1) 중요한 회계정책 및 추정에 관한 사항 회사의 재무제표는 한국채택국제회계기준에 따라 작성되었습니다. 중요한 회계정책 및 추정에 관한 사항은 『Ⅲ. 재무에 관한 사항』을 참조하시기 바랍니다. (2) 환경 및 종업원 등에 관한 사항 환경관련 제재사항이나 행정조치등에 관한 사항은 『XI. 그 밖에 투자자 보호를 위하여 필요한 사항』의 『3. 제재 등과 관련된 사항』을 참조하시기 바랍니다.당기 중 주요 핵심인력 이동사항 등 유의한 종업원 관련 변동사항은 없습니다. (3) 법규상의 규제에 관한 사항 당사의 사업과 관련된 법규상 주요 규제 내용은 『X",
-      "matched_keywords": [
-        "제재"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "issuer_direct_or_market_event",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "제재"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "trading_halt_warning",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 상장폐지",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "한도 승인의 건 해당사항 없음해당사항 없음해당사항 없음해당사항 없음해당사항 없음해당사항 없음해당사항 없음 재무제표 승인감사위원 선임결의요건 명시등기이사 선임등기이사 선임등기이사 선임등기이사 선임보수한도 승인 가결가결가결가결가결가결가결 2022년 임시주주총회(2022.09.23) 1. KOSDAQ 조건부 상장폐지 및 KOSPI 이전상장 승인의 건 해당사항 없음 이전상장 승인 가결 제23기정기주주총회(2022.03.22) 1. 제23기 연결재무제표 및 재무제표 승인의 건2. 이사 선임의 건 - 사외이사 위경우3. 감사위원회 위원 선임의 건 - 사외이사 위경우4. 이사 보수 한도 승인의 건5. 임원퇴직금 지급 규정",
-      "matched_keywords": [
-        "상장폐지",
-        "상장폐지"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "상장폐지"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 유상증자",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "자 주 요 내 용 2021년 12월 사명 변경(Silicon Works China Co., Ltd. → LX Semicon China Co., Ltd.) (4) LX Semicon Japan Co., Ltd. 일자 주요내용 2021년 09월 법인설립(자본금 JPY 30,000,000) 2022년 02월 유상증자(JPY 30,000,000 → JPY 60,000,000) 2022년 05월 유상증자(JPY 60,000,000 → JPY 120,000,000) 2022년 08월 사업장 이전(주소지 변경) (5) LX Semicon Taiwan Co., Ltd. 일자 주요내용 2024년 05월 법인설립(자본금 TWD",
-      "matched_keywords": [
-        "유상증자"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "유상증자"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2024.12) / 주식매수선택권",
-      "date": "20250312",
-      "rcept_no": "20250312000356",
-      "report_nm": "사업보고서 (2024.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-      "snippet": "배정을 받을 권리를 갖는다.② 회사는 제1항의 규정에도 불구하고 다음 각 호의 경우에는 주주 이외의 자에게 신주를 배정할 수 있다. 1.「자본시장과 금융투자업에 관한 법률」제165조의6의 규정에 의하여 이사회의 결의로 일반 공모증자 방식으로 신주를 발행 하는 경우 2.「상법」제542조의3의 규정에 의한 주식매수선택권의 행사로 인하여 신주를 발행하는 경우 3. 발행하는 주식총수의 100분의 20 범위 내에서 우리사주조합원에게 주식을 우선 배정하는 경우 4. 상법 제418조 제2항의 규정에 따라 신기술의 도입, 재무구조 개선 등 회사의 경영상 목적을 달성하기 위하여 필요한 경우 5. 주권을 유가증권시장 또는 코스닥시장",
-      "matched_keywords": [
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250312000356",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "사업보고서 (2024.12)",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20250312",
-          "rm": "정연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-        },
-        "keyword": "주식매수선택권"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
       "metric_key": "litigation",
       "event_type": "document_text_snippet",
       "title": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항 / 분쟁",
@@ -3954,38 +3282,6 @@
         },
         "keyword": "분쟁"
       }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항 / 분쟁",
-      "date": "20240814",
-      "rcept_no": "20240814003194",
-      "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814003194",
-      "snippet": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항 1.2 엘엑스세미콘 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항 기업집단명 엘엑스 회사명 (주)엘엑스세미콘 공시일자 2024.08.14 공시대상기간 2024.01.01~2024.06.30 관련법규 하도급법제13조의3 1. (제1호) 지급수단별 지급금액 [지급금액 단위(천원",
-      "matched_keywords": [
-        "분쟁"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240814003194",
-          "corp_code": "00525934",
-          "corp_name": "LX세미콘",
-          "stock_code": "108320",
-          "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
-          "flr_nm": "LX세미콘",
-          "rcept_dt": "20240814",
-          "rm": "공",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814003194"
-        },
-        "keyword": "분쟁"
-      }
     }
   ],
   "hard_gate_events": [],
@@ -4023,7 +3319,7 @@
   "metric_snapshots": [
     {
       "name": "audit_opinion",
-      "value": 15,
+      "value": 12,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4373,7 +3669,7 @@
     },
     {
       "name": "going_concern",
-      "value": 15,
+      "value": 11,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4720,7 +4016,7 @@
     },
     {
       "name": "litigation",
-      "value": 29,
+      "value": 24,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5051,7 +4347,7 @@
     },
     {
       "name": "sanction",
-      "value": 3,
+      "value": 2,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5119,38 +4415,6 @@
             },
             "keyword": "제재"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "sanction",
-          "event_type": "section_or_no_adverse_evidence_snippet",
-          "title": "사업보고서 (2024.12) / 제재",
-          "date": "20250312",
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-          "snippet": "고하시기 바랍니다. 바. 그 밖에 투자의사결정에 필요한 사항 (1) 중요한 회계정책 및 추정에 관한 사항 회사의 재무제표는 한국채택국제회계기준에 따라 작성되었습니다. 중요한 회계정책 및 추정에 관한 사항은 『Ⅲ. 재무에 관한 사항』을 참조하시기 바랍니다. (2) 환경 및 종업원 등에 관한 사항 환경관련 제재사항이나 행정조치등에 관한 사항은 『XI. 그 밖에 투자자 보호를 위하여 필요한 사항』의 『3. 제재 등과 관련된 사항』을 참조하시기 바랍니다.당기 중 주요 핵심인력 이동사항 등 유의한 종업원 관련 변동사항은 없습니다. (3) 법규상의 규제에 관한 사항 당사의 사업과 관련된 법규상 주요 규제 내용은 『X",
-          "matched_keywords": [
-            "제재"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "issuer_direct_or_market_event",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250312000356",
-              "corp_code": "00525934",
-              "corp_name": "LX세미콘",
-              "stock_code": "108320",
-              "report_nm": "사업보고서 (2024.12)",
-              "flr_nm": "LX세미콘",
-              "rcept_dt": "20250312",
-              "rm": "정연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-            },
-            "keyword": "제재"
-          }
         }
       ],
       "missing": false,
@@ -5180,7 +4444,7 @@
     },
     {
       "name": "trading_halt_warning",
-      "value": 2,
+      "value": 1,
       "unit": "events_or_snippets",
       "period": "20250312",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5217,39 +4481,6 @@
             },
             "keyword": "상장폐지"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "trading_halt_warning",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2024.12) / 상장폐지",
-          "date": "20250312",
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-          "snippet": "한도 승인의 건 해당사항 없음해당사항 없음해당사항 없음해당사항 없음해당사항 없음해당사항 없음해당사항 없음 재무제표 승인감사위원 선임결의요건 명시등기이사 선임등기이사 선임등기이사 선임등기이사 선임보수한도 승인 가결가결가결가결가결가결가결 2022년 임시주주총회(2022.09.23) 1. KOSDAQ 조건부 상장폐지 및 KOSPI 이전상장 승인의 건 해당사항 없음 이전상장 승인 가결 제23기정기주주총회(2022.03.22) 1. 제23기 연결재무제표 및 재무제표 승인의 건2. 이사 선임의 건 - 사외이사 위경우3. 감사위원회 위원 선임의 건 - 사외이사 위경우4. 이사 보수 한도 승인의 건5. 임원퇴직금 지급 규정",
-          "matched_keywords": [
-            "상장폐지",
-            "상장폐지"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250312000356",
-              "corp_code": "00525934",
-              "corp_name": "LX세미콘",
-              "stock_code": "108320",
-              "report_nm": "사업보고서 (2024.12)",
-              "flr_nm": "LX세미콘",
-              "rcept_dt": "20250312",
-              "rm": "정연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-            },
-            "keyword": "상장폐지"
-          }
         }
       ],
       "missing": false,
@@ -5264,7 +4495,7 @@
     },
     {
       "name": "restatement_correction_events",
-      "value": 7,
+      "value": 6,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5464,40 +4695,6 @@
             "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
             "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "restatement_correction_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2024.12) / 재작성",
-          "date": "20250312",
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-          "snippet": "- - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 7-2. 증권의 발행을 통해 조달된 자금의 사용실적 공시서류작성대상기간 중 증권발행을 통해 자금을 조달한 실적이 없으므로 해당사항 없습니다. 8. 기타 재무에 관한 사항 가. 재무제표 재작성 등 유의사항 (1) (연결)재무제표를 재작성한 경우 재작성사유, 내용 및 (연결)재무제표에 미치는 영향 보고서 작성기준일 현재 해당사항 없습니다. (2) 합병, 분할, 자산양수도, 영업양수도 보고서 작성기준일 현재 해당사항 없습니다. 나. 대손충당금 설정현황 (1) 계정과목별 대손충당금 설정내용 [기준",
-          "matched_keywords": [
-            "재작성"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250312000356",
-              "corp_code": "00525934",
-              "corp_name": "LX세미콘",
-              "stock_code": "108320",
-              "report_nm": "사업보고서 (2024.12)",
-              "flr_nm": "LX세미콘",
-              "rcept_dt": "20250312",
-              "rm": "정연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-            },
-            "keyword": "재작성",
-            "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-            "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-          }
         }
       ],
       "missing": false,
@@ -5515,7 +4712,7 @@
     },
     {
       "name": "internal_control_weakness_events",
-      "value": 11,
+      "value": 8,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5794,75 +4991,6 @@
             "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
             "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2024.12) / 내부회계관리제도",
-          "date": "20250312",
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-          "snippet": "진회계법인 적정의견 해당사항 없음 해당사항 없음 해당사항 없음 재고자산 평가 나. 감사용역 체결현황 (단위 : 백만원, 시간) (단위 : 백만원, 시간) 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제26기(당기) 삼일회계법인 분,반기 검토 / 별도 및 연결재무제표에 대한 감사 내부회계관리제도에 대한 감사 300 3,200 300 3,040 제25기(전기) 삼일회계법인 분,반기 검토/별도 및 연결재무제표에 대한 감사내부회계관리제도에 대한 감사 280 3,200 280 3,046 제24기(전전기) 안진회계법인 분,반기 검토/별도 및 연결재무제표에 대한 감사내부회계관리제도에 대한 감사 460 3",
-          "matched_keywords": [
-            "내부회계관리제도"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250312000356",
-              "corp_code": "00525934",
-              "corp_name": "LX세미콘",
-              "stock_code": "108320",
-              "report_nm": "사업보고서 (2024.12)",
-              "flr_nm": "LX세미콘",
-              "rcept_dt": "20250312",
-              "rm": "정연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-            },
-            "keyword": "내부회계관리제도",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2024.12) / 내부통제",
-          "date": "20250312",
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-          "snippet": "에 따라 감사위원회에서 삼일회계법인을 제25기-제27기 감사인으로 선임하였습니다. 사. 전ㆍ당기 재무제표 불일치 세부정보 및 의견불일치 조정협의회의 주요 협의내용 보고서 작성기준일 현재 전ㆍ당기 감사인간 의견불일치로 전기 재무제표의 오류 여부 및 수정 등에 대한 사항이 없으므로 해당사항 없습니다. 2. 내부통제에 관한 사항 가. 내부통제 당사는 2025년 2월 18일 감사위원회의 내부감시장치에 대한 평가에 따라 당사의 내부통제는 효과적으로 운영되고 있다는 의견을 확인하였으므로 기재를 생략합니다. 나. 내부회계관리제도의 운영 실태 (1) 내부회계관리자가 내부회계관리제도에 대한 문제점 또는 개선방안 등을 제시한",
-          "matched_keywords": [
-            "내부회계관리제도",
-            "내부통제"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250312000356",
-              "corp_code": "00525934",
-              "corp_name": "LX세미콘",
-              "stock_code": "108320",
-              "report_nm": "사업보고서 (2024.12)",
-              "flr_nm": "LX세미콘",
-              "rcept_dt": "20250312",
-              "rm": "정연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-            },
-            "keyword": "내부통제",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
         }
       ],
       "missing": false,
@@ -5879,7 +5007,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 6,
+      "value": 4,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6011,70 +5139,6 @@
             },
             "keyword": "주식매수선택권"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2024.12) / 유상증자",
-          "date": "20250312",
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-          "snippet": "자 주 요 내 용 2021년 12월 사명 변경(Silicon Works China Co., Ltd. → LX Semicon China Co., Ltd.) (4) LX Semicon Japan Co., Ltd. 일자 주요내용 2021년 09월 법인설립(자본금 JPY 30,000,000) 2022년 02월 유상증자(JPY 30,000,000 → JPY 60,000,000) 2022년 05월 유상증자(JPY 60,000,000 → JPY 120,000,000) 2022년 08월 사업장 이전(주소지 변경) (5) LX Semicon Taiwan Co., Ltd. 일자 주요내용 2024년 05월 법인설립(자본금 TWD",
-          "matched_keywords": [
-            "유상증자"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250312000356",
-              "corp_code": "00525934",
-              "corp_name": "LX세미콘",
-              "stock_code": "108320",
-              "report_nm": "사업보고서 (2024.12)",
-              "flr_nm": "LX세미콘",
-              "rcept_dt": "20250312",
-              "rm": "정연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-            },
-            "keyword": "유상증자"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2024.12) / 주식매수선택권",
-          "date": "20250312",
-          "rcept_no": "20250312000356",
-          "report_nm": "사업보고서 (2024.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356",
-          "snippet": "배정을 받을 권리를 갖는다.② 회사는 제1항의 규정에도 불구하고 다음 각 호의 경우에는 주주 이외의 자에게 신주를 배정할 수 있다. 1.「자본시장과 금융투자업에 관한 법률」제165조의6의 규정에 의하여 이사회의 결의로 일반 공모증자 방식으로 신주를 발행 하는 경우 2.「상법」제542조의3의 규정에 의한 주식매수선택권의 행사로 인하여 신주를 발행하는 경우 3. 발행하는 주식총수의 100분의 20 범위 내에서 우리사주조합원에게 주식을 우선 배정하는 경우 4. 상법 제418조 제2항의 규정에 따라 신기술의 도입, 재무구조 개선 등 회사의 경영상 목적을 달성하기 위하여 필요한 경우 5. 주권을 유가증권시장 또는 코스닥시장",
-          "matched_keywords": [
-            "주식매수선택권"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250312000356",
-              "corp_code": "00525934",
-              "corp_name": "LX세미콘",
-              "stock_code": "108320",
-              "report_nm": "사업보고서 (2024.12)",
-              "flr_nm": "LX세미콘",
-              "rcept_dt": "20250312",
-              "rm": "정연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250312000356"
-            },
-            "keyword": "주식매수선택권"
-          }
         }
       ],
       "missing": false,
@@ -6098,19 +5162,20 @@
   },
   "key_findings": [
     "elevated risk evidence 1건이 확인되었습니다(restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 7건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
-    "내부회계관리제도 실제 취약점 관련 이벤트 11건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 6건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 8건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
     "[기재정정]사업보고서 (2024.12)"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure"
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "unfaithful_disclosure"
@@ -6131,6 +5196,7 @@
     "bundle_json": "data/반도체/LX세미콘/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/LX세미콘/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/LX세미콘/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/LX세미콘/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/LX세미콘/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/LX세미콘/risk/intake/risk_intake_manifest.json"
   }
 }

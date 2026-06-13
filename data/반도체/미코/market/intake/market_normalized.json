@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "미코",
+    "company_dir": "mico",
+    "stock_code": "059090",
+    "ticker": "059090.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 21000.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.068736,
+    "relative_return_vs_benchmark_1m": 0.058663,
+    "return_3m": 0.4862,
+    "relative_return_vs_benchmark_3m": 0.581007,
+    "return_6m": 0.463415,
+    "relative_return_vs_benchmark_6m": 0.359296,
+    "return_12m": 0.606733,
+    "relative_return_vs_benchmark_12m": 0.194735,
+    "ma20_gap": -0.00202,
+    "ma60_gap": 0.10382,
+    "trading_value_ma20": 16197319762.5,
+    "trading_value_ma60": 16108044377.0,
+    "beta_120d": 1.150037,
+    "corr_120d": 0.607798,
+    "price_to_52w_high": -0.247312,
+    "price_to_52w_low": 0.678657
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.068736,
+      "return_3m": 0.4862,
+      "return_6m": 0.463415,
+      "return_12m": 0.606733
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.058663,
+      "relative_return_vs_benchmark_3m": 0.581007,
+      "relative_return_vs_benchmark_6m": 0.359296,
+      "relative_return_vs_benchmark_12m": 0.194735
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 16197319762.5,
+      "trading_value_ma60": 16108044377.0
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.150037,
+      "corr_120d": 0.607798
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

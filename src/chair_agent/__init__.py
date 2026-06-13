@@ -1,3 +1,7 @@
-from .runner import main, run_chair
+from __future__ import annotations
 
-__all__ = ["main", "run_chair"]
+from .runner import main, run_chair_for_company
+
+run_chair = run_chair_for_company
+
+__all__ = ["main", "run_chair", "run_chair_for_company"]

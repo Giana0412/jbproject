@@ -7,10 +7,18 @@ import re
 import warnings
 from typing import Any
 
-from common.llm_clients import build_gemini_chat_client
+try:
+    from common.llm_clients import build_gemini_chat_client
+except Exception:  # pragma: no cover - current lightweight tree may not include common.llm_clients
+    build_gemini_chat_client = None  # type: ignore[assignment]
 
 from .config import FINANCE_LLM_PROVIDER, GEMINI_MODEL_NAME, MODEL_NAME, NVIDIA_API_KEY
 from .schemas import Report
+
+try:
+    from .prompts import build_llm_prompt as _prompt_build_llm_prompt
+except Exception:  # pragma: no cover - prompt fallback
+    _prompt_build_llm_prompt = None
 
 warnings.filterwarnings(
     "ignore",
@@ -160,6 +168,9 @@ def _build_gemini_primary() -> Any:
       GEMINI_TIMEOUT
     """
 
+    if build_gemini_chat_client is None:
+        raise RuntimeError("common.llm_clients is unavailable in this checkout; add src/common/llm_clients.py or check PYTHONPATH=src.")
+
     llm = build_gemini_chat_client(
         agent_name="finance",
         api_key_env_names=("GEMINI_PARALLEL_API_KEY", "FINANCE_GEMINI_API_KEY", "GEMINI_API_KEY"),
@@ -168,7 +179,8 @@ def _build_gemini_primary() -> Any:
         temperature=float(_env_first("FINANCE_GEMINI_TEMPERATURE", "GEMINI_TEMPERATURE", default="0") or 0),
     )
     source = _env_first_name("GEMINI_PARALLEL_API_KEY", "FINANCE_GEMINI_API_KEY", "GEMINI_API_KEY")
-    print(f"[finance] LLM provider=gemini source={source} model={llm.model} base_url={llm.base_url} timeout={llm.timeout}")
+    endpoint_mode = getattr(llm, "endpoint_mode", "gemini")
+    print(f"[finance] LLM provider=gemini source={source} model={llm.model} endpoint_mode={endpoint_mode} base_url={llm.base_url} timeout={llm.timeout}")
     return llm
 
 
@@ -257,8 +269,7 @@ class _GeminiOnlyFinanceLLM:
         except Exception as exc:
             raise RuntimeError(
                 "Finance Gemini LLM failed. "
-                "Automatic NVIDIA fallback is disabled; "
-                "set FINANCE_LLM_PROVIDER=nvidia or PARALLEL_LLM_PROVIDER=nvidia only when you intentionally want NVIDIA. "
+                "Check GEMINI_PARALLEL_API_KEY/GEMINI_API_KEY, GEMINI_PARALLEL_MODEL, GEMINI_TIMEOUT, and network access. "
                 f"reason={_safe_error_message(exc)}"
             ) from exc
 
@@ -306,20 +317,18 @@ def _strip_think_blocks(text: str) -> str:
     return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
 
 
-def _extract_json(text: str) -> dict[str, Any]:
-    """LLM 응답에서 JSON 객체 1개를 안전하게 추출한다."""
-    cleaned = _strip_think_blocks(text)
-    cleaned = cleaned.strip()
+def _strip_code_fence(text: str) -> str:
+    """Remove markdown fences while preserving the JSON-like body."""
+    cleaned = str(text or "").strip()
+    fence = re.search(r"```(?:json)?\s*(.*?)\s*```", cleaned, flags=re.DOTALL | re.IGNORECASE)
+    if fence:
+        return fence.group(1).strip()
+    return cleaned.replace("```json", "").replace("```", "").strip()
 
-    # 1) ```json ... ``` 코드 펜스 안 JSON 우선 추출
-    fence_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, re.DOTALL)
-    if fence_match:
-        try:
-            return json.loads(fence_match.group(1))
-        except json.JSONDecodeError:
-            pass
 
-    # 2) 가장 바깥 중괄호 JSON 객체 추출
+def _candidate_json_text(text: str) -> str:
+    """Return the largest JSON-object-looking substring from an LLM response."""
+    cleaned = _strip_code_fence(_strip_think_blocks(text)).strip()
     start = cleaned.find("{")
     if start == -1:
         raise ValueError("응답에서 JSON 객체를 찾지 못했습니다.")
@@ -327,7 +336,8 @@ def _extract_json(text: str) -> dict[str, Any]:
     depth = 0
     in_string = False
     escape_next = False
-    end = start
+    last_balanced_end: int | None = None
+    max_depth = 0
 
     for i in range(start, len(cleaned)):
         ch = cleaned[i]
@@ -335,30 +345,132 @@ def _extract_json(text: str) -> dict[str, Any]:
         if escape_next:
             escape_next = False
             continue
-
         if ch == "\\":
             escape_next = True
             continue
-
         if ch == '"':
             in_string = not in_string
             continue
-
         if in_string:
             continue
 
         if ch == "{":
             depth += 1
+            max_depth = max(max_depth, depth)
         elif ch == "}":
             depth -= 1
             if depth == 0:
-                end = i
+                last_balanced_end = i
+                break
+            if depth < 0:
                 break
 
-    if depth != 0:
-        raise ValueError("응답에서 완전한 JSON 객체를 찾지 못했습니다 (중괄호 불균형).")
+    if last_balanced_end is not None:
+        return cleaned[start : last_balanced_end + 1]
 
-    return json.loads(cleaned[start : end + 1])
+    # Gemini가 max token 또는 safety/transport 이슈로 마지막 중괄호를 누락하는 경우가 있다.
+    # 이 경우 전체 후보를 반환하고, 아래 _repair_json_text에서 보수적으로 닫는다.
+    if max_depth > 0:
+        return cleaned[start:].strip()
+
+    raise ValueError("응답에서 완전한 JSON 객체를 찾지 못했습니다.")
+
+
+def _remove_trailing_commas(text: str) -> str:
+    prev = None
+    out = text
+    while out != prev:
+        prev = out
+        out = re.sub(r",\s*([}\]])", r"\1", out)
+    return out
+
+
+def _repair_json_text(text: str) -> str:
+    """Best-effort repair for common LLM JSON truncation/malformed cases.
+
+    Scope is intentionally narrow and audit-safe:
+    - remove markdown fences / trailing prose
+    - remove trailing commas
+    - close an unclosed string
+    - append missing ] and } based on bracket stack
+    It does NOT invent field values.
+    """
+    candidate = _candidate_json_text(text)
+    candidate = _remove_trailing_commas(candidate.strip())
+
+    stack: list[str] = []
+    in_string = False
+    escape_next = False
+
+    for ch in candidate:
+        if escape_next:
+            escape_next = False
+            continue
+        if ch == "\\":
+            escape_next = True
+            continue
+        if ch == '"':
+            in_string = not in_string
+            continue
+        if in_string:
+            continue
+        if ch in "[{":
+            stack.append(ch)
+        elif ch in "]}":
+            if stack and ((stack[-1] == "[" and ch == "]") or (stack[-1] == "{" and ch == "}")):
+                stack.pop()
+
+    repaired = candidate.rstrip()
+
+    # 잘린 문자열은 빈 문자열로 닫아 JSON 구조만 살린다. 값은 원문 일부를 유지한다.
+    if in_string:
+        repaired += '"'
+
+    # 마지막 token이 key 또는 콜론에서 끝났다면 null을 넣어 구조를 보존한다.
+    tail = repaired.rstrip()
+    if tail.endswith(":"):
+        repaired += " null"
+    elif tail.endswith(","):
+        repaired = repaired.rstrip().rstrip(",")
+
+    while stack:
+        opener = stack.pop()
+        repaired += "]" if opener == "[" else "}"
+
+    repaired = _remove_trailing_commas(repaired)
+    return repaired
+
+
+def _json_loads_lenient(text: str) -> dict[str, Any]:
+    """Parse JSON using strict mode first, then narrow best-effort repair."""
+    candidate = _candidate_json_text(text)
+    try:
+        obj = json.loads(candidate)
+        if isinstance(obj, dict):
+            return obj
+    except Exception:
+        pass
+
+    repaired = _repair_json_text(text)
+    try:
+        obj = json.loads(repaired)
+        if isinstance(obj, dict):
+            return obj
+    except Exception as exc:
+        # Some models accidentally return Python-literal style dicts.
+        try:
+            obj = ast.literal_eval(repaired)
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            raise ValueError(f"응답 JSON 파싱/보정 실패: {_safe_error_message(exc, limit=220)}") from exc
+
+    raise ValueError("응답에서 JSON 객체 dict를 찾지 못했습니다.")
+
+
+def _extract_json(text: str) -> dict[str, Any]:
+    """LLM 응답에서 JSON 객체 1개를 안전하게 추출한다."""
+    return _json_loads_lenient(text)
 
 
 def _as_list(value: Any) -> list[Any]:
@@ -508,7 +620,7 @@ def _extract_company_name_from_prompt(prompt: str) -> str:
 def _derive_key_lists(data: dict[str, Any]) -> tuple[list[str], list[str]]:
     key_thesis = [
         _clean_short_text(v, 260)
-        for v in _as_list(data.get("key_thesis") or data.get("strengths") or data.get("positive_factors"))
+        for v in _as_list(data.get("key_thesis") or data.get("key_findings") or data.get("strengths") or data.get("positive_factors"))
         if _clean_short_text(v, 260)
     ]
     key_risks = [
@@ -520,12 +632,112 @@ def _derive_key_lists(data: dict[str, Any]) -> tuple[list[str], list[str]]:
     return key_thesis[:8], key_risks[:8]
 
 
+
+
+_DOMAIN_LABEL_ALIASES: dict[str, str] = {
+    "positive": "positive",
+    "pos": "positive",
+    "긍정": "positive",
+    "양호": "positive",
+    "우수": "positive",
+    "neutral": "neutral",
+    "neu": "neutral",
+    "중립": "neutral",
+    "보통": "neutral",
+    "caution": "caution",
+    "cautious": "caution",
+    "주의": "caution",
+    "경계": "caution",
+    "critical": "critical",
+    "crit": "critical",
+    "위험": "critical",
+    "부정": "critical",
+    "insufficient": "insufficient",
+    "unknown": "insufficient",
+    "n/a": "insufficient",
+    "na": "insufficient",
+    "부족": "insufficient",
+}
+
+_DOMAIN_SIGNAL_BY_LABEL: dict[str, float] = {
+    "positive": 0.75,
+    "neutral": 0.50,
+    "caution": 0.30,
+    "critical": 0.15,
+    "insufficient": 0.0,
+}
+
+
+def _normalize_domain_label(value: Any) -> str | None:
+    """Normalize LLM domain_label variants into the allowed finance label set."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    key = text.lower().replace("_", "-").replace(" ", "")
+    key = key.replace("-", "")
+    # Keep exact English labels first.
+    if key in _DOMAIN_LABEL_ALIASES:
+        return _DOMAIN_LABEL_ALIASES[key]
+    for needle, label in _DOMAIN_LABEL_ALIASES.items():
+        if needle and needle in key:
+            return label
+    return None
+
+
+def _normalize_domain_signal(value: Any, label: str | None = None) -> float | None:
+    """Coerce noisy LLM domain_signal values into an optional float.
+
+    Gemini occasionally returns strings such as "Positive" in the numeric
+    domain_signal field.  That should not abort the 0→3 pipeline.  Numeric
+    strings are parsed and clamped to 0~1.  Label-like strings are mapped to a
+    conservative default.  Unreadable values become None, which is allowed by
+    the Report schema and the deterministic CSV packet builder later replaces
+    with evidence-grounded finance scores.
+    """
+    if value is None or isinstance(value, bool):
+        return _DOMAIN_SIGNAL_BY_LABEL.get(label) if label else None
+    if isinstance(value, (int, float)):
+        try:
+            v = float(value)
+            if math.isnan(v) or math.isinf(v):
+                return _DOMAIN_SIGNAL_BY_LABEL.get(label) if label else None
+            # Finance prompt domain_signal is 0~1.  If a model returns a percent,
+            # handle it conservatively.
+            if v > 1.0 and v <= 100.0:
+                v = v / 100.0
+            return round(max(0.0, min(1.0, v)), 4)
+        except Exception:
+            return _DOMAIN_SIGNAL_BY_LABEL.get(label) if label else None
+    text = str(value).strip()
+    if not text or text.lower() in {"nan", "none", "null", "n/a", "na"}:
+        return _DOMAIN_SIGNAL_BY_LABEL.get(label) if label else None
+    number_candidate = text.replace(",", "").replace("%", "").strip()
+    try:
+        v = float(number_candidate)
+        if v > 1.0 and v <= 100.0:
+            v = v / 100.0
+        return round(max(0.0, min(1.0, v)), 4)
+    except Exception:
+        pass
+    label_from_signal = _normalize_domain_label(text)
+    if label_from_signal:
+        return _DOMAIN_SIGNAL_BY_LABEL.get(label_from_signal)
+    return _DOMAIN_SIGNAL_BY_LABEL.get(label) if label else None
+
+
 def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, Any]:
     data = _flatten_finance_payload(data)
 
+    company_obj = data.get("company")
+    company_name_from_obj = ""
+    if isinstance(company_obj, dict):
+        company_name_from_obj = str(company_obj.get("name") or "").strip()
+
     company_name = (
         data.get("company_name")
-        or data.get("company")
+        or company_name_from_obj
         or data.get("기업명")
         or _extract_company_name_from_prompt(prompt)
     )
@@ -554,6 +766,9 @@ def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, An
     if warning_note is not None:
         warning_note = _clean_short_text(warning_note, 300) or None
 
+    company_payload = data.get("company") if isinstance(data.get("company"), dict) else None
+    domain_label = _normalize_domain_label(data.get("domain_label"))
+    domain_signal = _normalize_domain_signal(data.get("domain_signal"), domain_label)
     return {
         "agent": "finance",
         "company_name": str(company_name),
@@ -562,6 +777,16 @@ def _normalize_report_payload(data: dict[str, Any], prompt: str) -> dict[str, An
         "key_thesis": key_thesis[:8],
         "key_risks": key_risks[:8],
         "warning_note": warning_note,
+        "company": company_payload,
+        "as_of": data.get("as_of"),
+        "domain_label": domain_label,
+        "domain_signal": domain_signal,
+        "metric_snapshots": _as_list(data.get("metric_snapshots")),
+        "key_findings": _as_list(data.get("key_findings")),
+        "condition_candidates": _as_list(data.get("condition_candidates")),
+        "required_followups": _as_list(data.get("required_followups")),
+        "data_gaps": _as_list(data.get("data_gaps")),
+        "dma_inputs": data.get("dma_inputs") if isinstance(data.get("dma_inputs"), dict) else {},
     }
 
 
@@ -625,7 +850,12 @@ _FEW_SHOT_REPORT_STYLE = """
 
 
 def _build_llm_prompt(prompt: str) -> str:
-    """Finance LLM에 스키마와 few-shot 스타일 가이드를 항상 함께 전달한다."""
+    """Finance LLM에 prompts.py의 최신 스키마/가드를 우선 전달한다."""
+    if callable(_prompt_build_llm_prompt):
+        try:
+            return str(_prompt_build_llm_prompt(prompt))
+        except Exception:
+            pass
     return f"{prompt}{_PROMPT_JSON_GUARD}{_SCHEMA_GUIDE}{_FEW_SHOT_REPORT_STYLE}"
 
 
@@ -658,16 +888,64 @@ def _parse_llm_result(result: Any) -> dict[str, Any]:
     return _extract_json(content_text)
 
 
+def _parse_llm_result_with_raw(result: Any) -> tuple[dict[str, Any], str]:
+    content = getattr(result, "content", result)
+    content_text = _normalize_content(content)
+    if not content_text.strip():
+        raise ValueError("LLM 응답이 비어 있습니다.")
+    return _extract_json(content_text), content_text
+
+
+def _build_json_repair_prompt(original_prompt: str, bad_output: str, parse_error: Exception) -> str:
+    """Ask the same LLM to repair only JSON syntax when the first response is truncated."""
+    clipped_output = str(bad_output or "")[-12000:]
+    return f"""
+아래는 Finance Agent가 방금 생성했지만 JSON 파싱에 실패한 응답입니다.
+새로운 분석을 하지 말고, 원래 의미와 수치를 유지한 채 유효한 JSON 객체 1개로만 복구해서 출력하세요.
+설명문, 마크다운, 코드블록은 금지합니다.
+누락되어 확인할 수 없는 값은 null 또는 빈 배열로 두세요.
+
+[파싱 오류]
+{_safe_error_message(parse_error, limit=240)}
+
+[원래 작성 규칙 요약]
+- agent, company/company_name, as_of, summary, domain_label, domain_signal, metric_snapshots, key_findings, key_risks, condition_candidates, required_followups, data_gaps, dma_inputs를 가능한 한 유지합니다.
+- JSON 바깥 텍스트를 쓰지 않습니다.
+
+[복구 대상 응답]
+{clipped_output}
+""".strip()
+
+
 def _invoke_llm(llm: Any, prompt: str) -> dict[str, Any]:
-    """LLM을 호출하고 응답에서 JSON을 추출합니다."""
+    """LLM을 호출하고 응답에서 JSON을 추출합니다.
+
+    Finance 전체 배치에서는 Gemini가 간혹 JSON 끝 중괄호를 누락하거나
+    코드펜스/부연문을 섞는다. 먼저 로컬 lenient parser로 복구하고,
+    그래도 실패하면 같은 Gemini에 JSON repair만 1회 요청한다.
+    repair도 실패하면 Gemini 오류로 중단한다. Agent 단계에서는 로컬 CSV fallback으로 전환하지 않는다.
+    """
     llm_prompt = _build_llm_prompt(prompt)
+    first_raw = ""
+    first_error: Exception | None = None
+
     try:
-        return _parse_llm_result(llm.invoke(llm_prompt))
+        parsed, first_raw = _parse_llm_result_with_raw(llm.invoke(llm_prompt))
+        return parsed
     except Exception as exc:
-        invoke_fallback = getattr(llm, "invoke_fallback", None)
-        if callable(invoke_fallback):
-            return _parse_llm_result(invoke_fallback(llm_prompt, exc))
-        raise
+        first_error = exc
+        print(f"[finance] LLM JSON 파싱 1차 실패 → Gemini JSON repair 시도: {_safe_error_message(exc, limit=180)}")
+
+    # 1차 응답이 있었으면 이미 _extract_json 내부에서 자동 보정을 시도했다.
+    # 남은 경우는 구조가 심하게 깨진 케이스라 Gemini에게 JSON 문법 복구만 1회 요청한다.
+    try:
+        repair_prompt = _build_json_repair_prompt(llm_prompt, first_raw, first_error or Exception("parse failed"))
+        return _parse_llm_result(llm.invoke(repair_prompt))
+    except Exception as repair_exc:
+        raise RuntimeError(
+            "Finance Gemini JSON repair failed. "
+            f"reason={_safe_error_message(repair_exc, limit=180)}"
+        ) from (first_error or repair_exc)
 
 
 def analyze_finance(prompt: str, get_extended_data=None) -> Report:

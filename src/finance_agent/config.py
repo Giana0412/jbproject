@@ -1,7 +1,13 @@
 import os
 from pathlib import Path
 
-from dotenv import find_dotenv, load_dotenv
+try:
+    from dotenv import find_dotenv, load_dotenv
+except Exception:  # pragma: no cover - optional dependency fallback
+    def find_dotenv(*args, **kwargs):
+        return ""
+    def load_dotenv(*args, **kwargs):
+        return False
 
 # Load the project-root .env without printing or exposing secret values.
 _ENV_PATH = find_dotenv(usecwd=True)

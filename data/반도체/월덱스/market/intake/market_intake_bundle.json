@@ -1,0 +1,98 @@
+{
+  "intake": "market_intake",
+  "company": {
+    "name": "월덱스",
+    "company_dir": "woldex",
+    "stock_code": "101160",
+    "ticker": "101160.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "created_at": "2026-06-12T18:28:03",
+  "status": "OK",
+  "normalized": {
+    "company": {
+      "name": "월덱스",
+      "company_dir": "woldex",
+      "stock_code": "101160",
+      "ticker": "101160.KQ",
+      "market": "KOSDAQ",
+      "field": "반도체"
+    },
+    "snapshot": {
+      "as_of_date": "2026-06-12",
+      "last_close": 27500.0,
+      "price_history_rows": 1330,
+      "source": "yfinance_download",
+      "benchmark_symbol": "^KQ11",
+      "return_1m": -0.112903,
+      "relative_return_vs_benchmark_1m": 0.014495,
+      "return_3m": -0.087894,
+      "relative_return_vs_benchmark_3m": 0.006914,
+      "return_6m": 0.222554,
+      "relative_return_vs_benchmark_6m": 0.118435,
+      "return_12m": 0.453431,
+      "relative_return_vs_benchmark_12m": 0.041433,
+      "ma20_gap": 0.04394,
+      "ma60_gap": -0.07186,
+      "trading_value_ma20": 3837581562.5,
+      "trading_value_ma60": 3731869198.333333,
+      "beta_120d": 0.842948,
+      "corr_120d": 0.739277,
+      "price_to_52w_high": -0.213162,
+      "price_to_52w_low": 0.472951
+    },
+    "market_signal_inputs": {
+      "price_momentum": {
+        "return_1m": -0.112903,
+        "return_3m": -0.087894,
+        "return_6m": 0.222554,
+        "return_12m": 0.453431
+      },
+      "benchmark_relative": {
+        "relative_return_vs_benchmark_1m": 0.014495,
+        "relative_return_vs_benchmark_3m": 0.006914,
+        "relative_return_vs_benchmark_6m": 0.118435,
+        "relative_return_vs_benchmark_12m": 0.041433
+      },
+      "market_liquidity_proxy": {
+        "trading_value_ma20": 3837581562.5,
+        "trading_value_ma60": 3731869198.333333
+      },
+      "market_sensitivity_proxy": {
+        "beta_120d": 0.842948,
+        "corr_120d": 0.739277
+      }
+    },
+    "mna_exit_market_proxy": {
+      "mna_possibility_inputs_owned_by_market": [
+        "market_cap",
+        "trading_value_ma20",
+        "price_momentum",
+        "benchmark_relative_return",
+        "market_attention_optional_source"
+      ],
+      "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+    }
+  },
+  "source_map": {
+    "primary_price_source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "local_fallback_candidates": [
+      "C:\\Agent_6.9\\data\\반도체\\월덱스\\market\\intake\\market_price_timeseries.csv",
+      "C:\\Agent_6.9\\data\\반도체\\월덱스\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+      "C:\\Agent_6.9\\data\\반도체\\월덱스\\finance\\월덱스_주식.csv",
+      "C:\\Agent_6.9\\data\\반도체\\월덱스\\finance\\intake\\월덱스_주식.csv",
+      "C:\\Agent_6.9\\data\\반도체\\월덱스\\valuation\\intake\\valuation_price_history.csv",
+      "C:\\Agent_6.9\\data\\반도체\\월덱스\\valuation\\intake\\월덱스_밸류에이션_시장.csv"
+    ],
+    "errors_or_warnings": [],
+    "data_ownership": [
+      "주가 반응: 일별 OHLCV, 수익률, 누적수익률, 이동평균 괴리율",
+      "시장 상대성과: KOSPI/KOSDAQ benchmark 대비 초과수익률, beta/correlation proxy",
+      "업종/peer 시장 반응: peer group, semiconductor proxy, relative momentum",
+      "시장 관심도/이벤트: 뉴스·검색 관심도는 optional source로 분리하고 미수집 시 명시",
+      "M&A 가능성 보조: 거래대금·시가총액·시장성 신호만 제공, 최종 회수가능성은 Valuation/Auditor로 이관"
+    ]
+  }
+}

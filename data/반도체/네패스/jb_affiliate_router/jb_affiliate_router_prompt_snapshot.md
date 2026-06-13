@@ -14,6 +14,10 @@ JB금융그룹 계열사 후보와 공동검토 흐름을 연결하는 라우팅
 - deal_role_policy_context.role_scores
 - deal_role_policy_context.role_trigger_hits
 - deal_role_policy_context.next_router_instruction
+- deal_role_policy_context.dma_role_priors
+- deal_role_policy_context.dma_inputs
+- deal_role_policy_context.dma_handoff
+- deal_role_policy_context.decision_label_scope
 
 [출력]
 - primary_affiliate_candidates
@@ -27,6 +31,10 @@ JB금융그룹 계열사 후보와 공동검토 흐름을 연결하는 라우팅
 - post_monitoring_seed
 - auditor_handoff
 - chair_handoff
+- upstream_deal_role_dma
+- router_dma_inputs
+- router_dma_handoff
+- decision_label_scope
 
 [절대 금지]
 1. 최종 승인, 조건부 승인, 유보·보완요청, 부결을 결정하지 않는다.
@@ -64,6 +72,15 @@ R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE
 R6_GROUP_STRATEGIC_ALLOCATION
 - JB금융지주: 그룹 배분, 공동검토, 위험전이, 이해상충, 내부통제 관제 후보
 - 사업 계열사는 R1~R5 결과에 따라 secondary로만 연결한다.
+
+
+
+[DMA 연결 원칙]
+- 0단계 deal_role의 dma_role_priors는 최종 승인확률이 아니라 업무 Role별 라우팅 prior다.
+- JB Affiliate Router는 이 prior를 계열사 후보 점수와 Auditor Step 3/Step 4 handoff에 보존한다.
+- router_dma_handoff는 계열사별 routing_score를 정규화한 affiliate prior와 upstream role prior를 함께 전달한다.
+- DMA prior가 낮은 계열사는 즉시 삭제하지 않고, hard-gate 또는 그룹 리스크 신호가 있으면 downstream Auditor에서 재검토할 수 있게 한다.
+- decision_label_scope는 affiliate_routing_only로 유지하며, 승인/조건부승인/유보/부결은 Auditor와 Chair 단계에서만 다룬다.
 
 [라우팅 점수의 의미]
 routing_score는 계열사 라우팅 적합도다.

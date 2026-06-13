@@ -10,6 +10,17 @@ from .utils import clean_text, ensure_dir
 from common.output_paths import agent_output_path
 
 try:
+    from .decision_labels import (
+        annotate_tech_decision_payload,
+        tech_review_opinion_from_score,
+    )
+except Exception:  # pragma: no cover - script fallback
+    from tech_agent.decision_labels import (
+        annotate_tech_decision_payload,
+        tech_review_opinion_from_score,
+    )
+
+try:
     from .text_safety import deep_clean, is_probably_mojibake, normalize_spaces, repair_mojibake_text
 except Exception:
     from tech_agent.text_safety import deep_clean, is_probably_mojibake, normalize_spaces, repair_mojibake_text
@@ -698,11 +709,7 @@ def build_claims_and_evidences(
 
 
 def _opinion(total_score: int) -> str:
-    if total_score >= 29:
-        return "승인"
-    if total_score >= 18:
-        return "유보·보완요청"
-    return "부결"
+    return tech_review_opinion_from_score(total_score)
 
 
 def _best_item_line(item: dict[str, Any]) -> str:
@@ -828,6 +835,9 @@ def write_outputs(
     packet_path = out / f"{company_dir}_tech_agent_packet.json"
     bridge_path = out / f"{company_dir}_tech_to_value_inputs.json"
     chair_packet_path = packet_dir / "tech.json"
+    # Chair/Auditor-facing Tech packet must never expose stock labels such as 매수/보유/매도.
+    packet = annotate_tech_decision_payload(packet)
+
     # JSON 저장 직전 전체 한글 깨짐 복구
     packet = deep_clean(packet)
     bridge = deep_clean(bridge)

@@ -1,10 +1,10 @@
 # Deal Role & Business Opportunity Lens
 
-- generated_at: 2026-06-04T01:44:55
+- generated_at: 2026-06-12T16:30:40
 - primary_role: R2_FACILITY_LEASING_FINANCE
 - secondary_roles: 
-- role_confidence: 0.95
-- source_policy_version: deal_role_v1.1_no_evidence_fields
+- role_confidence: 0.85
+- source_policy_version: deal_role_v2.0_dma_role_lens
 
 ## Role Reason
 입력 routing signal 기준으로 R2_FACILITY_LEASING_FINANCE trigger가 가장 강하게 확인되어 primary_role을 R2_FACILITY_LEASING_FINANCE(설비금융·리스)로 분류했다. secondary_roles=없음. 이 단계는 논문·법령에서 도출한 업무 라우팅 원칙을 코드화한 것이며, 최종 승인/조건부 승인/유보/부결 판단은 수행하지 않는다.
@@ -106,15 +106,15 @@
   "use_in_step_1_data_integrity": false,
   "use_in_step_2_domain_logic": true,
   "use_in_step_3_policy_affiliate_fit": true,
-  "use_in_step_4_dma_reconciliation": false,
+  "use_in_step_4_dma_reconciliation": true,
   "role_codes_for_policy_fit": [
     "R2_FACILITY_LEASING_FINANCE"
   ],
   "role_scores": {
     "R1_BANK_CREDIT_SCREENING": 0,
-    "R2_FACILITY_LEASING_FINANCE": 15,
-    "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0,
-    "R4_VENTURE_STRATEGIC_INVESTMENT": 1,
+    "R2_FACILITY_LEASING_FINANCE": 21,
+    "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 6,
+    "R4_VENTURE_STRATEGIC_INVESTMENT": 2,
     "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0,
     "R6_GROUP_STRATEGIC_ALLOCATION": 0
   },
@@ -125,11 +125,19 @@
       "리스",
       "장비",
       "설비",
-      "잔존가치"
+      "잔존가치",
+      "회수권",
+      "설비금융",
+      "시설투자",
+      "유형자산"
     ],
-    "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": [],
+    "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": [
+      "포트폴리오",
+      "편입"
+    ],
     "R4_VENTURE_STRATEGIC_INVESTMENT": [
-      "투자"
+      "투자",
+      "회수"
     ],
     "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": [],
     "R6_GROUP_STRATEGIC_ALLOCATION": []
@@ -157,7 +165,7 @@
       ]
     }
   },
-  "note": "0단계는 업무 역할과 계열사 라우팅 맥락만 제공한다. 세부 도메인 판단과 최종 의사결정은 기존 11개 Agent, Auditor, Chair가 수행한다."
+  "note": "0단계는 업무 역할과 계열사 라우팅 맥락 및 DMA role prior만 제공한다. 세부 도메인 판단과 최종 의사결정은 기존 11개 Agent, Auditor, Chair가 수행한다."
 }
 ```
 
@@ -165,9 +173,9 @@
 ```json
 {
   "R1_BANK_CREDIT_SCREENING": 0,
-  "R2_FACILITY_LEASING_FINANCE": 15,
-  "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0,
-  "R4_VENTURE_STRATEGIC_INVESTMENT": 1,
+  "R2_FACILITY_LEASING_FINANCE": 21,
+  "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 6,
+  "R4_VENTURE_STRATEGIC_INVESTMENT": 2,
   "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0,
   "R6_GROUP_STRATEGIC_ALLOCATION": 0
 }
@@ -182,14 +190,104 @@
     "리스",
     "장비",
     "설비",
-    "잔존가치"
+    "잔존가치",
+    "회수권",
+    "설비금융",
+    "시설투자",
+    "유형자산"
   ],
-  "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": [],
+  "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": [
+    "포트폴리오",
+    "편입"
+  ],
   "R4_VENTURE_STRATEGIC_INVESTMENT": [
-    "투자"
+    "투자",
+    "회수"
   ],
   "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": [],
   "R6_GROUP_STRATEGIC_ALLOCATION": []
+}
+```
+
+## DMA Role Priors
+```json
+{
+  "R1_BANK_CREDIT_SCREENING": 0.0,
+  "R2_FACILITY_LEASING_FINANCE": 0.7241,
+  "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2069,
+  "R4_VENTURE_STRATEGIC_INVESTMENT": 0.069,
+  "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+  "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+}
+```
+
+## DMA Inputs
+```json
+{
+  "data_coverage": 0.869,
+  "source_authority_score": 0.55,
+  "recency_score": 0.5,
+  "signal_strength": 1.0,
+  "conflict_count": 0,
+  "missing_critical_count": 0,
+  "active_role_count": 1,
+  "input_signal_presence": {
+    "has_company": true,
+    "has_field": true,
+    "has_deal_summary": true,
+    "has_routing_signals": true,
+    "has_seed_basis": false,
+    "has_source_refs": false,
+    "has_as_of": false,
+    "has_any_routing_text": true
+  },
+  "reset_policy": {
+    "forgetting_factor_hint": 0.9,
+    "reset_cycle": "quarterly_or_major_capex_disclosure",
+    "reason": "CAPEX·설비투자·장비 공시가 나오면 role prior를 재평가한다."
+  },
+  "dynamic_occams_window_hint": {
+    "prune_if_prior_below": 0.1,
+    "never_prune_if_hard_gate_or_group_risk_triggered": true,
+    "note": "0단계는 role prior만 제공한다. downstream Auditor Step 4에서 agent 품질지표와 결합한다."
+  }
+}
+```
+
+## DMA Handoff
+```json
+{
+  "target_stage": "Auditor Step 4 - DMA Reconciliation",
+  "purpose": "role routing prior와 데이터 품질 신호를 후속 11개 Specialist Agent의 domain_signal 가중치 계산에 전달",
+  "not_decision_label": true,
+  "active_roles": [
+    "R2_FACILITY_LEASING_FINANCE"
+  ],
+  "role_priors": {
+    "R1_BANK_CREDIT_SCREENING": 0.0,
+    "R2_FACILITY_LEASING_FINANCE": 0.7241,
+    "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2069,
+    "R4_VENTURE_STRATEGIC_INVESTMENT": 0.069,
+    "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+    "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+  },
+  "quality_inputs": {
+    "data_coverage": 0.869,
+    "source_authority_score": 0.55,
+    "recency_score": 0.5,
+    "conflict_count": 0,
+    "missing_critical_count": 0
+  },
+  "reset_policy": {
+    "forgetting_factor_hint": 0.9,
+    "reset_cycle": "quarterly_or_major_capex_disclosure",
+    "reason": "CAPEX·설비투자·장비 공시가 나오면 role prior를 재평가한다."
+  },
+  "model_space_control": {
+    "prune_if_prior_below": 0.1,
+    "never_prune_if_hard_gate_or_group_risk_triggered": true,
+    "note": "0단계는 role prior만 제공한다. downstream Auditor Step 4에서 agent 품질지표와 결합한다."
+  }
 }
 ```
 

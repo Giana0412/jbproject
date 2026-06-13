@@ -4,19 +4,50 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:34:24",
+  "created_at": "2026-06-12T18:52:11",
   "company": {
     "name": "솔브레인",
     "company_dir": "soulbrain",
     "stock_code": "357780",
     "ticker": "357780.KQ",
-    "market": "KOSDAQ",
+    "market": "",
     "field": "반도체"
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/솔브레인/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/솔브레인/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -514,15 +545,15 @@
       "corp_code": "01489648",
       "company": "솔브레인",
       "stock_code": "357780",
-      "disclosure_rows_count": 236,
+      "disclosure_rows_count": 237,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 3,
         "business_doc_candidates": 3,
         "risk_title_doc_candidates": 13,
         "quarterly_doc_candidates": 7,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -556,12 +587,6 @@
           "text_chars": 226721
         },
         {
-          "rcept_no": "20240318000832",
-          "report_nm": "사업보고서 (2023.12)",
-          "status": "text_extracted",
-          "text_chars": 156100
-        },
-        {
           "rcept_no": "20260316001608",
           "report_nm": "[기재정정]의결권대리행사권유참고서류",
           "status": "text_extracted",
@@ -578,46 +603,29 @@
           "report_nm": "[기재정정]신규시설투자등              ",
           "status": "text_extracted",
           "text_chars": 1902
-        },
-        {
-          "rcept_no": "20250430900630",
-          "report_nm": "[기재정정]신규시설투자등              ",
-          "status": "text_extracted",
-          "text_chars": 1894
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -638,12 +646,12 @@
     "dart_disclosure_list_collection": {
       "status": "정상",
       "used_disclosure_rows_count": 120,
-      "disclosure_rows_count": 236
+      "disclosure_rows_count": 237
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -660,7 +668,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 24,
+      "value": 22,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -685,11 +693,11 @@
       "interpretation": "no_direct_evidence_in_collected_sources"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
@@ -1044,31 +1052,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1080,38 +1066,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -3111,233 +3068,6 @@
       "source_type": "dart_api_document",
       "metric_key": "restatement_correction_events",
       "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 재작성",
-      "date": "20240318",
-      "rcept_no": "20240318000832",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-      "snippet": "- - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 다. 사채관리계약 주요내용 및 충족여부 등 - 해당사항 없음. 7-2. 증권의 발행을 통해 조달된 자금의 사용실적 당사는 보고서 작성 기준일 현재 해당사항 없습니다. 8. 기타 재무에 관한 사항 가. 재무제표 재작성 등 유의사항 (1) 재무제표 이용에 유의할 사항연결재무제표 및 재무제표는 한국채택국제회계기준서에 따라 작성되었으며, 작성기준일 현재 유효하거나 조기적용 가능한 한국채택국제회계기준서 및 해석서에 따라 작성되었습니다. 기타 자세한 사항은 \"Ⅲ.재무에관한사항\"의 주석부분을 참조하시기 바랍니다.(2) 최근 3",
-      "matched_keywords": [
-        "재작성"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240318000832",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20240318",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-        },
-        "keyword": "재작성",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 계속기업",
-      "date": "20240318",
-      "rcept_no": "20240318000832",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-      "snippet": "38,983 2,874,001 132,463 66,045,447 유동성 위험 분석에 포함된 금액은 계약상의 할인되지 않은 현금흐름입니다. 금융보증계약 이외의 12개월 이내 만기가 도래하는 금액은 현재가치 할인의 효과가 중요하지 않으므로 장부금액과 동일합니다. 나. 자본위험관리 연결회사의 자본관리 목적은 계속기업으로서 주주 및 이해당사자들에게 이익을 지속적으로 제공할 수 있는 능력을 보호하고 자본비용을 절감하기 위해 최적 자본구조를 유지하는 것입니다. 자본구조를 유지 또는 조정하기 위하여 연결회사는 주주에게 지급되는 배당을 조정하고, 부채감소를 위한 신주 발행 및 자산 매각 등을 실시하고 있습니다. 연결회사는",
-      "matched_keywords": [
-        "계속기업",
-        "유동성 위험"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240318000832",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20240318",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-        },
-        "keyword": "계속기업"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유동성 위험",
-      "date": "20240318",
-      "rcept_no": "20240318000832",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-      "snippet": "충족시키기 위해 차입금 한도나 약정을 위반하는 일이 없도록 항시 모니터링 하고 있습니다. 유동성을 예측하는데 있어서 연결회사의 자금조달 계획, 약정 준수, 연결회사 내부의목표재무비율 및 통화에 대한 제한과 같은 외부 법규나 법률 요구사항이 있는 경우 그러한 요구사항을 고려하고 있습니다. 보고기간말 현재 유동성 위험 분석내역은 다음과 같습니다.1) 당기말 (단위: 천원) 구 분 1년 미만 1년~2년 2년 초과 합 계 매입채무 25,391,262 - - 25,391,262 기타채무 12,631,272 2,706,216 - 15,337,488 리스부채 1,028,204 575,335 155,813 1,759,352 합",
-      "matched_keywords": [
-        "유동성 위험"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240318000832",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20240318",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-        },
-        "keyword": "유동성 위험"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 소송",
-      "date": "20240318",
-      "rcept_no": "20240318000832",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-      "snippet": "2,121백만원(전기말: 2,712백만원)을 한도로 하여 생활폐기물 소각시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (3) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 73,612백만원(전기말 : 73,826백만원)입니다. 마. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송은 1건이며, 소송가액은 100백만원(전기 4,638백만원)입니다. 소의 최종 결과 및 그 영향은 당기말 현재 예측 할 수 없습니다.바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 30. 특수관계",
-      "matched_keywords": [
-        "소송"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240318000832",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20240318",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-        },
-        "keyword": "소송"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 우발부채",
-      "date": "20240318",
-      "rcept_no": "20240318000832",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-      "snippet": "이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 연결회사가 지배하게 되는 시점부터 연결에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그 밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비",
-      "matched_keywords": [
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240318000832",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20240318",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-        },
-        "keyword": "우발부채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 우발채무",
-      "date": "20240318",
-      "rcept_no": "20240318000832",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-      "snippet": "704,056 (2) 전기 (단위: 천원) 구 분 단기차입금 유동리스부채 비유동리스부채 기초 22,975,379 801,746 494,649 현금흐름 (23,313,928) (1,872,260) - 비금융변동 338,549 2,527,692 53,373 기말 - 1,457,178 548,022 29. 우발채무와 약정사항 : 가. 제공한 지급보증보고기간말 현재 연결회사가 특수관계자의 차입금과 관련하여 제공한 지급보증의 내역은 없습니다. 나. 제공받은 지급보증보고기간말 현재 연결회사가 특수관계자로부터 차입금 및 차입약정과 관련하여 제공받은 지급보증은 없습니다. 다. 지배기업은 상법 제530조의9 제1항에 의거하",
-      "matched_keywords": [
-        "우발채무"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240318000832",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20240318",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-        },
-        "keyword": "우발채무"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유상증자",
-      "date": "20240318",
-      "rcept_no": "20240318000832",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-      "snippet": "업종 또는 주된 사업의 변화 - 해당사항 없음. 사. 그밖에 경영활동과 관련된 중요한 사항의 발생 내용 (1) 최근 5년간 회사의 주된 변동내용 일 자 비 고 2020. 07. 01 회사인적분할(주식병합 및 분할신설회사 솔브레인 주식회사 설립) 2020. 12. 17 솔브레인홀딩스㈜의 공개매수 현물출자 유상증자로 인한 최대주주 변경 2022. 01. 24 SOULBRAIN TX LLC 설립 2022. 05. 01 훽트㈜ 흡수합병 2023. 12. 28 ㈜디엔에프 지분인수 (2) 보고기한 후 진행 중 중요한 사항 - 해당사항 없음. 3. 자본금 변동사항 가. 자본금 변동추이 (단위 : 원, 주) 종류 구분 4기",
-      "matched_keywords": [
-        "유상증자"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240318000832",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20240318",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-        },
-        "keyword": "유상증자"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
       "title": "[기재정정]의결권대리행사권유참고서류 / 정정 전",
       "date": "20260317",
       "rcept_no": "20260316001608",
@@ -3891,38 +3621,6 @@
         },
         "keyword": "정정신고"
       }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]신규시설투자등               / 정정신고",
-      "date": "20250430",
-      "rcept_no": "20250430900630",
-      "report_nm": "[기재정정]신규시설투자등              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250430900630",
-      "snippet": "t{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 솔브레인/신규시설투자등/(2025.04.30)신규시설투자등 정정신고(보고) 정정일자 2025-04-30 1. 정정관련 공시서류 신규시설투자등 2. 정정관련 공시서류제출일 2025-03-31 3. 정정사유 사용승인일자 미확정으로 인한 투자기간 종료일 연장 4. 정정사항 정정항목 정정전 정정후 4. 투자기간 - 종료일 2025-04-30 2025-05-30 - 신규 시설투",
-      "matched_keywords": [
-        "정정신고"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250430900630",
-          "corp_code": "01489648",
-          "corp_name": "솔브레인",
-          "stock_code": "357780",
-          "report_nm": "[기재정정]신규시설투자등              ",
-          "flr_nm": "솔브레인",
-          "rcept_dt": "20250430",
-          "rm": "코정",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250430900630"
-        },
-        "keyword": "정정신고"
-      }
     }
   ],
   "hard_gate_events": [],
@@ -4280,7 +3978,7 @@
     },
     {
       "name": "going_concern",
-      "value": 11,
+      "value": 9,
       "unit": "events_or_snippets",
       "period": "20260316",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4574,39 +4272,6 @@
             },
             "keyword": "유동성 위험"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "going_concern",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 계속기업",
-          "date": "20240318",
-          "rcept_no": "20240318000832",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-          "snippet": "38,983 2,874,001 132,463 66,045,447 유동성 위험 분석에 포함된 금액은 계약상의 할인되지 않은 현금흐름입니다. 금융보증계약 이외의 12개월 이내 만기가 도래하는 금액은 현재가치 할인의 효과가 중요하지 않으므로 장부금액과 동일합니다. 나. 자본위험관리 연결회사의 자본관리 목적은 계속기업으로서 주주 및 이해당사자들에게 이익을 지속적으로 제공할 수 있는 능력을 보호하고 자본비용을 절감하기 위해 최적 자본구조를 유지하는 것입니다. 자본구조를 유지 또는 조정하기 위하여 연결회사는 주주에게 지급되는 배당을 조정하고, 부채감소를 위한 신주 발행 및 자산 매각 등을 실시하고 있습니다. 연결회사는",
-          "matched_keywords": [
-            "계속기업",
-            "유동성 위험"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240318000832",
-              "corp_code": "01489648",
-              "corp_name": "솔브레인",
-              "stock_code": "357780",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "솔브레인",
-              "rcept_dt": "20240318",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-            },
-            "keyword": "계속기업"
-          }
         }
       ],
       "missing": false,
@@ -4623,7 +4288,7 @@
     },
     {
       "name": "litigation",
-      "value": 10,
+      "value": 7,
       "unit": "events_or_snippets",
       "period": "20260316",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4858,102 +4523,6 @@
             },
             "keyword": "우발채무"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "litigation",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 소송",
-          "date": "20240318",
-          "rcept_no": "20240318000832",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-          "snippet": "2,121백만원(전기말: 2,712백만원)을 한도로 하여 생활폐기물 소각시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (3) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 73,612백만원(전기말 : 73,826백만원)입니다. 마. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송은 1건이며, 소송가액은 100백만원(전기 4,638백만원)입니다. 소의 최종 결과 및 그 영향은 당기말 현재 예측 할 수 없습니다.바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 30. 특수관계",
-          "matched_keywords": [
-            "소송"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240318000832",
-              "corp_code": "01489648",
-              "corp_name": "솔브레인",
-              "stock_code": "357780",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "솔브레인",
-              "rcept_dt": "20240318",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-            },
-            "keyword": "소송"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "litigation",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 우발부채",
-          "date": "20240318",
-          "rcept_no": "20240318000832",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-          "snippet": "이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 연결회사가 지배하게 되는 시점부터 연결에 포함되며, 지배력을 상실하는 시점에 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그 밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비",
-          "matched_keywords": [
-            "우발부채"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240318000832",
-              "corp_code": "01489648",
-              "corp_name": "솔브레인",
-              "stock_code": "357780",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "솔브레인",
-              "rcept_dt": "20240318",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-            },
-            "keyword": "우발부채"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "litigation",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 우발채무",
-          "date": "20240318",
-          "rcept_no": "20240318000832",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-          "snippet": "704,056 (2) 전기 (단위: 천원) 구 분 단기차입금 유동리스부채 비유동리스부채 기초 22,975,379 801,746 494,649 현금흐름 (23,313,928) (1,872,260) - 비금융변동 338,549 2,527,692 53,373 기말 - 1,457,178 548,022 29. 우발채무와 약정사항 : 가. 제공한 지급보증보고기간말 현재 연결회사가 특수관계자의 차입금과 관련하여 제공한 지급보증의 내역은 없습니다. 나. 제공받은 지급보증보고기간말 현재 연결회사가 특수관계자로부터 차입금 및 차입약정과 관련하여 제공받은 지급보증은 없습니다. 다. 지배기업은 상법 제530조의9 제1항에 의거하",
-          "matched_keywords": [
-            "우발채무"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240318000832",
-              "corp_code": "01489648",
-              "corp_name": "솔브레인",
-              "stock_code": "357780",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "솔브레인",
-              "rcept_dt": "20240318",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-            },
-            "keyword": "우발채무"
-          }
         }
       ],
       "missing": false,
@@ -5083,7 +4652,7 @@
     },
     {
       "name": "restatement_correction_events",
-      "value": 24,
+      "value": 22,
       "unit": "events_or_snippets",
       "period": "20260317",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5686,7 +5255,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 15,
+      "value": 14,
       "unit": "events_or_snippets",
       "period": "20260317",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5961,38 +5530,6 @@
           "source_type": "dart_api_document",
           "metric_key": "financing_overhang_events",
           "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 유상증자",
-          "date": "20240318",
-          "rcept_no": "20240318000832",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832",
-          "snippet": "업종 또는 주된 사업의 변화 - 해당사항 없음. 사. 그밖에 경영활동과 관련된 중요한 사항의 발생 내용 (1) 최근 5년간 회사의 주된 변동내용 일 자 비 고 2020. 07. 01 회사인적분할(주식병합 및 분할신설회사 솔브레인 주식회사 설립) 2020. 12. 17 솔브레인홀딩스㈜의 공개매수 현물출자 유상증자로 인한 최대주주 변경 2022. 01. 24 SOULBRAIN TX LLC 설립 2022. 05. 01 훽트㈜ 흡수합병 2023. 12. 28 ㈜디엔에프 지분인수 (2) 보고기한 후 진행 중 중요한 사항 - 해당사항 없음. 3. 자본금 변동사항 가. 자본금 변동추이 (단위 : 원, 주) 종류 구분 4기",
-          "matched_keywords": [
-            "유상증자"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240318000832",
-              "corp_code": "01489648",
-              "corp_name": "솔브레인",
-              "stock_code": "357780",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "솔브레인",
-              "rcept_dt": "20240318",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000832"
-            },
-            "keyword": "유상증자"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
           "title": "[기재정정]의결권대리행사권유참고서류 / 전환사채",
           "date": "20260317",
           "rcept_no": "20260316001608",
@@ -6020,6 +5557,38 @@
             },
             "keyword": "전환사채"
           }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]의결권대리행사권유참고서류 / 유상증자",
+          "date": "20260317",
+          "rcept_no": "20260316001608",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001608",
+          "snippet": "8,437,371,614 132,474,376,323 1,525,594,479 133,999,970,802 소유주와의 거래 자기주식의 취득 - - - - - - - - 배당금의 지급 25 - - - (15,486,284,000) (15,486,284,000) - (15,486,284,000) 종속기업의 유상증자 - - - - - - - - 소유주와의 거래 총액 - - - - (15,486,284,000) (15,486,284,000) - (15,486,284,000) 2024.12.31(전기말) 3,889,283,000 412,215,496,098 (8,251,994,264) 38,413,818,785 562",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260316001608",
+              "corp_code": "01489648",
+              "corp_name": "솔브레인",
+              "stock_code": "357780",
+              "report_nm": "[기재정정]의결권대리행사권유참고서류",
+              "flr_nm": "솔브레인",
+              "rcept_dt": "20260317",
+              "rm": "",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001608"
+            },
+            "keyword": "유상증자"
+          }
         }
       ],
       "missing": false,
@@ -6040,23 +5609,24 @@
   "domain_preview": {
     "domain_label": "neutral",
     "domain_signal": -0.25,
-    "summary": "직접 hard gate는 아니지만 risk 관련 source event/snippet 87건이 수집되었습니다.",
+    "summary": "직접 hard gate는 아니지만 risk 관련 source event/snippet 79건이 수집되었습니다.",
     "is_final_decision": false,
     "final_decision_owner": "risk_agent/auditor/chair"
   },
   "key_findings": [
-    "직접 hard gate는 아니지만 risk 관련 source event/snippet 87건이 수집되었습니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "직접 hard gate는 아니지만 risk 관련 source event/snippet 79건이 수집되었습니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 24건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 22건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
     "내부회계관리제도 실제 취약점 관련 이벤트 8건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning"
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "unfaithful_disclosure",
@@ -6078,6 +5648,7 @@
     "bundle_json": "data/반도체/솔브레인/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/솔브레인/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/솔브레인/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/솔브레인/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/솔브레인/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/솔브레인/risk/intake/risk_intake_manifest.json"
   }
 }

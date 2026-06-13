@@ -7,6 +7,11 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from common.output_paths import agent_output_dir, output_candidates, read_json_first
 
+try:
+    from .decision_labels import sanitize_tech_payload, normalize_tech_opinion
+except Exception:  # pragma: no cover
+    from tech_agent.decision_labels import sanitize_tech_payload, normalize_tech_opinion
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -212,18 +217,18 @@ def _load_summary(company_dir: str, opinions: Sequence[Dict[str, Any]] | None) -
     tech_op = _find_tech_opinion(opinions)
     embedded = tech_op.get("tech_chair_summary")
     if isinstance(embedded, dict) and embedded:
-        return embedded
+        return sanitize_tech_payload(embedded)
 
     candidates = [agent_output_dir(company_dir, "tech", root=ROOT, create=False) / "tech_chair_summary.json"]
     candidates.extend(output_candidates(company_dir, "tech", f"{company_dir}_tech_chair_summary.json", root=ROOT))
     candidates.extend(output_candidates(company_dir, "tech", "tech_chair_summary.json", root=ROOT))
     data = read_json_first(candidates)
     if isinstance(data, dict) and data:
-        return data
+        return sanitize_tech_payload(data)
 
     data = _glob_summary_by_company_dir(company_dir)
     if isinstance(data, dict) and data:
-        return data
+        return sanitize_tech_payload(data)
 
     # Fallback for older runs: build minimal summary from tech packet.
     tech_packet = _read_json(agent_output_dir(company_dir, "tech", root=ROOT, create=False) / "tech.json") or {}
@@ -232,7 +237,7 @@ def _load_summary(company_dir: str, opinions: Sequence[Dict[str, Any]] | None) -
     return {
         "company": tech_packet.get("company") or tech_packet.get("company_name") or company_dir,
         "company_dir": company_dir,
-        "opinion": tech_packet.get("opinion") or tech_op.get("opinion") or "유보·보완요청",
+        "opinion": normalize_tech_opinion(tech_packet.get("opinion") or tech_op.get("opinion") or "유보·보완요청"),
         "tech_to_value": tech_packet.get("tech_to_value") or tech_packet.get("tech_to_value_inputs") or {},
         "excel_frame_summary": tech_packet.get("categories") or [],
         "ip_quant_signals": {},
@@ -425,7 +430,7 @@ def _render_value_evidence_bridge(summary: Dict[str, Any]) -> str:
 
 def _render_compact_tech_section(summary: Dict[str, Any], company: str) -> str:
     company = company or summary.get("company") or summary.get("company_dir") or "기업"
-    opinion = summary.get("opinion") or "유보·보완요청"
+    opinion = normalize_tech_opinion(summary.get("opinion") or "유보·보완요청")
     tv = summary.get("tech_to_value") or {}
     ip = summary.get("ip_quant_signals") or {}
     ml = summary.get("selected_ml") or {}

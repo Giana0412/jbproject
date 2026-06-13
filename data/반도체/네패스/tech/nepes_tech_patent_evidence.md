@@ -1,13 +1,13 @@
 # 네패스 KIPRIS/특허 정량화 결과
 
 ## 1. KIPRIS/특허 정량화 요약
-- 원천 파일 수: 2
-- 원천 특허 레코드 수: 450
-- 정규화 특허 레코드 수: 425
+- 원천 파일 수: 3
+- 원천 특허 레코드 수: 4179
+- 정규화 특허 레코드 수: 830
 - 회사 매칭 특허 레코드 수: 413
 
 ## 2. 특허 정량 지표
-- 특허 원천 파일 수: 2개
+- 특허 원천 파일 수: 3개
 - 정규화 특허 레코드 수: 413건
 - 출원인/권리자 회사 매칭 특허 수: 413건
 - 등록 특허 수: 304건
@@ -60,6 +60,7 @@
 ## 4. 원천 파일
 - C:\Agent_6.9\data\반도체\네패스\tech\source\kipris_nepes_patents.csv
 - C:\Agent_6.9\data\반도체\네패스\tech\source\nepes_kipris_plus_bibliographic_raw.csv
+- C:\Agent_6.9\data\반도체\네패스\tech\source\네패스_kipris_plus_citations_backfill_normalized.csv
 
 ## 5. 품질 플래그
 - 특이사항 없음

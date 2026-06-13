@@ -32,7 +32,14 @@ from common.data_paths import (
     field_common_dir,
     normalize_field_name,
 )
-from common.output_paths import rel_project_path
+try:
+    from common.data_paths import rel_project_path
+except Exception:  # pragma: no cover
+    def rel_project_path(value, *, root=None):
+        try:
+            return str(Path(value).resolve().relative_to((root or Path.cwd()).resolve()))
+        except Exception:
+            return str(value)
 from data_intake.risk_intake.source_map import RISK_INTAKE_VERSION, get_source_map
 
 AGENT_NAME = "risk"
@@ -56,6 +63,7 @@ DEFAULT_MAX_DOCUMENTS = 8
 DEFAULT_MAX_SNIPPETS = 8
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DART_CORP_CODE_CACHE_CSV = DATA_DIR / "_global_common" / "dart_corp_code_cache.csv"
+DART_GLOBAL_CORP_CODES_CSV = DATA_DIR / "_global_common" / "corp_codes.csv"
 DART_CORP_CODE_CACHE_JSON = DATA_DIR / "_global_common" / "dart_corp_code_cache.json"
 BUNDLED_FINANCE_CORP_CODES_CSV = PROJECT_ROOT / "src" / "data_intake" / "finance_intake" / "corp_codes.csv"
 
@@ -524,6 +532,106 @@ def _safe_read_json(path: Path) -> dict[str, Any]:
         return json.loads(path.read_text(encoding="utf-8-sig"))
     except Exception:
         return {}
+
+
+def _load_dotenv_once() -> None:
+    """Load .env lightly without introducing a python-dotenv dependency."""
+    for path in [PROJECT_ROOT / ".env", Path.cwd() / ".env"]:
+        try:
+            if not path.exists():
+                continue
+            for raw in path.read_text(encoding="utf-8").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = value
+        except Exception:
+            continue
+
+
+def _candidate_company_keys(company_dir: str, company: str, stock_code: str | None = None) -> list[str]:
+    keys: list[str] = []
+    for value in [company, company_dir, stock_code or ""]:
+        if value and str(value).strip() and str(value).strip() not in keys:
+            keys.append(str(value).strip())
+    try:
+        slug = company_slug(company_dir or company or stock_code or "")
+        if slug and slug not in keys:
+            keys.append(slug)
+    except Exception:
+        pass
+    try:
+        cname = resolve_company_name(company_dir or company or stock_code or "")
+        if cname and cname not in keys:
+            keys.append(cname)
+    except Exception:
+        pass
+    return keys
+
+
+def _find_router_context(*, field: str, company_dir: str, company: str, stock_code: str | None = None) -> tuple[dict[str, Any], Path | None]:
+    field = normalize_field_name(field)
+    candidates: list[Path] = []
+    for key in _candidate_company_keys(company_dir, company, stock_code):
+        try:
+            base = DATA_DIR / field / resolve_company_name(key)
+            candidates.append(base / "jb_affiliate_router" / "jb_affiliate_routing_context.json")
+            candidates.append(base / "jb_business" / "jb_affiliate_routing_context.json")
+        except Exception:
+            pass
+        candidates.append(DATA_DIR / field / str(key) / "jb_affiliate_router" / "jb_affiliate_routing_context.json")
+        candidates.append(DATA_DIR / field / str(key) / "jb_business" / "jb_affiliate_routing_context.json")
+    seen: set[str] = set()
+    for path in candidates:
+        pkey = str(path)
+        if pkey in seen:
+            continue
+        seen.add(pkey)
+        payload = _safe_read_json(path)
+        if payload:
+            return payload, path
+    return {}, None
+
+
+def _router_summary(router: dict[str, Any], path: Path | None) -> dict[str, Any]:
+    if not router:
+        return {"status": "MISSING", "path": str(path) if path else "", "reason": "jb_affiliate_router output not found"}
+    primary_role = router.get("primary_role") or router.get("upstream_deal_role_dma", {}).get("primary_role")
+    primary_affiliates = router.get("primary_affiliates") or router.get("primary_affiliate_candidates") or []
+    secondary_affiliates = router.get("secondary_affiliates") or router.get("secondary_affiliate_candidates") or []
+    group_coordinators = router.get("group_coordinators") or router.get("group_coordinator") or []
+    return {
+        "status": "FOUND",
+        "path": _to_rel(path) if path else "",
+        "primary_role": primary_role,
+        "primary_affiliates": primary_affiliates,
+        "secondary_affiliates": secondary_affiliates,
+        "group_coordinators": group_coordinators,
+    }
+
+
+def _build_risk_router_bridge(router_info: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "bridge_version": "risk_intake_router_bridge_v1.0",
+        "upstream_router_status": router_info.get("status"),
+        "upstream_router_path": router_info.get("path"),
+        "primary_role": router_info.get("primary_role"),
+        "primary_affiliates": router_info.get("primary_affiliates") or [],
+        "secondary_affiliates": router_info.get("secondary_affiliates") or [],
+        "group_coordinators": router_info.get("group_coordinators") or [],
+        "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+        "required_risk_evidence_focus": [
+            "audit_opinion", "going_concern", "litigation", "sanction",
+            "unfaithful_disclosure", "trading_halt_warning",
+            "restatement_correction_events", "internal_control_weakness_events",
+            "financing_overhang_events",
+        ],
+        "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion.",
+    }
 
 
 def _safe_read_yaml_like_company_config(slug: str) -> dict[str, Any]:
@@ -1402,6 +1510,7 @@ def _corp_code_cache_candidates(explicit_path: str | Path | None = None) -> list
     candidates.extend([
         DART_CORP_CODE_CACHE_CSV,
         DART_CORP_CODE_CACHE_JSON,
+        DART_GLOBAL_CORP_CODES_CSV,
         PROJECT_ROOT / ".cache" / "dart" / "corp_code_map.json",
         PROJECT_ROOT / ".cache" / "dart" / "corp_codes.csv",
         BUNDLED_FINANCE_CORP_CODES_CSV,
@@ -2764,11 +2873,19 @@ def run_risk_intake(
     refresh_corp_code_cache: bool = False,
     **_: Any,
 ) -> dict[str, Any]:
+    _load_dotenv_once()
     field = normalize_field_name(field)
     meta = _resolve_company_meta(company_dir, company=company, stock_code=stock_code, field=field)
     company_dir = meta["company_dir"]
     company = meta["company"]
     stock_code = meta.get("stock_code") or ""
+    router_payload, router_path = _find_router_context(field=field, company_dir=company_dir, company=company, stock_code=stock_code)
+    upstream_router = _router_summary(router_payload, router_path)
+    risk_router_bridge = _build_risk_router_bridge(upstream_router)
+    print(f"[Risk Intake] 시작: {company} ({stock_code}) / {company_dir}")
+    print(f"[Risk Intake] upstream router: {upstream_router.get('status')} / {upstream_router.get('path')}")
+    print(f"[Risk Intake] output_dir={company_agent_dir(company_dir, AGENT_NAME, create=True)}")
+    print(f"[Risk Intake] collection_range={start_date} ~ {end_date}")
     api_key = _env_first("DART_API_KEY", "OPENDART_API_KEY", "OPEN_DART_API_KEY")
     if fetch_dart is None:
         fetch_dart = str(os.getenv("RISK_INTAKE_FETCH_DART", "0")).lower() in {"1", "true", "yes", "y", "on"}
@@ -2912,6 +3029,7 @@ def run_risk_intake(
     md_path = out_dir / "risk_intake_bundle.md"
     events_csv_path = out_dir / "risk_source_events.csv"
     source_map_path = out_dir / "risk_source_map.json"
+    manifest_path = out_dir / "risk_intake_manifest.json"
 
     packet: dict[str, Any] = {
         "agent": AGENT_NAME,
@@ -2929,6 +3047,9 @@ def run_risk_intake(
             "field": field,
         },
         "collection_window": {"start_date": start_date, "end_date": end_date},
+        "upstream_jb_affiliate_router": upstream_router,
+        "risk_router_bridge": risk_router_bridge,
+        "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
         "source_map": get_source_map(),
         "collection_status": collection_status,
         "quality_checks": quality_checks,
@@ -2965,14 +3086,50 @@ def run_risk_intake(
             "bundle_md": _to_rel(md_path),
             "events_csv": _to_rel(events_csv_path),
             "source_map_json": _to_rel(source_map_path),
+            "manifest_json": _to_rel(manifest_path),
         },
+    }
+
+    manifest = {
+        "agent": AGENT_NAME,
+        "intake": INTAKE_NAME,
+        "intake_version": RISK_INTAKE_VERSION,
+        "status": packet["status"],
+        "created_at": packet["created_at"],
+        "field": field,
+        "company": packet["company"],
+        "collection_window": packet["collection_window"],
+        "upstream_jb_affiliate_router": upstream_router,
+        "risk_router_bridge": risk_router_bridge,
+        "decision_label_scope": packet["decision_label_scope"],
+        "counts": {
+            "events": len(packet.get("events", [])),
+            "hard_gate_events": len(packet.get("hard_gate_events", [])),
+            "elevated_events": len(packet.get("elevated_events", [])),
+            "metric_snapshots": len(packet.get("metric_snapshots", [])),
+            "source_refs": len(packet.get("source_refs", [])),
+            "missing_metrics": len(packet.get("data_gaps", [])),
+        },
+        "domain_preview": packet.get("domain_preview"),
+        "collection_status": packet.get("collection_status"),
+        "quality_checks": packet.get("quality_checks"),
+        "output_files": packet["output_files"],
     }
 
     _write_json(bundle_path, packet)
     _write_json(source_map_path, get_source_map())
     _write_events_csv(events_csv_path, events)
     _write_md(md_path, _render_company_md(packet))
-    print(f"[Risk Intake] saved: {bundle_path}")
+    _write_json(manifest_path, manifest)
+    print(f"[risk-events] 저장 완료: {events_csv_path}")
+    try:
+        _df = pd.read_csv(events_csv_path, dtype=str).fillna("")
+        print(_df.tail(5))
+        print(f"[5 rows x {len(_df.columns)} columns]")
+    except Exception as exc:
+        print(f"[risk-events] preview skipped: {exc}")
+    print(f"[Risk Intake] manifest 저장: {manifest_path}")
+    print(f"[Risk Intake] status: {packet['status']}")
     return packet
 
 

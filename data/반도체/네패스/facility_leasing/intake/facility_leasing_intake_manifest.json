@@ -2,24 +2,179 @@
   "agent": "facility_leasing",
   "intake": "facility_leasing_intake",
   "display_name": "Facility & Leasing",
-  "status": "CONNECTED_ONLY",
-  "created_at": "2026-06-04T01:44:56",
+  "status": "OK",
+  "created_at": "2026-06-12T19:27:51",
   "company_dir": "nepes",
   "company": "네패스",
   "field": "반도체",
+  "stock_code": "033640",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "collection_mode": "dart_api_without_g2b",
   "data_ownership": [
-    "CAPEX 계획 및 유형자산 취득",
-    "설비 목록, 장비 도입 일정, G2B 가격·입찰 참고자료",
-    "리스 회수 가능성, 잔존가치, 담보성 proxy"
+    "CAPEX 집행액, 최근 CAPEX 증가율, CAPEX 변동성",
+    "유형자산·기계장치·건설중인자산·감가상각·손상·처분 evidence",
+    "리스 사용권자산, 리스부채, 리스료, 리스 만기 및 계약조건 evidence",
+    "설비투자/유형자산 취득 수시공시 후보",
+    "장비 범용성·잔존가치·담보/보험/소유권 회수가능성 proxy"
   ],
-  "collection_mode": "connection_only",
-  "llm_provider": null,
-  "notes": [
-    "현재 단계에서는 11개 Intake/Agent 연결만 수행합니다.",
-    "외부 API 호출, 프롬프트 고도화, 도메인 산식 추가는 하지 않았습니다.",
-    "후속 개발 시 이 manifest를 실제 수집 결과 JSON으로 확장하면 됩니다."
-  ],
+  "upstream_jb_affiliate_router": {
+    "bridge_version": "facility_leasing_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/네패스/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": "UNKNOWN",
+    "primary_affiliates": [],
+    "facility_leasing_relevance": "SUPPORTING",
+    "output_scope": "evidence_only__no_final_approval_label",
+    "required_evidence_focus": [
+      "CAPEX",
+      "PPE",
+      "machinery",
+      "construction_in_progress",
+      "right_of_use_asset",
+      "lease_liability",
+      "facility_disclosure"
+    ]
+  },
+  "facility_leasing_router_bridge": {
+    "bridge_version": "facility_leasing_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/네패스/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": "UNKNOWN",
+    "primary_affiliates": [],
+    "facility_leasing_relevance": "SUPPORTING",
+    "output_scope": "evidence_only__no_final_approval_label",
+    "required_evidence_focus": [
+      "CAPEX",
+      "PPE",
+      "machinery",
+      "construction_in_progress",
+      "right_of_use_asset",
+      "lease_liability",
+      "facility_disclosure"
+    ]
+  },
+  "decision_label_scope": "facility_leasing_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "normalized": {
+    "capex_by_year": {
+      "2021": 563088627.0,
+      "2022": 784800000.0,
+      "2023": 320584700.0,
+      "2024": 31403672292.0,
+      "2025": 54200416853.0,
+      "2026": 25569693194.0
+    },
+    "capex_metrics": {
+      "capex_growth_rate_pct": 4440.97,
+      "recent_capex_growth_rate_pct": -52.82,
+      "capex_3y_average": 37057927446.33,
+      "capex_volatility_pct": 107.59,
+      "ratios_by_year": {
+        "2021": {
+          "capex_amount": 563088627.0,
+          "revenue_amount": 418366537537.0,
+          "ppe_amount": 691132807063.0,
+          "capex_to_revenue_pct": 0.13,
+          "capex_to_ppe_pct": 0.08
+        },
+        "2022": {
+          "capex_amount": 784800000.0,
+          "revenue_amount": 588039209962.0,
+          "ppe_amount": 790301467538.0,
+          "capex_to_revenue_pct": 0.13,
+          "capex_to_ppe_pct": 0.1
+        },
+        "2023": {
+          "capex_amount": 320584700.0,
+          "revenue_amount": 480111639417.0,
+          "ppe_amount": 609031908214.0,
+          "capex_to_revenue_pct": 0.07,
+          "capex_to_ppe_pct": 0.05
+        },
+        "2024": {
+          "capex_amount": 31403672292.0,
+          "revenue_amount": 464331506206.0,
+          "ppe_amount": 492161849800.0,
+          "capex_to_revenue_pct": 6.76,
+          "capex_to_ppe_pct": 6.38
+        },
+        "2025": {
+          "capex_amount": 54200416853.0,
+          "revenue_amount": 521439287008.0,
+          "ppe_amount": 419918072759.0,
+          "capex_to_revenue_pct": 10.39,
+          "capex_to_ppe_pct": 12.91
+        },
+        "2026": {
+          "capex_amount": 25569693194.0,
+          "revenue_amount": 133961950906.0,
+          "ppe_amount": 418330412058.0,
+          "capex_to_revenue_pct": 19.09,
+          "capex_to_ppe_pct": 6.11
+        }
+      }
+    },
+    "facility_disclosures_count": {
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0,
+      "2025": 0,
+      "2026": 0
+    },
+    "facility_note_available": {
+      "2021": true,
+      "2022": true,
+      "2023": true,
+      "2024": true,
+      "2025": true,
+      "2026": true
+    },
+    "property_asset_note_available": {
+      "2021": true,
+      "2022": true,
+      "2023": true,
+      "2024": true,
+      "2025": true,
+      "2026": true
+    },
+    "lease_note_available": {
+      "2021": true,
+      "2022": true,
+      "2023": true,
+      "2024": true,
+      "2025": true,
+      "2026": true
+    },
+    "external_price_reference_status": "G2B_EXCLUDED_BY_DESIGN_DART_PROXY_USED",
+    "data_quality": {
+      "years_attempted": 6,
+      "facility_notes_found": 6,
+      "capex_years": 6,
+      "coverage_ratio": 1.0,
+      "collection_error_count": 0
+    }
+  },
+  "validation_issues": [],
+  "counts": {
+    "source_event_rows": 144,
+    "capex_metric_rows": 6,
+    "asset_lease_metric_rows": 277,
+    "capex_years": 6,
+    "collection_error_count": 0
+  },
   "output_files": {
-    "manifest_json": "C:\\Agent_6.9\\data\\반도체\\네패스\\facility_leasing\\intake\\facility_leasing_intake_manifest.json"
+    "manifest_json": "data/반도체/네패스/facility_leasing/intake/facility_leasing_intake_manifest.json",
+    "raw_json": "data/반도체/네패스/facility_leasing/intake/facility_leasing_raw.json",
+    "source_events_csv": "data/반도체/네패스/facility_leasing/intake/facility_leasing_source_events.csv",
+    "capex_metrics_csv": "data/반도체/네패스/facility_leasing/intake/facility_leasing_capex_metrics.csv",
+    "asset_lease_metrics_csv": "data/반도체/네패스/facility_leasing/intake/facility_leasing_asset_lease_metrics.csv",
+    "source_map_json": "data/반도체/네패스/facility_leasing/intake/facility_leasing_source_map.json"
   }
 }

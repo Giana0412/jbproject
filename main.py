@@ -1,4 +1,22 @@
 from __future__ import annotations
+# === MARKET_AGENT_COMMAND_INTERCEPT_START ===
+# Auto-installed by scripts/install_market_agent_main_commands.py
+# Intercepts only `market` and `market-all`; all existing main.py commands continue below.
+import sys as _market_sys
+from pathlib import Path as _market_Path
+_market_ROOT = _market_Path(__file__).resolve().parent
+_market_SRC = _market_ROOT / "src"
+if _market_SRC.exists() and str(_market_SRC) not in _market_sys.path:
+    _market_sys.path.insert(0, str(_market_SRC))
+if len(_market_sys.argv) > 1 and _market_sys.argv[1] in {"market", "market-all"}:
+    if _market_sys.argv[1] == "market":
+        from market_agent.runner import main_cli as _market_main_cli
+        raise SystemExit(_market_main_cli(_market_sys.argv[2:]))
+    else:
+        from market_agent.universe_runner import main_cli as _market_all_cli
+        raise SystemExit(_market_all_cli(_market_sys.argv[2:]))
+# === MARKET_AGENT_COMMAND_INTERCEPT_END ===
+
 
 import argparse
 import importlib
@@ -35,9 +53,34 @@ AGENT_MAP = {
     "customer_contract_intake": ("data_intake.customer_contract_intake.runner", "main"),
     "facility-leasing-intake": ("data_intake.facility_leasing_intake.runner", "main"),
     "facility_leasing_intake": ("data_intake.facility_leasing_intake.runner", "main"),
+    "facility-leasing-intake-quality": ("data_intake.facility_leasing_intake.quality_check", "main"),
+    "facility_leasing_intake_quality": ("data_intake.facility_leasing_intake.quality_check", "main"),
+    "facility-leasing-quality-check": ("data_intake.facility_leasing_intake.quality_check", "main"),
+    "facility_leasing_quality_check": ("data_intake.facility_leasing_intake.quality_check", "main"),
+    "facility-leasing-evidence": ("data_intake.facility_leasing_intake.evidence_builder", "main"),
+    "facility_leasing_evidence": ("data_intake.facility_leasing_intake.evidence_builder", "main"),
+    "facility-leasing-intake-all": ("data_intake.facility_leasing_intake.universe_runner", "main"),
+    "facility_leasing_intake_all": ("data_intake.facility_leasing_intake.universe_runner", "main"),
+
+    "facility-leasing-all": ("facility_leasing_agent.universe_runner", "main"),
+    "facility_leasing_all": ("facility_leasing_agent.universe_runner", "main"),
     "liquidity-intake": ("data_intake.liquidity_intake.runner", "main"),
     "liquidity_intake": ("data_intake.liquidity_intake.runner", "main"),
+    "liquidity-intake-all": ("data_intake.liquidity_intake.universe_runner", "main"),
+    "liquidity_intake_all": ("data_intake.liquidity_intake.universe_runner", "main"),
+    "market-intake": ("data_intake.market_intake.runner", "main"),
+    "market_intake": ("data_intake.market_intake.runner", "main"),
+    "market-intake-all": ("data_intake.market_intake.universe_runner", "main"),
+    "market_intake_all": ("data_intake.market_intake.universe_runner", "main"),
+    "market-external-sources": ("data_intake.market_intake.external_sources", "main"),
+    "market_external_sources": ("data_intake.market_intake.external_sources", "main"),
+    "jb-business-intake": ("data_intake.jb_business_intake.runner", "main"),
+    "jb_business_intake": ("data_intake.jb_business_intake.runner", "main"),
+    "jb-business-intake-all": ("data_intake.jb_business_intake.universe_runner", "main"),
+    "jb_business_intake_all": ("data_intake.jb_business_intake.universe_runner", "main"),
     "valuation": ("valuation_agent.runner", "main"),
+    "valuation-all": ("valuation_agent.universe_runner", "main"),
+    "valuation_all": ("valuation_agent.universe_runner", "main"),
     "tech": ("tech_agent.runner", "main"),
     "market": ("market_agent.runner", "main"),
     "macro": ("macro_agent.cli", "main"),
@@ -46,8 +89,12 @@ AGENT_MAP = {
     "facility_leasing": ("facility_leasing_agent.runner", "main"),
     "leasing": ("facility_leasing_agent.runner", "main"),
     "liquidity": ("liquidity_agent.runner", "main"),
+    "liquidity-all": ("liquidity_agent.universe_runner", "main"),
+    "liquidity_all": ("liquidity_agent.universe_runner", "main"),
     "risk": ("risk_agent.runner", "main"),
     "jb-business": ("jb_business_agent.runner", "main"),
+    "jb-business-all": ("jb_business_agent.universe_runner", "main"),
+    "jb_business_all": ("jb_business_agent.universe_runner", "main"),
     "jb_business": ("jb_business_agent.runner", "main"),
     "jb": ("jb_business_agent.runner", "main"),
     "credit-collateral": ("credit_collateral_agent.runner", "main"),
@@ -60,6 +107,7 @@ AGENT_MAP = {
     "customer_commercialization": ("customer_contract_agent.runner", "main"),
     "auditor": ("auditor_agent.runner", "main"),
     "chair": ("chair_agent.runner", "main"),
+
 }
 
 def _remove_option_with_value(argv: list[str], option: str) -> list[str]:

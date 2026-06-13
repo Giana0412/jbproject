@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "hansol",
+  "company": "한솔케미칼",
+  "company_name": "한솔케미칼",
+  "field": "반도체",
+  "stock_code": "014680",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:32",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "한솔케미칼 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/한솔케미칼/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한솔케미칼/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한솔케미칼/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한솔케미칼/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/한솔케미칼/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한솔케미칼/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/한솔케미칼/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 558,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 558,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 558,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 558,
+    "amount_candidate_numeric_sum_raw_unit": 2285719103529.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 558,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=558"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "ateials (Xi'an) Co., Ltd. 포항건설(중국) 유한공사 공사대금 미지급금의 지급 CNY 17,202,843 2심 판결 완료. 최고인민법원 심사 중. (2심 결과: 한송전자가 포스코에 9,011,425 위안 지급). (주1) 2021년 10월 1일 1심 판결이 선고되었으며, 자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없습니다. (4) 당분기말 현재 연결실체는 차입금에 대한 담보제공을 위하여, 위탁자를 연결실체, 우선수익자를 ㈜국민은행으로 하는 부동산담보신탁 계약을 KB부동산신탁 주식회사와 체결하였습니다. 31. 금융상품 (1) 당분기말과 전기말 현재 범주별 금융자산의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위: 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치측정금융자산 현금및현금성자산 - 64,791,616 - 64,791,616 단기금융상품 - 119,000,000 - 119,000,000 당기손익-공정가치측정금융자산 22,566,140 - - 22,566,140 매출채권및기타채권(유동)(주1) - 86,804,192 - 86,804,192 기타금융자산(유동) - 1,934,066 - 1,93"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3월 23일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 당사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 5,204,508 5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채 및 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜한국씨티은행 등 KRW 8,000,000 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 36,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 41,000,000 시설대 한국산업은행 등 KRW 49,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "588,226 외화환산손실 465,385 1,039,787 (283,498) 544,145 매출채권처분손실 27,642 73,422 20,116 104,754 재고자산감모손실 - 12,212 - 7,658 유형자산처분손실 2,800 9,777 - 5,805 유형자산폐기손실 9,732 458,947 572 572 무형자산손상차손 - - 108,064 108,064 리스해지손실 1,296 1,296 - - 기부금 2,000 26,000 - 112,282 지급수수료 35,805 95,155 146,448 1,274,863 기타의비용 3,085 9,101 3,524 10,542 잡손실 17,506 26,393 11,447 40,904 합 계 664,849 2,486,025 264,755 2,797,815 27. 특수관계자 거래 (1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 관계기업 삼영순화㈜ 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다. ① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료 매입 유형자산 매입 기타자산 매입 기타비용 관계기업 삼영순화㈜ 90,014,175 6,249,960 223,751 - 2,285 - 기타 특수관계자 한솔홀딩스㈜ - 217,197 - - - 1,345,941 한솔제지㈜ 37,485,610 - - - - 1,980 한솔페이퍼택㈜ 403 - - - - - ㈜한솔홈데코 2,569,475 - -"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "ateials (Xi'an) Co., Ltd. 포항건설(중국) 유한공사 공사대금 미지급금의 지급 CNY 17,202,843 2심 판결 완료. 최고인민법원 심사 중. (2심 결과: 한송전자가 포스코에 9,011,425 위안 지급). (주1) 2021년 10월 1일 1심 판결이 선고되었으며, 자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없습니다. (4) 당분기말 현재 연결실체는 차입금에 대한 담보제공을 위하여, 위탁자를 연결실체, 우선수익자를 ㈜국민은행으로 하는 부동산담보신탁 계약을 KB부동산신탁 주식회사와 체결하였습니다. 31. 금융상품 (1) 당분기말과 전기말 현재 범주별 금융자산의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위: 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치측정금융자산 현금및현금성자산 - 64,791,616 - 64,791,616 단기금융상품 - 119,000,000 - 119,000,000 당기손익-공정가치측정금융자산 22,566,140 - - 22,566,140 매출채권및기타채권(유동)(주1) - 86,804,192 - 86,804,192 기타금융자산(유동) - 1,934,066 - 1,93"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3월 23일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 당사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 5,204,508 5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채 및 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜한국씨티은행 등 KRW 8,000,000 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 36,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 41,000,000 시설대 한국산업은행 등 KRW 49,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "588,226 외화환산손실 465,385 1,039,787 (283,498) 544,145 매출채권처분손실 27,642 73,422 20,116 104,754 재고자산감모손실 - 12,212 - 7,658 유형자산처분손실 2,800 9,777 - 5,805 유형자산폐기손실 9,732 458,947 572 572 무형자산손상차손 - - 108,064 108,064 리스해지손실 1,296 1,296 - - 기부금 2,000 26,000 - 112,282 지급수수료 35,805 95,155 146,448 1,274,863 기타의비용 3,085 9,101 3,524 10,542 잡손실 17,506 26,393 11,447 40,904 합 계 664,849 2,486,025 264,755 2,797,815 27. 특수관계자 거래 (1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 관계기업 삼영순화㈜ 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다. ① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료 매입 유형자산 매입 기타자산 매입 기타비용 관계기업 삼영순화㈜ 90,014,175 6,249,960 223,751 - 2,285 - 기타 특수관계자 한솔홀딩스㈜ - 217,197 - - - 1,345,941 한솔제지㈜ 37,485,610 - - - - 1,980 한솔페이퍼택㈜ 403 - - - - - ㈜한솔홈데코 2,569,475 - -"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "ateials (Xi'an) Co., Ltd. 포항건설(중국) 유한공사 공사대금 미지급금의 지급 CNY 17,202,843 2심 판결 완료. 최고인민법원 심사 중. (2심 결과: 한송전자가 포스코에 9,011,425 위안 지급). (주1) 2021년 10월 1일 1심 판결이 선고되었으며, 자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없습니다. (4) 당분기말 현재 연결실체는 차입금에 대한 담보제공을 위하여, 위탁자를 연결실체, 우선수익자를 ㈜국민은행으로 하는 부동산담보신탁 계약을 KB부동산신탁 주식회사와 체결하였습니다. 31. 금융상품 (1) 당분기말과 전기말 현재 범주별 금융자산의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위: 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치측정금융자산 현금및현금성자산 - 64,791,616 - 64,791,616 단기금융상품 - 119,000,000 - 119,000,000 당기손익-공정가치측정금융자산 22,566,140 - - 22,566,140 매출채권및기타채권(유동)(주1) - 86,804,192 - 86,804,192 기타금융자산(유동) - 1,934,066 - 1,93"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3월 23일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 당사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 5,204,508 5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채 및 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜한국씨티은행 등 KRW 8,000,000 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 36,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 41,000,000 시설대 한국산업은행 등 KRW 49,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "588,226 외화환산손실 465,385 1,039,787 (283,498) 544,145 매출채권처분손실 27,642 73,422 20,116 104,754 재고자산감모손실 - 12,212 - 7,658 유형자산처분손실 2,800 9,777 - 5,805 유형자산폐기손실 9,732 458,947 572 572 무형자산손상차손 - - 108,064 108,064 리스해지손실 1,296 1,296 - - 기부금 2,000 26,000 - 112,282 지급수수료 35,805 95,155 146,448 1,274,863 기타의비용 3,085 9,101 3,524 10,542 잡손실 17,506 26,393 11,447 40,904 합 계 664,849 2,486,025 264,755 2,797,815 27. 특수관계자 거래 (1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 관계기업 삼영순화㈜ 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다. ① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료 매입 유형자산 매입 기타자산 매입 기타비용 관계기업 삼영순화㈜ 90,014,175 6,249,960 223,751 - 2,285 - 기타 특수관계자 한솔홀딩스㈜ - 217,197 - - - 1,345,941 한솔제지㈜ 37,485,610 - - - - 1,980 한솔페이퍼택㈜ 403 - - - - - ㈜한솔홈데코 2,569,475 - -"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1년 이하 1년초과2년이하 2년초과3년이하 3년초과4년이하 4년초과5년이하 5년초과10년이하 10년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2022년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제40-2회 무보증사채 2019년 05월 02일 2024년 05월 02일 60,000,000,000 2019년 04월 19일 한국증권금융 주식회사 (이행현황기준일 : 2022년 09월 30일 ) 재무비율 유지현황 계약내용 부채비율 300% 이행현황 부채비율 51% 담보권설정 제한현황 계약내용 자기자본의 100% 이행현황 자기자본의 24% 자산처분 제한현황 계약내용 자산총계의 20% 이행현황 자산총계의 0% 지배구조변경 제한현황 계약내용 최대주주 변경 이행현황 최대주주 변경 없음 이행상황보고서 제출현황 이행현황 2022년 9월 8일 * 이행현황기준일은 이행현황 판단 시 적용한 회계감사인의 감사의견(확인 및 의견표시)이 표명된 가장 최근의 재무제표의 작성기준일이며, 지배구조변경 제한현황은 공시서류작성기준일임. 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2022년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제41회 무보증사채 2021년 03월 09일 2026년 03월 09일 70,000,000,000 2021"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 연결실체의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 13,789,350 5,204,508 당기 소멸 누적보상원가 - (692,200) 전기이전 누적보상원가 (3,881,239) (1,691,875) 당기인식보상원가 (2,323,977) (1,637,799) 잔여보상원가 7,584,134 1,182,634 30. 우발부채 및 약정사항(1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,950,000 수입신용장발행 ㈜국민은행 등 USD 31,000,000 B2B 농협은행㈜ 등 KRW 75,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 47,955,000 시설대 한국산업은행 등 KRW 101,100,000 일반대 ㈜신한은행 KRW 1,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2,272 3,494,293 465,385 1,039,787 매출채권처분손실 - 29,418 27,642 73,422 재고자산감모손실 - 659 - 12,212 유형자산처분손실 79,957 95,416 2,800 9,777 유형자산폐기손실 - 62,983 9,732 458,947 유가증권처분손실 - 60,390 - - 리스해지손실 - 4,290 1,296 1,296 기부금 5,000 9,520 2,000 26,000 지급수수료 (7,173) 75,483 35,805 95,155 기타의대손상각비 185 475 - - 기타의비용 2,562 8,238 3,085 9,101 잡손실 31,968 280,090 17,506 26,393 합 계 2,581,441 5,135,353 664,849 2,486,025 27. 특수관계자 거래(1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 공동기업 및 관계기업 삼영순화㈜, MEDI LEGION SDN.BHD 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다.① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료매입 기타자산 매입 기타비용 공동기업 및 관계기업 삼영순화㈜ 112,716,702 6,715,038 418,187 - - MEDI LEGION SDN.BHD. 610,516 - - 3,248,468 - 기타특수관계자 한솔홀딩스㈜ - 217,197 - - 1,662,572 한솔제지㈜ 42,87"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1년 이하 1년초과2년이하 2년초과3년이하 3년초과4년이하 4년초과5년이하 5년초과10년이하 10년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2022년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제40-2회 무보증사채 2019년 05월 02일 2024년 05월 02일 60,000,000,000 2019년 04월 19일 한국증권금융 주식회사 (이행현황기준일 : 2022년 09월 30일 ) 재무비율 유지현황 계약내용 부채비율 300% 이행현황 부채비율 51% 담보권설정 제한현황 계약내용 자기자본의 100% 이행현황 자기자본의 24% 자산처분 제한현황 계약내용 자산총계의 20% 이행현황 자산총계의 0% 지배구조변경 제한현황 계약내용 최대주주 변경 이행현황 최대주주 변경 없음 이행상황보고서 제출현황 이행현황 2022년 9월 8일 * 이행현황기준일은 이행현황 판단 시 적용한 회계감사인의 감사의견(확인 및 의견표시)이 표명된 가장 최근의 재무제표의 작성기준일이며, 지배구조변경 제한현황은 공시서류작성기준일임. 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2022년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제41회 무보증사채 2021년 03월 09일 2026년 03월 09일 70,000,000,000 2021"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 연결실체의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 13,789,350 5,204,508 당기 소멸 누적보상원가 - (692,200) 전기이전 누적보상원가 (3,881,239) (1,691,875) 당기인식보상원가 (2,323,977) (1,637,799) 잔여보상원가 7,584,134 1,182,634 30. 우발부채 및 약정사항(1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,950,000 수입신용장발행 ㈜국민은행 등 USD 31,000,000 B2B 농협은행㈜ 등 KRW 75,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 47,955,000 시설대 한국산업은행 등 KRW 101,100,000 일반대 ㈜신한은행 KRW 1,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2,272 3,494,293 465,385 1,039,787 매출채권처분손실 - 29,418 27,642 73,422 재고자산감모손실 - 659 - 12,212 유형자산처분손실 79,957 95,416 2,800 9,777 유형자산폐기손실 - 62,983 9,732 458,947 유가증권처분손실 - 60,390 - - 리스해지손실 - 4,290 1,296 1,296 기부금 5,000 9,520 2,000 26,000 지급수수료 (7,173) 75,483 35,805 95,155 기타의대손상각비 185 475 - - 기타의비용 2,562 8,238 3,085 9,101 잡손실 31,968 280,090 17,506 26,393 합 계 2,581,441 5,135,353 664,849 2,486,025 27. 특수관계자 거래(1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 공동기업 및 관계기업 삼영순화㈜, MEDI LEGION SDN.BHD 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다.① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료매입 기타자산 매입 기타비용 공동기업 및 관계기업 삼영순화㈜ 112,716,702 6,715,038 418,187 - - MEDI LEGION SDN.BHD. 610,516 - - 3,248,468 - 기타특수관계자 한솔홀딩스㈜ - 217,197 - - 1,662,572 한솔제지㈜ 42,87"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1년 이하 1년초과2년이하 2년초과3년이하 3년초과4년이하 4년초과5년이하 5년초과10년이하 10년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2022년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제40-2회 무보증사채 2019년 05월 02일 2024년 05월 02일 60,000,000,000 2019년 04월 19일 한국증권금융 주식회사 (이행현황기준일 : 2022년 09월 30일 ) 재무비율 유지현황 계약내용 부채비율 300% 이행현황 부채비율 51% 담보권설정 제한현황 계약내용 자기자본의 100% 이행현황 자기자본의 24% 자산처분 제한현황 계약내용 자산총계의 20% 이행현황 자산총계의 0% 지배구조변경 제한현황 계약내용 최대주주 변경 이행현황 최대주주 변경 없음 이행상황보고서 제출현황 이행현황 2022년 9월 8일 * 이행현황기준일은 이행현황 판단 시 적용한 회계감사인의 감사의견(확인 및 의견표시)이 표명된 가장 최근의 재무제표의 작성기준일이며, 지배구조변경 제한현황은 공시서류작성기준일임. 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2022년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제41회 무보증사채 2021년 03월 09일 2026년 03월 09일 70,000,000,000 2021"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 연결실체의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 13,789,350 5,204,508 당기 소멸 누적보상원가 - (692,200) 전기이전 누적보상원가 (3,881,239) (1,691,875) 당기인식보상원가 (2,323,977) (1,637,799) 잔여보상원가 7,584,134 1,182,634 30. 우발부채 및 약정사항(1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,950,000 수입신용장발행 ㈜국민은행 등 USD 31,000,000 B2B 농협은행㈜ 등 KRW 75,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 47,955,000 시설대 한국산업은행 등 KRW 101,100,000 일반대 ㈜신한은행 KRW 1,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2,272 3,494,293 465,385 1,039,787 매출채권처분손실 - 29,418 27,642 73,422 재고자산감모손실 - 659 - 12,212 유형자산처분손실 79,957 95,416 2,800 9,777 유형자산폐기손실 - 62,983 9,732 458,947 유가증권처분손실 - 60,390 - - 리스해지손실 - 4,290 1,296 1,296 기부금 5,000 9,520 2,000 26,000 지급수수료 (7,173) 75,483 35,805 95,155 기타의대손상각비 185 475 - - 기타의비용 2,562 8,238 3,085 9,101 잡손실 31,968 280,090 17,506 26,393 합 계 2,581,441 5,135,353 664,849 2,486,025 27. 특수관계자 거래(1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 공동기업 및 관계기업 삼영순화㈜, MEDI LEGION SDN.BHD 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다.① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료매입 기타자산 매입 기타비용 공동기업 및 관계기업 삼영순화㈜ 112,716,702 6,715,038 418,187 - - MEDI LEGION SDN.BHD. 610,516 - - 3,248,468 - 기타특수관계자 한솔홀딩스㈜ - 217,197 - - 1,662,572 한솔제지㈜ 42,87"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1년 이하 1년초과2년이하 2년초과3년이하 3년초과4년이하 4년초과5년이하 5년초과10년이하 10년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2023년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제40-2회 무보증사채 2019년 05월 02일 2024년 05월 02일 60,000,000,000 2019년 04월 19일 한국증권금융 주식회사 (이행현황기준일 : 2023년 09월 30일 ) 재무비율 유지현황 계약내용 부채비율 300% 이행현황 부채비율 47% 담보권설정 제한현황 계약내용 자기자본의 100% 이행현황 자기자본의 25% 자산처분 제한현황 계약내용 자산총계의 20% 이행현황 자산총계의 0% 지배구조변경 제한현황 계약내용 최대주주 변경 이행현황 최대주주 변경 없음 이행상황보고서 제출현황 이행현황 2023년 9월 7일 제출 * 이행현황기준일은 이행현황 판단 시 적용한 회계감사인의 감사의견(확인 및 의견표시)이 표명된 가장 최근의 재무제표의 작성기준일이며, 지배구조변경 제한현황은 공시서류작성기준일임. 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2023년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제41회 무보증사채 2021년 03월 09일 2026년 03월 09일 70,000,000,000 2"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "로 연결회사는 임직원에게 주식선택권 55,000주를 부여하였습니다. 주식선택권의 행사가격은 57,057원이며, 부여일 대비 연결회사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 16,973,474 13,789,350 당기 소멸 누적보상원가 (233,298) - 전기이전 누적보상원가 (6,862,196) (3,881,239) 당기인식보상원가 (3,315,895) (2,323,977) 잔여보상원가 6,562,085 7,584,134 30. 우발부채 및 약정사항(1) 당분기말 현재 연결회사와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 70,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 한도대출약정 한국산업은행 등 KRW 30,000,000 시설대 한국산업은행 등 KRW 143,236,800 일반대 ㈜신한은행 등 KRW 20,849,950 수출성장자금 한국수출입은행 KRW 25,000,000 법인카드 농협카드 등 KRW 250,000 고정금리부사채 ㈜신한은행 USD 13,000,000 (2) 당분기말 현재 연결회사가"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "4,293 매출채권처분손실 - - - 29,418 재고자산감모손실 - - - 659 유형자산처분손실 - 56 79,957 95,416 유형자산폐기손실 648,937 669,748 - 62,983 유가증권처분손실 39,737 39,737 - 60,390 무형자산손상차손 - 8,467 - - 리스해지손실 - 1,675 - 4,290 기부금 4,816 84,543 5,000 9,520 지급수수료 45,677 387,724 (7,173) 75,483 기타의대손상각비 - - 185 475 기타의비용 2,882 9,091 2,562 8,238 재해손실 - 71,400 - - 잡손실 17,020 79,698 31,968 280,090 합 계 1,672,997 4,382,687 2,581,441 5,135,353 27. 특수관계자 거래(1) 당분기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 공동기업 및 관계기업 삼영순화㈜, MEDI LEGION SDN.BHD. 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다.① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료매입 유형자산 매입 기타자산 매입 기타비용 공동기업 및 관계기업 삼영순화㈜ 100,884,510 5,850,312 371,280 - - 1,740 MEDI LEGION SDN.BHD. 800,777 - - - 2,815,321 - 기타특수관계자 한솔홀딩스㈜ - 217,197 - - - 1,"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1년 이하 1년초과2년이하 2년초과3년이하 3년초과4년이하 4년초과5년이하 5년초과10년이하 10년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2023년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제40-2회 무보증사채 2019년 05월 02일 2024년 05월 02일 60,000,000,000 2019년 04월 19일 한국증권금융 주식회사 (이행현황기준일 : 2023년 09월 30일 ) 재무비율 유지현황 계약내용 부채비율 300% 이행현황 부채비율 47% 담보권설정 제한현황 계약내용 자기자본의 100% 이행현황 자기자본의 25% 자산처분 제한현황 계약내용 자산총계의 20% 이행현황 자산총계의 0% 지배구조변경 제한현황 계약내용 최대주주 변경 이행현황 최대주주 변경 없음 이행상황보고서 제출현황 이행현황 2023년 9월 7일 제출 * 이행현황기준일은 이행현황 판단 시 적용한 회계감사인의 감사의견(확인 및 의견표시)이 표명된 가장 최근의 재무제표의 작성기준일이며, 지배구조변경 제한현황은 공시서류작성기준일임. 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2023년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제41회 무보증사채 2021년 03월 09일 2026년 03월 09일 70,000,000,000 2"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "로 연결회사는 임직원에게 주식선택권 55,000주를 부여하였습니다. 주식선택권의 행사가격은 57,057원이며, 부여일 대비 연결회사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 16,973,474 13,789,350 당기 소멸 누적보상원가 (233,298) - 전기이전 누적보상원가 (6,862,196) (3,881,239) 당기인식보상원가 (3,315,895) (2,323,977) 잔여보상원가 6,562,085 7,584,134 30. 우발부채 및 약정사항(1) 당분기말 현재 연결회사와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 70,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 한도대출약정 한국산업은행 등 KRW 30,000,000 시설대 한국산업은행 등 KRW 143,236,800 일반대 ㈜신한은행 등 KRW 20,849,950 수출성장자금 한국수출입은행 KRW 25,000,000 법인카드 농협카드 등 KRW 250,000 고정금리부사채 ㈜신한은행 USD 13,000,000 (2) 당분기말 현재 연결회사가"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "4,293 매출채권처분손실 - - - 29,418 재고자산감모손실 - - - 659 유형자산처분손실 - 56 79,957 95,416 유형자산폐기손실 648,937 669,748 - 62,983 유가증권처분손실 39,737 39,737 - 60,390 무형자산손상차손 - 8,467 - - 리스해지손실 - 1,675 - 4,290 기부금 4,816 84,543 5,000 9,520 지급수수료 45,677 387,724 (7,173) 75,483 기타의대손상각비 - - 185 475 기타의비용 2,882 9,091 2,562 8,238 재해손실 - 71,400 - - 잡손실 17,020 79,698 31,968 280,090 합 계 1,672,997 4,382,687 2,581,441 5,135,353 27. 특수관계자 거래(1) 당분기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 공동기업 및 관계기업 삼영순화㈜, MEDI LEGION SDN.BHD. 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다.① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료매입 유형자산 매입 기타자산 매입 기타비용 공동기업 및 관계기업 삼영순화㈜ 100,884,510 5,850,312 371,280 - - 1,740 MEDI LEGION SDN.BHD. 800,777 - - - 2,815,321 - 기타특수관계자 한솔홀딩스㈜ - 217,197 - - - 1,"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1년 이하 1년초과2년이하 2년초과3년이하 3년초과4년이하 4년초과5년이하 5년초과10년이하 10년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2023년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제40-2회 무보증사채 2019년 05월 02일 2024년 05월 02일 60,000,000,000 2019년 04월 19일 한국증권금융 주식회사 (이행현황기준일 : 2023년 09월 30일 ) 재무비율 유지현황 계약내용 부채비율 300% 이행현황 부채비율 47% 담보권설정 제한현황 계약내용 자기자본의 100% 이행현황 자기자본의 25% 자산처분 제한현황 계약내용 자산총계의 20% 이행현황 자산총계의 0% 지배구조변경 제한현황 계약내용 최대주주 변경 이행현황 최대주주 변경 없음 이행상황보고서 제출현황 이행현황 2023년 9월 7일 제출 * 이행현황기준일은 이행현황 판단 시 적용한 회계감사인의 감사의견(확인 및 의견표시)이 표명된 가장 최근의 재무제표의 작성기준일이며, 지배구조변경 제한현황은 공시서류작성기준일임. 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2023년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제41회 무보증사채 2021년 03월 09일 2026년 03월 09일 70,000,000,000 2"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "로 연결회사는 임직원에게 주식선택권 55,000주를 부여하였습니다. 주식선택권의 행사가격은 57,057원이며, 부여일 대비 연결회사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 16,973,474 13,789,350 당기 소멸 누적보상원가 (233,298) - 전기이전 누적보상원가 (6,862,196) (3,881,239) 당기인식보상원가 (3,315,895) (2,323,977) 잔여보상원가 6,562,085 7,584,134 30. 우발부채 및 약정사항(1) 당분기말 현재 연결회사와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 70,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 한도대출약정 한국산업은행 등 KRW 30,000,000 시설대 한국산업은행 등 KRW 143,236,800 일반대 ㈜신한은행 등 KRW 20,849,950 수출성장자금 한국수출입은행 KRW 25,000,000 법인카드 농협카드 등 KRW 250,000 고정금리부사채 ㈜신한은행 USD 13,000,000 (2) 당분기말 현재 연결회사가"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "4,293 매출채권처분손실 - - - 29,418 재고자산감모손실 - - - 659 유형자산처분손실 - 56 79,957 95,416 유형자산폐기손실 648,937 669,748 - 62,983 유가증권처분손실 39,737 39,737 - 60,390 무형자산손상차손 - 8,467 - - 리스해지손실 - 1,675 - 4,290 기부금 4,816 84,543 5,000 9,520 지급수수료 45,677 387,724 (7,173) 75,483 기타의대손상각비 - - 185 475 기타의비용 2,882 9,091 2,562 8,238 재해손실 - 71,400 - - 잡손실 17,020 79,698 31,968 280,090 합 계 1,672,997 4,382,687 2,581,441 5,135,353 27. 특수관계자 거래(1) 당분기말 현재 연결회사의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 공동기업 및 관계기업 삼영순화㈜, MEDI LEGION SDN.BHD. 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다.① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료매입 유형자산 매입 기타자산 매입 기타비용 공동기업 및 관계기업 삼영순화㈜ 100,884,510 5,850,312 371,280 - - 1,740 MEDI LEGION SDN.BHD. 800,777 - - - 2,815,321 - 기타특수관계자 한솔홀딩스㈜ - 217,197 - - - 1,"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ") 잔여만기 1년 이하 1년초과2년이하 2년초과3년이하 3년초과4년이하 4년초과5년이하 5년초과10년이하 10년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 사채관리계약 주요내용 및 충족여부 등 (작성기준일 : 2024년 09월 30일 ) (단위 : 원, %) 채권명 발행일 만기일 발행액 사채관리계약체결일 사채관리회사 제41회 무보증사채 2021년 03월 09일 2026년 03월 09일 70,000,000,000 2021년 02월 24일 한국예탁결제원 (이행현황기준일 : 2024년 06월 30일 ) 재무비율 유지현황 계약내용 부채비율 300% 이행현황 부채비율 33% 담보권설정 제한현황 계약내용 자기자본의 100% 이행현황 자기자본의 22% 자산처분 제한현황 계약내용 자산총계의 20% 이행현황 자산총계의 0% 지배구조변경 제한현황 계약내용 최대주주 변경 이행현황 최대주주 변경 없음 이행상황보고서 제출현황 이행현황 2024년 9월 6일 제출 * 이행현황기준일은 이행현황 판단 시 적용한 회계감사인의 감사의견(확인 및 의견표시)이 표명된 가장 최근의 재무제표의 작성기준일이며, 지배구조변경 제한현황은 공시서류작성기준일임. [연결기준] [지분증권의 발행 등과 관련된 사항] 증자(감자)현황 (기준일 : 2024년 09월 30일 ) (단위 : 원, 주) 주식발행(감소)일자 발행(감소)형태 발행(감소)한 주식의 내용 종류 수량 주당액면가액 주당발행(감소)가액 비고 - - - - - -"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "62,085 (주1) 당분기말 현재 가득되는 지분상품의 수량을 추정하여 환입하였습니다. (3) 회사는 2024년 4월 12일 우리사주조합에 자기주식 456,880주를 처분하였습니다. 처분일의 시가와 처분가액의 차이는 24,077백만원이며, 3년동안 임직원이 근무용역을 제공하여야 가득됩니다. 당분기 중 해당 우리사주조합에 시가보다 낮은 금액으로 처분한 자기주식 관련하여 인식한 비용은 3,760백만원입니다. (4) 2022년 3월 23일자로 부여한 118,000주와 2023년 2월 16일자로 부여한 양도제한 조건부주식(RSU) 8,432주, 2023년 3월 20일자로 부여한 55,000주는 당분기말 현재 가득되지 않을 것으로 예상되어 제공받은 용역에 대하여 인식한 금액 7,074백만원을 환입하였습니다. 29. 우발부채 및 약정사항(1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 20,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 한도대출약정 한국산업은행 등 KRW 32,000,000 시설대 한국산업은행 등 KRW 179,236,800 일반대 ㈜신한은행 KRW 20,744,300 수출성장자금 한국수출입은행 KRW 25,000,000 법인카드 농협카드 등 KRW 250,000 고정금리부사채 ㈜신한은행 USD 13,000,000 (2) 당분기말 현재 연결실체가 타"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- 재고자산감모손실 - 16,056 - - 유형자산처분손실 14,918 14,918 - 56 유형자산폐기손실 - 200,494 648,937 669,748 무형자산손상차손 - 1,000 - 8,467 유가증권처분손실 - - 39,737 39,737 리스해지손실 (12,588) 3,068 - 1,675 리스조정손실 2,800 8,400 - - 기부금 7,843 17,769 4,816 84,543 지급수수료 43,117 82,956 45,677 387,724 기타의비용 2,282,154 4,244,602 2,882 9,091 재해손실 - 158,160 - 71,400 잡손실 55,125 138,455 17,021 79,698 합 계 2,530,685 7,518,918 1,672,998 4,382,687 26. 특수관계자 거래(1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 공동기업 및 관계기업 삼영순화㈜, MEDI LEGION SDN.BHD. 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다.① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료매입 기타자산 매입 기타비용 공동기업 및 관계기업 삼영순화㈜ 103,522,398 6,279,111 423,449 - - MEDI LEGION SDN.BHD. 689,217 - - 2,559,230 - 기타특수관계자 한솔홀딩스㈜ - 180,998 - - 1,340,448 한솔제지㈜ 46,7"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "한솔케미칼",
+          "stock_code": "014680",
+          "corp_code": "00140955",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000114",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "ateials (Xi'an) Co., Ltd. 포항건설(중국) 유한공사 공사대금 미지급금의 지급 CNY 17,202,843 2심 판결 완료. 최고인민법원 심사 중. (2심 결과: 한송전자가 포스코에 9,011,425 위안 지급). (주1) 2021년 10월 1일 1심 판결이 선고되었으며, 자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없습니다. (4) 당분기말 현재 연결실체는 차입금에 대한 담보제공을 위하여, 위탁자를 연결실체, 우선수익자를 ㈜국민은행으로 하는 부동산담보신탁 계약을 KB부동산신탁 주식회사와 체결하였습니다. 31. 금융상품 (1) 당분기말과 전기말 현재 범주별 금융자산의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위: 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치측정금융자산 현금및현금성자산 - 64,791,616 - 64,791,616 단기금융상품 - 119,000,000 - 119,000,000 당기손익-공정가치측정금융자산 22,566,140 - - 22,566,140 매출채권및기타채권(유동)(주1) - 86,804,192 - 86,804,192 기타금융자산(유동) - 1,934,066 - 1,934,066 매출채권및기타채권(비유동) - 365,008 - 365,008 장기금융상품 - 23,000 - 23,000 기타포괄손익-공정가치측정금융자산 - - 9,126,505 9,126,505 기타비유동금융자산(비유동) 422,278 6,918,239 - 7,340,517 합 계 22,988,418 279,836,121 9,126,505 311,951,044 (주1) 부가세 대급금이 제외된 금액입니다. ② 전기말 (단위 : 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치 측정금융자산 현금및현금성자산 - 98,150,172 - 98,150,172 단기금융상품 - 55,000,000 - 55,000,000 당기손익-공정가치측정금융자산 21,054,000 - - 21,054,000 매출채권및기타채권(유동)(주1) - 63,547,666 - 63,547,666 기타금융자산(유동) - 1,215,000 - 1,215,000 매출채권및기타채권(비유동) - 249,259 - 249,259 장기금융상품 - 24,000 - 24,000 기타포괄손익-공정가치측정금융자산 - - 8,529,213 8,529,213 기타금융자산(비유동) - 7,016,121 - 7,016,121 합 계 21,054,000 225,202,218 8,529,213 254,785,431 (주1) 부가세 대급금이 제외된 금액입니다. (2) 당분기말과 전기말 현재 범주별 금융부채의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위 : 천원) 구 분 장부금액 공정가치 상각후원가측정 금융부채 매입채무및기타유동채무 62,376,951 62,376,951 차입금 59,518,063 59,518,063 사채(주1) 214,982,354 213,910,992 기타금융부채(유동) 1,498,461 1,498,461 기타금융부채(비유동) 2,774,511 2,774,511 합 계 341,150,340 340,078,978 (주1) 사채의 공정가치는 현금흐름을 보고기간말 현재 회사에 대한 개별민평금리 3년물 2.024% 및 5년물 2.503% 로 할인하여 산출하였습니다 ② 전기말 (단위 : 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융부채 상각후원가측정 금융부채 매입채무및기타유동채무 - 50,734,009 50,734,009 차입금 - 66,817,660 66,817,660 사채(주1) - 183,822,261 185,028,021 기타금융부채(유동) 730,098 1,354,864 2,084,962 기타금융부채(비유동) - 3,233,040 3,233,040 합 계 730,098 305,961,834 307,897,692 (주1) 사채의 공정가치는 현금흐름을 보고기간말 현재 회사에 대한 개별민평금리 3년물 1.625% 및 5년물 2.151%로 할인하여 산출하였습니다. (3) 금융상품의 공정가치 1) 공정가치 측정에 적용된 평가기법과 가정 -표준거래조건과 활성시장이 존재하는 금융자산과 금융부채의 공정가치는 시장가격을 참고하여 결정하였습니다(국공채 및 무담보회사채). -파생상품의 공정가치는 공시된 가격을 이용하여 계산되었습니다. 다만 공시된 가격을 이용할 수 없다면, 옵션이 아닌 파생상품의 경우에는 금융상품의 기간에 대하여 적용가능한 수익률곡선을 사용하여 할인된 현금흐름 분석을 수행하며, 옵션인 파생상품의 경우에는 옵션가격결정모형을 사용하고 있습니다. -(상기 기술된 금융상품을 제외한) 기타금융자산과 금융부채의 공정가치는 할인된 현금흐름 분석에 기초하여 일반적으로 인정된 가격결정모형에 따라 결정하였습니다. 특히 다음의 금융자산 및 금융부채의 공정가치 결정에 사용된 중요한 가정은 아래에서 설명하고 있습니다. 2) 공정가치 서열체계 연결실체는 공정가치측정에 사용된 투입변수의 유의성을 반영하는 공정가치 서열체계에 따라 공정가치측정치를 분류하고 있으며, 공정가치 서열체계의 수준은 다음과 같습니다. 구 분 투입변수의 유의성 수준 1 동일한 자산이나 부채에 대한 활성시장의 공시가격 수준 2 직접적으로 또",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "한솔케미칼",
+          "stock_code": "014680",
+          "corp_code": "00140955",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000114",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채 및 약정사항",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "3월 23일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 당사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 5,204,508 5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채 및 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜한국씨티은행 등 KRW 8,000,000 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 36,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 41,000,000 시설대 한국산업은행 등 KRW 49,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니다. (원화단위: 천원) 제공자 내 용 통화 금 액 ㈜신한은행 포괄외화지급보증 USD 13,000,000 서울보증보험㈜ 계약이행보증 등 KRW 741,804 (3) 당분기말 현재 연결실체의 계류중인 소송사건은 다음과 같습니다. (원화단위 : 천원, 외화단위 : CNY) 계류법원 피고 원고 사건내용 통화 소송가액 진행현황 수원지방법원 ㈜테이팩스 ㈜스타아미 계액금 수취의 반환 KRW 4,220,364 소송 진행 중 (주1) 서울중앙지방법원 ㈜한솔케미칼 Sky Root Limited 외 1인 계약금 수취의 반환 KRW 5,240,000 2심 판결 완료. 원고 측 상고 여부 확인 중. (주2) 서안시 중국인민법원 Hansol Electronic Mateials (Xi'an) Co., Ltd. 포항건설(중국) 유한공사 공사대금 미지급금의 지급 CNY 17,202,843 2심 판결 완료. 최고인민법원 심사 중. (2심 결과: 한송전자가 포스코에 9,011,425 위안 지급). (주1) 2021년 10월 1일 1심 판결이 선고되었으며, 자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없습니다. (4) 당분기말 현재 연결실체는 차입금에 대한 담보제공을 위하여, 위탁자를 연결실체, 우선수익자를 ㈜국민은행으로 하는 부동산담보신탁 계약을 KB부동산신탁 주식회사와 체결하였습니다. 31. 금융상품 (1) 당분기말과 전기말 현재 범주별 금융자산의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위: 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치측정금융자산 현금및현금성자산 - 64,791,616 - 64,791,616 단기금융상품 - 119,000,000 - 119,000,000 당기손익-공정가치측정금융자산 22,566,140 - - 22,566,140 매출채권및기타채권(유동)(주1) - 86,804,192 - 86,804,192 기타금융자산(유동) - 1,934,066 - 1,934,066 매출채권및기타채권(비유동) - 365,008 - 365,008 장기금융상품 - 23,000 - 23,000 기타포괄손익-공정가치측정금융자산 - - 9,126,505 9,126,505 기타비유동금융자산(비유동) 422,278 6,918,239 - 7,340,517 합 계 22,988,418 279,836,121 9,126,505 311,951,044 (주1) 부가세 대급금이 제외된 금액입니다. ② 전기말 (단위 : 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치 측정금융자산 현금및현금성자산 - 98,150,172 - 98,150,172 단기금융상품 - 55,000,000 - 55,000,000 당기손익-공정가치측정금융자산 21,054,000 - - 21,054,000 매출채권및기타채권(유동)(주1) - 63,547,666 - 63,547,666 기타금융자산(유동) - 1,215,000 - 1,215,000 매출채권및기타채권(비유동) - 249,259 - 249,259 장기금융상품 - 24,000 - 24,000 기타포괄손익-공정가치측정금융자산 - - 8,529,213 8,529,213 기타금융자산(비유동) - 7,016,121 - 7,016,121 합 계 21,054,000 225,202,218 8,529,213 254,785,431 (주1) 부가세 대급금이 제외된 금액입니다. (2) 당분기말과 전기말 현재 범주별 금융부채의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위 : 천원) 구 분 장부금액 공정가치 상각후원가측정 금융부채 매입채무및기타유동채무 62,376,951 62,376,951",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "한솔케미칼",
+          "stock_code": "014680",
+          "corp_code": "00140955",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000114",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자 거래",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "588,226 외화환산손실 465,385 1,039,787 (283,498) 544,145 매출채권처분손실 27,642 73,422 20,116 104,754 재고자산감모손실 - 12,212 - 7,658 유형자산처분손실 2,800 9,777 - 5,805 유형자산폐기손실 9,732 458,947 572 572 무형자산손상차손 - - 108,064 108,064 리스해지손실 1,296 1,296 - - 기부금 2,000 26,000 - 112,282 지급수수료 35,805 95,155 146,448 1,274,863 기타의비용 3,085 9,101 3,524 10,542 잡손실 17,506 26,393 11,447 40,904 합 계 664,849 2,486,025 264,755 2,797,815 27. 특수관계자 거래 (1) 당분기말 현재 연결실체의 특수관계자 현황은 다음과 같습니다. 구 분 특수관계자의 명칭 관계기업 삼영순화㈜ 기타 특수관계자 한솔홀딩스㈜, 한솔제지㈜, ㈜한솔홈데코, 한솔로지스틱스㈜ 등 (2) 당분기와 전분기 중 특수관계자와의 중요한 거래 내역은 다음과 같습니다. ① 당분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료 매입 유형자산 매입 기타자산 매입 기타비용 관계기업 삼영순화㈜ 90,014,175 6,249,960 223,751 - 2,285 - 기타 특수관계자 한솔홀딩스㈜ - 217,197 - - - 1,345,941 한솔제지㈜ 37,485,610 - - - - 1,980 한솔페이퍼택㈜ 403 - - - - - ㈜한솔홈데코 2,569,475 - - - - - 한솔로지스틱스㈜ - - - - - 28,359 에이치디씨리조트㈜ - - - - - 61,321 한솔피엔에스㈜ 18,238 - - - 427,817 1,189,146 Hansol Electronics Vietnam Co., Ltd 85,110 - - - - - 한솔테크닉스㈜ - - - 59,500 - - ㈜코스코페이퍼(주1) - 63,384 - - 742,500 3,382 합 계 130,173,011 6,530,541 223,751 59,500 1,172,602 2,630,129 (주1) 당분기 중 금융리스거래가 발생하였으며, 기타수익은 리스거래금액이 포함된 금액입니다. (주석36 참조) ② 전분기 (단위 : 천원) 특수관계구분 특수관계자명 매출 등 매입 등 매 출 기타수익 원재료 매입 유형자산 매입 기타자산 매입 기타비용 관계기업 삼영순화㈜ 76,464,612 5,381,613 276,989 - - - 기타 특수관계자 한솔홀딩스㈜(주1) - - - - - 1,040,111 한솔제지㈜ 28,596,319 3,501 - - - 3,020 한솔페이퍼텍㈜ 3,499 - - - - - ㈜한솔홈데코 3,217,646 - - - - - 한솔로지스틱스㈜ - - - - - 14,396 에이치디씨리조트㈜ - - - - - 77,433 한솔피엔에스㈜ - - - 69,534 661,351 1,200,093 Hansol Electronics Vietnam Co., Ltd 52,764 - - - - - Hansol Logistics India Pvt., Ltd. - - - - - 730 한솔테크닉스㈜ - - - 27,500 - - 한솔이엠이 주식회사 - - - 2,800 - - ㈜코스코페이퍼 - - 69,612 - - 1,518 합 계 108,334,840 5,385,114 346,601 99,834 661,351 2,337,301 (주1) 기타비용은 리스 거래금액이 포함된 금액입니다. (3) 당분기말과 전기말 현재 특수관계자에 대한 중요한 채권ㆍ채무내역은 다음과 같습니다. ① 당분기말 (단위 : 천원) 특수관계구분 특수관계자명 채권 등 채무 등 매출채권 회원권 기타채권 매입채무 미지급금 관계기업 삼영순화㈜ 11,541,091 - - 59,837 - 기타 특수관계자 한솔홀딩스㈜ - - - - 165,446 한솔제지㈜ 4,660,461 - - - 220 ㈜한솔홈데코 95,344 - - - - 한솔로지스틱스㈜ - - - - 4,140 에이치디씨리조트㈜(주1) - 1,000,000 - - 10,645 한솔피엔에스㈜ - - - - 216,103 한솔테크닉스㈜ - - - - - Hansol Electronics Vietnam Co., Ltd 25,629 - - - - ㈜코스코페이퍼(주2) - - 398,056 137,928 - 합 계 16,322,525 1,000,000 398,056 197,765 396,554 (주1) 상기 에이치디씨리조트 주식회사에 대한 채권은 회원권 잔액입니다. (주2) 기타채권에는 금융리스채권이 포함되어 있습니다. (주석36 참조) ② 전기말 (단위 : 천원) 특수관계구분 특수관계자명 채권 등 채무 등 매출채권 회원권 매입채무 기타채무 관계기업 삼영순화㈜ 8,402,403 - 23,168 - 기타 특수관계자 한솔홀딩스㈜ - - - 141,564 한솔제지㈜ 2,094,527 - - - ㈜한솔홈데코 1,960,746 - - - 한솔로지스틱스㈜ - - - 2,230 에이치디씨리조트㈜ - 1,000,000 - - 한솔피엔에스㈜ 11,914 - - 406,543 Hansol Electronics Vietnam Co., Ltd 6,441 - - - (재)한솔문화재단 - - - 16,864 합 계 12,476,031 1,000,000 23,168 567,201 한편 연결실체는 당분기말 현재 특수관계자에 대한 매출채권 잔액에 대하여 별도의 대손충당금을 설정하고 있지 않습니다. (4) 당분기와 전분기 중 연결실체의 주요 경영진에 대한 보상내역은 다음과 같습니 다. (단위 : 천원) 구 분 당분기 전분기 단기급여 4,993,2",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:36"
+        },
+        {
+          "company": "한솔케미칼",
+          "stock_code": "014680",
+          "corp_code": "00140955",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000114",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "ateials (Xi'an) Co., Ltd. 포항건설(중국) 유한공사 공사대금 미지급금의 지급 CNY 17,202,843 2심 판결 완료. 최고인민법원 심사 중. (2심 결과: 한송전자가 포스코에 9,011,425 위안 지급). (주1) 2021년 10월 1일 1심 판결이 선고되었으며, 자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없습니다. (4) 당분기말 현재 연결실체는 차입금에 대한 담보제공을 위하여, 위탁자를 연결실체, 우선수익자를 ㈜국민은행으로 하는 부동산담보신탁 계약을 KB부동산신탁 주식회사와 체결하였습니다. 31. 금융상품 (1) 당분기말과 전기말 현재 범주별 금융자산의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위: 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치측정금융자산 현금및현금성자산 - 64,791,616 - 64,791,616 단기금융상품 - 119,000,000 - 119,000,000 당기손익-공정가치측정금융자산 22,566,140 - - 22,566,140 매출채권및기타채권(유동)(주1) - 86,804,192 - 86,804,192 기타금융자산(유동) - 1,934,066 - 1,934,066 매출채권및기타채권(비유동) - 365,008 - 365,008 장기금융상품 - 23,000 - 23,000 기타포괄손익-공정가치측정금융자산 - - 9,126,505 9,126,505 기타비유동금융자산(비유동) 422,278 6,918,239 - 7,340,517 합 계 22,988,418 279,836,121 9,126,505 311,951,044 (주1) 부가세 대급금이 제외된 금액입니다. ② 전기말 (단위 : 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치 측정금융자산 현금및현금성자산 - 98,150,172 - 98,150,172 단기금융상품 - 55,000,000 - 55,000,000 당기손익-공정가치측정금융자산 21,054,000 - - 21,054,000 매출채권및기타채권(유동)(주1) - 63,547,666 - 63,547,666 기타금융자산(유동) - 1,215,000 - 1,215,000 매출채권및기타채권(비유동) - 249,259 - 249,259 장기금융상품 - 24,000 - 24,000 기타포괄손익-공정가치측정금융자산 - - 8,529,213 8,529,213 기타금융자산(비유동) - 7,016,121 - 7,016,121 합 계 21,054,000 225,202,218 8,529,213 254,785,431 (주1) 부가세 대급금이 제외된 금액입니다. (2) 당분기말과 전기말 현재 범주별 금융부채의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위 : 천원) 구 분 장부금액 공정가치 상각후원가측정 금융부채 매입채무및기타유동채무 62,376,951 62,376,951 차입금 59,518,063 59,518,063 사채(주1) 214,982,354 213,910,992 기타금융부채(유동) 1,498,461 1,498,461 기타금융부채(비유동) 2,774,511 2,774,511 합 계 341,150,340 340,078,978 (주1) 사채의 공정가치는 현금흐름을 보고기간말 현재 회사에 대한 개별민평금리 3년물 2.024% 및 5년물 2.503% 로 할인하여 산출하였습니다 ② 전기말 (단위 : 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융부채 상각후원가측정 금융부채 매입채무및기타유동채무 - 50,734,009 50,734,009 차입금 - 66,817,660 66,817,660 사채(주1) - 183,822,261 185,028,021 기타금융부채(유동) 730,098 1,354,864 2,084,962 기타금융부채(비유동) - 3,233,040 3,233,040 합 계 730,098 305,961,834 307,897,692 (주1) 사채의 공정가치는 현금흐름을 보고기간말 현재 회사에 대한 개별민평금리 3년물 1.625% 및 5년물 2.151%로 할인하여 산출하였습니다. (3) 금융상품의 공정가치 1) 공정가치 측정에 적용된 평가기법과 가정 -표준거래조건과 활성시장이 존재하는 금융자산과 금융부채의 공정가치는 시장가격을 참고하여 결정하였습니다(국공채 및 무담보회사채). -파생상품의 공정가치는 공시된 가격을 이용하여 계산되었습니다. 다만 공시된 가격을 이용할 수 없다면, 옵션이 아닌 파생상품의 경우에는 금융상품의 기간에 대하여 적용가능한 수익률곡선을 사용하여 할인된 현금흐름 분석을 수행하며, 옵션인 파생상품의 경우에는 옵션가격결정모형을 사용하고 있습니다. -(상기 기술된 금융상품을 제외한) 기타금융자산과 금융부채의 공정가치는 할인된 현금흐름 분석에 기초하여 일반적으로 인정된 가격결정모형에 따라 결정하였습니다. 특히 다음의 금융자산 및 금융부채의 공정가치 결정에 사용된 중요한 가정은 아래에서 설명하고 있습니다. 2) 공정가치 서열체계 연결실체는 공정가치측정에 사용된 투입변수의 유의성을 반영하는 공정가치 서열체계에 따라 공정가치측정치를 분류하고 있으며, 공정가치 서열체계의 수준은 다음과 같습니다. 구 분 투입변수의 유의성 수준 1 동일한 자산이나 부채에 대한 활성시장의 공시가격 수준 2 직접적으로 또",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:39"
+        },
+        {
+          "company": "한솔케미칼",
+          "stock_code": "014680",
+          "corp_code": "00140955",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000114",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채 및 약정사항",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "3월 23일자로 연결실체는 임원에게 주식선택권 79,000주를 부여하였습니다. 주식선택권의 행사가격은 15,679원이며, 부여일 대비 당사의 중기계획 목표달성율의 달성 정도에 따라 가득됩니다. 주식선택권의 계약만기는 6년 9개월이며, 현금으로 결제되지 않습니다. 동 주식선택권의 공정가치는 이항옵션가격결정모형에 따라 산정되었습니다. (2) 당분기 및 전분기 중에 발생한 주식보상원가의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 총보상원가 5,204,508 5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채 및 약정사항 (1) 당분기말 현재 연결실체와 금융기관과의 주요 약정한도 내용은 다음과 같습니다. (원화단위: 천원, 외화단위: USD) 구 분 제 공 자 통화 금 액 당좌차월 한국산업은행 등 KRW 11,700,000 수입신용장발행 ㈜한국씨티은행 등 KRW 8,000,000 ㈜국민은행 등 USD 16,000,000 B2B 농협은행㈜ 등 KRW 36,000,000 어음할인 롯데캐피탈㈜ 등 KRW 15,000,000 고정금리부사채 ㈜신한은행 USD 13,000,000 한도대출약정 한국산업은행 등 KRW 41,000,000 시설대 한국산업은행 등 KRW 49,000,000 수출성장자금 한국수출입은행 KRW 25,000,000 (2) 당분기말 현재 연결실체가 타인으로부터 제공받은 보증 내역은 다음과 같습니다. (원화단위: 천원) 제공자 내 용 통화 금 액 ㈜신한은행 포괄외화지급보증 USD 13,000,000 서울보증보험㈜ 계약이행보증 등 KRW 741,804 (3) 당분기말 현재 연결실체의 계류중인 소송사건은 다음과 같습니다. (원화단위 : 천원, 외화단위 : CNY) 계류법원 피고 원고 사건내용 통화 소송가액 진행현황 수원지방법원 ㈜테이팩스 ㈜스타아미 계액금 수취의 반환 KRW 4,220,364 소송 진행 중 (주1) 서울중앙지방법원 ㈜한솔케미칼 Sky Root Limited 외 1인 계약금 수취의 반환 KRW 5,240,000 2심 판결 완료. 원고 측 상고 여부 확인 중. (주2) 서안시 중국인민법원 Hansol Electronic Mateials (Xi'an) Co., Ltd. 포항건설(중국) 유한공사 공사대금 미지급금의 지급 CNY 17,202,843 2심 판결 완료. 최고인민법원 심사 중. (2심 결과: 한송전자가 포스코에 9,011,425 위안 지급). (주1) 2021년 10월 1일 1심 판결이 선고되었으며, 자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없습니다. (4) 당분기말 현재 연결실체는 차입금에 대한 담보제공을 위하여, 위탁자를 연결실체, 우선수익자를 ㈜국민은행으로 하는 부동산담보신탁 계약을 KB부동산신탁 주식회사와 체결하였습니다. 31. 금융상품 (1) 당분기말과 전기말 현재 범주별 금융자산의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위: 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치측정금융자산 현금및현금성자산 - 64,791,616 - 64,791,616 단기금융상품 - 119,000,000 - 119,000,000 당기손익-공정가치측정금융자산 22,566,140 - - 22,566,140 매출채권및기타채권(유동)(주1) - 86,804,192 - 86,804,192 기타금융자산(유동) - 1,934,066 - 1,934,066 매출채권및기타채권(비유동) - 365,008 - 365,008 장기금융상품 - 23,000 - 23,000 기타포괄손익-공정가치측정금융자산 - - 9,126,505 9,126,505 기타비유동금융자산(비유동) 422,278 6,918,239 - 7,340,517 합 계 22,988,418 279,836,121 9,126,505 311,951,044 (주1) 부가세 대급금이 제외된 금액입니다. ② 전기말 (단위 : 천원) 구 분 장부금액 공정가치 당기손익-공정가치 측정금융자산 상각후원가 측정금융자산 기타포괄손익-공정가치 측정금융자산 현금및현금성자산 - 98,150,172 - 98,150,172 단기금융상품 - 55,000,000 - 55,000,000 당기손익-공정가치측정금융자산 21,054,000 - - 21,054,000 매출채권및기타채권(유동)(주1) - 63,547,666 - 63,547,666 기타금융자산(유동) - 1,215,000 - 1,215,000 매출채권및기타채권(비유동) - 249,259 - 249,259 장기금융상품 - 24,000 - 24,000 기타포괄손익-공정가치측정금융자산 - - 8,529,213 8,529,213 기타금융자산(비유동) - 7,016,121 - 7,016,121 합 계 21,054,000 225,202,218 8,529,213 254,785,431 (주1) 부가세 대급금이 제외된 금액입니다. (2) 당분기말과 전기말 현재 범주별 금융부채의 범주별 장부금액과 공정가치는 다음과 같습니다. ① 당분기말 (단위 : 천원) 구 분 장부금액 공정가치 상각후원가측정 금융부채 매입채무및기타유동채무 62,376,951 62,376,951",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:53:39"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 558,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "한솔케미칼",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000114",
+          "note_type": "collateral",
+          "raw_amount": "5,240,000",
+          "unit": "천원",
+          "numeric_value_raw_unit": "5240000",
+          "context_excerpt": "자세한 내용은 주석 39에 기재하였습니다. (주2) 당분기말 현재 연결실체가 피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한솔케미칼",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000114",
+          "note_type": "collateral",
+          "raw_amount": "2021",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2021",
+          "context_excerpt": "피고로 계류 중인 주식매매계약 계약금 반환 소송 사건 (소송가액 5,240,000천원)은 원고들에게 소송가액 중 일부를 지급하라는 2심 판결이 2021년 9월 29일 선고되었으며, 연결실체는 당분기말 현재 향후 최종결과에 따른 자원 유출 가능성과 금액 및 시기에 대하여 현재로는 예측 할 수 없",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한솔케미칼",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000114",
+          "note_type": "contingent_commitment",
+          "raw_amount": "1,691,875",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "1691875",
+          "context_excerpt": "천원) 구 분 당분기 전분기 총보상원가 5,204,508 5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한솔케미칼",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000114",
+          "note_type": "contingent_commitment",
+          "raw_amount": "692,200",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "692200",
+          "context_excerpt": "전분기 총보상원가 5,204,508 5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채 및 약정사항 (1",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "한솔케미칼",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000114",
+          "note_type": "contingent_commitment",
+          "raw_amount": "1,637,799",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "1637799",
+          "context_excerpt": "5,240,012 당기 소멸 누적보상원가 (692,200) - 전기이전 누적보상원가 (1,691,875) (692,200) 당기인식보상원가 (1,637,799) (1,146,228) 잔여보상원가 1,182,634 3,401,584 30. 우발부채 및 약정사항 (1) 당분기말 현재 연결실체와 금융기관과",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/한솔케미칼/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/한솔케미칼/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/한솔케미칼/credit_collateral/hansol_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/한솔케미칼/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/한솔케미칼/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/한솔케미칼/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

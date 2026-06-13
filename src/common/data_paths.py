@@ -130,7 +130,7 @@ KNOWN_COMPANY_NAME_TO_DIR = {
     "리노공업": "leeno", "leeno": "leeno", "058470": "leeno",
 }
 
-AGENT_NAMES = {"finance", "market", "issue", "macro", "tech", "chair", "auditor", "valuation"}
+AGENT_NAMES = {"finance", "valuation", "liquidity", "market", "macro", "risk", "credit_collateral", "customer_contract", "facility_leasing", "tech", "jb_business", "auditor", "chair"}
 
 
 def decode_escaped_unicode(text: Any) -> str:
