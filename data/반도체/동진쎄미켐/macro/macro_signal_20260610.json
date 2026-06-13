@@ -1,0 +1,112 @@
+{
+  "agent": "macro",
+  "company": "동진쎄미켐",
+  "company_dir": "dongjin_semichem",
+  "date": "20260610",
+  "signal": "REVIEW_REQUEST",
+  "opinion": "유보·보완요청",
+  "score": 57.0,
+  "confidence": 0.72,
+  "summary": "동진쎄미켐 Macro 보강 결과: TAM/SAM/SOM 및 반도체 경기 proxy를 반영한 rule-based 점수 57.0/100, Macro 신호는 유보·보완요청입니다. 최종 여신/투자 판단이 아니라 Chair/Auditor 입력 신호입니다.",
+  "reasons": [
+    "SIA/WSTS 기반 글로벌 반도체 TAM은 2025년 7,917억 달러, WSTS Spring 2026 기준 2026년 1.51조 달러 전망으로 업황 배경은 우호적입니다.",
+    "WSTS 2026 전망에서 Memory는 8,000억 달러 이상, Logic은 37% 성장률이 제시되어 AI/HBM 중심 업황 민감도가 커졌습니다."
+  ],
+  "risks": [
+    "최근 연간 SOM 매출 proxy가 전년 대비 -15.8% 감소했습니다.",
+    "장비·소재·후공정 기업은 WSTS 제품 세그먼트와 직접 1:1 매핑되지 않아 TAM 중심 proxy로 해석합니다.",
+    "회사별 SOM 분기 파일에서 14개 행은 실제 분기값이 없어 보수적으로 결측 유지했습니다."
+  ],
+  "domain_label": "caution",
+  "domain_signal": 0.57,
+  "details": {
+    "tam_sam_sources": {
+      "tam_file": "data/반도체/_sector_common/macro/tam_global_manual.csv",
+      "sam_file": "data/반도체/_sector_common/macro/sam_global_manual.csv",
+      "market_size_summary_file": "data/반도체/_sector_common/macro/market_size_summary_20260610.csv"
+    },
+    "som_qc": {
+      "company": "동진쎄미켐",
+      "rows": 20,
+      "rows_with_any_numeric_before_patch": 0,
+      "rows_with_any_numeric_after_patch": 6,
+      "rows_filled_from_finance_csv": 6,
+      "remaining_missing_rows": 14,
+      "no_fabricated_quarterly_split": true
+    },
+    "company_macro_sensitivity": {
+      "company": "동진쎄미켐",
+      "company_dir": "dongjin_semichem",
+      "ticker": 5290,
+      "vc_role": "소재",
+      "export_sensitivity": 0.45,
+      "fx_debt_sensitivity": 0.309,
+      "import_cost_sensitivity": 0.65,
+      "rate_sensitivity": 0.667,
+      "cycle_sensitivity": 0.7,
+      "sensitivity_method": "rule_based_template_from_peer_group_plus_finance_debt_ratio",
+      "source_detail": "Template weights only; factual exposure ratios are in company_sensitivity_external.csv when available."
+    },
+    "company_sensitivity_external": {
+      "company": "동진쎄미켐",
+      "slug": "dongjin_semichem",
+      "company_dir": "dongjin_semichem",
+      "stock_code": 5290,
+      "peer_group": "소재",
+      "export_ratio_pct": NaN,
+      "raw_material_ratio_pct": NaN,
+      "china_revenue_ratio_pct": NaN,
+      "foreign_currency_debt_ratio_pct": NaN,
+      "interest_bearing_debt_ratio_pct": 31.7119,
+      "source": "동진쎄미켐_재무.csv",
+      "source_detail": "interest_bearing_debt_ratio_pct = total_interest_bearing_debt / total_assets * 100 from local Finance DART CSV; other exposure ratios left blank until DART/IR manual extraction",
+      "note": "Do not impute export/raw-material/china/fx-debt ratios without explicit DART/IR evidence."
+    },
+    "market_size_latest_rows": [
+      {
+        "company": "동진쎄미켐",
+        "company_dir": "dongjin_semichem",
+        "stock_code": 5290,
+        "peer_group": "소재",
+        "year": 2024,
+        "tam_usd_b": 630.5,
+        "sam_product_group": NaN,
+        "sam_usd_b": NaN,
+        "som_krw_mil": 1408144.176,
+        "som_usd_m": 1027.842,
+        "krw_usd_rate": 1370.0,
+        "source": "TAM/SAM: WSTS/SIA public release; SOM: local Finance DART CSV",
+        "source_detail": "SOM from 동진쎄미켐_재무.csv annual sales. SAM mapping quality=tam_only_value_chain_proxy_no_direct_wsts_sam",
+        "sam_mapping_quality": "tam_only_value_chain_proxy_no_direct_wsts_sam"
+      },
+      {
+        "company": "동진쎄미켐",
+        "company_dir": "dongjin_semichem",
+        "stock_code": 5290,
+        "peer_group": "소재",
+        "year": 2025,
+        "tam_usd_b": 791.7,
+        "sam_product_group": NaN,
+        "sam_usd_b": NaN,
+        "som_krw_mil": 1194144.535,
+        "som_usd_m": 865.322,
+        "krw_usd_rate": 1380.0,
+        "source": "TAM/SAM: WSTS/SIA public release; SOM: local Finance DART CSV",
+        "source_detail": "SOM from 동진쎄미켐_재무.csv annual sales. SAM mapping quality=tam_only_value_chain_proxy_no_direct_wsts_sam",
+        "sam_mapping_quality": "tam_only_value_chain_proxy_no_direct_wsts_sam"
+      }
+    ],
+    "rule_based_score": 57.0,
+    "macro_numeric_criteria": {
+      "tam_2025_usd_b": 791.7,
+      "tam_2026_wsts_forecast_usd_b": 1510.0,
+      "memory_2026_forecast_lower_bound_usd_b": 800.0,
+      "logic_2026_growth_pct": 37.0
+    }
+  },
+  "data_gaps": [
+    "장비·소재·후공정 기업은 WSTS 제품 세그먼트와 직접 1:1 매핑되지 않아 TAM 중심 proxy로 해석합니다.",
+    "회사별 SOM 분기 파일에서 14개 행은 실제 분기값이 없어 보수적으로 결측 유지했습니다."
+  ],
+  "label_policy": "JB_SCREENING_LABEL_ONLY_NO_STOCK_RECOMMENDATION"
+}

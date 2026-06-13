@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "월덱스",
+    "company_dir": "woldex",
+    "stock_code": "101160",
+    "ticker": "101160.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 27500.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.112903,
+    "relative_return_vs_benchmark_1m": 0.014495,
+    "return_3m": -0.087894,
+    "relative_return_vs_benchmark_3m": 0.006914,
+    "return_6m": 0.222554,
+    "relative_return_vs_benchmark_6m": 0.118435,
+    "return_12m": 0.453431,
+    "relative_return_vs_benchmark_12m": 0.041433,
+    "ma20_gap": 0.04394,
+    "ma60_gap": -0.07186,
+    "trading_value_ma20": 3837581562.5,
+    "trading_value_ma60": 3731869198.333333,
+    "beta_120d": 0.842948,
+    "corr_120d": 0.739277,
+    "price_to_52w_high": -0.213162,
+    "price_to_52w_low": 0.472951
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.112903,
+      "return_3m": -0.087894,
+      "return_6m": 0.222554,
+      "return_12m": 0.453431
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.014495,
+      "relative_return_vs_benchmark_3m": 0.006914,
+      "relative_return_vs_benchmark_6m": 0.118435,
+      "relative_return_vs_benchmark_12m": 0.041433
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 3837581562.5,
+      "trading_value_ma60": 3731869198.333333
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 0.842948,
+      "corr_120d": 0.739277
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

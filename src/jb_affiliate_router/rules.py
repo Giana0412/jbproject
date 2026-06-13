@@ -6,7 +6,7 @@ from typing import Any
 
 from .schemas import AffiliateRoute, JBAffiliateRoutingContext
 
-ROUTER_POLICY_VERSION = "jb_affiliate_router_v1.1_fixed_primary_candidates"
+ROUTER_POLICY_VERSION = "jb_affiliate_router_v1.2_dma_connected"
 
 AFFILIATE_ORDER: tuple[str, ...] = (
     "전북은행",
@@ -167,6 +167,125 @@ def _as_list(value: Any) -> list[str]:
     return [str(value).strip()] if str(value).strip() else []
 
 
+
+
+def _safe_float(value: Any, default: float = 0.0) -> float:
+    try:
+        return float(value)
+    except Exception:
+        return default
+
+
+def _as_dict(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _role_prior_bonus(state: dict[str, dict[str, Any]], ctx: dict[str, Any]) -> None:
+    """Carry 0-step DMA role priors into affiliate routing without overriding role ownership.
+
+    The bonus is intentionally smaller than the deterministic primary-role rule.
+    It keeps material secondary role priors visible for Auditor Step 4 while
+    preserving the Router's responsibility boundary.
+    """
+    priors = _as_dict(ctx.get("dma_role_priors"))
+    if not priors:
+        return
+    for role, raw_prior in priors.items():
+        prior = max(0.0, min(1.0, _safe_float(raw_prior)))
+        if prior <= 0:
+            continue
+        rules = ROLE_TO_AFFILIATE_RULES.get(str(role)) or {}
+        primary_bonus = int(round(prior * 24))
+        secondary_bonus = int(round(prior * 12))
+        group_bonus = int(round(prior * 10))
+        for affiliate in rules.get("primary", ()):  # type: ignore[arg-type]
+            if primary_bonus > 0:
+                _add_route_score(state, affiliate, primary_bonus, role=str(role), basis=f"dma_role_prior:{role}={prior:.4f}")
+        for affiliate in rules.get("secondary", ()):  # type: ignore[arg-type]
+            if secondary_bonus > 0:
+                _add_route_score(state, affiliate, secondary_bonus, role=str(role), basis=f"dma_role_prior_secondary:{role}={prior:.4f}")
+        for affiliate in rules.get("group", ()):  # type: ignore[arg-type]
+            if group_bonus > 0:
+                _add_route_score(state, affiliate, group_bonus, role=str(role), basis=f"dma_role_prior_group:{role}={prior:.4f}")
+
+
+def _affiliate_priors_from_routes(routes: list[AffiliateRoute]) -> dict[str, float]:
+    scores = {route.affiliate: max(0, int(route.routing_score)) for route in routes}
+    total = sum(scores.values())
+    if total <= 0:
+        return {affiliate: 0.0 for affiliate in AFFILIATE_ORDER}
+    return {affiliate: round(scores.get(affiliate, 0) / total, 4) for affiliate in AFFILIATE_ORDER}
+
+
+def _router_dma_inputs(ctx: dict[str, Any], routes: list[AffiliateRoute], joint_review: bool) -> dict[str, Any]:
+    upstream_inputs = _as_dict(ctx.get("dma_inputs"))
+    upstream_coverage = _safe_float(upstream_inputs.get("data_coverage"), 0.5)
+    upstream_authority = _safe_float(upstream_inputs.get("source_authority_score"), 0.5)
+    upstream_recency = _safe_float(upstream_inputs.get("recency_score"), 0.5)
+    active_routes = [r for r in routes if r.route_type in {"primary", "secondary", "group_coordinator", "monitor_only"}]
+    primary_count = len([r for r in routes if r.route_type == "primary"])
+    group_count = len([r for r in routes if r.route_type == "group_coordinator"])
+    score_total = sum(max(0, r.routing_score) for r in routes)
+    route_coverage = min(1.0, len(active_routes) / max(1, len(AFFILIATE_ORDER)))
+    primary_strength = min(1.0, max((r.routing_score for r in routes if r.route_type == "primary"), default=0) / 100)
+    return {
+        "upstream_data_coverage": round(upstream_coverage, 3),
+        "upstream_source_authority_score": round(upstream_authority, 3),
+        "upstream_recency_score": round(upstream_recency, 3),
+        "router_route_coverage": round(route_coverage, 3),
+        "router_primary_strength": round(primary_strength, 3),
+        "router_score_total": score_total,
+        "primary_affiliate_count": primary_count,
+        "group_coordinator_count": group_count,
+        "joint_review_required": bool(joint_review),
+        "missing_critical_count": 0 if primary_count > 0 and group_count > 0 else 1,
+        "reset_policy": upstream_inputs.get("reset_policy") or {},
+        "dynamic_occams_window_hint": upstream_inputs.get("dynamic_occams_window_hint") or {
+            "prune_if_prior_below": 0.1,
+            "never_prune_if_hard_gate_or_group_risk_triggered": True,
+        },
+    }
+
+
+def _upstream_deal_role_dma(ctx: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "deal_role_policy_version": ctx.get("source_policy_version"),
+        "decision_label_scope": ctx.get("decision_label_scope"),
+        "dma_role_priors": ctx.get("dma_role_priors") or {},
+        "dma_inputs": ctx.get("dma_inputs") or {},
+        "dma_handoff": ctx.get("dma_handoff") or {},
+    }
+
+
+def _router_dma_handoff(
+    *,
+    ctx: dict[str, Any],
+    routes: list[AffiliateRoute],
+    router_dma_inputs: dict[str, Any],
+) -> dict[str, Any]:
+    affiliate_priors = _affiliate_priors_from_routes(routes)
+    return {
+        "target_stage": "Auditor Step 3 Policy/Affiliate Fit + Step 4 DMA Reconciliation",
+        "purpose": "0단계 Role prior를 1단계 계열사 routing prior로 연결하여 후속 11개 Intake/Agent 실행 우선순위와 Auditor DMA 조정에 전달",
+        "not_decision_label": True,
+        "upstream_role_priors": ctx.get("dma_role_priors") or {},
+        "affiliate_priors": affiliate_priors,
+        "active_affiliates": [r.affiliate for r in routes if r.route_type in {"primary", "secondary", "group_coordinator", "monitor_only"}],
+        "primary_affiliates": [r.affiliate for r in routes if r.route_type == "primary"],
+        "secondary_affiliates": [r.affiliate for r in routes if r.route_type == "secondary"],
+        "group_coordinators": [r.affiliate for r in routes if r.route_type == "group_coordinator"],
+        "quality_inputs": {
+            "upstream_data_coverage": router_dma_inputs.get("upstream_data_coverage"),
+            "upstream_source_authority_score": router_dma_inputs.get("upstream_source_authority_score"),
+            "router_route_coverage": router_dma_inputs.get("router_route_coverage"),
+            "router_primary_strength": router_dma_inputs.get("router_primary_strength"),
+            "missing_critical_count": router_dma_inputs.get("missing_critical_count"),
+        },
+        "reset_policy": router_dma_inputs.get("reset_policy") or {},
+        "model_space_control": router_dma_inputs.get("dynamic_occams_window_hint") or {},
+    }
+
+
 def _unique(items: list[str] | tuple[str, ...]) -> list[str]:
     seen: set[str] = set()
     out: list[str] = []
@@ -273,7 +392,10 @@ def _score_from_roles(ctx: dict[str, Any]) -> dict[str, dict[str, Any]]:
         for affiliate, points in TAG_TO_AFFILIATE_BONUS.get(tag, {}).items():
             _add_route_score(state, affiliate, points, tag=tag, basis=f"business_opportunity_tag:{tag}")
 
-    # 4) R4 may become secondary JB우리캐피탈 only when structured finance signals exist.
+    # 4) 0-step DMA role priors: keep material downstream role probabilities visible.
+    _role_prior_bonus(state, ctx)
+
+    # 5) R4 may become secondary JB우리캐피탈 only when structured finance signals exist.
     structured_tags = {"structured_finance_opportunity", "facility_loan_opportunity"}
     if primary_role == "R4_VENTURE_STRATEGIC_INVESTMENT" and structured_tags.intersection(business_tags):
         _add_route_score(
@@ -284,7 +406,7 @@ def _score_from_roles(ctx: dict[str, Any]) -> dict[str, dict[str, Any]]:
             basis="R4 with structured/capital finance tag enables JB우리캐피탈 secondary candidate",
         )
 
-    # 5) If multiple business affiliates are active, add group coordinator.
+    # 6) If multiple business affiliates are active, add group coordinator.
     active_business_count = sum(1 for a in BUSINESS_AFFILIATES if state[a]["score"] > 0)
     if active_business_count >= 2:
         _add_route_score(
@@ -338,7 +460,7 @@ def _determine_route_type(
         return "primary"
     if score > 0 and (affiliate in secondary_affiliates or affiliate in hint_secondary):
         return "secondary"
-    if score >= 60:
+    if score >= 70:
         return "primary"
     if score >= 25:
         return "secondary"
@@ -435,6 +557,8 @@ def build_jb_affiliate_routing_context(deal_role_context: dict[str, Any]) -> JBA
         group_candidates.append(GROUP_AFFILIATE)
 
     specialist_plan, intake_plan = _build_activation_plan(routes)
+    router_dma_inputs = _router_dma_inputs(ctx, routes, joint_review)
+    router_dma_handoff = _router_dma_handoff(ctx=ctx, routes=routes, router_dma_inputs=router_dma_inputs)
 
     matrix = {route.affiliate: route.to_dict() for route in routes}
     next_seed = {
@@ -468,9 +592,11 @@ def build_jb_affiliate_routing_context(deal_role_context: dict[str, Any]) -> JBA
             "use_in_step_1_data_integrity": False,
             "use_in_step_2_domain_logic": False,
             "use_in_step_3_policy_affiliate_fit": True,
-            "use_in_step_4_dma_reconciliation": False,
+            "use_in_step_4_dma_reconciliation": True,
             "router_output_is_final_decision": False,
-            "note": "JB Affiliate Router는 계열사 후보와 공동검토 흐름만 제공한다.",
+            "upstream_role_priors": ctx.get("dma_role_priors") or {},
+            "router_dma_handoff": router_dma_handoff,
+            "note": "JB Affiliate Router는 계열사 후보와 공동검토 흐름 및 DMA affiliate prior만 제공한다.",
         },
         chair_handoff={
             "report_sections": [
@@ -501,7 +627,12 @@ def build_jb_affiliate_routing_context(deal_role_context: dict[str, Any]) -> JBA
             "role_scores": ctx.get("role_scores") or {},
             "role_trigger_hits": ctx.get("role_trigger_hits") or {},
             "next_router_instruction": ctx.get("next_router_instruction") or "",
+            "upstream_decision_label_scope": ctx.get("decision_label_scope") or "",
         },
+        upstream_deal_role_dma=_upstream_deal_role_dma(ctx),
+        router_dma_inputs=router_dma_inputs,
+        router_dma_handoff=router_dma_handoff,
+        decision_label_scope="affiliate_routing_only__approval_labels_reserved_for_auditor_and_chair",
         router_policy_version=ROUTER_POLICY_VERSION,
     )
 

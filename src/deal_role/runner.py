@@ -122,6 +122,9 @@ def _to_markdown(payload: dict[str, Any]) -> str:
         ("Auditor Handoff", "auditor_handoff"),
         ("Role Scores", "role_scores"),
         ("Role Trigger Hits", "role_trigger_hits"),
+        ("DMA Role Priors", "dma_role_priors"),
+        ("DMA Inputs", "dma_inputs"),
+        ("DMA Handoff", "dma_handoff"),
     ]:
         lines.append(f"## {title}")
         lines.append("```json")

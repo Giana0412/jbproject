@@ -176,7 +176,7 @@ AFFILIATE_FIT_REFERENCE_PAPERS: dict[str, dict[str, Any]] = {
         "reference_group": "asset_management_fit_reference_papers_portfolio_mcdm",
         "reference_label_ko": "참고논문",
         "core_findings": [
-            "자산운용 적합도는 단순 매수 후보가 아니라 포트폴리오 편입 가능성을 liquidity, risk, profitability, constraint 관점에서 확인해야 한다.",
+            "자산운용 적합도는 단순 편입 후보가 아니라 포트폴리오 편입 가능성을 liquidity, risk, profitability, constraint 관점에서 확인해야 한다.",
             "MCDM ranking은 screening에는 유용하지만 실제 편입은 예산, 리스크 허용도, 섹터 제한, 거래비용, 환매/유동성 제약을 함께 고려해야 한다.",
         ],
         "references": [

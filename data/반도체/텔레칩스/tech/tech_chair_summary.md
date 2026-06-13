@@ -1,7 +1,7 @@
 # 텔레칩스 Tech Chair Compact Summary
 
 ## 1. Chair 반영용 핵심 판단
-- **의견:** 보유
+- **Tech 전문 검토 의견:** 유보·보완요청
 - **Tech-to-Value:** base 22.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
 - **Peer-adjusted:** 22.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
 - **IP Evidence Composite:** 20.00/100 / IP_EVIDENCE_PARTIAL_DATA_NEEDS_REVIEW

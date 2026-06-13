@@ -1,0 +1,69 @@
+{
+  "agent": "market_agent",
+  "status": "READY_WITH_MARKET_INTAKE",
+  "created_at": "2026-06-12T20:11:02",
+  "company": "SFA반도체",
+  "company_dir": "sfa_semicon",
+  "field": "반도체",
+  "domain_label": "positive",
+  "domain_signal": 0.28,
+  "input_manifest_count": 13,
+  "market_primary_files": {
+    "market_price_timeseries_csv": "data/반도체/SFA반도체/market/intake/market_price_timeseries.csv",
+    "market_metrics_csv": "data/반도체/SFA반도체/market/intake/market_metrics.csv",
+    "market_attention_events_csv": "data/반도체/SFA반도체/market/intake/market_attention_events.csv",
+    "market_normalized_json": "data/반도체/SFA반도체/market/intake/market_normalized.json",
+    "market_source_map_json": "data/반도체/SFA반도체/market/intake/market_source_map.json"
+  },
+  "market_csv_input_context": {
+    "csv_enrichment_version": "market_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "price_timeseries_csv": "data/반도체/SFA반도체/market/intake/market_price_timeseries.csv",
+      "metrics_csv": "data/반도체/SFA반도체/market/intake/market_metrics.csv",
+      "attention_events_csv": "data/반도체/SFA반도체/market/intake/market_attention_events.csv"
+    },
+    "market_metrics_loaded_count": 18,
+    "price_series_features": {
+      "price_history_rows": 1330,
+      "last_close": 7260.0,
+      "return_1m": -0.09136420525657074,
+      "return_3m": 0.023977433004231274,
+      "return_6m": 0.6556442417331814,
+      "return_12m": 1.4863013698630136,
+      "moving_average_gap_20d": -0.10903847333865124,
+      "moving_average_gap_60d": -0.05355784899511129,
+      "trading_value_ma20": 118238866021.0,
+      "trading_value_ma60": 67832020104.166664,
+      "beta_120d": 1.4327332921811116,
+      "corr_120d": 0.7127868997539467
+    },
+    "attention_features": {
+      "attention_source_status": "csv_events_loaded",
+      "news_count_30d": 1,
+      "news_count_90d": 1,
+      "attention_event_rows": 1,
+      "attention_spike_30d": false,
+      "abnormal_attention_flag": false
+    },
+    "mapped_values": {
+      "return_1m": -0.0913642052565707,
+      "return_3m": 0.0239774330042312,
+      "return_6m": 0.6556442417331814,
+      "return_12m": 1.4863013698630136,
+      "relative_return_vs_benchmark_3m_as_peer_proxy": 0.1187848460676654,
+      "ma20_gap": -0.1090384733386512,
+      "ma60_gap": -0.0535578489951112,
+      "beta_120d": 1.4281372416483766,
+      "corr_120d": 0.7278460658006548,
+      "trading_value_ma20": 118238866021.0,
+      "trading_value_ma60": 67832020104.16666
+    }
+  },
+  "output_files": {
+    "packet_json": "data/반도체/SFA반도체/market/market_agent_packet.json",
+    "summary_json": "data/반도체/SFA반도체/market/market_agent_summary.json",
+    "packet_md": "data/반도체/SFA반도체/market/market_agent_packet.md",
+    "compat_packet_json": "data/반도체/SFA반도체/market/sfa_semicon_market_agent_packet.json"
+  },
+  "decision_label_scope": "market_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
+}

@@ -4,19 +4,50 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:28:25",
+  "created_at": "2026-06-12T18:50:14",
   "company": {
     "name": "미코",
     "company_dir": "mico",
     "stock_code": "059090",
     "ticker": "059090.KQ",
-    "market": "KOSDAQ",
+    "market": "",
     "field": "반도체"
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/미코/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/미코/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -514,15 +545,15 @@
       "corp_code": "00366942",
       "company": "미코",
       "stock_code": "059090",
-      "disclosure_rows_count": 224,
+      "disclosure_rows_count": 225,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 3,
         "business_doc_candidates": 4,
         "risk_title_doc_candidates": 15,
         "quarterly_doc_candidates": 11,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -556,12 +587,6 @@
           "text_chars": 36778
         },
         {
-          "rcept_no": "20240321002020",
-          "report_nm": "사업보고서 (2023.12)",
-          "status": "text_extracted",
-          "text_chars": 33041
-        },
-        {
           "rcept_no": "20260430001849",
           "report_nm": "[첨부정정]주요사항보고서(회사합병결정)",
           "status": "document_fetch_failed",
@@ -578,46 +603,29 @@
           "report_nm": "[기재정정]정기주주총회결과              ",
           "status": "text_extracted",
           "text_chars": 3896
-        },
-        {
-          "rcept_no": "20260327001605",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "status": "text_extracted",
-          "text_chars": 14411
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -638,12 +646,12 @@
     "dart_disclosure_list_collection": {
       "status": "정상",
       "used_disclosure_rows_count": 120,
-      "disclosure_rows_count": 224
+      "disclosure_rows_count": 225
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 9,
-      "selected_document_count": 10
+      "text_extracted_document_count": 7,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -658,7 +666,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 20,
+      "value": 18,
       "risk_label": "caution",
       "hard_gate_count": 0,
       "elevated_count": 2,
@@ -683,11 +691,11 @@
       "interpretation": "no_direct_evidence_in_collected_sources"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
@@ -1114,31 +1122,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1150,38 +1136,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -2050,38 +2007,6 @@
     },
     {
       "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유상증자",
-      "date": "20240321",
-      "rcept_no": "20240321002020",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321002020",
-      "snippet": ". (3) 신규사업과 관련된 투자 및 예상 자금소요액(총 소요액, 연도별 소요액), 투자자금 조달원천, 예상투자회수기간 등 - 기계설비 제조 기술 확보 등을 위하여, 세라믹 제품 제조 공정에 사용되는 기계설비 등을 제작하는 업체인 (주)삼양세라텍의 신주 인수 투자를 진행(2023년 5월 12일 50억원 유상증자 참여, 투자 후 당사의 지분율 60%) 하였습니다. 이외 구체적인 향후 투자 계획은 보고서 제출일 현재 확정된 사항은 없습니다. (4) 사업 추진현황(조직 및 인력구성 현황, 연구개발활동 내역, 제품 및 서비스 개발 진척도 및 상용화 여부, 매출 발생여부 등) - 당사에서 지분 인수한 (주)삼양세라텍과",
-      "matched_keywords": [
-        "유상증자"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240321002020",
-          "corp_code": "00366942",
-          "corp_name": "미코",
-          "stock_code": "059090",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "미코",
-          "rcept_dt": "20240321",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321002020"
-        },
-        "keyword": "유상증자"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
       "metric_key": "restatement_correction_events",
       "event_type": "document_text_snippet",
       "title": "[기재정정]주식등의대량보유상황보고서(일반) / 정정 전",
@@ -2339,203 +2264,6 @@
           "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260401900174"
         },
         "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주식등의대량보유상황보고서(일반) / 정정 전",
-      "date": "20260327",
-      "rcept_no": "20260327001605",
-      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-      "snippet": "금액 25,000,000,000 차입기간 2026.03.20~2027.04.14 주식등의 담보제공 여부 제공 담보 내역 전환사채권 및 보통주 (주1) 비율 계산시 기준값(분모)을 의결권 있는 발행주식 총수에서 의결권 있는 발행주식의 총수와 보유잠재주식의 수를 합한 주식수 로 변경하였습니다.(주2) - (정정 전) 연번 성명(명칭) 보고자와의관계 생년월일 또는사업자등록번호 등 주식등의종류 주식등의수 계약 상대방 계약의종류 계약체결(변경)일 계약기간 비율 비고 1 전선규 본인 580424 의결권있는 주식 3,750,000 BNK투자증권 주식담보대출 2026년 03월 23일 2024.06.24~2026.06.22",
-      "matched_keywords": [
-        "정정 전"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260327001605",
-          "corp_code": "00366942",
-          "corp_name": "미코",
-          "stock_code": "059090",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "flr_nm": "전선규",
-          "rcept_dt": "20260327",
-          "rm": "정",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-        },
-        "keyword": "정정 전",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주식등의대량보유상황보고서(일반) / 정정 후",
-      "date": "20260327",
-      "rcept_no": "20260327001605",
-      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-      "snippet": "220-88-37278 전환사채권 1,933,787 와이케이에이스제일차(주) 담보대출 2026년 03월 20일 2026.03.20~2027.04.14 5.79 담보 합계(주식등의 수) 8,436,763 합계(비율) 25.25 - ※에이아이앤엠넷(주)의 사명이 (주)에임으로 변경되었습니다. (주3) - (정정 후) 연번 성명(명칭) 보고자와의관계 생년월일 또는사업자등록번호 등 주식등의종류 주식등의수 계약 상대방 계약의종류 계약체결(변경)일 계약기간 비율 비고 1 전선규 본인 580424 의결권있는 주식 3,750,000 BNK투자증권 주식담보대출 2026년 03월 23일 2024.06.24~2026.06.22",
-      "matched_keywords": [
-        "정정 후"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260327001605",
-          "corp_code": "00366942",
-          "corp_name": "미코",
-          "stock_code": "059090",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "flr_nm": "전선규",
-          "rcept_dt": "20260327",
-          "rm": "정",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-        },
-        "keyword": "정정 후",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주식등의대량보유상황보고서(일반) / 전환사채",
-      "date": "20260327",
-      "rcept_no": "20260327001605",
-      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-      "snippet": "- 5.80 140 - 8 627,000 5,000,000,000 - 4.73 110 - 9 1,933,787 25,000,000,000 - 5.50 - - 10 189,104 25,000,000,000 - 5.50 - - ※ 연번 9,10번의 계약은 1개의 대출계약 (25,000,000,000원) 에 전환사채권 및 의결권 있는 주식이 담보로 제공 되었습니다. 제3부 직전보고일 이후 대량변동 내역 1. 변동내역 총괄표가. 주식등의 변동내역 부 기준값 변경(주1) (주4) (주5) 제3부 직전보고일 이후 대량변동 내역 3. 취득에 필요한 자금등의 조성내역가. 주식등의 변동내역(2) 취득자금등의 조성경위 및 원천",
-      "matched_keywords": [
-        "전환사채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260327001605",
-          "corp_code": "00366942",
-          "corp_name": "미코",
-          "stock_code": "059090",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "flr_nm": "전선규",
-          "rcept_dt": "20260327",
-          "rm": "정",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-        },
-        "keyword": "전환사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주식등의대량보유상황보고서(일반) / 신주인수권부사채",
-      "date": "20260327",
-      "rcept_no": "20260327001605",
-      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-      "snippet": "개의 대출계약에 전환사채권 및 의결권 있는 주식이 담보로 제공 되었습니다. ※ 상기 비율은 의결권 있는 발행주식의 총수와 보유잠재주식의 수를 합한 주식수에 대한 비율입니다. (주4) - (정정 전) 관 계 성 명(명칭) 생년월일또는사업자등록번호 등 증감주식등의 내역 주 권 신주인수권이표시된것 전환사채권 신주인수권부사채권 교환사채권 증권예탁증권 기타 합 계 의결권있는주식 의결권있는 주식으로상환될주식 의결권있는 주식으로전환될 주식 주수(주) 비율(%) 보고자 전선규 580424 - - - - - - - - - - - 특별관계자 노현영 580528 - - - - - - - - - - - 장성수 690419 - - - -",
-      "matched_keywords": [
-        "전환사채",
-        "신주인수권부사채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260327001605",
-          "corp_code": "00366942",
-          "corp_name": "미코",
-          "stock_code": "059090",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "flr_nm": "전선규",
-          "rcept_dt": "20260327",
-          "rm": "정",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-        },
-        "keyword": "신주인수권부사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주식등의대량보유상황보고서(일반) / 주식매수선택권",
-      "date": "20260327",
-      "rcept_no": "20260327001605",
-      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-      "snippet": "B+C+D+E+F+G=H) 보유비율(%) 주식등의 보유비율[A+H / I+H-(E+F+G)※] × 100 주권의 보유비율(A / I) × 100 33,416,778 1,933,787 24.77 20.42 ※ 교환대상이 주식인 교환사채권, 기초자산이 주식인 증권예탁증권ㆍ파생결합증권 및 자기주식을 교부하는 주식매수선택권 등에 한하여 분모에서 제외하고 보유비율을 산정 나. 보유형태별 보유내역 관계 성명(명칭) 생년월일또는사업자등록번호 등 소유에 준하는 보유(자본시장과 금융투자업에 관한 법률 시행령 제142조) 형태 합계 제1호 제2호 제3호 제4호 제5호 제6호 제7호 주수 비율 보고자 전선규 580424 5,043,5",
-      "matched_keywords": [
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260327001605",
-          "corp_code": "00366942",
-          "corp_name": "미코",
-          "stock_code": "059090",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "flr_nm": "전선규",
-          "rcept_dt": "20260327",
-          "rm": "정",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-        },
-        "keyword": "주식매수선택권"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주식등의대량보유상황보고서(일반) / 전환가액",
-      "date": "20260327",
-      "rcept_no": "20260327001605",
-      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-      "snippet": "에서 주식등을 매매한 경우에는 그 계약체결일 ** 주식 외의 증권의 경우 해당 증권의 행사(전환ㆍ교환)가액 또는 해당 증권의 권리행사로 취득ㆍ처분하는 주식의 매매단가를 의미하며, ( )의 금액은 해당 증권의 매매단가를 의미17,000원은 매수금액을 전환시 주식수로 나눈 금액이며, 12,928원은 발행시 전환가액 입니다. 3. 취득에 필요한 자금등의 조성내역 (1) 취득자금등의 개요 (단위 : 원) 성명 생년월일 또는사업자등록번호등 자기자금(H) 차입금(I) 기타(J) 계(H+I+J) (주)에임 220-88-37278 7,874,381,189 25,000,000,000 - 32,874,381,189 (2) 취득",
-      "matched_keywords": [
-        "전환가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260327001605",
-          "corp_code": "00366942",
-          "corp_name": "미코",
-          "stock_code": "059090",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "flr_nm": "전선규",
-          "rcept_dt": "20260327",
-          "rm": "정",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-        },
-        "keyword": "전환가액"
       }
     }
   ],
@@ -3026,7 +2754,7 @@
     },
     {
       "name": "restatement_correction_events",
-      "value": 20,
+      "value": 18,
       "unit": "events_or_snippets",
       "period": "20260430",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -3458,7 +3186,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 10,
+      "value": 5,
       "unit": "events_or_snippets",
       "period": "20260407",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -3491,38 +3219,6 @@
               "rcept_dt": "20260323",
               "rm": "연",
               "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001611"
-            },
-            "keyword": "유상증자"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 유상증자",
-          "date": "20240321",
-          "rcept_no": "20240321002020",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321002020",
-          "snippet": ". (3) 신규사업과 관련된 투자 및 예상 자금소요액(총 소요액, 연도별 소요액), 투자자금 조달원천, 예상투자회수기간 등 - 기계설비 제조 기술 확보 등을 위하여, 세라믹 제품 제조 공정에 사용되는 기계설비 등을 제작하는 업체인 (주)삼양세라텍의 신주 인수 투자를 진행(2023년 5월 12일 50억원 유상증자 참여, 투자 후 당사의 지분율 60%) 하였습니다. 이외 구체적인 향후 투자 계획은 보고서 제출일 현재 확정된 사항은 없습니다. (4) 사업 추진현황(조직 및 인력구성 현황, 연구개발활동 내역, 제품 및 서비스 개발 진척도 및 상용화 여부, 매출 발생여부 등) - 당사에서 지분 인수한 (주)삼양세라텍과",
-          "matched_keywords": [
-            "유상증자"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240321002020",
-              "corp_code": "00366942",
-              "corp_name": "미코",
-              "stock_code": "059090",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "미코",
-              "rcept_dt": "20240321",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321002020"
             },
             "keyword": "유상증자"
           }
@@ -3655,135 +3351,6 @@
             },
             "keyword": "전환가액"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주식등의대량보유상황보고서(일반) / 전환사채",
-          "date": "20260327",
-          "rcept_no": "20260327001605",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-          "snippet": "- 5.80 140 - 8 627,000 5,000,000,000 - 4.73 110 - 9 1,933,787 25,000,000,000 - 5.50 - - 10 189,104 25,000,000,000 - 5.50 - - ※ 연번 9,10번의 계약은 1개의 대출계약 (25,000,000,000원) 에 전환사채권 및 의결권 있는 주식이 담보로 제공 되었습니다. 제3부 직전보고일 이후 대량변동 내역 1. 변동내역 총괄표가. 주식등의 변동내역 부 기준값 변경(주1) (주4) (주5) 제3부 직전보고일 이후 대량변동 내역 3. 취득에 필요한 자금등의 조성내역가. 주식등의 변동내역(2) 취득자금등의 조성경위 및 원천",
-          "matched_keywords": [
-            "전환사채"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260327001605",
-              "corp_code": "00366942",
-              "corp_name": "미코",
-              "stock_code": "059090",
-              "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-              "flr_nm": "전선규",
-              "rcept_dt": "20260327",
-              "rm": "정",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-            },
-            "keyword": "전환사채"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주식등의대량보유상황보고서(일반) / 신주인수권부사채",
-          "date": "20260327",
-          "rcept_no": "20260327001605",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-          "snippet": "개의 대출계약에 전환사채권 및 의결권 있는 주식이 담보로 제공 되었습니다. ※ 상기 비율은 의결권 있는 발행주식의 총수와 보유잠재주식의 수를 합한 주식수에 대한 비율입니다. (주4) - (정정 전) 관 계 성 명(명칭) 생년월일또는사업자등록번호 등 증감주식등의 내역 주 권 신주인수권이표시된것 전환사채권 신주인수권부사채권 교환사채권 증권예탁증권 기타 합 계 의결권있는주식 의결권있는 주식으로상환될주식 의결권있는 주식으로전환될 주식 주수(주) 비율(%) 보고자 전선규 580424 - - - - - - - - - - - 특별관계자 노현영 580528 - - - - - - - - - - - 장성수 690419 - - - -",
-          "matched_keywords": [
-            "전환사채",
-            "신주인수권부사채"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260327001605",
-              "corp_code": "00366942",
-              "corp_name": "미코",
-              "stock_code": "059090",
-              "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-              "flr_nm": "전선규",
-              "rcept_dt": "20260327",
-              "rm": "정",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-            },
-            "keyword": "신주인수권부사채"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주식등의대량보유상황보고서(일반) / 주식매수선택권",
-          "date": "20260327",
-          "rcept_no": "20260327001605",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-          "snippet": "B+C+D+E+F+G=H) 보유비율(%) 주식등의 보유비율[A+H / I+H-(E+F+G)※] × 100 주권의 보유비율(A / I) × 100 33,416,778 1,933,787 24.77 20.42 ※ 교환대상이 주식인 교환사채권, 기초자산이 주식인 증권예탁증권ㆍ파생결합증권 및 자기주식을 교부하는 주식매수선택권 등에 한하여 분모에서 제외하고 보유비율을 산정 나. 보유형태별 보유내역 관계 성명(명칭) 생년월일또는사업자등록번호 등 소유에 준하는 보유(자본시장과 금융투자업에 관한 법률 시행령 제142조) 형태 합계 제1호 제2호 제3호 제4호 제5호 제6호 제7호 주수 비율 보고자 전선규 580424 5,043,5",
-          "matched_keywords": [
-            "주식매수선택권"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260327001605",
-              "corp_code": "00366942",
-              "corp_name": "미코",
-              "stock_code": "059090",
-              "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-              "flr_nm": "전선규",
-              "rcept_dt": "20260327",
-              "rm": "정",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-            },
-            "keyword": "주식매수선택권"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "financing_overhang_events",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주식등의대량보유상황보고서(일반) / 전환가액",
-          "date": "20260327",
-          "rcept_no": "20260327001605",
-          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605",
-          "snippet": "에서 주식등을 매매한 경우에는 그 계약체결일 ** 주식 외의 증권의 경우 해당 증권의 행사(전환ㆍ교환)가액 또는 해당 증권의 권리행사로 취득ㆍ처분하는 주식의 매매단가를 의미하며, ( )의 금액은 해당 증권의 매매단가를 의미17,000원은 매수금액을 전환시 주식수로 나눈 금액이며, 12,928원은 발행시 전환가액 입니다. 3. 취득에 필요한 자금등의 조성내역 (1) 취득자금등의 개요 (단위 : 원) 성명 생년월일 또는사업자등록번호등 자기자금(H) 차입금(I) 기타(J) 계(H+I+J) (주)에임 220-88-37278 7,874,381,189 25,000,000,000 - 32,874,381,189 (2) 취득",
-          "matched_keywords": [
-            "전환가액"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260327001605",
-              "corp_code": "00366942",
-              "corp_name": "미코",
-              "stock_code": "059090",
-              "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
-              "flr_nm": "전선규",
-              "rcept_dt": "20260327",
-              "rm": "정",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327001605"
-            },
-            "keyword": "전환가액"
-          }
         }
       ],
       "missing": false,
@@ -3810,12 +3377,11 @@
   },
   "key_findings": [
     "elevated risk evidence 2건이 확인되었습니다(restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 20건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 18건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
     "내부회계관리제도 실제 취약점 관련 이벤트 3건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
@@ -3823,7 +3389,9 @@
     "[기재정정]분기보고서 (2025.09)"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: litigation, sanction, unfaithful_disclosure, trading_halt_warning"
+    "직접 evidence가 없는 risk metric 확인 필요: litigation, sanction, unfaithful_disclosure, trading_halt_warning",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "litigation",
@@ -3847,6 +3415,7 @@
     "bundle_json": "data/반도체/미코/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/미코/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/미코/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/미코/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/미코/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/미코/risk/intake/risk_intake_manifest.json"
   }
 }

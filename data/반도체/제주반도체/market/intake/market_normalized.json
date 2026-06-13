@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "제주반도체",
+    "company_dir": "jeju_semicon",
+    "stock_code": "080220",
+    "ticker": "080220.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 102500.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": 0.856884,
+    "relative_return_vs_benchmark_1m": 0.984283,
+    "return_3m": 1.359033,
+    "relative_return_vs_benchmark_3m": 1.453841,
+    "return_6m": 4.189873,
+    "relative_return_vs_benchmark_6m": 4.085754,
+    "return_12m": 6.878555,
+    "relative_return_vs_benchmark_12m": 6.466557,
+    "ma20_gap": 0.025821,
+    "ma60_gap": 0.603379,
+    "trading_value_ma20": 434338404020.0,
+    "trading_value_ma60": 238320005965.83334,
+    "beta_120d": 1.295257,
+    "corr_120d": 0.56771,
+    "price_to_52w_high": -0.137931,
+    "price_to_52w_low": 6.860429
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.856884,
+      "return_3m": 1.359033,
+      "return_6m": 4.189873,
+      "return_12m": 6.878555
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.984283,
+      "relative_return_vs_benchmark_3m": 1.453841,
+      "relative_return_vs_benchmark_6m": 4.085754,
+      "relative_return_vs_benchmark_12m": 6.466557
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 434338404020.0,
+      "trading_value_ma60": 238320005965.83334
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.295257,
+      "corr_120d": 0.56771
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from .decision_labels import tech_review_opinion_from_score
 from .utils import clean_text, trim
 from .workbook_schema import CANONICAL_SECTION_ORDER, SECTION_AXIS_MAP
 
@@ -165,11 +166,7 @@ def _grade(score: float) -> str:
 
 
 def _opinion_from_bridge(tech_total: int, bridge_score: float) -> str:
-    if bridge_score >= 72 and tech_total >= 26:
-        return "승인"
-    if bridge_score < 42 or tech_total < 14:
-        return "부결"
-    return "유보·보완요청"
+    return tech_review_opinion_from_score(tech_total, bridge_score=bridge_score)
 
 
 def build_bridge_payload(

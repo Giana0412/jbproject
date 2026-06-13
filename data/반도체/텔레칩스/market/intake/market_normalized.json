@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "텔레칩스",
+    "company_dir": "telechips",
+    "stock_code": "054450",
+    "ticker": "054450.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 13070.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.228453,
+    "relative_return_vs_benchmark_1m": -0.101055,
+    "return_3m": -0.008346,
+    "relative_return_vs_benchmark_3m": 0.086461,
+    "return_6m": 0.057443,
+    "relative_return_vs_benchmark_6m": -0.046676,
+    "return_12m": -0.000765,
+    "relative_return_vs_benchmark_12m": -0.412763,
+    "ma20_gap": -0.118143,
+    "ma60_gap": -0.066617,
+    "trading_value_ma20": 5628785138.0,
+    "trading_value_ma60": 5044271871.5,
+    "beta_120d": 1.027012,
+    "corr_120d": 0.770115,
+    "price_to_52w_high": -0.291599,
+    "price_to_52w_low": 0.188182
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.228453,
+      "return_3m": -0.008346,
+      "return_6m": 0.057443,
+      "return_12m": -0.000765
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": -0.101055,
+      "relative_return_vs_benchmark_3m": 0.086461,
+      "relative_return_vs_benchmark_6m": -0.046676,
+      "relative_return_vs_benchmark_12m": -0.412763
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 5628785138.0,
+      "trading_value_ma60": 5044271871.5
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.027012,
+      "corr_120d": 0.770115
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

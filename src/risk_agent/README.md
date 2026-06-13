@@ -108,3 +108,41 @@ Risk Agent는 논문을 직접 호출하지 않는다. 다만 Risk Intake의 rul
 - 내부회계관리제도의 `중요한 취약점은 발견되지 않았으며`, `효과적으로 설계되어 운영`, `효과적으로 가동`, `해당사항 없음`, `-`는 elevated가 아니다.
 - `중요한 취약점`이라는 단어만으로 elevated를 만들지 않는다. 반드시 발견·존재·식별·비적정·운영되고 있지 않음·시정조치 필요 같은 부정 문맥이 있어야 한다.
 - KIND/KRX 동적 테이블은 종목코드 또는 회사명 완전일치만 인정한다. 부분문자열 매칭은 금지한다.
+
+<!-- JB_TAB_OPERATION_UPDATE -->
+---
+
+# 보강 운영 기준: Risk Agent와 JB자산운용 Risk Bridge
+
+Risk Agent는 감사의견·소송·제재·불성실공시·거래정지 등 hard gate 리스크를 담당한다. JB자산운용 포트폴리오 편입 검토에서는 Risk Agent 결과가 `asset_management_risk_bridge`로 변환되어 Liquidity 결과와 결합된다.
+
+## 출력 요약
+
+```text
+data/반도체/<기업명>/risk/risk_agent_packet.json
+data/반도체/<기업명>/risk/risk_agent_packet.md
+data/반도체/<기업명>/risk/risk_agent_summary.json
+data/반도체/_sector_common/risk/risk_agent_universe_summary.csv
+```
+
+## label 해석
+
+| label | 의미 | JB자산운용 연결 |
+|---|---|---|
+| `positive` | 중대 리스크 확인 제한 | Liquidity·Valuation과 함께 편입 검토 가능 |
+| `neutral` | 특별한 hard event는 없으나 일반 확인 필요 | 조건부 또는 일반 검토 |
+| `caution` | elevated event 또는 다수 watch point 존재 | 바로 reject가 아니라 조건부/유보 판단으로 연결 |
+| `critical` | hard gate 또는 중대 리스크 존재 | 편입 부적합 후보 |
+| `insufficient` | Risk source를 찾지 못함 | 부적합 추정 금지, 유보·보완요청 |
+
+## JB자산운용 Risk Bridge 원칙
+
+Risk Bridge는 `risk caution`을 자동 부적합으로 바꾸지 않는다. `market_integrity_risk=True`는 실제 사건성 필드에 명시적 hard event가 있을 때만 켠다. 일반 설명문, display_name, interpretation에 포함된 “거래정지·관리종목” 문구는 hard event로 보지 않는다.
+
+## 확인 명령
+
+```powershell
+python -X utf8 -c "import csv; from pathlib import Path; p=Path('data/반도체/_sector_common/risk/risk_agent_universe_summary.csv'); rows=list(csv.DictReader(open(p,encoding='utf-8-sig'))); print(len(rows)); print(rows[:3])"
+```
+
+`risk_agent_universe_summary.csv`는 공식 30개 기업이어야 하며, GST와 ISC가 포함되어야 한다.

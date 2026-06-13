@@ -1,23 +1,192 @@
 {
   "agent": "finance",
-  "company_name": "한미반도체",
-  "industry_type": "deeptech_semiconductor",
-  "summary": "한미반도체는 2024년 매출이 전년 대비 251.5% 급증하며 긍정적인 성장세를 보였으며, 영업이익률 또한 45.7%로 크게 개선되었습니다. 2025년 9월 기준 주가는 상승 추세를 보이고 있으나, 최근 1개월간 변동성이 관찰됩니다. 다만, 2023년 이후 ROE가 20% 이상을 유지하며 수익성이 견조하게 나타나고 있습니다.",
-  "key_thesis": [
-    "2024년 매출성장률이 251.5%로 크게 증가하며 가파른 성장세를 기록했습니다.",
-    "2024년 영업이익률이 45.7%로 크게 개선되어 수익성이 강화되었습니다.",
-    "2023년과 2024년 연속으로 ROE가 23.6% 및 28.2%를 기록하며 높은 수준의 자기자본이익률을 유지하고 있습니다.",
-    "2024년 자유현금흐름(FCF)이 875억 원으로 크게 증가하며 현금 창출 능력이 향상되었습니다.",
-    "2024년 부채비율이 31.4%로 소폭 상승했으나 여전히 관리 가능한 수준으로 판단됩니다.",
-    "2025년 9월 기준 주가는 상승 추세를 보이며, 2025년 연수익률은 11.68%를 기록했습니다."
+  "company": {
+    "name": "한미반도체",
+    "ticker": "042700",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "한미반도체의 재무 안정성·상환능력 분석 결과, 매출성장률 3.18%, 영업이익률 16.61%, 이자보상배율 2,027.26배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.3336입니다.",
+  "domain_label": "positive",
+  "domain_signal": 0.33,
+  "metric_snapshots": [
+    {
+      "name": "sales_growth",
+      "value": 3.18,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "최근 매출 성장률 또는 전년 대비 매출 변화율",
+      "source_refs": [
+        "data/반도체/한미반도체/finance/한미반도체_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "operating_margin",
+      "value": 16.61,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "영업이익 / 매출액",
+      "source_refs": [
+        "data/반도체/한미반도체/finance/한미반도체_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "interest_coverage",
+      "value": 2027.26,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업이익 / 이자비용",
+      "source_refs": [
+        "data/반도체/한미반도체/finance/한미반도체_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "ocf_coverage",
+      "value": -17.05,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업현금흐름 / 이자성차입금",
+      "source_refs": [
+        "data/반도체/한미반도체/finance/한미반도체_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "debt_ratio",
+      "value": 16.8,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "부채총계 / 자본총계",
+      "source_refs": [
+        "data/반도체/한미반도체/finance/한미반도체_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "current_ratio",
+      "value": 413.69,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "유동자산 / 유동부채",
+      "source_refs": [
+        "data/반도체/한미반도체/finance/한미반도체_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "net_debt_ebitda",
+      "value": -20.26,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "순차입금 / EBITDA",
+      "source_refs": [
+        "data/반도체/한미반도체/finance/한미반도체_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    }
+  ],
+  "component_signals": {
+    "sales_growth": {
+      "signal": 0.56,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "operating_margin": {
+      "signal": 1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "interest_coverage": {
+      "signal": 1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ocf_coverage": {
+      "signal": -1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "debt_ratio": {
+      "signal": -1.0,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "current_ratio": {
+      "signal": 1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "net_debt_ebitda": {
+      "signal": 1.0,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "sales_growth": 0.12,
+    "operating_margin": 0.13,
+    "interest_coverage": 0.15,
+    "ocf_coverage": 0.16,
+    "debt_ratio": 0.15,
+    "current_ratio": 0.14,
+    "net_debt_ebitda": 0.15
+  },
+  "key_findings": [
+    "매출성장률은 3.18%, 영업이익률은 16.61%로, 외형 성장과 본업 수익성이 동시에 양수인지 확인할 수 있습니다.",
+    "이자보상배율은 2,027.26배로, 영업이익이 이자비용을 어느 정도 흡수하는지 보여줍니다.",
+    "영업현금흐름/이자성차입금은 -17.05배로, 회계상 이익이 아니라 현금흐름으로 차입 부담을 감당하는 정도를 보여줍니다.",
+    "부채비율은 16.80%, 유동비율은 413.69%로, 장기 레버리지와 단기 지급여력을 동시에 봐야 하는 구조입니다.",
+    "순차입금/EBITDA는 -20.26배로, 영업창출력 대비 차입금 회수 부담을 나타냅니다."
   ],
   "key_risks": [
-    "2022년 매출성장률이 -12.2%를 기록했던 점과 2023년 매출이 -51.5% 감소했던 점은 과거 성장성 변동성을 시사합니다.",
-    "2024년 연간 MDD가 -62.91%로 매우 높은 수준을 기록하여 주가 변동성이 매우 큰 편입니다.",
-    "최근 1개월 주가 데이터에서 2025년 9월 26일 -4.57%의 큰 하락이 관찰되는 등 단기 변동성이 존재합니다.",
-    "2025년 9월 기준 VIX 지수가 15.1~16.7 범위에서 변동하며 시장 전반의 변동성 또한 고려해야 합니다.",
-    "2025년 9월 기준 PSR이 851.26으로 높은 수준을 유지하고 있어 밸류에이션 부담이 존재할 수 있습니다.",
-    "연간 MDD -51.88%로 주가 낙폭 리스크를 확인해야 합니다."
+    "영업현금흐름/이자성차입금은 -17.05배로 낮아 현금 상환재원보다 차환 계획 확인이 중요합니다.",
+    "매출성장률은 3.18%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "영업이익률은 16.61%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "이자보상배율은 2,027.26배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "영업현금흐름/이자성차입금은 -17.05배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
   ],
-  "warning_note": null
+  "condition_candidates": [
+    "차입금 만기구조와 1년 내 상환부담 확인",
+    "영업현금흐름과 이자보상배율의 원천 주석 대조",
+    "담보·보증 보강 필요 여부 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "finance_agent_model",
+    "data_coverage": 0.4,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
 }

@@ -11,7 +11,7 @@ from typing import Any, Mapping, MutableMapping, Sequence
 
 AGENT_NAME = "jb_business"
 AGENT_DISPLAY_NAME = "JB Business Agent"
-JB_BUSINESS_SCHEMA_VERSION = "jb_business_agent_schema_v1.1_affiliate_category_fit"
+JB_BUSINESS_SCHEMA_VERSION = "jb_business_agent_schema_v1.4_group_risk_top_level_auditor_chair"
 AUDITOR_STAGE = "Step 3. Policy/Affiliate Fit"
 
 DOMAIN_LABELS: tuple[str, ...] = (
@@ -296,6 +296,9 @@ class AuditorStep3Handoff:
             "법령/API source_refs 존재 여부 확인",
             "금융통계정보시스템/FISIS 업권 여력 source_refs 존재 여부 확인",
             "계열사별 preliminary candidate opinion 검증",
+            "Risk Agent 결과를 활용한 JB금융지주 평판 리스크 1차 연결 검증",
+            "Risk Agent + JB Business 법령/API alignment 기반 규제 리스크 1차 연결 검증",
+            "Finance Agent + Risk Agent 결과를 결합한 JB금융지주 재무 리스크 검증",
             "다른 Specialist Agent summary와 충돌 여부 확인",
             "DMA Reconciliation으로 넘길 data_gaps와 missing_critical_count 확인",
         ]
@@ -308,7 +311,44 @@ class AuditorStep3Handoff:
             "financial_statistics_alignment",
             "group_strategy_alignment",
             "affiliate_category_fit",
+            "group_reputation_risk",
+            "group_regulatory_risk",
+            "group_financial_risk",
             "agent_summary_file_hints",
+        ]
+    )
+    validation_rules: list[dict[str, Any]] = dc_field(
+        default_factory=lambda: [
+            {
+                "rule_id": "GFR_CONFLICT_FINANCE_POSITIVE_BUT_GROUP_CRITICAL",
+                "description": "group_financial_risk가 critical인데 Finance domain_label이 positive이면 원인 충돌을 검증한다.",
+                "target": "group_financial_risk + finance_bridge",
+                "failure_action": "Auditor Step 3~4에서 충돌 사유를 Chair 주요 리스크 또는 보완요청으로 전달",
+            },
+            {
+                "rule_id": "GFR_CRITICAL_REQUIRES_SOURCE_REFS",
+                "description": "재무 리스크 critical/caution 사유는 source_refs 없이 통과시키지 않는다.",
+                "target": "group_financial_risk.source_refs",
+                "failure_action": "source_refs 보완 전까지 insufficient 또는 보완요청 후보",
+            },
+            {
+                "rule_id": "GFR_CORE_FINANCE_METRICS_NOT_NULL",
+                "description": "debt_ratio, current_ratio, ocf_coverage, debt_due_within_1y_ratio 핵심값 결측 여부를 검증한다.",
+                "target": "group_financial_risk.finance_metric_overview",
+                "failure_action": "핵심 결측값이 있으면 Finance 재수집/재실행 follow-up",
+            },
+            {
+                "rule_id": "GFR_RISK_EVENT_REQUIRES_EVENT_SOURCE",
+                "description": "Risk event 기반 critical/caution이면 event_id 또는 risk_packet_path/source_ref를 확인한다.",
+                "target": "group_financial_risk.representative_events",
+                "failure_action": "event evidence 없으면 Risk Agent packet 재검증",
+            },
+            {
+                "rule_id": "Chair report must include group_financial_risk when critical",
+                "description": "group_financial_risk critical이면 Chair 주요 리스크 3개 안에 재무 리스크 문단을 포함한다.",
+                "target": "chair_report",
+                "failure_action": "Chair JB금융지주 그룹 리스크 관제 섹션 강제 삽입",
+            },
         ]
     )
     notes: str = (
@@ -345,6 +385,11 @@ class JBBusinessAgentPacket:
     financial_statistics_alignment: dict[str, Any] = dc_field(default_factory=dict)
     group_strategy_alignment: dict[str, Any] = dc_field(default_factory=dict)
     affiliate_category_fit: dict[str, Any] = dc_field(default_factory=dict)
+    # Top-level group-risk surfaces for Auditor, Chair and Dashboard.
+    # The same blocks are still mirrored in metric_snapshots for backward compatibility.
+    group_risk_assessment: dict[str, Any] = dc_field(default_factory=dict)
+    group_financial_risk_effect: dict[str, Any] = dc_field(default_factory=dict)
+    group_risk_auditor_rules: list[dict[str, Any]] = dc_field(default_factory=list)
     metric_snapshots: list[MetricSnapshot] = dc_field(default_factory=list)
     key_findings: list[str] = dc_field(default_factory=list)
     key_risks: list[str] = dc_field(default_factory=list)

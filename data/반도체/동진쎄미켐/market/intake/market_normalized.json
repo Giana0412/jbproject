@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "동진쎄미켐",
+    "company_dir": "dongjin_semichem",
+    "stock_code": "005290",
+    "ticker": "005290.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 59000.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": 0.049822,
+    "relative_return_vs_benchmark_1m": 0.177221,
+    "return_3m": 0.172962,
+    "relative_return_vs_benchmark_3m": 0.26777,
+    "return_6m": 0.557008,
+    "relative_return_vs_benchmark_6m": 0.452889,
+    "return_12m": 1.091382,
+    "relative_return_vs_benchmark_12m": 0.679384,
+    "ma20_gap": 0.041529,
+    "ma60_gap": 0.092306,
+    "trading_value_ma20": 57106714690.0,
+    "trading_value_ma60": 56361159586.666664,
+    "beta_120d": 1.255512,
+    "corr_120d": 0.770472,
+    "price_to_52w_high": -0.106061,
+    "price_to_52w_low": 1.110912
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.049822,
+      "return_3m": 0.172962,
+      "return_6m": 0.557008,
+      "return_12m": 1.091382
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.177221,
+      "relative_return_vs_benchmark_3m": 0.26777,
+      "relative_return_vs_benchmark_6m": 0.452889,
+      "relative_return_vs_benchmark_12m": 0.679384
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 57106714690.0,
+      "trading_value_ma60": 56361159586.666664
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.255512,
+      "corr_120d": 0.770472
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

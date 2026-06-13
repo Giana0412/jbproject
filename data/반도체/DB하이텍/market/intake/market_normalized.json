@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "DB하이텍",
+    "company_dir": "dbhitek",
+    "stock_code": "000990",
+    "ticker": "000990.KS",
+    "market": "KOSPI",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 174300.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KS11",
+    "return_1m": 0.051267,
+    "relative_return_vs_benchmark_1m": -0.011596,
+    "return_3m": 1.050588,
+    "relative_return_vs_benchmark_3m": 0.602515,
+    "return_6m": 1.681142,
+    "relative_return_vs_benchmark_6m": 0.668502,
+    "return_12m": 3.498285,
+    "relative_return_vs_benchmark_12m": 1.455901,
+    "ma20_gap": -0.008222,
+    "ma60_gap": 0.286284,
+    "trading_value_ma20": 143415983880.0,
+    "trading_value_ma60": 99051082181.66667,
+    "beta_120d": 1.068373,
+    "corr_120d": 0.599596,
+    "price_to_52w_high": -0.209524,
+    "price_to_52w_low": 3.469231
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.051267,
+      "return_3m": 1.050588,
+      "return_6m": 1.681142,
+      "return_12m": 3.498285
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": -0.011596,
+      "relative_return_vs_benchmark_3m": 0.602515,
+      "relative_return_vs_benchmark_6m": 0.668502,
+      "relative_return_vs_benchmark_12m": 1.455901
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 143415983880.0,
+      "trading_value_ma60": 99051082181.66667
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.068373,
+      "corr_120d": 0.599596
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

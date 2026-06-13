@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 try:
-    from common.data_paths import DATA_DIR, field_dir, normalize_field_name, safe_name
+    from common.data_paths import DATA_DIR, field_dir, normalize_field_name, safe_name, company_root as canonical_company_root
 except Exception:  # pragma: no cover - fallback for isolated execution
     DATA_DIR = Path.cwd() / "data"
 
@@ -47,7 +47,7 @@ except Exception:  # pragma: no cover
 AGENT_NAME = "jb_business"
 INTAKE_NAME = "jb_business_intake"
 DISPLAY_NAME = "JB Business Intake"
-INTAKE_VERSION = "jb_business_intake_bundle_v1.5_internal_control_detail_status"
+INTAKE_VERSION = "jb_business_intake_bundle_v1.6_group_risk_hint_paths"
 
 DATA_OWNERSHIP = [
     "JB금융지주·전북은행·광주은행·JB우리캐피탈·JB자산운용·JB인베스트먼트의 계열사별 판단 기준",
@@ -81,21 +81,29 @@ def _project_root() -> Path:
     return DATA_DIR.parent
 
 
+def _escape_unicode_folder(value: Any) -> str:
+    """Return zip-export fallback names such as '#Ubc18#Ub3c4#Uccb4'."""
+
+    text = str(value or "")
+    return "".join(f"#U{ord(ch):04x}" if ord(ch) > 127 else ch for ch in text)
+
+
 def _canonical_company_root(company_dir: str, field: str) -> Path:
-    """Return the canonical company root using the CLI company_dir slug.
+    """Return the canonical company display-name root.
 
-    Important: common.data_paths.company_agent_dir() resolves known slugs such as
-    ``nepes`` to display names such as ``네패스``. For the 0/1/JB Business chain we
-    intentionally keep the slug path stable:
+    Canonical policy after path cleanup:
+        data/<field>/<company_name>/...
 
-        data/<field>/<company_dir>/...
-
-    This prevents split outputs between ``data/반도체/nepes`` and
-    ``data/반도체/네패스``.
+    The CLI still uses ``company_dir`` as the stable slug, but all company-level
+    artifacts are written under the Korean/display company folder so the 30-company
+    universe does not split between ``nepes`` and ``네패스``.
     """
 
-    field_root = field_dir(field, create=True)
-    return field_root / safe_name(company_dir, company_dir or "company")
+    try:
+        return canonical_company_root(company_dir, field=field, create=True)
+    except Exception:
+        field_root = field_dir(field, create=True)
+        return field_root / safe_name(company_dir, company_dir or "company")
 
 
 def _legacy_company_roots(company_dir: str, company: str, field: str) -> list[Path]:
@@ -105,8 +113,18 @@ def _legacy_company_roots(company_dir: str, company: str, field: str) -> list[Pa
     candidates = [
         _canonical_company_root(company_dir, field),
         field_root / safe_name(company, company or company_dir),
+        # Legacy slug folder is read-only fallback only. New writes use the
+        # display-name canonical root above.
         field_root / safe_name(company_dir, company_dir or company),
     ]
+    escaped_field_root = DATA_DIR / _escape_unicode_folder(normalize_field_name(field, "반도체"))
+    escaped_company = _escape_unicode_folder(safe_name(company, company or company_dir))
+    candidates.extend(
+        [
+            escaped_field_root / safe_name(company_dir, company_dir or company),
+            escaped_field_root / escaped_company,
+        ]
+    )
     # Some packaged zip exports contain encoded Korean directory names such as
     # ``data/#Ubc18#Ub3c4#Uccb4/nepes``.  Keep them as read-only fallbacks so a
     # fresh canonical output path can still reuse previously collected law/FISIS
@@ -114,6 +132,7 @@ def _legacy_company_roots(company_dir: str, company: str, field: str) -> list[Pa
     for pattern in (
         f"*/{safe_name(company_dir, company_dir or 'company')}",
         f"*/{safe_name(company, company or company_dir)}",
+        f"*/{_escape_unicode_folder(safe_name(company, company or company_dir))}",
     ):
         for candidate in DATA_DIR.glob(pattern):
             if candidate not in candidates:
@@ -322,8 +341,8 @@ def _compact_agent_summary(payload: dict[str, Any]) -> dict[str, Any]:
 
     compact = {
         "present": True,
-        "agent": payload.get("agent"),
-        "agent_display_name": payload.get("agent_display_name") or payload.get("display_name"),
+        "agent": payload.get("agent") or payload.get("intake"),
+        "agent_display_name": payload.get("agent_display_name") or payload.get("display_name") or payload.get("intake"),
         "status": payload.get("status") or payload.get("domain_status"),
         "company": company_obj,
         "summary": summary[:1200],
@@ -335,8 +354,86 @@ def _compact_agent_summary(payload: dict[str, Any]) -> dict[str, Any]:
         "required_followups": _as_list(payload.get("required_followups"))[:8],
         "data_gaps": _as_list(payload.get("data_gaps"))[:8],
         "dma_inputs": payload.get("dma_inputs") if isinstance(payload.get("dma_inputs"), dict) else {},
+        "intake_evidence": {
+            "intake": payload.get("intake"),
+            "intake_version": payload.get("intake_version"),
+            "created_at": payload.get("created_at"),
+            "output_files": payload.get("output_files") if isinstance(payload.get("output_files"), dict) else {},
+        },
     }
     return compact
+
+
+def _specialist_intake_file_candidates(root: Path, agent: str) -> list[Path]:
+    """Return latest Intake-level evidence paths for Specialist Agent hints.
+
+    The legacy JB Business Intake originally scanned mostly Agent packet JSONs.
+    In the latest pipeline, however, this stage is often executed right after
+    the 11 Intake stages and before the Specialist Agent LLM stages.  Therefore
+    ``finance: missing`` could be shown even when
+    ``finance/intake/finance_intake_manifest.json`` exists.  These paths let JB
+    Business Intake treat an Intake manifest/source map/bundle as valid upstream
+    evidence without inventing any agent judgment.
+    """
+
+    mapping: dict[str, list[Path]] = {
+        "finance": [
+            root / "finance" / "intake" / "finance_intake_manifest.json",
+            root / "finance" / "finance_intake_manifest.json",
+            root / "finance" / "intake" / "finance_source_map.json",
+        ],
+        "credit_collateral": [
+            root / "credit_collateral" / "intake" / "credit_collateral_intake_manifest.json",
+            root / "credit_collateral" / "intake" / "credit_collateral_source_map.json",
+            root / "credit_collateral" / "intake" / "credit_collateral_raw.json",
+        ],
+        "facility_leasing": [
+            root / "facility_leasing" / "intake" / "facility_leasing_intake_manifest.json",
+            root / "facility_leasing" / "intake" / "facility_leasing_source_map.json",
+            root / "facility_leasing" / "intake" / "facility_leasing_raw.json",
+        ],
+        "customer_contract": [
+            root / "customer_contract" / "intake" / "customer_contract_intake_manifest.json",
+            root / "customer_contract" / "intake" / "customer_contract_source_map.json",
+            root / "customer_contract" / "intake" / "customer_contract_normalized.json",
+        ],
+        "tech": [
+            root / "tech" / "intake" / "tech_intake_manifest.json",
+            root / "tech" / "intake" / "tech_source_map.json",
+            root / "tech" / "intake" / "tech_intake_bundle.json",
+        ],
+        "valuation": [
+            root / "valuation" / "intake" / "valuation_intake_manifest.json",
+            root / "valuation" / "intake" / "valuation_source_map.json",
+            root / "valuation" / "intake" / "valuation_fair_value_range.json",
+        ],
+        "market": [
+            root / "market" / "intake" / "market_intake_manifest.json",
+            root / "market" / "intake" / "market_source_map.json",
+            root / "market" / "intake" / "market_intake_bundle.json",
+        ],
+        "liquidity": [
+            root / "liquidity" / "intake" / "liquidity_intake_manifest.json",
+            root / "liquidity" / "intake" / "liquidity_source_map.json",
+            root / "liquidity" / "intake" / "liquidity_raw.json",
+        ],
+        "risk": [
+            root / "risk" / "intake" / "risk_intake_manifest.json",
+            root / "risk" / "intake" / "risk_source_map.json",
+            root / "risk" / "intake" / "risk_intake_bundle.json",
+        ],
+        "macro": [
+            root / "macro" / "intake" / "macro_intake_manifest.json",
+            root / "macro" / "intake" / "macro_source_map.json",
+            root / "macro" / "intake" / "macro_intake_bundle.json",
+        ],
+        "jb_business": [
+            root / "jb_business" / "intake" / "jb_business_intake_manifest.json",
+            root / "jb_business" / "intake" / "jb_business_intake_bundle.json",
+            root / "jb_business" / "jb_business_agent_packet.json",
+        ],
+    }
+    return mapping.get(agent, [])
 
 
 def _agent_file_candidates(
@@ -360,6 +457,10 @@ def _agent_file_candidates(
 
     candidates: list[Path] = []
     for root in roots:
+        # Latest pipeline: recognize Intake manifests/bundles first, because JB
+        # Business Intake is normally run before the Specialist Agent LLM packets.
+        candidates.extend(_specialist_intake_file_candidates(root, agent))
+
         agent_dir = root / agent
         for name in names:
             candidates.append(agent_dir / name)
@@ -370,15 +471,17 @@ def _agent_file_candidates(
             candidates.extend(sorted(agent_dir.glob("*dashboard_payload.json")))
             candidates.extend(sorted(agent_dir.glob("*.json")))
 
-    # Do not treat router/law/intake artifacts as the JB Business specialist packet.
+    # Do not treat router/law/reference files as the JB Business specialist
+    # packet, but allow jb_business/intake manifest/bundle as current-stage
+    # evidence when it already exists from a previous run.
     if agent == "jb_business":
         blocked = {
             "jb_affiliate_routing_context.json",
             "law_api_results.json",
-            "jb_business_intake_bundle.json",
-            "jb_business_intake_manifest.json",
+            "financial_statistics_results.json",
+            "group_strategy_results.json",
         }
-        candidates = [p for p in candidates if p.name not in blocked and "intake" not in p.parts]
+        candidates = [p for p in candidates if p.name not in blocked]
 
     seen: set[str] = set()
     unique: list[Path] = []
@@ -561,7 +664,7 @@ def run_jb_business_intake(
     - affiliate policy and law target reference payloads
     - compact hints for existing Specialist Agent packets
 
-    Output is always written under ``data/<field>/<company_dir>/jb_business``
+    Output is always written under ``data/<field>/<company_name>/jb_business`` while company_dir remains the stable slug in JSON metadata.
     unless ``out_dir`` is explicitly supplied.
     """
 

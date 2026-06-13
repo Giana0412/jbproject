@@ -1,0 +1,160 @@
+{
+  "agent": "credit_collateral",
+  "intake": "credit_collateral_intake",
+  "display_name": "Credit & Collateral",
+  "status": "OK",
+  "created_at": "2026-06-12T18:56:04",
+  "company_dir": "lxsemicon",
+  "company": "LX세미콘",
+  "field": "반도체",
+  "stock_code": "108320",
+  "corp_code": "00525934",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "report_types": [
+    "A001",
+    "A002",
+    "A003"
+  ],
+  "data_ownership": [
+    "DART 정기보고서 주석의 담보제공자산/질권/저당 관련 원문",
+    "우발채무·약정사항·미사용 여신한도·지급보증 관련 원문",
+    "특수관계자 보증·지원 가능성 원문 및 금액 후보"
+  ],
+  "collection_mode": "opendart_document_xml",
+  "upstream_jb_affiliate_router": {
+    "bridge_version": "credit_collateral_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/LX세미콘/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": "",
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "credit_collateral_relevance": "supporting_credit_risk_evidence",
+    "required_credit_collateral_evidence_focus": [
+      "담보제공자산/질권/저당/보증",
+      "우발채무/약정사항/미사용 여신한도",
+      "특수관계자 보증/지원 가능성"
+    ],
+    "auditor_handoff": "Credit & Collateral Intake는 증거 수집 단계이며 승인/부결 판단은 Auditor/Chair에서 수행한다."
+  },
+  "credit_collateral_router_bridge": {
+    "bridge_version": "credit_collateral_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/LX세미콘/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": "",
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "credit_collateral_relevance": "supporting_credit_risk_evidence",
+    "required_credit_collateral_evidence_focus": [
+      "담보제공자산/질권/저당/보증",
+      "우발채무/약정사항/미사용 여신한도",
+      "특수관계자 보증/지원 가능성"
+    ],
+    "auditor_handoff": "Credit & Collateral Intake는 증거 수집 단계이며 승인/부결 판단은 Auditor/Chair에서 수행한다."
+  },
+  "decision_label_scope": "credit_collateral_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "source_policy": {
+    "source_policy_version": "credit_collateral_intake_official_sources_v1.0",
+    "official_sources": [
+      {
+        "name": "OpenDART",
+        "usage": "정기보고서 목록 및 본문 XML 수집",
+        "api": [
+          "list.json",
+          "document.xml"
+        ]
+      },
+      {
+        "name": "DART corp code reference",
+        "usage": "종목코드-고유번호 매핑",
+        "path": "data/_global_common/corp_codes.csv"
+      }
+    ],
+    "report_types": {
+      "A001": "사업보고서",
+      "A002": "반기보고서",
+      "A003": "분기보고서"
+    },
+    "note_types": {
+      "collateral": [
+        "담보제공자산",
+        "담보제공",
+        "담보권",
+        "담보물",
+        "질권",
+        "저당",
+        "저당권",
+        "담보"
+      ],
+      "contingent_commitment": [
+        "우발부채 및 약정사항",
+        "우발부채",
+        "우발채무",
+        "우발",
+        "약정사항",
+        "약정",
+        "미사용 여신",
+        "미사용약정",
+        "지급보증",
+        "소송",
+        "계류"
+      ],
+      "related_party_guarantee": [
+        "특수관계자 거래",
+        "특수관계자거래",
+        "특수관계자",
+        "관계기업",
+        "종속회사",
+        "지배기업",
+        "대주주",
+        "보증제공",
+        "지급보증"
+      ]
+    },
+    "decision_scope": "credit_collateral_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair"
+  },
+  "counts": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 432,
+    "warning_count": 0
+  },
+  "normalized": {
+    "coverage_ratio": 1.0,
+    "by_note_type": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "warnings": []
+  },
+  "validation_issues": [],
+  "output_files": {
+    "manifest_json": "data/반도체/LX세미콘/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/LX세미콘/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/LX세미콘/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/LX세미콘/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/LX세미콘/credit_collateral/intake/credit_collateral_source_map.json"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_name": "tech_jb_bridge_input_backfilled",
+  "created_at": "2026-06-10T10:00:04",
+  "company": {
+    "name": "한솔케미칼",
+    "company_dir": "C:\\Agent_6.9\\data\\반도체\\한솔케미칼",
+    "field": "반도체"
+  },
+  "source_agent_packet": "data/반도체/한솔케미칼/tech/tech_agent_packet_backfilled.json",
+  "agent": "tech",
+  "domain_label": "positive",
+  "domain_signal": 0.2846,
+  "jb_business_use": {
+    "primary_use_case": "JB인베스트먼트 전략투자·벤처투자 검토의 기술/IP evidence input",
+    "secondary_use_case": "JB금융지주 그룹 미래사업·계열사 공동검토의 기술전략 evidence input",
+    "not_final_decision": true
+  },
+  "affiliate_implications": {
+    "primary_affiliate_implications": {
+      "jb_investment": {
+        "fit_signal": "positive",
+        "domain_signal_input": 0.2846,
+        "reason": "특허/IP, KIPRIS Plus 인용 영향력, 기술 차별성, 사업화 후속확인 자료를 전략투자·벤처투자 검토의 specialist evidence로 제공한다.",
+        "required_cross_checks": [
+          "Customer Contract Agent: 고객사 채택, PoC, 수주, 매출 전환 근거",
+          "Valuation Agent: 투자조건, 희석, peer multiple, 회수 가능성",
+          "Risk Agent: 특허분쟁, 소송, 제재, 공시 hard-gate"
+        ]
+      },
+      "jb_financial_holding": {
+        "fit_signal": "neutral_positive",
+        "domain_signal_input": 0.2846,
+        "reason": "그룹 미래사업 후보 발굴과 계열사 공동검토에서 기술/IP 축의 전략성 판단 자료로 활용 가능하다.",
+        "required_cross_checks": [
+          "JB Business Agent: 그룹 전략성, 계열사 배분, 내부통제·규제 정합성",
+          "Risk Agent: 평판·규제·공시 리스크"
+        ]
+      }
+    },
+    "secondary_affiliate_implications": {
+      "jeonbuk_bank_gwangju_bank": {
+        "fit_signal": "supplementary_evidence_only",
+        "reason": "기술성은 기업여신의 보조 자료이며, 상환능력·담보·신용보강은 Finance/Credit/Risk가 판단한다."
+      },
+      "jb_woori_capital": {
+        "fit_signal": "supplementary_evidence_only",
+        "reason": "기술 적용처와 장비·공정 관련성은 보조 자료이며, 설비금융·리스 가능성은 Facility & Leasing/Finance가 판단한다."
+      },
+      "jb_asset_management": {
+        "fit_signal": "supplementary_evidence_only",
+        "reason": "기술/IP 신호는 포트폴리오 편입의 보조 thesis이며, 유동성·밸류에이션·변동성·리스크는 Liquidity/Valuation/Market/Risk가 판단한다."
+      }
+    }
+  },
+  "bridge_features": {
+    "ip_evidence_score": 64.23,
+    "ip_bridge_signal": "IP_EVIDENCE_POSITIVE",
+    "citation_feature_status": "BACKFILLED_FROM_KIPRIS_PLUS",
+    "citation_record_count": 5068,
+    "citation_coverage_ratio": 0.89939,
+    "country_diversity_count": 6
+  },
+  "required_cross_agent_inputs": {
+    "customer_contract": [
+      "고객사 채택",
+      "수주",
+      "PoC",
+      "매출 전환"
+    ],
+    "finance": [
+      "성장성",
+      "R&D intensity",
+      "상환재원 보조 확인"
+    ],
+    "valuation": [
+      "회수 가능성",
+      "희석/overhang",
+      "peer multiple"
+    ],
+    "risk": [
+      "특허분쟁",
+      "소송/제재",
+      "공시 hard-gate"
+    ],
+    "facility_leasing": [
+      "기술 적용 설비",
+      "CAPEX 계획",
+      "장비·공정 관련성"
+    ]
+  },
+  "decision_boundary_note": "Tech Agent는 최종 승인/조건부 승인/유보·보완요청/부결을 결정하지 않는다. 본 산출물은 JB인베스트먼트, JB금융지주 및 타 계열사가 기술·IP·사업화 측면을 검토할 때 사용하는 specialist evidence packet이며, 최종 계열사 판단은 JB Business/JB Agent, Auditor, Chair가 수행한다."
+}

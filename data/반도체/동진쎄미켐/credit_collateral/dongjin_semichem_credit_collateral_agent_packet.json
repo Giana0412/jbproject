@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "dongjin_semichem",
+  "company": "동진쎄미켐",
+  "company_name": "동진쎄미켐",
+  "field": "반도체",
+  "stock_code": "005290",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:44",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "동진쎄미켐 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/동진쎄미켐/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/동진쎄미켐/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 372,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 372,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 372,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 372,
+    "amount_candidate_numeric_sum_raw_unit": 13761803937.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 372,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=372"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "하나은행 운용자금 2.45 2022.10.19 10,000,000 은행차입금-원화 SC제일은행 운용자금 2.33 2021.07.31 17,000,000 은행차입금-외화 한국산업은행 시설자금 2.54~6.03 2021.03.26~2022.12.28 5,796,433 은행차입금-외화 신한은행 시설자금 3.24~3.65 2021.01.12~2022.05.11 2,292,273 은행차입금-외화 IBK기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,383,485 30,000,000 SC제일은행 운영대 외 29,138,000 토지 발안공장 토지 23,092,540 86,105,348 한국산업은행 시설대 외 117,000,967 건물 발안공장 건물 19,937,484 기계장치 발안공장 기계장치 42,662,978 토지 시화공장 토지 39,628,097 57,235,132 한국산업은행 운영대 11,000,000 건물 시화공장 건물 16,412,625 기계장치 시화공장 기계장치 9,090,623 토지및건물 판교연구소 토지 및 건물 17,447,711 18,800,000 신한은행 운영대 외 19,991,700 투자부동산 판교연구소 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ". 연결실체는 조기 적용(1차 시행일 2020년 6월 1일 이후 최초로 시작되는 회계연도, 2차 시행일 2021년 4월 1일 이후 최초로 시작되는 회계연도)하였으며, 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. 연결실체는 코로나19와 관련된 임차료 할인 등이 없어 실무적 간편법을 적용하지 않았습니다. 보고기간종료일 현재 제정ㆍ공표되었으나 아직 시행일이 도래하지 아니하였으며, 연결실체가 조기 적용하지 아니한 한국채택국제회계기준의 내역은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정 동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정 동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서는 2022년"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "692,402 2. 차량운반구 등 16,433,142 13,677,321 합계(1＋2) 30,838,998 15,369,723 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,403,917 6,016,854 6,855,765 5,478,279 1년에서 2년 이하 4,989,535 4,450,598 4,641,538 4,099,563 2년에서 5년 이하 7,597,722 3,533,900 7,297,913 3,300,734 5년 초과 422,209 4,018,229 413,294 3,897,107 합 계 20,413,383 18,019,581 19,208,510 16,775,683 32. 특수관계자 거래 (1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주) 녕하세동과기유한공사 DONGJIN ITALIA S.R.L. (주)에스지글로벌 그 밖의 특수관계자 (주)아이노스 (주)한국엔티켐 PT.Dongjin Indonesia (주)코렉스 명부산업(주) (주)미세테크 (주)동남케미텍 Tokyo Electronic Materials CO.,LTD. UNICELL CO.,LTD. Scarlet Kim & Co.,Inc. (2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다. 1) 재화와 용역의 판매 (단위 :"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "하나은행 운용자금 2.45 2022.10.19 10,000,000 은행차입금-원화 SC제일은행 운용자금 2.33 2021.07.31 17,000,000 은행차입금-외화 한국산업은행 시설자금 2.54~6.03 2021.03.26~2022.12.28 5,796,433 은행차입금-외화 신한은행 시설자금 3.24~3.65 2021.01.12~2022.05.11 2,292,273 은행차입금-외화 IBK기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,383,485 30,000,000 SC제일은행 운영대 외 29,138,000 토지 발안공장 토지 23,092,540 86,105,348 한국산업은행 시설대 외 117,000,967 건물 발안공장 건물 19,937,484 기계장치 발안공장 기계장치 42,662,978 토지 시화공장 토지 39,628,097 57,235,132 한국산업은행 운영대 11,000,000 건물 시화공장 건물 16,412,625 기계장치 시화공장 기계장치 9,090,623 토지및건물 판교연구소 토지 및 건물 17,447,711 18,800,000 신한은행 운영대 외 19,991,700 투자부동산 판교연구소 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ". 연결실체는 조기 적용(1차 시행일 2020년 6월 1일 이후 최초로 시작되는 회계연도, 2차 시행일 2021년 4월 1일 이후 최초로 시작되는 회계연도)하였으며, 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. 연결실체는 코로나19와 관련된 임차료 할인 등이 없어 실무적 간편법을 적용하지 않았습니다. 보고기간종료일 현재 제정ㆍ공표되었으나 아직 시행일이 도래하지 아니하였으며, 연결실체가 조기 적용하지 아니한 한국채택국제회계기준의 내역은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정 동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정 동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서는 2022년"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "692,402 2. 차량운반구 등 16,433,142 13,677,321 합계(1＋2) 30,838,998 15,369,723 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,403,917 6,016,854 6,855,765 5,478,279 1년에서 2년 이하 4,989,535 4,450,598 4,641,538 4,099,563 2년에서 5년 이하 7,597,722 3,533,900 7,297,913 3,300,734 5년 초과 422,209 4,018,229 413,294 3,897,107 합 계 20,413,383 18,019,581 19,208,510 16,775,683 32. 특수관계자 거래 (1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주) 녕하세동과기유한공사 DONGJIN ITALIA S.R.L. (주)에스지글로벌 그 밖의 특수관계자 (주)아이노스 (주)한국엔티켐 PT.Dongjin Indonesia (주)코렉스 명부산업(주) (주)미세테크 (주)동남케미텍 Tokyo Electronic Materials CO.,LTD. UNICELL CO.,LTD. Scarlet Kim & Co.,Inc. (2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다. 1) 재화와 용역의 판매 (단위 :"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "하나은행 운용자금 2.45 2022.10.19 10,000,000 은행차입금-원화 SC제일은행 운용자금 2.33 2021.07.31 17,000,000 은행차입금-외화 한국산업은행 시설자금 2.54~6.03 2021.03.26~2022.12.28 5,796,433 은행차입금-외화 신한은행 시설자금 3.24~3.65 2021.01.12~2022.05.11 2,292,273 은행차입금-외화 IBK기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,383,485 30,000,000 SC제일은행 운영대 외 29,138,000 토지 발안공장 토지 23,092,540 86,105,348 한국산업은행 시설대 외 117,000,967 건물 발안공장 건물 19,937,484 기계장치 발안공장 기계장치 42,662,978 토지 시화공장 토지 39,628,097 57,235,132 한국산업은행 운영대 11,000,000 건물 시화공장 건물 16,412,625 기계장치 시화공장 기계장치 9,090,623 토지및건물 판교연구소 토지 및 건물 17,447,711 18,800,000 신한은행 운영대 외 19,991,700 투자부동산 판교연구소 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ". 연결실체는 조기 적용(1차 시행일 2020년 6월 1일 이후 최초로 시작되는 회계연도, 2차 시행일 2021년 4월 1일 이후 최초로 시작되는 회계연도)하였으며, 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. 연결실체는 코로나19와 관련된 임차료 할인 등이 없어 실무적 간편법을 적용하지 않았습니다. 보고기간종료일 현재 제정ㆍ공표되었으나 아직 시행일이 도래하지 아니하였으며, 연결실체가 조기 적용하지 아니한 한국채택국제회계기준의 내역은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정 동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정 동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서는 2022년"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "692,402 2. 차량운반구 등 16,433,142 13,677,321 합계(1＋2) 30,838,998 15,369,723 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,403,917 6,016,854 6,855,765 5,478,279 1년에서 2년 이하 4,989,535 4,450,598 4,641,538 4,099,563 2년에서 5년 이하 7,597,722 3,533,900 7,297,913 3,300,734 5년 초과 422,209 4,018,229 413,294 3,897,107 합 계 20,413,383 18,019,581 19,208,510 16,775,683 32. 특수관계자 거래 (1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주) 녕하세동과기유한공사 DONGJIN ITALIA S.R.L. (주)에스지글로벌 그 밖의 특수관계자 (주)아이노스 (주)한국엔티켐 PT.Dongjin Indonesia (주)코렉스 명부산업(주) (주)미세테크 (주)동남케미텍 Tokyo Electronic Materials CO.,LTD. UNICELL CO.,LTD. Scarlet Kim & Co.,Inc. (2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다. 1) 재화와 용역의 판매 (단위 :"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "20 10,000,000 은행차입금-원화 신한은행 운용자금 2.49 2022.03.15~2022.03.21 8,000,000 은행차입금-외화 한국산업은행 운용ㆍ시설자금 1.78~6.03 2022.12.28~2028.04.08 31,203,552 은행차입금-외화 신한은행 시설자금 3.21 2022.05.11 618,509 은행차입금-외화 IBK기업은행 시설자금 5 2024.07.15 9,313,000 은행차입금-외화 한국수출입은행 시설자금 1 2027.07.07 12,917,443 유동성 대체 (53,272,718) 합 계 138,179,786 (4) 보고기간종료일 현재 연결실체의 장ㆍ단기차입금 금융거래 한도약정과 관련하여연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,245,398 30,000,000 SC제일은행 운영대 외 21,767,374 토지 발안공장 토지 31,638,931 94,195,683 한국산업은행 시설대 외 140,593,691 건물 발안공장 건물 24,071,837 기계장치 발안공장 기계장치 39,998,035 토지 시화공장 토지 39,628,097 56,665,670 건물 시화공장 건물 14,664,820 기계장치 시화공장 기계장치 8,908,113 토지및건물 판교연구소 토지 및 건물 17,080,495 18,800,000 신한은행 운영대 외 41,848,600 투자부동산 판교연구소 토지 및 건물 4,837,530 토지및"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "니다. 이 분기연결재무제표는 보고기간종료일인 2022년 9월 30일 현재 유효하거나 조기 도입한 한국채택국제회계기준에 따라 작성되었습니다.분기연결재무제표의 작성에 적용된 중요한 회계정책은 아래에서 설명하는 기준서나 해석서의 도입과 관련된 영향을 제외하고는 2021년 12월 31일로 종료하는 회계연도에 대한 연차연결재무제표 작성 시 채택한 회계정책과 동일합니다. 2022년 1월 1일로 개시하는 회계기간부터 새로 도입된 기준서 및 해석서와 그로 인한 회계정책 변경의 내용은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1037호 '충당부채, 우발부"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "14,833,533 2. 차량운반구 등 14,102,660 11,603,998 합계(1＋2) 29,779,517 26,437,531 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,880,123 6,027,945 7,462,783 5,630,672 1년에서 2년 이하 5,307,354 3,899,943 5,111,400 3,662,806 2년에서 5년 이하 4,565,417 5,097,136 4,384,991 4,874,929 5년 초과 220,943 425,540 213,155 417,642 합 계 17,973,837 15,450,564 17,172,329 14,586,049 31. 특수관계자 거래(1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주)녕하세동과기유한공사DONGJIN ITALIA S.R.L.(주)에스지글로벌 그 밖의 특수관계자 (주)동진첨단소재(주)한국엔티켐PT.Dongjin Indonesia(주)코렉스명부산업(주)(주)미세테크(주)동남케미텍Tokyo Electronic Materials CO.,LTD.UNICELL CO.,LTD.Scarlet Kim & Co.,Inc. (2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다. 1) 재화와 용역의 판매 (단위 : 천원) 구 분 회사명"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "20 10,000,000 은행차입금-원화 신한은행 운용자금 2.49 2022.03.15~2022.03.21 8,000,000 은행차입금-외화 한국산업은행 운용ㆍ시설자금 1.78~6.03 2022.12.28~2028.04.08 31,203,552 은행차입금-외화 신한은행 시설자금 3.21 2022.05.11 618,509 은행차입금-외화 IBK기업은행 시설자금 5 2024.07.15 9,313,000 은행차입금-외화 한국수출입은행 시설자금 1 2027.07.07 12,917,443 유동성 대체 (53,272,718) 합 계 138,179,786 (4) 보고기간종료일 현재 연결실체의 장ㆍ단기차입금 금융거래 한도약정과 관련하여연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,245,398 30,000,000 SC제일은행 운영대 외 21,767,374 토지 발안공장 토지 31,638,931 94,195,683 한국산업은행 시설대 외 140,593,691 건물 발안공장 건물 24,071,837 기계장치 발안공장 기계장치 39,998,035 토지 시화공장 토지 39,628,097 56,665,670 건물 시화공장 건물 14,664,820 기계장치 시화공장 기계장치 8,908,113 토지및건물 판교연구소 토지 및 건물 17,080,495 18,800,000 신한은행 운영대 외 41,848,600 투자부동산 판교연구소 토지 및 건물 4,837,530 토지및"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "니다. 이 분기연결재무제표는 보고기간종료일인 2022년 9월 30일 현재 유효하거나 조기 도입한 한국채택국제회계기준에 따라 작성되었습니다.분기연결재무제표의 작성에 적용된 중요한 회계정책은 아래에서 설명하는 기준서나 해석서의 도입과 관련된 영향을 제외하고는 2021년 12월 31일로 종료하는 회계연도에 대한 연차연결재무제표 작성 시 채택한 회계정책과 동일합니다. 2022년 1월 1일로 개시하는 회계기간부터 새로 도입된 기준서 및 해석서와 그로 인한 회계정책 변경의 내용은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1037호 '충당부채, 우발부"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "14,833,533 2. 차량운반구 등 14,102,660 11,603,998 합계(1＋2) 29,779,517 26,437,531 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,880,123 6,027,945 7,462,783 5,630,672 1년에서 2년 이하 5,307,354 3,899,943 5,111,400 3,662,806 2년에서 5년 이하 4,565,417 5,097,136 4,384,991 4,874,929 5년 초과 220,943 425,540 213,155 417,642 합 계 17,973,837 15,450,564 17,172,329 14,586,049 31. 특수관계자 거래(1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주)녕하세동과기유한공사DONGJIN ITALIA S.R.L.(주)에스지글로벌 그 밖의 특수관계자 (주)동진첨단소재(주)한국엔티켐PT.Dongjin Indonesia(주)코렉스명부산업(주)(주)미세테크(주)동남케미텍Tokyo Electronic Materials CO.,LTD.UNICELL CO.,LTD.Scarlet Kim & Co.,Inc. (2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다. 1) 재화와 용역의 판매 (단위 : 천원) 구 분 회사명"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "20 10,000,000 은행차입금-원화 신한은행 운용자금 2.49 2022.03.15~2022.03.21 8,000,000 은행차입금-외화 한국산업은행 운용ㆍ시설자금 1.78~6.03 2022.12.28~2028.04.08 31,203,552 은행차입금-외화 신한은행 시설자금 3.21 2022.05.11 618,509 은행차입금-외화 IBK기업은행 시설자금 5 2024.07.15 9,313,000 은행차입금-외화 한국수출입은행 시설자금 1 2027.07.07 12,917,443 유동성 대체 (53,272,718) 합 계 138,179,786 (4) 보고기간종료일 현재 연결실체의 장ㆍ단기차입금 금융거래 한도약정과 관련하여연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,245,398 30,000,000 SC제일은행 운영대 외 21,767,374 토지 발안공장 토지 31,638,931 94,195,683 한국산업은행 시설대 외 140,593,691 건물 발안공장 건물 24,071,837 기계장치 발안공장 기계장치 39,998,035 토지 시화공장 토지 39,628,097 56,665,670 건물 시화공장 건물 14,664,820 기계장치 시화공장 기계장치 8,908,113 토지및건물 판교연구소 토지 및 건물 17,080,495 18,800,000 신한은행 운영대 외 41,848,600 투자부동산 판교연구소 토지 및 건물 4,837,530 토지및"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "니다. 이 분기연결재무제표는 보고기간종료일인 2022년 9월 30일 현재 유효하거나 조기 도입한 한국채택국제회계기준에 따라 작성되었습니다.분기연결재무제표의 작성에 적용된 중요한 회계정책은 아래에서 설명하는 기준서나 해석서의 도입과 관련된 영향을 제외하고는 2021년 12월 31일로 종료하는 회계연도에 대한 연차연결재무제표 작성 시 채택한 회계정책과 동일합니다. 2022년 1월 1일로 개시하는 회계기간부터 새로 도입된 기준서 및 해석서와 그로 인한 회계정책 변경의 내용은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1037호 '충당부채, 우발부"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "14,833,533 2. 차량운반구 등 14,102,660 11,603,998 합계(1＋2) 29,779,517 26,437,531 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,880,123 6,027,945 7,462,783 5,630,672 1년에서 2년 이하 5,307,354 3,899,943 5,111,400 3,662,806 2년에서 5년 이하 4,565,417 5,097,136 4,384,991 4,874,929 5년 초과 220,943 425,540 213,155 417,642 합 계 17,973,837 15,450,564 17,172,329 14,586,049 31. 특수관계자 거래(1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주)녕하세동과기유한공사DONGJIN ITALIA S.R.L.(주)에스지글로벌 그 밖의 특수관계자 (주)동진첨단소재(주)한국엔티켐PT.Dongjin Indonesia(주)코렉스명부산업(주)(주)미세테크(주)동남케미텍Tokyo Electronic Materials CO.,LTD.UNICELL CO.,LTD.Scarlet Kim & Co.,Inc. (2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다. 1) 재화와 용역의 판매 (단위 : 천원) 구 분 회사명"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".07.31 1,000,000 은행차입금-외화 한국산업은행 운용ㆍ시설자금 2.04~6.39 2023.06.30~2028.04.08 52,033,429 은행차입금-외화 IBK기업은행 시설자금 5.00 2023.01.20~2024.07.15 6,449,063 은행차입금-외화 한국수출입은행 시설자금 4.65 2025.01.07~2027.07.07 24,028,605 유동성 대체 (93,540,089) 합 계 112,691,008 (*) 엘지디스플레이로부터 차입한 차입금과 관련하여, 서울보증보험으로부터 지급보증(1,000백만원)을 제공받고 있습니다.(4) 보고기간종료일 현재 연결실체의 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,107,311 30,000,000 SC제일은행 운영대 외 31,548,200 토지 발안공장 토지 31,836,788 89,142,452 한국산업은행 시설대 외 172,139,300 건물 발안공장 건물 23,052,917 기계장치 발안공장 기계장치 48,548,549 토지 시화공장 토지 39,628,097 54,772,874 건물 시화공장 건물 14,067,365 기계장치 시화공장 기계장치 8,024,314 토지및건물 판교연구소 토지 및 건물 16,713,279 18,800,000 신한은행 무역금융 외 42,806,300 투자부동산 판교연구소 토지 및 건물 4,733,527 토지"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일 현재) (단위: 백만원) 성명 (법인명) 관계 계정과목 변동내역 미수이자 비 고 기초 증가 감소 기타(주1) 기말 DONGJIN ITALIA S.R.L. 해외계열회사 장기대여금 257 - - 14 271 4 PT.Dongjin Indonesia 해외계열회사 장기대여금 1,264 - - 69 1,333 5 녕하세동과기유한공사(주2) 해외계열회사 단기대여금 1,261 - 1,261 - - - 합 계 2,782 - 1,261 83 1,604 9 주1) 기타는 외화환산손익 및 해외종속기업의 환율변동으로 인한 증감입니다. 주2) 녕하세동과기유한공사는 당기 중 청산이 왼료되어 처분하였습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 보고기간 종료일 현재 해당사항 없음 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 보고기간종료일 현재 연결실체가 금융기관 등에 할인한 매출채권 중 채무자의 채무불이행시의 소구조건 등으로 대부분의 위험과 보상을 연결실체가 보유하는 경우 금융자산의 제거요건을 충족하지 않아 차입금으로 분류하였습니다. 당분기말 및 전기말 현재 그 금액은 각각 4,983백만원 및 9,716백만원입니다. 나. 채무보증내역 (1) 보고기간종료일 현재 당사가 지급보증과 담보를 제공한 내역은 다음과 같습니다.1) 지급보증 (단위:천원) 피보증처 보증처 보증만기일 실차입금 지급보증금액 PT.Dongjin Indonesia 한국수출입은행 24.03.02 5,379,200 5,379,200 PT.Dongjin Indonesia 신한은행(인도네시아) 28.04.1"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "14,563,007 2. 차량운반구 등 15,918,948 14,734,850 합계(1＋2) 30,287,867 29,297,857 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,881,866 7,977,650 7,369,805 7,555,765 1년에서 2년 이하 4,726,903 4,975,846 4,408,472 4,771,891 2년에서 5년 이하 7,323,235 5,423,808 7,002,584 5,199,069 5년 초과 402,136 413,235 397,573 397,468 합 계 20,334,140 18,790,539 19,178,434 17,924,193 31. 특수관계자 거래(1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주)동남투자자산(주)녕하세동과기유한공사(*1)DONGJIN ITALIA S.R.L.(주)에스지글로벌 그 밖의 특수관계자 (주)동진첨단소재(주)한국엔티켐(*2)PT.Dongjin Indonesia(주)코렉스명부산업(주)(주)미세테크(주)동남케미텍Tokyo Electronic Materials CO.,LTD.UNICELL CO.,LTD.Scarlet Kim & Co.,Inc. (*1) 녕하세동과기유한공사는 당분기 중 청산이 완료되어 처분하였습니다.(*2) (주)한국엔티켐은 2023년 3월 29일 청산되었습니다.(2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".07.31 1,000,000 은행차입금-외화 한국산업은행 운용ㆍ시설자금 2.04~6.39 2023.06.30~2028.04.08 52,033,429 은행차입금-외화 IBK기업은행 시설자금 5.00 2023.01.20~2024.07.15 6,449,063 은행차입금-외화 한국수출입은행 시설자금 4.65 2025.01.07~2027.07.07 24,028,605 유동성 대체 (93,540,089) 합 계 112,691,008 (*) 엘지디스플레이로부터 차입한 차입금과 관련하여, 서울보증보험으로부터 지급보증(1,000백만원)을 제공받고 있습니다.(4) 보고기간종료일 현재 연결실체의 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,107,311 30,000,000 SC제일은행 운영대 외 31,548,200 토지 발안공장 토지 31,836,788 89,142,452 한국산업은행 시설대 외 172,139,300 건물 발안공장 건물 23,052,917 기계장치 발안공장 기계장치 48,548,549 토지 시화공장 토지 39,628,097 54,772,874 건물 시화공장 건물 14,067,365 기계장치 시화공장 기계장치 8,024,314 토지및건물 판교연구소 토지 및 건물 16,713,279 18,800,000 신한은행 무역금융 외 42,806,300 투자부동산 판교연구소 토지 및 건물 4,733,527 토지"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일 현재) (단위: 백만원) 성명 (법인명) 관계 계정과목 변동내역 미수이자 비 고 기초 증가 감소 기타(주1) 기말 DONGJIN ITALIA S.R.L. 해외계열회사 장기대여금 257 - - 14 271 4 PT.Dongjin Indonesia 해외계열회사 장기대여금 1,264 - - 69 1,333 5 녕하세동과기유한공사(주2) 해외계열회사 단기대여금 1,261 - 1,261 - - - 합 계 2,782 - 1,261 83 1,604 9 주1) 기타는 외화환산손익 및 해외종속기업의 환율변동으로 인한 증감입니다. 주2) 녕하세동과기유한공사는 당기 중 청산이 왼료되어 처분하였습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 보고기간 종료일 현재 해당사항 없음 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 보고기간종료일 현재 연결실체가 금융기관 등에 할인한 매출채권 중 채무자의 채무불이행시의 소구조건 등으로 대부분의 위험과 보상을 연결실체가 보유하는 경우 금융자산의 제거요건을 충족하지 않아 차입금으로 분류하였습니다. 당분기말 및 전기말 현재 그 금액은 각각 4,983백만원 및 9,716백만원입니다. 나. 채무보증내역 (1) 보고기간종료일 현재 당사가 지급보증과 담보를 제공한 내역은 다음과 같습니다.1) 지급보증 (단위:천원) 피보증처 보증처 보증만기일 실차입금 지급보증금액 PT.Dongjin Indonesia 한국수출입은행 24.03.02 5,379,200 5,379,200 PT.Dongjin Indonesia 신한은행(인도네시아) 28.04.1"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "14,563,007 2. 차량운반구 등 15,918,948 14,734,850 합계(1＋2) 30,287,867 29,297,857 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,881,866 7,977,650 7,369,805 7,555,765 1년에서 2년 이하 4,726,903 4,975,846 4,408,472 4,771,891 2년에서 5년 이하 7,323,235 5,423,808 7,002,584 5,199,069 5년 초과 402,136 413,235 397,573 397,468 합 계 20,334,140 18,790,539 19,178,434 17,924,193 31. 특수관계자 거래(1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주)동남투자자산(주)녕하세동과기유한공사(*1)DONGJIN ITALIA S.R.L.(주)에스지글로벌 그 밖의 특수관계자 (주)동진첨단소재(주)한국엔티켐(*2)PT.Dongjin Indonesia(주)코렉스명부산업(주)(주)미세테크(주)동남케미텍Tokyo Electronic Materials CO.,LTD.UNICELL CO.,LTD.Scarlet Kim & Co.,Inc. (*1) 녕하세동과기유한공사는 당분기 중 청산이 완료되어 처분하였습니다.(*2) (주)한국엔티켐은 2023년 3월 29일 청산되었습니다.(2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ".07.31 1,000,000 은행차입금-외화 한국산업은행 운용ㆍ시설자금 2.04~6.39 2023.06.30~2028.04.08 52,033,429 은행차입금-외화 IBK기업은행 시설자금 5.00 2023.01.20~2024.07.15 6,449,063 은행차입금-외화 한국수출입은행 시설자금 4.65 2025.01.07~2027.07.07 24,028,605 유동성 대체 (93,540,089) 합 계 112,691,008 (*) 엘지디스플레이로부터 차입한 차입금과 관련하여, 서울보증보험으로부터 지급보증(1,000백만원)을 제공받고 있습니다.(4) 보고기간종료일 현재 연결실체의 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,107,311 30,000,000 SC제일은행 운영대 외 31,548,200 토지 발안공장 토지 31,836,788 89,142,452 한국산업은행 시설대 외 172,139,300 건물 발안공장 건물 23,052,917 기계장치 발안공장 기계장치 48,548,549 토지 시화공장 토지 39,628,097 54,772,874 건물 시화공장 건물 14,067,365 기계장치 시화공장 기계장치 8,024,314 토지및건물 판교연구소 토지 및 건물 16,713,279 18,800,000 신한은행 무역금융 외 42,806,300 투자부동산 판교연구소 토지 및 건물 4,733,527 토지"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일 현재) (단위: 백만원) 성명 (법인명) 관계 계정과목 변동내역 미수이자 비 고 기초 증가 감소 기타(주1) 기말 DONGJIN ITALIA S.R.L. 해외계열회사 장기대여금 257 - - 14 271 4 PT.Dongjin Indonesia 해외계열회사 장기대여금 1,264 - - 69 1,333 5 녕하세동과기유한공사(주2) 해외계열회사 단기대여금 1,261 - 1,261 - - - 합 계 2,782 - 1,261 83 1,604 9 주1) 기타는 외화환산손익 및 해외종속기업의 환율변동으로 인한 증감입니다. 주2) 녕하세동과기유한공사는 당기 중 청산이 왼료되어 처분하였습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 보고기간 종료일 현재 해당사항 없음 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 보고기간종료일 현재 연결실체가 금융기관 등에 할인한 매출채권 중 채무자의 채무불이행시의 소구조건 등으로 대부분의 위험과 보상을 연결실체가 보유하는 경우 금융자산의 제거요건을 충족하지 않아 차입금으로 분류하였습니다. 당분기말 및 전기말 현재 그 금액은 각각 4,983백만원 및 9,716백만원입니다. 나. 채무보증내역 (1) 보고기간종료일 현재 당사가 지급보증과 담보를 제공한 내역은 다음과 같습니다.1) 지급보증 (단위:천원) 피보증처 보증처 보증만기일 실차입금 지급보증금액 PT.Dongjin Indonesia 한국수출입은행 24.03.02 5,379,200 5,379,200 PT.Dongjin Indonesia 신한은행(인도네시아) 28.04.1"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "14,563,007 2. 차량운반구 등 15,918,948 14,734,850 합계(1＋2) 30,287,867 29,297,857 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,881,866 7,977,650 7,369,805 7,555,765 1년에서 2년 이하 4,726,903 4,975,846 4,408,472 4,771,891 2년에서 5년 이하 7,323,235 5,423,808 7,002,584 5,199,069 5년 초과 402,136 413,235 397,573 397,468 합 계 20,334,140 18,790,539 19,178,434 17,924,193 31. 특수관계자 거래(1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주)동남투자자산(주)녕하세동과기유한공사(*1)DONGJIN ITALIA S.R.L.(주)에스지글로벌 그 밖의 특수관계자 (주)동진첨단소재(주)한국엔티켐(*2)PT.Dongjin Indonesia(주)코렉스명부산업(주)(주)미세테크(주)동남케미텍Tokyo Electronic Materials CO.,LTD.UNICELL CO.,LTD.Scarlet Kim & Co.,Inc. (*1) 녕하세동과기유한공사는 당분기 중 청산이 완료되어 처분하였습니다.(*2) (주)한국엔티켐은 2023년 3월 29일 청산되었습니다.(2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "8 76,187,962 은행차입금-외화 신한은행 시설자금 5.39 2026.06.28 3,864,737 은행차입금-외화 JPMORGAN CHASE 은행 시설자금 6.47 2026.08.07~2030.05.07 41,260,800 은행차입금-외화 Skandinaviska Enskilda 은행 시설자금 5.19 2024.01.28~2043.10.02 349,235 유동성 대체 (78,419,882) 합 계 234,570,880 (*) 엘지디스플레이로부터 차입한 차입금과 관련하여, 서울보증보험으로부터 지급보증(1,000백만원)을 제공받고 있습니다.(4) 보고기간종료일 현재 연결실체의 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 19,969,224 30,000,000 SC제일은행 운영대 외 17,000,000 토지 발안공장 토지 31,836,788 88,621,004 한국산업은행 시설대 외 189,740,000 건물 발안공장 건물 22,024,563 기계장치 발안공장 기계장치 106,027,037 토지 시화공장 토지 39,628,097 55,112,623 건물 시화공장 건물 13,469,910 기계장치 시화공장 기계장치 9,009,735 토지및건물 판교연구소 토지 및 건물 16,346,063 18,800,000 신한은행 무역금융 외 50,445,100 투자부동산 판교연구소 토지 및 건물 4,629,524 토"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "준일: 2024년 9월 30일 현재) (단위: 백만원) 성명 (법인명) 관계 계정과목 변동내역 미수이자 비 고 기초 증가 감소 기타(주1) 기말 DONGJIN ITALIA S.R.L. 해외계열회사 장기대여금 272 - - 9 281 3 PT.Dongjin Indonesia 해외계열회사 단기대여금 - 40,902 - (1,314) 39,588 441 PT.Dongjin Indonesia 해외계열회사 장기대여금 1,311 - - 25 1,336 5 합 계 1,583 40,902 - (1,280) 41,205 449 주1) 기타는 외화환산손익 및 해외종속기업의 환율변동으로 인한 증감입니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 보고기간 종료일 현재 해당사항 없음 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 보고기간종료일 현재 연결실체가 금융기관 등에 할인한 매출채권 중 채무자의 채무불이행시의 소구조건 등으로 대부분의 위험과 보상을 연결실체가 보유하는 경우 금융자산의 제거요건을 충족하지 않아 차입금으로 분류하였습니다. 당분기말 및 전기말 현재 그 금액은 각각 4,219백만원 및 5,352백만원입니다. 나. 채무보증내역 (1) 보고기간종료일 현재 당사가 지급보증과 담보를 제공한 내역은 다음과 같습니다.1) 지급보증 (단위:천원) 피보증처 보증처 보증만기일 실차입금 지급보증금액 PT.Dongjin Indonesia 신한은행 (인도네시아) 28.04.15 9,897,000 10,556,800 PT.Dongjin Indonesia Standard Char"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "13,849,380 2. 차량운반구 등 18,454,366 14,632,593 합계(1＋2) 32,419,007 28,481,973 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 9,317,632 7,323,272 8,615,273 6,836,195 1년에서 2년 이하 6,838,027 4,550,341 6,458,725 4,251,349 2년에서 5년 이하 6,404,029 6,721,664 6,116,339 6,440,704 5년 초과 220,000 213,333 215,285 209,545 합 계 22,779,688 18,808,610 21,405,622 17,737,793 32. 특수관계자 거래(1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주)동남투자자산(주)DONGJIN ITALIA S.R.L.(주)에스지글로벌(*) 그 밖의 특수관계자 (주)동진첨단소재PT.Dongjin Indonesia(주)코렉스명부산업(주)(주)미세테크(주)동남케미텍Tokyo Electronic Materials CO.,LTD.UNICELL CO.,LTD.Scarlet Kim & Co.,Inc. (*) (주)에스지글로벌은 당분기 중 파산종결되어 처분하였습니다.(2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다.1)"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "동진쎄미켐",
+          "stock_code": "005290",
+          "corp_code": "00118804",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000617",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "하나은행 운용자금 2.45 2022.10.19 10,000,000 은행차입금-원화 SC제일은행 운용자금 2.33 2021.07.31 17,000,000 은행차입금-외화 한국산업은행 시설자금 2.54~6.03 2021.03.26~2022.12.28 5,796,433 은행차입금-외화 신한은행 시설자금 3.24~3.65 2021.01.12~2022.05.11 2,292,273 은행차입금-외화 IBK기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,383,485 30,000,000 SC제일은행 운영대 외 29,138,000 토지 발안공장 토지 23,092,540 86,105,348 한국산업은행 시설대 외 117,000,967 건물 발안공장 건물 19,937,484 기계장치 발안공장 기계장치 42,662,978 토지 시화공장 토지 39,628,097 57,235,132 한국산업은행 운영대 11,000,000 건물 시화공장 건물 16,412,625 기계장치 시화공장 기계장치 9,090,623 토지및건물 판교연구소 토지 및 건물 17,447,711 18,800,000 신한은행 운영대 외 19,991,700 투자부동산 판교연구소 토지 및 건물 4,941,532 토지및건물 상암동 KGIT센터 23층 토지 및 건물 4,507,379 6,300,000 단기금융자산 원화정기예금 4,200,000 4,200,000 수협은행 금융거래 4,200,000 원화/외화정기예금 6,362,525 6,362,525 신한은행 6,362,525 외화정기예금 94,200 94,200 하나은행 94,200 토지 신암정유 공장용지 2,440,259 7,900,000 한국산업은행 시설자금 2,800,000 건물 신암정유 건물 824,038 한국산업은행 운용자금 1,280,000 구축물외 신암정유 구축물, 기계장치 3,539,227 토지 대만공장 토지 5,183,420 9,454,980 대만은행 운용자금 - 건물 대만공장 건물 1,916,008 유형자산-토지사용권 합비공장 토지사용권 1,582,098 3,133,907 한국산업은행 상하이지점 운용자금 716,018 건물 합비공장 건물 4,344,146 건물 혜주공장 건물 5,668,175 3,470,131 신한은행 심천지점 시설자금 989,185 기계장치 혜주공장 기계장치 2,910,569 5,940,843 건물 복주공장 건물 4,726,864 5,101,578 한국산업은행 상하이지점 시설자금 257,207 기계장치 복주공장 기계장치 933,510 1,892,256 공구와기구 복주공장 공구와기구 152,729 887,952 비품 복주공장 비품 31,209 165,331 차량운반구 복주공장 차량운반구 11,977 49,967 매출채권 BOE(복주경동방광전자기유한공사) 매출채권 6,967,505 6,967,505 중국은행 복청강음개발구지점 운용자금 1,281,210 유형자산-토지사용권 치동 빈강 토지사용권 1,181,734 4,051,570 신한은행 상해포서지점 운용자금 1,690,034 건물 치동공장 건물 4,219,866 합 계 255,394,513 258,113,225 196,801,046 (5) 보고기간종료일 현재 장기 및 단기차입금의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 1년 미만 307,372,802 277,492,410 1년에서 2년 이하 38,642,918 37,261,364 2년에서 5년 이하 61,094,348 51,262,896 5년 초과 12,953,859 2,240,000 합 계 420,063,927 368,256,670 18. 기타유동부채 보고기간종료일 현재 기타유동부채의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 선수금 295,630 286,210 예수금 1,398,533 635,960 선수수익 - 133,521 미지급배당금 43,642 - 유동성장기미지급기술료(*1) 3,865,615 902,680 계약부채(*2) 189,639 267,440 기타(*3) 9,714,918 9,786,048 합 계 15,507,977 12,011,859 (*1) 정부보조금 중 상환의무가 있는 보조금으로, 향후 상환의무 소멸 시 수익으로 계상합니다. (*2) 연결실체가 당기 초 계약부채 잔액 중 당분기에 수익으로 인식한 금액은 267백만원입니다. (*3) 기타는 급여(기타장기종업원급여 포함), 4대 보험료, 퇴직금, 종업원분 지방소득세, 부가세 납부금액 등입니다. 19. 순확정급여부채 (1) 보고기간종료일 현재 확정급여형 퇴직급여제도와 관련하여 재무상태표에 인식된금액은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 확정급여채무의 현재가치 57,978,563 55,584,081 사외적립자산의 공정가치 (36,038,528) (36,835,926) 순확정급여부채 금액 21,940,035 18,748,155 (2) 당분기 및 전분기 중 확정급여채무의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 기초 55,584,081 50,761,808 당기근무원가 4,402,433 4,437,537 이자비용 858,289 639,321 퇴직급여지급액 (2,866,240) (2,452,952) 분기말 57,978,563 53,385,714 (3)",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:21"
+        },
+        {
+          "company": "동진쎄미켐",
+          "stock_code": "005290",
+          "corp_code": "00118804",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000617",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": ". 연결실체는 조기 적용(1차 시행일 2020년 6월 1일 이후 최초로 시작되는 회계연도, 2차 시행일 2021년 4월 1일 이후 최초로 시작되는 회계연도)하였으며, 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. 연결실체는 코로나19와 관련된 임차료 할인 등이 없어 실무적 간편법을 적용하지 않았습니다. 보고기간종료일 현재 제정ㆍ공표되었으나 아직 시행일이 도래하지 아니하였으며, 연결실체가 조기 적용하지 아니한 한국채택국제회계기준의 내역은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정 동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정 동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 동 기준서는 손실부담계약을 식별할 때 계약이행원가의 범위에 대한 원칙을 추가하여 계약이행원가는 계약에 직접 관련되는 원가(증분원가+직접 관련 그 밖의 원가 배분액)임을 명확히 하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1001호 '재무제표 표시' 개정 동 기준서는 '부채의 결제를 연기할 수 있는 무조건적인 권리'는 채무자가 보고기간종료일에 채무관련 계약사항(약정사항)을 준수한다면 채무자에게 부채의 결제를 연기할 권리가 있다는 것을 명확히 하였고, '부채의 결제 연기 가능성과 그에 대한 경영진의 기대'가 부채의 유동성 분류에 영향을 미치지 않음을 명확히 하였습니다. 또한 '부채 결제의 의미와 그 방식의 명확화'에서 부채는 현금 이전, 재화나 용역 제공, 기업 자신의 지분상품 이전을 통해 결제됨을 명확히 하였습니다. 동 기준서는 2023년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 한국채택국제회계기준 연차개선 2018-2020 cycle ● 기업회계기준서 제1101호 '한국채택국제회계기준의 최초채택' 면제규정: (최초채택기업인 종속기업의 자산ㆍ부채 측정)의 적용범위에 자산ㆍ부채뿐만 아니라 누적환산차이도 포함하도록 하는 개정 ● 기업회계기준서 제1109호 '금융상품'의 계약 변경 시 유의적인(10% 이상) 차이가 발생하여 기존 금융부채를 제거하고 새로운 금융부채를 인식할 경우 차입자와 대여자간에 지급하거나 받은 수수료(차입자와 대여자가 서로를 대신하여 지급하거나 받은 수수료 포함)만 새로운 조건에 따른 금융부채현금흐름에 포함한다는 것을 명확히 하는 개정 ● 기업회계기준서 제1116호 '리스'의 적용사례 중 리스개량 변제액 회계처리에 대해 혼란을 줄 수 있는 내용을 삭제한 개정 ● 기업회계기준서 제1041호 '농림어업'은 생물자산 등의 공정가치 측정 시 기업회계기준서 제1113호 '공정가치측정'의 공정가치 측정 원칙과 일관되게 해당자산에 대한세금 관련 현금흐름도 측정 시 포함한다는 것을 명확히 하도록 개정 동 개정사항은 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 연차개선으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. 2.2 회계정책 분기연결재무제표의 작성에 적용된 유의적 회계정책과 계산방법은 주석 2.1에서 설명하는 제ㆍ개정 기준서의 적용으로 인한 변경 및 아래 문단에서 설명하는 사항을 제외하고는 2020년 12월 31일로 종료하는 회계연도에 대한 연차재무제표 작성시 적용된 회계정책이나 계산방법과 동일합니다. 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 내재파생상품 금융상품 또는 기타 주계약에 내재되어 있는 파생상품은 내재파생상품의 위험 및 경제적 특성이 주계약의 위험 및 경제적 특성과 밀접하게 관련되어 있지 않으며 주계약의 공정가치변동을 당기손익으로 인식하지 아니한 경우 주계약과 분리하여 별도의 파생상품으로 회계처리하고 있습니다. 2.4 영업부문 영업부문은 연결실체의 경영진에게 보고되는 보고자료와 동일한 방식으로 보고되고 있습니다. 연결실체의 경영진은 영업부문에 배부될 자원과 영업부문의 성과를 평가하는데 책임이 있습니다. 연결실체의 영업부문은 각각 서로 다른 재화와 용역을 제공하기 위한 전략적 단위입니다. 이러한 영업부문은 서로 다른 기술과 마케팅 전략이 필요하기 때문에 각각 별도의 보고부문으로 구분되었습니다. 경영진은 지역과 재화",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:21"
+        },
+        {
+          "company": "동진쎄미켐",
+          "stock_code": "005290",
+          "corp_code": "00118804",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000617",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자 거래",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "692,402 2. 차량운반구 등 16,433,142 13,677,321 합계(1＋2) 30,838,998 15,369,723 (2) 보고기간종료일 현재 리스부채의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 최소리스료 최소리스료의 공정가치 당분기말 전기말 당분기말 전기말 1년 미만 7,403,917 6,016,854 6,855,765 5,478,279 1년에서 2년 이하 4,989,535 4,450,598 4,641,538 4,099,563 2년에서 5년 이하 7,597,722 3,533,900 7,297,913 3,300,734 5년 초과 422,209 4,018,229 413,294 3,897,107 합 계 20,413,383 18,019,581 19,208,510 16,775,683 32. 특수관계자 거래 (1) 보고기간종료일 현재 특수관계자 내역은 다음과 같습니다. 구 분 회사명 최상위지배기업 동진홀딩스(주) 관계기업 동남산업(주) 녕하세동과기유한공사 DONGJIN ITALIA S.R.L. (주)에스지글로벌 그 밖의 특수관계자 (주)아이노스 (주)한국엔티켐 PT.Dongjin Indonesia (주)코렉스 명부산업(주) (주)미세테크 (주)동남케미텍 Tokyo Electronic Materials CO.,LTD. UNICELL CO.,LTD. Scarlet Kim & Co.,Inc. (2) 당분기 및 전분기 중 지배기업과 종속기업 사이의 거래는 연결시 제거되었으며, 주석으로 공시되지 않습니다. 연결실체와 기타 특수관계자 사이의 거래 내용은 다음과 같습니다. 1) 재화와 용역의 판매 (단위 : 천원) 구 분 회사명 당분기 전분기 매출 기타수익 합 계 매출 기타수익 합 계 최상위지배기업 동진홀딩스(주) - 108,872 108,872 - 301,099 301,099 관계기업 녕하세동과기유한공사 - 93,967 93,967 - 147,400 147,400 DONGJIN ITALIA S.R.L. 533,304 1,650 534,954 182,471 2,093 184,564 동남산업(주) - 1,116 1,116 - 1,004 1,004 (주)에스지글로벌 - 19,208 19,208 - - - 그 밖의 특수관계자 (주)아이노스 327,800 163,310 491,110 619,990 156,010 776,000 PT.Dongjin Indonesia 3,058,610 71,125 3,129,735 679,971 86,290 766,261 (주)코렉스 - 13,500 13,500 - 13,500 13,500 (주)미세테크 25,504 22,852 48,356 4,513 21,965 26,478 명부산업(주) - 31,095 31,095 - 68,935 68,935 (주)동남케미텍 - 3,260 3,260 - 2,878 2,878 Tokyo Electronic Materials CO.,LTD. 803,051 - 803,051 534,627 - 534,627 UNICELL CO.,LTD. 1,114,342 - 1,114,342 690,879 - 690,879 합 계 5,862,611 529,955 6,392,566 2,712,451 801,174 3,513,625 2) 재화와 용역의 구입 (단위 : 천원) 구 분 회사명 당분기 전분기 원ㆍ부재료 기타 합 계 원ㆍ부재료 기타 합 계 최상위지배기업 동진홀딩스(주) 1,066,287 - 1,066,287 3,294,628 - 3,294,628 그 밖의 특수관계자 (주)아이노스 28,676,337 130,716 28,807,053 20,260,030 92,019 20,352,049 PT.Dongjin Indonesia 3,118,497 - 3,118,497 1,609,081 - 1,609,081 (주)코렉스 856,848 24,000 880,848 1,287,596 42,435 1,330,031 (주)미세테크 242,291 138,783 381,074 192,151 16,040 208,191 Tokyo Electronic Materials CO.,LTD. 3,281,148 322,453 3,603,601 1,693,750 317,018 2,010,768 Scarlet Kim & Co.,Inc. - 20,358 20,358 - 21,613 21,613 합 계 37,241,408 636,310 37,877,718 28,337,236 489,125 28,826,361 3) 재화와 용역의 판매 및 구입에서 발생한 채권, 채무 잔액 (단위 : 천원) 구 분 회사명 채권 채무 매출채권 대여금 기타채권 합 계 매입채무 기타채무 합 계 최상위지배기업 동진홀딩스(주) 3,129,751 - 990 3,130,741 - 50,000 50,000 관계기업 녕하세동과기유한공사 3,516,013 1,574,058 4,577,138 9,667,209 - - - DONGJIN ITALIA S.R.L. 902,278 261,669 4,790 1,168,737 - - - (주)에스지글로벌 - - 21,129 21,129 - - - 그 밖의 특수관계자 (주)아이노스 92,403 - 29,040 121,443 3,146,984 39,492 3,186,476 PT.Dongjin Indonesia 3,588,474 1,178,678 4,182,199 8,949,351 - - - (주)코렉스 - - 1,650 1,650 103,884 - 103,884 (주)미세테크 651 - - 651 23,625 48,125 71,750 명부산업(주) - - 200,000 200,000 - - - Tokyo Electronic Materials CO.,LTD. 446,340 - 35,749 482,089 112,436 416 1",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:21"
+        },
+        {
+          "company": "동진쎄미켐",
+          "stock_code": "005290",
+          "corp_code": "00118804",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000617",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "하나은행 운용자금 2.45 2022.10.19 10,000,000 은행차입금-원화 SC제일은행 운용자금 2.33 2021.07.31 17,000,000 은행차입금-외화 한국산업은행 시설자금 2.54~6.03 2021.03.26~2022.12.28 5,796,433 은행차입금-외화 신한은행 시설자금 3.24~3.65 2021.01.12~2022.05.11 2,292,273 은행차입금-외화 IBK기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,383,485 30,000,000 SC제일은행 운영대 외 29,138,000 토지 발안공장 토지 23,092,540 86,105,348 한국산업은행 시설대 외 117,000,967 건물 발안공장 건물 19,937,484 기계장치 발안공장 기계장치 42,662,978 토지 시화공장 토지 39,628,097 57,235,132 한국산업은행 운영대 11,000,000 건물 시화공장 건물 16,412,625 기계장치 시화공장 기계장치 9,090,623 토지및건물 판교연구소 토지 및 건물 17,447,711 18,800,000 신한은행 운영대 외 19,991,700 투자부동산 판교연구소 토지 및 건물 4,941,532 토지및건물 상암동 KGIT센터 23층 토지 및 건물 4,507,379 6,300,000 단기금융자산 원화정기예금 4,200,000 4,200,000 수협은행 금융거래 4,200,000 원화/외화정기예금 6,362,525 6,362,525 신한은행 6,362,525 외화정기예금 94,200 94,200 하나은행 94,200 토지 신암정유 공장용지 2,440,259 7,900,000 한국산업은행 시설자금 2,800,000 건물 신암정유 건물 824,038 한국산업은행 운용자금 1,280,000 구축물외 신암정유 구축물, 기계장치 3,539,227 토지 대만공장 토지 5,183,420 9,454,980 대만은행 운용자금 - 건물 대만공장 건물 1,916,008 유형자산-토지사용권 합비공장 토지사용권 1,582,098 3,133,907 한국산업은행 상하이지점 운용자금 716,018 건물 합비공장 건물 4,344,146 건물 혜주공장 건물 5,668,175 3,470,131 신한은행 심천지점 시설자금 989,185 기계장치 혜주공장 기계장치 2,910,569 5,940,843 건물 복주공장 건물 4,726,864 5,101,578 한국산업은행 상하이지점 시설자금 257,207 기계장치 복주공장 기계장치 933,510 1,892,256 공구와기구 복주공장 공구와기구 152,729 887,952 비품 복주공장 비품 31,209 165,331 차량운반구 복주공장 차량운반구 11,977 49,967 매출채권 BOE(복주경동방광전자기유한공사) 매출채권 6,967,505 6,967,505 중국은행 복청강음개발구지점 운용자금 1,281,210 유형자산-토지사용권 치동 빈강 토지사용권 1,181,734 4,051,570 신한은행 상해포서지점 운용자금 1,690,034 건물 치동공장 건물 4,219,866 합 계 255,394,513 258,113,225 196,801,046 (5) 보고기간종료일 현재 장기 및 단기차입금의 만기내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 1년 미만 307,372,802 277,492,410 1년에서 2년 이하 38,642,918 37,261,364 2년에서 5년 이하 61,094,348 51,262,896 5년 초과 12,953,859 2,240,000 합 계 420,063,927 368,256,670 18. 기타유동부채 보고기간종료일 현재 기타유동부채의 내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 선수금 295,630 286,210 예수금 1,398,533 635,960 선수수익 - 133,521 미지급배당금 43,642 - 유동성장기미지급기술료(*1) 3,865,615 902,680 계약부채(*2) 189,639 267,440 기타(*3) 9,714,918 9,786,048 합 계 15,507,977 12,011,859 (*1) 정부보조금 중 상환의무가 있는 보조금으로, 향후 상환의무 소멸 시 수익으로 계상합니다. (*2) 연결실체가 당기 초 계약부채 잔액 중 당분기에 수익으로 인식한 금액은 267백만원입니다. (*3) 기타는 급여(기타장기종업원급여 포함), 4대 보험료, 퇴직금, 종업원분 지방소득세, 부가세 납부금액 등입니다. 19. 순확정급여부채 (1) 보고기간종료일 현재 확정급여형 퇴직급여제도와 관련하여 재무상태표에 인식된금액은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 확정급여채무의 현재가치 57,978,563 55,584,081 사외적립자산의 공정가치 (36,038,528) (36,835,926) 순확정급여부채 금액 21,940,035 18,748,155 (2) 당분기 및 전분기 중 확정급여채무의 변동내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기 전분기 기초 55,584,081 50,761,808 당기근무원가 4,402,433 4,437,537 이자비용 858,289 639,321 퇴직급여지급액 (2,866,240) (2,452,952) 분기말 57,978,563 53,385,714 (3)",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:24"
+        },
+        {
+          "company": "동진쎄미켐",
+          "stock_code": "005290",
+          "corp_code": "00118804",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000617",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": ". 연결실체는 조기 적용(1차 시행일 2020년 6월 1일 이후 최초로 시작되는 회계연도, 2차 시행일 2021년 4월 1일 이후 최초로 시작되는 회계연도)하였으며, 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. 연결실체는 코로나19와 관련된 임차료 할인 등이 없어 실무적 간편법을 적용하지 않았습니다. 보고기간종료일 현재 제정ㆍ공표되었으나 아직 시행일이 도래하지 아니하였으며, 연결실체가 조기 적용하지 아니한 한국채택국제회계기준의 내역은 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정, '재무보고를 위한 개념체계'에 대한 참조 개정 동 기준서는 개념체계의 대체로 인해 사업결합으로 인수된 것이 아니라 별도로 발생하였더라면 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산'과 기업회계기준해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해 해당 기준서를 적용할 수 있도록 개정하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1016호 '유형자산' 개정 동 기준서는 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가의 회계처리 방법에 대한 문단을 신설하여 시험과정에서 생산된 재화의 순매각금액을 취득원가에서 차감하는 것을 금지하고, 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가를 당기손익으로 인식하도록 개정하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 동 기준서는 손실부담계약을 식별할 때 계약이행원가의 범위에 대한 원칙을 추가하여 계약이행원가는 계약에 직접 관련되는 원가(증분원가+직접 관련 그 밖의 원가 배분액)임을 명확히 하였습니다. 동 기준서는 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 기업회계기준서 제1001호 '재무제표 표시' 개정 동 기준서는 '부채의 결제를 연기할 수 있는 무조건적인 권리'는 채무자가 보고기간종료일에 채무관련 계약사항(약정사항)을 준수한다면 채무자에게 부채의 결제를 연기할 권리가 있다는 것을 명확히 하였고, '부채의 결제 연기 가능성과 그에 대한 경영진의 기대'가 부채의 유동성 분류에 영향을 미치지 않음을 명확히 하였습니다. 또한 '부채 결제의 의미와 그 방식의 명확화'에서 부채는 현금 이전, 재화나 용역 제공, 기업 자신의 지분상품 이전을 통해 결제됨을 명확히 하였습니다. 동 기준서는 2023년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 기준서의 개정으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. - 한국채택국제회계기준 연차개선 2018-2020 cycle ● 기업회계기준서 제1101호 '한국채택국제회계기준의 최초채택' 면제규정: (최초채택기업인 종속기업의 자산ㆍ부채 측정)의 적용범위에 자산ㆍ부채뿐만 아니라 누적환산차이도 포함하도록 하는 개정 ● 기업회계기준서 제1109호 '금융상품'의 계약 변경 시 유의적인(10% 이상) 차이가 발생하여 기존 금융부채를 제거하고 새로운 금융부채를 인식할 경우 차입자와 대여자간에 지급하거나 받은 수수료(차입자와 대여자가 서로를 대신하여 지급하거나 받은 수수료 포함)만 새로운 조건에 따른 금융부채현금흐름에 포함한다는 것을 명확히 하는 개정 ● 기업회계기준서 제1116호 '리스'의 적용사례 중 리스개량 변제액 회계처리에 대해 혼란을 줄 수 있는 내용을 삭제한 개정 ● 기업회계기준서 제1041호 '농림어업'은 생물자산 등의 공정가치 측정 시 기업회계기준서 제1113호 '공정가치측정'의 공정가치 측정 원칙과 일관되게 해당자산에 대한세금 관련 현금흐름도 측정 시 포함한다는 것을 명확히 하도록 개정 동 개정사항은 2022년 1월 1일 이후 최초로 시작되는 회계연도부터 적용하되 조기 적용할 수 있습니다. 동 연차개선으로 인하여 분기연결재무제표에 미치는 유의적 영향은 없습니다. 2.2 회계정책 분기연결재무제표의 작성에 적용된 유의적 회계정책과 계산방법은 주석 2.1에서 설명하는 제ㆍ개정 기준서의 적용으로 인한 변경 및 아래 문단에서 설명하는 사항을 제외하고는 2020년 12월 31일로 종료하는 회계연도에 대한 연차재무제표 작성시 적용된 회계정책이나 계산방법과 동일합니다. 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 내재파생상품 금융상품 또는 기타 주계약에 내재되어 있는 파생상품은 내재파생상품의 위험 및 경제적 특성이 주계약의 위험 및 경제적 특성과 밀접하게 관련되어 있지 않으며 주계약의 공정가치변동을 당기손익으로 인식하지 아니한 경우 주계약과 분리하여 별도의 파생상품으로 회계처리하고 있습니다. 2.4 영업부문 영업부문은 연결실체의 경영진에게 보고되는 보고자료와 동일한 방식으로 보고되고 있습니다. 연결실체의 경영진은 영업부문에 배부될 자원과 영업부문의 성과를 평가하는데 책임이 있습니다. 연결실체의 영업부문은 각각 서로 다른 재화와 용역을 제공하기 위한 전략적 단위입니다. 이러한 영업부문은 서로 다른 기술과 마케팅 전략이 필요하기 때문에 각각 별도의 보고부문으로 구분되었습니다. 경영진은 지역과 재화",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:24"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 372,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "동진쎄미켐",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000617",
+          "note_type": "collateral",
+          "raw_amount": "9,177,786",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "9177786",
+          "context_excerpt": "2~2022.05.11 2,292,273 은행차입금-외화 IBK기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "동진쎄미켐",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000617",
+          "note_type": "collateral",
+          "raw_amount": "31,472,232",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "31472232",
+          "context_excerpt": ",273 은행차입금-외화 IBK기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "동진쎄미켐",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000617",
+          "note_type": "collateral",
+          "raw_amount": "90,764,260",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "90764260",
+          "context_excerpt": "K기업은행 운용ㆍ시설자금 4.75~4.99 2021.07.15~2024.07.15 9,177,786 유동성 대체 (31,472,232) 합 계 90,764,260 (4) 보고기간종료일 현재 장ㆍ단기차입금 금융거래 한도약정과 관련하여 연결실체가 차입처 등에 담보로 제공한 자산의 내역은 다음과 같습니다. (단",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "동진쎄미켐",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000617",
+          "note_type": "collateral",
+          "raw_amount": "20,383,485",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "20383485",
+          "context_excerpt": "단위 : 천원) 담보제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,383,485 30,000,000 SC제일은행 운영대 외 29,138,000 토지 발안공장 토지 23,092,540 86,105,348 한국산업은행 시설대 외",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "동진쎄미켐",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000617",
+          "note_type": "collateral",
+          "raw_amount": "30,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "30000000",
+          "context_excerpt": "제공자산 관련채무 계정 세부내역 장부금액 담보설정금액 담보제공처 관련 차입금 등 장부금액 토지및건물 인천공장 토지 및 건물 20,383,485 30,000,000 SC제일은행 운영대 외 29,138,000 토지 발안공장 토지 23,092,540 86,105,348 한국산업은행 시설대 외 117,000,96",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/동진쎄미켐/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/동진쎄미켐/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/동진쎄미켐/credit_collateral/dongjin_semichem_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/동진쎄미켐/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/동진쎄미켐/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/동진쎄미켐/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

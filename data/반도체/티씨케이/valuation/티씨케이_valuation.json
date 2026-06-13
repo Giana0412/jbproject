@@ -1,0 +1,173 @@
+{
+  "agent": "valuation",
+  "company": {
+    "name": "티씨케이",
+    "ticker": "064760",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "티씨케이의 밸류에이션·희석·회수 가능성 분석 결과, PER 5.00배, PBR 6.14배, EV/EBITDA 12.83배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.2409입니다.",
+  "domain_label": "positive",
+  "domain_signal": 0.24,
+  "metric_snapshots": [
+    {
+      "name": "per",
+      "value": 5.0,
+      "unit": "배",
+      "period": "최신/가용 기간",
+      "formula": "현재주가 / EPS 또는 시가총액 / 순이익",
+      "source_refs": [
+        "data/반도체/티씨케이/valuation/intake/valuation_assumptions.csv"
+      ],
+      "missing": false,
+      "interpretation": "가치평가 배수·공정가치·희석 부담을 비교하는 수치로, peer와 기준이익 가정에 따라 해석이 달라짐"
+    },
+    {
+      "name": "pbr",
+      "value": 6.14,
+      "unit": "배",
+      "period": "최신/가용 기간",
+      "formula": "시가총액 / 자본총계",
+      "source_refs": [
+        "data/반도체/티씨케이/valuation/intake/valuation_market_snapshot.csv"
+      ],
+      "missing": false,
+      "interpretation": "가치평가 배수·공정가치·희석 부담을 비교하는 수치로, peer와 기준이익 가정에 따라 해석이 달라짐"
+    },
+    {
+      "name": "ev_ebitda",
+      "value": 12.83,
+      "unit": "배",
+      "period": "최신/가용 기간",
+      "formula": "기업가치 / EBITDA",
+      "source_refs": [
+        "data/반도체/티씨케이/valuation/intake/peer_multiples.csv"
+      ],
+      "missing": false,
+      "interpretation": "가치평가 배수·공정가치·희석 부담을 비교하는 수치로, peer와 기준이익 가정에 따라 해석이 달라짐"
+    },
+    {
+      "name": "fair_value_floor",
+      "value": 20.0,
+      "unit": "원/주",
+      "period": "최신/원천 JSON",
+      "formula": "보수적 배수 × 기준 이익 / 희석주식수",
+      "source_refs": [
+        "data/반도체/티씨케이/valuation/intake/valuation_fair_value_range.json"
+      ],
+      "missing": false,
+      "interpretation": "가치평가 배수·공정가치·희석 부담을 비교하는 수치로, peer와 기준이익 가정에 따라 해석이 달라짐"
+    },
+    {
+      "name": "fair_value_ceiling",
+      "value": 0.0,
+      "unit": "원/주",
+      "period": "최신/원천 JSON",
+      "formula": "기준 배수 × 기준 이익 / 현재주식수",
+      "source_refs": [
+        "data/반도체/티씨케이/valuation/intake/valuation_fair_value_range.json"
+      ],
+      "missing": false,
+      "interpretation": "가치평가 배수·공정가치·희석 부담을 비교하는 수치로, peer와 기준이익 가정에 따라 해석이 달라짐"
+    },
+    {
+      "name": "dilution_overhang",
+      "value": 0.0,
+      "unit": "%",
+      "period": "최신/원천 JSON",
+      "formula": "잠재신주수 / 현재 발행주식수",
+      "source_refs": [
+        "data/반도체/티씨케이/valuation/intake/valuation_dilution.json"
+      ],
+      "missing": false,
+      "interpretation": "가치평가 배수·공정가치·희석 부담을 비교하는 수치로, peer와 기준이익 가정에 따라 해석이 달라짐"
+    }
+  ],
+  "component_signals": {
+    "per": {
+      "signal": 0.32,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "pbr": {
+      "signal": 0.29,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ev_ebitda": {
+      "signal": 0.07,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "fair_value_floor": {
+      "signal": 0.76,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "fair_value_ceiling": {
+      "signal": 0.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "dilution_overhang": {
+      "signal": -0.0,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "per": 0.15,
+    "pbr": 0.15,
+    "ev_ebitda": 0.17,
+    "fair_value_floor": 0.18,
+    "fair_value_ceiling": 0.18,
+    "dilution_overhang": 0.17
+  },
+  "key_findings": [
+    "PER은 5.00배로, 현재 가격이 순이익의 몇 배로 거래되는지 보여줍니다.",
+    "PBR은 6.14배로, 장부자본 대비 시장가격의 프리미엄을 의미합니다.",
+    "EV/EBITDA는 12.83배로, 차입금 구조를 포함한 기업가치가 영업현금창출력 대비 어느 정도인지 보여줍니다.",
+    "공정가치 하단은 20.00원/주, 상단은 0.00원/주로 역전되어 있어 가치범위 산정의 상·하단 정의를 먼저 재확인해야 합니다.",
+    "희석/오버행은 0.00%로, 잠재주식이나 전환증권이 주당가치에 줄 수 있는 부담을 나타냅니다."
+  ],
+  "key_risks": [
+    "PBR은 6.14배로 높아 자본 대비 프리미엄이 크며, ROE 유지 여부가 핵심 리스크입니다.",
+    "EV/EBITDA는 12.83배로, 영업창출력 대비 기업가치 부담이 커질 수 있는 구간입니다.",
+    "공정가치 상단 0.00원/주이 하단 20.00원/주보다 낮아 산정 로직이나 단위 입력 오류 가능성을 점검해야 합니다.",
+    "PER은 5.00배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "PBR은 6.14배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
+  ],
+  "condition_candidates": [
+    "peer multiple의 기준 기업군 확인",
+    "잠재주식·전환증권·상환전환 조건 확인",
+    "공정가치 산정의 기준 이익과 주식수 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "valuation_agent_model",
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
+}

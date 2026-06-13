@@ -1,0 +1,154 @@
+{
+  "agent": "credit_collateral",
+  "company": {
+    "name": "네패스",
+    "ticker": "033640",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "네패스의 담보·보증·우발채무·신용보강 분석 결과, 담보제공자산 1건, 보증·지급보증 18건, 우발채무·약정 18건를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 neutral, 신호값은 0.0404입니다.",
+  "domain_label": "neutral",
+  "domain_signal": 0.04,
+  "metric_snapshots": [
+    {
+      "name": "pledged_assets",
+      "value": 1.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "담보제공자산 또는 담보 관련 금액/근거",
+      "source_refs": [
+        "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "여신 회수 가능성과 신용보강 수준을 판단하는 담보·보증·약정 관련 근거"
+    },
+    {
+      "name": "guarantees",
+      "value": 18.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "보증·지급보증·신용보강 근거",
+      "source_refs": [
+        "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "여신 회수 가능성과 신용보강 수준을 판단하는 담보·보증·약정 관련 근거"
+    },
+    {
+      "name": "contingent_liabilities",
+      "value": 18.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "우발채무·약정사항 위험 근거",
+      "source_refs": [
+        "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "여신 회수 가능성과 신용보강 수준을 판단하는 담보·보증·약정 관련 근거"
+    },
+    {
+      "name": "collateral_coverage",
+      "value": 100.0,
+      "unit": "%",
+      "period": "최신/원천 JSON",
+      "formula": "담보가치 / 관련 채무",
+      "source_refs": [
+        "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "여신 회수 가능성과 신용보강 수준을 판단하는 담보·보증·약정 관련 근거"
+    },
+    {
+      "name": "covenant_or_commitment_risk",
+      "value": 18.0,
+      "unit": "건",
+      "period": "최신/원천 JSON",
+      "formula": "약정·계약상 제한·의무 리스크",
+      "source_refs": [
+        "data/반도체/네패스/credit_collateral/intake/credit_collateral_intake_manifest.json"
+      ],
+      "missing": false,
+      "interpretation": "여신 회수 가능성과 신용보강 수준을 판단하는 담보·보증·약정 관련 근거"
+    }
+  ],
+  "component_signals": {
+    "pledged_assets": {
+      "signal": 0.1,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "guarantees": {
+      "signal": 0.76,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "contingent_liabilities": {
+      "signal": -0.76,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "collateral_coverage": {
+      "signal": 0.76,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "covenant_or_commitment_risk": {
+      "signal": -0.76,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "pledged_assets": 0.2,
+    "guarantees": 0.18,
+    "contingent_liabilities": 0.19,
+    "collateral_coverage": 0.23,
+    "covenant_or_commitment_risk": 0.19
+  },
+  "key_findings": [
+    "담보제공자산은 1건로, 여신 회수 가능성과 신용보강 수준을 판단하는 근거입니다.",
+    "보증·지급보증은 18건로, 여신 회수 가능성과 신용보강 수준을 판단하는 근거입니다.",
+    "우발채무·약정은 18건로, 여신 회수 가능성과 신용보강 수준을 판단하는 근거입니다.",
+    "담보 커버리지은 100.00%로, 여신 회수 가능성과 신용보강 수준을 판단하는 근거입니다.",
+    "약정·제한조건은 18건로, 여신 회수 가능성과 신용보강 수준을 판단하는 근거입니다."
+  ],
+  "key_risks": [
+    "우발채무·약정은 18건로, 실제 채무로 전환될 수 있어 한도 산정 시 보수적으로 반영해야 합니다.",
+    "약정·제한조건은 18건로, 조기상환·추가담보 요구 가능성과 연결될 수 있습니다.",
+    "담보제공자산은 1건로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "보증·지급보증은 18건로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "우발채무·약정은 18건로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
+  ],
+  "condition_candidates": [
+    "담보 금액·순위·설정 가능 여부 확인",
+    "보증 상대방과 만기 확인",
+    "우발채무의 현실화 가능성 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "credit_collateral_agent_model",
+    "data_coverage": 0.8,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
+}

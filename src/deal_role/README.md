@@ -575,3 +575,24 @@ data/<field>/<company_dir>/deal_role/
 이 결과는 1단계 JB Affiliate Router가 계열사 후보를 만들 때 사용하는 policy_context이며,
 최종 승인 판단은 11개 Specialist Agent, Auditor, Chair 단계에서 수행한다.
 ```
+
+
+---
+
+## v2.0 DMA Role Lens 변경점
+
+이 새 시작용 ZIP에서는 기존 `deal_role`의 deterministic routing 로직을 유지하되, 0단계 산출물이 Auditor Step 4의 DMA 계층에 바로 연결될 수 있도록 다음 필드를 추가했다.
+
+| 필드 | 의미 |
+|---|---|
+| `dma_role_priors` | `role_scores`를 정규화한 R1~R6 role routing prior. 승인 확률이 아니다. |
+| `dma_inputs` | `data_coverage`, `source_authority_score`, `recency_score`, `conflict_count`, `missing_critical_count`, `signal_strength`, `reset_policy` 등 후속 DMA 품질 입력. |
+| `dma_handoff` | Auditor Step 4가 role prior와 품질 입력을 11개 Specialist Agent의 domain_signal과 결합할 때 쓰는 handoff block. |
+| `decision_label_scope` | 0단계가 승인/조건부 승인/유보/부결을 결정하지 않는다는 안전장치. |
+
+### DMA 해석 주의
+
+- `role_confidence`와 `dma_role_priors`는 **업무 역할 분류 신뢰도**이지, 여신 승인 가능성이나 투자 추천 확률이 아니다.
+- 자료가 부족하면 `UNCLASSIFIED_REQUIRES_REVIEW`, 낮은 `data_coverage`, 높은 `missing_critical_count`로 후속 보완을 유도한다.
+- `reset_policy`는 기획안의 “에이전트별 데이터 업데이트 주기에 맞춘 리셋 주기 차별화” 요구를 반영한다.
+- Dynamic Occam's Window는 후속 단계에서 낮은 prior Role을 pruning하는 힌트로만 제공한다. hard-gate 리스크와 그룹 리스크는 임의 제거하지 않는다.

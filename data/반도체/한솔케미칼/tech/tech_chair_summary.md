@@ -1,7 +1,7 @@
 # 한솔케미칼 Tech Chair Compact Summary
 
 ## 1. Chair 반영용 핵심 판단
-- **의견:** 매수
+- **Tech 전문 검토 의견:** 승인
 - **Tech-to-Value:** base 62.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **Peer-adjusted:** 84.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **IP Evidence Composite:** 39.06/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)

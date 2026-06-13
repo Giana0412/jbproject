@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "eugene_tech",
+  "company": "유진테크",
+  "company_name": "유진테크",
+  "field": "반도체",
+  "stock_code": "084370",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:38",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "유진테크 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/유진테크/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/유진테크/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/유진테크/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/유진테크/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/유진테크/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/유진테크/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/유진테크/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 357,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 18
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 357,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 357,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 18,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 357,
+    "amount_candidate_numeric_sum_raw_unit": 833527966923.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 357,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=357"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "01 3,278 0.01 - 이준희 비등기임원 보통주 0 0 10,000 0.04 - 임동규 비등기임원 보통주 0 0 10,000 0.04 - 계 보통주 8,581,901 37.45 8,581,901 37.45 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장 Eugenus, Inc 대표이사 유진태극무역(무석)유한공사 집행동사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2021년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "리스이용자는 코로나19의 직접적인 결과로 발생한 임차료 할인 등이 리스변경에 해당하는지 평가하지 않을 수 있습니다. 이러한 선택을 한 리스이용자는 임차료 할인 등으로 인한 리스료 변동을 그러한 변동이 리스변경이 아닐 경우에 이 기준서가 규정하는 방식과 일관되게 회계처리하여야 합니다. 동 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다. (4) 미적용 제ㆍ개정 기준서 제정 또는 공표되었으나 시행일이 도래하지 않아 회사가 조기에 적용하지 아니한 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서 차감하는 것을 금지하고 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2,372,373 22,372,373 주 당 손 익 1,010 2,258 309 203 희석화주당손익 (*1) 1,010 2,258 309 203 (*1) 당사는 희석성 잠재적 보통주를 발행하지 않았습니다. 그러므로 희석 효과가 발생하지 않아 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)495,191 (-)507,955 (-)543,669 (-)543,669 가중평균유통보통주식수 22,420,851 22,408,087 22,372,373 22,372,373 30. 특수관계자와의 거래내역 (1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 해산 및 청산 합의 당사와 한국남동발전(주)은 에콜라이트의 해산 및 청산절차에 합의하였습니다. 2021년 2월 청산종결되었습니다. (3) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 181,479 882,555 234,091 778,000 퇴 직 급 여 39,584 83,215 36,373 143,668 합 계 221,063 965,770 270,464 921,668 31. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "01 3,278 0.01 - 이준희 비등기임원 보통주 0 0 10,000 0.04 - 임동규 비등기임원 보통주 0 0 10,000 0.04 - 계 보통주 8,581,901 37.45 8,581,901 37.45 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장 Eugenus, Inc 대표이사 유진태극무역(무석)유한공사 집행동사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2021년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "리스이용자는 코로나19의 직접적인 결과로 발생한 임차료 할인 등이 리스변경에 해당하는지 평가하지 않을 수 있습니다. 이러한 선택을 한 리스이용자는 임차료 할인 등으로 인한 리스료 변동을 그러한 변동이 리스변경이 아닐 경우에 이 기준서가 규정하는 방식과 일관되게 회계처리하여야 합니다. 동 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다. (4) 미적용 제ㆍ개정 기준서 제정 또는 공표되었으나 시행일이 도래하지 않아 회사가 조기에 적용하지 아니한 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서 차감하는 것을 금지하고 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2,372,373 22,372,373 주 당 손 익 1,010 2,258 309 203 희석화주당손익 (*1) 1,010 2,258 309 203 (*1) 당사는 희석성 잠재적 보통주를 발행하지 않았습니다. 그러므로 희석 효과가 발생하지 않아 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)495,191 (-)507,955 (-)543,669 (-)543,669 가중평균유통보통주식수 22,420,851 22,408,087 22,372,373 22,372,373 30. 특수관계자와의 거래내역 (1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 해산 및 청산 합의 당사와 한국남동발전(주)은 에콜라이트의 해산 및 청산절차에 합의하였습니다. 2021년 2월 청산종결되었습니다. (3) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 181,479 882,555 234,091 778,000 퇴 직 급 여 39,584 83,215 36,373 143,668 합 계 221,063 965,770 270,464 921,668 31. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "01 3,278 0.01 - 이준희 비등기임원 보통주 0 0 10,000 0.04 - 임동규 비등기임원 보통주 0 0 10,000 0.04 - 계 보통주 8,581,901 37.45 8,581,901 37.45 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장 Eugenus, Inc 대표이사 유진태극무역(무석)유한공사 집행동사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2021년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "리스이용자는 코로나19의 직접적인 결과로 발생한 임차료 할인 등이 리스변경에 해당하는지 평가하지 않을 수 있습니다. 이러한 선택을 한 리스이용자는 임차료 할인 등으로 인한 리스료 변동을 그러한 변동이 리스변경이 아닐 경우에 이 기준서가 규정하는 방식과 일관되게 회계처리하여야 합니다. 동 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다. (4) 미적용 제ㆍ개정 기준서 제정 또는 공표되었으나 시행일이 도래하지 않아 회사가 조기에 적용하지 아니한 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서 차감하는 것을 금지하고 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "2,372,373 22,372,373 주 당 손 익 1,010 2,258 309 203 희석화주당손익 (*1) 1,010 2,258 309 203 (*1) 당사는 희석성 잠재적 보통주를 발행하지 않았습니다. 그러므로 희석 효과가 발생하지 않아 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)495,191 (-)507,955 (-)543,669 (-)543,669 가중평균유통보통주식수 22,420,851 22,408,087 22,372,373 22,372,373 30. 특수관계자와의 거래내역 (1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 해산 및 청산 합의 당사와 한국남동발전(주)은 에콜라이트의 해산 및 청산절차에 합의하였습니다. 2021년 2월 청산종결되었습니다. (3) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 181,479 882,555 234,091 778,000 퇴 직 급 여 39,584 83,215 36,373 143,668 합 계 221,063 965,770 270,464 921,668 31. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3,278 0.01 3,278 0.01 - 백준호 비등기임원 보통주 1,695 0.01 1,895 0.01 - 계 보통주 8,330,531 36.35 8,330,731 36.35 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장Eugenus, Inc 이사회 의장유진태극무역(무석)유한공사 집행동사주식회사 스튜디오브이아이 대표이사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2022년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "연결재무제표는 보고기간말 현재 유효한 한국채택국제회계기준에 따라 작성되었으며, 분기연결재무제표를 작성하기 위하여 채택한 중요한 회계정책은 별도의 언급이 없는 한 전기 연차연결재무제표 작성시 채택한 회계정책과 동일하게 적용되었습니다. 분기연결재무제표 작성을 위하여 채택한 중요한 회계정책은 다음과 같습니다. (1) 회계정책의 변경과 공시 1) 연결기업이 채택한 제ㆍ개정 기준서 연결기업이 2022년 1월 1일 이후 개시하는 회계기간부터 적용한 제ㆍ개정 기준서 및해석서는 다음과 같습니다. (가) 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용됩니다. 상기 개정 내용이 연결재무제표에 미치는 유의적인 영향은 없습니다. (나) 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 이로 인해 당기손익에 포함한 매각금액과 원가를 공시하도록 요구하고 있습니다. 동 개"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "0,851 22,408,087 주 당 손 익 392 1,789 1,010 2,258 희석화주당손익 (*1) 392 1,789 1,010 2,258 (*1) 당사는 희석성 잠재적 보통주를 발행하지 않았습니다. 그러므로 희석 효과가 발생하지 않아 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)606,605 (-)531,728 (-)495,191 (-)507,955 가중평균유통보통주식수 22,309,437 22,384,314 22,420,851 22,408,087 29. 특수관계자와의 거래내역(1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 194,265 708,910 181,479 882,555 퇴 직 급 여 181,560 305,112 39,584 83,215 주 식 보 상 비 용 21,188 21,188 - - 합 계 397,013 1,035,210 221,063 965,770 30. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이며, 자본구조를 주기적으로 검토하여 자본비용을 최소화할 수 있는 최적의 자본구조를"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3,278 0.01 3,278 0.01 - 백준호 비등기임원 보통주 1,695 0.01 1,895 0.01 - 계 보통주 8,330,531 36.35 8,330,731 36.35 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장Eugenus, Inc 이사회 의장유진태극무역(무석)유한공사 집행동사주식회사 스튜디오브이아이 대표이사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2022년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "연결재무제표는 보고기간말 현재 유효한 한국채택국제회계기준에 따라 작성되었으며, 분기연결재무제표를 작성하기 위하여 채택한 중요한 회계정책은 별도의 언급이 없는 한 전기 연차연결재무제표 작성시 채택한 회계정책과 동일하게 적용되었습니다. 분기연결재무제표 작성을 위하여 채택한 중요한 회계정책은 다음과 같습니다. (1) 회계정책의 변경과 공시 1) 연결기업이 채택한 제ㆍ개정 기준서 연결기업이 2022년 1월 1일 이후 개시하는 회계기간부터 적용한 제ㆍ개정 기준서 및해석서는 다음과 같습니다. (가) 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용됩니다. 상기 개정 내용이 연결재무제표에 미치는 유의적인 영향은 없습니다. (나) 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 이로 인해 당기손익에 포함한 매각금액과 원가를 공시하도록 요구하고 있습니다. 동 개"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "0,851 22,408,087 주 당 손 익 392 1,789 1,010 2,258 희석화주당손익 (*1) 392 1,789 1,010 2,258 (*1) 당사는 희석성 잠재적 보통주를 발행하지 않았습니다. 그러므로 희석 효과가 발생하지 않아 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)606,605 (-)531,728 (-)495,191 (-)507,955 가중평균유통보통주식수 22,309,437 22,384,314 22,420,851 22,408,087 29. 특수관계자와의 거래내역(1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 194,265 708,910 181,479 882,555 퇴 직 급 여 181,560 305,112 39,584 83,215 주 식 보 상 비 용 21,188 21,188 - - 합 계 397,013 1,035,210 221,063 965,770 30. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이며, 자본구조를 주기적으로 검토하여 자본비용을 최소화할 수 있는 최적의 자본구조를"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3,278 0.01 3,278 0.01 - 백준호 비등기임원 보통주 1,695 0.01 1,895 0.01 - 계 보통주 8,330,531 36.35 8,330,731 36.35 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장Eugenus, Inc 이사회 의장유진태극무역(무석)유한공사 집행동사주식회사 스튜디오브이아이 대표이사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2022년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "연결재무제표는 보고기간말 현재 유효한 한국채택국제회계기준에 따라 작성되었으며, 분기연결재무제표를 작성하기 위하여 채택한 중요한 회계정책은 별도의 언급이 없는 한 전기 연차연결재무제표 작성시 채택한 회계정책과 동일하게 적용되었습니다. 분기연결재무제표 작성을 위하여 채택한 중요한 회계정책은 다음과 같습니다. (1) 회계정책의 변경과 공시 1) 연결기업이 채택한 제ㆍ개정 기준서 연결기업이 2022년 1월 1일 이후 개시하는 회계기간부터 적용한 제ㆍ개정 기준서 및해석서는 다음과 같습니다. (가) 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용됩니다. 상기 개정 내용이 연결재무제표에 미치는 유의적인 영향은 없습니다. (나) 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 이로 인해 당기손익에 포함한 매각금액과 원가를 공시하도록 요구하고 있습니다. 동 개"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "0,851 22,408,087 주 당 손 익 392 1,789 1,010 2,258 희석화주당손익 (*1) 392 1,789 1,010 2,258 (*1) 당사는 희석성 잠재적 보통주를 발행하지 않았습니다. 그러므로 희석 효과가 발생하지 않아 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)606,605 (-)531,728 (-)495,191 (-)507,955 가중평균유통보통주식수 22,309,437 22,384,314 22,420,851 22,408,087 29. 특수관계자와의 거래내역(1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 194,265 708,910 181,479 882,555 퇴 직 급 여 181,560 305,112 39,584 83,215 주 식 보 상 비 용 21,188 21,188 - - 합 계 397,013 1,035,210 221,063 965,770 30. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이며, 자본구조를 주기적으로 검토하여 자본비용을 최소화할 수 있는 최적의 자본구조를"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3,278 0.01 3,278 0.01 - 백준호 비등기임원 보통주 1,895 0.01 1,895 0.01 - 계 보통주 8,330,731 36.35 8,335,731 36.37 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장Eugenus, Inc 이사회 의장유진태극무역(무석)유한공사 집행동사주식회사 스튜디오브이아이 대표이사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2023년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- - - 합 계 28,615,402 - - - 1,629,365 68,864 - (*) 전기말 현재 종속기업 Eugenus Inc.에 대한 매출채권에 대하여 대손충당금을 설정하고 있으며, 이와 관련하여 당분기 중 인식한 대손상각비는 (-)28,369천원입니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 가. 공시사항의 진행·변경상황 및 주주총회 현황 보고서 작성기준일 기준 금융감독원 및 한국거래소 공시를 통해 공시한 사항에 대한 진행ㆍ변경상황은 아래와 같습니다. 신고일자 제목 신고내용 신고사항의 진행상황 2022.03.15 단일판매ㆍ공급계약 체결 반도체장비 공급 계약 체결 납품완료 2022.08.10 단일판매ㆍ공급계약 체결 반도체장비 공급 계약 체결 납품완료 2. 우발부채 등에 관한 사항 2-1. 중요한 소송사건 ※ 해당사항 없습니다. 2-2. 견질 또는 담보용 어음 ㆍ 수표현황 (기준일 : 2023.09.30) (단위 : 매, 백만원 ) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - ※ 해당사항 없습니다. 2-3. 채무보증 현황 (1) 계약이행보증 당사의 종속기업인 Eugenus Inc가 건물 임차계약을 이행하지 못할 경우, 당사가 건물 임차료를 부담하게 됩니다. 임대차 양수인 임대인 보증금액 보증내용 보증기간 Eugenus Inc. 美 WH SILICON VALLEY III LP 8,753백만원(＄6,509천) 임대차 계약 이행보증 2017-11-16 ~2024-01-31 당분기말 현재 10"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "384,314 주 당 손 익 73 895 392 1,789 희석화주당손익 (*1) 73 895 392 1,789 (*1) 보유하고 있는 희석성 잠재적 보통주는 주식매수선택권이 있으며, 보고기간 중 잠재적보통주는 희석화효과가 발생하지 아니하므로 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)693,450 (-)696,369 (-)606,605 (-)531,728 가중평균유통보통주식수 22,222,592 22,219,673 22,309,437 22,384,314 29. 특수관계자와의 거래내역 (1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 198,150 656,149 194,265 708,910 퇴 직 급 여 35,292 140,370 181,560 305,112 주 식 보 상 비 용 19,891 59,023 21,188 21,188 합 계 253,333 855,542 397,013 1,035,210 30. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이며, 자본구조를 주기적으로 검토하여 자본비용을 최소화할 수 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3,278 0.01 3,278 0.01 - 백준호 비등기임원 보통주 1,895 0.01 1,895 0.01 - 계 보통주 8,330,731 36.35 8,335,731 36.37 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장Eugenus, Inc 이사회 의장유진태극무역(무석)유한공사 집행동사주식회사 스튜디오브이아이 대표이사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2023년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- - - 합 계 28,615,402 - - - 1,629,365 68,864 - (*) 전기말 현재 종속기업 Eugenus Inc.에 대한 매출채권에 대하여 대손충당금을 설정하고 있으며, 이와 관련하여 당분기 중 인식한 대손상각비는 (-)28,369천원입니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 가. 공시사항의 진행·변경상황 및 주주총회 현황 보고서 작성기준일 기준 금융감독원 및 한국거래소 공시를 통해 공시한 사항에 대한 진행ㆍ변경상황은 아래와 같습니다. 신고일자 제목 신고내용 신고사항의 진행상황 2022.03.15 단일판매ㆍ공급계약 체결 반도체장비 공급 계약 체결 납품완료 2022.08.10 단일판매ㆍ공급계약 체결 반도체장비 공급 계약 체결 납품완료 2. 우발부채 등에 관한 사항 2-1. 중요한 소송사건 ※ 해당사항 없습니다. 2-2. 견질 또는 담보용 어음 ㆍ 수표현황 (기준일 : 2023.09.30) (단위 : 매, 백만원 ) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - ※ 해당사항 없습니다. 2-3. 채무보증 현황 (1) 계약이행보증 당사의 종속기업인 Eugenus Inc가 건물 임차계약을 이행하지 못할 경우, 당사가 건물 임차료를 부담하게 됩니다. 임대차 양수인 임대인 보증금액 보증내용 보증기간 Eugenus Inc. 美 WH SILICON VALLEY III LP 8,753백만원(＄6,509천) 임대차 계약 이행보증 2017-11-16 ~2024-01-31 당분기말 현재 10"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "384,314 주 당 손 익 73 895 392 1,789 희석화주당손익 (*1) 73 895 392 1,789 (*1) 보유하고 있는 희석성 잠재적 보통주는 주식매수선택권이 있으며, 보고기간 중 잠재적보통주는 희석화효과가 발생하지 아니하므로 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)693,450 (-)696,369 (-)606,605 (-)531,728 가중평균유통보통주식수 22,222,592 22,219,673 22,309,437 22,384,314 29. 특수관계자와의 거래내역 (1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 198,150 656,149 194,265 708,910 퇴 직 급 여 35,292 140,370 181,560 305,112 주 식 보 상 비 용 19,891 59,023 21,188 21,188 합 계 253,333 855,542 397,013 1,035,210 30. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이며, 자본구조를 주기적으로 검토하여 자본비용을 최소화할 수 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "3,278 0.01 3,278 0.01 - 백준호 비등기임원 보통주 1,895 0.01 1,895 0.01 - 계 보통주 8,330,731 36.35 8,335,731 36.37 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장Eugenus, Inc 이사회 의장유진태극무역(무석)유한공사 집행동사주식회사 스튜디오브이아이 대표이사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2023년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- - - 합 계 28,615,402 - - - 1,629,365 68,864 - (*) 전기말 현재 종속기업 Eugenus Inc.에 대한 매출채권에 대하여 대손충당금을 설정하고 있으며, 이와 관련하여 당분기 중 인식한 대손상각비는 (-)28,369천원입니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 가. 공시사항의 진행·변경상황 및 주주총회 현황 보고서 작성기준일 기준 금융감독원 및 한국거래소 공시를 통해 공시한 사항에 대한 진행ㆍ변경상황은 아래와 같습니다. 신고일자 제목 신고내용 신고사항의 진행상황 2022.03.15 단일판매ㆍ공급계약 체결 반도체장비 공급 계약 체결 납품완료 2022.08.10 단일판매ㆍ공급계약 체결 반도체장비 공급 계약 체결 납품완료 2. 우발부채 등에 관한 사항 2-1. 중요한 소송사건 ※ 해당사항 없습니다. 2-2. 견질 또는 담보용 어음 ㆍ 수표현황 (기준일 : 2023.09.30) (단위 : 매, 백만원 ) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - ※ 해당사항 없습니다. 2-3. 채무보증 현황 (1) 계약이행보증 당사의 종속기업인 Eugenus Inc가 건물 임차계약을 이행하지 못할 경우, 당사가 건물 임차료를 부담하게 됩니다. 임대차 양수인 임대인 보증금액 보증내용 보증기간 Eugenus Inc. 美 WH SILICON VALLEY III LP 8,753백만원(＄6,509천) 임대차 계약 이행보증 2017-11-16 ~2024-01-31 당분기말 현재 10"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "384,314 주 당 손 익 73 895 392 1,789 희석화주당손익 (*1) 73 895 392 1,789 (*1) 보유하고 있는 희석성 잠재적 보통주는 주식매수선택권이 있으며, 보고기간 중 잠재적보통주는 희석화효과가 발생하지 아니하므로 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)693,450 (-)696,369 (-)606,605 (-)531,728 가중평균유통보통주식수 22,222,592 22,219,673 22,309,437 22,384,314 29. 특수관계자와의 거래내역 (1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 198,150 656,149 194,265 708,910 퇴 직 급 여 35,292 140,370 181,560 305,112 주 식 보 상 비 용 19,891 59,023 21,188 21,188 합 계 253,333 855,542 397,013 1,035,210 30. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이며, 자본구조를 주기적으로 검토하여 자본비용을 최소화할 수 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1 0 0.00 - 임현석 비등기임원 보통주 0 0.00 5,000 0.02 - 안정수 비등기임원 보통주 0 0.00 10,000 0.04 - 계 보통주 8,334,731 36.37 8,323,321 36.32 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장Eugenus, Inc 이사회 의장유진태극무역(무석)유한공사 집행동사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2024년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- 109,100 일반투자 - - - - - - - 단순투자 - - - - - - - 계 - 3 3 102,600 6,500 - 109,100 ※상세 현황은 '상세표-3. 타법인출자 현황(상세)' 참조 X. 대주주 등과의 거래내용 1. 대주주등에 대한 신용공여 등 가. 특수관계자와의 거래내용 ※ Ⅲ.재무에 관한 사항 5.재무제표 주석의 29. 특수관계자의 거래내역을 참조하시기 바랍니다. 2. 대주주와의 자산양수도 등- 해당사항 없습니다. 3. 대주주와의 영업거래- 해당사항 없습니다. 4. 대주주 이외의 이해관계자와의 거래 ※ Ⅲ.재무에 관한 사항 5.재무제표 주석의 29. 특수관계자의 거래내역을 참조하시기 바랍니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 - 2. 우발부채 등에 관한 사항 2-1. 소송사건 계류법원 원고 피고 사건명 원고소가 서울중앙지방법원 가부시키가이샤 코쿠사이 엘렉트릭 외 1명 유진테크 특허권침해금지 등 청구의 소 12억원 보고기간 후 당사가 피고로 제기된 소송사건은 4건(소송가액 총 12억원)입니다. 당사는 법률대리인을 선임하였으며, 현재시점에서 소송에 대한 결과를 합리적으로 예측할수 없습니다. 2-2. 견질 또는 담보용 어음 ㆍ 수표현황 (기준일 : 2024.09.30) (단위 : 매, 백만원 ) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - ※ 해당사항 없습니다. 2-3. 채무보증 현황 (1) 계약이행보증 당사의 종속기업인 Eugenus Inc가 건물 임차계약을 이행하"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "00 8,374,407 (-)49,748 8,324,659 (2) 당분기말과 전기말 현재 매출채권의 약정회수기일기준 연령분석은 다음과 같습니다. (단위:천원) 구 분 당분기말 전기말 180일이내 17,788,326 8,270,197 180~365일 117,472 - 365일 이상 - - 합 계 17,905,798 8,270,197 (3) 당분기말과 전기말 현재 매출채권 및 기타채권을 기대손실모형에 따라 그룹별로 채권을 평가하였습니다. (단위:천원) 매출채권 및 기타채권 당분기말 전기말 Group1 30,840 8,291 Group2 12,374,349 8,366,116 Group3 5,532,375 - 합계 17,937,564 8,374,407 (*) 거래상대방은 다음과 같이 구분하였습니다.Group1 - 특수관계자Group2 - 과거 부도경험이 없는 기존 거래처Group3 - 당분기 신규 거래처 (4) 매출채권의 대손충당금 변동내역 (단위:천원) 구분 당분기 전기 특수관계자 기타 특수관계자 기타 기초금액 - 49,748 - 333,928 대손상각비(*1) - (-)31,084 - (-)284,184 환율변동으로 인한 차이 - - - 4 보고기간말 금액 - 18,664 - 49,748 (*1) 손상된 채권에 대한 충당금 설정 및 차감액은 손익계산서의 판매비와관리비에 포함되어 있으며, 회사가 보유하고 있는 담보는 없습니다. 10. 기타비금융자산당분기말과 전기말 현재 기타비유동비금융자산 및 기타유동비금융자산의 내역은 다음과 같습니다. (단위:천원) 계정과목 당분기말 전기말 비유동 유동 비유동 유동 선급금 - 1,"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "유진테크",
+          "stock_code": "084370",
+          "corp_code": "00531014",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000802",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "Y",
+          "excerpt": "01 3,278 0.01 - 이준희 비등기임원 보통주 0 0 10,000 0.04 - 임동규 비등기임원 보통주 0 0 10,000 0.04 - 계 보통주 8,581,901 37.45 8,581,901 37.45 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장 Eugenus, Inc 대표이사 유진태극무역(무석)유한공사 집행동사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2021년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄평용 8,229,307 37.87 특별관계자의 변동(임원선임) - 2015년 04월 17일 엄평용 8,496,402 37.98 자사주상여금, 특별관계자의 변동(임원선임) - 2015년 12월 29일 엄평용 8,494,376 37.97 특별관계자의 변동 - 2016년 06월 30일 엄평용 8,700,438 37.97 특별관계자의 변동 - 2016년 09월 30일 엄평용 8,683,299 37.89 특별관계자의 변동 및 장내매도 - 2016년 12월 30일 엄평용 8,693,299 37.93 특별관계자의 소유주식수 변동 - 2017년 09월 29일 엄평용 8,693,299 37.93 특별관계자의 변동 - 2018년 03월 30일 엄평용 8,600,456 37.53 특별관계자의 변동 - 2019년 03월 29일 엄평용 8,603,679 37.54 특별관계자의 변동 - 2019년 09월 30일 엄평용 8,608,879 37.56 특별관계자의 변동 - 2020년 03월 31일 엄평용 8,600,157 37.52 특별관계자의 변동 - 2020년 09월 29일 엄평용 8,584,785 37.45 특별관계자의 변동 - 2021년 03월 31일 엄평용 8,591,901 37.49 특별관계자의 변동 - 2021년 09월 30일 엄평용 8,581,901 37.45 특별관계자 및 소유주식수 변동 - ※ 최대주주및 특수관계인의 변동일은 [주식등의 대량보유상황보고서]의 제출일 기준임. ※ 소유주식수 및 지분율은 최대주주 및 특수관계인을 포함하여 기재함. 4. 주식의 분포 주식 소유현황 (기준일 : 2021년 09월 30일 ) (단위 : 주) 구분 주주명 소유주식수 지분율(%) 비고 5% 이상 주주 엄평용 8,154,164 35.58 - 국민연금공단 1,278,956 5.58 - 우리사주조합 - - - 소액주주현황 (기준일 : 2021년 09월 30일 ) (단위 : 주) 구 분 주주 소유주식 비 고 소액 주주수 전체 주주수 비율 (%) 소액 주식수 총발행 주식수 비율 (%) 소액주주 26,075 26,123 99.82 8,951,546 22,422,373 39.92 - ※ 총발행주식수는 당분기말 현재 의결권 있는 발행주식 총수입니다. 5. 주가 및 주식거래실적 가. 국내증권시장(최근 6개월 주가 및 주식거래실적) (단위 : 원, 주) 종 류 2021.04 2021.05 2021.06 2021.07 2021.08 2021.09 보통주 최고 53,800 49,050 49,000 47,500 49,850 46,150 최저 46,800 44,450 43,450 42,700 41,050 40,050 월간거래량 5,689,004 5,353,177 4,392,945 4,969,335 5,827,107 2,842,180 ※ 자료출처 : 한국거래소 ※ 최고가, 최저가는 종가 기준입니다. 나. 해외증권시장 보고서 제출일 현재 해당사항 없습니다. VIII. 임원 및 직원 등에 관한 사항 1. 임원 및 직원 등의 현황 가. 임원의 현황 당사의 임원은 총 28명으로 등기임원 4명, 비등기임원 24명 입니다. 임원 현황 (기준일 : 2021년 09월 30일 ) (단위 : 주) 성명 성별 출생년월 직위 등기임원 여부 상근 여부 담당 업무 주요경력 소유주식수 최대주주와의 관계 재직기간 임기 만료일 의결권 있는 주식 의결권 없는 주식 엄평용 남 1957.09 대표이사/회장 사내이사 상근 경영총괄 -광운대학교 응용전자공학과 -현대전자산업 -Teradyne Korea -Brooks Automation Canada -현) (주)유진테크 대표이사/회장 (연임 7회) 8,154,164 - 본인 2000.01~ 현재 2024.03.26 남기만 남 1957.09 사외이사 사외이사 비상근 사외이사 -동국대 대학원 박사과정 수료 -산업통상자원부 무역정책관 -한국반도체산업협회 상근부회장 -현) (주)유진테크 사외이사 - - - 2021.03~ 현재 2024.03.26 강석진 남 1959.02 감사 감사 상근 감사 -서울대학교 대학원 정치학과 -서울신문 편집국장 -현) (주)유진테크 감사",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:57:00"
+        },
+        {
+          "company": "유진테크",
+          "stock_code": "084370",
+          "corp_code": "00531014",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000802",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "리스이용자는 코로나19의 직접적인 결과로 발생한 임차료 할인 등이 리스변경에 해당하는지 평가하지 않을 수 있습니다. 이러한 선택을 한 리스이용자는 임차료 할인 등으로 인한 리스료 변동을 그러한 변동이 리스변경이 아닐 경우에 이 기준서가 규정하는 방식과 일관되게 회계처리하여야 합니다. 동 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다. (4) 미적용 제ㆍ개정 기준서 제정 또는 공표되었으나 시행일이 도래하지 않아 회사가 조기에 적용하지 아니한 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서 차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' (개정) - 손실부담계약: 계약이행원가 개정 기준서는 손실부담계약을 식별할 때 계약이행원가는 계약을 이행하는 데 드는 증분원가와 계약을 이행하는 데 직접 관련되는 그 밖의 원가 배분액으로 구성됨을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1001호 '재무제표 표시' (개정) - 부채의 유동·비유동 분류 부채의 분류는 기업이 보고기간 후 적어도 12개월 이상 부채의 결제를 연기할 권리의 행사 가능성에 영향을 받지 않으며, 부채가 비유동부채로 분류되는 기준을 충족한다면, 경영진이 보고기간 후 12개월 이내에 부채의 결제를 의도하거나 예상하더라도, 또는 보고기간말과 재무제표 발행승인일 사이에 부채를 결제하더라도 비유동부채로 분류합니다. 또한, 부채를 유동 또는 비유동으로 분류할 때 부채의 결제조건에 자기지분상품의 이전도 포함되나, 복합금융상품에서 자기지분상품으로 결제하는 옵션이 지분상품으로 분류되고 동 옵션을 부채와 분리하여 인식된 경우는 제외됩니다. 동 개정사항은 2023년 1월 1일 이후 시작하는 회계연도부터 적용하며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 한국채택국제회계기준 2018-2020 연차개선 기업회계기준서 제1109호 '금융상품': 금융부채 제거 목적의 10% 테스트관련 수수료에 차입자와 대여자 사이에서 지급하거나 수취한 수수료(상대방을 대신하여 지급하거나 수취한 수수료 포함)만 포함된다는 개정내용을 포함하여 기업회계기준서 제1101호 '한국채택국제회계기준의 최초 채택': 최초채택기업인 종속기업, 기업회계기준서 제1116호 '리스': 리스인센티브, 기업회계기준서 제1041호 '농림어업': 공정가치 측정에 대한 일부 개정내용이 있습니다. 동 연차개선은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. 3. 영업부문 (1) 연결기업의 영업부문은 수익을 창출하고 비용을 발생시키는 사업활동을 영위하는 식별 가능한 구성단위로서 부문에 배분될 자원에 대한 의사결정과 성과평가를 위하여 최고영업의사결정자가 주기적으로 검토하는 내부 보고자료에 기초하여 부문을 구분하고 있습니다. 이에 따라 영업부문은 반도체 장비 제조 및 판매와 반도체용 산업가스의 충전, 제조,정제 및 판매를 사업으로 하는 2개의 영업부문으로 구분하고 있습니다. 연결기업의 사업부문 현황을 요약하면 아래와 같습니다. 사업부문 회사명 주요 제품 주요 고객 반도체장비 (주)유진테크 Eugenus Inc 유진태극무역(무석)유한공사 반도체 전공정 장비 SK하이닉스 삼성전자 반도체용 산업가스 (주)이지티엠 반도체용 산업가스 제조 반도체 전공정 소재 제조 SK 하이닉스 2) 영업부문의 당기손익, 자산 및 부채정보는 다음과 같습니다. 2-1) 당분기 (단위:천원) 구 분 반도체장비 (*) 반도체용 산업가스 합계 매출액 237,804,074 10,128,282 247,932,356 영업이익 58,752,356 5,525,610 64,277,966 감가상각비 및 무형자산상각비 8,285,078 726,233 9,011,311 이자수익 454,619 47,878 502,497 이자비용 111,901 115,670 227,571 법인세비용 19,228,009 870,334 20,098,343 당기순이익 48,248,487 5,236,316 53,484,803 총자산 330,485,821 36,933,286 367,419,107 총부채 60,549,641 5,715",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:57:00"
+        },
+        {
+          "company": "유진테크",
+          "stock_code": "084370",
+          "corp_code": "00531014",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000802",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "2,372,373 22,372,373 주 당 손 익 1,010 2,258 309 203 희석화주당손익 (*1) 1,010 2,258 309 203 (*1) 당사는 희석성 잠재적 보통주를 발행하지 않았습니다. 그러므로 희석 효과가 발생하지 않아 희석주당손익은 기본주당손익과 동일합니다. (*2) 가중평균유통주식수의 산정내역은 다음과 같습니다. (주) 가중평균 유통주식수의 계산 구 분 당분기 전분기 3개월 누적 3개월 누적 기초보통유통주식수 22,916,042 22,916,042 22,916,042 22,916,042 자기주식수 (-)495,191 (-)507,955 (-)543,669 (-)543,669 가중평균유통보통주식수 22,420,851 22,408,087 22,372,373 22,372,373 30. 특수관계자와의 거래내역 (1) 당분기와 전기 중 특수관계자와의 거래내역은 없습니다. (2) 해산 및 청산 합의 당사와 한국남동발전(주)은 에콜라이트의 해산 및 청산절차에 합의하였습니다. 2021년 2월 청산종결되었습니다. (3) 당분기와 전분기 중 주요 경영진에 대한 보상은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 181,479 882,555 234,091 778,000 퇴 직 급 여 39,584 83,215 36,373 143,668 합 계 221,063 965,770 270,464 921,668 31. 위험관리의 목적 및 정책 (1) 자본위험관리 연결기업의 자본위험관리 목적은 계속기업으로서의 존속능력을 유지하며 주주 및 이해관계인들에게 이익을 극대화시키는 것이며, 자본구조를 주기적으로 검토하여 자본비용을 최소화할 수 있는 최적의 자본구조를 유지할 수 있도록 하는 것입니다. 연결기업의 자본구조는 차입금에서 현금및현금성자산을 차감한 순차입금과 자본으로 구성되어 있으며, 연결기업의 전반적인 자본위험 관리 정책은 전기와 동일합니다. 한편, 당분기말 및 전기말 현재 연결기업의 자본위험관리를 하고 있는 항목은 다음과 같습니다. (단위:천원) 구 분 당분기말 전기말 장ㆍ단기차입금 (a) 11,849 2,740,185 차감 현금및현금성자산 41,335,749 22,886,138 장ㆍ단기금융상품 90,139,243 68,733,462 소계 (b) 131,474,992 91,619,600 순차입금 (a-b) (-)131,463,143 (-)88,879,415 자본총계 301,154,302 249,002,536 (2) 금융위험관리 연결기업의 위험관리활동은 주로 재무적 성과에 영향을 미치는 환위험, 유동성위험, 신용위험, 이자율위험 등의 잠재적 위험을 식별하여 발생가능한 위험을 허용가능한 수준으로 감소, 제거 및 회피함으로써, 안정적이고 지속적인 경영성과를 창출할 수 있도록 지원하고, 동시에 재무구조 개선 및 자금운영의 효율성 제고를 통해 금융비용을 절감함으로써 연결기업 경쟁력 제고에 기여하는 데 그 목적이 있습니다. 1) 환위험관리 연결기업의 기능통화인 원화 외의 통화로 표시되는 매출채권 및 매입채무와 관련하여 환위험에 노출되어 있습니다. 환포지션이 발생되는 주요 통화로는 USD, JPY 등이 있습니다.연결기업의 환위험관리의 목표는 환율변동으로 인한 불확실성과 손익의 변동을 최소화 하여 안정적인 재무활동을 지속하는 데 있습니다. 연결기업의 기본적인 외환관리의 목적은 위험회피로써 투기목적의 외환매매는 엄격히 금하고 있습니다 당분기말과 전기말 현재 기능통화 이외의 외화로 표시된 화폐성자산 및 부채의 원화표시장부금액은 다음과 같습니다. (단위:천원) 구 분 당분기말 전기말 자산 부채 자산 부채 USD 72,959,722 21,446,098 69,227,613 3,082,341 JPY - 2,521,021 - 1,833,858 CNY 35,213 9,934 28,014 16,777 합 계 72,994,935 23,977,053 69,255,627 4,932,976 당분기와 전기에 적용된 환율은 다음과 같습니다. 구 분 기말 환율 당분기말 전기말 USD 1,184.90 1,088.00 JPY 10.5818 10.5426 CNY 183.03 170.88 연결기업은 내부적으로 외화 대비 원화 환율 변동에 대한 환위험을 정기적으로 측정하고 있습니다. 당분기말과 전기말 현재 다른 변수가 모두 동일하다고 가정할 경우, 각 외화에 대한 기능통화의 환율 10% 변동시 자본 및 손익에 미치는 영향은 다음과 같습니다. (단위:천원) 구 분 당분기말 전기말 10% 상승시 10% 하락시 10% 상승시 10% 하락시 USD 5,151,362 (-)5,151,362 6,614,527 (-)6,614,527 JPY (-)252,102 252,102 (-)183,386 183,386 CNY 2,528 (-)2,528 1,124 (-)1,124 합 계 4,901,788 (-)4,901,788 6,432,265 (-)6,432,265 상기 민감도 분석은 보고기간 종료일 현재 기능통화 이외의 외화로 표시된 화폐성자산 및 부채를 대상으로 하였습니다. 2) 유동성위험관리 유동성위험이란 연결기업의 경영환경 및 외부환경의 악화로 인하여 연결기업이 금융부채에 관련된의무를 적기에 이행하는데 어려움을 겪게 될 위험을 의미합니다. 연결기업은 유동성위험을 관리하기 위하여 장ㆍ단기 자금관리계획을 수립하고 자금수지를 지속적으로 검토하여 금융자산과 금융부채의 만기구조를 연결시키며 관리하고 있습니다. 연결기업의 경영진은 영업활동에 의한 현금흐름과 금융자산의 현금유입으로 금융부채를 상환 가능하다고 판단하고 있습니다. 당분기말과 전기말 현재 연결기업의 유동성 위험분석내용은 다음과 같습니다 (단위:천원) 구 분 장부금액 1년 이내 1년초과~ 5년이내 합 계",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:57:00"
+        },
+        {
+          "company": "유진테크",
+          "stock_code": "084370",
+          "corp_code": "00531014",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000802",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "Y",
+          "excerpt": "01 3,278 0.01 - 이준희 비등기임원 보통주 0 0 10,000 0.04 - 임동규 비등기임원 보통주 0 0 10,000 0.04 - 계 보통주 8,581,901 37.45 8,581,901 37.45 - 우선주 - - - - - 2. 최대주주의 주요경력 최대주주 성명 주요경력 직위 경력사항 겸임현황 엄평용 회장 現. 주식회사 유진테크 대표이사 / 회장 주식회사 이지티엠 이사회 의장 Eugenus, Inc 대표이사 유진태극무역(무석)유한공사 집행동사 3. 최대주주 및 특수관계인의 주식소유 변동내역 최대주주 변동내역 (기준일 : 2021년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 42.89 임원선임, 장내매도 - 2010년 04월 09일 엄평용 5,277,431 40.96 무상신주취득, 장내매도, 주식배당 - 2010년 05월 20일 엄평용 5,139,901 39.90 장내매도 - 2012년 03월 02일 엄평용 5,183,316 37.95 특별관계자의 변동 및 장내처분 - 2014년 04월 03일 엄평용 8,217,207 37.82 특별관계자의 변동 및 무상신주취득, 장내처분 - 2014년 07월 22일 엄평용 8,229,307 37.87 특별관계자의 변동(임원선임) - 2015년 04월 17일 엄평용 8,496,402 37.98 자사주상여금, 특별관계자의 변동(임원선임) - 2015년 12월 29일 엄평용 8,494,376 37.97 특별관계자의 변동 - 2016년 06월 30일 엄평용 8,700,438 37.97 특별관계자의 변동 - 2016년 09월 30일 엄평용 8,683,299 37.89 특별관계자의 변동 및 장내매도 - 2016년 12월 30일 엄평용 8,693,299 37.93 특별관계자의 소유주식수 변동 - 2017년 09월 29일 엄평용 8,693,299 37.93 특별관계자의 변동 - 2018년 03월 30일 엄평용 8,600,456 37.53 특별관계자의 변동 - 2019년 03월 29일 엄평용 8,603,679 37.54 특별관계자의 변동 - 2019년 09월 30일 엄평용 8,608,879 37.56 특별관계자의 변동 - 2020년 03월 31일 엄평용 8,600,157 37.52 특별관계자의 변동 - 2020년 09월 29일 엄평용 8,584,785 37.45 특별관계자의 변동 - 2021년 03월 31일 엄평용 8,591,901 37.49 특별관계자의 변동 - 2021년 09월 30일 엄평용 8,581,901 37.45 특별관계자 및 소유주식수 변동 - ※ 최대주주및 특수관계인의 변동일은 [주식등의 대량보유상황보고서]의 제출일 기준임. ※ 소유주식수 및 지분율은 최대주주 및 특수관계인을 포함하여 기재함. 4. 주식의 분포 주식 소유현황 (기준일 : 2021년 09월 30일 ) (단위 : 주) 구분 주주명 소유주식수 지분율(%) 비고 5% 이상 주주 엄평용 8,154,164 35.58 - 국민연금공단 1,278,956 5.58 - 우리사주조합 - - - 소액주주현황 (기준일 : 2021년 09월 30일 ) (단위 : 주) 구 분 주주 소유주식 비 고 소액 주주수 전체 주주수 비율 (%) 소액 주식수 총발행 주식수 비율 (%) 소액주주 26,075 26,123 99.82 8,951,546 22,422,373 39.92 - ※ 총발행주식수는 당분기말 현재 의결권 있는 발행주식 총수입니다. 5. 주가 및 주식거래실적 가. 국내증권시장(최근 6개월 주가 및 주식거래실적) (단위 : 원, 주) 종 류 2021.04 2021.05 2021.06 2021.07 2021.08 2021.09 보통주 최고 53,800 49,050 49,000 47,500 49,850 46,150 최저 46,800 44,450 43,450 42,700 41,050 40,050 월간거래량 5,689,004 5,353,177 4,392,945 4,969,335 5,827,107 2,842,180 ※ 자료출처 : 한국거래소 ※ 최고가, 최저가는 종가 기준입니다. 나. 해외증권시장 보고서 제출일 현재 해당사항 없습니다. VIII. 임원 및 직원 등에 관한 사항 1. 임원 및 직원 등의 현황 가. 임원의 현황 당사의 임원은 총 28명으로 등기임원 4명, 비등기임원 24명 입니다. 임원 현황 (기준일 : 2021년 09월 30일 ) (단위 : 주) 성명 성별 출생년월 직위 등기임원 여부 상근 여부 담당 업무 주요경력 소유주식수 최대주주와의 관계 재직기간 임기 만료일 의결권 있는 주식 의결권 없는 주식 엄평용 남 1957.09 대표이사/회장 사내이사 상근 경영총괄 -광운대학교 응용전자공학과 -현대전자산업 -Teradyne Korea -Brooks Automation Canada -현) (주)유진테크 대표이사/회장 (연임 7회) 8,154,164 - 본인 2000.01~ 현재 2024.03.26 남기만 남 1957.09 사외이사 사외이사 비상근 사외이사 -동국대 대학원 박사과정 수료 -산업통상자원부 무역정책관 -한국반도체산업협회 상근부회장 -현) (주)유진테크 사외이사 - - - 2021.03~ 현재 2024.03.26 강석진 남 1959.02 감사 감사 상근 감사 -서울대학교 대학원 정치학과 -서울신문 편집국장 -현) (주)유진테크 감사",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:57:03"
+        },
+        {
+          "company": "유진테크",
+          "stock_code": "084370",
+          "corp_code": "00531014",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000802",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "리스이용자는 코로나19의 직접적인 결과로 발생한 임차료 할인 등이 리스변경에 해당하는지 평가하지 않을 수 있습니다. 이러한 선택을 한 리스이용자는 임차료 할인 등으로 인한 리스료 변동을 그러한 변동이 리스변경이 아닐 경우에 이 기준서가 규정하는 방식과 일관되게 회계처리하여야 합니다. 동 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다. (4) 미적용 제ㆍ개정 기준서 제정 또는 공표되었으나 시행일이 도래하지 않아 회사가 조기에 적용하지 아니한 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서 차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' (개정) - 손실부담계약: 계약이행원가 개정 기준서는 손실부담계약을 식별할 때 계약이행원가는 계약을 이행하는 데 드는 증분원가와 계약을 이행하는 데 직접 관련되는 그 밖의 원가 배분액으로 구성됨을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1001호 '재무제표 표시' (개정) - 부채의 유동·비유동 분류 부채의 분류는 기업이 보고기간 후 적어도 12개월 이상 부채의 결제를 연기할 권리의 행사 가능성에 영향을 받지 않으며, 부채가 비유동부채로 분류되는 기준을 충족한다면, 경영진이 보고기간 후 12개월 이내에 부채의 결제를 의도하거나 예상하더라도, 또는 보고기간말과 재무제표 발행승인일 사이에 부채를 결제하더라도 비유동부채로 분류합니다. 또한, 부채를 유동 또는 비유동으로 분류할 때 부채의 결제조건에 자기지분상품의 이전도 포함되나, 복합금융상품에서 자기지분상품으로 결제하는 옵션이 지분상품으로 분류되고 동 옵션을 부채와 분리하여 인식된 경우는 제외됩니다. 동 개정사항은 2023년 1월 1일 이후 시작하는 회계연도부터 적용하며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. - 한국채택국제회계기준 2018-2020 연차개선 기업회계기준서 제1109호 '금융상품': 금융부채 제거 목적의 10% 테스트관련 수수료에 차입자와 대여자 사이에서 지급하거나 수취한 수수료(상대방을 대신하여 지급하거나 수취한 수수료 포함)만 포함된다는 개정내용을 포함하여 기업회계기준서 제1101호 '한국채택국제회계기준의 최초 채택': 최초채택기업인 종속기업, 기업회계기준서 제1116호 '리스': 리스인센티브, 기업회계기준서 제1041호 '농림어업': 공정가치 측정에 대한 일부 개정내용이 있습니다. 동 연차개선은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 동 개정으로 인해 재무제표에 미치는 유의적인 영향은 없을 것으로 예상하고 있습니다. 3. 영업부문 (1) 연결기업의 영업부문은 수익을 창출하고 비용을 발생시키는 사업활동을 영위하는 식별 가능한 구성단위로서 부문에 배분될 자원에 대한 의사결정과 성과평가를 위하여 최고영업의사결정자가 주기적으로 검토하는 내부 보고자료에 기초하여 부문을 구분하고 있습니다. 이에 따라 영업부문은 반도체 장비 제조 및 판매와 반도체용 산업가스의 충전, 제조,정제 및 판매를 사업으로 하는 2개의 영업부문으로 구분하고 있습니다. 연결기업의 사업부문 현황을 요약하면 아래와 같습니다. 사업부문 회사명 주요 제품 주요 고객 반도체장비 (주)유진테크 Eugenus Inc 유진태극무역(무석)유한공사 반도체 전공정 장비 SK하이닉스 삼성전자 반도체용 산업가스 (주)이지티엠 반도체용 산업가스 제조 반도체 전공정 소재 제조 SK 하이닉스 2) 영업부문의 당기손익, 자산 및 부채정보는 다음과 같습니다. 2-1) 당분기 (단위:천원) 구 분 반도체장비 (*) 반도체용 산업가스 합계 매출액 237,804,074 10,128,282 247,932,356 영업이익 58,752,356 5,525,610 64,277,966 감가상각비 및 무형자산상각비 8,285,078 726,233 9,011,311 이자수익 454,619 47,878 502,497 이자비용 111,901 115,670 227,571 법인세비용 19,228,009 870,334 20,098,343 당기순이익 48,248,487 5,236,316 53,484,803 총자산 330,485,821 36,933,286 367,419,107 총부채 60,549,641 5,715",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:57:03"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 357,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "유진테크",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000802",
+          "note_type": "collateral",
+          "raw_amount": "2009",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2009",
+          "context_excerpt": "변동내역 최대주주 변동내역 (기준일 : 2021년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.5",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "유진테크",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000802",
+          "note_type": "collateral",
+          "raw_amount": "3,408,609",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "3408609",
+          "context_excerpt": "준일 : 2021년 09월 30일 ) (단위 : 주, %) 변동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "유진테크",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000802",
+          "note_type": "collateral",
+          "raw_amount": "2009",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2009",
+          "context_excerpt": "동일 최대주주명 소유주식수 지분율 변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "유진테크",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000802",
+          "note_type": "collateral",
+          "raw_amount": "3,510,864",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "3510864",
+          "context_excerpt": "변동원인 비 고 2009년 02월 27일 엄평용 3,408,609 42.50 보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "유진테크",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000802",
+          "note_type": "collateral",
+          "raw_amount": "2009",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2009",
+          "context_excerpt": "보유주식의 담보제공사항 보고 - 2009년 06월 30일 엄평용 3,510,864 42.58 보유주식의 담보제공계약 해지보고 및 주식배당 - 2009년 09월 11일 엄평용 3,470,166 42.09 임원퇴임, 신규취득(자사주상여금) - 2009년 10월 21일 엄평용 3,536,393 4",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/유진테크/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/유진테크/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/유진테크/credit_collateral/eugene_tech_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/유진테크/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/유진테크/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/유진테크/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

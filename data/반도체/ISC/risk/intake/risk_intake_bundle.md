@@ -4,7 +4,7 @@
 - intake_version: risk_intake_v1.20_internal_control_no_weakness_guard
 - company_dir: isc
 - stock_code: 095340
-- collection_window: 20210101 ~ 20260606
+- collection_window: 20210101 ~ 20260612
 - domain_label_preview: caution
 - domain_signal_preview: -0.65
 
@@ -52,25 +52,25 @@
 
 ## Metric Snapshots
 ### audit_opinion
-- value: 17 events_or_snippets
+- value: 14 events_or_snippets
 - missing: False
 - risk_label: neutral
 - interpretation: watch_keyword_or_source_ref_found
 - matched_keywords: 감사의견, 내부회계관리제도, 부적정, 의견거절, 적정의견
 ### going_concern
-- value: 10 events_or_snippets
+- value: 9 events_or_snippets
 - missing: False
 - risk_label: neutral
 - interpretation: watch_keyword_or_source_ref_found
 - matched_keywords: 계속기업, 유동성 위험, 중요한 불확실성
 ### litigation
-- value: 19 events_or_snippets
+- value: 14 events_or_snippets
 - missing: False
 - risk_label: caution
 - interpretation: elevated_risk_evidence_found
-- matched_keywords: 분쟁, 소송, 우발부채, 우발채무, 피소
+- matched_keywords: 분쟁, 소송, 우발부채, 피소
 ### sanction
-- value: 3 events_or_snippets
+- value: 2 events_or_snippets
 - missing: False
 - risk_label: neutral
 - interpretation: watch_keyword_or_source_ref_found
@@ -93,13 +93,13 @@
 - interpretation: elevated_risk_evidence_found
 - matched_keywords: 기재정정, 정정 전, 정정 후, 첨부정정
 ### internal_control_weakness_events
-- value: 10 events_or_snippets
+- value: 7 events_or_snippets
 - missing: False
 - risk_label: neutral
 - interpretation: watch_keyword_or_source_ref_found
-- matched_keywords: 내부통제, 내부회계관리제도, 내부회계관리제도 운영보고서
+- matched_keywords: 내부통제, 내부회계관리제도
 ### financing_overhang_events
-- value: 15 events_or_snippets
+- value: 10 events_or_snippets
 - missing: False
 - risk_label: neutral
 - interpretation: watch_keyword_or_source_ref_found
@@ -115,21 +115,22 @@
 - internal_control_weakness_event_collection: 정상_내부회계_실제취약점_evidence_확인
 - unfaithful_disclosure_direct_evidence: 정상_직접_evidence_미검출
 - trading_halt_warning_direct_evidence: 직접_evidence_확인
-- kind_dynamic_table_collection: 정상_동적테이블_행단위_검증_verified_no_match
+- kind_dynamic_table_collection: 미실행
 - sanction_actual_case_filter: 정상_섹션제목은_watch_처리
 - audit_internal_control_standard_phrase_filter: 정상_표준문구는_watch_처리
 - regular_disclosure_noise_filter: 정상_정기공시_단어내부오탐_watch처리
 - hard_gate_precision_filter: 정상_기술적거래정지_확정사건분리
 
 ## Key Findings
-- elevated risk evidence 9건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.
-- DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.
+- elevated risk evidence 8건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.
+- DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.
 - KIND/KRX source_ref 2개를 risk source map에 연결했습니다.
-- KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.
 - 제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.
 - 내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.
 - 정정공시·재무제표 재작성 관련 정보품질 이벤트 9건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.
-- 내부회계관리제도 실제 취약점 관련 이벤트 10건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다.
+- 내부회계관리제도 실제 취약점 관련 이벤트 7건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다.
 
 ## Data Gaps / Followups
 - 직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure
+- KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.
+- KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다.

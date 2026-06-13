@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "유진테크",
+    "company_dir": "eugene_tech",
+    "stock_code": "084370",
+    "ticker": "084370.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 196100.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": 0.473328,
+    "relative_return_vs_benchmark_1m": 0.600727,
+    "return_3m": 0.581582,
+    "relative_return_vs_benchmark_3m": 0.676389,
+    "return_6m": 1.434107,
+    "relative_return_vs_benchmark_6m": 1.329988,
+    "return_12m": 5.090928,
+    "relative_return_vs_benchmark_12m": 4.67893,
+    "ma20_gap": 0.415169,
+    "ma60_gap": 0.476397,
+    "trading_value_ma20": 42774442880.0,
+    "trading_value_ma60": 32594207480.0,
+    "beta_120d": 1.410685,
+    "corr_120d": 0.662587,
+    "price_to_52w_high": 0.0,
+    "price_to_52w_low": 5.043143
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.473328,
+      "return_3m": 0.581582,
+      "return_6m": 1.434107,
+      "return_12m": 5.090928
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.600727,
+      "relative_return_vs_benchmark_3m": 0.676389,
+      "relative_return_vs_benchmark_6m": 1.329988,
+      "relative_return_vs_benchmark_12m": 4.67893
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 42774442880.0,
+      "trading_value_ma60": 32594207480.0
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.410685,
+      "corr_120d": 0.662587
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "agent": "market_agent",
+  "status": "READY_WITH_MARKET_INTAKE",
+  "created_at": "2026-06-12T20:09:07",
+  "company": "한미반도체",
+  "company_dir": "hanmi",
+  "field": "반도체",
+  "domain_label": "neutral",
+  "domain_signal": 0.23,
+  "input_manifest_count": 13,
+  "market_primary_files": {
+    "market_price_timeseries_csv": "data/반도체/한미반도체/market/intake/market_price_timeseries.csv",
+    "market_metrics_csv": "data/반도체/한미반도체/market/intake/market_metrics.csv",
+    "market_attention_events_csv": "data/반도체/한미반도체/market/intake/market_attention_events.csv",
+    "market_normalized_json": "data/반도체/한미반도체/market/intake/market_normalized.json",
+    "market_source_map_json": "data/반도체/한미반도체/market/intake/market_source_map.json"
+  },
+  "market_csv_input_context": {
+    "csv_enrichment_version": "market_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "price_timeseries_csv": "data/반도체/한미반도체/market/intake/market_price_timeseries.csv",
+      "metrics_csv": "data/반도체/한미반도체/market/intake/market_metrics.csv",
+      "attention_events_csv": "data/반도체/한미반도체/market/intake/market_attention_events.csv"
+    },
+    "market_metrics_loaded_count": 18,
+    "price_series_features": {
+      "price_history_rows": 1330,
+      "last_close": 361000.0,
+      "return_1m": -0.0437086092715232,
+      "return_3m": 0.1552,
+      "return_6m": 1.97119341563786,
+      "return_12m": 3.277251184834123,
+      "moving_average_gap_20d": 0.17322066948326298,
+      "moving_average_gap_60d": 0.16520522889881106,
+      "trading_value_ma20": 473913715525.0,
+      "trading_value_ma60": 375933451450.0,
+      "beta_120d": 1.3343471961870474,
+      "corr_120d": 0.6032159543889899
+    },
+    "attention_features": {
+      "attention_source_status": "csv_events_loaded",
+      "news_count_30d": 1,
+      "news_count_90d": 1,
+      "attention_event_rows": 1,
+      "attention_spike_30d": false,
+      "abnormal_attention_flag": false
+    },
+    "mapped_values": {
+      "return_1m": -0.0437086092715232,
+      "return_3m": 0.1552,
+      "return_6m": 1.9803994617633869,
+      "return_12m": 3.2905037228532183,
+      "relative_return_vs_benchmark_3m_as_peer_proxy": -0.2928734827156476,
+      "ma20_gap": 0.1732206694832629,
+      "ma60_gap": 0.165205228898811,
+      "beta_120d": 1.3430279715306848,
+      "corr_120d": 0.6231922477609185,
+      "trading_value_ma20": 473913715525.0,
+      "trading_value_ma60": 375933451450.0
+    }
+  },
+  "output_files": {
+    "packet_json": "data/반도체/한미반도체/market/market_agent_packet.json",
+    "summary_json": "data/반도체/한미반도체/market/market_agent_summary.json",
+    "packet_md": "data/반도체/한미반도체/market/market_agent_packet.md",
+    "compat_packet_json": "data/반도체/한미반도체/market/hanmi_market_agent_packet.json"
+  },
+  "decision_label_scope": "market_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
+}

@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "이엔에프테크놀로지",
+    "company_dir": "enf_tech",
+    "stock_code": "102710",
+    "ticker": "102710.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 52000.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": 0.013645,
+    "relative_return_vs_benchmark_1m": 0.141044,
+    "return_3m": -0.108062,
+    "relative_return_vs_benchmark_3m": -0.013254,
+    "return_6m": 0.104084,
+    "relative_return_vs_benchmark_6m": -3.5e-05,
+    "return_12m": 0.810162,
+    "relative_return_vs_benchmark_12m": 0.398164,
+    "ma20_gap": 0.137296,
+    "ma60_gap": 0.015873,
+    "trading_value_ma20": 7016445105.0,
+    "trading_value_ma60": 7182046696.666667,
+    "beta_120d": 1.095833,
+    "corr_120d": 0.729527,
+    "price_to_52w_high": -0.170654,
+    "price_to_52w_low": 0.824561
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.013645,
+      "return_3m": -0.108062,
+      "return_6m": 0.104084,
+      "return_12m": 0.810162
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.141044,
+      "relative_return_vs_benchmark_3m": -0.013254,
+      "relative_return_vs_benchmark_6m": -3.5e-05,
+      "relative_return_vs_benchmark_12m": 0.398164
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 7016445105.0,
+      "trading_value_ma60": 7182046696.666667
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.095833,
+      "corr_120d": 0.729527
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

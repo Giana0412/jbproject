@@ -1,23 +1,192 @@
 {
   "agent": "finance",
-  "company_name": "미코",
-  "industry_type": "CFS",
-  "summary": "미코는 2024년 매출이 39.5% 성장하며 큰 폭의 회복세를 보였으나, 영업이익률은 17.5%로 이전 연도 대비 하락했습니다. 2024년 순이익은 흑자 전환했으나, 부채비율이 161.4%로 매우 높은 수준을 유지하고 있습니다. 최근 1개월 주가는 변동성이 큰 흐름을 보이며, 연간 MDD 또한 높은 수준을 기록하고 있습니다.",
-  "key_thesis": [
-    "2024년 매출성장률이 39.5%로 크게 증가하며 외형 성장을 재개했습니다.",
-    "2024년 순이익이 765억 원으로 흑자 전환하며 수익성 개선 가능성을 보여주었습니다.",
-    "2024년 영업이익률이 17.5%로 이전 연도 대비 하락했으나, 여전히 높은 수준을 유지하고 있습니다.",
-    "2024년 ROE가 14.4%로 양수 전환하며 자본 효율성이 개선되었습니다.",
-    "2024년 FCF가 -890억 원으로 큰 폭의 마이너스를 기록했으나, 이는 대규모 CAPEX 집행에 따른 것으로 해석될 수 있습니다.",
-    "2024년 연수익률이 71.02%로 큰 폭의 상승을 기록하며 주가 모멘텀이 강하게 나타났습니다."
+  "company": {
+    "name": "미코",
+    "ticker": "059090",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "미코의 재무 안정성·상환능력 분석 결과, 매출성장률 80.76%, 영업이익률 5.86%, 이자보상배율 0.89배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 neutral, 신호값은 -0.0132입니다.",
+  "domain_label": "neutral",
+  "domain_signal": -0.01,
+  "metric_snapshots": [
+    {
+      "name": "sales_growth",
+      "value": 80.76,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "최근 매출 성장률 또는 전년 대비 매출 변화율",
+      "source_refs": [
+        "data/반도체/미코/finance/미코_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "operating_margin",
+      "value": 5.86,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "영업이익 / 매출액",
+      "source_refs": [
+        "data/반도체/미코/finance/미코_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "interest_coverage",
+      "value": 0.89,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업이익 / 이자비용",
+      "source_refs": [
+        "data/반도체/미코/finance/미코_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "ocf_coverage",
+      "value": -0.03,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업현금흐름 / 이자성차입금",
+      "source_refs": [
+        "data/반도체/미코/finance/미코_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "debt_ratio",
+      "value": 248.04,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "부채총계 / 자본총계",
+      "source_refs": [
+        "data/반도체/미코/finance/미코_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "current_ratio",
+      "value": 111.6,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "유동자산 / 유동부채",
+      "source_refs": [
+        "data/반도체/미코/finance/미코_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "net_debt_ebitda",
+      "value": 46.54,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "순차입금 / EBITDA",
+      "source_refs": [
+        "data/반도체/미코/finance/미코_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    }
+  ],
+  "component_signals": {
+    "sales_growth": {
+      "signal": 0.67,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "operating_margin": {
+      "signal": 0.82,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "interest_coverage": {
+      "signal": 0.18,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ocf_coverage": {
+      "signal": -0.01,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "debt_ratio": {
+      "signal": -0.57,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "current_ratio": {
+      "signal": 0.12,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "net_debt_ebitda": {
+      "signal": -1.0,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "sales_growth": 0.12,
+    "operating_margin": 0.13,
+    "interest_coverage": 0.15,
+    "ocf_coverage": 0.16,
+    "debt_ratio": 0.15,
+    "current_ratio": 0.14,
+    "net_debt_ebitda": 0.15
+  },
+  "key_findings": [
+    "매출성장률은 80.76%, 영업이익률은 5.86%로, 외형 성장과 본업 수익성이 동시에 양수인지 확인할 수 있습니다.",
+    "이자보상배율은 0.89배로, 영업이익이 이자비용을 어느 정도 흡수하는지 보여줍니다.",
+    "영업현금흐름/이자성차입금은 -0.03배로, 회계상 이익이 아니라 현금흐름으로 차입 부담을 감당하는 정도를 보여줍니다.",
+    "부채비율은 248.04%, 유동비율은 111.60%로, 장기 레버리지와 단기 지급여력을 동시에 봐야 하는 구조입니다.",
+    "순차입금/EBITDA는 46.54배로, 영업창출력 대비 차입금 회수 부담을 나타냅니다."
   ],
   "key_risks": [
-    "2024년 부채비율이 161.4%로 매우 높은 수준이며, 이는 재무 건전성에 대한 부담으로 작용할 수 있습니다.",
-    "2024년 이자비용이 318억 원으로 높은 수준이며, 이자보상배율은 2.98배로 이전 연도 대비 개선되었으나 여전히 주의가 필요합니다.",
-    "최근 1개월 주가 변동성이 크며, 연간 MDD가 -18.66%로 높은 수준을 기록하여 투자 위험이 존재합니다.",
-    "2024년 CAPEX가 2095억 원으로 크게 증가했으며, 이는 향후 FCF에 영향을 미칠 수 있습니다.",
-    "2025년 9월 30일 기준 EPS가 2785.89원으로, 이전 연도 대비 하락한 것으로 보입니다. (참고: 2024년 EPS는 3156.96원)",
-    "2025년 9월 30일 기준 PSR이 0.385로, 매출 대비 주가 수준을 고려할 필요가 있습니다."
+    "부채비율은 248.04%로, 자본 대비 부채 부담이 큰 구간이어서 여신 한도와 담보 조건을 보수적으로 볼 필요가 있습니다.",
+    "영업현금흐름/이자성차입금은 -0.03배로 낮아 현금 상환재원보다 차환 계획 확인이 중요합니다.",
+    "순차입금/EBITDA는 46.54배로, 영업창출력 대비 차입금 회수기간이 길어질 수 있습니다.",
+    "이자보상배율은 0.89배로, 금리 상승이나 이익 둔화 시 이자비용 흡수력이 약해질 수 있습니다.",
+    "매출성장률은 80.76%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
   ],
-  "warning_note": null
+  "condition_candidates": [
+    "차입금 만기구조와 1년 내 상환부담 확인",
+    "영업현금흐름과 이자보상배율의 원천 주석 대조",
+    "담보·보증 보강 필요 여부 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "finance_agent_model",
+    "data_coverage": 0.4,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
 }

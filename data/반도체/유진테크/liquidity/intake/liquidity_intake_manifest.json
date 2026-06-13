@@ -1,0 +1,92 @@
+{
+  "agent": "liquidity",
+  "intake": "liquidity_intake",
+  "display_name": "Liquidity",
+  "status": "OK",
+  "created_at": "2026-06-12T18:27:09",
+  "company_dir": "eugene_tech",
+  "company": "유진테크",
+  "field": "반도체",
+  "ticker": "084370",
+  "market": "KOSDAQ",
+  "collection_mode": "pykrx_krx",
+  "data_ownership": [
+    "일평균 거래대금 20/60/120일, 거래량, 회전율",
+    "시가총액, 상장주식수, 변동성, MDD, 베타",
+    "포트폴리오 편입 가능 금액 = ADV × participation_rate",
+    "스프레드 대체지표((high-low)/close), Amihud, zero-return/zero-volume proxy"
+  ],
+  "normalized": {
+    "metrics": {
+      "daily_record_count": 1333,
+      "latest_trade_date": "2026-06-12",
+      "latest_close": 196100.0,
+      "latest_volume": 568024,
+      "latest_trading_value_krw": 111389506400.0,
+      "adv_20d_krw": 45783432900.0,
+      "adv_60d_krw": 33600211953.333332,
+      "adv_120d_krw": 34507482501.666664,
+      "avg_volume_20d": 310190.45,
+      "avg_volume_60d": 242815.1,
+      "volatility_20d": 1.697443355130547,
+      "volatility_60d": 1.1490596362509171,
+      "volatility_120d": 1.066052388851232,
+      "mdd_1y": -0.4366319444444442,
+      "latest_market_cap_krw": 4493835836200.0,
+      "latest_shares_outstanding": 22916042,
+      "turnover_20d": 0.013535952238174461,
+      "hlc_spread_proxy_20d": 0.12746144058474013,
+      "zero_return_ratio_20d": 0.05,
+      "zero_volume_ratio_20d": 0.0,
+      "amihud_20d": 0.0020604719405331933,
+      "participation_rate": 0.05,
+      "position_capacity_20d_krw": 2289171645.0,
+      "position_capacity_60d_krw": 1680010597.6666667,
+      "capacity_to_market_cap": 0.0005094025968994297,
+      "beta_1y": 1.351697549453493
+    },
+    "data_quality": {
+      "daily_record_count": 1333,
+      "adv_available": true,
+      "beta_available": true,
+      "market_cap_available": true,
+      "finance_fallback_used": true,
+      "validation_issues_count": 0
+    }
+  },
+  "validation_issues": [],
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "C:\\Agent_6.9\\data\\반도체\\유진테크\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": []
+  },
+  "liquidity_router_bridge": {
+    "router_status": "FOUND",
+    "use_in_asset_management_portfolio_fit": true,
+    "use_in_jb_investment_recoverability": true,
+    "use_in_auditor_step_4_dma_reconciliation": true,
+    "liquidity_output_is_final_decision": false,
+    "key_metrics_for_downstream": [
+      "adv_20d_krw",
+      "adv_60d_krw",
+      "position_capacity_20d_krw",
+      "volatility_60d",
+      "mdd_1y",
+      "beta_1y",
+      "turnover_20d"
+    ]
+  },
+  "decision_label_scope": "liquidity_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "output_files": {
+    "manifest_json": "C:\\Agent_6.9\\data\\반도체\\유진테크\\liquidity\\intake\\liquidity_intake_manifest.json",
+    "raw_json": "C:\\Agent_6.9\\data\\반도체\\유진테크\\liquidity\\intake\\liquidity_raw.json",
+    "daily_ohlcv_csv": "C:\\Agent_6.9\\data\\반도체\\유진테크\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+    "metrics_csv": "C:\\Agent_6.9\\data\\반도체\\유진테크\\liquidity\\intake\\liquidity_metrics.csv"
+  },
+  "source_policy": {
+    "primary_source": "KRX daily OHLCV and market cap via pykrx when available",
+    "fallback_source": "yfinance OHLCV plus Finance Intake stock CSV for shares/market-cap bridge",
+    "no_imputed_final_decision": true
+  }
+}

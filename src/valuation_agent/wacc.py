@@ -12,12 +12,17 @@ def compute_wacc(latest: dict[str, Any], assumptions: dict[str, Any]) -> dict[st
     cod = to_float(assumptions.get("pre_tax_cost_of_debt")) or 0.055
     tax = to_float(assumptions.get("tax_rate")) or 0.24
 
+    # net_debt 우선 (sources.py에서 단기+장기차입금-현금으로 계산),
+    # 없으면 총부채(liabilities)로 보수적 대체
+    net_debt = to_float(latest.get("net_debt"))
     liabilities = max(0.0, to_float(latest.get("liabilities")) or 0.0)
+    debt_for_weight = max(0.0, net_debt) if net_debt is not None else liabilities
+
     book_equity = max(0.0, to_float(latest.get("equity")) or 0.0)
     market_cap = to_float(assumptions.get("market_cap"))
     equity_value_for_weight = market_cap if market_cap is not None and market_cap > 0 else book_equity
 
-    debt_weight = safe_div(liabilities, liabilities + equity_value_for_weight)
+    debt_weight = safe_div(debt_for_weight, debt_for_weight + equity_value_for_weight)
     if debt_weight is None:
         debt_weight = 0.35
     debt_weight = min(0.90, max(0.0, debt_weight))
@@ -37,7 +42,12 @@ def compute_wacc(latest: dict[str, Any], assumptions: dict[str, Any]) -> dict[st
         "equity_weight": equity_weight,
         "book_equity": book_equity,
         "market_cap_used_for_equity_weight": market_cap,
+        "net_debt_used": net_debt,
         "debt_proxy_liabilities": liabilities,
+        "debt_for_weight": debt_for_weight,
         "wacc": wacc,
-        "weighting_note": "Uses market cap when share-count intake is available; otherwise uses book equity.",
+        "weighting_note": (
+            "Uses net_debt (단기+장기차입금-현금) for debt weight when available; "
+            "otherwise falls back to total liabilities as conservative proxy."
+        ),
     }

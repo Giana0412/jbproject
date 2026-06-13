@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "soulbrain",
+  "company": "솔브레인",
+  "company_name": "솔브레인",
+  "field": "반도체",
+  "stock_code": "357780",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:42",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "솔브레인 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/솔브레인/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/솔브레인/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/솔브레인/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/솔브레인/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/솔브레인/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/솔브레인/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/솔브레인/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 369,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 6
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 369,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 369,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 6,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 369,
+    "amount_candidate_numeric_sum_raw_unit": 4011268149.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 369,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=369"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",854,481 - - 2021년 9월 30일 327,445,723 16,736,525 255,682 (2) 전분기 (단위: 천원) 구 분 유형자산 투자부동산 무형자산 2020년 7월 1일 323,508,250 18,567,019 58,726 취득 6,436,527 - - 처분 및 폐기 (27,180) - - 대체 (193,003) 193,003 - 감가상각비 및 상각비 (11,161,277) (495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다음과 같습니다. (단위: 천원) 담보제공자산 장부금액 담보설정금액 관련 계정과목 차입금액 담보권자 토지, 건물 5,302,665 15,800,000 차입금 40,000,000 KDB산업은행 9. 리스 : 가. 보고기간말 현재 리스와 관련하여 상세내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 사용권자산 부동산 3,679,384 4,107,623 차량운반구 830,930 919,347 집기비품 286,038 427,745 합계 4,796,352 5,454,715 리스부채 유동 1,143,576 1,542,622 비유동 566,323 1,054,302 합계 1,709,899 2,596,924 당분기 중 증가된 사용권자산 및 리스부채는 480백 만원(전분기: 694백만원)입니다. 나. 당분기와 전분기 중 리스와 관련해서 연결손"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "자율지표 개혁 이자율지표 개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표 대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표 대체가 발생한 경우에도 중단 없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. (2) 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표됐으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1이 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생상된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 23,916 백 만원(전 기말 : 9,573백만원)입니다. 마. 진행중인 소송사건 보 고기간말 현재 연결회사가 국내에서 피고로 계류중인 소송은 1 건이며, 소송가액은 4,638 백 만원입니다. 소의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다.상기 계류중인 소송으로 인하여 연결회사가 보유한 토지 일부가 처분이 제한되어 있습니다. 또한 로열티 지급과 관련하여 국제상업회의소 중재 사건에 피고로 계류중이며, 그 금액은 USD 1,819,615입 니다. 중재사건의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 17. 특수관계자 거래 : 가. 특수관계자 현 황 당분기와 전기에 유의적 영향력을 행사하는 기업, 공동기업 이외, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 공동기업 훽트(주) 훽트(주) 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) (주)비즈네트웍스 (주)비즈네트웍스 (주)프로웰 (주)프로웰 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain (CQ) Electronic "
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",854,481 - - 2021년 9월 30일 327,445,723 16,736,525 255,682 (2) 전분기 (단위: 천원) 구 분 유형자산 투자부동산 무형자산 2020년 7월 1일 323,508,250 18,567,019 58,726 취득 6,436,527 - - 처분 및 폐기 (27,180) - - 대체 (193,003) 193,003 - 감가상각비 및 상각비 (11,161,277) (495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다음과 같습니다. (단위: 천원) 담보제공자산 장부금액 담보설정금액 관련 계정과목 차입금액 담보권자 토지, 건물 5,302,665 15,800,000 차입금 40,000,000 KDB산업은행 9. 리스 : 가. 보고기간말 현재 리스와 관련하여 상세내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 사용권자산 부동산 3,679,384 4,107,623 차량운반구 830,930 919,347 집기비품 286,038 427,745 합계 4,796,352 5,454,715 리스부채 유동 1,143,576 1,542,622 비유동 566,323 1,054,302 합계 1,709,899 2,596,924 당분기 중 증가된 사용권자산 및 리스부채는 480백 만원(전분기: 694백만원)입니다. 나. 당분기와 전분기 중 리스와 관련해서 연결손"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "자율지표 개혁 이자율지표 개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표 대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표 대체가 발생한 경우에도 중단 없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. (2) 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표됐으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1이 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생상된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 23,916 백 만원(전 기말 : 9,573백만원)입니다. 마. 진행중인 소송사건 보 고기간말 현재 연결회사가 국내에서 피고로 계류중인 소송은 1 건이며, 소송가액은 4,638 백 만원입니다. 소의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다.상기 계류중인 소송으로 인하여 연결회사가 보유한 토지 일부가 처분이 제한되어 있습니다. 또한 로열티 지급과 관련하여 국제상업회의소 중재 사건에 피고로 계류중이며, 그 금액은 USD 1,819,615입 니다. 중재사건의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 17. 특수관계자 거래 : 가. 특수관계자 현 황 당분기와 전기에 유의적 영향력을 행사하는 기업, 공동기업 이외, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 공동기업 훽트(주) 훽트(주) 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) (주)비즈네트웍스 (주)비즈네트웍스 (주)프로웰 (주)프로웰 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain (CQ) Electronic "
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",854,481 - - 2021년 9월 30일 327,445,723 16,736,525 255,682 (2) 전분기 (단위: 천원) 구 분 유형자산 투자부동산 무형자산 2020년 7월 1일 323,508,250 18,567,019 58,726 취득 6,436,527 - - 처분 및 폐기 (27,180) - - 대체 (193,003) 193,003 - 감가상각비 및 상각비 (11,161,277) (495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다음과 같습니다. (단위: 천원) 담보제공자산 장부금액 담보설정금액 관련 계정과목 차입금액 담보권자 토지, 건물 5,302,665 15,800,000 차입금 40,000,000 KDB산업은행 9. 리스 : 가. 보고기간말 현재 리스와 관련하여 상세내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 사용권자산 부동산 3,679,384 4,107,623 차량운반구 830,930 919,347 집기비품 286,038 427,745 합계 4,796,352 5,454,715 리스부채 유동 1,143,576 1,542,622 비유동 566,323 1,054,302 합계 1,709,899 2,596,924 당분기 중 증가된 사용권자산 및 리스부채는 480백 만원(전분기: 694백만원)입니다. 나. 당분기와 전분기 중 리스와 관련해서 연결손"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "자율지표 개혁 이자율지표 개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표 대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표 대체가 발생한 경우에도 중단 없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. (2) 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표됐으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1이 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생상된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 23,916 백 만원(전 기말 : 9,573백만원)입니다. 마. 진행중인 소송사건 보 고기간말 현재 연결회사가 국내에서 피고로 계류중인 소송은 1 건이며, 소송가액은 4,638 백 만원입니다. 소의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다.상기 계류중인 소송으로 인하여 연결회사가 보유한 토지 일부가 처분이 제한되어 있습니다. 또한 로열티 지급과 관련하여 국제상업회의소 중재 사건에 피고로 계류중이며, 그 금액은 USD 1,819,615입 니다. 중재사건의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 17. 특수관계자 거래 : 가. 특수관계자 현 황 당분기와 전기에 유의적 영향력을 행사하는 기업, 공동기업 이외, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 공동기업 훽트(주) 훽트(주) 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) (주)비즈네트웍스 (주)비즈네트웍스 (주)프로웰 (주)프로웰 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain (CQ) Electronic "
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보물",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- - - 3. 대손상각비 계상(환입)액 12,048,471 4,974,865 2,316,852 4. 환율변동차이 7,034,712 - - 5. 기말 대손충당금 잔액합계 32,365,316 15,607,771 10,940,453 (3) 매출채권관련 대손충당금 설정방침- 회사는 매 보고기간마다 결산시점의 매출채권 및 기타채권의 장부금액에 대하여 개별적 손상검토채권과 집합적 손상검토채권으로 구분하여 대손충당금(손실충당금)을 인식하고 있습니다.- 개별적 손상검토채권채권단위와 거래처 단위로 객관적인 손상징후가 존재하는지를 검토 하고 있으며, 객관적인 손상징후가 존재하는 채권에 대하여 아래와 같이 대손충당금 설정하고 있습니다.대손충당금 설정액 : 개별채권 장부가액 - 개별채권에 대하여 추정한 회수가능가액 (채권에 담보물이 있는 경우, 그로 인한 현금 유입액을 고려)- 집합적 손상검토채권매출채권 및 기타채권의 전체 기간에 대해 기대신용손실을 측정하여 대손충당금을 인식하고 있습니다. - 회사의 주요 매출처는 삼성전자㈜, SK하이닉스㈜, 엘지디스플레이㈜ 및 삼성SDI㈜ 등 입니다. (4) 당해 사업연도말 현재 경과기간별 매출채권 잔액 현황 (단위 : 천원) 구 분 3월 이하 3월 초과6월 이하 6월 초과1년 이하 1년 초과3년 이하 합 계 금 액 일 반 60,170,212 677,861 2,530 72,819 60,923,422 특수관계자 4,900,852 470,829 8,662,378 79,430 14,113,489 합 계 65,071,064 1,148,690 8,664,908 152,249 75,036,911 구성비율"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "료 제조 판매 등 (*1) 당분기 중 훽트(주)는 지배기업에 피흡수합병으로 소멸하였습니다.(*2) 당분기 중 신규설립되었습니다.2. 중요한 회계정책 가. 연결재무제표 작성기준 연결회사의 2022년 9월 30일로 종료하는 9개월 보고기간에 대한 분기연결재무제표는 기업회계기준서 제1034호 '중간재무보고'에 따라 작성되었습니다. 이 분기연결재무제표는 보고기간말인 2022년 9월 30일 현재 유효하거나 조기 도입한 한국채택국제회계기준에 따라 작성되었습니다. (1) 연결회사가 채택한 제ㆍ개정 기준서 및 해석서 ① 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 사업결합 시 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. ② 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. ③ 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 - 손실부담계약: 계약이행원"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (5) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 98,057백만원(전기말 : 70,961백만원)입니다. 마. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송은 1건이며, 소송가액은 4,638백만원입니다. 소의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다. 상기 계류중인 소송으로 인하여 연결회사가 보유한 토지 일부가 처분이 제한되어 있습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다.사. 지배기업은 2023년 3월 29일까지 미래에셋증권과 5,000백만원의 자기주식취득 신탁계약을 체결하였습니다. 17. 특수관계자 거래 : 가. 특수관계자 현황 유의적 영향력을 행사하는 기업, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) 에스비노브스(주) 에스비노브스(주) (주)비즈네트웍스 (주)비즈네트웍스 (주)프로웰 (주)프로웰 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain (CQ) Electronic Materials Co., L"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보물",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- - - 3. 대손상각비 계상(환입)액 12,048,471 4,974,865 2,316,852 4. 환율변동차이 7,034,712 - - 5. 기말 대손충당금 잔액합계 32,365,316 15,607,771 10,940,453 (3) 매출채권관련 대손충당금 설정방침- 회사는 매 보고기간마다 결산시점의 매출채권 및 기타채권의 장부금액에 대하여 개별적 손상검토채권과 집합적 손상검토채권으로 구분하여 대손충당금(손실충당금)을 인식하고 있습니다.- 개별적 손상검토채권채권단위와 거래처 단위로 객관적인 손상징후가 존재하는지를 검토 하고 있으며, 객관적인 손상징후가 존재하는 채권에 대하여 아래와 같이 대손충당금 설정하고 있습니다.대손충당금 설정액 : 개별채권 장부가액 - 개별채권에 대하여 추정한 회수가능가액 (채권에 담보물이 있는 경우, 그로 인한 현금 유입액을 고려)- 집합적 손상검토채권매출채권 및 기타채권의 전체 기간에 대해 기대신용손실을 측정하여 대손충당금을 인식하고 있습니다. - 회사의 주요 매출처는 삼성전자㈜, SK하이닉스㈜, 엘지디스플레이㈜ 및 삼성SDI㈜ 등 입니다. (4) 당해 사업연도말 현재 경과기간별 매출채권 잔액 현황 (단위 : 천원) 구 분 3월 이하 3월 초과6월 이하 6월 초과1년 이하 1년 초과3년 이하 합 계 금 액 일 반 60,170,212 677,861 2,530 72,819 60,923,422 특수관계자 4,900,852 470,829 8,662,378 79,430 14,113,489 합 계 65,071,064 1,148,690 8,664,908 152,249 75,036,911 구성비율"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "료 제조 판매 등 (*1) 당분기 중 훽트(주)는 지배기업에 피흡수합병으로 소멸하였습니다.(*2) 당분기 중 신규설립되었습니다.2. 중요한 회계정책 가. 연결재무제표 작성기준 연결회사의 2022년 9월 30일로 종료하는 9개월 보고기간에 대한 분기연결재무제표는 기업회계기준서 제1034호 '중간재무보고'에 따라 작성되었습니다. 이 분기연결재무제표는 보고기간말인 2022년 9월 30일 현재 유효하거나 조기 도입한 한국채택국제회계기준에 따라 작성되었습니다. (1) 연결회사가 채택한 제ㆍ개정 기준서 및 해석서 ① 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 사업결합 시 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. ② 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. ③ 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 - 손실부담계약: 계약이행원"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (5) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 98,057백만원(전기말 : 70,961백만원)입니다. 마. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송은 1건이며, 소송가액은 4,638백만원입니다. 소의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다. 상기 계류중인 소송으로 인하여 연결회사가 보유한 토지 일부가 처분이 제한되어 있습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다.사. 지배기업은 2023년 3월 29일까지 미래에셋증권과 5,000백만원의 자기주식취득 신탁계약을 체결하였습니다. 17. 특수관계자 거래 : 가. 특수관계자 현황 유의적 영향력을 행사하는 기업, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) 에스비노브스(주) 에스비노브스(주) (주)비즈네트웍스 (주)비즈네트웍스 (주)프로웰 (주)프로웰 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain (CQ) Electronic Materials Co., L"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보물",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- - - 3. 대손상각비 계상(환입)액 12,048,471 4,974,865 2,316,852 4. 환율변동차이 7,034,712 - - 5. 기말 대손충당금 잔액합계 32,365,316 15,607,771 10,940,453 (3) 매출채권관련 대손충당금 설정방침- 회사는 매 보고기간마다 결산시점의 매출채권 및 기타채권의 장부금액에 대하여 개별적 손상검토채권과 집합적 손상검토채권으로 구분하여 대손충당금(손실충당금)을 인식하고 있습니다.- 개별적 손상검토채권채권단위와 거래처 단위로 객관적인 손상징후가 존재하는지를 검토 하고 있으며, 객관적인 손상징후가 존재하는 채권에 대하여 아래와 같이 대손충당금 설정하고 있습니다.대손충당금 설정액 : 개별채권 장부가액 - 개별채권에 대하여 추정한 회수가능가액 (채권에 담보물이 있는 경우, 그로 인한 현금 유입액을 고려)- 집합적 손상검토채권매출채권 및 기타채권의 전체 기간에 대해 기대신용손실을 측정하여 대손충당금을 인식하고 있습니다. - 회사의 주요 매출처는 삼성전자㈜, SK하이닉스㈜, 엘지디스플레이㈜ 및 삼성SDI㈜ 등 입니다. (4) 당해 사업연도말 현재 경과기간별 매출채권 잔액 현황 (단위 : 천원) 구 분 3월 이하 3월 초과6월 이하 6월 초과1년 이하 1년 초과3년 이하 합 계 금 액 일 반 60,170,212 677,861 2,530 72,819 60,923,422 특수관계자 4,900,852 470,829 8,662,378 79,430 14,113,489 합 계 65,071,064 1,148,690 8,664,908 152,249 75,036,911 구성비율"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "료 제조 판매 등 (*1) 당분기 중 훽트(주)는 지배기업에 피흡수합병으로 소멸하였습니다.(*2) 당분기 중 신규설립되었습니다.2. 중요한 회계정책 가. 연결재무제표 작성기준 연결회사의 2022년 9월 30일로 종료하는 9개월 보고기간에 대한 분기연결재무제표는 기업회계기준서 제1034호 '중간재무보고'에 따라 작성되었습니다. 이 분기연결재무제표는 보고기간말인 2022년 9월 30일 현재 유효하거나 조기 도입한 한국채택국제회계기준에 따라 작성되었습니다. (1) 연결회사가 채택한 제ㆍ개정 기준서 및 해석서 ① 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 사업결합 시 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. ② 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. ③ 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 - 손실부담계약: 계약이행원"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (5) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 98,057백만원(전기말 : 70,961백만원)입니다. 마. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송은 1건이며, 소송가액은 4,638백만원입니다. 소의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다. 상기 계류중인 소송으로 인하여 연결회사가 보유한 토지 일부가 처분이 제한되어 있습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다.사. 지배기업은 2023년 3월 29일까지 미래에셋증권과 5,000백만원의 자기주식취득 신탁계약을 체결하였습니다. 17. 특수관계자 거래 : 가. 특수관계자 현황 유의적 영향력을 행사하는 기업, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) 에스비노브스(주) 에스비노브스(주) (주)비즈네트웍스 (주)비즈네트웍스 (주)프로웰 (주)프로웰 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain (CQ) Electronic Materials Co., L"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보물",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "계상(환입)액 (5,288,172) 14,748,987 4,974,865 4. 환율변동차이 (1,219,656) 3,683,893 - 5. 기말 대손충당금 잔액합계 25,034,366 32,031,837 15,607,771 (3) 매출채권 관련 대손충당금 설정방침 - 회사는 매 보고기간마다 결산시점의 매출채권 및 기타채권의 장부금액에 대하여 개별적 손상검토채권과 집합적 손상검토채권으로 구분하여 대손충당금(손실충당금)을 인식하고 있습니다.- 개별적 손상검토채권채권단위와 거래처 단위로 객관적인 손상징후가 존재하는지를 검토 하고 있으며, 객관적인 손상징후가 존재하는 채권에 대하여 아래와 같이 대손충당금을 설정하고 있습니다. 대손충당금 설정액 : 개별채권 장부가액 - 개별채권에 대하여 추정한 회수가능가액 (채권에 담보물이 있는 경우, 그로 인한 현금 유입액을 고려)- 집합적 손상검토채권매출채권 및 기타채권의 전체 기간에 대해 기대신용손실을 측정하여 대손충당금을 인식하고 있습니다. - 회사의 주요 매출처는 삼성전자㈜, SK하이닉스㈜, 엘지디스플레이㈜ 및 삼성SDI㈜ 등 입니다. (4) 당해 사업연도말 현재 경과기간별 매출채권 잔액 현황 (단위 : 천원) 구 분 3월 이하 3월 초과 6월 이하 6월 초과 1년 이하 1년 초과 3년 이하 합 계 금 액 일 반 42,046,165 2,936,374 5,893 247,923 45,236,355 특수관계자 8,130,716 - - 23,830,753 31,961,469 합 계 50,176,881 2,936,374 5,893 24,078,676 77,197,824 구성비율 65."
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사채무에 관하여솔브레인홀딩스(주)와 연대하여 변제할 책임이 있습니다(주석 14 참조). 6. 대주주 이외의 이해관계자의 영업거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. 7. 대주주 이외의 이해관계자와의 금전거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 가. 기 신고한 주요경영사항의 진행사항 신고일자 제목 신고내용 신고사항의 진행사항 2021.11.17 신규시설투자등 신규시설 투자(사옥 신축) 투자종료일 2024년 9월 30일 2023.10.30 타법인주식및출자증권양수결정 타법인주식및출자증권양수(주식회사 디엔에프) 주식 양수도계약 체결 2023년 10월 30일거래 종결예정일 2023년 12월 14일 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 나. 채무보증 현황 채무보증 현황에 관한 사항은 본 사업보고서 'Ⅲ.재무에 관한 사항-3.연결재무제표 주석'을 참고하시기 바랍니다. 다. 신용보강 제공 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 라. 장래매출채권 유동화 현황 및 채무비중 본 공시서류 작성기준일 현재 해당사항 없습니다. 3. 제재 등과 관련된 사항 본 공시서류 작성기준일 현재 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항 (1) 타법인 주식 및 출자증권 양수결정 당사는 2023년 10월 30일 이사회 결의를 통해 (주)디엔에프 주식 2,000,000주를 960억"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "현재 지배기업은 Henan Province Non-Ferrous Metal Industry Co., Ltd.와 장기물품구매계약을 체결하고 원재료를 구매하고 있습니다. (3) 이행지급보증보고기간말 현재 연결회사는 서울보증보험과 2,718백만원(전기말: 2,712백만원)을 한도로 하여 생활폐기물 소각시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (4) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 94,525백만원(전기말 : 73,826백만원)입니다. 다. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송사건은 없습니다.라. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 15. 특수관계자 거래 : 가. 특수관계자 현황 유의적 영향력을 행사하는 기업, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 기타 특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) 에스비노브스(주) 에스비노브스(주) (주)비즈네트웍스 (주)비즈네트웍스 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD -(*3) Soulbrain (CQ) Electronic Materials Co., Ltd. Soul"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보물",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "계상(환입)액 (5,288,172) 14,748,987 4,974,865 4. 환율변동차이 (1,219,656) 3,683,893 - 5. 기말 대손충당금 잔액합계 25,034,366 32,031,837 15,607,771 (3) 매출채권 관련 대손충당금 설정방침 - 회사는 매 보고기간마다 결산시점의 매출채권 및 기타채권의 장부금액에 대하여 개별적 손상검토채권과 집합적 손상검토채권으로 구분하여 대손충당금(손실충당금)을 인식하고 있습니다.- 개별적 손상검토채권채권단위와 거래처 단위로 객관적인 손상징후가 존재하는지를 검토 하고 있으며, 객관적인 손상징후가 존재하는 채권에 대하여 아래와 같이 대손충당금을 설정하고 있습니다. 대손충당금 설정액 : 개별채권 장부가액 - 개별채권에 대하여 추정한 회수가능가액 (채권에 담보물이 있는 경우, 그로 인한 현금 유입액을 고려)- 집합적 손상검토채권매출채권 및 기타채권의 전체 기간에 대해 기대신용손실을 측정하여 대손충당금을 인식하고 있습니다. - 회사의 주요 매출처는 삼성전자㈜, SK하이닉스㈜, 엘지디스플레이㈜ 및 삼성SDI㈜ 등 입니다. (4) 당해 사업연도말 현재 경과기간별 매출채권 잔액 현황 (단위 : 천원) 구 분 3월 이하 3월 초과 6월 이하 6월 초과 1년 이하 1년 초과 3년 이하 합 계 금 액 일 반 42,046,165 2,936,374 5,893 247,923 45,236,355 특수관계자 8,130,716 - - 23,830,753 31,961,469 합 계 50,176,881 2,936,374 5,893 24,078,676 77,197,824 구성비율 65."
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사채무에 관하여솔브레인홀딩스(주)와 연대하여 변제할 책임이 있습니다(주석 14 참조). 6. 대주주 이외의 이해관계자의 영업거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. 7. 대주주 이외의 이해관계자와의 금전거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 가. 기 신고한 주요경영사항의 진행사항 신고일자 제목 신고내용 신고사항의 진행사항 2021.11.17 신규시설투자등 신규시설 투자(사옥 신축) 투자종료일 2024년 9월 30일 2023.10.30 타법인주식및출자증권양수결정 타법인주식및출자증권양수(주식회사 디엔에프) 주식 양수도계약 체결 2023년 10월 30일거래 종결예정일 2023년 12월 14일 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 나. 채무보증 현황 채무보증 현황에 관한 사항은 본 사업보고서 'Ⅲ.재무에 관한 사항-3.연결재무제표 주석'을 참고하시기 바랍니다. 다. 신용보강 제공 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 라. 장래매출채권 유동화 현황 및 채무비중 본 공시서류 작성기준일 현재 해당사항 없습니다. 3. 제재 등과 관련된 사항 본 공시서류 작성기준일 현재 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항 (1) 타법인 주식 및 출자증권 양수결정 당사는 2023년 10월 30일 이사회 결의를 통해 (주)디엔에프 주식 2,000,000주를 960억"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "현재 지배기업은 Henan Province Non-Ferrous Metal Industry Co., Ltd.와 장기물품구매계약을 체결하고 원재료를 구매하고 있습니다. (3) 이행지급보증보고기간말 현재 연결회사는 서울보증보험과 2,718백만원(전기말: 2,712백만원)을 한도로 하여 생활폐기물 소각시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (4) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 94,525백만원(전기말 : 73,826백만원)입니다. 다. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송사건은 없습니다.라. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 15. 특수관계자 거래 : 가. 특수관계자 현황 유의적 영향력을 행사하는 기업, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 기타 특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) 에스비노브스(주) 에스비노브스(주) (주)비즈네트웍스 (주)비즈네트웍스 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD -(*3) Soulbrain (CQ) Electronic Materials Co., Ltd. Soul"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보물",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "계상(환입)액 (5,288,172) 14,748,987 4,974,865 4. 환율변동차이 (1,219,656) 3,683,893 - 5. 기말 대손충당금 잔액합계 25,034,366 32,031,837 15,607,771 (3) 매출채권 관련 대손충당금 설정방침 - 회사는 매 보고기간마다 결산시점의 매출채권 및 기타채권의 장부금액에 대하여 개별적 손상검토채권과 집합적 손상검토채권으로 구분하여 대손충당금(손실충당금)을 인식하고 있습니다.- 개별적 손상검토채권채권단위와 거래처 단위로 객관적인 손상징후가 존재하는지를 검토 하고 있으며, 객관적인 손상징후가 존재하는 채권에 대하여 아래와 같이 대손충당금을 설정하고 있습니다. 대손충당금 설정액 : 개별채권 장부가액 - 개별채권에 대하여 추정한 회수가능가액 (채권에 담보물이 있는 경우, 그로 인한 현금 유입액을 고려)- 집합적 손상검토채권매출채권 및 기타채권의 전체 기간에 대해 기대신용손실을 측정하여 대손충당금을 인식하고 있습니다. - 회사의 주요 매출처는 삼성전자㈜, SK하이닉스㈜, 엘지디스플레이㈜ 및 삼성SDI㈜ 등 입니다. (4) 당해 사업연도말 현재 경과기간별 매출채권 잔액 현황 (단위 : 천원) 구 분 3월 이하 3월 초과 6월 이하 6월 초과 1년 이하 1년 초과 3년 이하 합 계 금 액 일 반 42,046,165 2,936,374 5,893 247,923 45,236,355 특수관계자 8,130,716 - - 23,830,753 31,961,469 합 계 50,176,881 2,936,374 5,893 24,078,676 77,197,824 구성비율 65."
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사채무에 관하여솔브레인홀딩스(주)와 연대하여 변제할 책임이 있습니다(주석 14 참조). 6. 대주주 이외의 이해관계자의 영업거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. 7. 대주주 이외의 이해관계자와의 금전거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 가. 기 신고한 주요경영사항의 진행사항 신고일자 제목 신고내용 신고사항의 진행사항 2021.11.17 신규시설투자등 신규시설 투자(사옥 신축) 투자종료일 2024년 9월 30일 2023.10.30 타법인주식및출자증권양수결정 타법인주식및출자증권양수(주식회사 디엔에프) 주식 양수도계약 체결 2023년 10월 30일거래 종결예정일 2023년 12월 14일 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 나. 채무보증 현황 채무보증 현황에 관한 사항은 본 사업보고서 'Ⅲ.재무에 관한 사항-3.연결재무제표 주석'을 참고하시기 바랍니다. 다. 신용보강 제공 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 라. 장래매출채권 유동화 현황 및 채무비중 본 공시서류 작성기준일 현재 해당사항 없습니다. 3. 제재 등과 관련된 사항 본 공시서류 작성기준일 현재 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항 (1) 타법인 주식 및 출자증권 양수결정 당사는 2023년 10월 30일 이사회 결의를 통해 (주)디엔에프 주식 2,000,000주를 960억"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "현재 지배기업은 Henan Province Non-Ferrous Metal Industry Co., Ltd.와 장기물품구매계약을 체결하고 원재료를 구매하고 있습니다. (3) 이행지급보증보고기간말 현재 연결회사는 서울보증보험과 2,718백만원(전기말: 2,712백만원)을 한도로 하여 생활폐기물 소각시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (4) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 94,525백만원(전기말 : 73,826백만원)입니다. 다. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송사건은 없습니다.라. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 15. 특수관계자 거래 : 가. 특수관계자 현황 유의적 영향력을 행사하는 기업, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 기타 특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) 에스비노브스(주) 에스비노브스(주) (주)비즈네트웍스 (주)비즈네트웍스 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD -(*3) Soulbrain (CQ) Electronic Materials Co., Ltd. Soul"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보물",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ")액 1,232,741 (11,499,343) 14,748,987 4. 환율변동차이 126,283 (1,713,549) 3,683,893 5. 기말 대손충당금 잔액합계 18,707,602 17,348,578 32,031,837 (3) 매출채권관련 대손충당금 설정방침- 회사는 매 보고기간마다 결산시점의 매출채권 및 기타채권의 장부금액에 대하여 개별적 손상검토채권과 집합적 손상검토채권으로 구분하여 대손충당금(손실충당금)을 인식하고 있습니다.- 개별적 손상검토채권채권단위와 거래처 단위로 객관적인 손상징후가 존재하는지를 검토 하고 있으며, 객관적인 손상징후가 존재하는 채권에 대하여 아래와 같이 대손충당금을 설정하고 있습니다. 대손충당금 설정액 : 개별채권 장부가액 - 개별채권에 대하여 추정한 회수가능가액 (채권에 담보물이 있는 경우, 그로 인한 현금 유입액을 고려)- 집합적 손상검토채권매출채권 및 기타채권의 전체 기간에 대해 기대신용손실을 측정하여 대손충당금을 인식하고 있습니다. - 회사의 주요 매출처는 삼성전자㈜, SK하이닉스㈜, 엘지디스플레이㈜ 및 삼성SDI㈜ 등 입니다. (4) 당해 사업연도말 현재 경과기간별 매출채권 잔액 현황 (단위 : 천원) 구 분 3월 이하 3월 초과 6월 이하 6월 초과 1년 이하 1년 초과 3년 이하 합 계 금 액 일 반 59,429,399 3,511,829 2,274 42,209 62,985,711 특수관계자 2,177,239 - - 887,930 3,065,169 합 계 61,606,638 3,511,829 2,274 930,139 66,050,880 구성비율 93.27% 5.32"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "6. 대주주 이외의 이해관계자의 영업거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. 7. 대주주 이외의 이해관계자와의 금전거래 당사는 보고서 작성 기준일 현재 해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 가. 기 신고한 주요경영사항의 진행사항 신고일자 제목 신고내용 신고사항의 진행사항 2024.07.30 [기재정정]신규시설투자등 신규시설 투자(사옥 신축) 투자종료일 2025년 3월 31일 □ 상기 내용은 2021.11.17 공시한 신규시설투자등에 관한 기재정정 공시입니다. 자세한 사항은 \"금융위(금감원) 전자공시시스템(http://dart.fss.or.kr)\" 상에 공시된 2024.07.30 [정정]신규시설투자등을 참조하시기 바랍니다. 2. 우발부채 등에 관한 사항 가. 견질 또는 담보용 어음ㆍ수표 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 나. 채무보증 현황 채무보증 현황에 관한 사항은 본 사업보고서 'Ⅲ.재무에 관한 사항-3.연결재무제표 주석'을 참고하시기 바랍니다. 다. 신용보강 제공 현황 본 공시서류 작성기준일 현재 해당사항 없습니다. 라. 장래매출채권 유동화 현황 및 채무비중 본 공시서류 작성기준일 현재 해당사항 없습니다 3. 제재 등과 관련된 사항 본 공시서류 작성기준일 현재 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항 - 해당사항 없음. 나. 합병 후 사후정보 (1) 분할 - 해당사항 없음. (2) 합병(흡수합병) 회사명 상대방 내용 솔브레인(주) 훽트(주) "
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "재 연결회사는 Henan Province Non-Ferrous Metal Industry Co., Ltd.와 장기물품구매계약을 체결하고 원재료를 구매하고 있습니다. (3) 이행지급보증보고기간말 현재 연결회사는 서울보증보험과 2,039백만원(전기말: 2,121백만원)을 한도로 하여 생활폐기물 소각시설 열수급 이행지급보증 등의 약정을 체결하고 있습니다. (4) 유형자산 취득 및 자본적지출 약정보고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 43,570백만원 (전기말 : 73,612백만원)입니다. 마. 진행중인 소송사건보고기간말 현재 연결회사가 피고로 계류중인 소송사건은 없습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 16. 특수관계자 거래 : 가. 특수관계자 현황 유의적 영향력을 행사하는 기업, 연결회사와 매출 등 거래 또는 채권ㆍ채무 잔액이 있는 기타특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 관계기업 (주)디엔에프 (주)디엔에프 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) 에스비노브스(주) 에스비노브스(주) (주)비즈네트웍스 (주)비즈네트웍스 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain HU Kft. Soulbrain HU Kft. "
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "솔브레인",
+          "stock_code": "357780",
+          "corp_code": "01489648",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115001112",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": ",854,481 - - 2021년 9월 30일 327,445,723 16,736,525 255,682 (2) 전분기 (단위: 천원) 구 분 유형자산 투자부동산 무형자산 2020년 7월 1일 323,508,250 18,567,019 58,726 취득 6,436,527 - - 처분 및 폐기 (27,180) - - 대체 (193,003) 193,003 - 감가상각비 및 상각비 (11,161,277) (495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다음과 같습니다. (단위: 천원) 담보제공자산 장부금액 담보설정금액 관련 계정과목 차입금액 담보권자 토지, 건물 5,302,665 15,800,000 차입금 40,000,000 KDB산업은행 9. 리스 : 가. 보고기간말 현재 리스와 관련하여 상세내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 사용권자산 부동산 3,679,384 4,107,623 차량운반구 830,930 919,347 집기비품 286,038 427,745 합계 4,796,352 5,454,715 리스부채 유동 1,143,576 1,542,622 비유동 566,323 1,054,302 합계 1,709,899 2,596,924 당분기 중 증가된 사용권자산 및 리스부채는 480백 만원(전분기: 694백만원)입니다. 나. 당분기와 전분기 중 리스와 관련해서 연결손익계산서에 인식된 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기(*) 사용권자산의 감가상각비 부동산 841,305 260,238 차량운반구 385,540 123,668 비품 141,707 44,413 합 계 1,368,552 428,319 리스부채에 대한 이자비용(금융원가에 포함) 37,253 15,180 단기리스료(매출원가 및 관리비에 포함) 490,817 91,785 단기리스가 아닌 소액자산 리스료(관리비에 포함) 63,182 20,738 리스해지이익 1,899 - (*) 전분기는 회사 분할 이후 3개월 실적입니다. 당분기 중 리스의 총 현 금유출은 1,912 백 만원(전분기: 530백만원)입니다. 10. 차입금 : 가. 보고기간말 현재 차입금의 구성내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 단기차입금 4,000,000 79,000,000 외화단기차입금 11,870,228 10,893,973 유동성장기차입금 - 4,497,000 합 계 15,870,228 94,390,973 나. 보고기간말 현재 단기차입금 상세내역은 다음과 같습니다. (단위 : 천원) 차입처 구 분 최장만기일 연이자율(%) (2021.09.30) 당분기말 전기말 한국씨티은행 운전자금대출 - - - 10,000,000 2021.11.27 2.12 4,000,000 4,000,000 KDB산업은행 운전자금대출(*1)(*2) - - - 40,000,000 국민은행 운전자금대출 - - - 5,000,000 한국수출입은행 수출금융대출 - - - 20,000,000 Kookmin Bank International Ltd. 운전자금대출 2022.05.28 LIBOR + 1.30 11,870,228 10,893,973 합 계 15,870,228 89,893,973 (*1) 2020년 12월 31일 현재 연결회사의 차입금과 관련하여 토지와 건물이 담보로 제공되어 있습니다(주석 8 참조). (*2) 2020년 12월 31일 현재 연결회사의 차입금과 관련하여 특수관계자로부터 지급보증을 제공받고 있습니다(주석 16 참조). 다. 보고기간말 현재 장기차입금 상세내역은 다음과 같습니 다 . (단위: 천원) 차입처 구 분 최장만기일 연이자율(%) (2021.09.30) 당분기말 전기말 신한은행 시설자금대출 - - - 4,497,000 차감: 유동성대체 - (4,497,000) 합 계 - - 11. 자본금 등 가. 당분기와 전분기 중 지배기업이 발행한 주식 및 이에 따른 자본금과 주식발행초과금의 변동내역은 다음과 같습니다. (단위: 천원) 구 분 발행한 주식의 총수 보통주 자본금 주식발행 초과금 합 계 2020년 07월 01일 7,778,566주 3,889,283 412,215,496 416,104,779 2020년 09월 30일 7,778,566주 3,889,283 412,215,496 416,104,779 2020년 12월 31일 7,778,566주 3,889,283 412,215,496 416,104,779 2021년 09월 30일 7,778,566주 3,889,283 412,215,496 416,104,779 나. 지배기업의 정관상 발행할 주식의 총수는 48,000,000주(우선주 12,000,000주 포함)이며, 1주당 액면금액은 500원입니다. 다. 지배기업은 회사의 설립, 경영, 해외영업 또는 기술혁신 등에 기여하거나 기여할 수 있는 임직원을 대상으로 발행주식총수의 100분의 10 범위 내에서 주주총회의 특별결의에 의해서 주식선택권을 부여할 수 있으나, 보고기간말 현재 부여된 주식선택권은 없습니다. 라. 보고기간말 현재 지배기업은 인적분할로 인한 신주배정으로 발생한 단주를 취득한 자기주식 12,430주 를 보유하고 있습니다. 12. 판매비와관리비 : 당분기와 전분기 중 판매비와관리비의 내역은 다음와 같습니다. (단위: 천원) 구 분 당분기 전분기(*) 3개월 누적 3개월 누적 급 여 2,298,165 6,084,595 1,632,185 1,632,185 퇴직급여 190,983 772,941 167,614 167,614 복",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:58:36"
+        },
+        {
+          "company": "솔브레인",
+          "stock_code": "357780",
+          "corp_code": "01489648",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115001112",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "자율지표 개혁 이자율지표 개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표 대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표 대체가 발생한 경우에도 중단 없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. (2) 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표됐으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1이 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생상된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. - 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 - 손실부담계약:계약이행원가 손실부담계약을 식별할 때 계약이행원가의 범위를 계약 이행을 위한 증분원가와 계약 이행에 직접 관련되는 다른 원가의 배분이라는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. - 한국채택국제회계기준 연차개선 2018-2020 한국채택국제회계기준 연차개선 2018-2020은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. ㆍ기업회계기준서 제1101호 '한국채택국제회계기준의 최초 채택' : 최초채택기업인종속기업 ㆍ기업회계기준서 제1109호 '금융상품' : 금융부채 제거 목적의 10% 테스트 관련 수수료 ㆍ기업회계기준서 제1116호 '리스' : 리스 인센티브 ㆍ기업회계기준서 제1041호 '농림어업' : 공정가치 측정 - 기업회계기준서 제1001호 '재무제표 표시' 개정 - 부채의 유동/비유동 분류 보고기간말 현재 존재하는 실질적인 권리에 따라 유동 또는 비유동으로 분류되며, 부채의 결제를 연기할 수 있는 권리의 행사가능성이나 경영진의 기대는 고려하지 않습니다. 또한, 부채의 결제에 자기지분상품의 이전도 포함되나, 복합금융상품에서 자기지분상품으로 결제하는 옵션이 지분상품의 정의를 충족하여 부채와 분리하여 인식된경우는 제외됩니다. 동 개정사항은 2023년 1월 1일 이후 시작하는 회계연도부터 적용하며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. 나. 회계정책 요약분기연결재무제표의 작성에 적용된 유의적 회계정책과 계산방법은 주석 2.가.(1)에서 설명하는 제ㆍ개정 기준서의 적용으로 인한 변경 및 아래 문단에서 설명하는 사항을 제외하고는 전기연결재무제표 작성에 적용된 회계정책이나 계산방법과 동일합니다. (1) 법인세비용 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 3. 중요한 회계추정 및 가정 : 연결회사는 미래에 대하여 추정 및 가정을 하고 있습니다. 추정 및 가정은 지속적으로 평가되며, 과거 경험과 현재의 상황에서 합리적으로 예측가능한 미래의 사건과 같은 다른 요소들을 고려하여 이루어집니다. 이러한 회계추정은 실제 결과와 다를 수도있습니다. 분기연결재무제표 작성시 사용된 중요한 회계추정 및 가정은 법인세비용을 결정하는데 사용된 추정의 방법을 제외하고는 전기연결재무제표 작성시 적용된 회계추정 및 가정과 동일합니다. 4. 공정가치 : 당분기 중 연결회사의 금융자산과 금융부채의 공정가치에 영향을 미치는 사업환경 및 경제적인 환경의 유의적인 변동은 없습니다. 가. 금융상품 종류별 공정가치 보고기간말 현재 금융상품의 종류별 장부금액 및 공정가치는 다음과 같습니다. (단위: 천원) 구 분 당분기말 전기말 장부금액 공정가치 장부금액 공정가치 금융자산 기타금융자산(*) 2,144,198 2,144,198 - - (*) 상각후 원가로 인식한 금융자산은 제외하였습니다. 나. 공정가치 서열체계 공정가치로 측정되거나 공정가치가 공시되는 금융상품은 공정가치 서열체계에 따라 구분되며 정의된 수준들은 다음과 같습니다. - 측정일에 동일한 자산이나 부채에 대해 접근할 수 있는 활성시장의(조정하지 않은) 공시가격 (수준 1) - 수준 1의 공시가격 외에 자산이나 부채에 대해 직접적으로나 간접적으로 관측할 수 있는 투입변수 (수준 2) - 자산이나 부채에 대한 관측할 수 없는 투입변수 (수준 3) 보고기간말 현재 공정가치로 측정되는 금융상품의 공정가치 서열체계 구분은 다음과같습니다. (단위: 천원)",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:58:36"
+        },
+        {
+          "company": "솔브레인",
+          "stock_code": "357780",
+          "corp_code": "01489648",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115001112",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자 거래",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "고기간말 현재 발생하지 않은 유형자산 취득 및 자본적지출 약정은 23,916 백 만원(전 기말 : 9,573백만원)입니다. 마. 진행중인 소송사건 보 고기간말 현재 연결회사가 국내에서 피고로 계류중인 소송은 1 건이며, 소송가액은 4,638 백 만원입니다. 소의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다.상기 계류중인 소송으로 인하여 연결회사가 보유한 토지 일부가 처분이 제한되어 있습니다. 또한 로열티 지급과 관련하여 국제상업회의소 중재 사건에 피고로 계류중이며, 그 금액은 USD 1,819,615입 니다. 중재사건의 최종 결과 및 그 영향은 당분기말 현재 예측할 수 없습니다. 바. 종속기업인 솔브레인라사(주)의 투자주식과 관련하여 상대주주와 우선매수권 약정 등을 체결하고 있습니다. 17. 특수관계자 거래 : 가. 특수관계자 현 황 당분기와 전기에 유의적 영향력을 행사하는 기업, 공동기업 이외, 연결회사와 매출 등 거래 또는 채권·채무 잔액이 있는 기타 특수관계자는 다음과 같습니다. 구분 당분기말 전기말 비고 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 솔브레인홀딩스(주) 공동기업 훽트(주) 훽트(주) 기타특수관계자 솔브레인옵토스(주) 솔브레인옵토스(주) (*1) 솔브레인에스엘디(주) 솔브레인에스엘디(주) (주)비즈네트웍스 (주)비즈네트웍스 (주)프로웰 (주)프로웰 Soulbrain MI, Inc. Soulbrain MI, Inc. Soulbrain E&I Malaysia SDN BHD Soulbrain E&I Malaysia SDN BHD Soulbrain (CQ) Electronic Materials Co., Ltd. Soulbrain (CQ) Electronic Materials Co., Ltd. Soulbrain HU Kft. Soulbrain HU Kft. 에스비노브스(주) 에스비노브스(주) (주)제닉 (주)제닉 (*2) 엠씨솔루션(주) 엠씨솔루션(주) 유피시스템(주) 유피시스템(주) 머티리얼즈파크(주) 머티리얼즈파크(주) (*1) 솔브레인홀딩스(주)의 종속기업입니다. (*2) 솔브레인홀딩스(주)의 관계기업 및 공동기업입니다. 나. 당분기와 전분기 중 특수관계자와의 매출 및 매입 등의 거래는 다음과 같습니다. (1) 당분기 (단위: 천원) 특수관계구분 회사명 매출 등 매입 등 매출 유형자산 기타 재고자산 유형자산 기타 유의적 영향력을 행사하는 기업 솔브레인홀딩스㈜ 502,368 - 59,098 - - 2,382,815 공동기업 훽트(주) 71,229,511 - 88,405 115,097,522 - 407,494 기타특수관계자 엠씨솔루션(주) 1,597,537 - 45,850 34,027,972 - - Soulbrain MI, Inc. 8,736,420 131,950 835,180 - - - 머티리얼즈파크㈜ 12,401,597 - 24,732 10,460,635 - 479,445 솔브레인에스엘디㈜ 16,933,261 3,800 997,713 - - 221,400 유피시스템(주) 8,550 - - - - 349,245 Soulbrain E&I Malaysia SDN BHD - - 304,518 57,974 - - (주)비즈네트웍스 20,420 - - 1,037,862 37,694 5,792,289 솔브레인옵토스㈜ 30,788 - - - - - (주)제닉 100,292 - 33,715 - - 148,372 (주)프로웰 112,179 2,800 108,032 - - 4,940 Soulbrain HU Kft. 174,043 1,302 - - - - 에스비노브스(주) 300 - - - - - 합 계 111,847,266 139,852 2,497,243 160,681,965 37,694 9,786,000 (2) 전분기 (단위: 천원) 특수관계구분 회사명 매출 등 매입 등 매출 유형자산 기타 재고자산 유형자산 기타 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 76,062 - 17,685 - - 1,138,362 공동기업 훽트(주) 27,169,471 - 23,965 40,042,188 - 125,374 기타특수관계자 엠씨솔루션(주) 446,162 - 17,120 14,849,577 - - Soulbrain MI, Inc. 1,755,902 - 146,948 - - - 머티리얼즈파크(주) 5,033,818 - 4,700 2,403,998 - 249,169 솔브레인에스엘디(주) 1,203,872 - 228,674 - - 73,800 유피시스템(주) 8,499 - - - - 78,783 Soulbrain E&I Malaysia SDN BHD 80,744 - 138,195 - - - ㈜비즈네트웍스 9,810 - - 1,076,962 34,200 1,613,217 솔브레인옵토스(주) 24,005 - - - - - (주)제닉 42,000 - 11,906 - - 239,655 (주)프로웰 49,800 - 23,220 - - - Soulbrain(CQ) Electronic Materials Co., Ltd. - 5,631 - - - - 합 계 35,900,145 5,631 612,413 58,372,725 34,200 3,518,360 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 다. 특수관계자 에 대한 채권ㆍ채무 잔액 보고기간말 현재 연결회사 의 특수관계자에 대한 채권ㆍ채무의 주요 잔액은 다음과 같습니다. (단위: 천원) 구분 회사명 당분기말 전기말 채 권 채 무 채 권 채 무 매출채권 기타채권 매입채무 기타채무 매출채권 기타채권 매입채무 기타채무 유의적 영향력을 행사하는 기업 솔브레인홀딩스(주) 76,070 16,817 - 455,415 91,799 243,499 - 576,513 공동기업 훽트(주)",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:58:36"
+        },
+        {
+          "company": "솔브레인",
+          "stock_code": "357780",
+          "corp_code": "01489648",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115001112",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": ",854,481 - - 2021년 9월 30일 327,445,723 16,736,525 255,682 (2) 전분기 (단위: 천원) 구 분 유형자산 투자부동산 무형자산 2020년 7월 1일 323,508,250 18,567,019 58,726 취득 6,436,527 - - 처분 및 폐기 (27,180) - - 대체 (193,003) 193,003 - 감가상각비 및 상각비 (11,161,277) (495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다음과 같습니다. (단위: 천원) 담보제공자산 장부금액 담보설정금액 관련 계정과목 차입금액 담보권자 토지, 건물 5,302,665 15,800,000 차입금 40,000,000 KDB산업은행 9. 리스 : 가. 보고기간말 현재 리스와 관련하여 상세내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 사용권자산 부동산 3,679,384 4,107,623 차량운반구 830,930 919,347 집기비품 286,038 427,745 합계 4,796,352 5,454,715 리스부채 유동 1,143,576 1,542,622 비유동 566,323 1,054,302 합계 1,709,899 2,596,924 당분기 중 증가된 사용권자산 및 리스부채는 480백 만원(전분기: 694백만원)입니다. 나. 당분기와 전분기 중 리스와 관련해서 연결손익계산서에 인식된 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기(*) 사용권자산의 감가상각비 부동산 841,305 260,238 차량운반구 385,540 123,668 비품 141,707 44,413 합 계 1,368,552 428,319 리스부채에 대한 이자비용(금융원가에 포함) 37,253 15,180 단기리스료(매출원가 및 관리비에 포함) 490,817 91,785 단기리스가 아닌 소액자산 리스료(관리비에 포함) 63,182 20,738 리스해지이익 1,899 - (*) 전분기는 회사 분할 이후 3개월 실적입니다. 당분기 중 리스의 총 현 금유출은 1,912 백 만원(전분기: 530백만원)입니다. 10. 차입금 : 가. 보고기간말 현재 차입금의 구성내역은 다음과 같습니다. (단위 : 천원) 구 분 당분기말 전기말 단기차입금 4,000,000 79,000,000 외화단기차입금 11,870,228 10,893,973 유동성장기차입금 - 4,497,000 합 계 15,870,228 94,390,973 나. 보고기간말 현재 단기차입금 상세내역은 다음과 같습니다. (단위 : 천원) 차입처 구 분 최장만기일 연이자율(%) (2021.09.30) 당분기말 전기말 한국씨티은행 운전자금대출 - - - 10,000,000 2021.11.27 2.12 4,000,000 4,000,000 KDB산업은행 운전자금대출(*1)(*2) - - - 40,000,000 국민은행 운전자금대출 - - - 5,000,000 한국수출입은행 수출금융대출 - - - 20,000,000 Kookmin Bank International Ltd. 운전자금대출 2022.05.28 LIBOR + 1.30 11,870,228 10,893,973 합 계 15,870,228 89,893,973 (*1) 2020년 12월 31일 현재 연결회사의 차입금과 관련하여 토지와 건물이 담보로 제공되어 있습니다(주석 8 참조). (*2) 2020년 12월 31일 현재 연결회사의 차입금과 관련하여 특수관계자로부터 지급보증을 제공받고 있습니다(주석 16 참조). 다. 보고기간말 현재 장기차입금 상세내역은 다음과 같습니 다 . (단위: 천원) 차입처 구 분 최장만기일 연이자율(%) (2021.09.30) 당분기말 전기말 신한은행 시설자금대출 - - - 4,497,000 차감: 유동성대체 - (4,497,000) 합 계 - - 11. 자본금 등 가. 당분기와 전분기 중 지배기업이 발행한 주식 및 이에 따른 자본금과 주식발행초과금의 변동내역은 다음과 같습니다. (단위: 천원) 구 분 발행한 주식의 총수 보통주 자본금 주식발행 초과금 합 계 2020년 07월 01일 7,778,566주 3,889,283 412,215,496 416,104,779 2020년 09월 30일 7,778,566주 3,889,283 412,215,496 416,104,779 2020년 12월 31일 7,778,566주 3,889,283 412,215,496 416,104,779 2021년 09월 30일 7,778,566주 3,889,283 412,215,496 416,104,779 나. 지배기업의 정관상 발행할 주식의 총수는 48,000,000주(우선주 12,000,000주 포함)이며, 1주당 액면금액은 500원입니다. 다. 지배기업은 회사의 설립, 경영, 해외영업 또는 기술혁신 등에 기여하거나 기여할 수 있는 임직원을 대상으로 발행주식총수의 100분의 10 범위 내에서 주주총회의 특별결의에 의해서 주식선택권을 부여할 수 있으나, 보고기간말 현재 부여된 주식선택권은 없습니다. 라. 보고기간말 현재 지배기업은 인적분할로 인한 신주배정으로 발생한 단주를 취득한 자기주식 12,430주 를 보유하고 있습니다. 12. 판매비와관리비 : 당분기와 전분기 중 판매비와관리비의 내역은 다음와 같습니다. (단위: 천원) 구 분 당분기 전분기(*) 3개월 누적 3개월 누적 급 여 2,298,165 6,084,595 1,632,185 1,632,185 퇴직급여 190,983 772,941 167,614 167,614 복",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:58:38"
+        },
+        {
+          "company": "솔브레인",
+          "stock_code": "357780",
+          "corp_code": "01489648",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115001112",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "자율지표 개혁 이자율지표 개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표 대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표 대체가 발생한 경우에도 중단 없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. (2) 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표됐으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. - 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1이 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. - 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생상된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. - 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 - 손실부담계약:계약이행원가 손실부담계약을 식별할 때 계약이행원가의 범위를 계약 이행을 위한 증분원가와 계약 이행에 직접 관련되는 다른 원가의 배분이라는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. - 한국채택국제회계기준 연차개선 2018-2020 한국채택국제회계기준 연차개선 2018-2020은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. ㆍ기업회계기준서 제1101호 '한국채택국제회계기준의 최초 채택' : 최초채택기업인종속기업 ㆍ기업회계기준서 제1109호 '금융상품' : 금융부채 제거 목적의 10% 테스트 관련 수수료 ㆍ기업회계기준서 제1116호 '리스' : 리스 인센티브 ㆍ기업회계기준서 제1041호 '농림어업' : 공정가치 측정 - 기업회계기준서 제1001호 '재무제표 표시' 개정 - 부채의 유동/비유동 분류 보고기간말 현재 존재하는 실질적인 권리에 따라 유동 또는 비유동으로 분류되며, 부채의 결제를 연기할 수 있는 권리의 행사가능성이나 경영진의 기대는 고려하지 않습니다. 또한, 부채의 결제에 자기지분상품의 이전도 포함되나, 복합금융상품에서 자기지분상품으로 결제하는 옵션이 지분상품의 정의를 충족하여 부채와 분리하여 인식된경우는 제외됩니다. 동 개정사항은 2023년 1월 1일 이후 시작하는 회계연도부터 적용하며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. 나. 회계정책 요약분기연결재무제표의 작성에 적용된 유의적 회계정책과 계산방법은 주석 2.가.(1)에서 설명하는 제ㆍ개정 기준서의 적용으로 인한 변경 및 아래 문단에서 설명하는 사항을 제외하고는 전기연결재무제표 작성에 적용된 회계정책이나 계산방법과 동일합니다. (1) 법인세비용 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 3. 중요한 회계추정 및 가정 : 연결회사는 미래에 대하여 추정 및 가정을 하고 있습니다. 추정 및 가정은 지속적으로 평가되며, 과거 경험과 현재의 상황에서 합리적으로 예측가능한 미래의 사건과 같은 다른 요소들을 고려하여 이루어집니다. 이러한 회계추정은 실제 결과와 다를 수도있습니다. 분기연결재무제표 작성시 사용된 중요한 회계추정 및 가정은 법인세비용을 결정하는데 사용된 추정의 방법을 제외하고는 전기연결재무제표 작성시 적용된 회계추정 및 가정과 동일합니다. 4. 공정가치 : 당분기 중 연결회사의 금융자산과 금융부채의 공정가치에 영향을 미치는 사업환경 및 경제적인 환경의 유의적인 변동은 없습니다. 가. 금융상품 종류별 공정가치 보고기간말 현재 금융상품의 종류별 장부금액 및 공정가치는 다음과 같습니다. (단위: 천원) 구 분 당분기말 전기말 장부금액 공정가치 장부금액 공정가치 금융자산 기타금융자산(*) 2,144,198 2,144,198 - - (*) 상각후 원가로 인식한 금융자산은 제외하였습니다. 나. 공정가치 서열체계 공정가치로 측정되거나 공정가치가 공시되는 금융상품은 공정가치 서열체계에 따라 구분되며 정의된 수준들은 다음과 같습니다. - 측정일에 동일한 자산이나 부채에 대해 접근할 수 있는 활성시장의(조정하지 않은) 공시가격 (수준 1) - 수준 1의 공시가격 외에 자산이나 부채에 대해 직접적으로나 간접적으로 관측할 수 있는 투입변수 (수준 2) - 자산이나 부채에 대한 관측할 수 없는 투입변수 (수준 3) 보고기간말 현재 공정가치로 측정되는 금융상품의 공정가치 서열체계 구분은 다음과같습니다. (단위: 천원)",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:58:38"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 369,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "솔브레인",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115001112",
+          "note_type": "collateral",
+          "raw_amount": "319,138,074",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "319138074",
+          "context_excerpt": "상각비 및 상각비 (11,161,277) (495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "솔브레인",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115001112",
+          "note_type": "collateral",
+          "raw_amount": "18,304,852",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "18304852",
+          "context_excerpt": "1,161,277) (495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "솔브레인",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115001112",
+          "note_type": "collateral",
+          "raw_amount": "51,791",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "51791",
+          "context_excerpt": "(495,057) (6,935) 표시통화환산손익 574,757 39,887 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다음과 같습니다",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "솔브레인",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115001112",
+          "note_type": "collateral",
+          "raw_amount": "2020",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2020",
+          "context_excerpt": "87 - 2020년 9월 30일 319,138,074 18,304,852 51,791 (*) 전분기는 회사 분할 이후 3개월 실적입니다. 나. 2020년 12월 31일 현재 차입금 관련하여 담보로 제공된 유형자산은 다음과 같습니다. (단위: 천원) 담보제공자산 장부금액 담보설정금액 관련 계정과",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "솔브레인",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115001112",
+          "note_type": "collateral",
+          "raw_amount": "5,302,665",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "5302665",
+          "context_excerpt": "하여 담보로 제공된 유형자산은 다음과 같습니다. (단위: 천원) 담보제공자산 장부금액 담보설정금액 관련 계정과목 차입금액 담보권자 토지, 건물 5,302,665 15,800,000 차입금 40,000,000 KDB산업은행 9. 리스 : 가. 보고기간말 현재 리스와 관련하여 상세내역은 다음과 같습니다. (",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/솔브레인/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/솔브레인/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/솔브레인/credit_collateral/soulbrain_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/솔브레인/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/솔브레인/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/솔브레인/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

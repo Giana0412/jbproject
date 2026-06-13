@@ -4,19 +4,50 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:30:03",
+  "created_at": "2026-06-12T18:50:42",
   "company": {
     "name": "텔레칩스",
     "company_dir": "telechips",
     "stock_code": "054450",
     "ticker": "054450.KQ",
-    "market": "KOSDAQ",
+    "market": "",
     "field": "반도체"
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/텔레칩스/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/텔레칩스/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -516,13 +547,13 @@
       "stock_code": "054450",
       "disclosure_rows_count": 157,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 4,
         "business_doc_candidates": 5,
         "risk_title_doc_candidates": 14,
         "quarterly_doc_candidates": 13,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -562,12 +593,6 @@
           "text_chars": 218335
         },
         {
-          "rcept_no": "20240320001106",
-          "report_nm": "사업보고서 (2023.12)",
-          "status": "text_extracted",
-          "text_chars": 207201
-        },
-        {
           "rcept_no": "20240910900545",
           "report_nm": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
           "status": "text_extracted",
@@ -578,46 +603,29 @@
           "report_nm": "소송등의제기ㆍ신청(일정금액이상의청구)              ",
           "status": "text_extracted",
           "text_chars": 2074
-        },
-        {
-          "rcept_no": "20240320000138",
-          "report_nm": "[기재정정]의결권대리행사권유참고서류",
-          "status": "text_extracted",
-          "text_chars": 28804
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -642,8 +650,8 @@
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -660,7 +668,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 15,
+      "value": 13,
       "risk_label": "caution",
       "hard_gate_count": 0,
       "elevated_count": 1,
@@ -668,7 +676,7 @@
     },
     "internal_control_weakness_event_collection": {
       "status": "정상_내부회계_실제취약점_evidence_확인",
-      "value": 10,
+      "value": 8,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -685,16 +693,16 @@
       "interpretation": "no_direct_evidence_in_collected_sources"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
       "status": "정상_섹션제목은_watch_처리",
-      "value": 3,
+      "value": 2,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -1152,31 +1160,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1188,38 +1174,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -3380,468 +3337,6 @@
     },
     {
       "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 내부회계관리제도",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "행이사 포함 2인 서면회의(전자메일) 감사인의 독립성, 연간 감사계획,핵심감사사항 등 협의 2 2024년 03월 11일 회사측: 감사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 내부회계관리제도 - 회계감사인의 내부회계관리제도에 대한 의견 사업연도 종합의견 의견내용 개선계획 또는 결과 비고 제25기(당기) 적정 우리는 2023년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 근거한 주식회사 텔레칩스(이하 \"회사\")의 내부회계관리제도를 감사하였습니다. 우리의 의견으로는 회사의 내",
-      "matched_keywords": [
-        "내부회계관리제도",
-        "내부통제"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "내부회계관리제도",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 내부통제",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "인 등 2인감사인측: 업무수행이사 포함 2인 서면회의(전자메일) 감사인의 독립성, 연간 감사계획,핵심감사사항 등 협의 2 2024년 03월 11일 회사측: 감사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 내부회계관리제도 - 회계감사인의 내부회계관리제도에 대한 의견 사업연도 종합의견 의견내용 개선계획 또는 결과 비고 제25기(당기) 적정 우리는 2023년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 근거한 주식회사 텔레칩스(이하 \"회사\")의 내부회계관리제도를 감사하였습",
-      "matched_keywords": [
-        "내부회계관리제도",
-        "내부통제"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "내부통제",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 감사의견",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "융상품, 당기손익공정가치측정금융자산, 매출채권및기타채권 등으로 구성되어 있으며금융부채는 매입채무 및 기타지급채무, 단기차입금, 장기차입금 등으로 구성되어 있습니다.파생상품 및 위험관리정책에 관한 더 자세한 사항은 'II.사업의 내용 - 5.위험관리 및 파생거래'를 참조하시기 바랍니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1. 회계감사인의 감사의견 가. 회계감사인의 명칭 및 감사의견(검토의견 포함한다. 이하 이 조에서 같다)을 다음의 표에 따라 기재한다. 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제25기 신한회계법인 적정 해당사항 없음 재고자산평가 개발비 인식 및 평가 제24기 신",
-      "matched_keywords": [
-        "감사의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 적정의견",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "설계 및 운영되고 있습니다.우리는 또한 대한민국의 회계감사기준에 따라, 회사의 2023년 12월 31일 현재의 재무상태표, 동일로 종료되는 보고기간의 포괄손익계산서, 자본변동표, 현금흐름표 그리고 유의적인 회계정책의 요약을 포함한 재무제표의 주석을 감사하였으며, 2023년 3월 20일자 감사보고서에서 적정의견을 표명하였습니다. - - 제24기(전기) 적정 우리는 2022년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 근거한 주식회사 텔레칩스(이하 \"회사\")의 내부회계관리제도를 감사하였습니다. 우리의 의견으로는 회사의 내부회계관리제도는 2022년 12월 31일 현재「내부회계관리제도 설계 및",
-      "matched_keywords": [
-        "적정의견",
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "적정의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 내부회계관리제도",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "행이사 포함 2인 서면회의(전자메일) 감사인의 독립성, 연간 감사계획,핵심감사사항 등 협의 2 2024년 03월 11일 회사측: 감사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 내부회계관리제도 - 회계감사인의 내부회계관리제도에 대한 의견 사업연도 종합의견 의견내용 개선계획 또는 결과 비고 제25기(당기) 적정 우리는 2023년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 근거한 주식회사 텔레칩스(이하 \"회사\")의 내부회계관리제도를 감사하였습니다. 우리의 의견으로는 회사의 내",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "내부회계관리제도"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유동성 위험",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "입니다. (3) 당기 및 전기 중 금융상품의 손실충당금 변동 내역은 다음과 같습니다. (단위 : 천원) 구 분 당 기 전 기 매출채권 미수금 매출채권 미수금 기초 - 67,338 - 149,602 설정(환입) - - - (82,264) 제각 - - - - 기말 - 67,338 - 67,338 35-3. 유동성 위험 연결회사는 개발비 투자가 많은 사업의 특성상 적정 유동성의 유지가 매우 중요합니다. 연결회사는 적정 유동성의 유지를 위하여 주기적인 자금수지 예측, 필요 현금수준 추정 및 수입, 지출 관리 등을 통하여 적정 유동성을 위험을 유지, 관리하고 있습니다. 당기말 및 전기말 현재 보유한 금융부채의 계약상 만기",
-      "matched_keywords": [
-        "유동성 위험"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "유동성 위험"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 우발부채",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용",
-      "matched_keywords": [
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "우발부채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "sanction",
-      "event_type": "section_or_no_adverse_evidence_snippet",
-      "title": "사업보고서 (2023.12) / 제재",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 당사는 주요사항보고서 및 한국거래소 공시를 통해 공시한 사항이 보고서 제출일까지 이행이 완료되지 않았거나 주요내용이 변경된 신고사항이 없습니다. 2. 우발부채 등에 관한 사항 해당사항 없습니다. 3. 제재 등과 관련된 사항 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항 해당사항 없습니다. 나. 합병등의 사후정보 (1) 자산양수도 - 타법인 주식 및 출자증권 양도 결정당사는 2022년 4월 22일 타법인 주식 및 출자증권 양수 결정에 대한 주요사",
-      "matched_keywords": [
-        "제재"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "issuer_direct_or_market_event",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "제재"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 전환사채",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "- - - - 액면금액 - - - - - 자본금 - - - - - 합계 자본금 7,572 6,928 6,753 6,753 6,753 주1) 당사는 2022년도중 유상증자를 통해 보통주 350,000주를 발행하여 175백만원의 자본금이 증가하였습니다.주2) 당기 중 당사가 2021년 1월 14일 발행한 전환사채 전환에 따라 보통주 1,288,322주가 추가 상장되어 644백만원의 자본금이 증가하였습니다. 4. 주식의 총수 등 가. 주식의 총수 동 보고서 작성기준일 현재 발행할 주식의 총수는 30,000,000주이며, 현재까지 발행한 주식의 총수는 15,144,233주이고, 유통주식수는 상법 341조의2의 규정",
-      "matched_keywords": [
-        "전환사채",
-        "유상증자"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "전환사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 신주인수권부사채",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "지) - 본점 소재지 이전 및 사업목적 추가 내용 반영 2022년 03월 29일 제23기정기주주총회 제4조(공고방법)제8조의2(주식등의 전자등록)제12조(주식매수선택권)제12조2(우리사주매수선택권)제13조(신주의 배당기산일)제16조의2(주주명부 작성·비치)제17조 기준일제18조(전환사채의 발행)제19조(신주인수권부사채의 발행)제21조(소집시기)제46조(감사의 선임·해임)제52조(재무제표 등의 작성 등) - 주식등의 전자등록을 반영한 문구 수정,상법 및 표준정관 개정내용 반영 나. 사업목적 현황 구 분 사업목적 사업영위 여부 1 전자시스템의 제조 및 판매업 영위 2 컴퓨터시스템의 소프트웨어 제작 및 판매업 영위 3 전",
-      "matched_keywords": [
-        "전환사채",
-        "신주인수권부사채",
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "신주인수권부사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유상증자",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "재확인 (연구개발기업 - 기술보증기금) INNO-BIZ 기업 재선정(중소벤처기업부) 종속회사 TELECHIPS SHANGHAI CO., LTD 추가출자(증자금액 USD 80,000) 종속회사 (주)마인드인테크 추가출자(증자금액 5억원) 종속회사 (주)마인드인테크 추가출자(증자금액 10억원) 제3자배정 유상증자(주식수 350,000주, 발행가액 17,670원) 본사 이전 (경기도 성남시 수정구 금토동) 종속회사 (주)마인드인테크 추가출자(증자금액 10억원) 3. 자본금 변동사항 가. 자본금 변동추이 (단위 : 백만원, 주) 종류 구분 당기말 24기(2022년말) 23기(2021년말) 22기(2020년말) 21",
-      "matched_keywords": [
-        "유상증자",
-        "제3자배정"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "유상증자"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 제3자배정",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "립 벤처기업 재확인 (연구개발기업 - 기술보증기금) INNO-BIZ 기업 재선정(중소벤처기업부) 종속회사 TELECHIPS SHANGHAI CO., LTD 추가출자(증자금액 USD 80,000) 종속회사 (주)마인드인테크 추가출자(증자금액 5억원) 종속회사 (주)마인드인테크 추가출자(증자금액 10억원) 제3자배정 유상증자(주식수 350,000주, 발행가액 17,670원) 본사 이전 (경기도 성남시 수정구 금토동) 종속회사 (주)마인드인테크 추가출자(증자금액 10억원) 3. 자본금 변동사항 가. 자본금 변동추이 (단위 : 백만원, 주) 종류 구분 당기말 24기(2022년말) 23기(2021년말) 22기(2020년",
-      "matched_keywords": [
-        "유상증자",
-        "제3자배정"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "제3자배정"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 주식매수선택권",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "가. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2022년 12월 14일 제24기임시주주총회 제2조(목적)제3조(본점 및 지점의 소재지) - 본점 소재지 이전 및 사업목적 추가 내용 반영 2022년 03월 29일 제23기정기주주총회 제4조(공고방법)제8조의2(주식등의 전자등록)제12조(주식매수선택권)제12조2(우리사주매수선택권)제13조(신주의 배당기산일)제16조의2(주주명부 작성·비치)제17조 기준일제18조(전환사채의 발행)제19조(신주인수권부사채의 발행)제21조(소집시기)제46조(감사의 선임·해임)제52조(재무제표 등의 작성 등) - 주식등의 전자등록을 반영한 문구 수정,상법 및 표준정관 개정내",
-      "matched_keywords": [
-        "전환사채",
-        "신주인수권부사채",
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "주식매수선택권"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 전환가액",
-      "date": "20240320",
-      "rcept_no": "20240320001106",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-      "snippet": "달의 목적 운영자금 4. 사채의 이율 표면이자율 0.00% 만기이자율 0.00% 5. 사채만기일 2026년 01월 14일 6. 이자지급방법 본 사채의 표면이자율은 0.0%로 만기 이전에 별도의 이자를 지급하지 아니함 7. 원금상환방법 만기일시상환(원금의100%) 8. 전환에 관한 사항 전환비율 100% 전환가액 주당 15,524원 전환대상 ㈜ 텔레칩스 보통주 주식수 1,288,327 전환청구기간 2022년 01월 14일~2025년 12월 14일 전환가액 조정에 관한 사항 전환가액 조정사유 발생 시 사채인수계약에서 정한 바에 따라 조정 9. 옵션에 관한 사항 조기상환청구권 본 사채의 사채권자는 본 사채의 발행일",
-      "matched_keywords": [
-        "전환가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320001106",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-        },
-        "keyword": "전환가액"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
       "metric_key": "restatement_correction_events",
       "event_type": "document_text_snippet",
       "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)               / 정정신고",
@@ -4000,140 +3495,6 @@
           "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240910900539"
         },
         "keyword": "손해배상"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]의결권대리행사권유참고서류 / 정정 전",
-      "date": "20240320",
-      "rcept_no": "20240320000138",
-      "report_nm": "[기재정정]의결권대리행사권유참고서류",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138",
-      "snippet": "03월 20일 1. 정정대상 공시서류 : 의결권 대리행사 권유 참고서류 2. 정정대상 공시서류의 최초제출일 : 2024년 3월 12일 3. 정정사항 항 목 정정요구ㆍ명령관련 여부 정정사유 정 정 전 정 정 후 Ⅲ. 주주총회 목적사항별 기재사항 □ 재무제표의 승인 해당사항 없음 기재 오류 정정 (주1) 정정 전 (주2) 정정 후 (주1) 정정 전 ③ 연결 자본변동표 제25(당)기 2023년 1월 1일부터 2023년 12월 31일까지 제24(당)기 2022년 1월 1일부터 2022년 12월 31일까지 주식회사 텔레칩스와 그 종속기업 (단위 : 원) 과 목 납입자본 기타자본구성요소 이익잉여금 총 계 자본금 주식발",
-      "matched_keywords": [
-        "정정 전",
-        "정정 후"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000138",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "[기재정정]의결권대리행사권유참고서류",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138"
-        },
-        "keyword": "정정 전",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]의결권대리행사권유참고서류 / 정정 후",
-      "date": "20240320",
-      "rcept_no": "20240320000138",
-      "report_nm": "[기재정정]의결권대리행사권유참고서류",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138",
-      "snippet": ". 정정대상 공시서류 : 의결권 대리행사 권유 참고서류 2. 정정대상 공시서류의 최초제출일 : 2024년 3월 12일 3. 정정사항 항 목 정정요구ㆍ명령관련 여부 정정사유 정 정 전 정 정 후 Ⅲ. 주주총회 목적사항별 기재사항 □ 재무제표의 승인 해당사항 없음 기재 오류 정정 (주1) 정정 전 (주2) 정정 후 (주1) 정정 전 ③ 연결 자본변동표 제25(당)기 2023년 1월 1일부터 2023년 12월 31일까지 제24(당)기 2022년 1월 1일부터 2022년 12월 31일까지 주식회사 텔레칩스와 그 종속기업 (단위 : 원) 과 목 납입자본 기타자본구성요소 이익잉여금 총 계 자본금 주식발행초과금 기타자본잉",
-      "matched_keywords": [
-        "정정 전",
-        "정정 후"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000138",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "[기재정정]의결권대리행사권유참고서류",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138"
-        },
-        "keyword": "정정 후",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]의결권대리행사권유참고서류 / 감사의견",
-      "date": "20240320",
-      "rcept_no": "20240320000138",
-      "report_nm": "[기재정정]의결권대리행사권유참고서류",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138",
-      "snippet": "SVM, HUD, Telematicis 등 기존의 IVI 시장 이외에 차량내 다양한 응용처로의 매출 확대를 본격화하고 있습니다. 나. 당해 사업연도의 대차대조표(대차대조표)ㆍ손익계산서(포괄손익계산서)ㆍ이익잉여금처분계산서(결손금처리계산서) 아래의 재무제표는 감사전 연결ㆍ별도 재무제표입니다. 외부감사인의 감사의견 및 주석을 포함한 최종 재무제표는 향후 전자공시시스템(http://dart.fss.or.kr)에 공시 예정인 당사의 연결ㆍ별도 감사보고서를 참고하시기 바랍니다. 1. 연결 재무제표 ① 연결 재무상태표 제25(당)기 2023년 12월 31일 현재 제24(전)기 2022년 12월 31일 현재 주식회사 텔레",
-      "matched_keywords": [
-        "감사의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000138",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "[기재정정]의결권대리행사권유참고서류",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]의결권대리행사권유참고서류 / 전환사채",
-      "date": "20240320",
-      "rcept_no": "20240320000138",
-      "report_nm": "[기재정정]의결권대리행사권유참고서류",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138",
-      "snippet": ",605,797,921 기타비유동자산 5,185,739,604 2,933,638,414 자 산 총 계 374,790,992,226 310,172,455,065 부 채 Ⅰ.유동부채 66,418,108,694 101,987,544,373 단기차입금 30,000,000,000 30,000,000,000 유동성전환사채 - 15,408,238,144 기타유동금융부채 320,489,326 8,325,281,634 매입채무및기타유동채무 31,200,118,193 38,009,537,104 당기법인세부채 628,811,980 4,943,228,121 유동충당부채 3,258,242,858 3,659,635,077 기타유동부채",
-      "matched_keywords": [
-        "전환사채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000138",
-          "corp_code": "00423177",
-          "corp_name": "텔레칩스",
-          "stock_code": "054450",
-          "report_nm": "[기재정정]의결권대리행사권유참고서류",
-          "flr_nm": "텔레칩스",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000138"
-        },
-        "keyword": "전환사채"
       }
     }
   ],
@@ -4558,7 +3919,7 @@
   "metric_snapshots": [
     {
       "name": "audit_opinion",
-      "value": 18,
+      "value": 14,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4906,7 +4267,7 @@
     },
     {
       "name": "going_concern",
-      "value": 10,
+      "value": 9,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5202,38 +4563,6 @@
             },
             "keyword": "유동성 위험"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "going_concern",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 유동성 위험",
-          "date": "20240320",
-          "rcept_no": "20240320001106",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-          "snippet": "입니다. (3) 당기 및 전기 중 금융상품의 손실충당금 변동 내역은 다음과 같습니다. (단위 : 천원) 구 분 당 기 전 기 매출채권 미수금 매출채권 미수금 기초 - 67,338 - 149,602 설정(환입) - - - (82,264) 제각 - - - - 기말 - 67,338 - 67,338 35-3. 유동성 위험 연결회사는 개발비 투자가 많은 사업의 특성상 적정 유동성의 유지가 매우 중요합니다. 연결회사는 적정 유동성의 유지를 위하여 주기적인 자금수지 예측, 필요 현금수준 추정 및 수입, 지출 관리 등을 통하여 적정 유동성을 위험을 유지, 관리하고 있습니다. 당기말 및 전기말 현재 보유한 금융부채의 계약상 만기",
-          "matched_keywords": [
-            "유동성 위험"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240320001106",
-              "corp_code": "00423177",
-              "corp_name": "텔레칩스",
-              "stock_code": "054450",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "텔레칩스",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-            },
-            "keyword": "유동성 위험"
-          }
         }
       ],
       "missing": false,
@@ -5250,7 +4579,7 @@
     },
     {
       "name": "litigation",
-      "value": 17,
+      "value": 16,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5597,7 +4926,7 @@
     },
     {
       "name": "sanction",
-      "value": 3,
+      "value": 2,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5665,38 +4994,6 @@
             },
             "keyword": "제재"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "sanction",
-          "event_type": "section_or_no_adverse_evidence_snippet",
-          "title": "사업보고서 (2023.12) / 제재",
-          "date": "20240320",
-          "rcept_no": "20240320001106",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-          "snippet": "해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 당사는 주요사항보고서 및 한국거래소 공시를 통해 공시한 사항이 보고서 제출일까지 이행이 완료되지 않았거나 주요내용이 변경된 신고사항이 없습니다. 2. 우발부채 등에 관한 사항 해당사항 없습니다. 3. 제재 등과 관련된 사항 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항 해당사항 없습니다. 나. 합병등의 사후정보 (1) 자산양수도 - 타법인 주식 및 출자증권 양도 결정당사는 2022년 4월 22일 타법인 주식 및 출자증권 양수 결정에 대한 주요사",
-          "matched_keywords": [
-            "제재"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "issuer_direct_or_market_event",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240320001106",
-              "corp_code": "00423177",
-              "corp_name": "텔레칩스",
-              "stock_code": "054450",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "텔레칩스",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-            },
-            "keyword": "제재"
-          }
         }
       ],
       "missing": false,
@@ -5741,7 +5038,7 @@
     },
     {
       "name": "restatement_correction_events",
-      "value": 15,
+      "value": 13,
       "unit": "events_or_snippets",
       "period": "20240910",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6043,8 +5340,6 @@
       "risk_signal": -0.6,
       "matched_keywords": [
         "기재정정",
-        "정정 전",
-        "정정 후",
         "정정신고"
       ],
       "hard_gate_count": 0,
@@ -6052,7 +5347,7 @@
     },
     {
       "name": "internal_control_weakness_events",
-      "value": 10,
+      "value": 8,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6333,76 +5628,6 @@
             "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
             "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 내부회계관리제도",
-          "date": "20240320",
-          "rcept_no": "20240320001106",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-          "snippet": "행이사 포함 2인 서면회의(전자메일) 감사인의 독립성, 연간 감사계획,핵심감사사항 등 협의 2 2024년 03월 11일 회사측: 감사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 내부회계관리제도 - 회계감사인의 내부회계관리제도에 대한 의견 사업연도 종합의견 의견내용 개선계획 또는 결과 비고 제25기(당기) 적정 우리는 2023년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 근거한 주식회사 텔레칩스(이하 \"회사\")의 내부회계관리제도를 감사하였습니다. 우리의 의견으로는 회사의 내",
-          "matched_keywords": [
-            "내부회계관리제도",
-            "내부통제"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240320001106",
-              "corp_code": "00423177",
-              "corp_name": "텔레칩스",
-              "stock_code": "054450",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "텔레칩스",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-            },
-            "keyword": "내부회계관리제도",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 내부통제",
-          "date": "20240320",
-          "rcept_no": "20240320001106",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106",
-          "snippet": "인 등 2인감사인측: 업무수행이사 포함 2인 서면회의(전자메일) 감사인의 독립성, 연간 감사계획,핵심감사사항 등 협의 2 2024년 03월 11일 회사측: 감사 1인 등 2인감사인측: 업무수행이사 포함 2인 서면보고(전자메일) 외부감사 수행결과 및 핵심감사 사항 등에 대한 감사보고서 기재내용 보고 2. 내부통제에 관한 사항 가. 내부회계관리제도 - 회계감사인의 내부회계관리제도에 대한 의견 사업연도 종합의견 의견내용 개선계획 또는 결과 비고 제25기(당기) 적정 우리는 2023년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 근거한 주식회사 텔레칩스(이하 \"회사\")의 내부회계관리제도를 감사하였습",
-          "matched_keywords": [
-            "내부회계관리제도",
-            "내부통제"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240320001106",
-              "corp_code": "00423177",
-              "corp_name": "텔레칩스",
-              "stock_code": "054450",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "텔레칩스",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001106"
-            },
-            "keyword": "내부통제",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
         }
       ],
       "missing": false,
@@ -6419,7 +5644,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 17,
+      "value": 10,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6759,7 +5984,6 @@
       "matched_keywords": [
         "신주인수권부사채",
         "유상증자",
-        "전환가액",
         "전환사채",
         "제3자배정",
         "주식매수선택권"
@@ -6777,13 +6001,12 @@
   },
   "key_findings": [
     "elevated risk evidence 13건이 확인되었습니다(audit_opinion, litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 15건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
-    "내부회계관리제도 실제 취약점 관련 이벤트 10건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 13건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 8건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
     "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
@@ -6793,7 +6016,9 @@
     "사업보고서 (2025.12) / 손해배상"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning"
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "unfaithful_disclosure",
@@ -6815,6 +6040,7 @@
     "bundle_json": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/텔레칩스/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/텔레칩스/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/텔레칩스/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/텔레칩스/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/텔레칩스/risk/intake/risk_intake_manifest.json"
   }
 }

@@ -21,7 +21,7 @@ class RoleDefinition:
     주의:
     - 이 모듈은 sources.py를 사용하지 않는다.
     - 이 모듈은 각 Specialist Agent의 evidence/source schema를 대체하지 않는다.
-    - 이 모듈은 required_evidence, missing_evidence, source_catalog, research_basis를 출력하지 않는다.
+    - 이 모듈은 required_evidence, missing_evidence, source_catalog, research_basis를 출력하지 않는다. DMA 보조 필드는 role prior와 품질 신호만 제공한다.
     - 문헌에서 도출한 업무 원칙은 Role 정의·질문·금지규칙·라우팅 키워드에만 녹인다.
     """
 
@@ -83,7 +83,11 @@ class DealRolePolicyContext:
     auditor_handoff: dict[str, Any] = field(default_factory=dict)
     role_scores: dict[str, int] = field(default_factory=dict)
     role_trigger_hits: dict[str, list[str]] = field(default_factory=dict)
-    source_policy_version: str = "deal_role_v1.1_no_evidence_fields"
+    dma_role_priors: dict[str, float] = field(default_factory=dict)
+    dma_inputs: dict[str, Any] = field(default_factory=dict)
+    dma_handoff: dict[str, Any] = field(default_factory=dict)
+    decision_label_scope: str = "role_routing_only_not_final_approval"
+    source_policy_version: str = "deal_role_v2.0_dma_role_lens"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

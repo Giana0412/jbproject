@@ -82,7 +82,28 @@ def validate_valuation(context: Any, normalized: list[dict[str, Any]], wacc: dic
     if ev is not None and ev < 0:
         add("MEDIUM", "NEGATIVE_ENTERPRISE_VALUE", "DCF EV가 음수입니다. FCF margin/성장률/WACC 가정을 확인하세요.")
     if eq is not None and eq < 0:
-        add("MEDIUM", "NEGATIVE_EQUITY_VALUE", "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요.")
+        add("MEDIUM", "NEGATIVE_EQUITY_VALUE", "DCF 지분가치가 음수입니다. net_debt와 현금흐름 가정을 확인하세요.")
+
+    # net_debt 기반 재무 건전성 체크
+    net_debt = to_float(dcf.get("net_debt_used"))
+    if net_debt is not None and net_debt > 0:
+        equity_val = to_float(getattr(context, "financials", [{}])[-1].get("equity") if getattr(context, "financials", []) else None)
+        if equity_val is not None and equity_val > 0 and net_debt / equity_val > 2.0:
+            add("MEDIUM", "HIGH_NET_DEBT_RATIO", f"순차입금/자본 비율이 200% 초과입니다 ({net_debt/equity_val:.1%}). WACC debt weight와 equity value 해석 시 주의.")
+
+    # dilution 위험 체크
+    dilution = getattr(context, "dilution", {}) or {}
+    dil_data = dilution.get("dilution") or {}
+    dil_ratio = to_float(dil_data.get("dilution_ratio_vs_existing_pct"))
+    if dil_ratio is not None:
+        audit_trail.append({"step": "dilution_check", "status": "OK", "dilution_ratio_vs_existing_pct": dil_ratio})
+        if dil_ratio > 20.0:
+            add("HIGH", "HIGH_DILUTION_RISK", f"CB/BW/유상증자 잠재신주수가 현재 발행주식수의 {dil_ratio:.1f}%입니다. 주당가치 희석 위험이 높습니다.")
+        elif dil_ratio > 10.0:
+            add("MEDIUM", "MODERATE_DILUTION_RISK", f"잠재 희석률 {dil_ratio:.1f}%. 희석 후 implied price와 EPS 희석률을 함께 확인하세요.")
+    dil_status = dilution.get("status") or ""
+    if dil_status == "SKIP_NO_DART_KEY":
+        add("LOW", "DILUTION_SKIP_NO_DART_KEY", "DART_API_KEY 미설정으로 CB/BW 희석 분석이 스킵되었습니다.")
 
     if workbook_path is not None:
         if workbook_path.exists():

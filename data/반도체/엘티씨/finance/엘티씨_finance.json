@@ -1,25 +1,192 @@
 {
   "agent": "finance",
-  "company_name": "엘티씨",
-  "industry_type": "CFS",
-  "summary": "엘티씨는 2022년 큰 폭의 매출 성장을 기록했으나, 2023년에는 역성장하며 영업이익과 순이익이 적자 전환했습니다. 2024년에는 매출이 다시 크게 성장하고 영업이익도 흑자 전환하며 긍정적인 흐름을 보였으나, 여전히 높은 부채비율과 낮은 이자보상배율은 재무적 부담을 시사합니다. 주가는 최근 1개월간 높은 변동성을 보이며 급등락을 반복하는 모습을 나타냈습니다.",
-  "key_thesis": [
-    "2024년 매출성장률이 144.33%로 크게 증가하며 역성장에서 벗어났습니다.",
-    "2024년 영업이익률이 8.73%로 개선되며 흑자 전환에 성공했습니다.",
-    "2024년 ROE가 7.70%로 상승하며 자본 효율성이 개선되는 모습을 보였습니다.",
-    "2024년 자유현금흐름(FCF)이 65억 9952만으로 양수 전환되었습니다.",
-    "2024년 부채비율이 73.93%로 전년 대비 크게 감소했습니다.",
-    "최근 1개월 주가 데이터에서 2025년 9월 15일 큰 폭의 상승률(14.37%)을 기록했습니다.",
-    "2025년 연수익률이 126.22%로 매우 높은 수준을 기록했습니다."
+  "company": {
+    "name": "엘티씨",
+    "ticker": "170920",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "엘티씨의 재무 안정성·상환능력 분석 결과, 매출성장률 12.06%, 영업이익률 18.31%, 이자보상배율 21.23배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.5308입니다.",
+  "domain_label": "positive",
+  "domain_signal": 0.53,
+  "metric_snapshots": [
+    {
+      "name": "sales_growth",
+      "value": 12.06,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "최근 매출 성장률 또는 전년 대비 매출 변화율",
+      "source_refs": [
+        "data/반도체/엘티씨/finance/엘티씨_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "operating_margin",
+      "value": 18.31,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "영업이익 / 매출액",
+      "source_refs": [
+        "data/반도체/엘티씨/finance/엘티씨_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "interest_coverage",
+      "value": 21.23,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업이익 / 이자비용",
+      "source_refs": [
+        "data/반도체/엘티씨/finance/엘티씨_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "ocf_coverage",
+      "value": 0.24,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업현금흐름 / 이자성차입금",
+      "source_refs": [
+        "data/반도체/엘티씨/finance/엘티씨_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "debt_ratio",
+      "value": 68.49,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "부채총계 / 자본총계",
+      "source_refs": [
+        "data/반도체/엘티씨/finance/엘티씨_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "current_ratio",
+      "value": 187.48,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "유동자산 / 유동부채",
+      "source_refs": [
+        "data/반도체/엘티씨/finance/엘티씨_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "net_debt_ebitda",
+      "value": 1.35,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "순차입금 / EBITDA",
+      "source_refs": [
+        "data/반도체/엘티씨/finance/엘티씨_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    }
+  ],
+  "component_signals": {
+    "sales_growth": {
+      "signal": 0.98,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "operating_margin": {
+      "signal": 1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "interest_coverage": {
+      "signal": 0.21,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ocf_coverage": {
+      "signal": 0.05,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "debt_ratio": {
+      "signal": 0.5,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "current_ratio": {
+      "signal": 0.7,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "net_debt_ebitda": {
+      "signal": 0.5,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "sales_growth": 0.12,
+    "operating_margin": 0.13,
+    "interest_coverage": 0.15,
+    "ocf_coverage": 0.16,
+    "debt_ratio": 0.15,
+    "current_ratio": 0.14,
+    "net_debt_ebitda": 0.15
+  },
+  "key_findings": [
+    "매출성장률은 12.06%, 영업이익률은 18.31%로, 외형 성장과 본업 수익성이 동시에 양수인지 확인할 수 있습니다.",
+    "이자보상배율은 21.23배로, 영업이익이 이자비용을 어느 정도 흡수하는지 보여줍니다.",
+    "영업현금흐름/이자성차입금은 0.24배로, 회계상 이익이 아니라 현금흐름으로 차입 부담을 감당하는 정도를 보여줍니다.",
+    "부채비율은 68.49%, 유동비율은 187.48%로, 장기 레버리지와 단기 지급여력을 동시에 봐야 하는 구조입니다.",
+    "순차입금/EBITDA는 1.35배로, 영업창출력 대비 차입금 회수 부담을 나타냅니다."
   ],
   "key_risks": [
-    "2023년 영업이익률이 -14.15%로 큰 폭의 적자를 기록했으며, 2024년 흑자 전환에도 불구하고 수익성 안정성 확인이 필요합니다.",
-    "2023년 ROE가 -25.47%로 큰 폭의 마이너스를 기록했으며, 2024년 7.70%로 개선되었으나 변동성이 큽니다.",
-    "2023년 이자보상배율이 -0.91배로 매우 낮아 이자 지급 능력이 부족했으며, 2024년 1.46배로 개선되었으나 여전히 낮은 수준입니다.",
-    "2023년 부채비율이 172.76%로 매우 높았으며, 2024년 73.93%로 개선되었으나 여전히 높은 수준입니다.",
-    "최근 1개월 주가 데이터에서 2025년 9월 16일 큰 폭의 하락률(-15.78%)을 기록하는 등 높은 변동성을 보였습니다.",
-    "2025년 연간 MDD가 -23.76%로, 주가 하락 위험이 존재합니다.",
-    "2025년 9월 18일 주가 급등 이후 9월 26일 급락하는 등 단기 변동성이 매우 높습니다."
+    "매출성장률은 12.06%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "영업이익률은 18.31%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "이자보상배율은 21.23배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "영업현금흐름/이자성차입금은 0.24배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "부채비율은 68.49%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
   ],
-  "warning_note": null
+  "condition_candidates": [
+    "차입금 만기구조와 1년 내 상환부담 확인",
+    "영업현금흐름과 이자보상배율의 원천 주석 대조",
+    "담보·보증 보강 필요 여부 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "finance_agent_model",
+    "data_coverage": 0.4,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
 }

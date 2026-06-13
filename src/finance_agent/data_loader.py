@@ -109,14 +109,14 @@ def _resolve_finance_year(default_year: int | None) -> int:
     as_of = _resolve_finance_as_of_date()
     if as_of:
         return int(as_of.year)
-    return int(default_year if default_year is not None else 2024)
+    return int(default_year if default_year is not None else date.today().year)
 
 
 def _resolve_finance_stock_start() -> pd.Timestamp:
     start = (
         os.getenv("FINANCE_STOCK_START_DATE")
         or os.getenv("FINANCE_START_DATE")
-        or "2023-01-01"
+        or "2021-01-01"
     )
     parsed = pd.to_datetime(start, errors="coerce")
     if pd.isna(parsed):
@@ -265,10 +265,8 @@ def _summarize_stock_by_year(df: pd.DataFrame) -> list[dict]:
         if "volume" in grp.columns:
             entry["volume_mean"] = round(float(pd.to_numeric(grp["volume"], errors="coerce").mean()), 0)
 
-        if "sales_growth" in grp.columns:
-            sales_growth = pd.to_numeric(grp["sales_growth"], errors="coerce").dropna()
-            if not sales_growth.empty:
-                entry["sales_growth"] = round(float(sales_growth.iloc[-1]), 2)
+        # sales_growth는 재무 CSV의 annual 행에서만 사용한다.
+        # 주식 yearly_summary에서 만들면 Finance Agent evidence가 잘못 연결될 수 있다.
 
         if "ma20_ratio" in grp.columns:
             entry["ma20_ratio_mean"] = round(float(pd.to_numeric(grp["ma20_ratio"], errors="coerce").mean()), 4)
@@ -284,7 +282,7 @@ def _summarize_stock_by_year(df: pd.DataFrame) -> list[dict]:
 # 데이터 입력 기간 로직 추가
 # 기준 연도(year)까지만 재무 데이터 사용
 # 예: year=2024 -> 2024년 이하만 유지, 2025 이후 제거
-def load_finance_data(path: str, year: int | None = 2024) -> dict[str, Any]:
+def load_finance_data(path: str, year: int | None = None) -> dict[str, Any]:
     cutoff_year = _resolve_finance_year(year)
 
     df = _read_csv_any(path)
@@ -326,7 +324,7 @@ def load_finance_data(path: str, year: int | None = 2024) -> dict[str, Any]:
 # 예: year_month="2025-07"
 # -> 2025-06-30까지 유지
 # -> 2025-07-01 이후 데이터 제거
-def load_stock_data(path: str, year_month: str | None = "2025-06") -> dict[str, Any]:
+def load_stock_data(path: str, year_month: str | None = None) -> dict[str, Any]:
     df = _read_csv_any(path)
     df = _clean_columns(df)
 
@@ -345,11 +343,12 @@ def load_stock_data(path: str, year_month: str | None = "2025-06") -> dict[str, 
         df = df[df["date"] <= pd.Timestamp(cutoff_date)]
         cutoff_label = cutoff_date.isoformat()
     else:
-        if not year_month:
-            year_month = "2025-06"
-        month_start = pd.to_datetime(f"{year_month}-01", format="%Y-%m-%d", errors="raise")
-        df = df[df["date"] < month_start]
-        cutoff_label = str(year_month)
+        if year_month:
+            month_start = pd.to_datetime(f"{year_month}-01", format="%Y-%m-%d", errors="raise")
+            df = df[df["date"] < month_start]
+            cutoff_label = str(year_month)
+        else:
+            cutoff_label = "latest_available"
 
     df = df.sort_values("date")
 

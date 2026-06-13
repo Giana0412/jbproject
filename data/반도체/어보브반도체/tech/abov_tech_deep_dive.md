@@ -6,7 +6,7 @@
 # 어보브반도체 Tech Chair Compact Summary
 
 ## 1. Chair 반영용 핵심 판단
-- **의견:** 보유
+- **Tech 전문 검토 의견:** 유보·보완요청
 - **Tech-to-Value:** base 39.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
 - **Peer-adjusted:** 39.00/100 / 기술-재무 괴리형(TECH_FINANCE_GAP)
 - **IP Evidence Composite:** 53.06/100 / IP 근거 중립형(IP_EVIDENCE_NEUTRAL)

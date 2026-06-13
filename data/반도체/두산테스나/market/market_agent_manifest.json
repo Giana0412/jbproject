@@ -1,0 +1,69 @@
+{
+  "agent": "market_agent",
+  "status": "READY_WITH_MARKET_INTAKE",
+  "created_at": "2026-06-12T20:11:04",
+  "company": "두산테스나",
+  "company_dir": "doosan_tesna",
+  "field": "반도체",
+  "domain_label": "positive",
+  "domain_signal": 0.53,
+  "input_manifest_count": 13,
+  "market_primary_files": {
+    "market_price_timeseries_csv": "data/반도체/두산테스나/market/intake/market_price_timeseries.csv",
+    "market_metrics_csv": "data/반도체/두산테스나/market/intake/market_metrics.csv",
+    "market_attention_events_csv": "data/반도체/두산테스나/market/intake/market_attention_events.csv",
+    "market_normalized_json": "data/반도체/두산테스나/market/intake/market_normalized.json",
+    "market_source_map_json": "data/반도체/두산테스나/market/intake/market_source_map.json"
+  },
+  "market_csv_input_context": {
+    "csv_enrichment_version": "market_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "price_timeseries_csv": "data/반도체/두산테스나/market/intake/market_price_timeseries.csv",
+      "metrics_csv": "data/반도체/두산테스나/market/intake/market_metrics.csv",
+      "attention_events_csv": "data/반도체/두산테스나/market/intake/market_attention_events.csv"
+    },
+    "market_metrics_loaded_count": 18,
+    "price_series_features": {
+      "price_history_rows": 1330,
+      "last_close": 175000.0,
+      "return_1m": 0.20856353591160226,
+      "return_3m": 1.7216174183514776,
+      "return_6m": 2.8503850385038505,
+      "return_12m": 6.559395248380129,
+      "moving_average_gap_20d": 0.10657940497644569,
+      "moving_average_gap_60d": 0.37721173646725514,
+      "trading_value_ma20": 66842986705.0,
+      "trading_value_ma60": 60240947670.0,
+      "beta_120d": 1.0581662382163344,
+      "corr_120d": 0.4730868495679336
+    },
+    "attention_features": {
+      "attention_source_status": "csv_events_loaded",
+      "news_count_30d": 1,
+      "news_count_90d": 1,
+      "attention_event_rows": 1,
+      "attention_spike_30d": false,
+      "abnormal_attention_flag": false
+    },
+    "mapped_values": {
+      "return_1m": 0.2085635359116022,
+      "return_3m": 1.725855868545601,
+      "return_6m": 2.856381467745673,
+      "return_12m": 6.571167708969721,
+      "relative_return_vs_benchmark_3m_as_peer_proxy": 1.8206632816090351,
+      "ma20_gap": 0.1065794049764456,
+      "ma60_gap": 0.3772117364672551,
+      "beta_120d": 1.0130007578970026,
+      "corr_120d": 0.5476381353320908,
+      "trading_value_ma20": 66842986705.0,
+      "trading_value_ma60": 60240947670.0
+    }
+  },
+  "output_files": {
+    "packet_json": "data/반도체/두산테스나/market/market_agent_packet.json",
+    "summary_json": "data/반도체/두산테스나/market/market_agent_summary.json",
+    "packet_md": "data/반도체/두산테스나/market/market_agent_packet.md",
+    "compat_packet_json": "data/반도체/두산테스나/market/doosan_tesna_market_agent_packet.json"
+  },
+  "decision_label_scope": "market_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
+}

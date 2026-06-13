@@ -1,0 +1,3540 @@
+{
+  "agent": "customer_contract",
+  "intake": "customer_contract_intake",
+  "display_name": "Customer Contract",
+  "status": "OK",
+  "created_at": "2026-06-12T19:09:21",
+  "company_dir": "jeju_semicon",
+  "company": "제주반도체",
+  "field": "반도체",
+  "stock_code": "080220",
+  "corp_code": "00447487",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "data_ownership": [
+    "주요 매출처, 주요 거래처, 주요 고객 정보",
+    "고객사 계약, 단일판매·공급계약, 수주잔고, 납품/수주 공시",
+    "매출채권, 매출채권 및 기타채권, 대손충당금, 손실충당금",
+    "고객사 집중도, 대손위험, 매출채권 회수가능성 proxy"
+  ],
+  "upstream_jb_affiliate_router": {
+    "bridge_version": "customer_contract_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/제주반도체/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "customer_contract_output_scope": "evidence_only__customer_contract_supplier_receivable_backlog_scf_proxy",
+    "required_customer_contract_evidence_focus": [
+      "주요 고객/거래처/매출처 및 IFRS8 10% 고객 공시 여부",
+      "단일판매·공급계약/수주잔고/납품/반복발주 공시",
+      "매출채권/대손충당금/손실충당금/연령분석/DSO proxy",
+      "IFRS15 계약자산·계약부채·미이행 수행의무 후보",
+      "SCF/매출채권 회수가능성 판단을 위한 원천 snippet 및 source map"
+    ],
+    "auditor_handoff": {
+      "approval_label_allowed": false,
+      "final_approval_labels_reserved_for": [
+        "Auditor",
+        "Chair"
+      ],
+      "specialist_label_scope": [
+        "positive",
+        "neutral",
+        "caution",
+        "critical",
+        "insufficient"
+      ]
+    }
+  },
+  "customer_contract_router_bridge": {
+    "bridge_version": "customer_contract_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/제주반도체/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "customer_contract_output_scope": "evidence_only__customer_contract_supplier_receivable_backlog_scf_proxy",
+    "required_customer_contract_evidence_focus": [
+      "주요 고객/거래처/매출처 및 IFRS8 10% 고객 공시 여부",
+      "단일판매·공급계약/수주잔고/납품/반복발주 공시",
+      "매출채권/대손충당금/손실충당금/연령분석/DSO proxy",
+      "IFRS15 계약자산·계약부채·미이행 수행의무 후보",
+      "SCF/매출채권 회수가능성 판단을 위한 원천 snippet 및 source map"
+    ],
+    "auditor_handoff": {
+      "approval_label_allowed": false,
+      "final_approval_labels_reserved_for": [
+        "Auditor",
+        "Chair"
+      ],
+      "specialist_label_scope": [
+        "positive",
+        "neutral",
+        "caution",
+        "critical",
+        "insufficient"
+      ]
+    }
+  },
+  "decision_label_scope": "customer_contract_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "counts": {
+    "yearly_metric_rows": 6,
+    "receivable_metric_rows": 6,
+    "supply_contract_rows": 2,
+    "snippet_rows": 1,
+    "source_event_rows": 53
+  },
+  "collection_mode": "opendart_periodic_reports_financials_supply_contracts",
+  "collection_scope": {
+    "periodic_reports": {
+      "annual": {
+        "detail_ty": "A001",
+        "reprt_code": "11011",
+        "label": "사업보고서",
+        "period_days": 365
+      },
+      "half": {
+        "detail_ty": "A002",
+        "reprt_code": "11012",
+        "label": "반기보고서",
+        "period_days": 181
+      },
+      "q1": {
+        "detail_ty": "A003",
+        "reprt_code": "11013",
+        "label": "1분기보고서",
+        "period_days": 90
+      },
+      "q3": {
+        "detail_ty": "A003",
+        "reprt_code": "11014",
+        "label": "3분기보고서",
+        "period_days": 273
+      }
+    },
+    "supply_disclosure_types": [
+      "B001 주요사항보고서",
+      "I001 거래소 수시공시",
+      "전체공시명 보조검색"
+    ],
+    "report_matching_policy": "사업보고서는 fiscal_year+1 접수분에서 report_nm=사업보고서로 확인하고, 반기/분기는 해당 fiscal_year 접수분에서 report_nm으로 재검증",
+    "financial_statement_api": "fnlttSinglAcntAll",
+    "research_enhancements": [
+      "major_customer_10pct_disclosure",
+      "order_backlog_visibility",
+      "contract_balance_metrics",
+      "receivable_collection_quality",
+      "bad_debt_risk_indicators"
+    ]
+  },
+  "normalized": {
+    "metric_definitions": {
+      "top_customer_concentration": "상위 고객 매출 / 총매출. 상위 고객 매출액이 명확할 때만 confirmed value로 사용.",
+      "ar_allowance_ratio": "대손충당금 / 매출채권. 총액/순액 불확실성을 고려해 reported AR 기준과 estimated gross AR 기준을 함께 저장.",
+      "dso_average_ar_days": "평균 매출채권 / 매출액 * 기간일수. 신용매출이 없으면 총매출액 proxy.",
+      "dso_ending_ar_days_proxy": "기말 매출채권 / 매출액 * 기간일수. 평균 매출채권이 없을 때 보조 proxy.",
+      "major_customer_10pct_disclosure": "IFRS 8 기준 단일 외부고객 매출 10% 이상 공시/문맥 탐지. 고객명은 필수 공개가 아닐 수 있음.",
+      "order_backlog_visibility": "수주잔고 금액, 수주잔고 미작성 사유, 반복발주 문맥을 분리 저장해 미래 매출 가시성 proxy로 사용.",
+      "contract_balance_metrics": "IFRS 15 기준 계약자산·계약부채·계약잔액·미이행 수행의무 문맥 및 후보 금액 저장.",
+      "receivable_collection_quality": "DSO 전년 대비 변화, 3년 평균/변동성, 매출채권 증가율과 매출 증가율 차이로 회수 품질 proxy 생성.",
+      "bad_debt_risk_indicators": "대손충당금/손실충당금/기대신용손실/연령분석/연체 문맥과 충당금 추세를 저장."
+    },
+    "yearly_metrics": {
+      "2021": {
+        "reports_found": [
+          "annual",
+          "half",
+          "q1",
+          "q3"
+        ],
+        "report_integrity": {
+          "expected_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "found_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "missing_periods": [],
+          "period_to_report_name": {
+            "annual": "[기재정정]사업보고서 (2020.12)",
+            "half": "반기보고서 (2021.06)",
+            "q1": "분기보고서 (2021.03)",
+            "q3": "분기보고서 (2021.09)"
+          },
+          "period_to_rcept_no": {
+            "annual": "20221111000681",
+            "half": "20210817001009",
+            "q1": "20210517000861",
+            "q3": "20211115000035"
+          },
+          "duplicate_rcept_no_periods": {}
+        },
+        "supply_contract_search_audit": {
+          "year": 2021,
+          "search_done": true,
+          "search_targets": [
+            {
+              "source_label": "주요사항보고서",
+              "pblntf_ty": "B",
+              "pblntf_detail_ty": "B001",
+              "checked_report_count": 0,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "pblntf_ty": "I",
+              "pblntf_detail_ty": "I001",
+              "checked_report_count": 10,
+              "matched_keyword_count": 1,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "pblntf_ty": null,
+              "pblntf_detail_ty": null,
+              "checked_report_count": 24,
+              "matched_keyword_count": 1,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            }
+          ],
+          "total_checked_report_count": 34,
+          "matched_disclosure_count": 1,
+          "zero_result_interpretation": "matched disclosure found",
+          "unmatched_report_name_samples": [
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20211214900677",
+              "rcept_dt": "20211214"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20210330901071",
+              "rcept_dt": "20210330"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20210322900406",
+              "rcept_dt": "20210322"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회집중일개최사유신고",
+              "rcept_no": "20210312901195",
+              "rcept_dt": "20210312"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "[기재정정]매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20210312901161",
+              "rcept_dt": "20210312"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20210224900947",
+              "rcept_dt": "20210224"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20210223900786",
+              "rcept_dt": "20210223"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "전환청구권행사",
+              "rcept_no": "20210216900855",
+              "rcept_dt": "20210216"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "전환청구권행사",
+              "rcept_no": "20210122900496",
+              "rcept_dt": "20210122"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20211214900677",
+              "rcept_dt": "20211214"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2021.09)",
+              "rcept_no": "20211115000035",
+              "rcept_dt": "20211115"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "반기보고서 (2021.06)",
+              "rcept_no": "20210817001009",
+              "rcept_dt": "20210817"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2021.03)",
+              "rcept_no": "20210517000861",
+              "rcept_dt": "20210517"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20210416000446",
+              "rcept_dt": "20210416"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]사업보고서 (2020.12)",
+              "rcept_no": "20210330000935",
+              "rcept_dt": "20210330"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20210330901071",
+              "rcept_dt": "20210330"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "사업보고서 (2020.12)",
+              "rcept_no": "20210322000504",
+              "rcept_dt": "20210322"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20210322900406",
+              "rcept_dt": "20210322"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회집중일개최사유신고",
+              "rcept_no": "20210312901195",
+              "rcept_dt": "20210312"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20210312901161",
+              "rcept_dt": "20210312"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "의결권대리행사권유참고서류",
+              "rcept_no": "20210312000750",
+              "rcept_dt": "20210312"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회소집공고",
+              "rcept_no": "20210312000728",
+              "rcept_dt": "20210312"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20210225003018",
+              "rcept_dt": "20210225"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20210224900947",
+              "rcept_dt": "20210224"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20210224003694",
+              "rcept_dt": "20210224"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20210223900786",
+              "rcept_dt": "20210223"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "전환청구권행사",
+              "rcept_no": "20210216900855",
+              "rcept_dt": "20210216"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(약식)",
+              "rcept_no": "20210210000913",
+              "rcept_dt": "20210210"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20210129000669",
+              "rcept_dt": "20210129"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20210129000662",
+              "rcept_dt": "20210129"
+            }
+          ]
+        },
+        "major_customer_note_available": true,
+        "order_backlog_note_available": true,
+        "receivable_note_available": true,
+        "segment_major_customer_note_available": true,
+        "supply_contract_disclosure_count": 1,
+        "supply_contract_disclosures": [
+          {
+            "year": 2021,
+            "source_label": "거래소 수시공시",
+            "pblntf_ty": "I",
+            "pblntf_detail_ty": "I001",
+            "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+            "keyword_hits": [
+              "단일판매",
+              "판매ㆍ공급계약",
+              "공급계약"
+            ],
+            "rcept_no": "20211229900832",
+            "rcept_dt": "20211229",
+            "corp_cls": "K",
+            "rm": "코"
+          }
+        ],
+        "customer_concentration": {
+          "formula": "top_customer_sales / total_revenue",
+          "confirmed_value_pct": null,
+          "best_candidate_pct": 10.0,
+          "candidate_count": 6,
+          "filtered_out_count": 266,
+          "candidates": [
+            {
+              "pct": 10.0,
+              "context": "939 기간에 걸쳐 인식 - - - 5,758 5,758 계 55,879,065 470,010 33,660,864 5,758 90,015,697 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 16,227,181 25,943,405 6,822,356 14,744,759 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "0,010 - 56,349,075 기간에 걸쳐 인식 - - 5,758 5,758 계 55,879,065 470,010 5,758 56,354,833 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 16,227,181 25,943,405 6,726,078 14,648,481 B고객",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "704 - 40,554,782 기간에 걸쳐 인식 - - - - 계 24,204,629 44,449 16,305,704 - 40,554,782 (3) 주요 고객에 대한 정보 당분기 및 전 분 기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 9,716,224 9,716,224 7,922,403 7,922,403 B고객 2,",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "인식 24,204,629 3,885 - 24,208,514 기간에 걸쳐 인식 - - - - 계 24,204,629 3,885 - 24,208,514 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 9,716,224 9,716,224 7,922,403 7,922,403 B고객 2,",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "99 기간에 걸쳐 인식 - - - 8,669 8,669 계 81,477,932 470,213 51,132,654 8,669 133,089,468 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 18,730,785 44,674,190 6,038,885 20,687,366 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "0,213 - 81,948,145 기간에 걸쳐 인식 - - 8,669 8,669 계 81,477,932 470,213 8,669 81,956,814 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 18,730,785 44,674,190 6,038,885 20,687,366 B고객",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            }
+          ],
+          "calculation_status": "candidate_only",
+          "caution": "상위 고객 매출액과 총매출액이 명확히 매칭되는 경우에만 confirmed_value_pct를 채운다. 관계회사 지분율/제품별 매출비중/수출비중은 제외한다."
+        },
+        "customer_contract_research_enhancements": {
+          "major_customer_10pct_disclosure": {
+            "disclosure_detected": true,
+            "major_customer_section_detected": true,
+            "threshold_basis": "IFRS 8 / major external customer >= 10% of revenue",
+            "disclosed_customer_name_required": false,
+            "confirmed_value_pct": null,
+            "best_candidate_pct": 10.0,
+            "disclosed_revenue_amount": null,
+            "disclosed_segment": null,
+            "source_snippets": [
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "939 기간에 걸쳐 인식 - - - 5,758 5,758 계 55,879,065 470,010 33,660,864 5,758 90,015,697 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 16,227,181 25,943,405 6,822,356 14,744,759 B고객 9,018,895 11,945,446 3,693,979 6,153,969 C고객 18,094,033 36"
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "704 - 40,554,782 기간에 걸쳐 인식 - - - - 계 24,204,629 44,449 16,305,704 - 40,554,782 (3) 주요 고객에 대한 정보 당분기 및 전 분 기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 9,716,224 9,716,224 7,922,403 7,922,403 B고객 2,926,551 2,926,551 2,459,990 2,459,990 C고객 17,979,396 17,979,"
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "99 기간에 걸쳐 인식 - - - 8,669 8,669 계 81,477,932 470,213 51,132,654 8,669 133,089,468 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 18,730,785 44,674,190 6,038,885 20,687,366 B고객 9,340,635 21,286,081 2,562,530 8,716,499 C고객 18,240,896 54"
+              }
+            ],
+            "calculation_status": "explicit_10pct_disclosure_text_detected",
+            "basis_note": {
+              "standard": "IFRS 8 Operating Segments",
+              "intake_rule": "단일 외부고객 매출이 총수익의 10% 이상이라는 공시/문맥이 확인될 때만 disclosure flag를 세운다.",
+              "caution": "고객명은 IFRS 8상 필수 공시사항이 아닐 수 있으므로, 고객명 미공시를 데이터 오류로 보지 않는다."
+            },
+            "named_customer_mentions": [
+              {
+                "name": "DB하이텍",
+                "context": "때문에 안정적인 물량공급을 위해 파운드리 업체와 긴밀한 관계유지가 매우 중요합니다. 연결회사는 DB하이텍이 파운드리 업체로서 조직을 갖추어 나가던 초기 시절부터 저전력 에스램(SRAM)의 공정개발에 함께 참여하여 상호간의 윈윈관계를 지속적으로 유지하고 있습니다. 현재 DB하이텍은 당사 에스램을 수탁생산하고 있습니다. 셀룰라램(CRAM)과 디램(DRAM)의 경우 대만의 파워칩(Powerchip)과 윈본드(Winbond) 파운드리를 사용하여 위탁생산을 하고 있으며 최근에는 파워칩에서 주로 생산하고 있습니다. 메모리칩의 주요 원재료인 웨이퍼는 상기 파운드리로부터 직접 공급을 받고 있습니다. 연결회사",
+                "source_keyword": "사업부문",
+                "confidence": "candidate_context_only",
+                "note": "공시 텍스트의 고객/판매경로/거래처 후보명. 상위 고객 확정값으로 직접 사용하지 않음."
+              },
+              {
+                "name": "DB하이텍",
+                "context": "때문에 안정적인 물량공급을 위해 파운드리 업체와 긴밀한 관계유지가 매우 중요합니다. 연결회사는 DB하이텍 이 파운드리업체로서 조직을 갖추어 나가던 초기 시절부터 저전력 에스램(SRAM)의 공정개발에 함께 참여하여 상호간의 윈윈관계를 지속적으로 유지하고 있습니다. 현재 DB하이텍은 당사 에스램을 수탁생산하고 있습니다. 셀룰라램(CRAM)과 디램(DRAM)의 경우 대만의 파워칩(Powerchip)과 윈본드(Winbond) 파운드리를 사용하여 위탁생산을 하고 있으며 최근에는 파워칩에서 주로 생산하고 있습니다. 메모리칩의 주요 원재료인 웨이퍼는 상기 파운드리로부터 직접 공급을 받고 있습니다. 연결회사",
+                "source_keyword": "사업부문",
+                "confidence": "candidate_context_only",
+                "note": "공시 텍스트의 고객/판매경로/거래처 후보명. 상위 고객 확정값으로 직접 사용하지 않음."
+              },
+              {
+                "name": "DB하이텍",
+                "context": "문에 안정적인 물량공급을 위해 파운드리 업체와 긴밀한 관계유지가 매우 중요합니다. 연결회사는 DB하이텍 이 파운드리 업체로서 조직을 갖추어 나가던 초기 시절부터 저전력 에스램(SRAM)의 공정개발에 함께 참여하여 상호간의 윈윈관계를 지속적으로 유지하고 있습니다. 현재 DB하이텍은 당사 에스램을 수탁생산하고 있습니다. 셀룰라램(CRAM)과 디램(DRAM)의 경우 대만의 파워칩(Powerchip)과 윈본드(Winbond) 파운드리를 사용하여 위탁생산을 하고 있으며 최근에는 파워칩에서 주로 생산하고 있습니다. 메모리칩의 주요 원재료인 웨이퍼는 상기 파운드리로부터 직접 공급을 받고 있습니다. 연결회사",
+                "source_keyword": "사업부문",
+                "confidence": "candidate_context_only",
+                "note": "공시 텍스트의 고객/판매경로/거래처 후보명. 상위 고객 확정값으로 직접 사용하지 않음."
+              }
+            ]
+          },
+          "order_backlog_visibility": {
+            "backlog_amount": null,
+            "backlog_to_sales_ratio": null,
+            "backlog_growth_rate": null,
+            "backlog_disclosed": false,
+            "backlog_amount_candidates": [],
+            "backlog_not_disclosed_reason": null,
+            "backlog_not_disclosed_reason_snippets": [],
+            "recurring_order_cycle_detected": true,
+            "order_cycle_text": null,
+            "recurring_order_snippets": [],
+            "future_revenue_visibility_status": "recurring_orders_but_no_backlog_amount",
+            "basis_note": {
+              "research_basis": "order backlog는 미래 수요/매출 가시성의 비GAAP 선행지표로 쓰일 수 있으나, 비감사·비정형 공시이므로 금액이 없으면 반복발주/미작성 사유만 proxy로 저장한다."
+            }
+          },
+          "contract_balance_metrics": {
+            "contract_asset_end": null,
+            "contract_liability_end": null,
+            "receivables_end": 35130335040,
+            "contract_balance_note_available": true,
+            "remaining_performance_obligation_amount": null,
+            "remaining_performance_obligation_timing": null,
+            "source_keywords": [
+              "계약잔액",
+              "계약 자산",
+              "계약자산",
+              "계약 부채",
+              "계약부채",
+              "수행의무",
+              "미이행 수행의무",
+              "잔여 수행의무",
+              "remaining performance obligation",
+              "contract asset",
+              "contract liability"
+            ],
+            "source_snippets": [
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "있는 이행되지 않은 의무가 남아있지 않은 시점에서 제품에 대한 통제가 이전된 것으로 보아 매출을 인식합니다.수취채권은 재화를 인도하였을 때 인식합니다. 이는 재화를 인도하는 시점부터는 시간이 지나기만 하면 대가를 지급받게 되므로 대가를 받을 무조건적인 권리가 생기기때문입니다. (2) 설계개발용역 - 기간에 걸쳐 이행하는 수행의무연결실체의 반도체사업부문의 설계개발 용역은 기간에 걸쳐 수행의무를 이행하고 있으며, 동 사업은 투입원가를 기준으로 산정한 진행률에 따라 수익을 안분하여 인식하고 있습니다. 기업회계기준서 제1115호에 따르면 기업이 의무를 수행하여 만든 자산이 기업 자체에는 대체용도가 없고, 지금까지 의무수행을 완료한 부분에 대해 집행 가능한 지급청구권이 기업에 있어야 진행기준을 적용하여 수익을 인식할 수 있습니다. 연결실체의 개발용역은 기업회계기준서 제1115호의 수익 인식 요건을 충족했다고 판단하여 기간에 걸쳐 수익을 인식합니다.(3) 자체분양공사 - 기간에 걸쳐 이행하는 수행의무자체분양공사의 수익은 한국회계기준원 질의회신 '2017-I-KQA015'의 조건을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사등의 외부감사에 관한 법률'"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": "419 470,335 16,498,016 126,952,770 수익인식 시점 한 시점에 인식 109,984,419 470,335 16,498,016 126,952,770 기간에 걸쳐 인식 - - - - 계 109,984,419 470,335 16,498,016 126,952,770 (3) 기간에 걸쳐 인식(건설계약)하는 수행의무 보고기간 종료일 현재 기간에 걸쳐 인식하는 수행의무의 내역은 다음과 같습니다. (당기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적발생원가 누적공사이익 진행청구액 공사미수금 선수금 해외도급공사(*1) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD 5,000,000 "
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": "터 수익 76,957,101 - 36,073,429 - 113,030,530 수익인식 시점 한 시점에 인식 76,957,101 - 36,073,429 - 113,030,530 기간에 걸쳐 인식 - - - - - 계 76,957,101 - 36,073,429 - 113,030,530 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 보고기간 종료일 현재 기간에 걸쳐 인식하는 수행의무의 내역은 다음과 같습니다. (당반기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적 발생원가 누적 공사이익 진행 청구액 공사 미수금 선수금 해외도급공사 (*1) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계 개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD 5,0"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": "으로부터 수익 29,503,464 - 17,979,396 - 47,482,860 수익인식 시점 한 시점에 인식 29,503,464 - 17,979,396 - 47,482,860 기간에 걸쳐 인식 - - - - - 계 29,503,464 - 17,979,396 - 47,482,860 (3) 기간에 걸쳐 인식(건설계약)하는 수행의무 보고기간 종료일 현재 기간에 걸쳐 인식하는 수행의무의 내역은 다음과 같습니다. (당분기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적 발생원가 누적 공사이익 진행 청구액 공사 미수금 선수금 해외도급공사 (*1) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계 개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD 5,0"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": "익 134,078,815 - 54,314,325 - 188,393,140 수익인식 시점 한 시점에 인식 134,078,815 - 54,314,325 - 188,393,140 기간에 걸쳐 인식 - - - - - 계 134,078,815 - 54,314,325 - 188,393,140 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 보고기간 종료일 현재 기간에 걸쳐 인식하는 수행의무의 내역은 다음과 같습니다. (당분기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적 발생원가 누적 공사이익 진행 청구액 공사 미수금 선수금 해외도급공사 (*1) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계 개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD 5,0"
+              }
+            ],
+            "amount_candidates": [],
+            "calculation_status": "note_detected_value_not_parsed",
+            "basis_note": {
+              "standard": "IFRS 15 Revenue from Contracts with Customers",
+              "intake_rule": "계약자산, 계약부채, 계약잔액, 미이행 수행의무 관련 주석을 탐지하고, 표 파싱이 명확한 경우에만 금액을 확정한다."
+            }
+          },
+          "receivable_collection_quality": {
+            "dso_average_ar_days": 55.93,
+            "dso_ending_ar_days_proxy": 66.33,
+            "dso_yoy_change_days": null,
+            "dso_3y_average": 55.93,
+            "dso_3y_volatility": null,
+            "ar_growth_rate": null,
+            "sales_growth_rate": null,
+            "ar_growth_minus_sales_growth": null,
+            "collection_quality_flag": "stable",
+            "basis_note": {
+              "basis": "DSO 및 매출채권 증가율은 현금전환/운전자본 부담 proxy로 사용한다."
+            }
+          },
+          "bad_debt_risk_indicators": {
+            "allowance_for_doubtful_accounts": null,
+            "allowance_ratio_reported_ar": null,
+            "allowance_ratio_estimated_gross_ar": null,
+            "allowance_yoy_change": null,
+            "credit_loss_keywords_detected": [
+              "손실충당금",
+              "기대신용손실",
+              "손상",
+              "연체",
+              "채권의 연령"
+            ],
+            "credit_loss_source_snippets": [
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": "신뢰성있게 추정할 수 없어 회수가능성이 높은 발생한 계약원가의 범위 내에서만 수익을 인식하였으며, 관련 공사미수금에 대해 전액 손실충당금을 설정하였습니다. (*2) 기 분양분 중 분양 잔금이 입금되지 아니한 일부세대의 계약이 해지됨에 따라, 연결실체의 재고자산으로 계상되었습니다. 8. 위험관리 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총"
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 공정가치로 측정하고 이후 공정가치로 재측정하고있습니다. 위험회피회계를 적용하지 않는 파생상품의 공정가치 변동은 '금융수익(비용)'으로 포괄손익계산서에 인식됩니다. 2.7 매출채권매출채권은 공정가치로 인식할 때에 유의적인 금융요소를 포함하지 않는 경우에는 무조건적인 대가의 금액으로 최초 인식합니다. 매출채권은 후속적으로 손실충당금을차감하여 측정됩니다2.8 재고자산재고자산의 취득원가는 매입원가, 전환원가 및 재고자산을 현재의 장소에 현재의 상태로 이르게 하는 데 발생한 기타 원가 모두를 포함하고 있으며, 재고자산의 단위원가는 총평균법을 사용하여 결정하고 있습니다. 재고자산은 취득원가와 순실현가능가치 중 낮은 금액으로 측정하고 있습니다. 순실현가능가치는 통상적인 영업과정의 예상 판매가격에서 예상되는 추가 완성원가와 판매비용을 차감한 금액으로서 매 후속기간에 순실현가능가치를 재평가하고 있습니다. 재고자산의 판매시 관련된 수익을 인식하는 기간에 재고자산의 장부금액을 비용으로인식하고 있으며 재고자산을 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의"
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조).1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구권 등으로 양도한 금융자산의 소유에 따른 위험과 보상의 대부분을 연결실체가 보유하는 경우에는 이를 제거하지 않고 그 양도자산 전체를 계속하여 인식하되, 수취한 대가를 금융부채로"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "당기손익으로 인식합니다.당기손익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조).1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": " 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 비용으로 인식된 재고자산 금액의 차감액으로 인식하고 있습니다. 2.9 유형자산 및 투자부동산(1) 유형자산유형자산은 원가에서 감가상각누계액과 손상차손누계액을 차감하여 표시됩니다. 역사적 원가는 자산의 취득에 직접적으로 관련된 지출을 포함합니다. 토지를 제외한 자산은 취득원가에서 잔존가치를 제외하고, 다음의 추정 경제적 내용연수에 걸쳐 정액법으로 상각됩니다. 구 분 내용연수 건물 40년 기계장치 5년 금형 3년 기타의 유형자산 5년 유형자산의 감가상각방법과 잔존가치 및 경제적 내용연수는 매 회계연도 말에 재검토되고 필요한 경우 추정의 변경으로 조정됩니다. (2) 투자부동산 임대수익이나 투자차익을 목적으로 보유하고 있는 부동산은 투자부동산으로 분류됩니다. 투자부동산은 최초 인식시점에 원가로 측정되며, 최초 인식 후에는 원가에서 감가상각누계액과 손상차손누계액을 차감한 금액으로 표시됩니다. 투자부동산 중 토지를 제외한 투자부동산은 추정 경제적 내용연수 20년 동안 정액법으로 상각됩니다.2.1"
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": "금액 담보권자 당기말 전기말 단기금융상품 차입금에 대한 담보제공 - 1,600,000 KDB산업은행 8. 매출채권 및 기타채권 (1) 보고기간 종료일 현재 매출채권 및 기타채권의 내역은 다음과 같습니다. (단위: 천원) 구 분 당기말 전기말 (매출채권, 공사미수금) 매출채권 22,528,260 30,608,232 차감: 손실충당금 (147,701) (1,280,367) 공사미수금 2,740,870 2,740,870 차감: 손실충당금 (2,740,870) (2,740,870) 매출채권, 공사미수금 계 22,380,559 29,327,865 (유동성 기타채권) 단기대여금 1,675,789 1,117,563 차감: 현재가치할인차금 (22,233) (694) 미수금 630,672 818,139 차감: 손실충당금 (546,779) (546,779) 유동기타금융자산 - - 유동성기타채권 계 1,737,449 1,388,229 매출채권및기타채권 계 24,118,007 30,716,094 (비유동성 기타채권) 장기미수금 5,100,000 - 차감: 현재가치할인차금 (686,439) - 차감: 손실충당금 (1,570,798) - 장기대여금 4,505,288 6,187,045 차감: "
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "된 금융자산 2,888,571 4,021,237 6,537,716 4,966,917 손실충당금 (2,888,571) (4,021,237) (6,537,716) (4,966,917) 소 계 - - - - 합 계 22,380,558 29,327,865 6,539,473 4,717,813 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 90일 입니다. 기대신용손실에는 미래전망정보가 포함됩니다. 한편, 보고기간 종료일 현재 손상된 금융자산은 모두 평균 신용공여기간을 경과한 채권입니다. 2) 당기 및 전기 중 매출채권 및 기타채권의 손실충당금의 변동내역은 다음과 같습니다. (당기) (단위: 천원) 구 분 기 초 환 입 손 상 기 말 매출채권 1,280,367 (1,261,868) 129,202 147,701 공사미수금 2,740,870 - - 2,740,870 단기대여금 4,420,138 - - 4,420,138 장기대여금 546,779 - - 546,779 미수금 - - 1,570,798 1,570,"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "출채권및기타채권 계 4,802,024 3,329,584 합 계 28,920,031 34,045,678 (2) 신용위험 및 손실충당금 1) 보고기간 종료일 현재 매출채권 및 기타채권의 연령별 장부금액은 다음과같습니다. (단위: 천원) 구 분 매출채권, 공사미수금, 기타채권 당기말 전기말 당기말 전기말 1. 연체되지도 않고 손상되지 않은 금융자산 16,898,858 18,414,233 6,539,473 4,717,813 2. 연체되었으나 손상되지 않은 금융자산 90일 이하 5,481,700 9,157,862 - - 90일 ~ 180일 - 1,755,770 - - 소 계 5,481,700 29,327,865 - 4,717,813 3. 손상된 금융자산: 개별적으로 손상된 금융자산 2,888,571 4,021,237 6,537,716 4,966,917 손실충당금 (2,888,571) (4,021,237) (6,537,716) (4,966,917) 소 계 - - - - 합 계 22,380,558 29,327,865 6,539,473 4,717,813 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해"
+              }
+            ],
+            "aging_note_available": true,
+            "individual_impairment_note_available": false,
+            "collective_impairment_note_available": false,
+            "bad_debt_risk_status": "low",
+            "basis_note": {
+              "basis": "대손충당금·손실충당금·기대신용손실·연령분석·연체 문맥은 매출채권 회수가능성 proxy로 저장한다."
+            }
+          }
+        },
+        "receivable_collection_metrics": {
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2021:annual:11011:CFS",
+          "revenue": 193314675877,
+          "trade_receivables_end": 35130335040,
+          "trade_receivables_prior": 24118007162,
+          "trade_receivables_average": 29624171101.0,
+          "allowance_for_doubtful_accounts": null,
+          "estimated_gross_trade_receivables": null,
+          "dso_average_ar_days": 55.93,
+          "dso_ending_ar_days_proxy": 66.33,
+          "ar_allowance_ratio_to_reported_ar": null,
+          "ar_allowance_ratio_to_estimated_gross_ar": null,
+          "formula_notes": {
+            "dso_average_ar_days": "평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.",
+            "dso_ending_ar_days_proxy": "기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.",
+            "ar_allowance_ratio_to_reported_ar": "대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.",
+            "ar_allowance_ratio_to_estimated_gross_ar": "대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy."
+          }
+        },
+        "raw_snippet_counts": {
+          "major_customer": 24,
+          "order_backlog": 7,
+          "receivables_and_allowance": 24,
+          "segment_major_customer": 24
+        }
+      },
+      "2022": {
+        "reports_found": [
+          "annual",
+          "half",
+          "q1",
+          "q3"
+        ],
+        "report_integrity": {
+          "expected_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "found_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "missing_periods": [],
+          "period_to_report_name": {
+            "annual": "[기재정정]사업보고서 (2022.12)",
+            "half": "반기보고서 (2022.06)",
+            "q1": "분기보고서 (2022.03)",
+            "q3": "분기보고서 (2022.09)"
+          },
+          "period_to_rcept_no": {
+            "annual": "20230329001377",
+            "half": "20220816000511",
+            "q1": "20220516000866",
+            "q3": "20221114002284"
+          },
+          "duplicate_rcept_no_periods": {}
+        },
+        "supply_contract_search_audit": {
+          "year": 2022,
+          "search_done": true,
+          "search_targets": [
+            {
+              "source_label": "주요사항보고서",
+              "pblntf_ty": "B",
+              "pblntf_detail_ty": "B001",
+              "checked_report_count": 0,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "pblntf_ty": "I",
+              "pblntf_detail_ty": "I001",
+              "checked_report_count": 11,
+              "matched_keyword_count": 1,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "pblntf_ty": null,
+              "pblntf_detail_ty": null,
+              "checked_report_count": 27,
+              "matched_keyword_count": 1,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            }
+          ],
+          "total_checked_report_count": 38,
+          "matched_disclosure_count": 1,
+          "zero_result_interpretation": "matched disclosure found",
+          "unmatched_report_name_samples": [
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20221213900493",
+              "rcept_dt": "20221213"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "[기재정정]감사보고서제출(2020사업연도)",
+              "rcept_no": "20221104900533",
+              "rcept_dt": "20221104"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "[기재정정]감사보고서제출(2019사업연도)",
+              "rcept_no": "20221104900530",
+              "rcept_dt": "20221104"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "[기재정정]감사보고서제출(2018사업연도)",
+              "rcept_no": "20221104900525",
+              "rcept_dt": "20221104"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20220329901894",
+              "rcept_dt": "20220329"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20220324901318",
+              "rcept_dt": "20220324"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "기타경영사항(자율공시)(감사보고서 제출 지연)",
+              "rcept_no": "20220321901995",
+              "rcept_dt": "20220321"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20220228900784",
+              "rcept_dt": "20220228"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20220225900674",
+              "rcept_dt": "20220225"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "소송등의판결ㆍ결정(일정금액이상의청구)",
+              "rcept_no": "20220111900256",
+              "rcept_dt": "20220111"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20221213900493",
+              "rcept_dt": "20221213"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2022.09)",
+              "rcept_no": "20221114002284",
+              "rcept_dt": "20221114"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]사업보고서 (2020.12)",
+              "rcept_no": "20221111000681",
+              "rcept_dt": "20221111"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]반기보고서 (2020.06)",
+              "rcept_no": "20221111000666",
+              "rcept_dt": "20221111"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]사업보고서 (2019.12)",
+              "rcept_no": "20221111000655",
+              "rcept_dt": "20221111"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]반기보고서 (2019.06)",
+              "rcept_no": "20221111000636",
+              "rcept_dt": "20221111"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]사업보고서 (2018.12)",
+              "rcept_no": "20221111000630",
+              "rcept_dt": "20221111"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]반기보고서 (2018.06)",
+              "rcept_no": "20221111000616",
+              "rcept_dt": "20221111"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]감사보고서제출(2020사업연도)",
+              "rcept_no": "20221104900533",
+              "rcept_dt": "20221104"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]감사보고서제출(2019사업연도)",
+              "rcept_no": "20221104900530",
+              "rcept_dt": "20221104"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]감사보고서제출(2018사업연도)",
+              "rcept_no": "20221104900525",
+              "rcept_dt": "20221104"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "반기보고서 (2022.06)",
+              "rcept_no": "20220816000511",
+              "rcept_dt": "20220816"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2022.03)",
+              "rcept_no": "20220516000866",
+              "rcept_dt": "20220516"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(약식)",
+              "rcept_no": "20220411002757",
+              "rcept_dt": "20220411"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]사업보고서 (2021.12)",
+              "rcept_no": "20220329000970",
+              "rcept_dt": "20220329"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20220329901894",
+              "rcept_dt": "20220329"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "사업보고서 (2021.12)",
+              "rcept_no": "20220324000889",
+              "rcept_dt": "20220324"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20220324901318",
+              "rcept_dt": "20220324"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "기타경영사항(자율공시)(감사보고서 제출 지연)",
+              "rcept_no": "20220321901995",
+              "rcept_dt": "20220321"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]의결권대리행사권유참고서류",
+              "rcept_no": "20220321001358",
+              "rcept_dt": "20220321"
+            }
+          ]
+        },
+        "major_customer_note_available": true,
+        "order_backlog_note_available": true,
+        "receivable_note_available": true,
+        "segment_major_customer_note_available": true,
+        "supply_contract_disclosure_count": 1,
+        "supply_contract_disclosures": [
+          {
+            "year": 2022,
+            "source_label": "거래소 수시공시",
+            "pblntf_ty": "I",
+            "pblntf_detail_ty": "I001",
+            "report_nm": "단일판매ㆍ공급계약해지",
+            "keyword_hits": [
+              "단일판매",
+              "판매ㆍ공급계약",
+              "공급계약"
+            ],
+            "rcept_no": "20220701900552",
+            "rcept_dt": "20220701",
+            "corp_cls": "K",
+            "rm": "코"
+          }
+        ],
+        "customer_concentration": {
+          "formula": "top_customer_sales / total_revenue",
+          "confirmed_value_pct": null,
+          "best_candidate_pct": 18.0,
+          "candidate_count": 7,
+          "filtered_out_count": 302,
+          "candidates": [
+            {
+              "pct": 18.0,
+              "context": " 등의 조치로 22년도 하반기에 산업군 전반적으로 수요가 줄어들 것이라는 예측도 있습니다. 대만 반도체 시장조사 기관 트랜드포스는 7월 보고서에 3분기 DRAM 가격 전망을 기존 8~13%하락에서 5% 하향한 13~18% 하락으로 조정하였습니다. 트랜드포스는 \"한국 공급업체들이 유통업체와 고객사의 구매를 촉진하기 위해 가격 타협 의지를 높이며 일제히 가격을 낮추었고, 이에 따라 다른 제조사들도 가격을 낮추면서 3분기 DRAM 가격 ",
+              "source_keyword": "고객사",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 13.0,
+              "context": "는 인플레이션 현상 및 금리 인상 등의 조치로 22년도 하반기에 산업군 전반적으로 수요가 줄어들 것이라는 예측도 있습니다. 대만 반도체 시장조사 기관 트랜드포스는 7월 보고서에 3분기 DRAM 가격 전망을 기존 8~13%하락에서 5% 하향한 13~18% 하락으로 조정하였습니다. 트랜드포스는 \"한국 공급업체들이 유통업체와 고객사의 구매를 촉진하기 위해 가격 타협 의지를 높이며 일제히 가격을 낮추었고, 이에 따라 다른 제조사들도 가격을",
+              "source_keyword": "고객사",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "1 - 8,272,045 85,229,145 기간에 걸쳐 인식 - - - - 합 계 76,957,101 - 8,272,045 85,229,145 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 10,564,292 23,752,583 16,227,181 25,943,405 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "4,094,117 - 33,597,581 기간에 걸쳐 인식 - - - - - 계 29,503,464 - 4,094,117 - 33,597,581 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 12,784,317 12,784,317 9,716,224 9,716,224 B고객 ",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "점 한 시점에 인식 29,503,464 - - 29,503,464 기간에 걸쳐 인식 - - - - 계 29,503,464 - - 29,503,464 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 12,784,317 12,784,317 9,716,224 9,716,224 B고객 ",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "5,684 - 146,434,499 기간에 걸쳐 인식 - - - - - 계 134,078,815 - 12,355,684 - 146,434,499 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 8,079,735 31,832,318 18,730,785 44,674,190 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 5.0,
+              "context": "현상 및 금리 인상 등의 조치로 22년도 하반기에 산업군 전반적으로 수요가 줄어들 것이라는 예측도 있습니다. 대만 반도체 시장조사 기관 트랜드포스는 7월 보고서에 3분기 DRAM 가격 전망을 기존 8~13%하락에서 5% 하향한 13~18% 하락으로 조정하였습니다. 트랜드포스는 \"한국 공급업체들이 유통업체와 고객사의 구매를 촉진하기 위해 가격 타협 의지를 높이며 일제히 가격을 낮추었고, 이에 따라 다른 제조사들도 가격을 낮추면서 3",
+              "source_keyword": "고객사",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            }
+          ],
+          "calculation_status": "candidate_only",
+          "caution": "상위 고객 매출액과 총매출액이 명확히 매칭되는 경우에만 confirmed_value_pct를 채운다. 관계회사 지분율/제품별 매출비중/수출비중은 제외한다."
+        },
+        "customer_contract_research_enhancements": {
+          "major_customer_10pct_disclosure": {
+            "disclosure_detected": true,
+            "major_customer_section_detected": true,
+            "threshold_basis": "IFRS 8 / major external customer >= 10% of revenue",
+            "disclosed_customer_name_required": false,
+            "confirmed_value_pct": null,
+            "best_candidate_pct": 18.0,
+            "disclosed_revenue_amount": null,
+            "disclosed_segment": null,
+            "source_snippets": [
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "1 - 8,272,045 85,229,145 기간에 걸쳐 인식 - - - - 합 계 76,957,101 - 8,272,045 85,229,145 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 10,564,292 23,752,583 16,227,181 25,943,405 B고객 7,465,037 14,509,430 9,018,895 11,945,446 (4) 당반기 및 전반기의 "
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "4,094,117 - 33,597,581 기간에 걸쳐 인식 - - - - - 계 29,503,464 - 4,094,117 - 33,597,581 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 12,784,317 12,784,317 9,716,224 9,716,224 B고객 7,040,920 7,040,920 2,926,551 2,926,551 C고객 4,099,255 4,099,"
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "5,684 - 146,434,499 기간에 걸쳐 인식 - - - - - 계 134,078,815 - 12,355,684 - 146,434,499 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 8,079,735 31,832,318 18,730,785 44,674,190 B고객 3,667,486 18,173,443 9,340,635 21,286,081 (4) 당분기 및 전분기의 지"
+              }
+            ],
+            "calculation_status": "explicit_10pct_disclosure_text_detected",
+            "basis_note": {
+              "standard": "IFRS 8 Operating Segments",
+              "intake_rule": "단일 외부고객 매출이 총수익의 10% 이상이라는 공시/문맥이 확인될 때만 disclosure flag를 세운다.",
+              "caution": "고객명은 IFRS 8상 필수 공시사항이 아닐 수 있으므로, 고객명 미공시를 데이터 오류로 보지 않는다."
+            },
+            "named_customer_mentions": []
+          },
+          "order_backlog_visibility": {
+            "backlog_amount": null,
+            "backlog_to_sales_ratio": null,
+            "backlog_growth_rate": null,
+            "backlog_disclosed": false,
+            "backlog_amount_candidates": [],
+            "backlog_not_disclosed_reason": null,
+            "backlog_not_disclosed_reason_snippets": [],
+            "recurring_order_cycle_detected": true,
+            "order_cycle_text": null,
+            "recurring_order_snippets": [],
+            "future_revenue_visibility_status": "recurring_orders_but_no_backlog_amount",
+            "basis_note": {
+              "research_basis": "order backlog는 미래 수요/매출 가시성의 비GAAP 선행지표로 쓰일 수 있으나, 비감사·비정형 공시이므로 금액이 없으면 반복발주/미작성 사유만 proxy로 저장한다."
+            }
+          },
+          "contract_balance_metrics": {
+            "contract_asset_end": null,
+            "contract_liability_end": null,
+            "receivables_end": 33599707746,
+            "contract_balance_note_available": true,
+            "remaining_performance_obligation_amount": null,
+            "remaining_performance_obligation_timing": null,
+            "source_keywords": [
+              "계약잔액",
+              "계약 자산",
+              "계약자산",
+              "계약 부채",
+              "계약부채",
+              "수행의무",
+              "미이행 수행의무",
+              "잔여 수행의무",
+              "remaining performance obligation",
+              "contract asset",
+              "contract liability"
+            ],
+            "source_snippets": [
+              {
+                "keyword": "계약자산",
+                "source_keyword": "매출채권",
+                "snippet": "의 한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가연결실체는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품 권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.18 리스 (1) 리스이"
+              },
+              {
+                "keyword": "계약부채",
+                "source_keyword": "매출채권",
+                "snippet": "조건을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사등의 외부감사에 관한 법률' 제5조 제1항 제1호의 한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가연결실체는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품 권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.18 리스 (1) 리스이"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "있는 이행되지 않은 의무가 남아있지 않은 시점에서 제품에 대한 통제가 이전된 것으로 보아 매출을 인식합니다.수취채권은 재화를 인도하였을 때 인식합니다. 이는 재화를 인도하는 시점부터는 시간이 지나기만 하면 대가를 지급받게 되므로 대가를 받을 무조건적인 권리가 생기기때문입니다. (2) 설계개발용역 - 기간에 걸쳐 이행하는 수행의무연결실체의 반도체사업부문의 설계개발 용역은 기간에 걸쳐 수행의무를 이행하고 있으며, 동 사업은 투입원가를 기준으로 산정한 진행률에 따라 수익을 안분하여 인식하고 있습니다. 기업회계기준서 제1115호에 따르면 기업이 의무를 수행하여 만든 자산이 기업 자체에는 대체용도가 없고, 지금까지 의무수행을 완료한 부분에 대해 집행 가능한 지급청구권이 기업에 있어야 진행기준을 적용하여 수익을 인식할 수 있습니다. 연결실체의 개발용역은 기업회계기준서 제1115호의 수익 인식 요건을 충족했다고 판단하여 기간에 걸쳐 수익을 인식합니다.(3) 자체분양공사 - 기간에 걸쳐 이행하는 수행의무자체분양공사의 수익은 한국회계기준원 질의회신 '2017-I-KQA015'의 조건을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사등의 외부감사에 관한 법률'"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": ",651 30,412 16,765,491 175,023,554 수익인식 시점 한 시점에 인식 158,227,651 30,412 16,765,491 175,023,554 기간에 걸쳐 인식 - - - - 합 계 158,227,651 30,412 16,765,491 175,023,554 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없으며, 전기말 현재 내역은 다음과 같습니다. (전기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적발생원가 누적공사이익 진행청구액 공사미수금 선수금 해외도급공사(*) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD "
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": " 수익 90,949,542 24,800 8,284,639 99,258,981 수익인식 시점 한 시점에 인식 90,949,542 24,800 8,284,639 99,258,981 기간에 걸쳐 인식 - - - - 계 90,949,542 24,800 8,284,639 99,258,981 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 보고기간 종료일 현재 기간에 걸쳐 인식하는 수행의무의 내역은 다음과 같습니다. (당반기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적발생원가 누적공사이익 진행청구액 공사미수금 선수금 해외도급공사(*1) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD 5,000,000"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": "부고객으로부터 수익 46,769,963 - 4,099,255 - 50,869,218 수익인식 시점 한 시점에 인식 46,769,963 - 4,099,255 - 50,869,218 기간에 걸쳐 인식 - - - - - 계 46,769,963 - 4,099,255 - 50,869,218 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 보고기간 종료일 현재 기간에 걸쳐 인식하는 수행의무의 내역은 다음과 같습니다. (당분기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적 발생원가 누적 공사이익 진행 청구액 공사 미수금 선수금 해외도급공사 (*1) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계 개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD 5,0"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": "0,412 12,525,382 - 134,292,140 수익인식 시점 한 시점에 인식 121,736,346 30,412 12,525,382 - 134,292,140 기간에 걸쳐 인식 - - - - - 계 121,736,346 30,412 12,525,382 - 134,292,140 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 보고기간 종료일 현재 기간에 걸쳐 인식하는 수행의무의 내역은 다음과 같습니다. (당분기말) (단위: USD, 천원) 구 분 발주처 계약일 종료일 수주총액 진행률 누적발생원가 누적공사이익 진행청구액 공사미수금 선수금 해외도급공사(*1) Busby Energy(PTY) LTD. 2014-07-10 2016-09-30 USD 7,000,000 100% 7,671,932 197,462 7,875,528 1,937,320 - Busby Energy(PTY) LTD. 2015-04-20 2016-09-30 USD 1,500,000 100% 1,311,762 383,019 1,688,647 803,550 - 메모리설계개발용역 United Microelectronics Corporation. 2017-01-04 2018-07-03 USD 5,000,000"
+              }
+            ],
+            "amount_candidates": [],
+            "calculation_status": "note_detected_value_not_parsed",
+            "basis_note": {
+              "standard": "IFRS 15 Revenue from Contracts with Customers",
+              "intake_rule": "계약자산, 계약부채, 계약잔액, 미이행 수행의무 관련 주석을 탐지하고, 표 파싱이 명확한 경우에만 금액을 확정한다."
+            }
+          },
+          "receivable_collection_quality": {
+            "dso_average_ar_days": 71.67,
+            "dso_ending_ar_days_proxy": 70.07,
+            "dso_yoy_change_days": 15.74,
+            "dso_3y_average": 63.8,
+            "dso_3y_volatility": 7.87,
+            "ar_growth_rate": -0.0436,
+            "sales_growth_rate": -0.0946,
+            "ar_growth_minus_sales_growth": 0.051,
+            "collection_quality_flag": "deteriorating",
+            "basis_note": {
+              "basis": "DSO 및 매출채권 증가율은 현금전환/운전자본 부담 proxy로 사용한다."
+            }
+          },
+          "bad_debt_risk_indicators": {
+            "allowance_for_doubtful_accounts": null,
+            "allowance_ratio_reported_ar": null,
+            "allowance_ratio_estimated_gross_ar": null,
+            "allowance_yoy_change": null,
+            "credit_loss_keywords_detected": [
+              "손실충당금",
+              "기대신용손실",
+              "손상",
+              "연체",
+              "채권의 연령"
+            ],
+            "credit_loss_source_snippets": [
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": "28,928 13,180,675 2,740,870 1,799,835 (*) 공사가 완공되었으나 건설계약의 결과를 신뢰성있게 추정할 수 없어 회수가능성이 높은 발생한 계약원가의 범위 내에서만 수익을 인식하였으며, 관련 공사미수금에 대해 전액 손실충당금을 설정하였습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회사는 외부적으로 강제된 자기자본규제의 대상은 아"
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 공정가치로 측정하고 이후 공정가치로 재측정하고있습니다. 위험회피회계를 적용하지 않는 파생상품의 공정가치 변동은 '금융수익(비용)'으로 포괄손익계산서에 인식됩니다. 2.7 매출채권매출채권은 공정가치로 인식할 때에 유의적인 금융요소를 포함하지 않는 경우에는 무조건적인 대가의 금액으로 최초 인식합니다. 매출채권은 후속적으로 손실충당금을차감하여 측정됩니다2.8 재고자산재고자산의 취득원가는 매입원가, 전환원가 및 재고자산을 현재의 장소에 현재의 상태로 이르게 하는 데 발생한 기타 원가 모두를 포함하고 있으며, 재고자산의 단위원가는 총평균법을 사용하여 결정하고 있습니다. 재고자산은 취득원가와 순실현가능가치 중 낮은 금액으로 측정하고 있습니다. 순실현가능가치는 통상적인 영업과정의 예상 판매가격에서 예상되는 추가 완성원가와 판매비용을 차감한 금액으로서 매 후속기간에 순실현가능가치를 재평가하고 있습니다. 재고자산의 판매시 관련된 수익을 인식하는 기간에 재고자산의 장부금액을 비용으로인식하고 있으며 재고자산을 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의"
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조).1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구권 등으로 양도한 금융자산의 소유에 따른 위험과 보상의 대부분을 연결실체가 보유하는 경우에는 이를 제거하지 않고 그 양도자산 전체를 계속하여 인식하되, 수취한 대가를 금융부채로"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "당기손익으로 인식합니다.당기손익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조).1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": " 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 비용으로 인식된 재고자산 금액의 차감액으로 인식하고 있습니다. 2.9 유형자산 및 투자부동산(1) 유형자산유형자산은 원가에서 감가상각누계액과 손상차손누계액을 차감하여 표시됩니다. 역사적 원가는 자산의 취득에 직접적으로 관련된 지출을 포함합니다. 토지를 제외한 자산은 취득원가에서 잔존가치를 제외하고, 다음의 추정 경제적 내용연수에 걸쳐 정액법으로 상각됩니다. 구 분 내용연수 건물 40년 기계장치 5년 금형 3년 기타의 유형자산 5년 유형자산의 감가상각방법과 잔존가치 및 경제적 내용연수는 매 회계연도 말에 재검토되고 필요한 경우 추정의 변경으로 조정됩니다. (2) 투자부동산 임대수익이나 투자차익을 목적으로 보유하고 있는 부동산은 투자부동산으로 분류됩니다. 투자부동산은 최초 인식시점에 원가로 측정되며, 최초 인식 후에는 원가에서 감가상각누계액과 손상차손누계액을 차감한 금액으로 표시됩니다. 투자부동산 중 토지를 제외한 투자부동산은 추정 경제적 내용연수 20년 동안 정액법으로 상각됩니다. 2."
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 17,081,890 7. 사용제한 금융상품 보고기간 종료일 현재 사용이 제한된 금융상품은 없습니다.8. 매출채권 및 기타채권 (1) 보고기간 종료일 현재 매출채권 및 기타채권의 내역은 다음과 같습니다. (단위: 천원) 구 분 당기말 전기말 (매출채권, 공사미수금) 매출채권 32,235,225 33,397,618 차감: 손실충당금 (38,645) (53,913) 공사미수금 2,740,870 2,740,870 차감: 손실충당금 (2,740,870) (2,740,870) 매출채권, 공사미수금 계 32,196,580 33,343,705 (유동성기타채권) 단기대여금 437,397 1,243,397 미수금 250,365 425,790 차감: 손실충당금 (196,779) (196,779) 유동기타금융자산 912,144 314,222 유동성기타채권 계 1,403,127 1,786,630 매출채권및기타채권 계 33,599,707 35,130,335 (비유동성기타채권) 장기미수금 5,100,000 5,100,000 차감: 현재가치할인차금 (171,834) (439,833) 차감: 손실충당금 (1,570,798) (1,570,798) 장기대여금 4,534,738 4,456,538 차감"
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "금융자산 2,779,515 2,794,783 6,187,715 6,187,716 손실충당금 (2,779,515) (2,794,783) (6,187,715) (6,187,716) 소 계 - - - - 합 계 32,196,580 33,343,705 10,979,642 10,580,398 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 90일 입니다. 기대신용손실에는 미래전망정보가 포함됩니다.한편, 보고기간 종료일 현재 손상된 금융자산은 모두 평균 신용공여기간을 경과한 채권입니다. 2) 당기 및 전기 중 매출채권 및 기타채권의 손실충당금의 변동내역은 다음과 같습니다. (당기) (단위: 천원) 구 분 기 초 환 입 손 상 기 말 매출채권 53,913 (38,405) 23,137 38,645 공사미수금 2,740,870 - - 2,740,870 장기대여금 4,420,138 - - 4,420,138 미수금 196,779 - - 196,779 장기미수금 1,570,798 - - 1,570,798 합 계 8"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "출채권및기타채권 계 9,576,514 8,793,768 합 계 43,176,221 43,924,103 (2) 신용위험 및 손실충당금 1) 보고기간 종료일 현재 매출채권 및 기타채권의 연령별 장부금액은 다음과같습니다. (단위: 천원) 구 분 매출채권, 공사미수금, 기타채권 당기말 전기말 당기말 전기말 1. 연체되지도 않고 손상되지 않은 금융자산 23,709,102 24,637,300 10,979,642 10,580,398 2. 연체되었으나 손상되지 않은 금융자산 90일 이하 8,487,447 8,706,405 - - 90일 초과 180일 이하 31 - - - 소 계 8,487,478 8,706,405 - - 3. 손상된 금융자산: 개별적으로 손상된 금융자산 2,779,515 2,794,783 6,187,715 6,187,716 손실충당금 (2,779,515) (2,794,783) (6,187,715) (6,187,716) 소 계 - - - - 합 계 32,196,580 33,343,705 10,979,642 10,580,398 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신"
+              }
+            ],
+            "aging_note_available": true,
+            "individual_impairment_note_available": false,
+            "collective_impairment_note_available": false,
+            "bad_debt_risk_status": "moderate",
+            "basis_note": {
+              "basis": "대손충당금·손실충당금·기대신용손실·연령분석·연체 문맥은 매출채권 회수가능성 proxy로 저장한다."
+            }
+          }
+        },
+        "receivable_collection_metrics": {
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2022:annual:11011:CFS",
+          "revenue": 175023554084,
+          "trade_receivables_end": 33599707746,
+          "trade_receivables_prior": 35130335040,
+          "trade_receivables_average": 34365021393.0,
+          "allowance_for_doubtful_accounts": null,
+          "estimated_gross_trade_receivables": null,
+          "dso_average_ar_days": 71.67,
+          "dso_ending_ar_days_proxy": 70.07,
+          "ar_allowance_ratio_to_reported_ar": null,
+          "ar_allowance_ratio_to_estimated_gross_ar": null,
+          "formula_notes": {
+            "dso_average_ar_days": "평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.",
+            "dso_ending_ar_days_proxy": "기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.",
+            "ar_allowance_ratio_to_reported_ar": "대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.",
+            "ar_allowance_ratio_to_estimated_gross_ar": "대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy."
+          }
+        },
+        "raw_snippet_counts": {
+          "major_customer": 24,
+          "order_backlog": 12,
+          "receivables_and_allowance": 24,
+          "segment_major_customer": 24
+        }
+      },
+      "2023": {
+        "reports_found": [
+          "annual",
+          "half",
+          "q1",
+          "q3"
+        ],
+        "report_integrity": {
+          "expected_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "found_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "missing_periods": [],
+          "period_to_report_name": {
+            "annual": "[기재정정]사업보고서 (2023.12)",
+            "half": "반기보고서 (2023.06)",
+            "q1": "분기보고서 (2023.03)",
+            "q3": "분기보고서 (2023.09)"
+          },
+          "period_to_rcept_no": {
+            "annual": "20240328001541",
+            "half": "20230814000672",
+            "q1": "20230515001619",
+            "q3": "20231113000066"
+          },
+          "duplicate_rcept_no_periods": {}
+        },
+        "supply_contract_search_audit": {
+          "year": 2023,
+          "search_done": true,
+          "search_targets": [
+            {
+              "source_label": "주요사항보고서",
+              "pblntf_ty": "B",
+              "pblntf_detail_ty": "B001",
+              "checked_report_count": 0,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "pblntf_ty": "I",
+              "pblntf_detail_ty": "I001",
+              "checked_report_count": 5,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "pblntf_ty": null,
+              "pblntf_detail_ty": null,
+              "checked_report_count": 17,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            }
+          ],
+          "total_checked_report_count": 22,
+          "matched_disclosure_count": 0,
+          "zero_result_interpretation": "matched keyword disclosure not found",
+          "unmatched_report_name_samples": [
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20231214900098",
+              "rcept_dt": "20231214"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20230329901690",
+              "rcept_dt": "20230329"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20230321900272",
+              "rcept_dt": "20230321"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20230302900509",
+              "rcept_dt": "20230302"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20230228900737",
+              "rcept_dt": "20230228"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20231214900098",
+              "rcept_dt": "20231214"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(약식)",
+              "rcept_no": "20231212000078",
+              "rcept_dt": "20231212"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20231130001669",
+              "rcept_dt": "20231130"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2023.09)",
+              "rcept_no": "20231113000066",
+              "rcept_dt": "20231113"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "반기보고서 (2023.06)",
+              "rcept_no": "20230814000672",
+              "rcept_dt": "20230814"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(약식)",
+              "rcept_no": "20230710000348",
+              "rcept_dt": "20230710"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2023.03)",
+              "rcept_no": "20230515001619",
+              "rcept_dt": "20230515"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]사업보고서 (2022.12)",
+              "rcept_no": "20230329001377",
+              "rcept_dt": "20230329"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "사외이사의선임ㆍ해임또는중도퇴임에관한신고",
+              "rcept_no": "20230329001108",
+              "rcept_dt": "20230329"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20230329901690",
+              "rcept_dt": "20230329"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "사업보고서 (2022.12)",
+              "rcept_no": "20230321000617",
+              "rcept_dt": "20230321"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20230321900272",
+              "rcept_dt": "20230321"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]주주총회소집공고",
+              "rcept_no": "20230306000151",
+              "rcept_dt": "20230306"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "의결권대리행사권유참고서류",
+              "rcept_no": "20230306000116",
+              "rcept_dt": "20230306"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회소집공고",
+              "rcept_no": "20230306000113",
+              "rcept_dt": "20230306"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20230302900509",
+              "rcept_dt": "20230302"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20230228900737",
+              "rcept_dt": "20230228"
+            }
+          ]
+        },
+        "major_customer_note_available": true,
+        "order_backlog_note_available": true,
+        "receivable_note_available": true,
+        "segment_major_customer_note_available": true,
+        "supply_contract_disclosure_count": 0,
+        "supply_contract_disclosures": [],
+        "customer_concentration": {
+          "formula": "top_customer_sales / total_revenue",
+          "confirmed_value_pct": null,
+          "best_candidate_pct": 10.0,
+          "candidate_count": 8,
+          "filtered_out_count": 235,
+          "candidates": [
+            {
+              "pct": 10.0,
+              "context": " 158,227,651 30,412 158,258,063 기간에 걸쳐 인식 - - - 합 계 158,227,651 30,412 158,258,063 (3) 주요 고객에 대한 정보 당기 및 전기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당 기 전 기 A고객 70,777,411 43,248,296 B고객 17,659,898 23,723,551 (4) 당기 및 전기의 지",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "인식 158,227,651 30,412 158,258,063 기간에 걸쳐 인식 - - - 합 계 158,227,651 30,412 158,258,063 (3) 주요 고객에 대한 정보 당기 및 전기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당 기 전 기 A고객 70,777,411 43,248,296 B고객 17,659,898 23,723,551 (4) 당기 및 전기의 ",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": ",284,639 99,258,981 기간에 걸쳐 인식 - - - - 합 계 90,949,542 24,800 8,284,639 99,258,981 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 14,729,766 27,550,550 10,564,292 23,752,583 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "에 인식 90,949,541 24,801 90,974,342 기간에 걸쳐 인식 - - - 합 계 90,949,541 24,801 90,974,342 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 14,729,766 27,550,550 10,564,292 23,752,583 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "6,769,963 4,099,255 50,869,218 기간에 걸쳐 인식 - - - 계 46,769,963 4,099,255 50,869,218 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 12,820,784 12,820,784 12,784,317 12,784,317 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "963 수익인식 시점 한 시점에 인식 46,769,963 46,769,963 기간에 걸쳐 인식 - - 합 계 46,769,963 46,769,963 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 12,820,784 12,820,784 12,784,317 12,784,317 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "25,382 134,292,140 기간에 걸쳐 인식 - - - - 계 121,736,346 30,412 12,525,382 134,292,140 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 16,166,507 43,717,057 8,079,735 31,832,318 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "인식 121,736,346 30,412 121,766,758 기간에 걸쳐 인식 - - - 계 121,736,346 30,412 121,766,758 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 16,166,507 43,717,057 8,079,735 31,832,318 B고객",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            }
+          ],
+          "calculation_status": "candidate_only",
+          "caution": "상위 고객 매출액과 총매출액이 명확히 매칭되는 경우에만 confirmed_value_pct를 채운다. 관계회사 지분율/제품별 매출비중/수출비중은 제외한다."
+        },
+        "customer_contract_research_enhancements": {
+          "major_customer_10pct_disclosure": {
+            "disclosure_detected": true,
+            "major_customer_section_detected": true,
+            "threshold_basis": "IFRS 8 / major external customer >= 10% of revenue",
+            "disclosed_customer_name_required": false,
+            "confirmed_value_pct": null,
+            "best_candidate_pct": 10.0,
+            "disclosed_revenue_amount": null,
+            "disclosed_segment": null,
+            "source_snippets": [
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": ",284,639 99,258,981 기간에 걸쳐 인식 - - - - 합 계 90,949,542 24,800 8,284,639 99,258,981 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 14,729,766 27,550,550 10,564,292 23,752,583 B고객 5,570,343 8,035,851 7,465,037 14,509,430 (4) 당반기 및 전반기의 지"
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "25,382 134,292,140 기간에 걸쳐 인식 - - - - 계 121,736,346 30,412 12,525,382 134,292,140 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 16,166,507 43,717,057 8,079,735 31,832,318 B고객 4,685,606 12,721,458 3,667,486 18,173,443 (4) 당분기 및 전분기의 지"
+              }
+            ],
+            "calculation_status": "explicit_10pct_disclosure_text_detected",
+            "basis_note": {
+              "standard": "IFRS 8 Operating Segments",
+              "intake_rule": "단일 외부고객 매출이 총수익의 10% 이상이라는 공시/문맥이 확인될 때만 disclosure flag를 세운다.",
+              "caution": "고객명은 IFRS 8상 필수 공시사항이 아닐 수 있으므로, 고객명 미공시를 데이터 오류로 보지 않는다."
+            },
+            "named_customer_mentions": []
+          },
+          "order_backlog_visibility": {
+            "backlog_amount": null,
+            "backlog_to_sales_ratio": null,
+            "backlog_growth_rate": null,
+            "backlog_disclosed": false,
+            "backlog_amount_candidates": [],
+            "backlog_not_disclosed_reason": null,
+            "backlog_not_disclosed_reason_snippets": [],
+            "recurring_order_cycle_detected": false,
+            "order_cycle_text": null,
+            "recurring_order_snippets": [],
+            "future_revenue_visibility_status": "order_note_found_without_amount",
+            "basis_note": {
+              "research_basis": "order backlog는 미래 수요/매출 가시성의 비GAAP 선행지표로 쓰일 수 있으나, 비감사·비정형 공시이므로 금액이 없으면 반복발주/미작성 사유만 proxy로 저장한다."
+            }
+          },
+          "contract_balance_metrics": {
+            "contract_asset_end": null,
+            "contract_liability_end": null,
+            "receivables_end": 59729758145,
+            "contract_balance_note_available": true,
+            "remaining_performance_obligation_amount": null,
+            "remaining_performance_obligation_timing": null,
+            "source_keywords": [
+              "계약잔액",
+              "계약 자산",
+              "계약자산",
+              "계약 부채",
+              "계약부채",
+              "수행의무",
+              "미이행 수행의무",
+              "잔여 수행의무",
+              "remaining performance obligation",
+              "contract asset",
+              "contract liability"
+            ],
+            "source_snippets": [
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "익인식 시점 한 시점에 인식 145,899,794 - 145,899,794 기간에 걸쳐 인식 - - - 합 계 145,899,794 - 145,899,794 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회사"
+              },
+              {
+                "keyword": "계약자산",
+                "source_keyword": "매출채권",
+                "snippet": "의 한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가연결실체는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률 에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.18 리스 (1) 리스이용자 연결실체는 다양한 유형자산을 리스하고 있습니다. 리스계약기간은 일반적으로 1~5년이며, 아래에서 설"
+              },
+              {
+                "keyword": "계약부채",
+                "source_keyword": "매출채권",
+                "snippet": "을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사 등의 외부감사에 관한 법률' 제5조 제1항 제1호의 한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가연결실체는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률 에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.18 리스 (1) 리스이용자 연결실체는 다양한 유형자산을 리스하고 있습니다. 리스계약기간은 일반적으로 1~5년이며, 아래에서 설"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "있는 이행되지 않은 의무가 남아있지 않은 시점에서 제품에 대한 통제가 이전된 것으로 보아 매출을 인식합니다.수취채권은 재화를 인도하였을 때 인식합니다. 이는 재화를 인도하는 시점부터는 시간이 지나기만 하면 대가를 지급받게 되므로 대가를 받을 무조건적인 권리가 생기기때문입니다. (2) 설계개발용역 - 기간에 걸쳐 이행하는 수행의무연결실체의 반도체사업부문의 설계개발 용역은 기간에 걸쳐 수행의무를 이행하고 있으며, 동 사업은 투입원가를 기준으로 산정한 진행률에 따라 수익을 안분하여 인식하고 있습니다. 기업회계기준서 제1115호에 따르면 기업이 의무를 수행하여 만든 자산이 기업 자체에는 대체용도가 없고, 지금까지 의무수행을 완료한 부분에 대해 집행 가능한 지급청구권이 기업에 있어야 진행기준을 적용하여 수익을 인식할 수 있습니다. 연결실체의 개발용역은 기업회계기준서 제1115호의 수익 인식 요건을 충족했다고 판단하여 기간에 걸쳐 수익을 인식합니다.(3) 자체분양공사 - 기간에 걸쳐 이행하는 수행의무자체분양공사의 수익은 한국회계기준원 질의회신 '2017-I-KQA015'의 조건을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사 등의 외부감사에 관한 법률"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "918,703 - 8,997,018 71,915,721 기간에 걸쳐 인식 - - - - 합 계 62,918,703 - 8,997,018 71,915,721 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당반기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "인식 30,013,994 4,627,127 34,641,121 기간에 걸쳐 인식 - - - 합 계 30,013,994 4,627,127 34,641,121 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "002 - 13,477,536 111,432,538 기간에 걸쳐 인식 - - - - 합 계 97,955,002 - 13,477,536 111,432,538 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": ". (단위: 천원) 구 분 제품판매 상품판매 등 합 계 외부고객으로부터 수익 145,899,794 - 145,899,794 수익인식 시점 한 시점에 인식 145,899,794 - 145,899,794 기간에 걸쳐 인식 - - - 합 계 145,899,794 - 145,899,794 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회사"
+              }
+            ],
+            "amount_candidates": [],
+            "calculation_status": "note_detected_value_not_parsed",
+            "basis_note": {
+              "standard": "IFRS 15 Revenue from Contracts with Customers",
+              "intake_rule": "계약자산, 계약부채, 계약잔액, 미이행 수행의무 관련 주석을 탐지하고, 표 파싱이 명확한 경우에만 금액을 확정한다."
+            }
+          },
+          "receivable_collection_quality": {
+            "dso_average_ar_days": 116.74,
+            "dso_ending_ar_days_proxy": 149.43,
+            "dso_yoy_change_days": 45.07,
+            "dso_3y_average": 81.45,
+            "dso_3y_volatility": 25.77,
+            "ar_growth_rate": 0.7777,
+            "sales_growth_rate": -0.1664,
+            "ar_growth_minus_sales_growth": 0.9441,
+            "collection_quality_flag": "deteriorating",
+            "basis_note": {
+              "basis": "DSO 및 매출채권 증가율은 현금전환/운전자본 부담 proxy로 사용한다."
+            }
+          },
+          "bad_debt_risk_indicators": {
+            "allowance_for_doubtful_accounts": null,
+            "allowance_ratio_reported_ar": null,
+            "allowance_ratio_estimated_gross_ar": null,
+            "allowance_yoy_change": null,
+            "credit_loss_keywords_detected": [
+              "손실충당금",
+              "기대신용손실",
+              "손상",
+              "연체",
+              "채권의 연령"
+            ],
+            "credit_loss_source_snippets": [
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 공정가치로 측정하고 이후 공정가치로 재측정하고있습니다. 위험회피회계를 적용하지 않는 파생상품의 공정가치 변동은 '금융수익(비용)'으로 포괄손익계산서에 인식됩니다. 2.7 매출채권매출채권은 공정가치로 인식할 때에 유의적인 금융요소를 포함하지 않는 경우에는 무조건적인 대가의 금액으로 최초 인식합니다. 매출채권은 후속적으로 손실충당금을차감하여 측정됩니다.2.8 재고자산재고자산의 취득원가는 매입원가, 전환원가 및 재고자산을 현재의 장소에 현재의 상태로 이르게 하는 데 발생한 기타 원가 모두를 포함하고 있으며, 재고자산의 단위원가는 총평균법을 사용하여 결정하고 있습니다.재고자산은 취득원가와 순실현가능가치 중 낮은 금액으로 측정하고 있습니다. 순실현가능가치는 통상적인 영업과정의 예상 판매가격에서 예상되는 추가 완성원가와 판매비용을 차감한 금액으로서 매 후속기간에 순실현가능가치를 재평가하고 있습니다.재고자산의 판매시 관련된 수익을 인식하는 기간에 재고자산의 장부금액을 비용으로인식하고 있으며 재고자산을 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 "
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조).1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구권 등으로 양도한 금융자산의 소유에 따른 위험과 보상의 대부분을 연결실체가 보유하는 경우에는 이를 제거하지 않고 그 양도자산 전체를 계속하여 인식하되, 수취한 대가를 금융부채로"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "당기손익으로 인식합니다.당기손익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조).1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": " 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 비용으로 인식된 재고자산 금액의 차감액으로 인식하고 있습니다. 2.9 유형자산 및 투자부동산(1) 유형자산유형자산은 원가에서 감가상각누계액과 손상차손누계액을 차감하여 표시됩니다. 역사적 원가는 자산의 취득에 직접적으로 관련된 지출을 포함합니다. 토지를 제외한 자산은 취득원가에서 잔존가치를 제외하고, 다음의 추정 경제적 내용연수에 걸쳐 정액법으로 상각됩니다. 구 분 내용연수 건물 40년 기계장치 5년 금형 3년 기타의 유형자산 5년 유형자산의 감가상각방법과 잔존가치 및 경제적 내용연수는 매 회계연도 말에 재검토되고 필요한 경우 추정의 변경으로 조정됩니다. (2) 투자부동산 임대수익이나 투자차익을 목적으로 보유하고 있는 부동산은 투자부동산으로 분류됩니다. 투자부동산은 최초 인식시점에 원가로 측정되며, 최초 인식 후에는 원가에서 감가상각누계액과 손상차손누계액을 차감한 금액으로 표시됩니다. 투자부동산 중 토지를 제외한 투자부동산은 추정 경제적 내용연수 20년 동안 정액법으로 상각됩니다.2.1"
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": "12,326,967 7. 사용제한 금융상품 보고기간 종료일 현재 사용이 제한된 금융상품은 없습니다. 8. 매출채권 및 기타채권 (1) 보고기간 종료일 현재 매출채권 및 기타채권의 내역은 다음과 같습니다. (단위: 천원) 구 분 당기말 전기말 (매출채권, 공사미수금) 매출채권 55,211,094 32,235,225 차감: 손실충당금 (784,490) (38,645) 공사미수금 2,740,870 2,740,870 차감: 손실충당금 (2,740,870) (2,740,870) 매출채권, 공사미수금 계 54,426,604 32,196,580 (유동성기타채권) 단기대여금 200,776 437,397 미수금 5,752,564 250,365 차감: 손실충당금 (1,767,746) (196,779) 유동기타금융자산 1,117,560 912,144 유동성기타채권 계 5,303,154 1,403,127 매출채권및기타채권 계 59,729,758 33,599,707 (비유동성기타채권) 장기미수금 - 5,100,000 차감: 현재가치할인차금 - (171,834) 차감: 손실충당금 - (1,570,798) 장기대여금 4,600,832 4,534,738 차감: 손실충당금 (4,420,138) ("
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "- - 180일 초과 360일 이하 15,184 - - - 소 계 9,268,959 8,487,478 - - 3. 손상된 채권 2,783,494 2,779,155 4,617,086 6,187,715 합 계 57,951,964 34,976,095 17,014,665 17,167,357 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 70일 입니 다.기대신용손실에는 미래전망정보가 포함됩니다. 2) 당기 및 전기 중 매출채권 및 기타채권의 손실충당금의 변동내역은 다음과 같습니다. (당기) (단위: 천원) 구 분 기 초 손 상 환 입 대체 기 말 매출채권 38,645 746,417 (572) - 784,490 공사미수금 2,740,870 - - - 2,740,870 장기대여금 4,420,138 - - - 4,420,138 미수금 196,779 169 - 1,570,798 1,767,746 장기미수금 1,570,798 - - (1,570,798) - 합 계 8,967,230 746,586 (572) -"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "연체되지 않은 채권 45,899,511 23,709,462 12,397,579 10,979,642 2. 연체된 채권 90일 이하 9,253,775 8,487,447 - - 90일 초과 180일 이하 - 31 - - 180일 초과 360일 이하 15,184 - - - 소 계 9,268,959 8,487,478 - - 3. 손상된 채권 2,783,494 2,779,155 4,617,086 6,187,715 합 계 57,951,964 34,976,095 17,014,665 17,167,357 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 70일 입니 다.기대신용손실에는 미래전망정보가 포함됩니다. 2) 당기 및 전기 중 매출채권 및 기타채권의 손실충당금의 변동내역은 다음과 같습니다. (당기) (단위: 천원) 구 분 기 초 손 상 환 입 대체 기 말 매출채권 38,645 746,417 (572) - 784,490 공사미수금 2,740,870 - - - 2,740,870 장기대여금 4,420,1"
+              },
+              {
+                "keyword": "연체",
+                "source_keyword": "매출채권",
+                "snippet": "9,430 장기매출채권및기타채권 계 5,523,627 9,576,514 합 계 65,253,385 43,176,221 (2) 신용위험 및 손실충당금 1) 보고기간 종료일 현재 매출채권 및 기타채권의 연령별 장부금액은 다음과 같습니다. (단위: 천원) 구 분 매출채권, 공사미수금 기타채권 당기말 전기말 당기말 전기말 1. 연체되지 않은 채권 45,899,511 23,709,462 12,397,579 10,979,642 2. 연체된 채권 90일 이하 9,253,775 8,487,447 - - 90일 초과 180일 이하 - 31 - - 180일 초과 360일 이하 15,184 - - - 소 계 9,268,959 8,487,478 - - 3. 손상된 채권 2,783,494 2,779,155 4,617,086 6,187,715 합 계 57,951,964 34,976,095 17,014,665 17,167,357 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 70일 입니 다.기대신용손실에는 미래"
+              }
+            ],
+            "aging_note_available": true,
+            "individual_impairment_note_available": false,
+            "collective_impairment_note_available": false,
+            "bad_debt_risk_status": "elevated",
+            "basis_note": {
+              "basis": "대손충당금·손실충당금·기대신용손실·연령분석·연체 문맥은 매출채권 회수가능성 proxy로 저장한다."
+            }
+          }
+        },
+        "receivable_collection_metrics": {
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2023:annual:11011:CFS",
+          "revenue": 145899793599,
+          "trade_receivables_end": 59729758145,
+          "trade_receivables_prior": 33599707746,
+          "trade_receivables_average": 46664732946.0,
+          "allowance_for_doubtful_accounts": null,
+          "estimated_gross_trade_receivables": null,
+          "dso_average_ar_days": 116.74,
+          "dso_ending_ar_days_proxy": 149.43,
+          "ar_allowance_ratio_to_reported_ar": null,
+          "ar_allowance_ratio_to_estimated_gross_ar": null,
+          "formula_notes": {
+            "dso_average_ar_days": "평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.",
+            "dso_ending_ar_days_proxy": "기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.",
+            "ar_allowance_ratio_to_reported_ar": "대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.",
+            "ar_allowance_ratio_to_estimated_gross_ar": "대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy."
+          }
+        },
+        "raw_snippet_counts": {
+          "major_customer": 24,
+          "order_backlog": 11,
+          "receivables_and_allowance": 24,
+          "segment_major_customer": 24
+        }
+      },
+      "2024": {
+        "reports_found": [
+          "annual",
+          "half",
+          "q1",
+          "q3"
+        ],
+        "report_integrity": {
+          "expected_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "found_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "missing_periods": [],
+          "period_to_report_name": {
+            "annual": "사업보고서 (2024.12)",
+            "half": "반기보고서 (2024.06)",
+            "q1": "분기보고서 (2024.03)",
+            "q3": "분기보고서 (2024.09)"
+          },
+          "period_to_rcept_no": {
+            "annual": "20250318001359",
+            "half": "20240814003680",
+            "q1": "20240516000513",
+            "q3": "20241113000612"
+          },
+          "duplicate_rcept_no_periods": {}
+        },
+        "supply_contract_search_audit": {
+          "year": 2024,
+          "search_done": true,
+          "search_targets": [
+            {
+              "source_label": "주요사항보고서",
+              "pblntf_ty": "B",
+              "pblntf_detail_ty": "B001",
+              "checked_report_count": 3,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "pblntf_ty": "I",
+              "pblntf_detail_ty": "I001",
+              "checked_report_count": 9,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "pblntf_ty": null,
+              "pblntf_detail_ty": null,
+              "checked_report_count": 30,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            }
+          ],
+          "total_checked_report_count": 42,
+          "matched_disclosure_count": 0,
+          "zero_result_interpretation": "matched keyword disclosure not found",
+          "unmatched_report_name_samples": [
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(자기주식처분결정)",
+              "rcept_no": "20240523000382",
+              "rcept_dt": "20240523"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(자기주식취득결정)",
+              "rcept_no": "20240429001044",
+              "rcept_dt": "20240429"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(자기주식처분결정)",
+              "rcept_no": "20240221001602",
+              "rcept_dt": "20240221"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20241213900519",
+              "rcept_dt": "20241213"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "대표이사변경",
+              "rcept_no": "20240806900758",
+              "rcept_dt": "20240806"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "본점소재지변경",
+              "rcept_no": "20240711900437",
+              "rcept_dt": "20240711"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20240328902838",
+              "rcept_dt": "20240328"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20240320901116",
+              "rcept_dt": "20240320"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20240229901232",
+              "rcept_dt": "20240229"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20240228901414",
+              "rcept_dt": "20240228"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "조회공시요구(현저한시황변동)에대한답변(중요정보없음)",
+              "rcept_no": "20240126900633",
+              "rcept_dt": "20240126"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "조회공시요구(현저한시황변동)",
+              "rcept_no": "20240125900619",
+              "rcept_dt": "20240125"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20241213900519",
+              "rcept_dt": "20241213"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20241212000437",
+              "rcept_dt": "20241212"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2024.09)",
+              "rcept_no": "20241113000612",
+              "rcept_dt": "20241113"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20240911000338",
+              "rcept_dt": "20240911"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "반기보고서 (2024.06)",
+              "rcept_no": "20240814003680",
+              "rcept_dt": "20240814"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20240807000367",
+              "rcept_dt": "20240807"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "대표이사변경",
+              "rcept_no": "20240806900758",
+              "rcept_dt": "20240806"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "본점소재지변경",
+              "rcept_no": "20240711900437",
+              "rcept_dt": "20240711"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20240705000533",
+              "rcept_dt": "20240705"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "자기주식처분결과보고서",
+              "rcept_no": "20240614000535",
+              "rcept_dt": "20240614"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주요사항보고서(자기주식처분결정)",
+              "rcept_no": "20240523000382",
+              "rcept_dt": "20240523"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2024.03)",
+              "rcept_no": "20240516000513",
+              "rcept_dt": "20240516"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20240503000434",
+              "rcept_dt": "20240503"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "자기주식취득결과보고서",
+              "rcept_no": "20240503000423",
+              "rcept_dt": "20240503"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주요사항보고서(자기주식취득결정)",
+              "rcept_no": "20240429001044",
+              "rcept_dt": "20240429"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20240329002959",
+              "rcept_dt": "20240329"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]사업보고서 (2023.12)",
+              "rcept_no": "20240328001541",
+              "rcept_dt": "20240328"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20240328902838",
+              "rcept_dt": "20240328"
+            }
+          ]
+        },
+        "major_customer_note_available": true,
+        "order_backlog_note_available": true,
+        "receivable_note_available": true,
+        "segment_major_customer_note_available": true,
+        "supply_contract_disclosure_count": 0,
+        "supply_contract_disclosures": [],
+        "customer_concentration": {
+          "formula": "top_customer_sales / total_revenue",
+          "confirmed_value_pct": null,
+          "best_candidate_pct": 10.0,
+          "candidate_count": 8,
+          "filtered_out_count": 250,
+          "candidates": [
+            {
+              "pct": 10.0,
+              "context": "에 인식 145,899,794 - - 145,899,794 기간에 걸쳐 인식 - - - - 합 계 145,899,794 - - 145,899,794 (3) 주요 고객에 대한 정보 당기 및 전기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당 기 전 기 A고객 84,217,908 70,777,411 B고객 7,809,183 17,659,898 C고객 18,468,144 ",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": " 시점 한 시점에 인식 145,899,794 - 145,899,794 기간에 걸쳐 인식 - - - 합 계 145,899,794 - 145,899,794 (3) 주요 고객에 대한 정보 당기 및 전기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당 기 전 기 A고객 84,217,909 70,777,411 B고객 7,809,183 17,659,898 C고객 18,468,144",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "시점에 인식 62,918,703 - - 62,918,703 기간에 걸쳐 인식 - - - - 합 계 62,918,703 - - 62,918,703 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 22,957,310 43,529,603 14,729,766 27,550,550 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "인식 시점 한 시점에 인식 62,918,703 - 62,918,703 기간에 걸쳐 인식 - - - 합 계 62,918,703 - 62,918,703 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 22,957,310 43,529,603 14,729,766 27,550,550 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "인식 시점 한 시점에 인식 30,013,994 - 30,013,994 기간에 걸쳐 인식 - - - 계 30,013,994 - 30,013,994 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 20,572,293 20,572,293 12,820,784 12,820,784 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "994 수익인식 시점 한 시점에 인식 30,013,994 30,013,994 기간에 걸쳐 인식 - - 합 계 30,013,994 30,013,994 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 20,572,293 20,572,293 12,820,784 12,820,784 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "한 시점에 인식 97,955,002 - - 97,955,002 기간에 걸쳐 인식 - - - - 계 97,955,002 - - 97,955,002 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 19,350,170 62,879,772 16,166,507 43,717,057 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "수익인식 시점 한 시점에 인식 97,955,002 - 97,955,002 기간에 걸쳐 인식 - - - 계 97,955,002 - 97,955,002 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 19,350,170 62,879,772 16,166,507 43,717,057 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            }
+          ],
+          "calculation_status": "candidate_only",
+          "caution": "상위 고객 매출액과 총매출액이 명확히 매칭되는 경우에만 confirmed_value_pct를 채운다. 관계회사 지분율/제품별 매출비중/수출비중은 제외한다."
+        },
+        "customer_contract_research_enhancements": {
+          "major_customer_10pct_disclosure": {
+            "disclosure_detected": true,
+            "major_customer_section_detected": true,
+            "threshold_basis": "IFRS 8 / major external customer >= 10% of revenue",
+            "disclosed_customer_name_required": false,
+            "confirmed_value_pct": null,
+            "best_candidate_pct": 10.0,
+            "disclosed_revenue_amount": null,
+            "disclosed_segment": null,
+            "source_snippets": [
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "시점에 인식 62,918,703 - - 62,918,703 기간에 걸쳐 인식 - - - - 합 계 62,918,703 - - 62,918,703 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 22,957,310 43,529,603 14,729,766 27,550,550 B고객 5,412,131 10,584,546 5,570,343 8,035,851 (4) 당반기 및 전반기의 지"
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "한 시점에 인식 97,955,002 - - 97,955,002 기간에 걸쳐 인식 - - - - 계 97,955,002 - - 97,955,002 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 19,350,170 62,879,772 16,166,507 43,717,057 B고객 4,545,174 15,129,719 4,685,606 12,721,458 (4) 당분기 및 전분기의 "
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "수익인식 시점 한 시점에 인식 97,955,002 - 97,955,002 기간에 걸쳐 인식 - - - 계 97,955,002 - 97,955,002 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 19,350,170 62,879,772 16,166,507 43,717,057 B고객 4,545,174 15,129,719 4,685,606 12,721,458 (4) 당분기 및 전분기의 지"
+              }
+            ],
+            "calculation_status": "explicit_10pct_disclosure_text_detected",
+            "basis_note": {
+              "standard": "IFRS 8 Operating Segments",
+              "intake_rule": "단일 외부고객 매출이 총수익의 10% 이상이라는 공시/문맥이 확인될 때만 disclosure flag를 세운다.",
+              "caution": "고객명은 IFRS 8상 필수 공시사항이 아닐 수 있으므로, 고객명 미공시를 데이터 오류로 보지 않는다."
+            },
+            "named_customer_mentions": []
+          },
+          "order_backlog_visibility": {
+            "backlog_amount": null,
+            "backlog_to_sales_ratio": null,
+            "backlog_growth_rate": null,
+            "backlog_disclosed": false,
+            "backlog_amount_candidates": [],
+            "backlog_not_disclosed_reason": null,
+            "backlog_not_disclosed_reason_snippets": [],
+            "recurring_order_cycle_detected": false,
+            "order_cycle_text": null,
+            "recurring_order_snippets": [],
+            "future_revenue_visibility_status": "order_note_found_without_amount",
+            "basis_note": {
+              "research_basis": "order backlog는 미래 수요/매출 가시성의 비GAAP 선행지표로 쓰일 수 있으나, 비감사·비정형 공시이므로 금액이 없으면 반복발주/미작성 사유만 proxy로 저장한다."
+            }
+          },
+          "contract_balance_metrics": {
+            "contract_asset_end": null,
+            "contract_liability_end": null,
+            "receivables_end": 58886310742,
+            "contract_balance_note_available": true,
+            "remaining_performance_obligation_amount": null,
+            "remaining_performance_obligation_timing": null,
+            "source_keywords": [
+              "계약잔액",
+              "계약 자산",
+              "계약자산",
+              "계약 부채",
+              "계약부채",
+              "수행의무",
+              "미이행 수행의무",
+              "잔여 수행의무",
+              "remaining performance obligation",
+              "contract asset",
+              "contract liability"
+            ],
+            "source_snippets": [
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "3,122,000 162,349,945 기간에 걸쳐 인식 - - - - 합 계 157,569,153 1,658,792 3,122,000 162,349,945 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결실체는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결실체의 전반적인 전략은 전기와 변동이 없습니다. 연결실체는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. (2) "
+              },
+              {
+                "keyword": "계약자산",
+                "source_keyword": "매출채권",
+                "snippet": "한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가 연결실체 는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품 권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.17 리스 (1) 리스이용자 연결실체 는 다양한 유형자산을 리스하고 있습니다. 리스계약기간은 일반적으로 1~5년이며, 아래에서 설명하는 연장선택권이 있을 수 있습니다.계약에는 리스요소와 비리스요소가 모두 포함될 수 있습니다"
+              },
+              {
+                "keyword": "계약부채",
+                "source_keyword": "매출채권",
+                "snippet": "을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사등의 외부감사에 관한 법률' 제5조 제1항 제1호의 한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가 연결실체 는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품 권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.17 리스 (1) 리스이용자 연결실체 는 다양한 유형자산을 리스하고 있습니다. 리스계약기간은 일반적으로 1~5년이며, 아래에서 설명하는 연장선택권이 있을 수 있습니다.계약에는 리스요소와 비리스요소가 모두 포함될 수 있습니다"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "있는 이행되지 않은 의무가 남아있지 않은 시점에서 제품에 대한 통제가 이전된 것으로 보아 매출을 인식합니다.수취채권은 재화를 인도하였을 때 인식합니다. 이는 재화를 인도하는 시점부터는 시간이 지나기만 하면 대가를 지급받게 되므로 대가를 받을 무조건적인 권리가 생기기때문입니다. (2) 설계개발용역 - 기간에 걸쳐 이행하는 수행의무 연결실체 의 반도체사업부문의 설계개발 용역은 기간에 걸쳐 수행의무를 이행하고 있으며, 동 사업은 투입원가를 기준으로 산정한 진행률에 따라 수익을 안분하여 인식하고 있습니다. 기업회계기준서 제1115호에 따르면 기업이 의무를 수행하여 만든 자산이 기업 자체에는 대체용도가 없고, 지금까지 의무수행을 완료한 부분에 대해 집행 가능한 지급청구권이 기업에 있어야 진행기준을 적용하여 수익을 인식할 수 있습니다. 연결실체 의 개발용역은 기업회계기준서 제1115호의 수익 인식 요건을 충족했다고 판단하여 기간에 걸쳐 수익을 인식합니다.(3) 자체분양공사 - 기간에 걸쳐 이행하는 수행의무자체분양공사의 수익은 한국회계기준원 질의회신 '2017-I-KQA015'의 조건을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사등의 외부감사에 관한 "
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "218,214 - 1,242,625 86,460,839 기간에 걸쳐 인식 - - - - 합 계 85,218,214 - 1,242,625 86,460,839 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당반기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "한 시점에 인식 42,016,798 573,000 42,589,798 기간에 걸쳐 인식 - - - 계 42,016,798 573,000 42,589,798 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "4 2,382,313 125,511,731 기간에 걸쳐 인식 - - - - 합 계 123,092,934 36,484 2,382,313 125,511,731 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": ",658,792 3,122,000 162,349,945 수익인식 시점 한 시점에 인식 157,569,153 1,658,792 3,122,000 162,349,945 기간에 걸쳐 인식 - - - - 합 계 157,569,153 1,658,792 3,122,000 162,349,945 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결실체는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결실체의 전반적인 전략은 전기와 변동이 없습니다. 연결실체는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. (2) "
+              }
+            ],
+            "amount_candidates": [],
+            "calculation_status": "note_detected_value_not_parsed",
+            "basis_note": {
+              "standard": "IFRS 15 Revenue from Contracts with Customers",
+              "intake_rule": "계약자산, 계약부채, 계약잔액, 미이행 수행의무 관련 주석을 탐지하고, 표 파싱이 명확한 경우에만 금액을 확정한다."
+            }
+          },
+          "receivable_collection_quality": {
+            "dso_average_ar_days": 133.34,
+            "dso_ending_ar_days_proxy": 132.39,
+            "dso_yoy_change_days": 16.6,
+            "dso_3y_average": 107.25,
+            "dso_3y_volatility": 26.06,
+            "ar_growth_rate": -0.0141,
+            "sales_growth_rate": 0.1127,
+            "ar_growth_minus_sales_growth": -0.1268,
+            "collection_quality_flag": "deteriorating",
+            "basis_note": {
+              "basis": "DSO 및 매출채권 증가율은 현금전환/운전자본 부담 proxy로 사용한다."
+            }
+          },
+          "bad_debt_risk_indicators": {
+            "allowance_for_doubtful_accounts": null,
+            "allowance_ratio_reported_ar": null,
+            "allowance_ratio_estimated_gross_ar": null,
+            "allowance_yoy_change": null,
+            "credit_loss_keywords_detected": [
+              "손실충당금",
+              "기대신용손실",
+              "손상",
+              "연체",
+              "채권의 연령"
+            ],
+            "credit_loss_source_snippets": [
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 공정가치로 측정하고 이후 공정가치로 재측정하고있습니다. 위험회피회계를 적용하지 않는 파생상품의 공정가치 변동은 '금융수익(비용)'으로 포괄손익계산서에 인식됩니다. 2.6 매출채권매출채권은 공정가치로 인식할 때에 유의적인 금융요소를 포함하지 않는 경우에는 무조건적인 대가의 금액으로 최초 인식합니다. 매출채권은 후속적으로 손실충당금을차감하여 측정됩니다.2.7 재고자산재고자산의 취득원가는 매입원가, 전환원가 및 재고자산을 현재의 장소에 현재의 상태로 이르게 하는 데 발생한 기타 원가 모두를 포함하고 있으며, 재고자산의 단위원가는 총평균법을 사용하여 결정하고 있습니다.재고자산은 취득원가와 순실현가능가치 중 낮은 금액으로 측정하고 있습니다. 순실현가능가치는 통상적인 영업과정의 예상 판매가격에서 예상되는 추가 완성원가와 판매비용을 차감한 금액으로서 매 후속기간에 순실현가능가치를 재평가하고 있습니다.재고자산의 판매시 관련된 수익을 인식하는 기간에 재고자산의 장부금액을 비용으로인식하고 있으며 재고자산을 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 "
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상 연결실체 는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조). 1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다. 연결실체 가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구권 등으로 양도한금융자산의 소유에 따른 위험과 보상의 대부분을 연결실체가 보유하는 경우에는 이를 제거하지 않고 그 양도자산 전체를 계속하여 인식하되, 수취한 대가를 금융부"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "기손익으로 인식합니다.당기손익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다.(3) 손상 연결실체 는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조). 1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다. 연결실체 가 금융자산을 양도한 경우라도 채무자의 채무불이행"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": " 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 비용으로 인식된 재고자산 금액의 차감액으로 인식하고 있습니다. 2.8 유형자산 및 투자부동산(1) 유형자산유형자산은 원가에서 감가상각누계액과 손상차손누계액을 차감하여 표시됩니다. 역사적 원가는 자산의 취득에 직접적으로 관련된 지출을 포함합니다. 토지를 제외한 자산은 취득원가에서 잔존가치를 제외하고, 다음의 추정 경제적 내용연수에 걸쳐 정액법으로 상각됩니다. 구 분 내용연수 건물 40년 기계장치 5년 금형 3년 기타의 유형자산 5년 유형자산의 감가상각방법과 잔존가치 및 경제적 내용연수는 매 회계연도 말에 재검토되고 필요한 경우 추정의 변경으로 조정됩니다. (2) 투자부동산 임대수익이나 투자차익을 목적으로 보유하고 있는 부동산은 투자부동산으로 분류됩니다. 투자부동산은 최초 인식시점에 원가로 측정되며, 최초 인식 후에는 원가에서 감가상각누계액과 손상차손누계액을 차감한 금액으로 표시됩니다. 투자부동산 중 토지를 제외한 투자부동산은 추정 경제적 내용연수 20년 동안 정액법으로 상각됩니다. 2."
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 13,102,766 7. 사용제한 금융상품 보고기간 종료일 현재 사용이 제한된 금융상품은 없습니다.8. 매출채권 및 기타채권 (1) 보고기간 종료일 현재 매출채권 및 기타채권의 내역은 다음과 같습니다. (단위: 천원) 구 분 당기말 전기말 (매출채권, 공사미수금) 매출채권 52,235,941 55,211,094 차감: 손실충당금 (58,835) (784,490) 공사미수금 2,740,870 2,740,870 차감: 손실충당금 (2,740,870) (2,740,870) 매출채권, 공사미수금 계 52,177,106 54,426,604 (유동성기타채권) 단기대여금 2,343,800 200,776 미수금 5,347,426 5,752,564 차감: 손실충당금 (1,768,291) (1,767,746) 유동기타금융자산 786,270 1,117,560 유동성기타채권 계 6,709,205 5,303,154 매출채권및기타채권 계 58,886,311 59,729,758 (비유동성기타채권) 장기대여금 4,942,638 4,600,832 차감: 손실충당금 (4,420,138) (4,420,138) 비유동기타금융자산 804,595 928,363 보증금 5,028,410 4,414,570 "
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": " - 180일 초과 360일 이하 - 15,184 - - 소 계 12,737,221 9,268,959 - - 3. 손상된 채권 2,783,494 2,783,494 4,617,631 4,617,086 합 계 54,976,811 57,951,964 19,253,139 17,014,665 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 70일 입니다.기대신용손실에는 미래전망정보가 포함됩니다. 2) 당기 및 전기 중 매출채권 및 기타채권의 손실충당금의 변동내역은 다음과 같습니다. (당기) (단위: 천원) 구 분 기 초 손 상 환 입 대체 기 말 매출채권 784,490 15,315 (740,970) - 58,835 공사미수금 2,740,870 - - - 2,740,870 장기대여금 4,420,138 - - - 4,420,138 미수금 1,767,746 545 - - 1,768,291 합 계 9,713,244 15,860 (740,970) - 8,988,134 (전기) (단위: 천원) 구 분 기 초 손 "
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "체되지 않은 채권 39,456,096 45,899,511 14,635,508 12,397,579 2. 연체된 채권 90일 이하 12,737,221 9,253,775 - - 90일 초과 180일 이하 - - - - 180일 초과 360일 이하 - 15,184 - - 소 계 12,737,221 9,268,959 - - 3. 손상된 채권 2,783,494 2,783,494 4,617,631 4,617,086 합 계 54,976,811 57,951,964 19,253,139 17,014,665 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 70일 입니다.기대신용손실에는 미래전망정보가 포함됩니다. 2) 당기 및 전기 중 매출채권 및 기타채권의 손실충당금의 변동내역은 다음과 같습니다. (당기) (단위: 천원) 구 분 기 초 손 상 환 입 대체 기 말 매출채권 784,490 15,315 (740,970) - 58,835 공사미수금 2,740,870 - - - 2,740,870 장기대여금 4,420"
+              },
+              {
+                "keyword": "연체",
+                "source_keyword": "매출채권",
+                "snippet": "4,570 장기매출채권및기타채권 계 6,355,505 5,523,627 합 계 65,241,815 65,253,385 (2) 신용위험 및 손실충당금 1) 보고기간 종료일 현재 매출채권 및 기타채권의 연령별 장부금액은 다음과 같습니다. (단위: 천원) 구 분 매출채권, 공사미수금 기타채권 당기말 전기말 당기말 전기말 1. 연체되지 않은 채권 39,456,096 45,899,511 14,635,508 12,397,579 2. 연체된 채권 90일 이하 12,737,221 9,253,775 - - 90일 초과 180일 이하 - - - - 180일 초과 360일 이하 - 15,184 - - 소 계 12,737,221 9,268,959 - - 3. 손상된 채권 2,783,494 2,783,494 4,617,631 4,617,086 합 계 54,976,811 57,951,964 19,253,139 17,014,665 연결실체는 매출채권에 대해 전체 기간 기대신용손실을 손실충당금으로 인식하는 간편법을 적용합니다. 기대신용손실을 측정하기 위해 매출채권은 신용위험특성과 연체일을 기준으로 구분하였습니다. 연결실체의 매출에 대한 평균 신용공여기간은 70일 입니다.기대신용손실에는 미래"
+              }
+            ],
+            "aging_note_available": true,
+            "individual_impairment_note_available": false,
+            "collective_impairment_note_available": false,
+            "bad_debt_risk_status": "elevated",
+            "basis_note": {
+              "basis": "대손충당금·손실충당금·기대신용손실·연령분석·연체 문맥은 매출채권 회수가능성 proxy로 저장한다."
+            }
+          }
+        },
+        "receivable_collection_metrics": {
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2024:annual:11011:CFS",
+          "revenue": 162349945455,
+          "trade_receivables_end": 58886310742,
+          "trade_receivables_prior": 59729758145,
+          "trade_receivables_average": 59308034444.0,
+          "allowance_for_doubtful_accounts": null,
+          "estimated_gross_trade_receivables": null,
+          "dso_average_ar_days": 133.34,
+          "dso_ending_ar_days_proxy": 132.39,
+          "ar_allowance_ratio_to_reported_ar": null,
+          "ar_allowance_ratio_to_estimated_gross_ar": null,
+          "formula_notes": {
+            "dso_average_ar_days": "평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.",
+            "dso_ending_ar_days_proxy": "기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.",
+            "ar_allowance_ratio_to_reported_ar": "대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.",
+            "ar_allowance_ratio_to_estimated_gross_ar": "대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy."
+          }
+        },
+        "raw_snippet_counts": {
+          "major_customer": 24,
+          "order_backlog": 12,
+          "receivables_and_allowance": 24,
+          "segment_major_customer": 24
+        }
+      },
+      "2025": {
+        "reports_found": [
+          "annual",
+          "half",
+          "q1",
+          "q3"
+        ],
+        "report_integrity": {
+          "expected_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "found_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "missing_periods": [],
+          "period_to_report_name": {
+            "annual": "사업보고서 (2025.12)",
+            "half": "반기보고서 (2025.06)",
+            "q1": "분기보고서 (2025.03)",
+            "q3": "분기보고서 (2025.09)"
+          },
+          "period_to_rcept_no": {
+            "annual": "20260323001029",
+            "half": "20250814001536",
+            "q1": "20250515000655",
+            "q3": "20251113000739"
+          },
+          "duplicate_rcept_no_periods": {}
+        },
+        "supply_contract_search_audit": {
+          "year": 2025,
+          "search_done": true,
+          "search_targets": [
+            {
+              "source_label": "주요사항보고서",
+              "pblntf_ty": "B",
+              "pblntf_detail_ty": "B001",
+              "checked_report_count": 2,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "pblntf_ty": "I",
+              "pblntf_detail_ty": "I001",
+              "checked_report_count": 7,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "pblntf_ty": null,
+              "pblntf_detail_ty": null,
+              "checked_report_count": 20,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            }
+          ],
+          "total_checked_report_count": 29,
+          "matched_disclosure_count": 0,
+          "zero_result_interpretation": "matched keyword disclosure not found",
+          "unmatched_report_name_samples": [
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "[기재정정]주요사항보고서(전환사채권발행결정)",
+              "rcept_no": "20250224003927",
+              "rcept_dt": "20250224"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(전환사채권발행결정)",
+              "rcept_no": "20250220001754",
+              "rcept_dt": "20250220"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20251211900726",
+              "rcept_dt": "20251211"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20250326900969",
+              "rcept_dt": "20250326"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20250318901339",
+              "rcept_dt": "20250318"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "[기재정정]매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20250314901627",
+              "rcept_dt": "20250314"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "증권발행결과(자율공시)",
+              "rcept_no": "20250226901021",
+              "rcept_dt": "20250226"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20250226900791",
+              "rcept_dt": "20250226"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20250225901109",
+              "rcept_dt": "20250225"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20251211900726",
+              "rcept_dt": "20251211"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20251120000492",
+              "rcept_dt": "20251120"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2025.09)",
+              "rcept_no": "20251113000739",
+              "rcept_dt": "20251113"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "반기보고서 (2025.06)",
+              "rcept_no": "20250814001536",
+              "rcept_dt": "20250814"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(약식)",
+              "rcept_no": "20250709000153",
+              "rcept_dt": "20250709"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "분기보고서 (2025.03)",
+              "rcept_no": "20250515000655",
+              "rcept_dt": "20250515"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20250429000732",
+              "rcept_dt": "20250429"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(약식)",
+              "rcept_no": "20250409001808",
+              "rcept_dt": "20250409"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20250326900969",
+              "rcept_dt": "20250326"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "사업보고서 (2024.12)",
+              "rcept_no": "20250318001359",
+              "rcept_dt": "20250318"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20250318901339",
+              "rcept_dt": "20250318"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20250317000821",
+              "rcept_dt": "20250317"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20250314901627",
+              "rcept_dt": "20250314"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "의결권대리행사권유참고서류",
+              "rcept_no": "20250228005854",
+              "rcept_dt": "20250228"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회소집공고",
+              "rcept_no": "20250228005803",
+              "rcept_dt": "20250228"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "증권발행결과(자율공시)",
+              "rcept_no": "20250226901021",
+              "rcept_dt": "20250226"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20250226900791",
+              "rcept_dt": "20250226"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20250225901109",
+              "rcept_dt": "20250225"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]주요사항보고서(전환사채권발행결정)",
+              "rcept_no": "20250224003927",
+              "rcept_dt": "20250224"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주요사항보고서(전환사채권발행결정)",
+              "rcept_no": "20250220001754",
+              "rcept_dt": "20250220"
+            }
+          ]
+        },
+        "major_customer_note_available": true,
+        "order_backlog_note_available": true,
+        "receivable_note_available": true,
+        "segment_major_customer_note_available": true,
+        "supply_contract_disclosure_count": 0,
+        "supply_contract_disclosures": [],
+        "customer_concentration": {
+          "formula": "top_customer_sales / total_revenue",
+          "confirmed_value_pct": null,
+          "best_candidate_pct": 10.0,
+          "candidate_count": 6,
+          "filtered_out_count": 241,
+          "candidates": [
+            {
+              "pct": 10.0,
+              "context": "214 - 1,242,625 86,460,839 기간에 걸쳐 인식 - - - - 계 85,218,214 - 1,242,625 86,460,839 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 47,189,338 71,156,389 22,957,310 43,529,603 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "수익인식 시점 한 시점에 인식 85,218,214 - 85,218,214 기간에 걸쳐 인식 - - - 계 85,218,214 - 85,218,214 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 34,492,888 71,156,389 22,957,310 43,529,603 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "016,798 - 573,000 42,589,798 기간에 걸쳐 인식 - - - - 계 42,016,798 - 573,000 42,589,798 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 23,967,051 23,967,051 20,572,293 20,572,293 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "수익인식 시점 한 시점에 인식 42,016,798 - 42,016,798 기간에 걸쳐 인식 - - - 계 42,016,798 - 42,016,798 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 23,967,051 23,967,051 20,572,293 20,572,293 B고",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "382,313 125,511,731 기간에 걸쳐 인식 - - - - 계 123,092,934 36,484 2,382,313 125,511,731 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 85,821,016 156,977,405 19,350,170 62,879,772 ",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "인식 123,092,934 36,484 123,129,418 기간에 걸쳐 인식 - - - 계 123,092,934 36,484 123,129,418 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 85,821,016 156,977,405 19,350,170 62,879,772 B",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            }
+          ],
+          "calculation_status": "candidate_only",
+          "caution": "상위 고객 매출액과 총매출액이 명확히 매칭되는 경우에만 confirmed_value_pct를 채운다. 관계회사 지분율/제품별 매출비중/수출비중은 제외한다."
+        },
+        "customer_contract_research_enhancements": {
+          "major_customer_10pct_disclosure": {
+            "disclosure_detected": true,
+            "major_customer_section_detected": true,
+            "threshold_basis": "IFRS 8 / major external customer >= 10% of revenue",
+            "disclosed_customer_name_required": false,
+            "confirmed_value_pct": null,
+            "best_candidate_pct": 10.0,
+            "disclosed_revenue_amount": null,
+            "disclosed_segment": null,
+            "source_snippets": [
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "214 - 1,242,625 86,460,839 기간에 걸쳐 인식 - - - - 계 85,218,214 - 1,242,625 86,460,839 (3) 주요 고객에 대한 정보 당반기 및 전반기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당반기 전반기 3개월 누 적 3개월 누 적 A고객 47,189,338 71,156,389 22,957,310 43,529,603 B고객 3,526,108 6,857,085 5,412,131 10,584,546 (4) 당반기 및 전반기의 지"
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "382,313 125,511,731 기간에 걸쳐 인식 - - - - 계 123,092,934 36,484 2,382,313 125,511,731 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 85,821,016 156,977,405 19,350,170 62,879,772 B고객 5,406,319 12,263,405 4,545,174 15,129,719 (4) 당분기 및 전분기의"
+              },
+              {
+                "keyword": "10%",
+                "source_keyword": "주요 고객",
+                "snippet": "인식 123,092,934 36,484 123,129,418 기간에 걸쳐 인식 - - - 계 123,092,934 36,484 123,129,418 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 85,821,016 156,977,405 19,350,170 62,879,772 B고객 5,406,319 12,263,405 4,545,174 15,129,719 (4) 당분기 및 전분기의 "
+              }
+            ],
+            "calculation_status": "explicit_10pct_disclosure_text_detected",
+            "basis_note": {
+              "standard": "IFRS 8 Operating Segments",
+              "intake_rule": "단일 외부고객 매출이 총수익의 10% 이상이라는 공시/문맥이 확인될 때만 disclosure flag를 세운다.",
+              "caution": "고객명은 IFRS 8상 필수 공시사항이 아닐 수 있으므로, 고객명 미공시를 데이터 오류로 보지 않는다."
+            },
+            "named_customer_mentions": []
+          },
+          "order_backlog_visibility": {
+            "backlog_amount": null,
+            "backlog_to_sales_ratio": null,
+            "backlog_growth_rate": null,
+            "backlog_disclosed": false,
+            "backlog_amount_candidates": [],
+            "backlog_not_disclosed_reason": null,
+            "backlog_not_disclosed_reason_snippets": [],
+            "recurring_order_cycle_detected": false,
+            "order_cycle_text": null,
+            "recurring_order_snippets": [],
+            "future_revenue_visibility_status": "order_note_found_without_amount",
+            "basis_note": {
+              "research_basis": "order backlog는 미래 수요/매출 가시성의 비GAAP 선행지표로 쓰일 수 있으나, 비감사·비정형 공시이므로 금액이 없으면 반복발주/미작성 사유만 proxy로 저장한다."
+            }
+          },
+          "contract_balance_metrics": {
+            "contract_asset_end": null,
+            "contract_liability_end": null,
+            "receivables_end": 98726098381,
+            "contract_balance_note_available": true,
+            "remaining_performance_obligation_amount": null,
+            "remaining_performance_obligation_timing": null,
+            "source_keywords": [
+              "계약잔액",
+              "계약 자산",
+              "계약자산",
+              "계약 부채",
+              "계약부채",
+              "수행의무",
+              "미이행 수행의무",
+              "잔여 수행의무",
+              "remaining performance obligation",
+              "contract asset",
+              "contract liability"
+            ],
+            "source_snippets": [
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": ",985,529 302,230,571 기간에 걸쳐 인식 - - - - 합 계 229,189,756 70,055,286 2,985,529 302,230,571 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결실체는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결실체의 전반적인 전략은 전기와 변동이 없습니다. 연결실체는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. (2) "
+              },
+              {
+                "keyword": "계약자산",
+                "source_keyword": "매출채권",
+                "snippet": "의 한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가연결실체는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품 권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.17 리스 (1) 리스이용자 연결실체는 다양한 유형자산을 리스하고 있습니다. 리스계약기간은 일반적으로 1~5년이며, 아래에서 설명하는 연장선택권이 있을 수 있습니다.계약에는 리스요소와 비리스요소가 모두 포함될 수 있습니다. 연결실체는 상대적"
+              },
+              {
+                "keyword": "계약부채",
+                "source_keyword": "매출채권",
+                "snippet": "조건을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사등의 외부감사에 관한 법률' 제5조 제1항 제1호의 한국채택기업회계기준에 한하여 효력이 있습니다.(4) 변동대가연결실체는 고객에게 제품 판매 후 고객이 반품할 것으로 예상되는 제품에 대해 경험률에기초한 기댓값 방법으로 반품율을 예측하여 반품부채(계약부채)를 인식하고 있습니다. 고객이 반품 권리를 행사할 때 고객으로부터 제품을 회수할 권리를 가지므로 그 자산을 반품자산(계약자산)으로 인식하고 해당 금액만큼 매출원가를 조정합니다. 제품을 회수할 권리는 제품의 과거 장부금액에서 제품을 회수하는데 드는 원가를 차감하여 측정합니다. 2.17 리스 (1) 리스이용자 연결실체는 다양한 유형자산을 리스하고 있습니다. 리스계약기간은 일반적으로 1~5년이며, 아래에서 설명하는 연장선택권이 있을 수 있습니다.계약에는 리스요소와 비리스요소가 모두 포함될 수 있습니다. 연결실체는 상대적"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "있는 이행되지 않은 의무가 남아있지 않은 시점에서 제품에 대한 통제가 이전된 것으로 보아 매출을 인식합니다.수취채권은 재화를 인도하였을 때 인식합니다. 이는 재화를 인도하는 시점부터는 시간이 지나기만 하면 대가를 지급받게 되므로 대가를 받을 무조건적인 권리가 생기기때문입니다. (2) 설계개발용역 - 기간에 걸쳐 이행하는 수행의무연결실체의 반도체사업부문의 설계개발 용역은 기간에 걸쳐 수행의무를 이행하고 있으며, 동 사업은 투입원가를 기준으로 산정한 진행률에 따라 수익을 안분하여 인식하고 있습니다. 기업회계기준서 제1115호에 따르면 기업이 의무를 수행하여 만든 자산이 기업 자체에는 대체용도가 없고, 지금까지 의무수행을 완료한 부분에 대해 집행 가능한 지급청구권이 기업에 있어야 진행기준을 적용하여 수익을 인식할 수 있습니다. 연결실체의 개발용역은 기업회계기준서 제1115호의 수익 인식 요건을 충족했다고 판단하여 기간에 걸쳐 수익을 인식합니다.(3) 자체분양공사 - 기간에 걸쳐 이행하는 수행의무자체분양공사의 수익은 한국회계기준원 질의회신 '2017-I-KQA015'의 조건을 충족하는 계약에 대하여 진행기준으로 인식하며, 동 회계처리는 '주식회사등의 외부감사에 관한 법률'"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "78 1,457,310 99,507,179 기간에 걸쳐 인식 - - - - 계 72,304,891 25,744,978 1,457,310 99,507,179 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당반기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": ",788 728,655 48,440,248 기간에 걸쳐 인식 - - - - 합 계 33,064,805 14,646,788 728,655 48,440,248 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결회사는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결회사의 전반적인 전략은 전기와 변동이 없습니다. 연결회사는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. 연결회"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "2,185,965 210,458,328 기간에 걸쳐 인식 - - - - 계 152,404,109 55,868,254 2,185,965 210,458,328 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결실체는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결실체의 전반적인 전략은 전기와 변동이 없습니다. 연결실체는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. (2)"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": "55,286 2,985,529 302,230,571 수익인식 시점 한 시점에 인식 229,189,756 70,055,286 2,985,529 302,230,571 기간에 걸쳐 인식 - - - - 합 계 229,189,756 70,055,286 2,985,529 302,230,571 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결실체는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결실체의 전반적인 전략은 전기와 변동이 없습니다. 연결실체는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. (2) "
+              }
+            ],
+            "amount_candidates": [],
+            "calculation_status": "note_detected_value_not_parsed",
+            "basis_note": {
+              "standard": "IFRS 15 Revenue from Contracts with Customers",
+              "intake_rule": "계약자산, 계약부채, 계약잔액, 미이행 수행의무 관련 주석을 탐지하고, 표 파싱이 명확한 경우에만 금액을 확정한다."
+            }
+          },
+          "receivable_collection_quality": {
+            "dso_average_ar_days": 95.17,
+            "dso_ending_ar_days_proxy": 119.23,
+            "dso_yoy_change_days": -38.17,
+            "dso_3y_average": 115.08,
+            "dso_3y_volatility": 15.63,
+            "ar_growth_rate": 0.6766,
+            "sales_growth_rate": 0.8616,
+            "ar_growth_minus_sales_growth": -0.185,
+            "collection_quality_flag": "improving",
+            "basis_note": {
+              "basis": "DSO 및 매출채권 증가율은 현금전환/운전자본 부담 proxy로 사용한다."
+            }
+          },
+          "bad_debt_risk_indicators": {
+            "allowance_for_doubtful_accounts": null,
+            "allowance_ratio_reported_ar": null,
+            "allowance_ratio_estimated_gross_ar": null,
+            "allowance_yoy_change": null,
+            "credit_loss_keywords_detected": [
+              "대손충당금",
+              "손실충당금",
+              "기대신용손실",
+              "대손",
+              "손상",
+              "연체"
+            ],
+            "credit_loss_source_snippets": [
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 공정가치로 측정하고 이후 공정가치로 재측정하고있습니다. 위험회피회계를 적용하지 않는 파생상품의 공정가치 변동은 '금융수익(비용)'으로 포괄손익계산서에 인식됩니다. 2.6 매출채권매출채권은 공정가치로 인식할 때에 유의적인 금융요소를 포함하지 않는 경우에는 무조건적인 대가의 금액으로 최초 인식합니다. 매출채권은 후속적으로 손실충당금을차감하여 측정됩니다.2.7 재고자산재고자산의 취득원가는 매입원가, 전환원가 및 재고자산을 현재의 장소에 현재의 상태로 이르게 하는 데 발생한 기타 원가 모두를 포함하고 있으며, 재고자산의 단위원가는 총평균법을 사용하여 결정하고 있습니다.재고자산은 취득원가와 순실현가능가치 중 낮은 금액으로 측정하고 있습니다. 순실현가능가치는 통상적인 영업과정의 예상 판매가격에서 예상되는 추가 완성원가와 판매비용을 차감한 금액으로서 매 후속기간에 순실현가능가치를 재평가하고 있습니다.재고자산의 판매시 관련된 수익을 인식하는 기간에 재고자산의 장부금액을 비용으로인식하고 있으며 재고자산을 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 "
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다. (3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조). 1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 소구권 등으로 양도한금융자산의 소유에 따른 위험과 보상의 대부분을 연결실체가 보유하는 경우에는 이를 제거하지 않고 그 양도자산 전체를 계속하여 인식하되, 수취한 대가를 금융부채로"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "당기손익으로 인식합니다.당기손익-공정가치로 측정하는 금융자산의 공정가치 변동은 손익계산서에 '기타수익 또는 기타비용'으로 표시합니다. 기타포괄손익-공정가치로 측정하는 지분상품에 대한 손상차손(환입)은 별도로 구분하여 인식하지 않습니다. (3) 손상연결실체는 미래전망정보에 근거하여 상각후원가로 측정하거나 기타포괄손익-공정가치로 측정하는 채무상품에 대한 기대신용손실을 평가합니다. 손상 방식은 신용위험의 유의적인 증가 여부에 따라 결정됩니다. 단, 매출채권 및 리스채권에 대해 연결실체는 채권의 최초 인식시점부터 전체기간 기대신용손실을 인식하는 간편법을 적용합니다(연결실체의 매출채권 회계처리에 대한 추가적인 사항 및 손상에 대한 회계정책은 주석 8 참조). 1) 인식과 제거금융자산의 정형화된 매입 또는 매도는 매매일에 인식하거나 제거합니다. 금융자산은 현금흐름에 대한 계약상 권리가 소멸하거나 금융자산을 양도하고 소유에 따른 위험과 보상의 대부분을 이전한 경우에 제거됩니다.연결실체가 금융자산을 양도한 경우라도 채무자의 채무불이행시의 "
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": " 순실현가능가치로 감액한 평가손실과 모든 감모손실은 감액이나 감모가 발생한 기간에 비용으로 인식하며, 순실현가능가치의 상승으로 인한 재고자산 평가손실의 환입은 환입이 발생한 기간의 비용으로 인식된 재고자산 금액의 차감액으로 인식하고 있습니다. 2.8 유형자산 및 투자부동산(1) 유형자산유형자산은 원가에서 감가상각누계액과 손상차손누계액을 차감하여 표시됩니다. 역사적 원가는 자산의 취득에 직접적으로 관련된 지출을 포함합니다. 토지를 제외한 자산은 취득원가에서 잔존가치를 제외하고, 다음의 추정 경제적 내용연수에 걸쳐 정액법으로 상각됩니다. 구 분 내용연수 건물 40년 기계장치 5년 금형 3년 기타의 유형자산 5년 유형자산의 감가상각방법과 잔존가치 및 경제적 내용연수는 매 회계연도 말에 재검토되고 필요한 경우 추정의 변경으로 조정됩니다. (2) 투자부동산 임대수익이나 투자차익을 목적으로 보유하고 있는 부동산은 투자부동산으로 분류됩니다. 투자부동산은 최초 인식시점에 원가로 측정되며, 최초 인식 후에는 원가에서 감가상각누계액과 손상차손누계액을 차감한 금액으로 표시됩니다. 투자부동산 중 토지를 제외한 투자부동산은 추정 경제적 내용연수 20년 동안 정액법으로 상각됩니다. 2."
+              },
+              {
+                "keyword": "대손충당금",
+                "source_keyword": "매출채권",
+                "snippet": ") 당기손익인식금융자산 상각후원가로 측정하는 금융자산, 범주 파생상품평가손실(금융원가) 파생상품평가이익(금융수익) 1,705,399 당기손익-공정가치측정금융자산처분손실 당기손익-공정가치측정금융자산처분이익 당기손익-공정가치측정금융자산평가손실 (433,704) 당기손익-공정가치측정금융자산평가이익 4,221,630 대손상각비(대손충당금환입), 판관비 16,017 이자수익(금융수익) 1,518,129 전기 (단위 : 천원) 당기손익인식금융자산 상각후원가로 측정하는 금융자산, 범주 파생상품평가손실(금융원가) 파생상품평가이익(금융수익) 당기손익-공정가치측정금융자산처분손실 (33,897) 당기손익-공정가치측정금융자산처분이익 55,099 당기손익-공정가치측정금융자산평가손실 (955,557) 당기손익-공정가치측정금융자산평가이익 4,582,005 대손상각비(대손충당금환입), 판관비 725,655 이자수익(금융수익) 1,253,966 금융부채의 범주별 손익 금융부채의 범주별 손익 당기 (단위 : 천원) 당기손익인식금융부채 상각후원가로 측정하는 금융부채, 범주 파생상품평가손실(금융원가) (4,578) 파생상품평가이익(금융수익) 이자비용(금융원가) (1,507,918) 전기 (단위 : 천원"
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": " 외화예금 11,077,402 기타유가증권 2,600 현금및현금성자산 합계 13,061,869 7. 사용제한 금융자산 (연결) 사용이 제한된 금융자산 보고기간 종료일 현재 사용이 제한된 금융상품은 없습니다. 8. 매출채권 및 기타채권 (연결) 매출채권 및 기타채권의 공시 당기 (단위 : 천원) 총장부금액 현재가치할인차금 손실충당금 장부금액 합계 매출채권 및 기타유동채권 합계 103,548,068 (4,821,970) 98,726,098 매출채권 및 기타유동채권 합계 유동매출채권 94,367,000 (42,818) 94,324,182 공사미수금 2,740,870 (2,740,870) 0 단기대여금 519,000 519,000 단기미수금 5,185,035 (2,038,282) 3,146,753 기타유동금융자산 736,163 736,163 단기보증금 장기매출채권 및 기타비유동채권 합계 5,349,819 (4,420,138) 929,681 장기매출채권 및 기타비유동채권 합계 장기대여금 4,420,138 (4,420,138) 0 기타비유동금융자산 899,271 899,271 장기보증금 30,410 30,410 전기 (단위 : 천원) 총장부금액 현재가치할인차금 손실충당금 장부금"
+              },
+              {
+                "keyword": "기대신용손실",
+                "source_keyword": "매출채권",
+                "snippet": "7,630 4,617,630 매출채권 및 기타채권 손실충당금과 총장부금액의 변동에 대한 공시 당기 (단위 : 천원) 금융상품 매출채권 공사미수금 미수금 대여금 장부금액 손상차손누계액 기초금융자산 (58,835) (2,740,870) (1,768,291) (4,420,138) 금융자산의 증가(감소) 금융자산의 증가(감소) 기대신용손실전(환)입, 금융자산 (8,745) (269,991) 제각을 통한 감소, 금융자산 환입, 금융자산의 대손충당금 24,762 기타 변동에 따른 증가(감소), 금융자산 기말금융자산 (42,818) (2,740,870) (2,038,282) (4,420,138) 전기 (단위 : 천원) 금융상품 매출채권 공사미수금 미수금 대여금 장부금액 손상차손누계액 기초금융자산 (784,490) (2,740,870) (1,767,746) (4,420,138) 금융자산의 증가(감소) 금융자산의 증가(감소) 기대신용손실전(환)입, 금융자산 (15,315) (545) 제각을 통한 감소, 금융자산 환입, 금융자산의 대손충당금 740,970 기타 변동에 따른 증가(감소), 금융자산 기말금융자산 (58,835) (2,740,870) (1,76"
+              },
+              {
+                "keyword": "대손",
+                "source_keyword": "매출채권",
+                "snippet": "위 : 천원) 당기손익인식금융자산 상각후원가로 측정하는 금융자산, 범주 파생상품평가손실(금융원가) 파생상품평가이익(금융수익) 1,705,399 당기손익-공정가치측정금융자산처분손실 당기손익-공정가치측정금융자산처분이익 당기손익-공정가치측정금융자산평가손실 (433,704) 당기손익-공정가치측정금융자산평가이익 4,221,630 대손상각비(대손충당금환입), 판관비 16,017 이자수익(금융수익) 1,518,129 전기 (단위 : 천원) 당기손익인식금융자산 상각후원가로 측정하는 금융자산, 범주 파생상품평가손실(금융원가) 파생상품평가이익(금융수익) 당기손익-공정가치측정금융자산처분손실 (33,897) 당기손익-공정가치측정금융자산처분이익 55,099 당기손익-공정가치측정금융자산평가손실 (955,557) 당기손익-공정가치측정금융자산평가이익 4,582,005 대손상각비(대손충당금환입), 판관비 725,655 이자수익(금융수익) 1,253,966 금융부채의 범주별 손익 금융부채의 범주별 손익 당기 (단위 : 천원) 당기손익인식금융부채 상각후원가로 측정하는 금융부채, 범주 파생상품평가손실(금융원가) (4,578) 파생상품평가이익(금융수익) 이자비용(금융원가) (1,507,918) 전기"
+              }
+            ],
+            "aging_note_available": true,
+            "individual_impairment_note_available": false,
+            "collective_impairment_note_available": false,
+            "bad_debt_risk_status": "elevated",
+            "basis_note": {
+              "basis": "대손충당금·손실충당금·기대신용손실·연령분석·연체 문맥은 매출채권 회수가능성 proxy로 저장한다."
+            }
+          }
+        },
+        "receivable_collection_metrics": {
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2025:annual:11011:CFS",
+          "revenue": 302230571186,
+          "trade_receivables_end": 98726098381,
+          "trade_receivables_prior": 58886310742,
+          "trade_receivables_average": 78806204562.0,
+          "allowance_for_doubtful_accounts": null,
+          "estimated_gross_trade_receivables": null,
+          "dso_average_ar_days": 95.17,
+          "dso_ending_ar_days_proxy": 119.23,
+          "ar_allowance_ratio_to_reported_ar": null,
+          "ar_allowance_ratio_to_estimated_gross_ar": null,
+          "formula_notes": {
+            "dso_average_ar_days": "평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.",
+            "dso_ending_ar_days_proxy": "기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.",
+            "ar_allowance_ratio_to_reported_ar": "대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.",
+            "ar_allowance_ratio_to_estimated_gross_ar": "대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy."
+          }
+        },
+        "raw_snippet_counts": {
+          "major_customer": 24,
+          "order_backlog": 12,
+          "receivables_and_allowance": 24,
+          "segment_major_customer": 24
+        }
+      },
+      "2026": {
+        "reports_found": [
+          "q1"
+        ],
+        "report_integrity": {
+          "expected_periods": [
+            "annual",
+            "half",
+            "q1",
+            "q3"
+          ],
+          "found_periods": [
+            "q1"
+          ],
+          "missing_periods": [
+            "annual",
+            "half",
+            "q3"
+          ],
+          "period_to_report_name": {
+            "q1": "분기보고서 (2026.03)"
+          },
+          "period_to_rcept_no": {
+            "q1": "20260514000643"
+          },
+          "duplicate_rcept_no_periods": {}
+        },
+        "supply_contract_search_audit": {
+          "year": 2026,
+          "search_done": true,
+          "search_targets": [
+            {
+              "source_label": "주요사항보고서",
+              "pblntf_ty": "B",
+              "pblntf_detail_ty": "B001",
+              "checked_report_count": 9,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "pblntf_ty": "I",
+              "pblntf_detail_ty": "I001",
+              "checked_report_count": 12,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "pblntf_ty": null,
+              "pblntf_detail_ty": null,
+              "checked_report_count": 44,
+              "matched_keyword_count": 0,
+              "keywords": [
+                "단일판매",
+                "판매ㆍ공급계약",
+                "판매·공급계약",
+                "공급계약",
+                "판매공급계약",
+                "수주",
+                "납품",
+                "장기공급"
+              ]
+            }
+          ],
+          "total_checked_report_count": 65,
+          "matched_disclosure_count": 0,
+          "zero_result_interpretation": "matched keyword disclosure not found",
+          "unmatched_report_name_samples": [
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "[기재정정]주요사항보고서(신주인수권부사채매수선택권행사자지정)",
+              "rcept_no": "20260521000378",
+              "rcept_dt": "20260521"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "[기재정정]주요사항보고서(전환사채매수선택권행사자지정)",
+              "rcept_no": "20260521000324",
+              "rcept_dt": "20260521"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(제3자의전환사채매수선택권행사)",
+              "rcept_no": "20260515002385",
+              "rcept_dt": "20260515"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(전환사채매수선택권행사자지정)",
+              "rcept_no": "20260515002340",
+              "rcept_dt": "20260515"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(신주인수권부사채매수선택권행사자지정)",
+              "rcept_no": "20260427000401",
+              "rcept_dt": "20260427"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(전환사채매수선택권행사자지정)",
+              "rcept_no": "20260427000396",
+              "rcept_dt": "20260427"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(신주인수권부사채권발행결정)",
+              "rcept_no": "20260313000568",
+              "rcept_dt": "20260313"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(전환사채권발행결정)",
+              "rcept_no": "20260313000558",
+              "rcept_dt": "20260313"
+            },
+            {
+              "source_label": "주요사항보고서",
+              "report_nm": "주요사항보고서(신주인수권부사채권발행결정)",
+              "rcept_no": "20260313000576",
+              "rcept_dt": "20260313"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "[첨부정정]주주총회소집결의",
+              "rcept_no": "20260602900570",
+              "rcept_dt": "20260602"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "[기재정정]주주총회소집결의              (임시주주총회)",
+              "rcept_no": "20260514901349",
+              "rcept_dt": "20260514"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주명부폐쇄기간또는기준일설정",
+              "rcept_no": "20260512900874",
+              "rcept_dt": "20260512"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회소집결의              (임시주주총회)",
+              "rcept_no": "20260512900859",
+              "rcept_dt": "20260512"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "증권발행결과(자율공시)",
+              "rcept_no": "20260410900739",
+              "rcept_dt": "20260410"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "대표이사변경",
+              "rcept_no": "20260331901692",
+              "rcept_dt": "20260331"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "정기주주총회결과",
+              "rcept_no": "20260331901540",
+              "rcept_dt": "20260331"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "증권발행결과(자율공시)",
+              "rcept_no": "20260323901932",
+              "rcept_dt": "20260323"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "증권발행결과(자율공시)",
+              "rcept_no": "20260323901916",
+              "rcept_dt": "20260323"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "감사보고서제출",
+              "rcept_no": "20260323900820",
+              "rcept_dt": "20260323"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "주주총회소집결의",
+              "rcept_no": "20260224900949",
+              "rcept_dt": "20260224"
+            },
+            {
+              "source_label": "거래소 수시공시",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동",
+              "rcept_no": "20260223900564",
+              "rcept_dt": "20260223"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[첨부정정]의결권대리행사권유참고서류",
+              "rcept_no": "20260605000184",
+              "rcept_dt": "20260605"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]주주총회소집공고",
+              "rcept_no": "20260605000174",
+              "rcept_dt": "20260605"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[기재정정]주주총회소집공고",
+              "rcept_no": "20260604000084",
+              "rcept_dt": "20260604"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "의결권대리행사권유참고서류",
+              "rcept_no": "20260602000550",
+              "rcept_dt": "20260602"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주주총회소집공고",
+              "rcept_no": "20260602000543",
+              "rcept_dt": "20260602"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "[첨부정정]주주총회소집결의",
+              "rcept_no": "20260602900570",
+              "rcept_dt": "20260602"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20260522000119",
+              "rcept_dt": "20260522"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+              "rcept_no": "20260522000116",
+              "rcept_dt": "20260522"
+            },
+            {
+              "source_label": "전체공시명보조검색",
+              "report_nm": "주식등의대량보유상황보고서(일반)",
+              "rcept_no": "20260522000113",
+              "rcept_dt": "20260522"
+            }
+          ]
+        },
+        "major_customer_note_available": true,
+        "order_backlog_note_available": true,
+        "receivable_note_available": true,
+        "segment_major_customer_note_available": true,
+        "supply_contract_disclosure_count": 0,
+        "supply_contract_disclosures": [],
+        "customer_concentration": {
+          "formula": "top_customer_sales / total_revenue",
+          "confirmed_value_pct": null,
+          "best_candidate_pct": 10.0,
+          "candidate_count": 2,
+          "filtered_out_count": 69,
+          "candidates": [
+            {
+              "pct": 10.0,
+              "context": "28,655 48,440,248 기간에 걸쳐 인식 - - - - 합 계 33,064,805 14,646,788 728,655 48,440,248 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            },
+            {
+              "pct": 10.0,
+              "context": "064,805 14,646,788 47,711,593 기간에 걸쳐 인식 - - - 합 계 33,064,805 14,646,788 47,711,593 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051 ",
+              "source_keyword": "주요 고객",
+              "confidence": "low",
+              "candidate_type": "percentage_context_only",
+              "note": "고객/거래처 문맥의 % 후보이나 제품/지역/지분율 오탐 가능성이 있어 확정값으로 쓰지 않음."
+            }
+          ],
+          "calculation_status": "candidate_only",
+          "caution": "상위 고객 매출액과 총매출액이 명확히 매칭되는 경우에만 confirmed_value_pct를 채운다. 관계회사 지분율/제품별 매출비중/수출비중은 제외한다."
+        },
+        "customer_contract_research_enhancements": {
+          "major_customer_10pct_disclosure": {
+            "disclosure_detected": false,
+            "major_customer_section_detected": true,
+            "threshold_basis": "IFRS 8 / major external customer >= 10% of revenue",
+            "disclosed_customer_name_required": false,
+            "confirmed_value_pct": null,
+            "best_candidate_pct": 10.0,
+            "disclosed_revenue_amount": null,
+            "disclosed_segment": null,
+            "source_snippets": [
+              {
+                "keyword": "외부고객",
+                "source_keyword": "고객사",
+                "snippet": " 수주상황은 제품별, 건별 PO를 취합하여 합산한 것입니다.주) 수주 수량은 영업상 비공개로 합니다. (6) 고객과의 계약에서 생기는 수익의 구분연결실체는 다음의 주요 제품라인과 지역에서 재화나 용역을 기간에 걸쳐 이전하거나 한 시점에 이전함으로써 수익을 창출합니다. (단위: 천원) 구분 제품판매 상품판매 용역매출 합계 외부고객으로부터 수익 134,089,925 45,557,568 824,475 180,471,968 수익인식 시점 - - - - 한 시점에 인식 134,089,925 45,557,568 824,475 180,471,968 기간에 걸쳐 인식 - - - - 합 계 134,089,925 45,557,568 824,475 180,471,968 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1)"
+              },
+              {
+                "keyword": "주요 고객",
+                "source_keyword": "주요 고객",
+                "snippet": " 등 다양한 산업분야에서 메모리 제품에 대한 수요가 창출되고 있어, 회사는 이들 응용 기기에 사용되는 Nand MCP 제품을 개발, 소싱하여 고객에게 공급하고있습니다. 회사가 소싱한 Nand MCP 제품군은 데이타카드 등 기타 응용 제품에도 사용이 되는 제품으로 회사 매출의 주요 포지션을 차지하고 있습니다. 이 제품들의 주요 고객은 중국, 대만, 유럽 및 미주 등 다양하게 분포하고 있습니다. 5G 통신망의 발전에 따라 이에 상응하는 제품에 대한 기술개발에도 기술인력을 전진 배치하고 있습니다. 1. 사업의 개요 (1) 반도체 시장의 현황과 전망 2025년도 글로벌 반도체시장은 AI 중심의 수요 확대를 기반으로 단순한 사이클 회복을 뛰어넘어 PC, 모바일 시대에서 AI시대로의 구조적 성장 국면에 돌입한 한 해였습니다. SIA 및 Gartner에 따르면 2025년 연간 반도체 판매액은 약 8,000억 달러에 육박한다고 발표하였습니다. 이러한 양적 성장은 AI 인프라 투자에 기인한 것으로 AI프로세서 매출이 2,000억 달러 이상, HBM 매출이 300억 달러를 넘어서며 반도체 시장 성장을 견인하였습니다. 한국반도체산업협회 이슈리포트에 따르면 이러한 기조에 따라 26년 글로"
+              },
+              {
+                "keyword": "주요 고객에 대한 정보",
+                "source_keyword": "주요 고객",
+                "snippet": "계 외부고객으로부터 수익 33,064,805 14,646,788 728,655 48,440,248 수익인식 시점 한 시점에 인식 33,064,805 14,646,788 728,655 48,440,248 기간에 걸쳐 인식 - - - - 합 계 33,064,805 14,646,788 728,655 48,440,248 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051 (4) 당분기 및 전분기의 지역별 매출내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 국내 14,171,899 14,171,899 2,892,087 2,892,087 미국 9,175,145 9,175,145 1,059,304 1,059,304 유럽 1,969,419 1,969,419 603,347 603,347 중국 131,619,064 131,619,064 37,360,216 37,360,216 기타 23,536,441 23,536,441 "
+              },
+              {
+                "keyword": "주요 고객",
+                "source_keyword": "주요 고객",
+                "snippet": "계 외부고객으로부터 수익 33,064,805 14,646,788 728,655 48,440,248 수익인식 시점 한 시점에 인식 33,064,805 14,646,788 728,655 48,440,248 기간에 걸쳐 인식 - - - - 합 계 33,064,805 14,646,788 728,655 48,440,248 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051 (4) 당분기 및 전분기의 지역별 매출내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 국내 14,171,899 14,171,899 2,892,087 2,892,087 미국 9,175,145 9,175,145 1,059,304 1,059,304 유럽 1,969,419 1,969,419 603,347 603,347 중국 131,619,064 131,619,064 37,360,216 37,360,216 기타 23,536,441 23,5"
+              },
+              {
+                "keyword": "외부고객",
+                "source_keyword": "주요 고객",
+                "snippet": "25 45,557,568 824,475 180,471,968 (전분기) (단위: 천원) 구분 제품판매 상품판매 등 용역매출 합계 외부고객으로부터 수익 33,064,805 14,646,788 728,655 48,440,248 수익인식 시점 한 시점에 인식 33,064,805 14,646,788 728,655 48,440,248 기간에 걸쳐 인식 - - - - 합 계 33,064,805 14,646,788 728,655 48,440,248 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 연결실체 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051 (4) 당분기 및 전분기의 지역별 매출내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 국내 14,171,899 1"
+              },
+              {
+                "keyword": "주요 고객에 대한 정보",
+                "source_keyword": "주요 고객",
+                "snippet": " (단위: 천원) 구분 제품판매 상품판매 등 합계 외부고객으로부터 수익 33,064,805 14,646,788 47,711,593 수익인식 시점 한 시점에 인식 33,064,805 14,646,788 47,711,593 기간에 걸쳐 인식 - - - 합 계 33,064,805 14,646,788 47,711,593 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051 (4) 당분기 및 전분기의 지역별 매출내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 국내 12,449,414 12,449,414 2,163,432 2,163,432 미국 9,175,145 9,175,145 1,059,304 1,059,304 유럽 1,969,419 1,969,419 603,347 603,347 중국 131,619,064 131,619,064 37,360,217 37,360,217 기타 23,536,441 23,536,441 6,5"
+              },
+              {
+                "keyword": "주요 고객",
+                "source_keyword": "주요 고객",
+                "snippet": " (단위: 천원) 구분 제품판매 상품판매 등 합계 외부고객으로부터 수익 33,064,805 14,646,788 47,711,593 수익인식 시점 한 시점에 인식 33,064,805 14,646,788 47,711,593 기간에 걸쳐 인식 - - - 합 계 33,064,805 14,646,788 47,711,593 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051 (4) 당분기 및 전분기의 지역별 매출내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 국내 12,449,414 12,449,414 2,163,432 2,163,432 미국 9,175,145 9,175,145 1,059,304 1,059,304 유럽 1,969,419 1,969,419 603,347 603,347 중국 131,619,064 131,619,064 37,360,217 37,360,217 기타 23,536,441 23,536,"
+              },
+              {
+                "keyword": "외부고객",
+                "source_keyword": "주요 고객",
+                "snippet": "8,749,483 기간에 걸쳐 인식 - - - 합 계 134,089,925 44,659,558 178,749,483 (전분기) (단위: 천원) 구분 제품판매 상품판매 등 합계 외부고객으로부터 수익 33,064,805 14,646,788 47,711,593 수익인식 시점 한 시점에 인식 33,064,805 14,646,788 47,711,593 기간에 걸쳐 인식 - - - 합 계 33,064,805 14,646,788 47,711,593 (3) 주요 고객에 대한 정보 당분기 및 전분기 중 당사 매출액의 10% 이상을 차지하는 외부고객과 관련된 정보는다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 A고객 130,109,324 130,109,324 23,967,051 23,967,051 (4) 당분기 및 전분기의 지역별 매출내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 3개월 누 적 3개월 누 적 국내 12,449,414 12,449,414 2,163,432 2,163,432"
+              }
+            ],
+            "calculation_status": "major_customer_section_detected_no_10pct_value",
+            "basis_note": {
+              "standard": "IFRS 8 Operating Segments",
+              "intake_rule": "단일 외부고객 매출이 총수익의 10% 이상이라는 공시/문맥이 확인될 때만 disclosure flag를 세운다.",
+              "caution": "고객명은 IFRS 8상 필수 공시사항이 아닐 수 있으므로, 고객명 미공시를 데이터 오류로 보지 않는다."
+            },
+            "named_customer_mentions": []
+          },
+          "order_backlog_visibility": {
+            "backlog_amount": null,
+            "backlog_to_sales_ratio": null,
+            "backlog_growth_rate": null,
+            "backlog_disclosed": false,
+            "backlog_amount_candidates": [],
+            "backlog_not_disclosed_reason": null,
+            "backlog_not_disclosed_reason_snippets": [],
+            "recurring_order_cycle_detected": false,
+            "order_cycle_text": null,
+            "recurring_order_snippets": [],
+            "future_revenue_visibility_status": "order_note_found_without_amount",
+            "basis_note": {
+              "research_basis": "order backlog는 미래 수요/매출 가시성의 비GAAP 선행지표로 쓰일 수 있으나, 비감사·비정형 공시이므로 금액이 없으면 반복발주/미작성 사유만 proxy로 저장한다."
+            }
+          },
+          "contract_balance_metrics": {
+            "contract_asset_end": null,
+            "contract_liability_end": null,
+            "receivables_end": 177346389393,
+            "contract_balance_note_available": true,
+            "remaining_performance_obligation_amount": null,
+            "remaining_performance_obligation_timing": null,
+            "source_keywords": [
+              "계약잔액",
+              "계약 자산",
+              "계약자산",
+              "계약 부채",
+              "계약부채",
+              "수행의무",
+              "미이행 수행의무",
+              "잔여 수행의무",
+              "remaining performance obligation",
+              "contract asset",
+              "contract liability"
+            ],
+            "source_snippets": [
+              {
+                "keyword": "수행의무",
+                "source_keyword": "매출채권",
+                "snippet": "8 824,475 180,471,968 기간에 걸쳐 인식 - - - - 합 계 134,089,925 45,557,568 824,475 180,471,968 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결실체는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결실체의 전반적인 전략은 전기와 변동이 없습니다. 연결실체는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. (2)"
+              },
+              {
+                "keyword": "수행의무",
+                "source_keyword": "수주잔고",
+                "snippet": ",568 824,475 180,471,968 수익인식 시점 - - - - 한 시점에 인식 134,089,925 45,557,568 824,475 180,471,968 기간에 걸쳐 인식 - - - - 합 계 134,089,925 45,557,568 824,475 180,471,968 (7) 기간에 걸쳐 인식(건설계약)하는 수행의무 당분기말 현재 기간에 걸쳐 인식하는 수행의무의 내역은 없습니다. 5. 위험관리 및 파생거래 연결회사는 자본위험, 금융위험에 노출되어 있으며, 재무위험관리의 대상이 되는 연결회사의 금융자산은 현금 및 현금성자산, 단기금융상품, 매도가능금융자산, 매출채권 및 기타 채권 등으로 구성되어 있으며, 금융부채는 매입채무 및 기타 채무, 사채, 차입금 등으로 구성되어 있습니다. (1) 자본위험관리 연결실체는 부채와 자본 잔액의 최적화를 통하여 주주이익을 극대화시키는 동시에 계속기업으로서 지속될 수 있도록 자본을 관리하고 있습니다. 연결실체의 전반적인 전략은 전기와 변동이 없습니다. 연결실체는 자본관리지표로 부채비율을 이용하고 있으며 이 비율은 총부채를 총자본으로 나누어 산출하고 있으며 총부채 및 총자본은 연결재무제표의 금액을 기준으로 계산합니다. (2)"
+              }
+            ],
+            "amount_candidates": [],
+            "calculation_status": "note_detected_value_not_parsed",
+            "basis_note": {
+              "standard": "IFRS 15 Revenue from Contracts with Customers",
+              "intake_rule": "계약자산, 계약부채, 계약잔액, 미이행 수행의무 관련 주석을 탐지하고, 표 파싱이 명확한 경우에만 금액을 확정한다."
+            }
+          },
+          "receivable_collection_quality": {
+            "dso_average_ar_days": 68.84,
+            "dso_ending_ar_days_proxy": 88.44,
+            "dso_yoy_change_days": -26.33,
+            "dso_3y_average": 99.12,
+            "dso_3y_volatility": 26.48,
+            "ar_growth_rate": 0.7963,
+            "sales_growth_rate": -0.4029,
+            "ar_growth_minus_sales_growth": 1.1992,
+            "collection_quality_flag": "deteriorating",
+            "basis_note": {
+              "basis": "DSO 및 매출채권 증가율은 현금전환/운전자본 부담 proxy로 사용한다."
+            }
+          },
+          "bad_debt_risk_indicators": {
+            "allowance_for_doubtful_accounts": null,
+            "allowance_ratio_reported_ar": null,
+            "allowance_ratio_estimated_gross_ar": null,
+            "allowance_yoy_change": null,
+            "credit_loss_keywords_detected": [
+              "손실충당금",
+              "손상"
+            ],
+            "credit_loss_source_snippets": [
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": "0) 6. 사용제한 금융자산 (연결) 보고기간 종료일 현재 사용이 제한된 금융자산은 없습니다. 7. 매출채권 및 기타채권 (연결) 보고기간 종료일 현재 매출채권 및 기타채권의 내역은 다음과 같습니다. (단위: 천원) 구 분 당분기말 전기말 (매출채권, 공사미수금) 매출채권 173,697,907 94,367,000 차감: 손실충당금 (42,793) (42,818) 공사미수금 2,740,870 2,740,870 차감: 손실충당금 (2,740,870) (2,740,870) 매출채권, 공사미수금 계 173,655,114 94,324,182 (유동성 기타채권) 단기대여금 4,800 519,000 미수금 4,983,595 5,185,035 차감: 손실충당금 (2,038,282) (2,038,282) 유동기타금융자산 741,162 736,163 유동성기타채권 계 3,691,275 4,401,916 매출채권및기타채권 계 177,346,389 98,726,098 (비유동성 기타채권) 장기대여금 4,420,138 4,420,138 차감: 손실충당금 (4,420,138) (4,420,138) 비유동기타금융자산 906,617 899,271 보증금 30,410 30,410 장기매출채권및기타"
+              },
+              {
+                "keyword": "손상",
+                "source_keyword": "매출채권",
+                "snippet": "2,667 건설중인자산 2,341 - - 2,341 - - - - 기계장치 908,980 (908,977) - 3 908,980 (908,977) - 3 합 계 23,613,391 (18,227,314) (21,947) 5,364,130 23,176,105 (17,749,981) (24,068) 5,402,056 (*) 손상차손누계액을 합한 금액입니다. (2) 당분기 및 전분기 중 유형자산 장부금액의 변동내역은 다음과 같습니다. (당분기) ("
+              },
+              {
+                "keyword": "손실충당금",
+                "source_keyword": "매출채권",
+                "snippet": "185,035 차감: 손실충당금 (2,038,282) (2,038,282) 유동기타금융자산 741,162 736,163 유동성기타채권 계 3,691,275 4,401,916 매출채권및기타채권 계 177,346,389 98,726,098 (비유동성 기타채권) 장기대여금 4,420,138 4,420,138 차감: 손실충당금 (4,420,138) (4,420,138) 비유동기타금융자산 906,617 899,271 보증금 30,410 30,410 장기매출채권및기타채권 계 953,027 929,681 합 계 178,299,416 99,655,779 8. 재고자산 (연결) 보고기간 종료일 현재 재고자산의 내역은 다음과 같습니다. (단위: 천원) 구분 당분기말 전기말 취득원가 평가충당금 장부금액 취득원가 평가충당금 장부금액 원재료 3,381,028 (1,022,786) 2,358,24"
+              }
+            ],
+            "aging_note_available": false,
+            "individual_impairment_note_available": false,
+            "collective_impairment_note_available": false,
+            "bad_debt_risk_status": "moderate",
+            "basis_note": {
+              "basis": "대손충당금·손실충당금·기대신용손실·연령분석·연체 문맥은 매출채권 회수가능성 proxy로 저장한다."
+            }
+          }
+        },
+        "receivable_collection_metrics": {
+          "source_period_used": "q1",
+          "source_id": "dart_financial:2026:q1:11013:CFS",
+          "revenue": 180471968353,
+          "trade_receivables_end": 177346389393,
+          "trade_receivables_prior": 98726098381,
+          "trade_receivables_average": 138036243887.0,
+          "allowance_for_doubtful_accounts": null,
+          "estimated_gross_trade_receivables": null,
+          "dso_average_ar_days": 68.84,
+          "dso_ending_ar_days_proxy": 88.44,
+          "ar_allowance_ratio_to_reported_ar": null,
+          "ar_allowance_ratio_to_estimated_gross_ar": null,
+          "formula_notes": {
+            "dso_average_ar_days": "평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.",
+            "dso_ending_ar_days_proxy": "기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.",
+            "ar_allowance_ratio_to_reported_ar": "대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.",
+            "ar_allowance_ratio_to_estimated_gross_ar": "대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy."
+          }
+        },
+        "raw_snippet_counts": {
+          "major_customer": 6,
+          "order_backlog": 3,
+          "receivables_and_allowance": 6,
+          "segment_major_customer": 6
+        }
+      }
+    },
+    "supply_contract_total_count": 2,
+    "data_quality": {
+      "years_attempted": 6,
+      "coverage_counts": {
+        "annual_report_found": 5,
+        "major_customer_note_found": 6,
+        "order_backlog_note_found": 6,
+        "receivable_note_found": 6,
+        "segment_note_found": 6,
+        "financial_revenue_found": 6,
+        "financial_ar_found": 6,
+        "allowance_found": 0,
+        "dso_calculable": 6,
+        "supply_contract_search_done": 6,
+        "research_enhancement_generated": 6,
+        "order_backlog_visibility_generated": 6,
+        "contract_balance_checked": 6,
+        "receivable_quality_generated": 6,
+        "bad_debt_risk_checked": 6
+      },
+      "coverage_ratio": 1.0,
+      "warning_count": 1,
+      "error_count": 0,
+      "warnings": [
+        "2026: 2026: 정기보고서 원문 미확인 기간=['annual', 'half', 'q3'] (미제출/검색결과 없음일 수 있음)"
+      ],
+      "errors": []
+    }
+  },
+  "validation_issues": [],
+  "output_files": {
+    "manifest_json": "data/반도체/제주반도체/customer_contract/intake/customer_contract_intake_manifest.json",
+    "raw_json": "data/반도체/제주반도체/customer_contract/intake/customer_contract_raw.json",
+    "normalized_json": "data/반도체/제주반도체/customer_contract/intake/customer_contract_normalized.json",
+    "source_map_json": "data/반도체/제주반도체/customer_contract/intake/customer_contract_source_map.json",
+    "summary_md": "data/반도체/제주반도체/customer_contract/intake/customer_contract_intake_summary.md",
+    "yearly_metrics_csv": "data/반도체/제주반도체/customer_contract/intake/customer_contract_yearly_metrics.csv",
+    "receivable_metrics_csv": "data/반도체/제주반도체/customer_contract/intake/customer_contract_receivable_metrics.csv",
+    "supply_contracts_csv": "data/반도체/제주반도체/customer_contract/intake/customer_contract_supply_contracts.csv",
+    "snippets_csv": "data/반도체/제주반도체/customer_contract/intake/customer_contract_snippets.csv",
+    "source_events_csv": "data/반도체/제주반도체/customer_contract/intake/customer_contract_source_events.csv"
+  }
+}

@@ -1,10 +1,10 @@
 # 네패스 Tech Intake Value Evidence Bridge
 
 ## 1. 요약
-- 생성 시각: 2026-05-27T09:14:49
+- 생성 시각: 2026-06-11T12:34:50
 - 종합 점수: 80.36/100
 - 종합 라벨: VALUE_EVIDENCE_STRONG
-- 원천 문서 수: 182개
+- 원천 문서 수: 197개
 
 ## 2. 기술 → 사업화 → 재무 연결 근거
 | 항목 | 상태 | 점수 | 직접 | 간접 | 부분/교차 | 요약 |
@@ -73,11 +73,11 @@
   - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC
 - **IR_HOMEPAGE**
   - detected: https://www.nepes.co.kr
-  - detected: http://www.nepesrua.co.kr
   - detected: http://www.nepes.co.kr
   - detected: https://www.nepes.co.kr/kr/business/semiconductor/overview.php
   - detected: https://www.nepes.co.kr/kr/business/semiconductor/plp.php
   - detected: https://www.nepes.co.kr/kr/business/it/em.php
+  - detected: https://www.nepes.co.kr/kr/business/battery/Rechargeable_battery.php
   - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR
   - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C
   - fallback: https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88
@@ -95,7 +95,7 @@
   - detected: http://www.w3.org/2001/XMLSchema-instance
   - detected: http://www.nepes.co.kr
 - **VALUATION**
-  - detected: URL 확인 제한
+  - detected: http://data.krx.co.kr/comm/fileDn/GenerateOTP/generate.cmd
   - fallback: https://dart.fss.or.kr/
   - fallback: https://finance.naver.com/
   - fallback: https://comp.fnguide.com/

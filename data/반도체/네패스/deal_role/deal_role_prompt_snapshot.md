@@ -15,6 +15,14 @@
 각 Specialist Agent의 evidence 설계는 기존 파일에 고정되어 있으므로 0단계에서 재정의하지 않는다.
 문헌·법령에서 도출한 원칙은 Role 정의, 판단 질문, 금지 규칙, 라우팅 키워드, scoring_dimensions, risk_flags에만 반영한다.
 
+[DMA 반영 원칙]
+- 이 0단계의 출력은 최종 승인 확률이 아니라 후속 Auditor Step 4의 Dynamic Model Averaging 입력용 role prior다.
+- role_scores는 deterministic trigger 기반 점수이고, dma_role_priors는 role_scores를 정규화한 routing prior다.
+- dma_inputs에는 data_coverage, source_authority_score, recency_score, conflict_count, missing_critical_count, signal_strength, reset_policy를 보수적으로 산출한다.
+- forgetting factor와 reset_cycle은 Role별 데이터 갱신 속도에 맞춘 힌트이며, 실제 최종 가중치는 Auditor Step 4에서 11개 Agent 품질지표와 결합한다.
+- 자료가 부족하면 role_confidence와 data_coverage를 낮추고, UNCLASSIFIED_REQUIRES_REVIEW 또는 secondary_roles를 통해 보수적으로 넘긴다.
+- Dynamic Occam's Window 관점에서 priors가 낮은 Role은 후속 단계에서 pruning할 수 있으나, hard-gate 리스크나 그룹 리스크 trigger가 있으면 임의 제거하지 않는다.
+
 [입력]
 - company_dir
 - company
@@ -48,6 +56,10 @@ deal_role_policy_context:
   auditor_handoff:
   role_scores:
   role_trigger_hits:
+  dma_role_priors:
+  dma_inputs:
+  dma_handoff:
+  decision_label_scope:
   source_policy_version:
 ```
 
@@ -309,7 +321,9 @@ Post-Monitoring 초점: 그룹 익스포저, 위험전이, 이해상충, 자본�
 7. JB Affiliate Router는 이 출력의 affiliate_mapping_hint와 jb_affiliate_alignment를 읽어 계열사 후보를 만든다.
 8. Auditor는 auditor_handoff를 받아 4-step 검증 중 Policy/Affiliate Fit 단계에 활용한다.
 9. Chair는 이 단계의 출력만으로 최종 심사의견을 만들지 않는다. 반드시 11개 Agent와 Auditor 결과를 함께 읽는다.
-10. source_policy_version은 `deal_role_v1.1_no_evidence_fields`로 둔다.
+10. source_policy_version은 `deal_role_v2.0_dma_role_lens`로 둔다.
+11. dma_role_priors는 approval/defer/reject 확률이 아니라 Role routing prior임을 명확히 유지한다.
+12. decision_label_scope는 0단계가 최종 승인 라벨을 만들지 않는다는 안전장치로 둔다.
 
 [Role 선택 힌트]
 - R1: 기업여신, 신용공여, 운전자금, 시설자금, 상환능력, 재무비율, 신용스코어링, 관계형 금융.

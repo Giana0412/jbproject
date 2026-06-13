@@ -4,7 +4,7 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:26:13",
+  "created_at": "2026-06-12T18:49:36",
   "company": {
     "name": "한미반도체",
     "company_dir": "hanmi",
@@ -15,8 +15,39 @@
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/한미반도체/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/한미반도체/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -514,15 +545,15 @@
       "corp_code": "00161383",
       "company": "한미반도체",
       "stock_code": "042700",
-      "disclosure_rows_count": 413,
+      "disclosure_rows_count": 415,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 2,
         "business_doc_candidates": 2,
         "risk_title_doc_candidates": 1,
-        "quarterly_doc_candidates": 5,
-        "selected_document_count": 10
+        "quarterly_doc_candidates": 4,
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -572,52 +603,29 @@
           "report_nm": "반기보고서 (2025.06)",
           "status": "text_extracted",
           "text_chars": 170603
-        },
-        {
-          "rcept_no": "20250515000846",
-          "report_nm": "분기보고서 (2025.03)",
-          "status": "text_extracted",
-          "text_chars": 153856
-        },
-        {
-          "rcept_no": "20241114002196",
-          "report_nm": "분기보고서 (2024.09)",
-          "status": "text_extracted",
-          "text_chars": 138271
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -638,12 +646,12 @@
     "dart_disclosure_list_collection": {
       "status": "정상",
       "used_disclosure_rows_count": 120,
-      "disclosure_rows_count": 413
+      "disclosure_rows_count": 415
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -668,7 +676,7 @@
     },
     "internal_control_weakness_event_collection": {
       "status": "정상_내부회계_실제취약점_evidence_확인",
-      "value": 19,
+      "value": 14,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -685,16 +693,16 @@
       "interpretation": "no_direct_evidence_in_collected_sources"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
       "status": "정상_섹션제목은_watch_처리",
-      "value": 7,
+      "value": 5,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -823,18 +831,6 @@
       "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313801862"
     },
     {
-      "source_type": "dart_api_list",
-      "rcept_no": "20241114002196",
-      "corp_code": "00161383",
-      "corp_name": "한미반도체",
-      "stock_code": "042700",
-      "report_nm": "분기보고서 (2024.09)",
-      "flr_nm": "한미반도체",
-      "rcept_dt": "20241114",
-      "rm": "",
-      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-    },
-    {
       "source_type": "local_warning_csv",
       "path": "data/_global_common/warning_data.csv",
       "status": "verified_no_match"
@@ -852,31 +848,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -888,38 +862,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -4098,765 +4043,6 @@
         },
         "keyword": "행사가액"
       }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 내부회계관리제도",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "한 재고자산의 통제이전과 관련된 증빙의 확인- 당기말 거래처별 채권 잔액에서 샘플을 추출하여 채권잔액의 외부조회 확인 2) 감사용역 체결현황 (단위 : 백만원, 시간) 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제46기 1분기(당분기) 삼정회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 ( 분ㆍ반기 검토 및 연결재무제표에 대한 감사 포함) 195 2,100 39 411 제45기(전기) 삼일회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 ( 분ㆍ반기 검토 및 연결재무제표에 대한 감사 포함) 340 3,094 340 2,945 제44기(전전기) 삼일회계법인",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "내부회계관리제도",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 내부통제",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "사항 ----------------------- 212 IV. 이사의 경영진단 및 분석의견 ----------------------- 216 V. 회계감사인의 감사의견 등 ----------------------- 217 1. 외부감사에 관한 사항 ----------------------- 217 2. 내부통제에 관한 사항 ----------------------- 220 VI. 이사회 등 회사의 기관에 관한 사항 ----------------------- 221 1. 이사회에 관한 사항 ----------------------- 221 2. 감사제도에 관한 사항 ----------------------- 2",
-      "matched_keywords": [
-        "내부통제"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "내부통제",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 감사의견",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "------ 208 7-2. 증권의 발행을 통해 조달된 자금의 사용실적 ----------------------- 211 8. 기타 재무에 관한 사항 ----------------------- 212 IV. 이사의 경영진단 및 분석의견 ----------------------- 216 V. 회계감사인의 감사의견 등 ----------------------- 217 1. 외부감사에 관한 사항 ----------------------- 217 2. 내부통제에 관한 사항 ----------------------- 220 VI. 이사회 등 회사의 기관에 관한 사항 ----------------------- 221 1",
-      "matched_keywords": [
-        "감사의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 적정의견",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제46기 1분기(당분기) 감사보고서 삼정회계법인 - - 해당사항 없음 해당사항 없음 해당사항 없음 연결감사보고서 삼정회계법인 - - 해당사항 없음 해당사항 없음 해당사항 없음 제45기(전기) 감사보고서 삼일회계법인 적정의견 - 해당사항 없음 해당사항 없음 아래 참조 연결감사보고서 삼일회계법인 적정의견 - 해당사항 없음 해당사항 없음 아래 참조 제44기(전전기) 감사보고서 삼일회계법인 적정의견 - 해당사항 없음 해당사항 없음 아래 참조 연결감사보고서 삼일회계법인 적정의견 - 해당사항 없음 해당사항 없음 아래 참조 [■ 제4",
-      "matched_keywords": [
-        "감사의견",
-        "적정의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "적정의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 내부회계관리제도",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "한 재고자산의 통제이전과 관련된 증빙의 확인- 당기말 거래처별 채권 잔액에서 샘플을 추출하여 채권잔액의 외부조회 확인 2) 감사용역 체결현황 (단위 : 백만원, 시간) 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제46기 1분기(당분기) 삼정회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 ( 분ㆍ반기 검토 및 연결재무제표에 대한 감사 포함) 195 2,100 39 411 제45기(전기) 삼일회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 ( 분ㆍ반기 검토 및 연결재무제표에 대한 감사 포함) 340 3,094 340 2,945 제44기(전전기) 삼일회계법인",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "내부회계관리제도"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 계속기업",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "제표 주석 上] 3. 중요한 회계추정 및 가정 6. 금융상품 11. 기타투자자산 IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제46기 1분기(당분기) 감사보고서 삼정회계법인 - - 해당사항 없음 해당사항 없음 해당사항 없음 연결감사보고서 삼정회계법인 - - 해당사항 없음 해당사항 없음 해당사항 없음 제45기(전기) 감사보고서 삼일회계법인 적정의견 - 해당사항 없음 해당사항 없음 아래",
-      "matched_keywords": [
-        "계속기업",
-        "중요한 불확실성"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "계속기업"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 중요한 불확실성",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "] 3. 중요한 회계추정 및 가정 6. 금융상품 11. 기타투자자산 IV. 이사의 경영진단 및 분석의견 - 본 사항은 기말 사업보고서에 기재할 예정입니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1) 회계감사인의 명칭 및 감사의견 사업연도 구분 감사인 감사의견 의견변형사유 계속기업 관련중요한 불확실성 강조사항 핵심감사사항 제46기 1분기(당분기) 감사보고서 삼정회계법인 - - 해당사항 없음 해당사항 없음 해당사항 없음 연결감사보고서 삼정회계법인 - - 해당사항 없음 해당사항 없음 해당사항 없음 제45기(전기) 감사보고서 삼일회계법인 적정의견 - 해당사항 없음 해당사항 없음 아래 참조 연결감사보고서",
-      "matched_keywords": [
-        "계속기업",
-        "중요한 불확실성"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "중요한 불확실성"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 소송",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "과거 1개년의 분기별 발생채권액에 대한 실제 연체율을 근거로 하여 누적연체율을 산정한 뒤 이를 적용하고 있습니다. ③ 대손처리 기준 매출채권 등에 대해 아래와 같은 사유 발생시 대손 처리 - 파산, 부도, 강제집행, 사업의 폐지, 채무자의 사망, 실종등으로 인해 회수불능이 객관적으로 입증되는 경우 - 소송에 패소하였거나 법적 청구권이 소멸한 경우 - 외부 채권회수 전문기관이 회수가 불가능하다고 통지한 경우 - 기타 법인세법시행령 제62조 ①항에서 규정하는 사유 발생시 (4) 경과기간별 매출채권 잔액현황 (단위 : 백만원) 구 분 만기일 미도래 만기일 경과후6개월 이하 6개월 초과1년 이하 만기일 경과후1",
-      "matched_keywords": [
-        "소송"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "소송"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 손해배상",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "우발부채 등에 관한 사항 1) 중요한 소송사건 (1) 당기말 현재 당사의 계류 중인 소송사건 중 중요한 내역은 다음과 같습니다. (단위:천원) 계류법원 원고 피고 소송 내용 소 제기일 소송가액 진행상황 서울중앙지법 2024가합113542 한미반도체 한화세미텍 한화세미텍이 당사 특허를 침해함(침해금지 및 손해배상청구). 2024.12.04 2,500,000 계류 중 2) 견질 또는 담보용 어음ㆍ수표 현황 [기준일 : 2025년 3월 31일] (단위 : 매, 백만원) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - 3) 채무보증 현황 (1)",
-      "matched_keywords": [
-        "소송",
-        "손해배상",
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "손해배상"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 우발부채",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "---------------- 236 X. 대주주 등과의 거래내용 ----------------------- 237 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 238 1. 공시내용 진행 및 변경사항 ----------------------- 238 2. 우발부채 등에 관한 사항 ----------------------- 238 3. 제재 등과 관련된 사항 ----------------------- 239 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 239 XII. 상세표 -----------------------",
-      "matched_keywords": [
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "우발부채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "sanction",
-      "event_type": "section_or_no_adverse_evidence_snippet",
-      "title": "분기보고서 (2025.03) / 제재",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "--------------- 237 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 238 1. 공시내용 진행 및 변경사항 ----------------------- 238 2. 우발부채 등에 관한 사항 ----------------------- 238 3. 제재 등과 관련된 사항 ----------------------- 239 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 239 XII. 상세표 ----------------------- 240 1. 연결대상 종속회사 현황(상세) ------------------",
-      "matched_keywords": [
-        "제재"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "subsidiary_material_event",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "제재"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 전환사채",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "사항] (기준일 : 2025년 03월 31일 ) (단위 : 원, 주) 주식발행(감소)일자 발행(감소)형태 발행(감소)한 주식의 내용 종류 수량 주당액면가액 주당발행(감소)가액 비고 - - - - - - - - - - - - - - ※ 당사는 공시대상기간 중 지분증권의 발행 실적이 없습니다. ※ 미상환 전환사채 발행현황 (기준일 : 2025년 03월 31일 ) (단위 : 원, 주) 종류＼구분 회차 발행일 만기일 권면(전자등록)총액 전환대상주식의 종류 전환청구가능기간 전환조건 미상환사채 비고 전환비율(%) 전환가액 권면(전자등록)총액 전환가능주식수 - - - - - - - - - - - - 합 계 - - - -",
-      "matched_keywords": [
-        "전환사채",
-        "전환가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "전환사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 신주인수권부사채",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "월 31일 ) (단위 : 원, 주) 종류＼구분 회차 발행일 만기일 권면(전자등록)총액 전환대상주식의 종류 전환청구가능기간 전환조건 미상환사채 비고 전환비율(%) 전환가액 권면(전자등록)총액 전환가능주식수 - - - - - - - - - - - - 합 계 - - - - - - - - - - - ※ 미상환 신주인수권부사채 등 발행현황 (기준일 : 2025년 03월 31일 ) (단위 : 원, 주) 종류＼구분 회차 발행일 만기일 권면(전자등록)총액 행사대상주식의 종류 신주인수권 행사가능기간 행사조건 미상환사채 미행사신주인수권 비고 행사비율(%) 행사가액 권면(전자등록)총액 행사가능주식수 - - - - - - - - - -",
-      "matched_keywords": [
-        "신주인수권부사채",
-        "전환가액",
-        "행사가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "신주인수권부사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 전환가액",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "- - - - - - - ※ 당사는 공시대상기간 중 지분증권의 발행 실적이 없습니다. ※ 미상환 전환사채 발행현황 (기준일 : 2025년 03월 31일 ) (단위 : 원, 주) 종류＼구분 회차 발행일 만기일 권면(전자등록)총액 전환대상주식의 종류 전환청구가능기간 전환조건 미상환사채 비고 전환비율(%) 전환가액 권면(전자등록)총액 전환가능주식수 - - - - - - - - - - - - 합 계 - - - - - - - - - - - ※ 미상환 신주인수권부사채 등 발행현황 (기준일 : 2025년 03월 31일 ) (단위 : 원, 주) 종류＼구분 회차 발행일 만기일 권면(전자등록)총액 행사대상주식의 종류 신주인수",
-      "matched_keywords": [
-        "전환사채",
-        "신주인수권부사채",
-        "전환가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "전환가액"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 행사가액",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "- - 합 계 - - - - - - - - - - - ※ 미상환 신주인수권부사채 등 발행현황 (기준일 : 2025년 03월 31일 ) (단위 : 원, 주) 종류＼구분 회차 발행일 만기일 권면(전자등록)총액 행사대상주식의 종류 신주인수권 행사가능기간 행사조건 미상환사채 미행사신주인수권 비고 행사비율(%) 행사가액 권면(전자등록)총액 행사가능주식수 - - - - - - - - - - - - 합 계 - - - - - - - - - - - ※ 미상환 전환형 조건부자본증권 발행현황 (기준일 : 2025년 03월 31일 ) (단위 : 원, 주) 구분 회차 발행일 만기일 권면(전자등록)총액 주식전환의사유 주식전환의범위 전",
-      "matched_keywords": [
-        "신주인수권부사채",
-        "행사가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "행사가액"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 내부회계관리제도",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "선적서류 및 인수증을 비롯한 재고자산의 통제이전과 관련된 증빙의 확인- 당기말 거래처별 채권 잔액에서 샘플을 추출하여 채권잔액의 외부조회 확인 2) 감사용역 체결현황 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제45기 3분기(당분기) 삼일회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 (분ㆍ반기 검토 및 연결재무제표에 대한 감사 포함) 340,000천원 - 204,000천원 1,300시간 제44기(전기) 삼일회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 280,000천원 - 280,000천원 2,404시",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "내부회계관리제도",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 내부통제",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "사항 ----------------------- 144 IV. 이사의 경영진단 및 분석의견 ----------------------- 148 V. 회계감사인의 감사의견 등 ----------------------- 149 1. 외부감사에 관한 사항 ----------------------- 149 2. 내부통제에 관한 사항 ----------------------- 151 VI. 이사회 등 회사의 기관에 관한 사항 ----------------------- 152 1. 이사회에 관한 사항 ----------------------- 152 2. 감사제도에 관한 사항 ----------------------- 1",
-      "matched_keywords": [
-        "내부통제"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "내부통제",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 내부회계관리제도 운영실태보고서",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "인 감사인측: 업무수행이사 외 2인 서면회의 분기검토 경과 보고 연간 회계감사 계획기타감사계획단계 필수 커뮤니케이션사항 2. 내부통제에 관한 사항 [회계감사인의 내부회계관리제도 감사의견] 사업연도 감사인 감사의견 지적사항 제45기 3분기(당분기) 삼일회계법인 - - 제44기(전기) 삼일회계법인 경영자의 내부회계관리제도 운영실태보고서에 대한 우리의 감사결과, 상기 경영자의 운영실태보고 내용이 중요성의 관점에서 내부회계관리제도 모범규준의 규정에 따라 작성되지 않았다고 판단하게 하는 점이 발견되지 아니하였습니다. 해당사항 없음 제43기(전전기) 삼일회계법인 경영자의 내부회계관리제도 운영실태보고서에 대한 우리의 감사결과, 상기 경영자의",
-      "matched_keywords": [
-        "내부회계관리제도",
-        "내부통제",
-        "내부회계관리제도 운영실태보고서"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "내부회계관리제도 운영실태보고서",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 감사의견",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "------ 142 7-2. 증권의 발행을 통해 조달된 자금의 사용실적 ----------------------- 143 8. 기타 재무에 관한 사항 ----------------------- 144 IV. 이사의 경영진단 및 분석의견 ----------------------- 148 V. 회계감사인의 감사의견 등 ----------------------- 149 1. 외부감사에 관한 사항 ----------------------- 149 2. 내부통제에 관한 사항 ----------------------- 151 VI. 이사회 등 회사의 기관에 관한 사항 ----------------------- 152 1",
-      "matched_keywords": [
-        "감사의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 내부회계관리제도",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "선적서류 및 인수증을 비롯한 재고자산의 통제이전과 관련된 증빙의 확인- 당기말 거래처별 채권 잔액에서 샘플을 추출하여 채권잔액의 외부조회 확인 2) 감사용역 체결현황 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제45기 3분기(당분기) 삼일회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 (분ㆍ반기 검토 및 연결재무제표에 대한 감사 포함) 340,000천원 - 204,000천원 1,300시간 제44기(전기) 삼일회계법인 재무제표에 대한 외부감사 및 내부회계관리제도에 대한 감사 (반기 검토 및 연결재무제표에 대한 감사 포함) 280,000천원 - 280,000천원 2,404시",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "내부회계관리제도"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 소송",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "601,911 112,730 3,565,409 4,280,050 분기말금액 393,902 114,339 3,817,173 4,325,414 16. 충당부채 (1) 당분기와 전분기 중 충당부채의 변동내역은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 판매보증충당부채 복구충당부채 판매보증충당부채 소송충당부채 복구충당부채 기초금액 3,134,120 54,728 4,181,063 523,391 69,797 증가금액 8,024,721 16,662 2,852,680 - 40,975 감소금액 (4,839,830) (14,495) (4,210,823) (523,391) (56,518) 분기말금액 6,319,0",
-      "matched_keywords": [
-        "소송"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "소송"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 우발부채",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "---------------- 164 X. 대주주 등과의 거래내용 ----------------------- 165 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 166 1. 공시내용 진행 및 변경사항 ----------------------- 166 2. 우발부채 등에 관한 사항 ----------------------- 166 3. 제재 등과 관련된 사항 ----------------------- 166 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 166 XII. 상세표 -----------------------",
-      "matched_keywords": [
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "우발부채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "sanction",
-      "event_type": "section_or_no_adverse_evidence_snippet",
-      "title": "분기보고서 (2024.09) / 제재",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "--------------- 165 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 166 1. 공시내용 진행 및 변경사항 ----------------------- 166 2. 우발부채 등에 관한 사항 ----------------------- 166 3. 제재 등과 관련된 사항 ----------------------- 166 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 166 XII. 상세표 ----------------------- 167 1. 연결대상 종속회사 현황(상세) ------------------",
-      "matched_keywords": [
-        "제재"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "subsidiary_material_event",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "제재"
-      }
     }
   ],
   "hard_gate_events": [],
@@ -5192,110 +4378,12 @@
         },
         "keyword": "손해배상"
       }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 소송",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "과거 1개년의 분기별 발생채권액에 대한 실제 연체율을 근거로 하여 누적연체율을 산정한 뒤 이를 적용하고 있습니다. ③ 대손처리 기준 매출채권 등에 대해 아래와 같은 사유 발생시 대손 처리 - 파산, 부도, 강제집행, 사업의 폐지, 채무자의 사망, 실종등으로 인해 회수불능이 객관적으로 입증되는 경우 - 소송에 패소하였거나 법적 청구권이 소멸한 경우 - 외부 채권회수 전문기관이 회수가 불가능하다고 통지한 경우 - 기타 법인세법시행령 제62조 ①항에서 규정하는 사유 발생시 (4) 경과기간별 매출채권 잔액현황 (단위 : 백만원) 구 분 만기일 미도래 만기일 경과후6개월 이하 6개월 초과1년 이하 만기일 경과후1",
-      "matched_keywords": [
-        "소송"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "소송"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2025.03) / 손해배상",
-      "date": "20250515",
-      "rcept_no": "20250515000846",
-      "report_nm": "분기보고서 (2025.03)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-      "snippet": "우발부채 등에 관한 사항 1) 중요한 소송사건 (1) 당기말 현재 당사의 계류 중인 소송사건 중 중요한 내역은 다음과 같습니다. (단위:천원) 계류법원 원고 피고 소송 내용 소 제기일 소송가액 진행상황 서울중앙지법 2024가합113542 한미반도체 한화세미텍 한화세미텍이 당사 특허를 침해함(침해금지 및 손해배상청구). 2024.12.04 2,500,000 계류 중 2) 견질 또는 담보용 어음ㆍ수표 현황 [기준일 : 2025년 3월 31일] (단위 : 매, 백만원) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - 3) 채무보증 현황 (1)",
-      "matched_keywords": [
-        "소송",
-        "손해배상",
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20250515000846",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2025.03)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20250515",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-        },
-        "keyword": "손해배상"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "분기보고서 (2024.09) / 소송",
-      "date": "20241114",
-      "rcept_no": "20241114002196",
-      "report_nm": "분기보고서 (2024.09)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-      "snippet": "601,911 112,730 3,565,409 4,280,050 분기말금액 393,902 114,339 3,817,173 4,325,414 16. 충당부채 (1) 당분기와 전분기 중 충당부채의 변동내역은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 판매보증충당부채 복구충당부채 판매보증충당부채 소송충당부채 복구충당부채 기초금액 3,134,120 54,728 4,181,063 523,391 69,797 증가금액 8,024,721 16,662 2,852,680 - 40,975 감소금액 (4,839,830) (14,495) (4,210,823) (523,391) (56,518) 분기말금액 6,319,0",
-      "matched_keywords": [
-        "소송"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241114002196",
-          "corp_code": "00161383",
-          "corp_name": "한미반도체",
-          "stock_code": "042700",
-          "report_nm": "분기보고서 (2024.09)",
-          "flr_nm": "한미반도체",
-          "rcept_dt": "20241114",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-        },
-        "keyword": "소송"
-      }
     }
   ],
   "metric_snapshots": [
     {
       "name": "audit_opinion",
-      "value": 24,
+      "value": 19,
       "unit": "events_or_snippets",
       "period": "20260515",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5641,7 +4729,7 @@
     },
     {
       "name": "going_concern",
-      "value": 16,
+      "value": 14,
       "unit": "events_or_snippets",
       "period": "20260515",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5987,7 +5075,7 @@
     },
     {
       "name": "litigation",
-      "value": 26,
+      "value": 21,
       "unit": "events_or_snippets",
       "period": "20260515",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6346,11 +5434,11 @@
         "횡령"
       ],
       "hard_gate_count": 0,
-      "elevated_count": 13
+      "elevated_count": 10
     },
     {
       "name": "sanction",
-      "value": 7,
+      "value": 5,
       "unit": "events_or_snippets",
       "period": "20260515",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6514,70 +5602,6 @@
             },
             "keyword": "제재"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "sanction",
-          "event_type": "section_or_no_adverse_evidence_snippet",
-          "title": "분기보고서 (2025.03) / 제재",
-          "date": "20250515",
-          "rcept_no": "20250515000846",
-          "report_nm": "분기보고서 (2025.03)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846",
-          "snippet": "--------------- 237 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 238 1. 공시내용 진행 및 변경사항 ----------------------- 238 2. 우발부채 등에 관한 사항 ----------------------- 238 3. 제재 등과 관련된 사항 ----------------------- 239 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 239 XII. 상세표 ----------------------- 240 1. 연결대상 종속회사 현황(상세) ------------------",
-          "matched_keywords": [
-            "제재"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "subsidiary_material_event",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20250515000846",
-              "corp_code": "00161383",
-              "corp_name": "한미반도체",
-              "stock_code": "042700",
-              "report_nm": "분기보고서 (2025.03)",
-              "flr_nm": "한미반도체",
-              "rcept_dt": "20250515",
-              "rm": "",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000846"
-            },
-            "keyword": "제재"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "sanction",
-          "event_type": "section_or_no_adverse_evidence_snippet",
-          "title": "분기보고서 (2024.09) / 제재",
-          "date": "20241114",
-          "rcept_no": "20241114002196",
-          "report_nm": "분기보고서 (2024.09)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196",
-          "snippet": "--------------- 165 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 ----------------------- 166 1. 공시내용 진행 및 변경사항 ----------------------- 166 2. 우발부채 등에 관한 사항 ----------------------- 166 3. 제재 등과 관련된 사항 ----------------------- 166 4. 작성기준일 이후 발생한 주요사항 등 기타사항 ----------------------- 166 XII. 상세표 ----------------------- 167 1. 연결대상 종속회사 현황(상세) ------------------",
-          "matched_keywords": [
-            "제재"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "subsidiary_material_event",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241114002196",
-              "corp_code": "00161383",
-              "corp_name": "한미반도체",
-              "stock_code": "042700",
-              "report_nm": "분기보고서 (2024.09)",
-              "flr_nm": "한미반도체",
-              "rcept_dt": "20241114",
-              "rm": "",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002196"
-            },
-            "keyword": "제재"
-          }
         }
       ],
       "missing": false,
@@ -6702,7 +5726,7 @@
     },
     {
       "name": "internal_control_weakness_events",
-      "value": 19,
+      "value": 14,
       "unit": "events_or_snippets",
       "period": "20260515",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -7063,7 +6087,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 25,
+      "value": 21,
       "unit": "events_or_snippets",
       "period": "20260515",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -7420,19 +6444,18 @@
   "domain_preview": {
     "domain_label": "caution",
     "domain_signal": -0.65,
-    "summary": "elevated risk evidence 13건이 확인되었습니다(litigation). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "summary": "elevated risk evidence 10건이 확인되었습니다(litigation). 조건부/유보 판단에서 세부 확인이 필요합니다.",
     "is_final_decision": false,
     "final_decision_owner": "risk_agent/auditor/chair"
   },
   "key_findings": [
-    "elevated risk evidence 13건이 확인되었습니다(litigation). 조건부/유보 판단에서 세부 확인이 필요합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "elevated risk evidence 10건이 확인되었습니다(litigation). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
     "정정공시·재무제표 재작성 관련 정보품질 이벤트 2건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
-    "내부회계관리제도 실제 취약점 관련 이벤트 19건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+    "내부회계관리제도 실제 취약점 관련 이벤트 14건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
     "사업보고서 (2025.12) / 소송",
@@ -7442,7 +6465,9 @@
     "분기보고서 (2026.03) / 소송"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning"
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "unfaithful_disclosure",
@@ -7464,6 +6489,7 @@
     "bundle_json": "data/반도체/한미반도체/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/한미반도체/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/한미반도체/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/한미반도체/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/한미반도체/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/한미반도체/risk/intake/risk_intake_manifest.json"
   }
 }

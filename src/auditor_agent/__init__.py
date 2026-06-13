@@ -1,5 +1,3 @@
-from __future__ import annotations
+"""JB First Auditor 4-Step package."""
 
-from .first_gate import run_first_auditor
-
-__all__ = ["run_first_auditor"]
+__all__ = ["runner"]

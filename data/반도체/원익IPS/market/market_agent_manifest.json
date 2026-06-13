@@ -1,0 +1,69 @@
+{
+  "agent": "market_agent",
+  "status": "READY_WITH_MARKET_INTAKE",
+  "created_at": "2026-06-12T20:10:00",
+  "company": "원익IPS",
+  "company_dir": "wonik_ips",
+  "field": "반도체",
+  "domain_label": "positive",
+  "domain_signal": 0.43,
+  "input_manifest_count": 13,
+  "market_primary_files": {
+    "market_price_timeseries_csv": "data/반도체/원익IPS/market/intake/market_price_timeseries.csv",
+    "market_metrics_csv": "data/반도체/원익IPS/market/intake/market_metrics.csv",
+    "market_attention_events_csv": "data/반도체/원익IPS/market/intake/market_attention_events.csv",
+    "market_normalized_json": "data/반도체/원익IPS/market/intake/market_normalized.json",
+    "market_source_map_json": "data/반도체/원익IPS/market/intake/market_source_map.json"
+  },
+  "market_csv_input_context": {
+    "csv_enrichment_version": "market_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "price_timeseries_csv": "data/반도체/원익IPS/market/intake/market_price_timeseries.csv",
+      "metrics_csv": "data/반도체/원익IPS/market/intake/market_metrics.csv",
+      "attention_events_csv": "data/반도체/원익IPS/market/intake/market_attention_events.csv"
+    },
+    "market_metrics_loaded_count": 18,
+    "price_series_features": {
+      "price_history_rows": 1330,
+      "last_close": 183300.0,
+      "return_1m": 0.4663999999999999,
+      "return_3m": 0.5275000000000001,
+      "return_6m": 1.961227786752827,
+      "return_12m": 7.294117647058824,
+      "moving_average_gap_20d": 0.5248315447966059,
+      "moving_average_gap_60d": 0.5140001651936896,
+      "trading_value_ma20": 153916943205.0,
+      "trading_value_ma60": 102068414966.66667,
+      "beta_120d": 1.609163265657625,
+      "corr_120d": 0.6116759485956749
+    },
+    "attention_features": {
+      "attention_source_status": "csv_events_loaded",
+      "news_count_30d": 1,
+      "news_count_90d": 1,
+      "attention_event_rows": 1,
+      "attention_spike_30d": false,
+      "abnormal_attention_flag": false
+    },
+    "mapped_values": {
+      "return_1m": 0.4663999999999999,
+      "return_3m": 0.5275000000000001,
+      "return_6m": 1.969975743248696,
+      "return_12m": 7.318620200496886,
+      "relative_return_vs_benchmark_3m_as_peer_proxy": 0.6223074130634343,
+      "ma20_gap": 0.5248315447966059,
+      "ma60_gap": 0.5140001651936896,
+      "beta_120d": 1.6552745671602516,
+      "corr_120d": 0.647940838973337,
+      "trading_value_ma20": 153916943205.0,
+      "trading_value_ma60": 102068414966.66669
+    }
+  },
+  "output_files": {
+    "packet_json": "data/반도체/원익IPS/market/market_agent_packet.json",
+    "summary_json": "data/반도체/원익IPS/market/market_agent_summary.json",
+    "packet_md": "data/반도체/원익IPS/market/market_agent_packet.md",
+    "compat_packet_json": "data/반도체/원익IPS/market/wonik_ips_market_agent_packet.json"
+  },
+  "decision_label_scope": "market_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
+}

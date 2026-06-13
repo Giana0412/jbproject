@@ -4,19 +4,50 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:38:06",
+  "created_at": "2026-06-12T18:53:11",
   "company": {
     "name": "두산테스나",
     "company_dir": "doosan_tesna",
     "stock_code": "131970",
     "ticker": "131970.KQ",
-    "market": "KOSDAQ",
+    "market": "",
     "field": "반도체"
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/두산테스나/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/두산테스나/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -516,13 +547,13 @@
       "stock_code": "131970",
       "disclosure_rows_count": 212,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 4,
         "business_doc_candidates": 4,
         "risk_title_doc_candidates": 12,
         "quarterly_doc_candidates": 12,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -562,12 +593,6 @@
           "text_chars": 227331
         },
         {
-          "rcept_no": "20240320000768",
-          "report_nm": "사업보고서 (2023.12)",
-          "status": "text_extracted",
-          "text_chars": 71857
-        },
-        {
           "rcept_no": "20260428000808",
           "report_nm": "[기재정정]주요사항보고서(유형자산양수결정)",
           "status": "text_extracted",
@@ -578,46 +603,29 @@
           "report_nm": "[기재정정]신규시설투자등              ",
           "status": "text_extracted",
           "text_chars": 1979
-        },
-        {
-          "rcept_no": "20260213002039",
-          "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
-          "status": "text_extracted",
-          "text_chars": 648
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "matched",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 1,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "matched",
@@ -642,8 +650,8 @@
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -660,7 +668,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 12,
+      "value": 10,
       "risk_label": "caution",
       "hard_gate_count": 0,
       "elevated_count": 2,
@@ -681,15 +689,15 @@
     },
     "trading_halt_warning_direct_evidence": {
       "status": "직접_evidence_확인",
-      "value": 2,
+      "value": 1,
       "interpretation": "watch_keyword_or_source_ref_found"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_직접_evidence_확인",
-      "kind_dynamic_status": "matched",
-      "matched_rows": 1,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
@@ -1105,31 +1113,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1141,38 +1127,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "matched",
-      "matched_rows": 1,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -3392,362 +3349,6 @@
       "source_type": "dart_api_document",
       "metric_key": "restatement_correction_events",
       "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 기재정정",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "와의 사이에서 주식양수도계약에 따른 거래가 종결됨으로서 당사의 최대주주는 두산인베스트먼트㈜로 변경되었습니다. 두산인베스트먼트㈜는 2023년 7월 12일 두산포트폴리오홀딩스㈜로 사명을 변경하였습니다. * 자세한 사항은 2022년 03월 08일 최대주주변경을수반하는주식양수도계약체결 공시 및 04월 21일 [기재정정] 최대주주변경을수반하는주식양수도계약체결 공시를 참고 하시기 바랍니다. 마. 상호의 변경 2022년 4월20일 임시주주총회에서 최대주주변경을 수반하는 주식양수도계약 결정으로 거래종결시점인 2022년4월27일부로 당사의 명칭은 주식회사 두산테스나로 표기하며, 영문으로는 DOOSAN TESNA lnc. 로",
-      "matched_keywords": [
-        "기재정정"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "기재정정"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 재작성",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "보통주식수를 조정하여 계산하고 있습니다. 2.20 중단영업 회사는 별도의 사업계열이나 영업지역을 처분하거나 매각예정분류기준을 충족하는 경우 또는 매각만을 목적으로 취득한 종속기업을 중단영업으로 분류하고 있습니다. 중단영업이 있는 경우, 포괄손익계산서에 비교 표시되는 기간의 기초부터 영업이 중단된 것처럼 재작성하고 있습니다. 3. 중요한 회계추정 및 가정 재무제표 작성에는 미래에 대한 가정 및 추정이 요구되며 경영진은 회사의 회계정책을 적용하기 위해 판단이 요구됩니다. 추정 및 가정은 지속적으로 평가되며, 과거 경험과 현재의 상황에 비추어 합리적으로 예측가능한 미래의 사건을 고려하여 이루어집니다. 회계추정의",
-      "matched_keywords": [
-        "재작성"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "재작성",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 계속기업",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "934 기타금융부채 109,928,139 529,373 - 110,457,512 신주인수권부사채 - 50,000,000 - 50,000,000 합 계 119,908,176 150,262,612 182,064,073 452,234,861 (*) 이자비용을 포함함. (5) 자본위험관리회사의 자본관리 목적은 계속기업으로서 주주 및 이해당사자들에게 이익을 지속적으로 제공할 수 있는 능력을 보호하고 자본비용을 절감하기 위해 최적 자본구조를 유지하는 것입니다. 자본구조를 유지 또는 조정하기 위하여 회사는 주주에게 지급되는 배당을 조정하거나 자산 매각 등을 실시하고 있습니다. 산업내의 타사와 마찬가지로 회사는 자본조달비율",
-      "matched_keywords": [
-        "계속기업"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "계속기업"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유동성 위험",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "개별적으로 손상되지 아니한 매출채권 합계 37,255,277 38,548,423 (*) 한국신용평가㈜ 등에서 제공하는 신용등급을 사용함. 고객에 대한 대여금 및 수취채권과 금융기관에 예치한 예금의 경우 신용위험에 대한최대 노출정도는 관련 금융자산의 장부금액(대손충당금 차감 후 장부가액)입니다. (4) 유동성 위험 회사의 Finance팀은 미사용 차입금한도를 적정수준으로 유지하고, 영업 자금 수요를 충족시킬 수 있도록 유동성에 대한 예측을 항시 모니터링하여, 차입금 한도나 약정을 위반하는 일이 없도록 하고 있습니다. 유동성에 대한 예측시에는 회사의 자금조달 계획, 약정 준수, 회사 내부의 목표재무비율 및 통화에",
-      "matched_keywords": [
-        "유동성 위험"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "유동성 위험"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 손해배상",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "6,987) 13.3 당기말 현재 유형자산중 주요 보험가입내역은 다음과 같습니다. (단위: 천원) 보험가입자산 보험종류 부보금액 보험회사 건물 및 기계장치 재산종합보험 802,449,144 DB손해보험 기타 가스사고배상책임보험 12,490,000 DB손해보험외 회사는 상기 보험 이외에 차량운반구에 대한 손해배상책임보험 및 자동차보험에 가입하고 있습니다. 한편, 상기 보험의 부보금액은 차입금과 관련하여 KDB산업은행외 금융기관에 423,929백만원의 질권이 설정되어 있습니다.(주석21참조). 13.4 담보제공자산당기말 현재 회사의 토지, 건물 및 기계장치 중 일부는 회사의 차입금을 위하여 담보로 제공되어 있습니",
-      "matched_keywords": [
-        "손해배상"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "손해배상"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 우발채무",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": ",994,783 2,118,565 2년 ~ 3년 미만 1,442,755 1,606,143 3년 ~ 4년 미만 1,159,011 1,350,470 4년 ~ 5년 미만 1,108,847 1,347,579 5년 이상 10,259,492 17,771,166 합 계 17,695,106 25,962,642 21. 우발채무와 약정사항 21.1 당기말 현재 회사가 금융기관과 체결한 약정사항은 다음과 같습니다. (단위: 천원, 천JPY) 구 분 금융기관 금 액 일반자금대출 KDB산업은행 외 70,943,100 시설자금대출 KDB산업은행 외 258,818,100 통화선도거래 미즈호은행 ￥3,500,000 21.2 당기말과 전기",
-      "matched_keywords": [
-        "우발채무"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "우발채무"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 전환사채",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "160,336 1,160,336 1,160,336 1,160,336 580,168 기타 발행주식총수 - - - - - 액면금액(원) - - - - - 자본금 - - - - - 합계 자본금 9,663,619 8,540,125 8,540,125 8,540,125 4,005,168 ※ 2019년 6월 발행한 전환사채권에 대해 2020년 6월 ~ 7월 중 57만주가 전환청구되어 2.9억원의 자본금이 증가하였습니다. ※ 2020년 9월 무상증자발행으로 보통주 734만주, 우선주 116만주를 발행하여 42억원의 자본금이 증가 하였습니다. ※ 2023년 12월 신주인수권부사채 보통주 전환행사에 따라 보통주 225만주가 발",
-      "matched_keywords": [
-        "전환사채",
-        "신주인수권부사채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "전환사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 신주인수권부사채",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "동) 2018.03.27 ISO 14001:2015 ISO 환경인증 2018.08.16 ISO 9001:2015 인증 2020.10.07 무상증자 2020.11.30 제5Line(공장) 증설 (경기도 안성시 원곡면 지문로 97-12) 2022.04.27 상호변경(주식회사 두산테스나) 2023.12.15 신주인수권부사채의 보통주 전환 나. 본점소재지의 변경 구분 일자 주소 법인설립 2002.09.06 경기도 성남시 중원구 상대원동223-12 현대아이벨리212 본점이전 2005.07.19 경기도 이천시 신둔면 남정리253 본점이전 2013.03.29 경기도 평택시 산단로16번길72(모곡동) 다. 경영진의 중요한 변동 변",
-      "matched_keywords": [
-        "신주인수권부사채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "신주인수권부사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유상증자",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "장(또는 등록ㆍ지정)현황 주권상장(또는 등록ㆍ지정)일자 특례상장 유형 코스닥시장 상장 2013년 10월 22일 해당사항 없음 2. 회사의 연혁 가. 회사의 주요연혁 일 자 내 용 2002.09.06 ㈜테스나 설립 2002.09.06 정통부 지원 IT SoC 시험업체 선정 운영 2004.05.28 제1차 유상증자 2004.05.28 ISO9001;2000 인증 획득 2004.06.01 무상증자 2004.10.19 벤처기업지정 (신기술기업, 현재 벤처투자기업) 2005.05.29 제2차 유상증자 2005.07.19 제1LINE(공장) 설립 및 본점 이전 (경기도 이천시 신둔면 남정리 253) 2005.09.30",
-      "matched_keywords": [
-        "유상증자"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "유상증자"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 제3자배정",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "713 54,084,207 기말 19,327,238 9,663,619 133,556,910 142,060,193 22.4 전환우선주 발행내역 구 분 내 용 주식의 내용 의결권부 기명식 전환우선주식 우선주 발행주식수 1,160,336주 발행금액 50,000백만원(1주당 43,091원-최초발행시) 증자방식 제3자배정증자 납입일 2019년 11월 29일 전환에 관한 사항 우선주 주주는 우선주 발행일로부터 1년이 경과한 시점부터 언제든지 우선주의 전부 또는 일부에 대한 전환을 청구할 수 있음. 발행일로부터 5년이 경과한 날까지 보통주로 전환되지 아니한 우선주가 있는 경우 우선주 주주의 전환청구가 없더라도 발행일로부터",
-      "matched_keywords": [
-        "제3자배정"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "제3자배정"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 행사가액",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "대하여는 만기일에 권면금액의100.0%에 해당하는 금액을 일시 상환한다. 단, 상환기일이 영업일이 아닌 경우 그 다음 영업일에 상환한다. 신주인수권 행사에 따라 발행할 주식 주식회사 두산테스나 기명식 보통주1,130,250주 (발행시) 권리행사기간 2020년 11월 30일 ~ 2024년 10월 29일 행사가액(발행시) 44,238원 사채권자의 조기상환청구권 사채권자는 본건 사채의 발행일로부터 2년이 경과한 시점부터 매6개월마다, 발행 시점의 본건 사채의 권면총액의 전부 또는 일부에 해당하는 금액에 대해 발행회사에 대하여 본건 사채의 상환을 청구할 수 있다. 보증내역 해당사항없음 (2) 신주인수권부사채와 관련",
-      "matched_keywords": [
-        "신주인수권부사채",
-        "행사가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
-        },
-        "keyword": "행사가액"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
       "title": "[기재정정]신규시설투자등               / 정정신고",
       "date": "20260428",
       "rcept_no": "20260428900892",
@@ -3777,38 +3378,6 @@
       }
     },
     {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항 / 분쟁",
-      "date": "20260213",
-      "rcept_no": "20260213002039",
-      "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213002039",
-      "snippet": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항 6.0 두산테스나 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항 기업집단명 두산 회사명 (주)두산테스나 공시일자 2026-02-13 공시대상기간 2025년 하반기 관련법규 하도급법제13조의3 1. (제1호) 지급수단별 지급금액 [지급금액 단위(천원), 비중(%, 소수점 둘째",
-      "matched_keywords": [
-        "분쟁"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260213002039",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20260213",
-          "rm": "공",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213002039"
-        },
-        "keyword": "분쟁"
-      }
-    },
-    {
       "source_type": "local_warning_csv",
       "metric_key": "trading_halt_warning",
       "event_type": "local_warning_csv_row",
@@ -3824,34 +3393,6 @@
       "event_scope": "issuer_direct_or_market_event",
       "raw": {
         "path": "data/_global_common/투자경고종목.csv",
-        "row": {
-          "번호": "21",
-          "종목명": "두산테스나",
-          "공시일": "2026-04-17",
-          "지정일": "2026-04-20",
-          "조회시작": "2021-01-01",
-          "조회종료": "2025-12-31",
-          "출처": "KIND_Playwright_Async"
-        }
-      }
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "metric_key": "trading_halt_warning",
-      "event_type": "kind_dynamic_table_row",
-      "title": "두산테스나",
-      "date": "20260417",
-      "rcept_no": null,
-      "report_nm": null,
-      "official_url": null,
-      "snippet": "번호=21 ; 종목명=두산테스나 ; 공시일=2026-04-17 ; 지정일=2026-04-20 ; 조회시작=2021-01-01 ; 조회종료=2025-12-31 ; 출처=KIND_Playwright_Async",
-      "matched_keywords": [],
-      "authority_score": 0.92,
-      "risk_level": "watch",
-      "event_scope": "issuer_direct_or_market_event",
-      "raw": {
-        "path": "data/_global_common/투자경고종목.csv",
-        "table_index": 0,
         "row": {
           "번호": "21",
           "종목명": "두산테스나",
@@ -4112,38 +3653,6 @@
           "rcept_dt": "20250318",
           "rm": "연",
           "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001201"
-        },
-        "keyword": "손해배상"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 손해배상",
-      "date": "20240320",
-      "rcept_no": "20240320000768",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-      "snippet": "6,987) 13.3 당기말 현재 유형자산중 주요 보험가입내역은 다음과 같습니다. (단위: 천원) 보험가입자산 보험종류 부보금액 보험회사 건물 및 기계장치 재산종합보험 802,449,144 DB손해보험 기타 가스사고배상책임보험 12,490,000 DB손해보험외 회사는 상기 보험 이외에 차량운반구에 대한 손해배상책임보험 및 자동차보험에 가입하고 있습니다. 한편, 상기 보험의 부보금액은 차입금과 관련하여 KDB산업은행외 금융기관에 423,929백만원의 질권이 설정되어 있습니다.(주석21참조). 13.4 담보제공자산당기말 현재 회사의 토지, 건물 및 기계장치 중 일부는 회사의 차입금을 위하여 담보로 제공되어 있습니",
-      "matched_keywords": [
-        "손해배상"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000768",
-          "corp_code": "00563545",
-          "corp_name": "두산테스나",
-          "stock_code": "131970",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "두산테스나",
-          "rcept_dt": "20240320",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
         },
         "keyword": "손해배상"
       }
@@ -4502,7 +4011,7 @@
     },
     {
       "name": "going_concern",
-      "value": 12,
+      "value": 10,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4844,7 +4353,7 @@
     },
     {
       "name": "litigation",
-      "value": 19,
+      "value": 16,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5164,7 +4673,7 @@
         "우발채무"
       ],
       "hard_gate_count": 0,
-      "elevated_count": 7
+      "elevated_count": 6
     },
     {
       "name": "sanction",
@@ -5265,9 +4774,9 @@
     },
     {
       "name": "trading_halt_warning",
-      "value": 2,
+      "value": 1,
       "unit": "events_or_snippets",
-      "period": "20260417",
+      "period": "2026-04-20",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
       "source_refs": [
         {
@@ -5296,34 +4805,6 @@
               "출처": "KIND_Playwright_Async"
             }
           }
-        },
-        {
-          "source_type": "kind_dynamic_table",
-          "metric_key": "trading_halt_warning",
-          "event_type": "kind_dynamic_table_row",
-          "title": "두산테스나",
-          "date": "20260417",
-          "rcept_no": null,
-          "report_nm": null,
-          "official_url": null,
-          "snippet": "번호=21 ; 종목명=두산테스나 ; 공시일=2026-04-17 ; 지정일=2026-04-20 ; 조회시작=2021-01-01 ; 조회종료=2025-12-31 ; 출처=KIND_Playwright_Async",
-          "matched_keywords": [],
-          "authority_score": 0.92,
-          "risk_level": "watch",
-          "event_scope": "issuer_direct_or_market_event",
-          "raw": {
-            "path": "data/_global_common/투자경고종목.csv",
-            "table_index": 0,
-            "row": {
-              "번호": "21",
-              "종목명": "두산테스나",
-              "공시일": "2026-04-17",
-              "지정일": "2026-04-20",
-              "조회시작": "2021-01-01",
-              "조회종료": "2025-12-31",
-              "출처": "KIND_Playwright_Async"
-            }
-          }
         }
       ],
       "missing": false,
@@ -5336,7 +4817,7 @@
     },
     {
       "name": "restatement_correction_events",
-      "value": 12,
+      "value": 10,
       "unit": "events_or_snippets",
       "period": "20260428",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5619,14 +5100,14 @@
           "source_type": "dart_api_document",
           "metric_key": "restatement_correction_events",
           "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 기재정정",
-          "date": "20240320",
-          "rcept_no": "20240320000768",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768",
-          "snippet": "와의 사이에서 주식양수도계약에 따른 거래가 종결됨으로서 당사의 최대주주는 두산인베스트먼트㈜로 변경되었습니다. 두산인베스트먼트㈜는 2023년 7월 12일 두산포트폴리오홀딩스㈜로 사명을 변경하였습니다. * 자세한 사항은 2022년 03월 08일 최대주주변경을수반하는주식양수도계약체결 공시 및 04월 21일 [기재정정] 최대주주변경을수반하는주식양수도계약체결 공시를 참고 하시기 바랍니다. 마. 상호의 변경 2022년 4월20일 임시주주총회에서 최대주주변경을 수반하는 주식양수도계약 결정으로 거래종결시점인 2022년4월27일부로 당사의 명칭은 주식회사 두산테스나로 표기하며, 영문으로는 DOOSAN TESNA lnc. 로",
+          "title": "[기재정정]신규시설투자등               / 정정신고",
+          "date": "20260428",
+          "rcept_no": "20260428900892",
+          "report_nm": "[기재정정]신규시설투자등              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900892",
+          "snippet": "{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 두산테스나/신규시설투자등/(2026.04.28)신규시설투자등 정정신고(보고) 정정일자 2026-04-28 1. 정정관련 공시서류 신규 시설투자 등 2. 정정관련 공시서류제출일 2024-07-04 3. 정정사유 투자 계획 변경사항 반영 4. 정정사항 정정항목 정정전 정정후 2. 투자내역 - 투자금액 - 자기자본대비 220,585,440,000 54.6 230,341,806",
           "matched_keywords": [
-            "기재정정"
+            "정정신고"
           ],
           "authority_score": 0.95,
           "risk_level": "watch",
@@ -5634,17 +5115,17 @@
           "raw": {
             "source_ref": {
               "source_type": "dart_api_list",
-              "rcept_no": "20240320000768",
+              "rcept_no": "20260428900892",
               "corp_code": "00563545",
               "corp_name": "두산테스나",
               "stock_code": "131970",
-              "report_nm": "사업보고서 (2023.12)",
+              "report_nm": "[기재정정]신규시설투자등              ",
               "flr_nm": "두산테스나",
-              "rcept_dt": "20240320",
-              "rm": "",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000768"
+              "rcept_dt": "20260428",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260428900892"
             },
-            "keyword": "기재정정"
+            "keyword": "정정신고"
           }
         }
       ],
@@ -5957,7 +5438,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 15,
+      "value": 10,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6295,7 +5776,6 @@
         "유상증자",
         "전환가액",
         "전환사채",
-        "제3자배정",
         "주식매수선택권",
         "행사가액"
       ],
@@ -6306,19 +5786,18 @@
   "domain_preview": {
     "domain_label": "caution",
     "domain_signal": -0.65,
-    "summary": "elevated risk evidence 9건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "summary": "elevated risk evidence 8건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
     "is_final_decision": false,
     "final_decision_owner": "risk_agent/auditor/chair"
   },
   "key_findings": [
-    "elevated risk evidence 9건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "elevated risk evidence 8건이 확인되었습니다(litigation, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "로컬 KIND warning CSV에서 1건이 매칭되었습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블에서 회사/종목코드 기준 직접 evidence 1건을 확인했습니다.",
     "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 12건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 10건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
     "내부회계관리제도 실제 취약점 관련 이벤트 8건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
@@ -6329,7 +5808,9 @@
     "사업보고서 (2025.12) / 손해배상"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure"
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "unfaithful_disclosure"
@@ -6350,6 +5831,7 @@
     "bundle_json": "data/반도체/두산테스나/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/두산테스나/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/두산테스나/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/두산테스나/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/두산테스나/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/두산테스나/risk/intake/risk_intake_manifest.json"
   }
 }

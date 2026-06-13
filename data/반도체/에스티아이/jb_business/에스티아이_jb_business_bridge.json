@@ -1,0 +1,203 @@
+{
+  "company": {
+    "name": "에스티아이",
+    "ticker": "039440",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "upstream_matrix": {
+    "finance": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/finance/에스티아이_finance.json",
+      "domain_label": "positive",
+      "domain_signal": 0.24
+    },
+    "valuation": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/valuation/에스티아이_valuation.json",
+      "domain_label": "positive",
+      "domain_signal": 0.26
+    },
+    "liquidity": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/liquidity/에스티아이_liquidity.json",
+      "domain_label": "neutral",
+      "domain_signal": 0.11
+    },
+    "market": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/market/에스티아이_market.json",
+      "domain_label": "neutral",
+      "domain_signal": 0.09
+    },
+    "macro": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/macro/에스티아이_macro.json",
+      "domain_label": "neutral",
+      "domain_signal": 0.08
+    },
+    "risk": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/risk/에스티아이_risk.json",
+      "domain_label": "critical",
+      "domain_signal": -0.65
+    },
+    "credit_collateral": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/credit_collateral/에스티아이_credit_collateral.json",
+      "domain_label": "neutral",
+      "domain_signal": 0.04
+    },
+    "customer_contract": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/customer_contract/에스티아이_customer_contract.json",
+      "domain_label": "neutral",
+      "domain_signal": -0.13
+    },
+    "facility_leasing": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/facility_leasing/에스티아이_facility_leasing.json",
+      "domain_label": "positive",
+      "domain_signal": 0.47
+    },
+    "tech": {
+      "exists": true,
+      "path": "data/반도체/에스티아이/tech/에스티아이_tech.json",
+      "domain_label": "positive",
+      "domain_signal": 0.59
+    }
+  },
+  "affiliate_fit": {
+    "전북은행": {
+      "domain_signal": -0.2,
+      "domain_label": "caution",
+      "candidate_opinion": "유보·보완요청 후보",
+      "dma_component_models": {
+        "finance": 0.24,
+        "credit_collateral": 0.04,
+        "customer_contract": -0.13,
+        "risk": -0.65
+      },
+      "dma_component_weights": {
+        "finance": 0.25,
+        "credit_collateral": 0.25,
+        "customer_contract": 0.25,
+        "risk": 0.25
+      },
+      "basis": "기업여신 관점: 상환능력, 차입금 구조, 담보·보증, 고객계약 안정성"
+    },
+    "광주은행": {
+      "domain_signal": -0.2,
+      "domain_label": "caution",
+      "candidate_opinion": "유보·보완요청 후보",
+      "dma_component_models": {
+        "finance": 0.24,
+        "credit_collateral": 0.04,
+        "customer_contract": -0.13,
+        "risk": -0.65
+      },
+      "dma_component_weights": {
+        "finance": 0.25,
+        "credit_collateral": 0.25,
+        "customer_contract": 0.25,
+        "risk": 0.25
+      },
+      "basis": "지역·중소/중견 기업여신 관점: 재무 안정성, 상환재원, 신용보강"
+    },
+    "JB우리캐피탈": {
+      "domain_signal": -0.2,
+      "domain_label": "caution",
+      "candidate_opinion": "유보·보완요청 후보",
+      "dma_component_models": {
+        "facility_leasing": 0.47,
+        "finance": 0.24,
+        "credit_collateral": 0.04,
+        "risk": -0.65
+      },
+      "dma_component_weights": {
+        "facility_leasing": 0.25,
+        "finance": 0.25,
+        "credit_collateral": 0.25,
+        "risk": 0.25
+      },
+      "basis": "설비금융·리스 관점: CAPEX, 설비자산, 담보성, 잔존가치, 회수 가능성"
+    },
+    "JB자산운용": {
+      "domain_signal": -0.2,
+      "domain_label": "caution",
+      "candidate_opinion": "유보·보완요청 후보",
+      "dma_component_models": {
+        "liquidity": 0.11,
+        "market": 0.09,
+        "valuation": 0.26,
+        "risk": -0.65
+      },
+      "dma_component_weights": {
+        "liquidity": 0.25,
+        "market": 0.25,
+        "valuation": 0.25,
+        "risk": 0.25
+      },
+      "basis": "포트폴리오 편입 관점: 유동성, 시장성, 밸류에이션, 공시 리스크"
+    },
+    "JB인베스트먼트": {
+      "domain_signal": -0.2,
+      "domain_label": "caution",
+      "candidate_opinion": "유보·보완요청 후보",
+      "dma_component_models": {
+        "tech": 0.59,
+        "customer_contract": -0.13,
+        "valuation": 0.26,
+        "market": 0.09,
+        "risk": -0.65
+      },
+      "dma_component_weights": {
+        "tech": 0.2,
+        "customer_contract": 0.2,
+        "valuation": 0.2,
+        "market": 0.2,
+        "risk": 0.2
+      },
+      "basis": "전략투자 관점: 기술/IP, 고객 채택, 성장성, 회수 가능성"
+    },
+    "JB금융지주": {
+      "domain_signal": 0.09,
+      "domain_label": "neutral",
+      "candidate_opinion": "조건부 승인 검토 후보",
+      "dma_component_models": {
+        "jb_group_strategy": 0.2,
+        "finance": 0.24,
+        "risk": -0.65,
+        "market": 0.09,
+        "tech": 0.59
+      },
+      "dma_component_weights": {
+        "jb_group_strategy": 0.2,
+        "finance": 0.2,
+        "risk": 0.2,
+        "market": 0.2,
+        "tech": 0.2
+      },
+      "basis": "그룹 전략·계열사 배분·리스크 관제 관점"
+    }
+  },
+  "asset_management_portfolio_fit": {
+    "domain_signal": -0.2,
+    "domain_label": "caution",
+    "component_models": {
+      "liquidity": 0.11,
+      "risk": -0.65,
+      "market": 0.09
+    },
+    "component_weights": {
+      "liquidity": 0.33,
+      "risk": 0.33,
+      "market": 0.33
+    }
+  },
+  "hard_gate_constraint": {
+    "triggered": true,
+    "risk_signal": -0.65,
+    "policy": "risk hard-gate is reviewed as a separate constraint"
+  }
+}

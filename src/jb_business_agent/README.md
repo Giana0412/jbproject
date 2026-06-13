@@ -2638,3 +2638,375 @@ $packet.metric_snapshots | Where-Object { $_.name -eq "internal_control_policy_a
 ```
 
 
+
+---
+
+## 12. JB금융지주 그룹 리스크 1차 연결
+
+이번 구조에서는 기획안의 `Step 2. 필요 데이터 정리` 중 JB금융지주 영역의 `그룹 리스크`에서 **평판 리스크**, **규제 리스크**, **재무 리스크**를 모두 연결한다. 재무 리스크는 Finance Agent의 재무 안정성·상환능력·차입금 구조와 Risk Agent의 감사/정정/자금조달/시장조치 사건을 결합한 `group_financial_risk` metric으로 산출한다.
+
+### 12.1 연결 원칙
+
+| 구분 | 입력 | 해석 | 출력 metric |
+|---|---|---|---|
+| 평판 리스크 | Risk Agent packet | 감사의견, 계속기업, 소송·분쟁·횡령·배임, 제재, 불성실공시, 거래정지/관리종목/투자주의, 정정공시, 내부회계 취약점 이벤트를 그룹 평판 관제 신호로 변환 | `group_reputation_risk` |
+| 규제 리스크 | Risk Agent packet + JB Business 법령/API alignment | 제재, 불성실공시, 시장조치, 감사·공시·내부통제 이벤트를 금융지주회사법·감독규정·지배구조·소비자보호·내부통제 기준과 결합 | `group_regulatory_risk` |
+| 재무 리스크 | Finance Agent + Risk Agent | Finance의 부채비율·유동비율·OCF Coverage·Net Debt/EBITDA·만기구조·FCF와 Risk의 감사/정정/자금조달/시장조치 event를 결합 | `group_financial_risk` |
+
+### 12.2 생성되는 metric
+
+JB Business Agent packet의 `metric_snapshots`에 다음 항목이 추가된다.
+
+```text
+metric_snapshots[].name = group_reputation_risk
+metric_snapshots[].name = group_regulatory_risk
+metric_snapshots[].name = group_financial_risk
+```
+
+`group_reputation_risk`는 다음 Risk Agent metric을 사용한다.
+
+```text
+litigation
+sanction
+unfaithful_disclosure
+trading_halt_warning
+audit_opinion
+going_concern
+restatement_correction_events
+internal_control_weakness_events
+```
+
+`group_regulatory_risk`는 다음 Risk Agent metric과 JB Business의 법령/API·내부통제 source_ref를 결합한다.
+
+```text
+sanction
+unfaithful_disclosure
+trading_halt_warning
+audit_opinion
+going_concern
+restatement_correction_events
+internal_control_weakness_events
+financing_overhang_events
+```
+
+### 12.3 decision boundary
+
+이 연결은 최종 부결·승인 판단이 아니다. JB Business Agent는 다음 값만 생성한다.
+
+| 필드 | 의미 |
+|---|---|
+| `risk_level` | `neutral`, `watch`, `caution`, `critical`, `insufficient` 중 하나의 1차 신호 |
+| `group_signal` | Auditor/DMA에서 참고할 보수적 위험 신호 |
+| `candidate_label_effect` | 계열사 후보 판단에 미치는 영향. 최종 label이 아니라 Auditor 검증용 후보 효과 |
+| `representative_events` | Risk Agent에서 넘어온 대표 hard/elevated 사건 |
+| `required_followups` | Auditor/Chair가 확인해야 할 공식 공시 원문, 진행상태, 내부통제 확인 질문 |
+
+### 12.4 실행 순서
+
+```powershell
+python main.py risk --company-dir nepes --company "네패스"
+python -m data_intake.jb_business_intake.runner --company-dir nepes --company "네패스" --field 반도체
+python main.py jb-business --company-dir nepes --company "네패스"
+```
+
+Risk Agent packet이 없으면 JB Business Agent는 그룹 리스크를 임의로 산출하지 않고 `INSUFFICIENT_RISK_PACKET`과 follow-up만 남긴다.
+
+<!-- JB_TAB_OPERATION_UPDATE -->
+---
+
+# 보강 운영 기준: JB자산운용 Liquidity/Risk Bridge와 Portfolio Fit
+
+JB Business Agent는 계열사별 정책 적합도만 나열하지 않고, JB자산운용 관점에서 Liquidity Agent와 Risk Agent 결과를 결합해 `asset_management_portfolio_fit`을 생성한다. 이 metric은 최종 편입 확정이 아니라 Auditor/Chair가 사용할 포트폴리오 편입 검토 힌트다.
+
+## 추가 연결 구조
+
+```mermaid
+flowchart TD
+    L[Liquidity Agent Packet] --> LB[asset_management_liquidity_bridge]
+    R[Risk Agent Packet] --> RB[asset_management_risk_bridge]
+    LB --> PF[asset_management_portfolio_fit]
+    RB --> PF
+    PF --> AF[affiliate_category_fit.asset_management_fit]
+    PF --> MS[metric_snapshots]
+    AF --> AU[Auditor]
+    MS --> AU
+    AU --> CH[Chair]
+```
+
+## 추가되는 packet 필드
+
+| 필드 | 설명 |
+|---|---|
+| `asset_management_liquidity_bridge` | Liquidity Agent의 domain_label, domain_signal, ADV, capacity, rank, stress, follow-up을 JB자산운용 관점으로 변환 |
+| `asset_management_risk_bridge` | Risk Agent의 hard gate, elevated risk, market integrity risk를 JB자산운용 편입 리스크로 변환 |
+| `asset_management_portfolio_fit` | Liquidity + Risk 결합 판단. 편입 검토 가능/조건부/유보/부적합 힌트 |
+| `affiliate_category_fit.asset_management_fit.liquidity_agent_*` | 자산운용 fit 내부에 Liquidity 연결 상태와 핵심 metric 저장 |
+| `affiliate_category_fit.asset_management_fit.risk_agent_*` | 자산운용 fit 내부에 Risk 연결 상태와 핵심 metric 저장 |
+
+## `asset_management_portfolio_fit` 출력 후보
+
+| 값 | 한국어 의미 | 사용 조건 |
+|---|---|---|
+| `portfolio_fit_positive` | 편입 검토 가능 | Liquidity와 Risk가 모두 양호하고 보완조건이 작음 |
+| `portfolio_fit_conditional` | 조건부 편입 검토 | 유동성 또는 리스크가 일부 caution이나 제한 조건으로 관리 가능 |
+| `portfolio_fit_defer` | 유보·보완요청 | 정보 부족, Risk source missing, Liquidity critical/caution 조합, 추가 확인 필요 |
+| `portfolio_fit_reject` | 편입 부적합 | Risk hard-gate, 명시적 거래정지/관리종목/감사의견 중대 리스크, critical risk가 확인된 경우 |
+
+## hard-gate 보수 규칙
+
+`risk caution`은 곧바로 편입 부적합으로 처리하지 않는다. `reject`는 다음과 같은 명시적 이벤트가 있을 때만 사용한다.
+
+```text
+거래정지
+관리종목
+불성실공시법인 지정
+감사의견 비적정/의견거절/한정
+계속기업 관련 중요한 불확실성
+중대한 소송·제재
+횡령·배임
+내부회계관리제도 중요한 취약점
+hard_gate_count > 0
+```
+
+일반적인 `risk caution`은 Liquidity 상태와 결합해 `conditional` 또는 `defer`로 둔다. Risk 원천을 찾지 못하면 `reject`로 추정하지 않고 `defer`로 처리한다.
+
+## 실행 명령
+
+```powershell
+$field = ([char]0xBC18).ToString() + ([char]0xB3C4).ToString() + ([char]0xCCB4).ToString()
+python main.py jb-business --company-dir nepes --company "네패스" --field $field
+python main.py jb-business-all --field $field --allow-failures
+```
+
+## 검증 명령
+
+공식 30개만 대상으로 분포를 확인한다.
+
+```powershell
+python -X utf8 -c "import csv,json,collections; from pathlib import Path; base=Path('data/반도체'); rows=list(csv.DictReader(open(base/'_sector_common/universe/universe_30_semiconductor_20260514.csv',encoding='utf-8-sig'))); c=collections.Counter(); risk=collections.Counter(); liq=collections.Counter(); missing=[];\nfor r in rows:\n    company=r['company_name']; files=list((base/company/'jb_business').glob('*_jb_business_agent_packet.json'))\n    if not files: missing.append(company); continue\n    p=max(files,key=lambda x:x.stat().st_mtime); d=json.load(open(p,encoding='utf-8')); pf=d.get('asset_management_portfolio_fit',{}); c[pf.get('recommended_action_hint')]+=1; risk[pf.get('risk_agent_domain_label')]+=1; liq[pf.get('liquidity_agent_domain_label')]+=1\nprint('missing=',missing); print('portfolio_fit=',dict(c)); print('risk_label=',dict(risk)); print('liquidity_label=',dict(liq))"
+```
+
+정상적인 보정 후에는 `reject`가 hard-gate 중심 소수로 제한되고, 다수는 `conditional` 또는 `defer`로 분포하는 것이 자연스럽다.
+
+<!-- JB_BUSINESS_INTEGRATED_BRIDGE_APPENDIX_START -->
+## 운영 보강: JB Business Integrated Bridge
+
+이 보강 섹션은 JB Business Agent가 `Liquidity`, `Risk`, `Customer Contract` 결과를 어떻게 받아 계열사별 preliminary candidate opinion에 반영하는지 정리한다. 기존 JB Business 정책 precheck, 법령 alignment, FISIS, 그룹 전략성 설명은 유지하고, Bridge 연결 흐름만 추가로 설명한다.
+
+### Integrated Bridge 구조도
+
+```mermaid
+flowchart TD
+    A["JB Business Intake Bundle"] --> JBA["JB Business Agent"]
+
+    L1["Liquidity Agent Packet"] --> LB["liquidity_bridge.py"]
+    R1["Risk Agent Packet"] --> RB["risk_bridge.py"]
+    C1["Customer Contract Agent Summary/Packet"] --> CB["customer_contract_bridge.py"]
+
+    LB --> JBA
+    RB --> JBA
+    CB --> JBA
+
+    JBA --> B1["전북은행·광주은행\nbank_fit"]
+    JBA --> B2["JB우리캐피탈\ncapital_fit"]
+    JBA --> B3["JB자산운용\nasset_management_fit"]
+    JBA --> B4["JB인베스트먼트\ninvestment_fit"]
+    JBA --> B5["JB금융지주\ngroup allocation"]
+
+    B3 --> PF["portfolio_fit.py\nLiquidity + Risk 결합"]
+    JBA --> OUT["jb_business_agent_packet.json\naffiliate_policy_precheck / affiliate_category_fit / metric_snapshots"]
+```
+
+### Bridge별 입력·출력
+
+| Bridge | 입력 파일 | 주요 출력 | 계열사 연결 |
+|---|---|---|---|
+| Liquidity Bridge | `data/반도체/<기업명>/liquidity/liquidity_agent_packet.json` | `liquidity_bridge`, `bridge_candidate_hint`, `asset_management_liquidity_score` | JB자산운용 중심, 지주 리스크 관제 보조 |
+| Risk Bridge | `data/반도체/<기업명>/risk/risk_agent_packet.json` | `risk_bridge`, `risk_hard_gate_count`, `risk_elevated_count`, `market_integrity_risk` | 은행·캐피탈·자산운용·투자·지주 전체 |
+| Customer Contract Bridge | `data/반도체/<기업명>/customer_contract/customer_contract_agent_summary.json` | `customer_contract_bridge`, `bank_customer_contract_status`, `investment_customer_contract_status` | 전북은행·광주은행·JB인베스트먼트·JB금융지주, 캐피탈 상환재원 보조 |
+| Portfolio Fit | Liquidity Bridge + Risk Bridge | `portfolio_fit_hint`, `portfolio_fit_score`, `portfolio_fit_signal` | JB자산운용 편입 적합도 |
+
+### Customer Contract Bridge 반영 위치
+
+Customer Contract Bridge가 ready이면 JB Business payload에는 다음이 들어가야 한다.
+
+```text
+customer_contract_bridge
+group_customer_contract_bridge
+affiliate_category_fit.bank_fit.customer_contract_bridge
+affiliate_category_fit.investment_fit.customer_contract_bridge
+metric_snapshots[name="customer_contract_bridge"]
+```
+
+계열사별 의미는 다음과 같다.
+
+| 계열사 | 해석 |
+|---|---|
+| 전북은행·광주은행 | 주요 고객, 수주, 공급계약, 매출채권 회수가능성, 대손위험을 상환재원 보조근거로 사용 |
+| JB우리캐피탈 | 설비금융 상환재원과 CAPEX 회수 가능성의 보조자료로 사용 |
+| JB인베스트먼트 | 고객 채택, 반복발주, 매출 전환 근거, 공급계약 신호를 사업화 proof로 사용 |
+| JB금융지주 | 계열사 배분, 그룹 리스크, 공동검토 구조의 보조 신호로 사용 |
+
+### data_gaps 정리 원칙
+
+Bridge가 ready인데도 `customer_contract summary 없음` 문구가 남으면 payload 정합성이 떨어진다. 따라서 Customer Contract Bridge 적용 후에는 다음 정리를 수행한다.
+
+```text
+if customer_contract_bridge.status == "ready":
+    data_gaps에서 customer_contract summary 없음 제거
+    missing_agent_checks에서 customer_contract 제거
+    available_agent_checks에 customer_contract 추가
+    JB우리캐피탈처럼 supporting agent로만 쓰는 경우도 supporting_connected로 취급
+```
+
+이 정리 후에도 `credit_collateral`, `facility_leasing` 같은 다른 Agent 누락은 그대로 남겨야 한다. Customer Contract가 연결됐다고 해서 담보·보증·설비자료가 자동으로 보완되는 것은 아니기 때문이다.
+
+### 현재 전체 실행 요약
+
+| 항목 | 값 |
+|---|---:|
+| 실행 대상 | 30개 기업 |
+| 성공 | 30 |
+| 오류 | 0 |
+| liquidity bridge | 30개 ready |
+| risk bridge | 30개 ready |
+| customer contract bridge | 30개 ready |
+| bank customer contract status | 30개 ready |
+| investment customer contract status | 30개 ready |
+| portfolio fit | 조건부 검토 / 유보·보완요청 / 부적합으로 분리 |
+
+### Universe summary에서 확인할 컬럼
+
+```text
+liquidity_label
+liquidity_signal
+risk_bridge_status
+risk_hard_gate_count
+risk_elevated_count
+risk_label
+risk_signal
+customer_contract_bridge_status
+customer_contract_label
+customer_contract_signal
+customer_contract_bank_hint
+customer_contract_investment_hint
+customer_contract_supply_count
+customer_contract_receivable_status
+customer_contract_bad_debt_status
+bank_customer_contract_status
+investment_customer_contract_status
+portfolio_fit_status
+portfolio_fit_hint
+portfolio_fit_score
+market_integrity_risk
+trading_halt_or_management_issue
+```
+
+### 실행·검증 명령
+
+```powershell
+python main.py jb-business --company-dir nepes --company "네패스"
+python main.py jb-business-all --allow-failures
+
+Get-Content "data\반도체\_sector_common\jb_business\jb_business_liquidity_bridge_universe_summary.json" -Encoding UTF8
+Select-String -Path "data\반도체\*\jb_business\*_jb_business_agent_packet.json" -Pattern "customer_contract' summary 없음"
+```
+
+`Select-String` 결과가 비어 있으면 Customer Contract Bridge 정합성 정리는 완료된 것이다.
+
+### 소스 정합성 점검
+
+README와 산출물은 Bridge 연결 흐름을 기준으로 설명한다. 로컬 소스가 아직 이전 상태라면 다음 파일이 존재하는지 먼저 확인한다.
+
+```powershell
+Test-Path .\src\jb_business_agent\customer_contract_bridge.py
+Select-String .\src\jb_business_agent\runner.py -Pattern "customer_contract_bridge"
+Select-String .\src\customer_contract_agent\runner.py -Pattern "READY_WITH_CUSTOMER_CONTRACT_INTAKE"
+```
+
+위 항목이 비어 있으면 README와 산출물은 최신 흐름을 설명하지만 소스 파일은 아직 동기화되지 않은 상태이므로, Customer Contract Agent/Bridge 패치를 먼저 반영해야 한다.
+<!-- JB_BUSINESS_INTEGRATED_BRIDGE_APPENDIX_END -->
+
+## Market Bridge 연결
+
+`src/jb_business_agent/market_bridge.py`는 이미 생성된 Market Agent 결과를 재수집 없이 읽어 JB Business packet에 연결한다. 이 bridge는 시장 반응·상대 모멘텀·SOX 민감도·lead-lag·과열/소외 proxy를 계열사 적합도에 전달하는 후처리 레이어이며, 최종 의사결정이나 투자추천을 수행하지 않는다.
+
+### 입력
+
+- `data/반도체/<기업명>/market/market_agent_summary.json`
+- `data/반도체/<기업명>/market/market_agent_packet.json`
+
+### 연결 위치
+
+- `affiliate_category_fit.asset_management_fit.market_bridge`
+- `affiliate_category_fit.investment_fit.market_bridge`
+- `affiliate_category_fit.group_holding_fit.market_bridge`
+- `metric_snapshots`의 `market_bridge`
+- `dma_inputs.specialist_bridge_inputs.market`
+
+### 계열사별 사용 범위
+
+- JB자산운용: 시장 반응, peer/SOX 상대모멘텀, 시장 민감도, 과열·소외 후보를 포트폴리오 검토 보조 신호로 사용한다.
+- JB인베스트먼트: 시장성, exit 환경, 섹터 동조화를 벤처·전략투자 보조 신호로 사용한다.
+- JB금융지주: 반도체 시장국면과 업종 exposure를 그룹 배분 보조 신호로 사용한다.
+- 전북은행·광주은행·JB우리캐피탈: 업황과 시장 반응 risk note로만 사용한다.
+
+### 실행
+
+```powershell
+python main.py jb-business --company-dir nepes --company "네패스" --field $field
+python main.py jb-business-all --field $field --allow-failures
+```
+
+정상 연결 시 JB Business packet에 `market_bridge.status=ready`, `affiliate_category_fit.asset_management_fit.market_bridge`, `affiliate_category_fit.investment_fit.market_bridge`, `affiliate_category_fit.group_holding_fit.market_bridge`, `metric_snapshots[name=market_bridge]`가 생성된다.
+
+
+### Market Bridge metric fallback 보정
+
+Market Bridge는 `market_agent_summary.json`을 우선 읽되, summary에 세부 시장 metric이 없을 수 있으므로 다음 순서로 보정한다.
+
+```text
+market_agent_summary.json
+→ market_agent_packet.json
+→ market/intake/market_normalized.json
+```
+
+따라서 JB Business packet의 `market_bridge.key_metrics`에는 아래 항목이 누락되지 않도록 채워진다.
+
+```text
+return_3m
+return_3m_pct_display
+relative_return_vs_peer_3m
+relative_return_vs_sox_3m
+peer_rank_return_3m
+beta_semiconductor_peer_252d
+correlation_semiconductor_peer_252d
+beta_sox_252d
+correlation_sox_252d
+attention_source_status
+search_interest_status
+overheating_warning_flag
+neglected_stock_flag
+data_coverage
+```
+
+정상 확인 예시는 다음과 같다.
+
+```powershell
+Select-String -Path "data\반도체\네패스\jb_business\nepes_jb_business_agent_packet.json" -Pattern "3M return=None|peer-relative=None|SOX-relative=None"
+```
+
+위 검색 결과가 비어 있으면 Market Bridge의 세부 metric fallback 보정이 정상 반영된 것이다.
+
+
+## Macro Bridge 연계 (2026-06-10)
+
+`src/jb_business_agent/macro_bridge.py`는 이미 생성된 Macro Agent packet을 읽어 JB Business packet에 `macro_bridge`와 `group_macro_bridge`를 추가한다. 이 bridge는 금리·환율·유동성·신용스프레드·반도체 경기 사이클·TAM/SAM/SOM 시장성 신호를 계열사별 보조 근거로 전달한다.
+
+- 전북은행/광주은행: 금리·스프레드·환율 환경을 여신 조건 보조 신호로 사용
+- JB우리캐피탈: 금리·설비투자 사이클·장비 업황을 설비금융/리스 보조 신호로 사용
+- JB자산운용: 위험선호·유동성·반도체 업황을 포트폴리오 편입조건 보조 신호로 사용
+- JB인베스트먼트: TAM/SAM/SOM, SOM 모멘텀, 업황 회복/둔화를 시장성·회수가능성 보조 신호로 사용
+- JB금융지주: 그룹 배분과 공동검토 필요성 판단의 외부환경 보조 신호로 사용
+
+Macro Bridge는 최종 승인/부결을 만들지 않는다. `not_final_decision=true`, `final_decision_owner=Auditor Step 3~4 and Chair`를 유지한다.

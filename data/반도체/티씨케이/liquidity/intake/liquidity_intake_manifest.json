@@ -1,0 +1,92 @@
+{
+  "agent": "liquidity",
+  "intake": "liquidity_intake",
+  "display_name": "Liquidity",
+  "status": "OK",
+  "created_at": "2026-06-12T18:27:29",
+  "company_dir": "tck",
+  "company": "티씨케이",
+  "field": "반도체",
+  "ticker": "064760",
+  "market": "KOSDAQ",
+  "collection_mode": "pykrx_krx",
+  "data_ownership": [
+    "일평균 거래대금 20/60/120일, 거래량, 회전율",
+    "시가총액, 상장주식수, 변동성, MDD, 베타",
+    "포트폴리오 편입 가능 금액 = ADV × participation_rate",
+    "스프레드 대체지표((high-low)/close), Amihud, zero-return/zero-volume proxy"
+  ],
+  "normalized": {
+    "metrics": {
+      "daily_record_count": 1333,
+      "latest_trade_date": "2026-06-12",
+      "latest_close": 290000.0,
+      "latest_volume": 136586,
+      "latest_trading_value_krw": 39609940000.0,
+      "adv_20d_krw": 24433358000.0,
+      "adv_60d_krw": 22471622100.0,
+      "adv_120d_krw": 20937463880.833332,
+      "avg_volume_20d": 87806.9,
+      "avg_volume_60d": 82689.9,
+      "volatility_20d": 1.056380668184903,
+      "volatility_60d": 0.8444822554328629,
+      "volatility_120d": 0.8847990227759672,
+      "mdd_1y": -0.6393577603952245,
+      "latest_market_cap_krw": 3242030640000.0,
+      "latest_shares_outstanding": 11179416,
+      "turnover_20d": 0.007854336934952594,
+      "hlc_spread_proxy_20d": 0.09379568080289927,
+      "zero_return_ratio_20d": 0.05,
+      "zero_volume_ratio_20d": 0.0,
+      "amihud_20d": 0.002206571567199553,
+      "participation_rate": 0.05,
+      "position_capacity_20d_krw": 1221667900.0,
+      "position_capacity_60d_krw": 1123581105.0,
+      "capacity_to_market_cap": 0.00037682182423791035,
+      "beta_1y": 1.169086622984326
+    },
+    "data_quality": {
+      "daily_record_count": 1333,
+      "adv_available": true,
+      "beta_available": true,
+      "market_cap_available": true,
+      "finance_fallback_used": true,
+      "validation_issues_count": 0
+    }
+  },
+  "validation_issues": [],
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "C:\\Agent_6.9\\data\\반도체\\티씨케이\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": []
+  },
+  "liquidity_router_bridge": {
+    "router_status": "FOUND",
+    "use_in_asset_management_portfolio_fit": true,
+    "use_in_jb_investment_recoverability": true,
+    "use_in_auditor_step_4_dma_reconciliation": true,
+    "liquidity_output_is_final_decision": false,
+    "key_metrics_for_downstream": [
+      "adv_20d_krw",
+      "adv_60d_krw",
+      "position_capacity_20d_krw",
+      "volatility_60d",
+      "mdd_1y",
+      "beta_1y",
+      "turnover_20d"
+    ]
+  },
+  "decision_label_scope": "liquidity_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "output_files": {
+    "manifest_json": "C:\\Agent_6.9\\data\\반도체\\티씨케이\\liquidity\\intake\\liquidity_intake_manifest.json",
+    "raw_json": "C:\\Agent_6.9\\data\\반도체\\티씨케이\\liquidity\\intake\\liquidity_raw.json",
+    "daily_ohlcv_csv": "C:\\Agent_6.9\\data\\반도체\\티씨케이\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+    "metrics_csv": "C:\\Agent_6.9\\data\\반도체\\티씨케이\\liquidity\\intake\\liquidity_metrics.csv"
+  },
+  "source_policy": {
+    "primary_source": "KRX daily OHLCV and market cap via pykrx when available",
+    "fallback_source": "yfinance OHLCV plus Finance Intake stock CSV for shares/market-cap bridge",
+    "no_imputed_final_decision": true
+  }
+}

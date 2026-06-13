@@ -1,0 +1,69 @@
+{
+  "agent": "market_agent",
+  "status": "READY_WITH_MARKET_INTAKE",
+  "created_at": "2026-06-12T20:09:20",
+  "company": "DB하이텍",
+  "company_dir": "dbhitek",
+  "field": "반도체",
+  "domain_label": "positive",
+  "domain_signal": 0.48,
+  "input_manifest_count": 13,
+  "market_primary_files": {
+    "market_price_timeseries_csv": "data/반도체/DB하이텍/market/intake/market_price_timeseries.csv",
+    "market_metrics_csv": "data/반도체/DB하이텍/market/intake/market_metrics.csv",
+    "market_attention_events_csv": "data/반도체/DB하이텍/market/intake/market_attention_events.csv",
+    "market_normalized_json": "data/반도체/DB하이텍/market/intake/market_normalized.json",
+    "market_source_map_json": "data/반도체/DB하이텍/market/intake/market_source_map.json"
+  },
+  "market_csv_input_context": {
+    "csv_enrichment_version": "market_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "price_timeseries_csv": "data/반도체/DB하이텍/market/intake/market_price_timeseries.csv",
+      "metrics_csv": "data/반도체/DB하이텍/market/intake/market_metrics.csv",
+      "attention_events_csv": "data/반도체/DB하이텍/market/intake/market_attention_events.csv"
+    },
+    "market_metrics_loaded_count": 18,
+    "price_series_features": {
+      "price_history_rows": 1330,
+      "last_close": 174300.0,
+      "return_1m": 0.05126658624849223,
+      "return_3m": 1.0505882352941178,
+      "return_6m": 1.6570121951219514,
+      "return_12m": 3.4578005115089514,
+      "moving_average_gap_20d": -0.008222140032433378,
+      "moving_average_gap_60d": 0.2862835776837549,
+      "trading_value_ma20": 143415983880.0,
+      "trading_value_ma60": 99051082181.66667,
+      "beta_120d": 1.0798613194673388,
+      "corr_120d": 0.57798188061438
+    },
+    "attention_features": {
+      "attention_source_status": "csv_events_loaded",
+      "news_count_30d": 1,
+      "news_count_90d": 1,
+      "attention_event_rows": 1,
+      "attention_spike_30d": false,
+      "abnormal_attention_flag": false
+    },
+    "mapped_values": {
+      "return_1m": 0.0512665862484922,
+      "return_3m": 1.0505882352941178,
+      "return_6m": 1.6811424129776982,
+      "return_12m": 3.498284895812436,
+      "relative_return_vs_benchmark_3m_as_peer_proxy": 0.6025147525784702,
+      "ma20_gap": -0.0082221400324333,
+      "ma60_gap": 0.2862835776837549,
+      "beta_120d": 1.0683726084893506,
+      "corr_120d": 0.5995960153109827,
+      "trading_value_ma20": 143415983880.0,
+      "trading_value_ma60": 99051082181.66669
+    }
+  },
+  "output_files": {
+    "packet_json": "data/반도체/DB하이텍/market/market_agent_packet.json",
+    "summary_json": "data/반도체/DB하이텍/market/market_agent_summary.json",
+    "packet_md": "data/반도체/DB하이텍/market/market_agent_packet.md",
+    "compat_packet_json": "data/반도체/DB하이텍/market/dbhitek_market_agent_packet.json"
+  },
+  "decision_label_scope": "market_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
+}

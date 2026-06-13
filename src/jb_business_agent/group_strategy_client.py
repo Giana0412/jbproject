@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 try:
-    from common.data_paths import DATA_DIR, field_dir, normalize_field_name, safe_name
+    from common.data_paths import DATA_DIR, field_dir, normalize_field_name, safe_name, company_root as canonical_company_root
 except Exception:  # pragma: no cover
     DATA_DIR = Path.cwd() / "data"
 
@@ -146,13 +146,18 @@ def _write_markdown(path: Path, payload: Mapping[str, Any]) -> None:
 
 
 def _company_root(company_dir: str, field: str) -> Path:
-    return field_dir(field, create=True) / safe_name(company_dir, company_dir or "company")
+    try:
+        return canonical_company_root(company_dir, field=field, create=True)
+    except Exception:
+        return field_dir(field, create=True) / safe_name(company_dir, company_dir or "company")
 
 
 def _candidate_roots(company_dir: str, company: str, field: str) -> list[Path]:
     direct_roots = [
         _company_root(company_dir, field),
         field_dir(field, create=True) / safe_name(company, company or company_dir),
+        # Legacy slug folder fallback.
+        field_dir(field, create=False) / safe_name(company_dir, company_dir or company),
     ]
     # Some packaged datasets contain encoded Korean field/company directories.
     # Keep these as read-only fallback roots so the client can still summarize

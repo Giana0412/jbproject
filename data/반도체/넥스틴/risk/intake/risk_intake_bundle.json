@@ -4,19 +4,50 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:33:52",
+  "created_at": "2026-06-12T18:51:55",
   "company": {
     "name": "넥스틴",
     "company_dir": "nextin",
     "stock_code": "348210",
     "ticker": "348210.KQ",
-    "market": "KOSDAQ",
+    "market": "",
     "field": "반도체"
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/넥스틴/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/넥스틴/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -516,13 +547,13 @@
       "stock_code": "348210",
       "disclosure_rows_count": 238,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 3,
         "business_doc_candidates": 5,
         "risk_title_doc_candidates": 24,
         "quarterly_doc_candidates": 9,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -556,68 +587,45 @@
           "text_chars": 11935
         },
         {
-          "rcept_no": "20250814003642",
-          "report_nm": "[기재정정]사업보고서 (2024.12)",
-          "status": "text_extracted",
-          "text_chars": 11850
-        },
-        {
           "rcept_no": "20260324000999",
           "report_nm": "주식매수선택권부여에관한신고",
           "status": "text_extracted",
           "text_chars": 1994
         },
         {
+          "rcept_no": "20250814003642",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "status": "text_extracted",
+          "text_chars": 11850
+        },
+        {
           "rcept_no": "20250324000904",
           "report_nm": "주식매수선택권부여에관한신고",
           "status": "text_extracted",
           "text_chars": 1997
-        },
-        {
-          "rcept_no": "20241022900485",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "status": "text_extracted",
-          "text_chars": 1637
-        },
-        {
-          "rcept_no": "20241014900537",
-          "report_nm": "[기재정정]최대주주변경              ",
-          "status": "text_extracted",
-          "text_chars": 3083
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -642,8 +650,8 @@
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -659,7 +667,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 19,
+      "value": 18,
       "risk_label": "caution",
       "hard_gate_count": 0,
       "elevated_count": 3,
@@ -675,28 +683,28 @@
     },
     "unfaithful_disclosure_direct_evidence": {
       "status": "직접_evidence_확인",
-      "value": 6,
+      "value": 2,
       "interpretation": "elevated_risk_evidence_found"
     },
     "trading_halt_warning_direct_evidence": {
-      "status": "직접_evidence_확인",
-      "value": 1,
-      "interpretation": "watch_keyword_or_source_ref_found"
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
       "status": "실제_제재_evidence_재검증필요",
-      "value": 3,
+      "value": 2,
       "risk_label": "caution",
       "hard_gate_count": 0,
-      "elevated_count": 2,
+      "elevated_count": 1,
       "note": "제재 등과 관련된 사항 같은 목차/섹션 제목은 caution으로 올리지 않고 watch/neutral로만 기록한다."
     },
     "audit_internal_control_standard_phrase_filter": {
@@ -1199,31 +1207,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1235,38 +1221,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -2612,6 +2569,71 @@
     },
     {
       "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 주식매수선택권",
+      "date": "20260324",
+      "rcept_no": "20260324000999",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
+      "snippet": "주식매수선택권 부여에 관한 신고 6.0 넥스틴 주식매수선택권 부여에 관한 신고 금융위원회/한국거래소 귀중 2026년 3월 24일 회 사 명 : 주식회사 넥스틴 대 표 이 사 : 박 태 훈 본 점 소 재 지 : 경기도 화성시 동탄산단9길 23-12 (전 화) 031-629-2300 (홈페이지)http:// www.ne",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260324000999",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260324",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 행사가액",
+      "date": "20260324",
+      "rcept_no": "20260324000999",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
+      "snippet": "과거 2개월, 1개월 및 1주일간의 종가를 거래량으로 가중산술평균한 각 산정금액의 산술평균 가격으로 산정 함.(3) 상기 4. '부여방법'과 관련하여, 주식매수선택권의 권리 행사시에는 이사회 결의를 통해 아래 중 하나의 방법을 회사에서 선택 예정임. ① 신주 교부, ② 자기주식 교부, ③ 차액 보상 (행사가액이 행사 시의 주식 실질가액보다낮을 경우에는 차액 또는 차액 상당 자기주식을 교부)(4) 상기 5. '이사회결의일'과 관련하여, 본 이사회 결의일은 주주총회소집결의 이사회의 주식매수선택권의 부여의 건 안건 상정에 관한 이사회일 입니다. (5) 행사가격 조정에 관한 사항상기 해당 주식매수선택권은 부여 이후",
+      "matched_keywords": [
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260324000999",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260324",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
+        },
+        "keyword": "행사가액"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
       "metric_key": "restatement_correction_events",
       "event_type": "document_text_snippet",
       "title": "[기재정정]사업보고서 (2024.12) / 정정 전",
@@ -2750,71 +2772,6 @@
       "metric_key": "financing_overhang_events",
       "event_type": "document_text_snippet",
       "title": "주식매수선택권부여에관한신고 / 주식매수선택권",
-      "date": "20260324",
-      "rcept_no": "20260324000999",
-      "report_nm": "주식매수선택권부여에관한신고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
-      "snippet": "주식매수선택권 부여에 관한 신고 6.0 넥스틴 주식매수선택권 부여에 관한 신고 금융위원회/한국거래소 귀중 2026년 3월 24일 회 사 명 : 주식회사 넥스틴 대 표 이 사 : 박 태 훈 본 점 소 재 지 : 경기도 화성시 동탄산단9길 23-12 (전 화) 031-629-2300 (홈페이지)http:// www.ne",
-      "matched_keywords": [
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260324000999",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "주식매수선택권부여에관한신고",
-          "flr_nm": "넥스틴",
-          "rcept_dt": "20260324",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
-        },
-        "keyword": "주식매수선택권"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "주식매수선택권부여에관한신고 / 행사가액",
-      "date": "20260324",
-      "rcept_no": "20260324000999",
-      "report_nm": "주식매수선택권부여에관한신고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
-      "snippet": "과거 2개월, 1개월 및 1주일간의 종가를 거래량으로 가중산술평균한 각 산정금액의 산술평균 가격으로 산정 함.(3) 상기 4. '부여방법'과 관련하여, 주식매수선택권의 권리 행사시에는 이사회 결의를 통해 아래 중 하나의 방법을 회사에서 선택 예정임. ① 신주 교부, ② 자기주식 교부, ③ 차액 보상 (행사가액이 행사 시의 주식 실질가액보다낮을 경우에는 차액 또는 차액 상당 자기주식을 교부)(4) 상기 5. '이사회결의일'과 관련하여, 본 이사회 결의일은 주주총회소집결의 이사회의 주식매수선택권의 부여의 건 안건 상정에 관한 이사회일 입니다. (5) 행사가격 조정에 관한 사항상기 해당 주식매수선택권은 부여 이후",
-      "matched_keywords": [
-        "주식매수선택권",
-        "행사가액"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260324000999",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "주식매수선택권부여에관한신고",
-          "flr_nm": "넥스틴",
-          "rcept_dt": "20260324",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
-        },
-        "keyword": "행사가액"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "주식매수선택권부여에관한신고 / 주식매수선택권",
       "date": "20250324",
       "rcept_no": "20250324000904",
       "report_nm": "주식매수선택권부여에관한신고",
@@ -2873,336 +2830,6 @@
           "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904"
         },
         "keyword": "행사가액"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "sanction",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 제재",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함. * 불성실공시 내용별 사유발생일 및 공시일은 아래와 같음 1. 유상증자결정(제3자배정) 철회(공시번복) - 원공시일 : '24.06.21 - 공 시 일 : '24.07.30 2. 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등(공시번복) - 사유발생일 : '24.06.21 - 공",
-      "matched_keywords": [
-        "제재"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "제재"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 불성실공시",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "oration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일",
-      "matched_keywords": [
-        "불성실공시",
-        "공시번복"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "불성실공시"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 공시번복",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "adding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정",
-      "matched_keywords": [
-        "불성실공시",
-        "공시번복"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "공시번복"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 벌점",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정유예 여부 해당 3. 근거규정 코스닥시장 공시규정 제28조 및 제32조 4. 기타 *동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함",
-      "matched_keywords": [
-        "불성실공시",
-        "벌점",
-        "제재금"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "벌점"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 제재금",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함. * 불성실공시 내용별 사유발생일 및 공시일은 아래와 같음 1. 유상증자결정(제3자배정) 철회(공시번복) - 원공시일 : '24.06.21 - 공 시 일 : '24.07.30 2. 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등(공시번복) - 사유발생일 : '24.06.21 - 공 시",
-      "matched_keywords": [
-        "불성실공시",
-        "공시번복",
-        "벌점",
-        "제재금"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "제재금"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 유상증자",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "ht: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정유예 여부 해당 3",
-      "matched_keywords": [
-        "유상증자",
-        "제3자배정"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "유상증자"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 제3자배정",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정유예 여부 해당 3. 근거규정 코",
-      "matched_keywords": [
-        "유상증자",
-        "제3자배정"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "제3자배정"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]최대주주변경               / 정정신고",
-      "date": "20241014",
-      "rcept_no": "20241014900537",
-      "report_nm": "[기재정정]최대주주변경              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537",
-      "snippet": "nput{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/최대주주변경/(2024.10.14)최대주주변경 정정신고(보고) 정정일자 2024-10-14 1. 정정관련 공시서류 최대주주 변경 2. 정정관련 공시서류제출일 2024-10-10 3. 정정사유 단순오기 4. 정정사항 정정항목 정정전 정정후 [세부변경내역] 中 에이피시스템(주) 변경전 주식수 487,000 478,000 - 최대주주 변경 1. 변경내용 변경전",
-      "matched_keywords": [
-        "정정신고"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241014900537",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "[기재정정]최대주주변경              ",
-          "flr_nm": "넥스틴",
-          "rcept_dt": "20241014",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
-        },
-        "keyword": "정정신고"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]최대주주변경               / 감사의견",
-      "date": "20241014",
-      "rcept_no": "20241014900537",
-      "report_nm": "[기재정정]최대주주변경              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537",
-      "snippet": "스 상장(코스닥) - 2001-12-04 - - 2. 주요 재무사항 등 (단위 : 백만원) 해당 사업연도 2023년 결산기 12월 자산총계 571,136 자본금 7,641 부채총계 249,759 매출액 533,579 자본총계 321,376 당기순손익 60,034 외부감사인 삼일회계법인 휴업 여부 아니오 감사의견 적정 폐업 여부 아니오 3. 당해 상장법인과의 관계 - 상장법인과 최대주주(법인)와의 관계 최대주주의 계열회사 - 상장법인의 임원 등과 최대주주(법인)와의 관계 성명 최대주주(법인)와의 관계 - - - 4. 당해 상장법인과의 최대주주(법인)간 최근 3년 거래내역(일상적 거래 제외) 구분 거래 내역 당해",
-      "matched_keywords": [
-        "감사의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241014900537",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "[기재정정]최대주주변경              ",
-          "flr_nm": "넥스틴",
-          "rcept_dt": "20241014",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "trading_halt_warning",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]최대주주변경               / 상장폐지",
-      "date": "20241014",
-      "rcept_no": "20241014900537",
-      "report_nm": "[기재정정]최대주주변경              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537",
-      "snippet": "플레이, 2차전지를 포함한 신재생 에너지장비를 생산하는 종합장비회사 - 최대주주ㆍ대표이사ㆍ대표집행임원 현황 및 지분정보 구분 성명 소유 주식수(주) 지분율(%) 최대주주 (주)에이피에스 3,820,369 25.0 대표이사 정기로 - - - 최대주주ㆍ대표이사ㆍ대표집행임원의 임원 경력 성명 회사명 상장여부 상장폐지일 (상장폐지된 법인의 경우) 직위 입사연월일 퇴사연월일 비고 정기로 (주)에이피에스 상장(코스닥) - 대표이사 1994-09-15 - - - 최대주주ㆍ대표이사ㆍ대표집행임원의 상장법인 최대주주 이력 성명 회사명 상장여부 상장폐지일 (상장폐지된 법인의 경우) 최대주주에 해당하는 기간 비고 시작일 종료일 정",
-      "matched_keywords": [
-        "상장폐지",
-        "상장폐지"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241014900537",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "[기재정정]최대주주변경              ",
-          "flr_nm": "넥스틴",
-          "rcept_dt": "20241014",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
-        },
-        "keyword": "상장폐지"
       }
     }
   ],
@@ -3382,179 +3009,12 @@
         "rm": "",
         "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364"
       }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "sanction",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 제재",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함. * 불성실공시 내용별 사유발생일 및 공시일은 아래와 같음 1. 유상증자결정(제3자배정) 철회(공시번복) - 원공시일 : '24.06.21 - 공 시 일 : '24.07.30 2. 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등(공시번복) - 사유발생일 : '24.06.21 - 공",
-      "matched_keywords": [
-        "제재"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "제재"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 불성실공시",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "oration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일",
-      "matched_keywords": [
-        "불성실공시",
-        "공시번복"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "불성실공시"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 공시번복",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "adding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정",
-      "matched_keywords": [
-        "불성실공시",
-        "공시번복"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "공시번복"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 벌점",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정유예 여부 해당 3. 근거규정 코스닥시장 공시규정 제28조 및 제32조 4. 기타 *동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함",
-      "matched_keywords": [
-        "불성실공시",
-        "벌점",
-        "제재금"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "벌점"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "unfaithful_disclosure",
-      "event_type": "document_text_snippet",
-      "title": "불성실공시법인미지정              (지정유예) / 제재금",
-      "date": "20241022",
-      "rcept_no": "20241022900485",
-      "report_nm": "불성실공시법인미지정              (지정유예)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-      "snippet": "동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함. * 불성실공시 내용별 사유발생일 및 공시일은 아래와 같음 1. 유상증자결정(제3자배정) 철회(공시번복) - 원공시일 : '24.06.21 - 공 시 일 : '24.07.30 2. 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등(공시번복) - 사유발생일 : '24.06.21 - 공 시",
-      "matched_keywords": [
-        "불성실공시",
-        "공시번복",
-        "벌점",
-        "제재금"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "elevated",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20241022900485",
-          "corp_code": "01080252",
-          "corp_name": "넥스틴",
-          "stock_code": "348210",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "flr_nm": "코스닥시장본부",
-          "rcept_dt": "20241022",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-        },
-        "keyword": "제재금"
-      }
     }
   ],
   "metric_snapshots": [
     {
       "name": "audit_opinion",
-      "value": 7,
+      "value": 6,
       "unit": "events_or_snippets",
       "period": "20260316",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -3756,38 +3216,6 @@
             },
             "keyword": "내부회계관리제도"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "audit_opinion",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]최대주주변경               / 감사의견",
-          "date": "20241014",
-          "rcept_no": "20241014900537",
-          "report_nm": "[기재정정]최대주주변경              ",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537",
-          "snippet": "스 상장(코스닥) - 2001-12-04 - - 2. 주요 재무사항 등 (단위 : 백만원) 해당 사업연도 2023년 결산기 12월 자산총계 571,136 자본금 7,641 부채총계 249,759 매출액 533,579 자본총계 321,376 당기순손익 60,034 외부감사인 삼일회계법인 휴업 여부 아니오 감사의견 적정 폐업 여부 아니오 3. 당해 상장법인과의 관계 - 상장법인과 최대주주(법인)와의 관계 최대주주의 계열회사 - 상장법인의 임원 등과 최대주주(법인)와의 관계 성명 최대주주(법인)와의 관계 - - - 4. 당해 상장법인과의 최대주주(법인)간 최근 3년 거래내역(일상적 거래 제외) 구분 거래 내역 당해",
-          "matched_keywords": [
-            "감사의견"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241014900537",
-              "corp_code": "01080252",
-              "corp_name": "넥스틴",
-              "stock_code": "348210",
-              "report_nm": "[기재정정]최대주주변경              ",
-              "flr_nm": "넥스틴",
-              "rcept_dt": "20241014",
-              "rm": "코",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
-            },
-            "keyword": "감사의견"
-          }
         }
       ],
       "missing": false,
@@ -3932,7 +3360,7 @@
     },
     {
       "name": "sanction",
-      "value": 3,
+      "value": 2,
       "unit": "events_or_snippets",
       "period": "20241022",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -3994,38 +3422,6 @@
             "rm": "코",
             "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "sanction",
-          "event_type": "document_text_snippet",
-          "title": "불성실공시법인미지정              (지정유예) / 제재",
-          "date": "20241022",
-          "rcept_no": "20241022900485",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-          "snippet": "동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함. * 불성실공시 내용별 사유발생일 및 공시일은 아래와 같음 1. 유상증자결정(제3자배정) 철회(공시번복) - 원공시일 : '24.06.21 - 공 시 일 : '24.07.30 2. 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등(공시번복) - 사유발생일 : '24.06.21 - 공",
-          "matched_keywords": [
-            "제재"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "elevated",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241022900485",
-              "corp_code": "01080252",
-              "corp_name": "넥스틴",
-              "stock_code": "348210",
-              "report_nm": "불성실공시법인미지정              (지정유예)",
-              "flr_nm": "코스닥시장본부",
-              "rcept_dt": "20241022",
-              "rm": "코",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-            },
-            "keyword": "제재"
-          }
         }
       ],
       "missing": false,
@@ -4033,15 +3429,14 @@
       "risk_label": "caution",
       "risk_signal": -0.6,
       "matched_keywords": [
-        "불성실공시",
-        "제재"
+        "불성실공시"
       ],
       "hard_gate_count": 0,
-      "elevated_count": 2
+      "elevated_count": 1
     },
     {
       "name": "unfaithful_disclosure",
-      "value": 6,
+      "value": 2,
       "unit": "events_or_snippets",
       "period": "20241022",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4103,141 +3498,6 @@
             "rcept_dt": "20240927",
             "rm": "코",
             "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "unfaithful_disclosure",
-          "event_type": "document_text_snippet",
-          "title": "불성실공시법인미지정              (지정유예) / 불성실공시",
-          "date": "20241022",
-          "rcept_no": "20241022900485",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-          "snippet": "oration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일",
-          "matched_keywords": [
-            "불성실공시",
-            "공시번복"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "elevated",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241022900485",
-              "corp_code": "01080252",
-              "corp_name": "넥스틴",
-              "stock_code": "348210",
-              "report_nm": "불성실공시법인미지정              (지정유예)",
-              "flr_nm": "코스닥시장본부",
-              "rcept_dt": "20241022",
-              "rm": "코",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-            },
-            "keyword": "불성실공시"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "unfaithful_disclosure",
-          "event_type": "document_text_snippet",
-          "title": "불성실공시법인미지정              (지정유예) / 공시번복",
-          "date": "20241022",
-          "rcept_no": "20241022900485",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-          "snippet": "adding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/불성실공시법인미지정/(2024.10.22)불성실공시법인미지정(지정유예) 불성실공시법인미지정 1. 불성실공시법인 지정예고내역 불성실공시 유형 공시번복 내용 - 유상증자결정(제3자배정) 철회 - 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정",
-          "matched_keywords": [
-            "불성실공시",
-            "공시번복"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "elevated",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241022900485",
-              "corp_code": "01080252",
-              "corp_name": "넥스틴",
-              "stock_code": "348210",
-              "report_nm": "불성실공시법인미지정              (지정유예)",
-              "flr_nm": "코스닥시장본부",
-              "rcept_dt": "20241022",
-              "rm": "코",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-            },
-            "keyword": "공시번복"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "unfaithful_disclosure",
-          "event_type": "document_text_snippet",
-          "title": "불성실공시법인미지정              (지정유예) / 벌점",
-          "date": "20241022",
-          "rcept_no": "20241022900485",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-          "snippet": "소 등 원공시일 2024-06-21 공시일 2024-07-30 지정예고일 2024-09-27 2. 불성실공시법인 미지정 내역 결정일 2024-10-22 미지정 사유 불성실공시법인 지정유예 - 불성실공시법인 지정유예 여부 해당 3. 근거규정 코스닥시장 공시규정 제28조 및 제32조 4. 기타 *동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함",
-          "matched_keywords": [
-            "불성실공시",
-            "벌점",
-            "제재금"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "elevated",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241022900485",
-              "corp_code": "01080252",
-              "corp_name": "넥스틴",
-              "stock_code": "348210",
-              "report_nm": "불성실공시법인미지정              (지정유예)",
-              "flr_nm": "코스닥시장본부",
-              "rcept_dt": "20241022",
-              "rm": "코",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-            },
-            "keyword": "벌점"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "unfaithful_disclosure",
-          "event_type": "document_text_snippet",
-          "title": "불성실공시법인미지정              (지정유예) / 제재금",
-          "date": "20241022",
-          "rcept_no": "20241022900485",
-          "report_nm": "불성실공시법인미지정              (지정유예)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
-          "snippet": "동사의 부과벌점은 7.0점이나, 6개월간 불성실공시법인으로 지정예고되지 않을 조건으로 불성실공시법인 지정을 유예함. 이 경우 6개월 동안에 새로이 불성실공시법인으로 지정예고되는 경우에는 불성실공시법인으로 지정되는 날을 기준으로 지정을 유예한 건에 대하여 불성실공시법인으로 지정하고 유예된 벌점 및 공시위반제재금을 부과함. * 불성실공시 내용별 사유발생일 및 공시일은 아래와 같음 1. 유상증자결정(제3자배정) 철회(공시번복) - 원공시일 : '24.06.21 - 공 시 일 : '24.07.30 2. 최대주주 변경을 수반하는 주식 양수도 계약 해제·취소 등(공시번복) - 사유발생일 : '24.06.21 - 공 시",
-          "matched_keywords": [
-            "불성실공시",
-            "공시번복",
-            "벌점",
-            "제재금"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "elevated",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241022900485",
-              "corp_code": "01080252",
-              "corp_name": "넥스틴",
-              "stock_code": "348210",
-              "report_nm": "불성실공시법인미지정              (지정유예)",
-              "flr_nm": "코스닥시장본부",
-              "rcept_dt": "20241022",
-              "rm": "코",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
-            },
-            "keyword": "제재금"
           }
         }
       ],
@@ -4247,67 +3507,29 @@
       "risk_signal": -0.6,
       "matched_keywords": [
         "공시번복",
-        "벌점",
-        "불성실공시",
-        "제재금"
+        "불성실공시"
       ],
       "hard_gate_count": 0,
-      "elevated_count": 6
+      "elevated_count": 2
     },
     {
       "name": "trading_halt_warning",
-      "value": 1,
+      "value": 0,
       "unit": "events_or_snippets",
-      "period": "20241014",
+      "period": "collection_window",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
-      "source_refs": [
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "trading_halt_warning",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]최대주주변경               / 상장폐지",
-          "date": "20241014",
-          "rcept_no": "20241014900537",
-          "report_nm": "[기재정정]최대주주변경              ",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537",
-          "snippet": "플레이, 2차전지를 포함한 신재생 에너지장비를 생산하는 종합장비회사 - 최대주주ㆍ대표이사ㆍ대표집행임원 현황 및 지분정보 구분 성명 소유 주식수(주) 지분율(%) 최대주주 (주)에이피에스 3,820,369 25.0 대표이사 정기로 - - - 최대주주ㆍ대표이사ㆍ대표집행임원의 임원 경력 성명 회사명 상장여부 상장폐지일 (상장폐지된 법인의 경우) 직위 입사연월일 퇴사연월일 비고 정기로 (주)에이피에스 상장(코스닥) - 대표이사 1994-09-15 - - - 최대주주ㆍ대표이사ㆍ대표집행임원의 상장법인 최대주주 이력 성명 회사명 상장여부 상장폐지일 (상장폐지된 법인의 경우) 최대주주에 해당하는 기간 비고 시작일 종료일 정",
-          "matched_keywords": [
-            "상장폐지",
-            "상장폐지"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20241014900537",
-              "corp_code": "01080252",
-              "corp_name": "넥스틴",
-              "stock_code": "348210",
-              "report_nm": "[기재정정]최대주주변경              ",
-              "flr_nm": "넥스틴",
-              "rcept_dt": "20241014",
-              "rm": "코",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
-            },
-            "keyword": "상장폐지"
-          }
-        }
-      ],
-      "missing": false,
-      "interpretation": "watch_keyword_or_source_ref_found",
-      "risk_label": "neutral",
-      "risk_signal": -0.2,
-      "matched_keywords": [
-        "상장폐지"
-      ],
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
       "hard_gate_count": 0,
       "elevated_count": 0
     },
     {
       "name": "restatement_correction_events",
-      "value": 19,
+      "value": 18,
       "unit": "events_or_snippets",
       "period": "20260323",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4611,7 +3833,6 @@
         "기재정정",
         "정정 전",
         "정정 후",
-        "정정신고",
         "첨부정정"
       ],
       "hard_gate_count": 0,
@@ -4739,7 +3960,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 20,
+      "value": 18,
       "unit": "events_or_snippets",
       "period": "20260324",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5061,17 +4282,16 @@
   "domain_preview": {
     "domain_label": "caution",
     "domain_signal": -0.65,
-    "summary": "elevated risk evidence 11건이 확인되었습니다(sanction, unfaithful_disclosure, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "summary": "elevated risk evidence 6건이 확인되었습니다(sanction, unfaithful_disclosure, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
     "is_final_decision": false,
     "final_decision_owner": "risk_agent/auditor/chair"
   },
   "key_findings": [
-    "elevated risk evidence 11건이 확인되었습니다(sanction, unfaithful_disclosure, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "elevated risk evidence 6건이 확인되었습니다(sanction, unfaithful_disclosure, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 19건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 18건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
     "내부회계관리제도 실제 취약점 관련 이벤트 3건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
@@ -5082,17 +4302,20 @@
     "불성실공시법인지정예고              (공시번복 2건)"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: litigation"
+    "직접 evidence가 없는 risk metric 확인 필요: litigation, trading_halt_warning",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
-    "litigation"
+    "litigation",
+    "trading_halt_warning"
   ],
   "dma_inputs_preview": {
-    "data_coverage": 0.8889,
+    "data_coverage": 0.7778,
     "source_authority_score": 0.95,
     "recency_score": 1.0,
     "conflict_count": 0,
-    "missing_critical_count": 1
+    "missing_critical_count": 2
   },
   "responsibility_boundary": {
     "collects_company_universe_risk": true,
@@ -5103,6 +4326,7 @@
     "bundle_json": "data/반도체/넥스틴/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/넥스틴/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/넥스틴/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/넥스틴/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/넥스틴/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/넥스틴/risk/intake/risk_intake_manifest.json"
   }
 }

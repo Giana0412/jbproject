@@ -1,0 +1,268 @@
+{
+  "agent": "risk",
+  "intake": "risk_intake",
+  "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
+  "status": "RISK_INTAKE_READY",
+  "created_at": "2026-06-12T18:50:36",
+  "field": "반도체",
+  "company": {
+    "name": "어보브반도체",
+    "company_dir": "abov",
+    "stock_code": "102120",
+    "ticker": "102120.KQ",
+    "market": "",
+    "field": "반도체"
+  },
+  "collection_window": {
+    "start_date": "20210101",
+    "end_date": "20260612"
+  },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/어보브반도체/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/어보브반도체/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "counts": {
+    "events": 56,
+    "hard_gate_events": 0,
+    "elevated_events": 4,
+    "metric_snapshots": 9,
+    "source_refs": 43,
+    "missing_metrics": 4
+  },
+  "domain_preview": {
+    "domain_label": "caution",
+    "domain_signal": -0.65,
+    "summary": "elevated risk evidence 4건이 확인되었습니다(restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "is_final_decision": false,
+    "final_decision_owner": "risk_agent/auditor/chair"
+  },
+  "collection_status": {
+    "dart": {
+      "enabled": true,
+      "api_key_present": true,
+      "status": "success",
+      "corp_code_resolution": {
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
+        "live_download_error": null,
+        "refresh_corp_code_cache": false,
+        "lookup_status": "success",
+        "lookup_source": "stock_code",
+        "input_company": "어보브반도체",
+        "input_stock_code": "102120",
+        "resolved_corp_code": "00591441",
+        "resolved_corp_name": "어보브반도체",
+        "resolved_stock_code": "102120"
+      },
+      "corp_code": "00591441",
+      "company": "어보브반도체",
+      "stock_code": "102120",
+      "disclosure_rows_count": 143,
+      "used_disclosure_rows_count": 120,
+      "document_candidates_count": 8,
+      "document_selection_stats": {
+        "audit_doc_candidates": 5,
+        "business_doc_candidates": 6,
+        "risk_title_doc_candidates": 16,
+        "quarterly_doc_candidates": 13,
+        "selected_document_count": 8
+      },
+      "document_status": [
+        {
+          "rcept_no": "20260318902502",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3284
+        },
+        {
+          "rcept_no": "20250318901650",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3281
+        },
+        {
+          "rcept_no": "20240320902125",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3266
+        },
+        {
+          "rcept_no": "20230320901041",
+          "report_nm": "감사보고서제출",
+          "status": "text_extracted",
+          "text_chars": 3198
+        },
+        {
+          "rcept_no": "20260319000019",
+          "report_nm": "사업보고서 (2025.12)",
+          "status": "text_extracted",
+          "text_chars": 44406
+        },
+        {
+          "rcept_no": "20250318001346",
+          "report_nm": "사업보고서 (2024.12)",
+          "status": "text_extracted",
+          "text_chars": 46301
+        },
+        {
+          "rcept_no": "20260313000423",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "status": "text_extracted",
+          "text_chars": 26420
+        },
+        {
+          "rcept_no": "20260219002676",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "status": "text_extracted",
+          "text_chars": 1561
+        }
+      ]
+    },
+    "kind": {
+      "status": "source_ref_only",
+      "target_count": 2,
+      "fetch_pages": false,
+      "status_rows": [
+        {
+          "reference_name": "KIND 투자주의·투자경고·투자위험종목",
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
+        },
+        {
+          "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
+        }
+      ]
+    },
+    "kind_dynamic": {
+      "status": "not_run",
+      "enabled": false
+    },
+    "local_warning_csv": {
+      "status": "verified_no_match",
+      "path": "C:\\Agent_6.9\\data\\_global_common\\투자경고종목.csv",
+      "matched_rows": 0
+    }
+  },
+  "quality_checks": {
+    "overall_collection_pipeline": {
+      "status": "정상",
+      "basis": "DART status가 success이면 corp_code, 공시목록, 본문 후보 수집이 연결된 상태로 본다."
+    },
+    "dart_corp_code_mapping": {
+      "status": "정상",
+      "corp_code": "00591441",
+      "resolved_corp_code": "00591441"
+    },
+    "dart_disclosure_list_collection": {
+      "status": "정상",
+      "used_disclosure_rows_count": 120,
+      "disclosure_rows_count": 143
+    },
+    "dart_document_text_extraction": {
+      "status": "정상",
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
+    },
+    "risk_source_ref_collection": {
+      "status": "정상",
+      "covered_metrics": [
+        "audit_opinion",
+        "going_concern",
+        "financing_overhang_events",
+        "restatement_correction_events",
+        "internal_control_weakness_events"
+      ],
+      "note": "감사의견/계속기업/소송/제재/희석 이벤트/정정공시/내부회계 실제 취약점 source_ref 또는 본문 watch snippet 수집 여부"
+    },
+    "restatement_correction_event_collection": {
+      "status": "정상_정보품질_정정공시_evidence_확인",
+      "value": 8,
+      "risk_label": "caution",
+      "hard_gate_count": 0,
+      "elevated_count": 4,
+      "note": "재무제표 재작성·정정공시는 내부통제 취약점 및 정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 단순 첨부/표기 정정은 watch로 제한하고, 재무제표·감사보고서·정기보고서·주요사항보고서 핵심 조건 정정은 elevated로 분류한다."
+    },
+    "internal_control_weakness_event_collection": {
+      "status": "정상_내부회계_실제취약점_evidence_확인",
+      "value": 4,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "내부회계관리제도 실제 취약점은 재무보고 부정위험·주가 급락위험·정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 비적정 등 여부 미해당/-/미기재 같은 표준 확인 문구는 watch로 제한하고, 실제 비적정·중대한 취약점·유의적 미비점만 elevated로 분류한다. hard_gate는 만들지 않는다."
+    },
+    "unfaithful_disclosure_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "trading_halt_warning_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "kind_dynamic_table_collection": {
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
+      "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
+    },
+    "sanction_actual_case_filter": {
+      "status": "정상_섹션제목은_watch_처리",
+      "value": 0,
+      "risk_label": "insufficient",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "제재 등과 관련된 사항 같은 목차/섹션 제목은 caution으로 올리지 않고 watch/neutral로만 기록한다."
+    },
+    "audit_internal_control_standard_phrase_filter": {
+      "status": "정상_표준문구는_watch_처리",
+      "note": "내부회계관리제도 비적정 등 여부가 미해당/미기재/-로 표시되는 표준 문구는 key_risks에 올리지 않고 watch로만 기록한다. 실제 비적정·중대한 취약점·유의적 미비점 문구가 있을 때만 elevated로 분류한다."
+    },
+    "regular_disclosure_noise_filter": {
+      "status": "정상_정기공시_단어내부오탐_watch처리",
+      "note": "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구 공시는 실제 소송·분쟁 사건이 아니므로 watch로 제한한다. 유무기소재/무기소재/소재LAB장처럼 단어 내부에 포함된 '기소'도 실제 형사기소 문맥이 없으면 watch로 처리한다."
+    },
+    "hard_gate_precision_filter": {
+      "status": "정상_기술적거래정지_확정사건분리",
+      "note": "v1.13 기준 hard_gate는 모회사 직접 횡령·배임혐의발생, 모회사 직접 영업정지, 국내 상장폐지/상장적격성 실질심사, 관리종목 지정, 불성실공시법인지정 확정, 실제 변형의견/계속기업 불확실성에 한정한다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지, 지정예고, 종속회사/자회사/해외시장 주요경영사항, 정기 하도급 공시, 단어 내부 기소 오탐은 hard_gate/elevated에서 제외 또는 완화한다."
+    }
+  },
+  "output_files": {
+    "bundle_json": "data/반도체/어보브반도체/risk/intake/risk_intake_bundle.json",
+    "bundle_md": "data/반도체/어보브반도체/risk/intake/risk_intake_bundle.md",
+    "events_csv": "data/반도체/어보브반도체/risk/intake/risk_source_events.csv",
+    "source_map_json": "data/반도체/어보브반도체/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/어보브반도체/risk/intake/risk_intake_manifest.json"
+  }
+}

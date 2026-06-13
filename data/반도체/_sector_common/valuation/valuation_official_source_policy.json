@@ -1,0 +1,29 @@
+{
+  "version": "valuation_official_source_policy_v1.0",
+  "created_at": "2026-06-11",
+  "source_priority": [
+    {
+      "rank": 1,
+      "name": "JB-VER2-feature-path-restructure valuation workbook/intake",
+      "purpose": "restore existing project valuation data without recomputation"
+    },
+    {
+      "rank": 2,
+      "name": "OpenDART/FSS periodic report financial statements",
+      "purpose": "official financial statements, shares, CB/BW, capital change and major issue disclosures",
+      "url": "https://opendart.fss.or.kr/"
+    },
+    {
+      "rank": 3,
+      "name": "KRX Data Marketplace / KRX price information",
+      "purpose": "listed stock price, market cap, trading value, listed shares",
+      "url": "https://data.krx.co.kr/"
+    },
+    {
+      "rank": 4,
+      "name": "Finance Intake CSV fallback",
+      "purpose": "same-project OpenDART/yfinance derived values used only when valuation CSV fields are empty"
+    }
+  ],
+  "missing_policy": "Do not fabricate numeric values. If no official or previous-pipeline value exists, write NO_OFFICIAL_VALUE."
+}

@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "넥스틴",
+    "company_dir": "nextin",
+    "stock_code": "348210",
+    "ticker": "348210.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 61400.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.113997,
+    "relative_return_vs_benchmark_1m": 0.013402,
+    "return_3m": -0.241975,
+    "relative_return_vs_benchmark_3m": -0.147168,
+    "return_6m": -0.133955,
+    "relative_return_vs_benchmark_6m": -0.238075,
+    "return_12m": 0.14936,
+    "relative_return_vs_benchmark_12m": -0.262638,
+    "ma20_gap": -0.040325,
+    "ma60_gap": -0.125398,
+    "trading_value_ma20": 8645859685.0,
+    "trading_value_ma60": 7053426486.666667,
+    "beta_120d": 1.211216,
+    "corr_120d": 0.791919,
+    "price_to_52w_high": -0.37665,
+    "price_to_52w_low": 0.497561
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.113997,
+      "return_3m": -0.241975,
+      "return_6m": -0.133955,
+      "return_12m": 0.14936
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.013402,
+      "relative_return_vs_benchmark_3m": -0.147168,
+      "relative_return_vs_benchmark_6m": -0.238075,
+      "relative_return_vs_benchmark_12m": -0.262638
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 8645859685.0,
+      "trading_value_ma60": 7053426486.666667
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.211216,
+      "corr_120d": 0.791919
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

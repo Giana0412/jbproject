@@ -4,19 +4,50 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:35:29",
+  "created_at": "2026-06-12T18:52:24",
   "company": {
     "name": "원익머트리얼즈",
     "company_dir": "wonik_materials",
     "stock_code": "104830",
     "ticker": "104830.KQ",
-    "market": "KOSDAQ",
+    "market": "",
     "field": "반도체"
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/원익머트리얼즈/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/원익머트리얼즈/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -516,13 +547,13 @@
       "stock_code": "104830",
       "disclosure_rows_count": 178,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 4,
         "business_doc_candidates": 4,
         "risk_title_doc_candidates": 16,
         "quarterly_doc_candidates": 10,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -562,12 +593,6 @@
           "text_chars": 214166
         },
         {
-          "rcept_no": "20240320000451",
-          "report_nm": "사업보고서 (2023.12)",
-          "status": "text_extracted",
-          "text_chars": 207628
-        },
-        {
           "rcept_no": "20260313000397",
           "report_nm": "[기재정정]의결권대리행사권유참고서류",
           "status": "text_extracted",
@@ -578,46 +603,29 @@
           "report_nm": "[기재정정]주주총회소집공고",
           "status": "text_extracted",
           "text_chars": 25541
-        },
-        {
-          "rcept_no": "20260213901842",
-          "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
-          "status": "text_extracted",
-          "text_chars": 3358
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -642,8 +650,8 @@
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -660,7 +668,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 19,
+      "value": 17,
       "risk_label": "caution",
       "hard_gate_count": 0,
       "elevated_count": 2,
@@ -668,7 +676,7 @@
     },
     "internal_control_weakness_event_collection": {
       "status": "정상_내부회계_실제취약점_evidence_확인",
-      "value": 11,
+      "value": 9,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -685,16 +693,16 @@
       "interpretation": "no_direct_evidence_in_collected_sources"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
       "status": "정상_섹션제목은_watch_처리",
-      "value": 5,
+      "value": 4,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -1140,31 +1148,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1176,38 +1162,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -3453,463 +3410,6 @@
       "source_type": "dart_api_document",
       "metric_key": "restatement_correction_events",
       "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 재작성",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "년초과20년이하 20년초과30년이하 30년초과 합 계 미상환 잔액 공모 - - - - - - - - - - 사모 - - - - - - - - - - 합계 - - - - - - - - - - 7-2. 증권의 발행을 통해 조달된 자금의 사용실적 해당사항 없습니다. 8. 기타 재무에 관한 사항 1. 재무제표 재작성 등 유의사항가. 재무제표 재작성해당사항 없습니다.나. 합병, 분할, 자산양수도, 영업양수도에 관한 사항해당사항 없습니다.다. 자산유동화와 관련한 자산매각의 회계처리 및 우발채무 등에 관한 사항해당사항 없습니다.라. 기타 재무제표 이용에 유의하여야 할 사항 (1) 대손충당금 설정현황- 계정과목별 대손충당",
-      "matched_keywords": [
-        "재작성"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "재작성",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 내부회계관리제도",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "제17기(전기) 안진회계법인 적정 - 관계기업투자손상검사 제16기(전전기) 한영회계법인 적정 - 현금창출단위손상검사 2. 감사용역 체결현황은 다음의 표에 따라 기재한다. 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제18기(당기) 안진회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운영실태 감사 350백만원 2,952시간 350백만원 2,760시간 제17기(전기) 안진회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운영실태 감사 290백만원 2,580시간 290백만원 2,883시간 제16기(전전기) 한영회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "내부회계관리제도",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 내부통제",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "3일 회사 : 내부회계그룹외 감사인감사 : 안진회계법인 서면보고 재무제표감사와 관련된 감사인의 책임, 감사결과보고 5. 회계감사인의 변경당사의 제17기 회계감사인은 한영회계법인에서 안진회계법인으로 변경되었습니다. 변경 사유는 【주식회사 등의 외부감사에 관한 법률】 제11조 2항에 의한 지정입니다. 2. 내부통제에 관한 사항 가. 회계감사인의 내부회계관리제도 감사 및 검토의견 사업연도 감사인 검토의견 지적사항 제18기(당기) 안진회계법인 [감사의견]회사의 내부회계관리제도는 2023년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 따라 중요성의 관점에서 효과적으로 설계 및 운영되고 있습니다. 해당",
-      "matched_keywords": [
-        "내부회계관리제도",
-        "내부통제"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "내부통제",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 감사의견",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "항 없습니다.6. 중요한 회계정책 및 추정에 관한 사항가. 동 공시서류의 첨부 서류인 감사보고서의 \"주석2. 재무제표 작성기준 및 유의적인 회계정책\"을 참고하시기 바랍니다. 나. 환경 및 종업원 등에 관한 사항 - 해당사항 없습니다.다. 법규상의 규제에 관한 사항- 해당사항 없습니다. V. 회계감사인의 감사의견 등 1. 외부감사에 관한 사항 1. 회계감사인의 명칭 및 감사의견(검토의견 포함한다. 이하 이 조에서 같다)을 다음의 표에 따라 기재한다. 사업연도 감사인 감사의견 강조사항 등 핵심감사사항 제18기(당기) 안진회계법인 적정 - 종속기업 금융보증부채의 후속측정 제17기(전기) 안진회계법인 적정 - 관계기",
-      "matched_keywords": [
-        "감사의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 내부회계관리제도",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "제17기(전기) 안진회계법인 적정 - 관계기업투자손상검사 제16기(전전기) 한영회계법인 적정 - 현금창출단위손상검사 2. 감사용역 체결현황은 다음의 표에 따라 기재한다. 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제18기(당기) 안진회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운영실태 감사 350백만원 2,952시간 350백만원 2,760시간 제17기(전기) 안진회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운영실태 감사 290백만원 2,580시간 290백만원 2,883시간 제16기(전전기) 한영회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "내부회계관리제도"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "going_concern",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유동성 위험",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "28,791 80,852 4. 수주현황2023년말 현재 당사 재무제표에 중요한 영향을 미치는 장기공급계약 수주거래는 없습니다. 5. 위험관리 및 파생거래 1. 위험관리 가. 재무위험관리요소 회사는 여러 활동으로 인하여 시장위험(환위험, 가격위험, 공정가치이자율위험 및 현금흐름이자율위험), 신용위험 및 유동성 위험과 같은 다양한 금융위험에 노출되어 있습니다. 회사의 전반적인 위험관리정책은 금융시장의 예측불가능성에 초점을 맞추고있으며 재무성과에 잠재적으로 불리할 수 있는 효과를 최소화하는데 중점을 두고 있습니다. 나. 시장위험 (1) 외환위험회사는 외화차입금 및 기능통화와 다른 수입과 지출에 따른 환율변동위험에 노",
-      "matched_keywords": [
-        "유동성 위험"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "유동성 위험"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 소송",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": ".25.9 연결기업은 기타 특수관계자인 원익투자파트너스㈜가 업무집행사원인 원익 2023 소부장 스타트업 경기 G-펀드에 3,000백만원을 출자하기로 약정하였으며, 당기말 현재 동 약정에 따라 연결기업이 추가로 출자해야 하는 금액은 2,700백만원입니다.25.10 당기말 현재 연결기업이 피고로서 계류중인 소송사건은 총 1건으로 소송가액은 500백만원입니다. 현재 1심이 진행중이며 소송사건의 결과는 현재로는 예측할 수없습니다. 26. 자본금과 자본잉여금26.1 보고기간종료일 현재 자본금의 구성내역은 아래와 같습니다. 구 분 당기말 전기말 발행할 주식의 총수 50,000,000 주 50,000,000 주 1주의",
-      "matched_keywords": [
-        "소송"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "소송"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 우발부채",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "을 보유하고 있는 것으로 판단하고 있습니다. 종속기업은 지배기업이 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다.연결기업의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결기업은 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련 원가는 발생 시 당기비",
-      "matched_keywords": [
-        "우발부채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "우발부채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "litigation",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 우발채무",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "- - - - 7-2. 증권의 발행을 통해 조달된 자금의 사용실적 해당사항 없습니다. 8. 기타 재무에 관한 사항 1. 재무제표 재작성 등 유의사항가. 재무제표 재작성해당사항 없습니다.나. 합병, 분할, 자산양수도, 영업양수도에 관한 사항해당사항 없습니다.다. 자산유동화와 관련한 자산매각의 회계처리 및 우발채무 등에 관한 사항해당사항 없습니다.라. 기타 재무제표 이용에 유의하여야 할 사항 (1) 대손충당금 설정현황- 계정과목별 대손충당금 설정현황 (단위 : 백만원) 구 분 계정과목 채권총액 대손충당금 대손충당금 설정률 제 18 기 매출채권 33,304 - - 제 17 기 매출채권 60,655 - - 제 16",
-      "matched_keywords": [
-        "우발채무"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "우발채무"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "sanction",
-      "event_type": "section_or_no_adverse_evidence_snippet",
-      "title": "사업보고서 (2023.12) / 제재",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "00 2023.05.02~2024.04.02 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2023.05.31~2024.05.31 차입금의 130% 채무보증 라. 채무인수약정 현황해당사항 없습니다.마. 그 밖의 우발채무 등해당사항 없습니다. 3. 제재 등과 관련된 사항 가. 제재현황해당사항 없습니다.나. 한국거래소 등으로부터 받은 제재해당사항 없습니다.다. 단기매매차익의 발생 및 반환에 관한 사항해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항해당사항 없습니다.나. 중소기업기준 검토표해당사항",
-      "matched_keywords": [
-        "제재"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "issuer_direct_or_market_event",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "제재"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 전환사채",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "자금조달 실적 [지분증권의 발행 등과 관련된 사항] 1. 증자(감자)현황해당사항 없습니다. (기준일 : 2023년 12월 31일 ) (단위 : 원, 주) 주식발행(감소)일자 발행(감소)형태 발행(감소)한 주식의 내용 종류 수량 주당액면가액 주당발행(감소)가액 비고 - - - - - - - 2. 미상환 전환사채 발행현황해당사항 없습니다. 3. 미상환 신주인수권부사채 등 발행현황해당사항 없습니다. 4. 미상환 전환형 조건부자본증권 등 발행현황해당사항 없습니다. [채무증권의 발행 등과 관련된 사항] 채무증권 발행실적 (기준일 : 2023년 12월 31일 ) (단위 : 원, %) 발행회사 증권종류 발행방법 발행일자",
-      "matched_keywords": [
-        "전환사채",
-        "신주인수권부사채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "전환사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 신주인수권부사채",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "항] 1. 증자(감자)현황해당사항 없습니다. (기준일 : 2023년 12월 31일 ) (단위 : 원, 주) 주식발행(감소)일자 발행(감소)형태 발행(감소)한 주식의 내용 종류 수량 주당액면가액 주당발행(감소)가액 비고 - - - - - - - 2. 미상환 전환사채 발행현황해당사항 없습니다. 3. 미상환 신주인수권부사채 등 발행현황해당사항 없습니다. 4. 미상환 전환형 조건부자본증권 등 발행현황해당사항 없습니다. [채무증권의 발행 등과 관련된 사항] 채무증권 발행실적 (기준일 : 2023년 12월 31일 ) (단위 : 원, %) 발행회사 증권종류 발행방법 발행일자 권면(전자등록)총액 이자율 평가등급(평가기관) 만기일",
-      "matched_keywords": [
-        "전환사채",
-        "신주인수권부사채"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "신주인수권부사채"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 유상증자",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "154,954 60.12% 293,729,436 52.60% B사 52,641,452 13.99% 93,373,554 16.72% C사 28,791,381 7.65% 80,851,897 14.48% 6. 배당에 관한 사항 당사의 정관상 배당에 관련한 사항은 다음과 같습니다.(신주의 배당 기산일) 회사가 유상증자, 무상증자 및 주식배당에 의하여 신주를 발행하는 경우 신주에 대한 이익의 배당에 관하여는 신주를 발행한 때가 속하는 영업년도의 직전영업년도 말에 발행한 것으로 본다(이익배당)① 이익의 배당은 금전 또는 금전 외의 재산으로 할 수 있다.② 이익의 배당을 주식으로 하는 경우 회사가 수종의 주식을 발행한 때",
-      "matched_keywords": [
-        "유상증자"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "유상증자"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "사업보고서 (2023.12) / 주식매수선택권",
-      "date": "20240320",
-      "rcept_no": "20240320000451",
-      "report_nm": "사업보고서 (2023.12)",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-      "snippet": "- - - - - - - - - - - - - - 5. 정관에 관한 사항 1. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2019년 03월 26일 제13기 정기주주총회 제9조 (주권의 종류) 삭제제10조의 2 (주식 및 신주인수권증서에 표시되어야 할 권리의 전자등록) 신설제 11 조 (주식매수선택권) 수정제 11 조의 2 (우리사주매수선택권) 수정제 14 조 (명의개서 대리인) 수정제15조 (주주 등의 주소, 성명 및 인감 또는 서명 등의 표시) 삭제제 15조의 2 (주주명부) 신설제 18 조의 2 (사채 및 신주인수권증권에 표시되어야 할 권리의 전자등록) 신설제19조 (사채발행에 관한 준용규정)",
-      "matched_keywords": [
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20240320000451",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "사업보고서 (2023.12)",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20240320",
-          "rm": "연",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-        },
-        "keyword": "주식매수선택권"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
       "title": "[기재정정]의결권대리행사권유참고서류 / 정정 전",
       "date": "20260313",
       "rcept_no": "20260313000397",
@@ -4336,104 +3836,6 @@
         },
         "keyword": "유상증자"
       }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결               / 정정신고",
-      "date": "20260213",
-      "rcept_no": "20260213901842",
-      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213901842",
-      "snippet": "3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 원익머트리얼즈/최대주주 변경을 수반하는 주식 담보제공 계약 체결/(2026.02.13)최대주주 변경을 수반하는 주식 담보제공 계약 체결 정정신고(보고) 정정일자 2026-02-13 1. 정정관련 공시서류 최대주주 변경을 수반하는 주식담보제공 계약 체결 2. 정정관련 공시서류제출일 2024-02-15 3. 정정사유 연장에 따른 담보제공기간 종료일 및 계약(변경)일자 변경 4. 정정사항 정정항목 정정전 정정후 -담보권 전부 실행시 소유 주식 수(주",
-      "matched_keywords": [
-        "정정신고"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260213901842",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20260213",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213901842"
-        },
-        "keyword": "정정신고"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결               / 감사의견",
-      "date": "20260213",
-      "rcept_no": "20260213901842",
-      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213901842",
-      "snippet": "70,763 28.96 대표이사 임창빈 53,687 0.07 (단위 : 백만원) 해당 사업연도 2022년 결산기 12월 자산총계 1,815,526 자본금 38,619 부채총계 494,372 매출액 881,012 자본총계 1,321,154 당기순이익 128,759 외부감사인 안진회계법인 휴업 여부 아니오 감사의견 적정의견 폐업 여부 아니오 2. 당해 상장법인 또는 최대주주 등과의 관계 - 채무자와 당해 상장법인의 관계 최대주주 - 채무자와 회사의 최대주주ㆍ임원과의 관계 성명 채무자와의 관계 최대주주 (주)원익홀딩스 본인 3. 당해 상장법인과의 최근 3년간 거래내역(일상적 거래 제외) 구분 성명(명칭) 당해년도",
-      "matched_keywords": [
-        "감사의견",
-        "적정의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260213901842",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20260213",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213901842"
-        },
-        "keyword": "감사의견"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결               / 적정의견",
-      "date": "20260213",
-      "rcept_no": "20260213901842",
-      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213901842",
-      "snippet": "3 28.96 대표이사 임창빈 53,687 0.07 (단위 : 백만원) 해당 사업연도 2022년 결산기 12월 자산총계 1,815,526 자본금 38,619 부채총계 494,372 매출액 881,012 자본총계 1,321,154 당기순이익 128,759 외부감사인 안진회계법인 휴업 여부 아니오 감사의견 적정의견 폐업 여부 아니오 2. 당해 상장법인 또는 최대주주 등과의 관계 - 채무자와 당해 상장법인의 관계 최대주주 - 채무자와 회사의 최대주주ㆍ임원과의 관계 성명 채무자와의 관계 최대주주 (주)원익홀딩스 본인 3. 당해 상장법인과의 최근 3년간 거래내역(일상적 거래 제외) 구분 성명(명칭) 당해년도 - 전년도",
-      "matched_keywords": [
-        "감사의견",
-        "적정의견"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260213901842",
-          "corp_code": "00623661",
-          "corp_name": "원익머트리얼즈",
-          "stock_code": "104830",
-          "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
-          "flr_nm": "원익머트리얼즈",
-          "rcept_dt": "20260213",
-          "rm": "코",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260213901842"
-        },
-        "keyword": "적정의견"
-      }
     }
   ],
   "hard_gate_events": [
@@ -4663,7 +4065,7 @@
   "metric_snapshots": [
     {
       "name": "audit_opinion",
-      "value": 21,
+      "value": 17,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5012,7 +4414,7 @@
     },
     {
       "name": "going_concern",
-      "value": 11,
+      "value": 10,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5356,7 +4758,7 @@
     },
     {
       "name": "litigation",
-      "value": 17,
+      "value": 14,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5689,7 +5091,7 @@
     },
     {
       "name": "sanction",
-      "value": 5,
+      "value": 4,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5821,38 +5223,6 @@
             },
             "keyword": "기소"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "sanction",
-          "event_type": "section_or_no_adverse_evidence_snippet",
-          "title": "사업보고서 (2023.12) / 제재",
-          "date": "20240320",
-          "rcept_no": "20240320000451",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-          "snippet": "00 2023.05.02~2024.04.02 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2023.05.31~2024.05.31 차입금의 130% 채무보증 라. 채무인수약정 현황해당사항 없습니다.마. 그 밖의 우발채무 등해당사항 없습니다. 3. 제재 등과 관련된 사항 가. 제재현황해당사항 없습니다.나. 한국거래소 등으로부터 받은 제재해당사항 없습니다.다. 단기매매차익의 발생 및 반환에 관한 사항해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가. 작성기준일 이후 발생한 주요사항해당사항 없습니다.나. 중소기업기준 검토표해당사항",
-          "matched_keywords": [
-            "제재"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "issuer_direct_or_market_event",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240320000451",
-              "corp_code": "00623661",
-              "corp_name": "원익머트리얼즈",
-              "stock_code": "104830",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "원익머트리얼즈",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-            },
-            "keyword": "제재"
-          }
         }
       ],
       "missing": false,
@@ -5898,7 +5268,7 @@
     },
     {
       "name": "restatement_correction_events",
-      "value": 19,
+      "value": 17,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6203,7 +5573,6 @@
         "재작성",
         "정정 전",
         "정정 후",
-        "정정신고",
         "첨부정정"
       ],
       "hard_gate_count": 0,
@@ -6211,7 +5580,7 @@
     },
     {
       "name": "internal_control_weakness_events",
-      "value": 11,
+      "value": 9,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6493,12 +5862,12 @@
           "source_type": "dart_api_document",
           "metric_key": "internal_control_weakness_events",
           "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 내부회계관리제도",
-          "date": "20240320",
-          "rcept_no": "20240320000451",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-          "snippet": "제17기(전기) 안진회계법인 적정 - 관계기업투자손상검사 제16기(전전기) 한영회계법인 적정 - 현금창출단위손상검사 2. 감사용역 체결현황은 다음의 표에 따라 기재한다. 사업연도 감사인 내 용 감사계약내역 실제수행내역 보수 시간 보수 시간 제18기(당기) 안진회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운영실태 감사 350백만원 2,952시간 350백만원 2,760시간 제17기(전기) 안진회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운영실태 감사 290백만원 2,580시간 290백만원 2,883시간 제16기(전전기) 한영회계법인 별도 및 연결재무제표 검토 및 감사내부회계관리제도의 운",
+          "title": "[기재정정]주주총회소집공고 / 내부회계관리제도",
+          "date": "20260313",
+          "rcept_no": "20260313000391",
+          "report_nm": "[기재정정]주주총회소집공고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000391",
+          "snippet": "의거 소액주주에 대하여는 본 공고로 소집통지를 갈음하오니 양지하시기 바랍니다. - 아 래 -1. 일 시 : 2026년 3월 26일(목요일) 오전 9시2. 장 소 : 충북 청주시 청원구 오창읍 양청3길 30, 양청사업장 사무동 4층3. 회의 목적 사항가. 보고사항 1) 감사의 감사보고 2) 영업보고 3) 내부회계관리제도 운영실태보고나. 부의안건 제1호 의안 : 제20기(2025.1.1~2025.12.31) 재무제표 승인의 건 - 이익배당 예정내용 : 보통주 1주당 현금 500원 배당 제2호 의안 : 정관 일부 변경의 건 제2-1호 의안 : 사업목적 추가 및 변경 제2-2호 의안 : 상법개정 및 표준정관에 따른 변경 제",
           "matched_keywords": [
             "내부회계관리제도"
           ],
@@ -6508,52 +5877,17 @@
           "raw": {
             "source_ref": {
               "source_type": "dart_api_list",
-              "rcept_no": "20240320000451",
+              "rcept_no": "20260313000391",
               "corp_code": "00623661",
               "corp_name": "원익머트리얼즈",
               "stock_code": "104830",
-              "report_nm": "사업보고서 (2023.12)",
+              "report_nm": "[기재정정]주주총회소집공고",
               "flr_nm": "원익머트리얼즈",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
+              "rcept_dt": "20260313",
+              "rm": "",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000391"
             },
             "keyword": "내부회계관리제도",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 내부통제",
-          "date": "20240320",
-          "rcept_no": "20240320000451",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-          "snippet": "3일 회사 : 내부회계그룹외 감사인감사 : 안진회계법인 서면보고 재무제표감사와 관련된 감사인의 책임, 감사결과보고 5. 회계감사인의 변경당사의 제17기 회계감사인은 한영회계법인에서 안진회계법인으로 변경되었습니다. 변경 사유는 【주식회사 등의 외부감사에 관한 법률】 제11조 2항에 의한 지정입니다. 2. 내부통제에 관한 사항 가. 회계감사인의 내부회계관리제도 감사 및 검토의견 사업연도 감사인 검토의견 지적사항 제18기(당기) 안진회계법인 [감사의견]회사의 내부회계관리제도는 2023년 12월 31일 현재「내부회계관리제도 설계 및 운영 개념체계」에 따라 중요성의 관점에서 효과적으로 설계 및 운영되고 있습니다. 해당",
-          "matched_keywords": [
-            "내부회계관리제도",
-            "내부통제"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20240320000451",
-              "corp_code": "00623661",
-              "corp_name": "원익머트리얼즈",
-              "stock_code": "104830",
-              "report_nm": "사업보고서 (2023.12)",
-              "flr_nm": "원익머트리얼즈",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
-            },
-            "keyword": "내부통제",
             "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
             "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
           }
@@ -6573,7 +5907,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 16,
+      "value": 12,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -6842,15 +6176,14 @@
           "source_type": "dart_api_document",
           "metric_key": "financing_overhang_events",
           "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 전환사채",
-          "date": "20240320",
-          "rcept_no": "20240320000451",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-          "snippet": "자금조달 실적 [지분증권의 발행 등과 관련된 사항] 1. 증자(감자)현황해당사항 없습니다. (기준일 : 2023년 12월 31일 ) (단위 : 원, 주) 주식발행(감소)일자 발행(감소)형태 발행(감소)한 주식의 내용 종류 수량 주당액면가액 주당발행(감소)가액 비고 - - - - - - - 2. 미상환 전환사채 발행현황해당사항 없습니다. 3. 미상환 신주인수권부사채 등 발행현황해당사항 없습니다. 4. 미상환 전환형 조건부자본증권 등 발행현황해당사항 없습니다. [채무증권의 발행 등과 관련된 사항] 채무증권 발행실적 (기준일 : 2023년 12월 31일 ) (단위 : 원, %) 발행회사 증권종류 발행방법 발행일자",
+          "title": "[기재정정]의결권대리행사권유참고서류 / 전환사채",
+          "date": "20260313",
+          "rcept_no": "20260313000397",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000397",
+          "snippet": "하는 경우 표준정관 등 반영 조문 정비 [신설] 제 17 조 (사채의 발행)① 회사는 이사회의 결의에 의하여 사채를 발행할 수 있다.② 이사회는 대표이사에게 사채의 금액 및 종류를 정하여 1년을 초과하지 아니하는 기간 내에 사채를 발행할 것을 위임할 수 있다. 표준정관 등 반영 조문 정비 제 17 조 (전환사채의 발행) ① 이 회사는 사채의 액면총액이 500억원을 초과하지 않는 범위 내에서 다음 각 호의 어느 하나에 해당하는 경우 이사회의 결의로 주주 외의 자에게 전환사채를 발행할 수 있다. 제 17 조의 2 (전환사채의 발행) ① 이 회사는 사채의 액면총액이 500억원을 초과하지 않는 범위 내에서 다음 각",
           "matched_keywords": [
-            "전환사채",
-            "신주인수권부사채"
+            "전환사채"
           ],
           "authority_score": 0.95,
           "risk_level": "watch",
@@ -6858,15 +6191,15 @@
           "raw": {
             "source_ref": {
               "source_type": "dart_api_list",
-              "rcept_no": "20240320000451",
+              "rcept_no": "20260313000397",
               "corp_code": "00623661",
               "corp_name": "원익머트리얼즈",
               "stock_code": "104830",
-              "report_nm": "사업보고서 (2023.12)",
+              "report_nm": "[기재정정]의결권대리행사권유참고서류",
               "flr_nm": "원익머트리얼즈",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
+              "rcept_dt": "20260313",
+              "rm": "",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000397"
             },
             "keyword": "전환사채"
           }
@@ -6875,15 +6208,14 @@
           "source_type": "dart_api_document",
           "metric_key": "financing_overhang_events",
           "event_type": "document_text_snippet",
-          "title": "사업보고서 (2023.12) / 신주인수권부사채",
-          "date": "20240320",
-          "rcept_no": "20240320000451",
-          "report_nm": "사업보고서 (2023.12)",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451",
-          "snippet": "항] 1. 증자(감자)현황해당사항 없습니다. (기준일 : 2023년 12월 31일 ) (단위 : 원, 주) 주식발행(감소)일자 발행(감소)형태 발행(감소)한 주식의 내용 종류 수량 주당액면가액 주당발행(감소)가액 비고 - - - - - - - 2. 미상환 전환사채 발행현황해당사항 없습니다. 3. 미상환 신주인수권부사채 등 발행현황해당사항 없습니다. 4. 미상환 전환형 조건부자본증권 등 발행현황해당사항 없습니다. [채무증권의 발행 등과 관련된 사항] 채무증권 발행실적 (기준일 : 2023년 12월 31일 ) (단위 : 원, %) 발행회사 증권종류 발행방법 발행일자 권면(전자등록)총액 이자율 평가등급(평가기관) 만기일",
+          "title": "[기재정정]의결권대리행사권유참고서류 / 유상증자",
+          "date": "20260313",
+          "rcept_no": "20260313000397",
+          "report_nm": "[기재정정]의결권대리행사권유참고서류",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000397",
+          "snippet": "동률의 배당을 한 후, 잔여배당가능이익이 있으면 보통주식과 종류주식에 대하여 동등한 비율로 배당한다.④ 종류주식에 대하여 어느 사업년도에 있어서 소정의 배당을 하지 못한 경우에는 누적된 미배당분을 다음 사업년도의 배당시에 우선하여 배당한다.⑤ 회사가 신주를 발행하는 경우 종류주식에 대한 신주의 배정은 유상증자 및 주식배당의 경우에는 보통주식에 배정하는 주식과 동일한 주식으로, 무상증자의 경우에는 그와 같은 종류의 주식으로 한다.⑥ 종류주식에 대하여 소정의 배당을 하지 아니한다는 결의가 있는 경우에는 그 결의가 있는 총회의 다음 총회부터 그 우선적 배당을 한다는 결의가 있는 총회의 종료시까지는 의결권이 있는",
           "matched_keywords": [
-            "전환사채",
-            "신주인수권부사채"
+            "유상증자"
           ],
           "authority_score": 0.95,
           "risk_level": "watch",
@@ -6891,17 +6223,17 @@
           "raw": {
             "source_ref": {
               "source_type": "dart_api_list",
-              "rcept_no": "20240320000451",
+              "rcept_no": "20260313000397",
               "corp_code": "00623661",
               "corp_name": "원익머트리얼즈",
               "stock_code": "104830",
-              "report_nm": "사업보고서 (2023.12)",
+              "report_nm": "[기재정정]의결권대리행사권유참고서류",
               "flr_nm": "원익머트리얼즈",
-              "rcept_dt": "20240320",
-              "rm": "연",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000451"
+              "rcept_dt": "20260313",
+              "rm": "",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000397"
             },
-            "keyword": "신주인수권부사채"
+            "keyword": "유상증자"
           }
         }
       ],
@@ -6928,13 +6260,12 @@
   },
   "key_findings": [
     "hard-gate 성격의 risk evidence 1건이 확인되었습니다(litigation). Auditor/Chair에서 부결 또는 강한 유보 사유로 재검증해야 합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "제재 항목은 실제 제재 사건과 단순 사업보고서 섹션 제목을 구분해, 섹션 제목만 확인된 경우 watch/neutral로 처리했습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 19건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
-    "내부회계관리제도 실제 취약점 관련 이벤트 11건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 17건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 9건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
     "횡령ㆍ배임혐의발생              ",
@@ -6945,7 +6276,9 @@
     "사업보고서 (2025.12) / 배임"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning"
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure, trading_halt_warning",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "unfaithful_disclosure",
@@ -6967,6 +6300,7 @@
     "bundle_json": "data/반도체/원익머트리얼즈/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/원익머트리얼즈/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/원익머트리얼즈/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/원익머트리얼즈/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/원익머트리얼즈/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/원익머트리얼즈/risk/intake/risk_intake_manifest.json"
   }
 }

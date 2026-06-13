@@ -113,3 +113,12 @@ data/반도체/<회사명>/valuation/<company_dir>_valuation_report.md
 - Valuation Agent는 결과 보고서뿐 아니라 **검산 가능한 Excel workbook**을 생성한다.
 - DCF 하나만 믿지 않고 peer multiple, football field, reverse DCF, owner earnings, ML overlay로 교차검증한다.
 - 개인투자자 관점에서는 “목표주가 하나”보다 “어떤 가정이 현재 주가를 설명하는가”를 보여주는 것이 더 신뢰도 높다.
+
+
+## JB Screening Prompt/Label Policy Patch 2026-06-10
+
+- `prompts.py`를 추가하여 Finance/Risk 등 다른 specialist agent와 동일한 구조의 `SYSTEM_PROMPT`, JSON schema, user prompt template을 제공한다.
+- Valuation Agent는 PER/PBR/EV·EBITDA, peer multiple, dilution/overhang, valuation impact, fair value range, exit feasibility를 해석한다.
+- 최종 승인/조건부 승인/유보/부결을 직접 결정하지 않고 `domain_label`, `domain_signal`, `decision_candidate`만 제공한다.
+- 주식추천형 표현(매수/보유/매도, BUY/HOLD/SELL, 투자의견, 목표가)은 금지한다.
+- loader는 `valuation_peer_multiples_summary.json`, `valuation_dilution.json`, `valuation_fair_value_range.json`, `valuation_impact.json`을 정규화해 runner/dashboard/scorecard가 같은 키로 읽도록 한다.

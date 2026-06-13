@@ -1,0 +1,88 @@
+{
+  "schema": "tech_ip_citation_features_backfilled",
+  "company": "가온칩스",
+  "field": "반도체",
+  "created_at": "2026-06-10T01:08:16",
+  "data_source_type": "KIPRIS_PLUS_CITATION_BACKFILL",
+  "citation_feature_status": "BACKFILLED_FROM_KIPRIS_PLUS",
+  "old_citation_feature_status": "FALLBACK_ESTIMATED",
+  "improvement_status": "FALLBACK_TO_BACKFILLED",
+  "source_files": {
+    "final_normalized_csv": "C:/Agent_6.9/data/반도체/_sector_common/tech_quality/citation_backfill_final_normalized.csv",
+    "feature_preview_csv": "C:/Agent_6.9/data/반도체/_sector_common/tech_quality/citation_feature_recompute_preview.csv"
+  },
+  "citation_record_count": 23,
+  "cited_application_count": 2,
+  "source_application_count": 0,
+  "citation_coverage_ratio": 0.5,
+  "avg_citation_per_patent": 11.5,
+  "unique_cited_literature_count": 11,
+  "country_diversity_count": 2,
+  "country_counts": {
+    "KR": 21,
+    "JP": 1,
+    "UNKNOWN": 1
+  },
+  "kr_citation_count": 21,
+  "us_citation_count": 0,
+  "jp_citation_count": 1,
+  "recent_citation_count": 12,
+  "type_counts": {
+    "E0801": 4,
+    "E0802": 11,
+    "E0805": 7,
+    "E0806": 1
+  },
+  "quality_flags": [],
+  "decision_boundary_note": "Citation features are evidence inputs only. They do not independently determine approval, conditional approval, defer/re-request, or rejection.",
+  "metric_snapshots": [
+    {
+      "name": "citation_record_count",
+      "value": 23,
+      "unit": "records",
+      "period": "KIPRIS Plus backfill snapshot",
+      "formula": "count(KIPRIS Plus citationInfoV3 rows)",
+      "source_refs": [
+        "citation_backfill_final_normalized.csv"
+      ],
+      "missing": false,
+      "interpretation": "Number of normalized citation records collected from KIPRIS Plus citationInfoV3."
+    },
+    {
+      "name": "citation_coverage_ratio",
+      "value": 0.5,
+      "unit": "ratio",
+      "period": "KIPRIS Plus backfill snapshot",
+      "formula": "unique cited/citing application count divided by source application count when available",
+      "source_refs": [
+        "citation_feature_recompute_preview.csv"
+      ],
+      "missing": true,
+      "interpretation": "Coverage of patent applications for which citation evidence was observed or confirmed."
+    },
+    {
+      "name": "country_diversity_count",
+      "value": 2,
+      "unit": "countries",
+      "period": "KIPRIS Plus backfill snapshot",
+      "formula": "number of distinct StandardCitationLiteratureCountryCode values excluding UNKNOWN",
+      "source_refs": [
+        "citation_backfill_final_normalized.csv"
+      ],
+      "missing": false,
+      "interpretation": "Jurisdictional diversity of cited patent literature."
+    }
+  ],
+  "features": {
+    "citation_record_count": 23,
+    "cited_application_count": 2,
+    "citation_coverage_ratio": 0.5,
+    "avg_citation_per_patent": 11.5,
+    "country_diversity_count": 2,
+    "country_counts": {
+      "KR": 21,
+      "JP": 1,
+      "UNKNOWN": 1
+    }
+  }
+}

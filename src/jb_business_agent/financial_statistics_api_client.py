@@ -122,8 +122,13 @@ def _resolve_out_dir(company_dir: str, field: str = "반도체", out_dir: str | 
     if out_dir:
         path = Path(out_dir)
     else:
-        root = Path(os.getenv("ALPHAPROVE_ROOT", Path.cwd()))
-        path = root / "data" / _normalize_field(field, "반도체") / company_dir / "jb_business"
+        try:
+            from common.data_paths import company_agent_dir  # type: ignore
+
+            path = company_agent_dir(company_dir, "jb_business", create=True)
+        except Exception:
+            root = Path(os.getenv("ALPHAPROVE_ROOT", Path.cwd()))
+            path = root / "data" / _normalize_field(field, "반도체") / company_dir / "jb_business"
     path.mkdir(parents=True, exist_ok=True)
     return path
 

@@ -4,7 +4,7 @@
   "display_name": "Risk Intake",
   "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
   "status": "RISK_INTAKE_READY",
-  "created_at": "2026-06-07T16:26:42",
+  "created_at": "2026-06-12T18:49:37",
   "company": {
     "name": "한솔케미칼",
     "company_dir": "hansol",
@@ -15,8 +15,39 @@
   },
   "collection_window": {
     "start_date": "20210101",
-    "end_date": "20260606"
+    "end_date": "20260612"
   },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/한솔케미칼/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/한솔케미칼/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "source_map": {
     "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
     "agent": "risk",
@@ -499,8 +530,8 @@
       "api_key_present": true,
       "status": "success",
       "corp_code_resolution": {
-        "corp_code_cache_source": "C:\\Agent_6.9\\.cache\\dart\\corp_code_map.json",
-        "corp_code_rows_count": 114264,
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
         "live_download_error": null,
         "refresh_corp_code_cache": false,
         "lookup_status": "success",
@@ -516,13 +547,13 @@
       "stock_code": "014680",
       "disclosure_rows_count": 307,
       "used_disclosure_rows_count": 120,
-      "document_candidates_count": 10,
+      "document_candidates_count": 8,
       "document_selection_stats": {
         "audit_doc_candidates": 2,
         "business_doc_candidates": 2,
         "risk_title_doc_candidates": 13,
         "quarterly_doc_candidates": 4,
-        "selected_document_count": 10
+        "selected_document_count": 8
       },
       "document_status": [
         {
@@ -572,52 +603,29 @@
           "report_nm": "주식매수선택권부여에관한신고",
           "status": "text_extracted",
           "text_chars": 1592
-        },
-        {
-          "rcept_no": "20260310801847",
-          "report_nm": "[기재정정]주주총회소집결의              ",
-          "status": "text_extracted",
-          "text_chars": 2863
-        },
-        {
-          "rcept_no": "20260310003035",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "status": "text_extracted",
-          "text_chars": 35221
         }
       ]
     },
     "kind": {
-      "status": "success",
+      "status": "source_ref_only",
       "target_count": 2,
-      "fetch_pages": true,
+      "fetch_pages": false,
       "status_rows": [
         {
           "reference_name": "KIND 투자주의·투자경고·투자위험종목",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         },
         {
           "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
-          "fetch_status": "success",
-          "extraction_level": "page_text_snippets"
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
         }
       ]
     },
     "kind_dynamic": {
-      "enabled": true,
-      "status": "verified_no_match",
-      "mode": "files",
-      "local_candidate_file_count": 1,
-      "selenium": {
-        "status": "selenium_unavailable",
-        "error": "No module named 'selenium'"
-      },
-      "file_count": 1,
-      "table_count": 1,
-      "row_count": 15,
-      "matched_rows": 0,
-      "errors": []
+      "status": "not_run",
+      "enabled": false
     },
     "local_warning_csv": {
       "status": "verified_no_match",
@@ -642,8 +650,8 @@
     },
     "dart_document_text_extraction": {
       "status": "정상",
-      "text_extracted_document_count": 10,
-      "selected_document_count": 10
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
     },
     "risk_source_ref_collection": {
       "status": "정상",
@@ -660,7 +668,7 @@
     },
     "restatement_correction_event_collection": {
       "status": "정상_정보품질_정정공시_evidence_확인",
-      "value": 14,
+      "value": 11,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -668,7 +676,7 @@
     },
     "internal_control_weakness_event_collection": {
       "status": "정상_내부회계_실제취약점_evidence_확인",
-      "value": 7,
+      "value": 4,
       "risk_label": "neutral",
       "hard_gate_count": 0,
       "elevated_count": 0,
@@ -685,11 +693,11 @@
       "interpretation": "watch_keyword_or_source_ref_found"
     },
     "kind_dynamic_table_collection": {
-      "status": "정상_동적테이블_행단위_검증_verified_no_match",
-      "kind_dynamic_status": "verified_no_match",
-      "matched_rows": 0,
-      "file_count": 1,
-      "table_count": 1,
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
       "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
     },
     "sanction_actual_case_filter": {
@@ -984,31 +992,9 @@
         "trading_halt_warning"
       ],
       "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "상장폐지",
-          "snippet": "표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장심사가이드 정보실 공지사항"
-        },
-        {
-          "keyword": "투자주의",
-          "snippet": "평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황"
-        }
-      ]
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     },
     {
       "source_type": "kind_public_page",
@@ -1020,38 +1006,9 @@
         "sanction"
       ],
       "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
-      "fetch_status": "success",
-      "extraction_level": "page_text_snippets",
-      "authority_score": 0.85,
-      "page_snippets": [
-        {
-          "keyword": "거래정지",
-          "snippet": "보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "관리종목",
-          "snippet": "사업모델 평가보고서 및 기업 계속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모"
-        },
-        {
-          "keyword": "매매거래정지",
-          "snippet": "속성 보고서 기업집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규"
-        },
-        {
-          "keyword": "벌점",
-          "snippet": "지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합병상장기업현황 재무현황 공모가대비주가정보 신규상장통계 상장통계 공모통계 상장주선인 IPO실적 지정자문인 상장실적 상장"
-        },
-        {
-          "keyword": "불성실공시",
-          "snippet": "집단 배당정보 배당정보 업종배당수익률 회사재무비교 공시우수법인 벤처펀드투자기업(코) 기업 밸류업 정보 기업 밸류업 소개 공지사항 공시현황 투자지표 업종별 투자지표 순위 종목별 투자지표 추이 인덱스 고배당기업 밸류업 우수기업 밸류업 보고서 자료실 투자유의사항 관리종목 투자주의환기종목(코) 매매거래정지종목 불성실공시법인 투자주의/경고/위험종목 실질심사법인 횡령 등 최대주주변경2회이상 기타사항 기타 시장안내 의무보유현황(유가) 벌점및개선계획서 현황 상장폐지현황 상장폐지최종심의의사록 투자유의안내 불성실공시 신고포상 IPO현황 예비심사기업 코넥스 상장신청기업 공모기업 공모기업현황 공모일정 신규상장기업 신규상장기업현황 합"
-        }
-      ]
-    },
-    {
-      "source_type": "kind_dynamic_table",
-      "path": "data/_global_common/투자경고종목.csv",
-      "status": "verified_no_match",
-      "matched_rows": 0,
-      "table_count": 1
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
     }
   ],
   "events": [
@@ -2970,337 +2927,6 @@
         },
         "keyword": "주식매수선택권"
       }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집결의               / 정정신고",
-      "date": "20260310",
-      "rcept_no": "20260310801847",
-      "report_nm": "[기재정정]주주총회소집결의              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847",
-      "snippet": "border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 한솔케미칼/주주총회소집결의/(2026.03.10)주주총회소집결의 정정신고(보고) 정정일자 2026-03-10 1. 정정관련 공시서류 주주총회소집 결의 2. 정정관련 공시서류제출일 2026.02.10 3. 정정사유 상법개정에 따른 주주총회 안건 추가 및 정관 개정 내용 추가 4. 정정사항 정정항목 정정전 정정후 4. 의안 주요내용 가. 보고사항 : 감사보고, 영업보고,내부회계",
-      "matched_keywords": [
-        "정정신고"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310801847",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집결의              ",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "유",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847"
-        },
-        "keyword": "정정신고"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집결의               / 내부회계관리제도",
-      "date": "20260310",
-      "rcept_no": "20260310801847",
-      "report_nm": "[기재정정]주주총회소집결의              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847",
-      "snippet": "정정신고(보고) 정정일자 2026-03-10 1. 정정관련 공시서류 주주총회소집 결의 2. 정정관련 공시서류제출일 2026.02.10 3. 정정사유 상법개정에 따른 주주총회 안건 추가 및 정관 개정 내용 추가 4. 정정사항 정정항목 정정전 정정후 4. 의안 주요내용 가. 보고사항 : 감사보고, 영업보고,내부회계관리제도 운영실태 나. 부의안건 - 제 1호 의안 : 제 46기(2025. 1. 1 ~ 2025. 12. 31) 연결/별도 재무제표 승인의 건 - 제 2호 의안 : 정관 변경의 건 - 제 3호 의안 : 사내이사 선임의 건 (주세종) - 제 4호 의안 : 감사위원회 위원이 되는 사외이사 선임의 건 (박찬구) -",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310801847",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집결의              ",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "유",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847"
-        },
-        "keyword": "내부회계관리제도",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집결의               / 내부회계관리제도",
-      "date": "20260310",
-      "rcept_no": "20260310801847",
-      "report_nm": "[기재정정]주주총회소집결의              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847",
-      "snippet": "정정신고(보고) 정정일자 2026-03-10 1. 정정관련 공시서류 주주총회소집 결의 2. 정정관련 공시서류제출일 2026.02.10 3. 정정사유 상법개정에 따른 주주총회 안건 추가 및 정관 개정 내용 추가 4. 정정사항 정정항목 정정전 정정후 4. 의안 주요내용 가. 보고사항 : 감사보고, 영업보고,내부회계관리제도 운영실태 나. 부의안건 - 제 1호 의안 : 제 46기(2025. 1. 1 ~ 2025. 12. 31) 연결/별도 재무제표 승인의 건 - 제 2호 의안 : 정관 변경의 건 - 제 3호 의안 : 사내이사 선임의 건 (주세종) - 제 4호 의안 : 감사위원회 위원이 되는 사외이사 선임의 건 (박찬구) -",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310801847",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집결의              ",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "유",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847"
-        },
-        "keyword": "내부회계관리제도"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집결의               / 주식매수선택권",
-      "date": "20260310",
-      "rcept_no": "20260310801847",
-      "report_nm": "[기재정정]주주총회소집결의              ",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847",
-      "snippet": "1 ~ 2025. 12. 31) 연결/별도 재무제표 승인의 건 - 제 2호 의안 : 정관 변경의 건 - 제 3호 의안 : 사내이사 선임의 건 (주세종) - 제 4호 의안 : 감사위원회 위원이 되는 사외이사 선임의 건 (박찬구) - 제 5호 의안 : 이사 보수 한도액 승인의 건 - 제 6호 의안 : 임원 주식매수선택권 부여의 건 - 제 7호 의안 : 2020년 부여 임원 주식매수선택권 부여방법 변경의 건 가. 보고사항 : 감사보고, 영업보고, 내부회계관리제도 운영실태 나. 부의안건 - 제 1호 의안 : 제 46기(2025. 1. 1 ~ 2025. 12. 31) 연결/별도 재무제표 승인의 건 - 제 2호 의안 : 정관",
-      "matched_keywords": [
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310801847",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집결의              ",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "유",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847"
-        },
-        "keyword": "주식매수선택권"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집공고 / 정정 전",
-      "date": "20260310",
-      "rcept_no": "20260310003035",
-      "report_nm": "[기재정정]주주총회소집공고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-      "snippet": "보유기간 보유중인 자기주식은 주식매수선택권 행사 등으로 처분 및 종료될 때까지 보유하고자 하며, 미처분수량 발생 시 매년 정기주주총회에서 자기주식보유처분계획을 승인 받을 예정입니다. 5. 예정된 처분시기 임직원의 주식매수선택권 행사 등으로 인한 처분 시점에 따라 순차적으로 처분할 예정입니다. (주1) 정정 전 No 현 행 개 정 (案) 비 고 1 제30조(이사의 수) ① 이 회사의 이사는 3명 이상 10명 이내로 하고, 사외이사는 이사총수의 4분의 1이상으로 한다. ② 사외이사의 사임·사망 등의 사유로 인하여 사외이사의 수가 제1항에서 정한 이사회의 구성요건에 미달하게 되면 그 사유가 발생한 후 처음으로 소",
-      "matched_keywords": [
-        "정정 전"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310003035",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-        },
-        "keyword": "정정 전",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "restatement_correction_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집공고 / 정정 후",
-      "date": "20260310",
-      "rcept_no": "20260310003035",
-      "report_nm": "[기재정정]주주총회소집공고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-      "snippet": "제40조, 제43조(제4항 제외)의 개정규정은 2026년 7월 23일부 터 시행한다. 다만 제30조 제1항의 이사 회 내 독립이사의 수는 호, 2025.7.22.> 부칙 제2조 단서에 따라 법률의 시행 후 1년 이내에 갖추어 야 하며, 제43조 제4항은 2026년 9월 10 일부터 시행한다. ( 주2) 정정 후 No 현 행 개 정 (案) 비 고 1 (신설) 제13조 2(자기주식의 보유·처분) 회사가 신기술의 도입, 재무구조의 개선 등 회사의 경영상 목적을 달성하기 위하여 필요한 경우로서 자기주식보유처분계획을 작성하여 주주총회의 승인을 얻은 때에는 그 승인된 계획에 따라 자기주식을 보유하거나 주주 외의 자에게",
-      "matched_keywords": [
-        "정정 후"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310003035",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-        },
-        "keyword": "정정 후",
-        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
-        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집공고 / 내부회계관리제도",
-      "date": "20260310",
-      "rcept_no": "20260310003035",
-      "report_nm": "[기재정정]주주총회소집공고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-      "snippet": "명 김 솔(출석률: 100%) 이원준(출석률: 100%) 박진원(출석률: 100%) 찬 반 여 부 1 2025. 1. 13 제 42회 무보증 공모사채 발행에 관한 건 찬성 찬성 찬성 2 2025. 2. 11 제 45기 내부결산 재무제표 승인의 건제 45기 정기주주총회 개최의 건양도제한조건부주식 부여의 건내부회계관리제도 관련 규정 개정의 건사외이사 후보추천위원회 규정 개정의 건회사평가(안) 수립에 관한 건내부회계관리제도 운영실태 및 내부회계관리자 선임 보고 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 3 2025. 3. 10 감사보고, 내부회계관리제도 운영실태 - - - 4 2025. 3",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310003035",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-        },
-        "keyword": "내부회계관리제도",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "internal_control_weakness_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집공고 / 내부통제",
-      "date": "20260310",
-      "rcept_no": "20260310003035",
-      "report_nm": "[기재정정]주주총회소집공고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-      "snippet": "위원회의 감사보고서 제출의 건내부회계관리제도 운영실태 평가 보고의 건 가결가결 감사위원회 김 솔이원준박진원 2025. 4. 14 '25년 감사위원회 교육 보고 감사위원회 김 솔이원준박진원 2025. 5. 16 내부회계관리제도 평가 계획 보고 감사위원회 김 솔이원준박진원 2025. 7. 17 ERP 기반 내부통제 고도화 경과 보고 보고 감사위원회 김 솔이원준박진원 2025. 8. 8 상법 개정안 보고 보고 감사위원회 김 솔이원준박진원 2025.11. 5 ESG 교육 안내 보고 감사위원회 김 솔이원준박진원 2025. 12. 23 내부회계 업무보고 보고 감사위원회 김 솔이원준박진원 2026.2.10 내부회계관리제도",
-      "matched_keywords": [
-        "내부회계관리제도",
-        "내부통제"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310003035",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-        },
-        "keyword": "내부통제",
-        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "audit_opinion",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집공고 / 내부회계관리제도",
-      "date": "20260310",
-      "rcept_no": "20260310003035",
-      "report_nm": "[기재정정]주주총회소집공고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-      "snippet": "명 김 솔(출석률: 100%) 이원준(출석률: 100%) 박진원(출석률: 100%) 찬 반 여 부 1 2025. 1. 13 제 42회 무보증 공모사채 발행에 관한 건 찬성 찬성 찬성 2 2025. 2. 11 제 45기 내부결산 재무제표 승인의 건제 45기 정기주주총회 개최의 건양도제한조건부주식 부여의 건내부회계관리제도 관련 규정 개정의 건사외이사 후보추천위원회 규정 개정의 건회사평가(안) 수립에 관한 건내부회계관리제도 운영실태 및 내부회계관리자 선임 보고 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 3 2025. 3. 10 감사보고, 내부회계관리제도 운영실태 - - - 4 2025. 3",
-      "matched_keywords": [
-        "내부회계관리제도"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310003035",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-        },
-        "keyword": "내부회계관리제도"
-      }
-    },
-    {
-      "source_type": "dart_api_document",
-      "metric_key": "financing_overhang_events",
-      "event_type": "document_text_snippet",
-      "title": "[기재정정]주주총회소집공고 / 주식매수선택권",
-      "date": "20260310",
-      "rcept_no": "20260310003035",
-      "report_nm": "[기재정정]주주총회소집공고",
-      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-      "snippet": "제 8호 의안 : 자기주식보유처분계획 승인의 건 가. 자기주식의 보유 또는 처분 목적 : 임직원 보상 목적 나. 보유 또는 처분대상이 되는 자기주식의 종류와 수, 취득방법 구 분 보유 대상 처분 대상 자기주식의 종류와 수 최대 467,296주 최대 110,000주 취득 방법 장내 직접 취득 * 미행사된 주식매수선택권 등 - 보유 또는 처분 주식수는 임직원의 주식매수선택권 등 행사 시점 및 수량에 따라 변동될 수 있음 * 2026.3.10일 현재 자기주식 보유주식수 : 467,296주 다. 보유 개시시점 및 예정된 처분시점 기준 자기주식 현황 구 분 보유 개시시점 처분 시점 자기주식의 종류와 수,취득방법 보통주 46",
-      "matched_keywords": [
-        "주식매수선택권"
-      ],
-      "authority_score": 0.95,
-      "risk_level": "watch",
-      "event_scope": "document_context",
-      "raw": {
-        "source_ref": {
-          "source_type": "dart_api_list",
-          "rcept_no": "20260310003035",
-          "corp_code": "00140955",
-          "corp_name": "한솔케미칼",
-          "stock_code": "014680",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "flr_nm": "한솔케미칼",
-          "rcept_dt": "20260310",
-          "rm": "",
-          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-        },
-        "keyword": "주식매수선택권"
-      }
     }
   ],
   "hard_gate_events": [],
@@ -3438,7 +3064,7 @@
   "metric_snapshots": [
     {
       "name": "audit_opinion",
-      "value": 10,
+      "value": 8,
       "unit": "events_or_snippets",
       "period": "20260330",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -3702,70 +3328,6 @@
               "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330801289"
             },
             "keyword": "감사의견"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "audit_opinion",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주주총회소집결의               / 내부회계관리제도",
-          "date": "20260310",
-          "rcept_no": "20260310801847",
-          "report_nm": "[기재정정]주주총회소집결의              ",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847",
-          "snippet": "정정신고(보고) 정정일자 2026-03-10 1. 정정관련 공시서류 주주총회소집 결의 2. 정정관련 공시서류제출일 2026.02.10 3. 정정사유 상법개정에 따른 주주총회 안건 추가 및 정관 개정 내용 추가 4. 정정사항 정정항목 정정전 정정후 4. 의안 주요내용 가. 보고사항 : 감사보고, 영업보고,내부회계관리제도 운영실태 나. 부의안건 - 제 1호 의안 : 제 46기(2025. 1. 1 ~ 2025. 12. 31) 연결/별도 재무제표 승인의 건 - 제 2호 의안 : 정관 변경의 건 - 제 3호 의안 : 사내이사 선임의 건 (주세종) - 제 4호 의안 : 감사위원회 위원이 되는 사외이사 선임의 건 (박찬구) -",
-          "matched_keywords": [
-            "내부회계관리제도"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260310801847",
-              "corp_code": "00140955",
-              "corp_name": "한솔케미칼",
-              "stock_code": "014680",
-              "report_nm": "[기재정정]주주총회소집결의              ",
-              "flr_nm": "한솔케미칼",
-              "rcept_dt": "20260310",
-              "rm": "유",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847"
-            },
-            "keyword": "내부회계관리제도"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "audit_opinion",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주주총회소집공고 / 내부회계관리제도",
-          "date": "20260310",
-          "rcept_no": "20260310003035",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-          "snippet": "명 김 솔(출석률: 100%) 이원준(출석률: 100%) 박진원(출석률: 100%) 찬 반 여 부 1 2025. 1. 13 제 42회 무보증 공모사채 발행에 관한 건 찬성 찬성 찬성 2 2025. 2. 11 제 45기 내부결산 재무제표 승인의 건제 45기 정기주주총회 개최의 건양도제한조건부주식 부여의 건내부회계관리제도 관련 규정 개정의 건사외이사 후보추천위원회 규정 개정의 건회사평가(안) 수립에 관한 건내부회계관리제도 운영실태 및 내부회계관리자 선임 보고 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 3 2025. 3. 10 감사보고, 내부회계관리제도 운영실태 - - - 4 2025. 3",
-          "matched_keywords": [
-            "내부회계관리제도"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260310003035",
-              "corp_code": "00140955",
-              "corp_name": "한솔케미칼",
-              "stock_code": "014680",
-              "report_nm": "[기재정정]주주총회소집공고",
-              "flr_nm": "한솔케미칼",
-              "rcept_dt": "20260310",
-              "rm": "",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-            },
-            "keyword": "내부회계관리제도"
           }
         }
       ],
@@ -4494,7 +4056,7 @@
     },
     {
       "name": "restatement_correction_events",
-      "value": 14,
+      "value": 11,
       "unit": "events_or_snippets",
       "period": "20260518",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4806,7 +4368,6 @@
         "기재정정",
         "재작성",
         "정정 전",
-        "정정 후",
         "정정신고"
       ],
       "hard_gate_count": 0,
@@ -4814,7 +4375,7 @@
     },
     {
       "name": "internal_control_weakness_events",
-      "value": 7,
+      "value": 4,
       "unit": "events_or_snippets",
       "period": "20260318",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -4955,109 +4516,6 @@
             "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
             "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
           }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주주총회소집결의               / 내부회계관리제도",
-          "date": "20260310",
-          "rcept_no": "20260310801847",
-          "report_nm": "[기재정정]주주총회소집결의              ",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847",
-          "snippet": "정정신고(보고) 정정일자 2026-03-10 1. 정정관련 공시서류 주주총회소집 결의 2. 정정관련 공시서류제출일 2026.02.10 3. 정정사유 상법개정에 따른 주주총회 안건 추가 및 정관 개정 내용 추가 4. 정정사항 정정항목 정정전 정정후 4. 의안 주요내용 가. 보고사항 : 감사보고, 영업보고,내부회계관리제도 운영실태 나. 부의안건 - 제 1호 의안 : 제 46기(2025. 1. 1 ~ 2025. 12. 31) 연결/별도 재무제표 승인의 건 - 제 2호 의안 : 정관 변경의 건 - 제 3호 의안 : 사내이사 선임의 건 (주세종) - 제 4호 의안 : 감사위원회 위원이 되는 사외이사 선임의 건 (박찬구) -",
-          "matched_keywords": [
-            "내부회계관리제도"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260310801847",
-              "corp_code": "00140955",
-              "corp_name": "한솔케미칼",
-              "stock_code": "014680",
-              "report_nm": "[기재정정]주주총회소집결의              ",
-              "flr_nm": "한솔케미칼",
-              "rcept_dt": "20260310",
-              "rm": "유",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310801847"
-            },
-            "keyword": "내부회계관리제도",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주주총회소집공고 / 내부회계관리제도",
-          "date": "20260310",
-          "rcept_no": "20260310003035",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-          "snippet": "명 김 솔(출석률: 100%) 이원준(출석률: 100%) 박진원(출석률: 100%) 찬 반 여 부 1 2025. 1. 13 제 42회 무보증 공모사채 발행에 관한 건 찬성 찬성 찬성 2 2025. 2. 11 제 45기 내부결산 재무제표 승인의 건제 45기 정기주주총회 개최의 건양도제한조건부주식 부여의 건내부회계관리제도 관련 규정 개정의 건사외이사 후보추천위원회 규정 개정의 건회사평가(안) 수립에 관한 건내부회계관리제도 운영실태 및 내부회계관리자 선임 보고 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 찬성찬성찬성찬성찬성찬성- 3 2025. 3. 10 감사보고, 내부회계관리제도 운영실태 - - - 4 2025. 3",
-          "matched_keywords": [
-            "내부회계관리제도"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260310003035",
-              "corp_code": "00140955",
-              "corp_name": "한솔케미칼",
-              "stock_code": "014680",
-              "report_nm": "[기재정정]주주총회소집공고",
-              "flr_nm": "한솔케미칼",
-              "rcept_dt": "20260310",
-              "rm": "",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-            },
-            "keyword": "내부회계관리제도",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
-        },
-        {
-          "source_type": "dart_api_document",
-          "metric_key": "internal_control_weakness_events",
-          "event_type": "document_text_snippet",
-          "title": "[기재정정]주주총회소집공고 / 내부통제",
-          "date": "20260310",
-          "rcept_no": "20260310003035",
-          "report_nm": "[기재정정]주주총회소집공고",
-          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035",
-          "snippet": "위원회의 감사보고서 제출의 건내부회계관리제도 운영실태 평가 보고의 건 가결가결 감사위원회 김 솔이원준박진원 2025. 4. 14 '25년 감사위원회 교육 보고 감사위원회 김 솔이원준박진원 2025. 5. 16 내부회계관리제도 평가 계획 보고 감사위원회 김 솔이원준박진원 2025. 7. 17 ERP 기반 내부통제 고도화 경과 보고 보고 감사위원회 김 솔이원준박진원 2025. 8. 8 상법 개정안 보고 보고 감사위원회 김 솔이원준박진원 2025.11. 5 ESG 교육 안내 보고 감사위원회 김 솔이원준박진원 2025. 12. 23 내부회계 업무보고 보고 감사위원회 김 솔이원준박진원 2026.2.10 내부회계관리제도",
-          "matched_keywords": [
-            "내부회계관리제도",
-            "내부통제"
-          ],
-          "authority_score": 0.95,
-          "risk_level": "watch",
-          "event_scope": "document_context",
-          "raw": {
-            "source_ref": {
-              "source_type": "dart_api_list",
-              "rcept_no": "20260310003035",
-              "corp_code": "00140955",
-              "corp_name": "한솔케미칼",
-              "stock_code": "014680",
-              "report_nm": "[기재정정]주주총회소집공고",
-              "flr_nm": "한솔케미칼",
-              "rcept_dt": "20260310",
-              "rm": "",
-              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003035"
-            },
-            "keyword": "내부통제",
-            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
-            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
-          }
         }
       ],
       "missing": false,
@@ -5073,7 +4531,7 @@
     },
     {
       "name": "financing_overhang_events",
-      "value": 17,
+      "value": 15,
       "unit": "events_or_snippets",
       "period": "20260330",
       "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
@@ -5413,12 +4871,11 @@
   },
   "key_findings": [
     "elevated risk evidence 4건이 확인되었습니다(litigation, sanction). 조건부/유보 판단에서 세부 확인이 필요합니다.",
-    "DART 공시 120건을 점검하고 document.xml 후보 10건을 본문 snippet 대상으로 사용했습니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
     "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
-    "KIND/KRX 동적 테이블을 행 단위로 확인했으며, 불성실공시·거래정지 직접 evidence는 매칭되지 않았습니다.",
     "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
-    "정정공시·재무제표 재작성 관련 정보품질 이벤트 14건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
-    "내부회계관리제도 실제 취약점 관련 이벤트 7건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 11건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 4건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
   ],
   "key_risks": [
     "사업보고서 (2025.12) / 소송",
@@ -5427,7 +4884,9 @@
     "사업보고서 (2024.12) / 소송"
   ],
   "required_followups": [
-    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure"
+    "직접 evidence가 없는 risk metric 확인 필요: unfaithful_disclosure",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
   ],
   "data_gaps": [
     "unfaithful_disclosure"
@@ -5448,6 +4907,7 @@
     "bundle_json": "data/반도체/한솔케미칼/risk/intake/risk_intake_bundle.json",
     "bundle_md": "data/반도체/한솔케미칼/risk/intake/risk_intake_bundle.md",
     "events_csv": "data/반도체/한솔케미칼/risk/intake/risk_source_events.csv",
-    "source_map_json": "data/반도체/한솔케미칼/risk/intake/risk_source_map.json"
+    "source_map_json": "data/반도체/한솔케미칼/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/한솔케미칼/risk/intake/risk_intake_manifest.json"
   }
 }

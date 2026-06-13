@@ -28,8 +28,8 @@ try:
         decode_escaped_unicode,
         normalize_field_name,
         safe_name,
+        rel_project_path,
     )
-    from common.output_paths import rel_project_path
 except Exception:  # pragma: no cover - fallback for isolated execution
     DATA_DIR = Path.cwd() / "data"
     DEFAULT_FIELD = "반도체"
@@ -68,6 +68,272 @@ except Exception:  # pragma: no cover - fallback for isolated execution
 from .prompts import AGENT_DISPLAY_NAME, AGENT_NAME, DEFAULT_FIELD as PROMPT_DEFAULT_FIELD
 
 DEFAULT_FIELD_VALUE = PROMPT_DEFAULT_FIELD or "반도체"
+
+
+# -----------------------------------------------------------------------------
+# Latest Intake Manifest / output_files bridge
+# -----------------------------------------------------------------------------
+# 공통 Agent 원칙:
+# - 각 intake의 ``*_manifest.json``을 먼저 읽는다.
+# - manifest 내부 ``output_files``가 있으면 JSON/CSV/MD를 함께 evidence input으로 인식한다.
+# - ``output_files``가 없으면 manifest 주변 intake 폴더 파일을 보수적으로 추론한다.
+# - Risk Agent는 Risk Intake bundle을 우선 사용하되 events/source_map/raw CSV·JSON도
+#   agent_input_manifest_context와 risk_csv_input_context에 보존한다.
+# -----------------------------------------------------------------------------
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _to_project_path(value: Any) -> Path | None:
+    if value is None:
+        return None
+    text = str(value).strip().strip('"').strip("'")
+    if not text:
+        return None
+    text = text.replace('\\', '/')
+    marker = '/data/'
+    if marker in text:
+        text = 'data/' + text.split(marker, 1)[1]
+    elif text.startswith('data/'):
+        pass
+    p = Path(text)
+    if p.is_absolute():
+        return p
+    return (_PROJECT_ROOT / p).resolve()
+
+
+def _rel_path(path: Path | None) -> str:
+    if path is None:
+        return ''
+    try:
+        return str(path.resolve().relative_to(_PROJECT_ROOT)).replace('\\', '/')
+    except Exception:
+        return str(path).replace('\\', '/')
+
+
+def _read_json_safe(path: Path | None) -> dict[str, Any]:
+    if not path or not path.exists():
+        return {}
+    try:
+        return _read_json(path)
+    except Exception:
+        return {}
+
+
+def _read_csv_preview(path: Path | None, *, max_rows: int = 5) -> dict[str, Any]:
+    if not path or not path.exists() or not path.is_file():
+        return {}
+    try:
+        with path.open('r', encoding='utf-8-sig', newline='') as f:
+            reader = csv.DictReader(f)
+            rows = []
+            for i, row in enumerate(reader):
+                if i < max_rows:
+                    rows.append(dict(row))
+            columns = list(reader.fieldnames or [])
+        # row count in a second, cheap pass. If this fails, sample still exists.
+        row_count = 0
+        try:
+            with path.open('r', encoding='utf-8-sig', newline='') as f2:
+                row_count = max(0, sum(1 for _ in f2) - 1)
+        except Exception:
+            row_count = len(rows)
+        return {"kind": "csv", "path": _rel_path(path), "rows": row_count, "columns": columns[:100], "sample_rows": rows}
+    except Exception as exc:
+        return {"kind": "csv", "path": _rel_path(path), "read_error": str(exc)[:240]}
+
+
+def _file_preview(path: Path | None) -> dict[str, Any]:
+    if not path or not path.exists() or not path.is_file():
+        return {}
+    suffix = path.suffix.lower()
+    if suffix == '.csv':
+        return _read_csv_preview(path)
+    if suffix == '.json':
+        obj = _read_json_safe(path)
+        if isinstance(obj, Mapping):
+            keys = list(obj.keys())
+            return {
+                "kind": "json",
+                "path": _rel_path(path),
+                "json_type": "object",
+                "top_level_keys": keys[:100],
+                "summary": {k: obj.get(k) for k in keys[:18] if k != 'output_files'},
+            }
+        if isinstance(obj, list):
+            sample = obj[:5]
+            sample_keys = []
+            if sample and isinstance(sample[0], Mapping):
+                sample_keys = list(sample[0].keys())[:100]
+            return {
+                "kind": "json",
+                "path": _rel_path(path),
+                "json_type": "array",
+                "row_count": len(obj),
+                "sample_item_keys": sample_keys,
+                "sample_items": sample,
+            }
+        return {
+            "kind": "json",
+            "path": _rel_path(path),
+            "json_type": type(obj).__name__,
+            "summary": str(obj)[:800],
+        }
+    if suffix in {'.md', '.txt'}:
+        try:
+            body = path.read_text(encoding='utf-8')
+        except UnicodeDecodeError:
+            body = path.read_text(encoding='cp949', errors='ignore')
+        except Exception as exc:
+            body = f'READ_ERROR: {exc}'
+        return {"kind": "text", "path": _rel_path(path), "snippet": body[:1600]}
+    return {"kind": suffix.lstrip('.') or "file", "path": _rel_path(path), "size_bytes": path.stat().st_size if path.exists() else None}
+
+
+def _manifest_output_file_paths(manifest_path: Path, manifest: Mapping[str, Any]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    output_files = manifest.get('output_files')
+    if isinstance(output_files, dict):
+        for key, value in output_files.items():
+            p = _to_project_path(value)
+            if p and p.exists() and p.is_file():
+                out[str(key)] = _rel_path(p)
+    if out:
+        return out
+
+    # Fallback: if output_files is absent, use files around the manifest.
+    search_dirs = [manifest_path.parent]
+    if manifest_path.parent.name == 'intake':
+        search_dirs.append(manifest_path.parent.parent)
+    seen: set[str] = set()
+    for root in search_dirs:
+        if not root.exists():
+            continue
+        for p in sorted(root.glob('*')):
+            if not p.is_file() or p.suffix.lower() not in {'.csv', '.json', '.md', '.txt', '.xlsx'}:
+                continue
+            rp = _rel_path(p)
+            if rp in seen:
+                continue
+            seen.add(rp)
+            key = p.stem
+            base = key
+            idx = 2
+            while key in out:
+                key = f"{base}_{idx}"
+                idx += 1
+            out[key] = rp
+    return out
+
+
+def _resolve_company_path(company_dir: str, company: str, field: str = DEFAULT_FIELD_VALUE) -> Path:
+    try:
+        return company_agent_dir(company_dir or company, AGENT_NAME, create=True).parent
+    except Exception:
+        root = DATA_DIR / safe_name(normalize_field_name(field, DEFAULT_FIELD_VALUE), DEFAULT_FIELD_VALUE)
+        return root / (KNOWN_COMPANY_DIR_TO_NAME.get(company_dir, '') or company or company_dir)
+
+
+def build_agent_input_manifest_context(*, company_path: Path, company_dir: str, company_name: str, field: str = DEFAULT_FIELD_VALUE) -> dict[str, Any]:
+    manifests = sorted(company_path.rglob('*manifest.json')) if company_path.exists() else []
+    manifests = [p for p in manifests if not p.name.endswith('_agent_manifest.json')]
+    context_items: list[dict[str, Any]] = []
+    primary_files: dict[str, str] = {}
+    for manifest_path in manifests:
+        manifest = _read_json_safe(manifest_path)
+        output_files = _manifest_output_file_paths(manifest_path, manifest)
+        previews: dict[str, Any] = {}
+        for key, rel in list(output_files.items())[:40]:
+            p = _to_project_path(rel)
+            if p and p.exists() and p.is_file():
+                previews[key] = _file_preview(p)
+        agent_name = str(manifest.get('agent') or manifest.get('intake') or (manifest_path.parent.parent.name if manifest_path.parent.name == 'intake' else manifest_path.parent.name))
+        item = {
+            "agent": agent_name,
+            "manifest_path": _rel_path(manifest_path),
+            "status": manifest.get('status') or manifest.get('bundle_status') or manifest.get('collection_status'),
+            "company": manifest.get('company') or company_name,
+            "company_dir": manifest.get('company_dir') or company_dir,
+            "created_at": manifest.get('created_at') or manifest.get('ended_at'),
+            "output_files": output_files,
+            "file_previews": previews,
+        }
+        context_items.append(item)
+        is_risk = 'risk' in manifest_path.as_posix().lower() or agent_name in {'risk', 'risk_intake'}
+        if is_risk:
+            primary_files.setdefault('manifest_json', _rel_path(manifest_path))
+            for key, rel in output_files.items():
+                low = (str(key) + ' ' + rel.replace('\\', '/').split('/')[-1]).lower()
+                if 'bundle' in low or 'risk_intake_bundle' in low:
+                    primary_files.setdefault('bundle_json', rel)
+                if 'events_csv' in low or 'source_events' in low or 'risk_source_events' in low:
+                    primary_files.setdefault('events_csv', rel)
+                if 'source_map' in low:
+                    primary_files.setdefault('source_map_json', rel)
+                if 'raw' in low and rel.lower().endswith('.json'):
+                    primary_files.setdefault('raw_json', rel)
+                if 'manifest_json' in low or 'risk_intake_manifest' in low:
+                    primary_files.setdefault('manifest_json', rel)
+    return {
+        "bridge_version": "agent_manifest_output_files_bridge_v1.0",
+        "field": normalize_field_name(field, DEFAULT_FIELD_VALUE),
+        "company": company_name,
+        "company_dir": company_dir,
+        "company_root": _rel_path(company_path),
+        "input_manifest_count": len(context_items),
+        "risk_primary_files": primary_files,
+        "intake_manifests": context_items,
+        "policy": {
+            "manifest_first": True,
+            "read_output_files": True,
+            "fallback_when_output_files_missing": "manifest_sibling_files_and_agent_folder_files",
+            "no_final_approval_label": True,
+        },
+    }
+
+
+def _risk_csv_input_context(primary_files: Mapping[str, str]) -> dict[str, Any]:
+    events_csv = _to_project_path(primary_files.get('events_csv'))
+    source_map_json = _to_project_path(primary_files.get('source_map_json'))
+    bundle_json = _to_project_path(primary_files.get('bundle_json'))
+    raw_json = _to_project_path(primary_files.get('raw_json'))
+    preview = _read_csv_preview(events_csv, max_rows=10)
+    counts_by_level: dict[str, int] = {}
+    counts_by_metric: dict[str, int] = {}
+    if events_csv and events_csv.exists():
+        try:
+            with events_csv.open('r', encoding='utf-8-sig', newline='') as f:
+                for row in csv.DictReader(f):
+                    level = str(row.get('risk_level') or row.get('level') or row.get('risk_label') or 'unknown')
+                    metric = str(row.get('metric_key') or row.get('metric') or row.get('name') or 'unknown')
+                    counts_by_level[level] = counts_by_level.get(level, 0) + 1
+                    counts_by_metric[metric] = counts_by_metric.get(metric, 0) + 1
+        except Exception:
+            pass
+    return {
+        "csv_enrichment_version": "risk_agent_csv_input_bridge_v1.0",
+        "csv_input_files": {
+            "events_csv": _rel_path(events_csv) if events_csv and events_csv.exists() else "",
+            "source_map_json": _rel_path(source_map_json) if source_map_json and source_map_json.exists() else "",
+            "bundle_json": _rel_path(bundle_json) if bundle_json and bundle_json.exists() else "",
+            "raw_json": _rel_path(raw_json) if raw_json and raw_json.exists() else "",
+        },
+        "events_csv_preview": preview,
+        "event_counts_by_risk_level": counts_by_level,
+        "event_counts_by_metric": counts_by_metric,
+    }
+
+
+def _risk_bundle_from_manifest_context(context: Mapping[str, Any]) -> Path | None:
+    primary = context.get('risk_primary_files') if isinstance(context.get('risk_primary_files'), dict) else {}
+    for key in ['bundle_json', 'raw_json']:
+        p = _to_project_path(primary.get(key))
+        if p and p.exists() and p.name.endswith('.json'):
+            # bundle_json is preferred. raw_json may be useful only if it has metric_snapshots/events.
+            obj = _read_json_safe(p)
+            if key == 'bundle_json' or 'metric_snapshots' in obj or 'events' in obj:
+                return p
+    return None
 
 METRIC_DISPLAY_NAMES = {
     "audit_opinion": "감사의견",
@@ -811,7 +1077,23 @@ def run_risk_agent(
     out_dir: str | None = None,
     **_: Any,
 ) -> dict[str, Any]:
-    intake_path = infer_intake_bundle_path(company_dir=company_dir, company=company, field=field, input_bundle=input_bundle)
+    company_path = _resolve_company_path(company_dir, company, field)
+    manifest_context = build_agent_input_manifest_context(
+        company_path=company_path,
+        company_dir=company_dir,
+        company_name=company,
+        field=field,
+    )
+    primary_files = _as_dict(manifest_context.get("risk_primary_files"))
+    intake_path: Path | None = None
+    if input_bundle:
+        p = _to_project_path(input_bundle) or Path(input_bundle)
+        if p.exists():
+            intake_path = p
+    if intake_path is None:
+        intake_path = _risk_bundle_from_manifest_context(manifest_context)
+    if intake_path is None:
+        intake_path = infer_intake_bundle_path(company_dir=company_dir, company=company, field=field, input_bundle=input_bundle)
     intake = _read_json(intake_path)
     packet = build_risk_agent_packet(
         intake_bundle=intake,
@@ -820,11 +1102,43 @@ def run_risk_agent(
         company=company,
         field=field,
     )
+    packet["agent_input_manifest_context"] = manifest_context
+    packet["risk_csv_input_context"] = _risk_csv_input_context(primary_files)
+    packet["decision_label_scope"] = "risk_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
     output_dir = _out_dir(str(packet.get("company_dir") or company_dir), str(packet.get("company") or company), field, out_dir)
     packet["output_files"] = _write_packet_outputs(packet, output_dir)
-    # Rewrite after output_files are populated.
+
+    agent_manifest_path = output_dir / "risk_agent_manifest.json"
+    manifest_payload = {
+        "agent": "risk_agent",
+        "status": packet.get("status"),
+        "created_at": _now(),
+        "field": field,
+        "company": packet.get("company"),
+        "company_dir": packet.get("company_dir"),
+        "domain_label": packet.get("domain_label"),
+        "domain_signal": packet.get("domain_signal"),
+        "hard_gate_count": packet.get("hard_gate_count"),
+        "elevated_count": packet.get("elevated_count"),
+        "input_manifest_count": manifest_context.get("input_manifest_count"),
+        "risk_intake_manifest_exists": bool(primary_files.get("manifest_json")),
+        "risk_primary_files": primary_files,
+        "decision_label_scope": packet.get("decision_label_scope"),
+        "agent_input_manifest_context": manifest_context,
+        "risk_csv_input_context": packet.get("risk_csv_input_context"),
+        "output_files": dict(packet.get("output_files") or {}),
+    }
+    manifest_payload["output_files"]["risk_agent_manifest_json"] = rel_project_path(agent_manifest_path)
+    _write_json(agent_manifest_path, manifest_payload)
+    packet["output_files"]["risk_agent_manifest_json"] = rel_project_path(agent_manifest_path)
+    # Rewrite after output_files and contexts are populated.
     _write_json(output_dir / "risk_agent_packet.json", packet)
     _write_json(output_dir / f"{packet.get('company_dir')}_risk_agent_packet.json", packet)
+    print(f"[{AGENT_DISPLAY_NAME}] input manifests: {manifest_context.get('input_manifest_count')}")
+    print(
+        f"[{AGENT_DISPLAY_NAME}] risk_csv_inputs: events_csv={primary_files.get('events_csv', '')}, "
+        f"bundle_json={primary_files.get('bundle_json', '')}, source_map_json={primary_files.get('source_map_json', '')}"
+    )
     print(
         f"[{AGENT_DISPLAY_NAME}] packet saved: {output_dir / 'risk_agent_packet.json'} "
         f"label={packet.get('domain_label')} hard_gate={packet.get('hard_gate_count')} elevated={packet.get('elevated_count')}"

@@ -1,22 +1,192 @@
 {
   "agent": "finance",
-  "company_name": "티씨케이",
-  "industry_type": "deeptech_semiconductor",
-  "summary": "티씨케이는 2023년 매출이 큰 폭으로 감소했으나, 2024년에는 21.65%의 매출 성장률을 기록하며 회복세를 보였다. 영업이익률은 2023년 29.43%에서 2024년 29.29%로 소폭 하락했으나 여전히 높은 수준을 유지하고 있다. 주가는 최근 1개월간 상당한 상승세를 보였으며, 연간 수익률 또한 2025년 150.36%로 매우 높은 수치를 기록했다.",
-  "key_thesis": [
-    "2024년 매출 성장률이 21.65%로 전년도 역성장에서 벗어나 긍정적인 흐름을 보였다.",
-    "2021년부터 2024년까지 꾸준히 29% 이상의 높은 영업이익률을 유지하며 수익 창출 능력이 견고함을 보여준다.",
-    "2021년 24.12%였던 ROE는 2024년 13.95%로 하락했으나 여전히 자본 대비 수익성이 양호한 수준이다.",
-    "2021년부터 2024년까지 부채비율이 15.27% 이하로 매우 낮은 수준을 유지하며 재무 건전성이 우수하다.",
-    "2025년 연간 수익률이 150.36%로 매우 높은 상승률을 기록하며 주가 모멘텀이 강하게 나타났다.",
-    "2025년 연간 MDD가 -15.22%로 이전 연도 대비 크게 개선되어 주가 변동성 위험이 완화되었다."
+  "company": {
+    "name": "티씨케이",
+    "ticker": "064760",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "티씨케이의 재무 안정성·상환능력 분석 결과, 매출성장률 9.29%, 영업이익률 29.93%, 이자보상배율 3,411.01배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.5887입니다.",
+  "domain_label": "positive",
+  "domain_signal": 0.59,
+  "metric_snapshots": [
+    {
+      "name": "sales_growth",
+      "value": 9.29,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "최근 매출 성장률 또는 전년 대비 매출 변화율",
+      "source_refs": [
+        "data/반도체/티씨케이/finance/티씨케이_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "operating_margin",
+      "value": 29.93,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "영업이익 / 매출액",
+      "source_refs": [
+        "data/반도체/티씨케이/finance/티씨케이_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "interest_coverage",
+      "value": 3411.01,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업이익 / 이자비용",
+      "source_refs": [
+        "data/반도체/티씨케이/finance/티씨케이_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "ocf_coverage",
+      "value": 10.5,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업현금흐름 / 이자성차입금",
+      "source_refs": [
+        "data/반도체/티씨케이/finance/티씨케이_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "debt_ratio",
+      "value": 11.61,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "부채총계 / 자본총계",
+      "source_refs": [
+        "data/반도체/티씨케이/finance/티씨케이_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "current_ratio",
+      "value": 762.39,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "유동자산 / 유동부채",
+      "source_refs": [
+        "data/반도체/티씨케이/finance/티씨케이_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "net_debt_ebitda",
+      "value": -1.43,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "순차입금 / EBITDA",
+      "source_refs": [
+        "data/반도체/티씨케이/finance/티씨케이_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    }
+  ],
+  "component_signals": {
+    "sales_growth": {
+      "signal": 0.95,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "operating_margin": {
+      "signal": 0.29,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "interest_coverage": {
+      "signal": 1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ocf_coverage": {
+      "signal": 0.97,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "debt_ratio": {
+      "signal": -1.0,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "current_ratio": {
+      "signal": 1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "net_debt_ebitda": {
+      "signal": 0.9,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "sales_growth": 0.12,
+    "operating_margin": 0.13,
+    "interest_coverage": 0.15,
+    "ocf_coverage": 0.16,
+    "debt_ratio": 0.15,
+    "current_ratio": 0.14,
+    "net_debt_ebitda": 0.15
+  },
+  "key_findings": [
+    "매출성장률은 9.29%, 영업이익률은 29.93%로, 외형 성장과 본업 수익성이 동시에 양수인지 확인할 수 있습니다.",
+    "이자보상배율은 3,411.01배로, 영업이익이 이자비용을 어느 정도 흡수하는지 보여줍니다.",
+    "영업현금흐름/이자성차입금은 10.50배로, 회계상 이익이 아니라 현금흐름으로 차입 부담을 감당하는 정도를 보여줍니다.",
+    "부채비율은 11.61%, 유동비율은 762.39%로, 장기 레버리지와 단기 지급여력을 동시에 봐야 하는 구조입니다.",
+    "순차입금/EBITDA는 -1.43배로, 영업창출력 대비 차입금 회수 부담을 나타냅니다."
   ],
   "key_risks": [
-    "2023년 매출이 전년 대비 -29.07% 감소하며 큰 폭의 역성장을 기록한 점은 잠재적 리스크 요인이다.",
-    "2021년 38.19%에서 2023년 29.43%로 영업이익률이 하락하는 추세를 보였다.",
-    "2021년 24.12%였던 ROE가 2024년 13.95%로 하락하며 자본 효율성이 다소 둔화되었다.",
-    "최근 1개월 주가 데이터에서 2025년 9월 12일 하루에 14.25%의 높은 상승률을 기록하는 등 단기 변동성이 관찰된다.",
-    "2025년 9월 12일의 높은 상승 이후 2025년 9월 23일 -5.57%의 하락이 발생하는 등 주가 흐름의 변동성이 나타난다."
+    "매출성장률은 9.29%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "영업이익률은 29.93%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "이자보상배율은 3,411.01배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "영업현금흐름/이자성차입금은 10.50배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "부채비율은 11.61%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
   ],
-  "warning_note": null
+  "condition_candidates": [
+    "차입금 만기구조와 1년 내 상환부담 확인",
+    "영업현금흐름과 이자보상배율의 원천 주석 대조",
+    "담보·보증 보강 필요 여부 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "finance_agent_model",
+    "data_coverage": 0.4,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
 }

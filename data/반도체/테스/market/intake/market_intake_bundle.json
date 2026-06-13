@@ -1,0 +1,98 @@
+{
+  "intake": "market_intake",
+  "company": {
+    "name": "테스",
+    "company_dir": "tes",
+    "stock_code": "095610",
+    "ticker": "095610.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "created_at": "2026-06-12T18:27:58",
+  "status": "OK",
+  "normalized": {
+    "company": {
+      "name": "테스",
+      "company_dir": "tes",
+      "stock_code": "095610",
+      "ticker": "095610.KQ",
+      "market": "KOSDAQ",
+      "field": "반도체"
+    },
+    "snapshot": {
+      "as_of_date": "2026-06-12",
+      "last_close": 182200.0,
+      "price_history_rows": 1330,
+      "source": "yfinance_download",
+      "benchmark_symbol": "^KQ11",
+      "return_1m": 0.677716,
+      "relative_return_vs_benchmark_1m": 0.805115,
+      "return_3m": 1.73985,
+      "relative_return_vs_benchmark_3m": 1.834657,
+      "return_6m": 3.520014,
+      "relative_return_vs_benchmark_6m": 3.415894,
+      "return_12m": 7.024733,
+      "relative_return_vs_benchmark_12m": 6.612734,
+      "ma20_gap": 0.383815,
+      "ma60_gap": 0.88916,
+      "trading_value_ma20": 73927801460.0,
+      "trading_value_ma60": 45506493731.666664,
+      "beta_120d": 1.35528,
+      "corr_120d": 0.647926,
+      "price_to_52w_high": 0.0,
+      "price_to_52w_low": 7.152125
+    },
+    "market_signal_inputs": {
+      "price_momentum": {
+        "return_1m": 0.677716,
+        "return_3m": 1.73985,
+        "return_6m": 3.520014,
+        "return_12m": 7.024733
+      },
+      "benchmark_relative": {
+        "relative_return_vs_benchmark_1m": 0.805115,
+        "relative_return_vs_benchmark_3m": 1.834657,
+        "relative_return_vs_benchmark_6m": 3.415894,
+        "relative_return_vs_benchmark_12m": 6.612734
+      },
+      "market_liquidity_proxy": {
+        "trading_value_ma20": 73927801460.0,
+        "trading_value_ma60": 45506493731.666664
+      },
+      "market_sensitivity_proxy": {
+        "beta_120d": 1.35528,
+        "corr_120d": 0.647926
+      }
+    },
+    "mna_exit_market_proxy": {
+      "mna_possibility_inputs_owned_by_market": [
+        "market_cap",
+        "trading_value_ma20",
+        "price_momentum",
+        "benchmark_relative_return",
+        "market_attention_optional_source"
+      ],
+      "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+    }
+  },
+  "source_map": {
+    "primary_price_source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "local_fallback_candidates": [
+      "C:\\Agent_6.9\\data\\반도체\\테스\\market\\intake\\market_price_timeseries.csv",
+      "C:\\Agent_6.9\\data\\반도체\\테스\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+      "C:\\Agent_6.9\\data\\반도체\\테스\\finance\\테스_주식.csv",
+      "C:\\Agent_6.9\\data\\반도체\\테스\\finance\\intake\\테스_주식.csv",
+      "C:\\Agent_6.9\\data\\반도체\\테스\\valuation\\intake\\valuation_price_history.csv",
+      "C:\\Agent_6.9\\data\\반도체\\테스\\valuation\\intake\\테스_밸류에이션_시장.csv"
+    ],
+    "errors_or_warnings": [],
+    "data_ownership": [
+      "주가 반응: 일별 OHLCV, 수익률, 누적수익률, 이동평균 괴리율",
+      "시장 상대성과: KOSPI/KOSDAQ benchmark 대비 초과수익률, beta/correlation proxy",
+      "업종/peer 시장 반응: peer group, semiconductor proxy, relative momentum",
+      "시장 관심도/이벤트: 뉴스·검색 관심도는 optional source로 분리하고 미수집 시 명시",
+      "M&A 가능성 보조: 거래대금·시가총액·시장성 신호만 제공, 최종 회수가능성은 Valuation/Auditor로 이관"
+    ]
+  }
+}
