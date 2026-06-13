@@ -7,7 +7,7 @@ collect → normalize → validate → save 순서로 실행합니다.
     python -m src.data_intake.finance_intake.runner --mode warning
     python -m src.data_intake.finance_intake.runner --mode financial --stock 014680
     python -m src.data_intake.finance_intake.runner --mode stock --stock 033640
-    python -m src.data_intake.finance_intake.runner --mode all --stock 014680
+    python -m data_intake.finance_intake.runner --mode all --stock 014680 --sector 반도체
 """
 
 import argparse
@@ -37,14 +37,14 @@ from .collector import (
     fetch_shares_from_marketcap, fetch_shares_from_csv,
     fetch_stock_price, fetch_market_index, fetch_vix, fetch_vkospi,
     fetch_naver_investor_trend,
-    resolve_ticker, get_market_ticker,
+    resolve_ticker, get_market_ticker, find_chrome_binary,
 )
 from .normalizer import (
     normalize_warning, merge_warning,
-    normalize_financials, normalize_capex_ocf, normalize_interest,
-    normalize_amortization, normalize_rnd_from_xml,
+    normalize_financials, normalize_capex_ocf, normalize_capex_cashflows, normalize_interest,
+    normalize_debt_structure, normalize_maturity_structure, normalize_depreciation_amortization, normalize_rnd_from_xml,
     compute_financial_metrics,
-    normalize_stock_price, normalize_market_return, normalize_volatility,
+    normalize_stock_price, normalize_market_return, normalize_stock_risk_metrics, normalize_volatility,
     normalize_car, normalize_eps_psr, normalize_supply, rename_stock_columns,
 )
 from .validator import validate_warning, validate_financials, validate_stock, report_issues
@@ -67,12 +67,19 @@ def _load_corp_code(stock_code: str) -> tuple[str, str]:
 
 
 def _load_rnd_csv(stock_code: str, year: int) -> float | None:
-    """rnd.csv에서 해당 종목/연도 R&D 비용 조회"""
+    """rnd.csv에서 해당 종목/연도 R&D 비용 조회.
+
+    빈 값/NaN은 None으로 통일해 XML fallback과 missing-field 기록이
+    안정적으로 동작하게 합니다.
+    """
     rnd_df = pd.read_csv(RND_PATH, dtype={"stock_code": str})
     rnd_df["year"] = rnd_df["year"].astype(int)
-    rnd_df["rnd"]  = pd.to_numeric(rnd_df["rnd"], errors="coerce")
+    rnd_df["rnd"] = pd.to_numeric(rnd_df["rnd"], errors="coerce")
     temp = rnd_df[(rnd_df["stock_code"] == stock_code) & (rnd_df["year"] == year)]
-    return None if temp.empty else temp.iloc[0]["rnd"]
+    if temp.empty:
+        return None
+    value = temp.iloc[0]["rnd"]
+    return None if pd.isna(value) else float(value)
 
 
 def _read_kind_excel(path: str) -> pd.DataFrame:
@@ -132,6 +139,14 @@ def _standardize_stock_old_df(old_df: pd.DataFrame) -> pd.DataFrame:
         "60일이동평균": "ma60",
         "20일이평비율": "ma20_ratio",
         "60일이평비율": "ma60_ratio",
+        "20일변동성": "volatility_20d",
+        "60일변동성": "volatility_60d",
+        "120일변동성": "volatility_120d",
+        "20일베타": "beta_20d",
+        "60일베타": "beta_60d",
+        "120일베타": "beta_120d",
+        "주가리스크_원천": "stock_risk_source_map",
+        "주가리스크_누락": "stock_risk_missing_fields",
 
         "VIX": "vix",
         "VKOSPI": "vkospi",
@@ -164,6 +179,14 @@ def _standardize_stock_old_df(old_df: pd.DataFrame) -> pd.DataFrame:
         "MA60_ratio": "ma60_ratio",
         "CAR_3": "car_3",
         "CAR_5": "car_5",
+        "Volatility_20D": "volatility_20d",
+        "Volatility_60D": "volatility_60d",
+        "Volatility_120D": "volatility_120d",
+        "Beta_20D": "beta_20d",
+        "Beta_60D": "beta_60d",
+        "Beta_120D": "beta_120d",
+        "stock_risk_source_map": "stock_risk_source_map",
+        "stock_risk_missing_fields": "stock_risk_missing_fields",
     }
 
     old_df = old_df.copy()
@@ -223,8 +246,40 @@ def _parse_env_date(*names: str) -> pd.Timestamp | None:
     return None
 
 
+def _finance_data_start_year() -> int:
+    raw = (
+        os.getenv("FINANCE_FINANCIAL_START_YEAR")
+        or os.getenv("FINANCE_DATA_START_YEAR")
+        or os.getenv("FINANCE_START_DATE", "2021")[:4]
+        or "2021"
+    )
+    try:
+        return int(str(raw)[:4])
+    except Exception:
+        return 2021
+
+
+def _finance_data_end_year() -> int:
+    raw = (
+        os.getenv("FINANCE_FINANCIAL_END_YEAR")
+        or os.getenv("FINANCE_CUTOFF_YEAR")
+        or os.getenv("FINANCE_END_DATE", "")[:4]
+    )
+    try:
+        if str(raw).strip():
+            return int(float(str(raw)[:4]))
+    except Exception:
+        pass
+    # JB 기획안 기준: 2021년부터 현재 최신 연도까지 수집.
+    # 연간 사업보고서가 없는 현재 연도는 run_financial()에서 최신 분기/반기보고서로 fallback합니다.
+    return datetime.now().year
+
+
 def _finance_stock_start_ts() -> pd.Timestamp | None:
-    return _parse_env_date("FINANCE_STOCK_START_DATE", "FINANCE_START_DATE", "ALPHAPROVE_DATA_START_DATE")
+    explicit = _parse_env_date("FINANCE_STOCK_START_DATE", "FINANCE_START_DATE", "ALPHAPROVE_DATA_START_DATE")
+    if explicit is not None:
+        return explicit
+    return pd.Timestamp(year=_finance_data_start_year(), month=1, day=1)
 
 
 def _finance_stock_end_ts() -> pd.Timestamp | None:
@@ -233,17 +288,34 @@ def _finance_stock_end_ts() -> pd.Timestamp | None:
 
 def _finance_intake_years_from_env(default_years: list[int] | None = None) -> list[int]:
     if default_years:
-        return default_years
-    start_raw = os.getenv("FINANCE_FINANCIAL_START_YEAR") or os.getenv("FINANCE_START_DATE", "2021")[:4]
-    end_raw = os.getenv("FINANCE_FINANCIAL_END_YEAR") or os.getenv("FINANCE_CUTOFF_YEAR", "")
-    try:
-        start_year = int(str(start_raw)[:4])
-        end_year = int(float(str(end_raw))) if str(end_raw).strip() else datetime.now().year - 1
-    except Exception:
-        return [2022, 2023, 2024, 2025]
+        # 명시 인자가 들어온 경우에는 그대로 존중합니다.
+        return sorted({int(y) for y in default_years})
+    start_year = _finance_data_start_year()
+    end_year = _finance_data_end_year()
     if end_year < start_year:
         return [end_year]
     return list(range(start_year, end_year + 1))
+
+
+def _report_name_from_code(reprt_code: str) -> str:
+    return {
+        "11011": "사업보고서",
+        "11012": "반기보고서",
+        "11013": "1분기보고서",
+        "11014": "3분기보고서",
+    }.get(str(reprt_code), str(reprt_code))
+
+
+def _candidate_report_codes_for_year(year: int) -> list[str]:
+    """연도별 DART 정기보고서 후보.
+
+    과거 연도는 사업보고서를 우선 사용하고, 현재 연도는 아직 사업보고서가
+    없을 가능성이 높으므로 최신 분기/반기보고서를 최신순으로 시도합니다.
+    """
+    current_year = datetime.now().year
+    if year >= current_year:
+        return ["11014", "11012", "11013", "11011"]
+    return ["11011", "11014", "11012", "11013"]
 
 
 def _timestamp_to_ymd(value: pd.Timestamp | None) -> str | None:
@@ -312,22 +384,65 @@ def run_warning(cfg: WarningConfig) -> None:
     print(f"[warning] 저장 완료 (총 {len(final_df)}건)")
 
 
-def run_warning_optional(cfg: WarningConfig) -> dict[str, str]:
-    """Run KIND warning collection only when Selenium is installed."""
+def run_warning_optional(cfg: WarningConfig) -> dict[str, object]:
+    """Run optional KIND warning collection safely.
 
-    if importlib.util.find_spec("selenium") is None:
-        message = (
-            "selenium 미설치로 KIND 투자경고 수집을 생략합니다. "
-            "기존 투자경고 CSV가 있으면 finance_agent 단계에서 그대로 사용합니다."
-        )
-        print(f"[warning] {message}")
-        return {
-            "status_detail": "SKIPPED_OPTIONAL_DEPENDENCY",
+    The Finance Intake core output is the financial/stock CSV.  KIND warning is
+    a useful auxiliary dataset, but it depends on Selenium + a local Chrome
+    browser.  Missing Chrome should not turn the whole Finance Intake into
+    PARTIAL or print a long Selenium stacktrace.
+    """
+
+    def _skip(status_detail: str, message: str, **extra: object) -> dict[str, object]:
+        payload: dict[str, object] = {
+            "status_detail": status_detail,
             "skip_reason": message,
         }
+        if cfg.csv_path.exists():
+            payload["fallback_csv"] = str(cfg.csv_path)
+        if cfg.json_path.exists():
+            payload["fallback_json"] = str(cfg.json_path)
+        payload.update(extra)
+        print(f"[warning] {message}")
+        return payload
 
-    run_warning(cfg)
-    return {"status_detail": "DONE"}
+    disabled = str(os.getenv("FINANCE_WARNING_DISABLE", "0")).strip().lower() in {"1", "true", "yes", "y", "on"}
+    if disabled:
+        return _skip(
+            "SKIPPED_BY_ENV",
+            "FINANCE_WARNING_DISABLE=1 설정으로 KIND 투자경고 수집을 생략합니다.",
+        )
+
+    if importlib.util.find_spec("selenium") is None:
+        return _skip(
+            "SKIPPED_OPTIONAL_DEPENDENCY",
+            "selenium 미설치로 KIND 투자경고 수집을 생략합니다. 기존 투자경고 CSV가 있으면 그대로 사용합니다.",
+        )
+
+    if importlib.util.find_spec("webdriver_manager") is None:
+        return _skip(
+            "SKIPPED_OPTIONAL_DEPENDENCY",
+            "webdriver_manager 미설치로 KIND 투자경고 수집을 생략합니다. 기존 투자경고 CSV가 있으면 그대로 사용합니다.",
+        )
+
+    chrome_binary = find_chrome_binary()
+    if not chrome_binary:
+        return _skip(
+            "SKIPPED_BROWSER_UNAVAILABLE",
+            "Chrome browser binary를 찾지 못해 KIND 투자경고 Selenium 수집을 생략합니다. 재무/주가 수집은 계속 진행합니다.",
+        )
+
+    try:
+        run_warning(cfg)
+        return {"status_detail": "DONE", "chrome_binary": chrome_binary}
+    except Exception as exc:
+        if str(os.getenv("FINANCE_WARNING_STRICT", "0")).strip().lower() in {"1", "true", "yes", "y", "on"}:
+            raise
+        return _skip(
+            "SKIPPED_RUNTIME_ERROR",
+            f"KIND 투자경고 optional 수집 실패로 생략합니다: {type(exc).__name__}: {exc}",
+            warning_error_type=type(exc).__name__,
+        )
 
 
 # =========================
@@ -347,31 +462,72 @@ def run_financial(cfg: FinancialConfig, sector: str = "") -> None:
     rows = []
     for year in cfg.years:
         # 1. Collect
-        fin_raw     = fetch_financials_raw(api_key, corp_code, year)
-        all_raw     = fetch_financials_all_raw(api_key, corp_code, year)
-        all_raw_ofs = fetch_financials_all_raw(api_key, corp_code, year, fs_div="OFS")
-        report_zip  = fetch_business_report_zip(api_key, corp_code, year)  # 1회만 다운로드
+        # 과거 연도는 사업보고서(11011)를 우선 사용하고, 현재 연도는 최신 분기/반기보고서까지 시도합니다.
+        fin_raw = all_raw = all_raw_ofs = report_zip = None
+        selected_report_code: str | None = None
+        for report_code in _candidate_report_codes_for_year(year):
+            fin_raw_candidate = fetch_financials_raw(api_key, corp_code, year, reprt_code=report_code)
+            if not fin_raw_candidate:
+                continue
+            all_raw_candidate = fetch_financials_all_raw(api_key, corp_code, year, reprt_code=report_code)
+            all_raw_ofs_candidate = fetch_financials_all_raw(api_key, corp_code, year, fs_div="OFS", reprt_code=report_code)
+            report_zip_candidate = fetch_business_report_zip(api_key, corp_code, year, reprt_code=report_code)
 
-        if not fin_raw:
+            fin_raw = fin_raw_candidate
+            all_raw = all_raw_candidate
+            all_raw_ofs = all_raw_ofs_candidate
+            report_zip = report_zip_candidate
+            selected_report_code = report_code
+            break
+
+        if not fin_raw or selected_report_code is None:
             print(f"  {year}: 재무데이터 없음 - 스킵")
             continue
 
+        print(f"  {year}: {_report_name_from_code(selected_report_code)}({selected_report_code}) 사용")
+
         # 2. Normalize
         fin    = normalize_financials(fin_raw, year)
-        capex, ocf = normalize_capex_ocf(all_raw)
+        fin["report_code"] = selected_report_code
+        fin["report_name"] = _report_name_from_code(selected_report_code)
+        fin["period_type"] = "annual" if selected_report_code == "11011" else "interim"
+        capex_data = normalize_capex_cashflows(all_raw, all_raw_ofs)
+        capex      = capex_data.get("capex_total")
+        ocf        = capex_data.get("ocf")
         interest   = normalize_interest(all_raw, all_raw_ofs)
-        amort      = normalize_amortization(report_zip, year)
+        debt       = normalize_debt_structure(all_raw, all_raw_ofs, report_zip)
+        maturity   = normalize_maturity_structure(debt, report_zip)
+        da         = normalize_depreciation_amortization(all_raw, all_raw_ofs, report_zip, year)
 
         rnd = _load_rnd_csv(cfg.stock_code, year)
-        if rnd is None:
+        rnd_source_map = None
+        rnd_missing_fields = None
+        if rnd is not None:
+            rnd_source_map = "rnd:LOCAL_RND_CSV"
+        else:
             rnd = normalize_rnd_from_xml(report_zip, year)
+            if rnd is not None:
+                rnd_source_map = "rnd:DART_XML_BUSINESS_REPORT_RESEARCH_DEVELOPMENT"
 
-        fin["rnd"]      = rnd
+        if rnd is None:
+            # R&D 비용은 회사별 공시 표기 방식 차이가 커서 hard warning으로 처리하지 않고
+            # CSV 안에 결측 사유를 남깁니다. 후속 Agent/Auditor는 이 컬럼을 보고
+            # R&D 집중도만 missing으로 해석하면 됩니다.
+            rnd_missing_fields = "rnd"
+            rnd_source_map = "rnd:NOT_FOUND_IN_LOCAL_CSV_OR_DART_XML"
+
+        fin["rnd"] = rnd
+        fin["rnd_source_map"] = rnd_source_map
+        fin["rnd_missing_fields"] = rnd_missing_fields
+        # 기존 컬럼 호환: capex는 capex_total과 동일하게 유지합니다.
         fin["capex"]    = capex
         fin["ocf"]      = ocf
         fin["fcf"]      = (ocf or 0) - (capex or 0)
         fin["interest_expense"] = interest
-        fin.update(amort)
+        fin.update(capex_data)
+        fin.update(debt)
+        fin.update(maturity)
+        fin.update(da)
 
         rows.append(fin)
 
@@ -381,7 +537,6 @@ def run_financial(cfg: FinancialConfig, sector: str = "") -> None:
         return
 
     df = compute_financial_metrics(df)
-    df = df.loc[:, ~df.columns.astype(str).str.startswith("amort_")]
     # 3. Validate
     issues = validate_financials(rows)
     report_issues("financial", issues)
@@ -415,8 +570,15 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
     # 기존 파일 기반 start 날짜 결정. Monthly backtest env가 있으면
     # 기존 파일의 미래 행을 먼저 제외해 no-look-ahead 누수를 막습니다.
-    start_bound = _finance_stock_start_ts()
+    #
+    # 저장 기준 시작일은 기본 2021-01-01이지만, 120영업일 rolling beta/volatility를
+    # 첫 저장 구간부터 안정적으로 계산하려면 그 이전 데이터가 필요합니다.
+    # 따라서 fetch_start_bound는 저장 시작일보다 충분히 앞당겨 수집하고, 최종 저장은
+    # requested_start_bound 이후로 다시 잘라냅니다.
+    requested_start_bound = _finance_stock_start_ts()
     end_bound = _finance_stock_end_ts()
+    warmup_days = int(os.getenv("FINANCE_STOCK_RISK_WARMUP_DAYS", "370") or "370")
+    fetch_start_bound = (requested_start_bound - timedelta(days=warmup_days)) if requested_start_bound is not None else None
 
     if output_path.exists():
         old_df = _read_existing_stock_csv(output_path)
@@ -425,14 +587,14 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
         if old_df is not None and not old_df.empty:
             start_ts = old_df.index.max() - timedelta(days=90)
-            if start_bound is not None:
-                start_ts = min(pd.Timestamp(start_ts), start_bound)
+            if fetch_start_bound is not None:
+                start_ts = min(pd.Timestamp(start_ts), fetch_start_bound)
             start = pd.Timestamp(start_ts).strftime("%Y-%m-%d")
         else:
             from dateutil.relativedelta import relativedelta
 
             old_df = None
-            start = _timestamp_to_ymd(start_bound) or (
+            start = _timestamp_to_ymd(fetch_start_bound) or (
                 datetime.now() - relativedelta(years=cfg.lookback_years)
             ).strftime("%Y-%m-%d")
 
@@ -443,7 +605,7 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
 
         from dateutil.relativedelta import relativedelta
 
-        start = _timestamp_to_ymd(start_bound) or (
+        start = _timestamp_to_ymd(fetch_start_bound) or (
             datetime.now() - relativedelta(years=cfg.lookback_years)
         ).strftime("%Y-%m-%d")
 
@@ -493,6 +655,7 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
     # 2. Normalize
     df = normalize_stock_price(df, price_col)
     df = normalize_market_return(df, mkt, price_col)
+    df = normalize_stock_risk_metrics(df)
     df = normalize_volatility(df, vix_df, vkospi_df, price_col)
     df = normalize_car(df)
     df = normalize_eps_psr(df, df_dart, shares, price_col)
@@ -515,8 +678,8 @@ def run_stock(cfg: StockConfig, sector: str = "") -> None:
     df_save = df_save.reindex(columns=STOCK_DISPLAY_COLS)
     df_save = df_save[~df_save.index.duplicated(keep="last")].sort_index()
 
-    if start_bound is not None:
-        df_save = df_save[df_save.index >= start_bound]
+    if requested_start_bound is not None:
+        df_save = df_save[df_save.index >= requested_start_bound]
     else:
         cutoff = dt.now() - relativedelta(years=cfg.lookback_years)
         df_save = df_save[df_save.index >= cutoff]
@@ -604,19 +767,19 @@ def main(argv=None):
         required=True,
     )
     parser.add_argument("--stock", type=str, help="종목코드 (financial / stock 필수)")
-    parser.add_argument("--years", type=int, nargs="+", default=[2022, 2023, 2024, 2025])
+    parser.add_argument("--years", type=int, nargs="+", default=None)
     parser.add_argument("--warning-mode", choices=["update", "overwrite"], default="update")
     parser.add_argument("--warning-days", type=int, default=1)
     parser.add_argument("--sector", type=str, default="반도체", help="섹터 폴더명 (예: 반도체)")  # 추가
     args = parser.parse_args(argv)
 
     if args.mode in ("warning", "all"):
-        run_warning(WarningConfig(mode=args.warning_mode, days=args.warning_days))
+        run_warning_optional(WarningConfig(mode=args.warning_mode, days=args.warning_days))
 
     if args.mode in ("financial", "all"):
         codes = [args.stock] if args.stock else STOCK_CODES
         for code in codes:
-            run_financial(FinancialConfig(stock_code=code, years=args.years), sector=args.sector)  # sector 추가
+            run_financial(FinancialConfig(stock_code=code, years=_finance_intake_years_from_env(args.years)), sector=args.sector)  # sector 추가
 
     if args.mode in ("stock", "all"):
         codes = [args.stock] if args.stock else STOCK_CODES
@@ -638,6 +801,186 @@ if __name__ == "__main__":
 
 # # warning은 종목 무관
 # python -m src.data_intake.finance_intake.runner --mode warning
+
+
+
+def _read_json_file(path: Path) -> dict[str, object]:
+    if not path.exists():
+        return {}
+    for enc in ("utf-8", "utf-8-sig", "cp949"):
+        try:
+            return json.loads(path.read_text(encoding=enc))
+        except UnicodeDecodeError:
+            continue
+        except Exception:
+            return {}
+    return {}
+
+
+def _find_router_context(company_key: str | None, field: str = "반도체") -> tuple[dict[str, object], str | None]:
+    """Load upstream 1. JB Affiliate Router output for Finance Intake bridge.
+
+    Canonical input:
+        data/<field>/<company>/jb_affiliate_router/jb_affiliate_routing_context.json
+    Compatibility fallback:
+        data/<field>/<company>/jb_business/jb_affiliate_routing_context.json
+    """
+    try:
+        from common.data_paths import company_agent_dir, company_slug, company_name, field_dir, decode_escaped_unicode
+    except Exception:
+        return {}, None
+
+    raw = str(company_key or "").strip()
+    if not raw:
+        return {}, None
+    try:
+        slug = company_slug(raw)
+    except Exception:
+        slug = raw
+
+    candidates: list[Path] = []
+    for agent_dir in ("jb_affiliate_router", "jb_business"):
+        try:
+            candidates.append(company_agent_dir(slug, agent_dir, create=False) / "jb_affiliate_routing_context.json")
+        except Exception:
+            pass
+    # Explicit field/name fallbacks in case the caller passed a display name.
+    try:
+        display = company_name(slug)
+        candidates.append(field_dir(field, create=False) / display / "jb_affiliate_router" / "jb_affiliate_routing_context.json")
+        candidates.append(field_dir(field, create=False) / display / "jb_business" / "jb_affiliate_routing_context.json")
+    except Exception:
+        pass
+
+    seen: set[str] = set()
+    for path in candidates:
+        key = str(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        payload = _read_json_file(path)
+        if payload:
+            return payload, str(path)
+    return {}, None
+
+
+def _router_summary(router_payload: dict[str, object], router_path: str | None) -> dict[str, object]:
+    if not router_payload:
+        return {
+            "status": "MISSING",
+            "path": router_path,
+            "reason": "jb_affiliate_router output을 찾지 못했습니다. 0→1 pipeline을 먼저 실행하세요.",
+        }
+
+    # Current 1. Router JSON wraps the actual routing context under
+    # `jb_affiliate_routing_context`; older summary rows may be flat. Support both.
+    ctx = router_payload.get("jb_affiliate_routing_context")
+    if isinstance(ctx, dict):
+        router_payload = ctx
+
+    upstream_dma = router_payload.get("upstream_deal_role_dma") if isinstance(router_payload.get("upstream_deal_role_dma"), dict) else {}
+    dma_handoff = upstream_dma.get("dma_handoff") if isinstance(upstream_dma, dict) and isinstance(upstream_dma.get("dma_handoff"), dict) else {}
+    active_roles = dma_handoff.get("active_roles") if isinstance(dma_handoff, dict) else None
+    primary_role = router_payload.get("primary_role")
+    if not primary_role and isinstance(active_roles, list) and active_roles:
+        primary_role = active_roles[0]
+
+    return {
+        "status": "FOUND",
+        "path": router_path,
+        "router_policy_version": router_payload.get("router_policy_version"),
+        "primary_role": primary_role,
+        "secondary_roles": router_payload.get("secondary_roles") or (active_roles[1:] if isinstance(active_roles, list) and len(active_roles) > 1 else []),
+        "primary_affiliates": router_payload.get("primary_affiliates") or router_payload.get("primary_affiliate_candidates"),
+        "secondary_affiliates": router_payload.get("secondary_affiliates") or router_payload.get("secondary_affiliate_candidates"),
+        "group_coordinators": router_payload.get("group_coordinators") or router_payload.get("group_coordinator_candidates"),
+        "joint_review_required": router_payload.get("joint_review_required"),
+        "decision_label_scope": router_payload.get("decision_label_scope"),
+        "router_dma_handoff": router_payload.get("router_dma_handoff"),
+        "auditor_handoff": router_payload.get("auditor_handoff"),
+    }
+
+
+def _as_list(value: object) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    text = str(value or "").strip()
+    if not text:
+        return []
+    parts: list[str] = []
+    for chunk in text.replace(";", ",").split(","):
+        chunk = chunk.strip()
+        if chunk:
+            parts.append(chunk)
+    return parts
+
+
+def _build_finance_router_bridge(router_payload: dict[str, object], router_path: str | None) -> dict[str, object]:
+    summary = _router_summary(router_payload, router_path)
+    roles = [str(summary.get("primary_role") or "")] + _as_list(summary.get("secondary_roles"))
+    affiliates = _as_list(summary.get("primary_affiliates")) + _as_list(summary.get("secondary_affiliates"))
+    role_set = set(roles)
+    affiliate_set = set(affiliates)
+
+    evidence_focus = [
+        "매출·영업이익·EBITDA 추세",
+        "영업현금흐름과 잉여현금흐름",
+        "순차입금·총차입금·부채비율",
+        "이자보상배율·OCF/차입금 커버리지",
+        "차입금 만기구조와 단기상환부담",
+        "CAPEX·감가상각·R&D 투자 지속성",
+    ]
+    if "R2_FACILITY_LEASING_FINANCE" in role_set or "JB우리캐피탈" in affiliate_set:
+        evidence_focus.extend([
+            "설비투자(CAPEX) 규모와 리스료/원리금 상환재원",
+            "리스부채·고정비 부담과 잔존가치 하락 시 재무여력",
+        ])
+    if "R1_BANK_CREDIT_SCREENING" in role_set or "전북은행" in affiliate_set or "광주은행" in affiliate_set:
+        evidence_focus.extend([
+            "은행여신 관점의 상환능력·담보보완 필요성",
+            "운전자금/시설자금 구분에 따른 차입구조",
+        ])
+    if "R6_GROUP_STRATEGIC_ALLOCATION" in role_set or str(summary.get("group_coordinators") or ""):
+        evidence_focus.extend([
+            "그룹 공동검토 시 계열사별 익스포저 중복 가능성",
+            "재무 악화가 은행·캐피탈·투자 계열로 전이될 가능성",
+        ])
+
+    # A conservative routing relevance score. It is not a credit approval score.
+    score = 0.45
+    if "R1_BANK_CREDIT_SCREENING" in role_set:
+        score += 0.20
+    if "R2_FACILITY_LEASING_FINANCE" in role_set:
+        score += 0.20
+    if {"전북은행", "광주은행", "JB우리캐피탈"} & affiliate_set:
+        score += 0.10
+    if summary.get("status") == "FOUND":
+        score += 0.05
+    score = round(min(score, 0.95), 3)
+
+    return {
+        "bridge_version": "finance_intake_router_bridge_v1.0",
+        "upstream_router_status": summary.get("status"),
+        "upstream_router_path": summary.get("path"),
+        "primary_role": summary.get("primary_role"),
+        "primary_affiliates": summary.get("primary_affiliates"),
+        "secondary_affiliates": summary.get("secondary_affiliates"),
+        "group_coordinators": summary.get("group_coordinators"),
+        "finance_relevance_score": score,
+        "finance_output_scope": "finance_intake_evidence_only_not_final_decision",
+        "required_finance_evidence_focus": list(dict.fromkeys(evidence_focus)),
+        "auditor_handoff": {
+            "auditor_stage": "4-step",
+            "use_in_step_1_data_integrity": True,
+            "use_in_step_2_domain_logic": True,
+            "use_in_step_3_policy_affiliate_fit": True,
+            "use_in_step_4_dma_reconciliation": True,
+            "not_final_decision": True,
+            "note": "Finance Intake는 Router가 지정한 계열사/Role 맥락을 받아 재무 증거와 품질 신호만 제공한다. 승인/조건부 승인/유보/부결은 Auditor와 Chair에서만 정리한다.",
+        },
+    }
 
 # ---------------------------------------------------------------------
 # AlphaProve unified data_intake wrapper
@@ -663,11 +1006,12 @@ def run_finance_intake(
     from common.data_paths import company_agent_dir, company_config_path, company_slug
 
     STOCK_CODE_BY_SLUG = {
-        "nepes": "033640",
-        "hanmi": "042700",
-        "hansol": "014680",
-        "duksan": "317330",
-        "ltc": "170920",
+        "nepes": "033640", "hanmi": "042700", "hansol": "014680", "duksan": "317330", "ltc": "170920",
+        "dbhitek": "000990", "mico": "059090", "lxsemicon": "108320", "jeju_semicon": "080220", "abov": "102120",
+        "telechips": "054450", "coasia": "045970", "gaochips": "399720", "wonik_ips": "240810", "eugene_tech": "084370",
+        "psk": "319660", "tes": "095610", "gst": "083450", "sti": "039440", "nextin": "348210",
+        "soulbrain": "357780", "dongjin_semichem": "005290", "wonik_materials": "104830", "enf_tech": "102710", "tck": "064760",
+        "woldex": "101160", "isc": "095340", "sfa_semicon": "036540", "doosan_tesna": "131970", "leeno": "058470",
     }
 
     def _resolve_stock() -> str | None:
@@ -683,6 +1027,15 @@ def run_finance_intake(
             slug = raw.lower()
         if slug in STOCK_CODE_BY_SLUG:
             return STOCK_CODE_BY_SLUG[slug]
+        try:
+            from common.universe_targets import load_universe_targets
+            for target in load_universe_targets(field, strict_count=None):
+                if slug in {target.company_dir, company_slug(target.company)}:
+                    code = str(target.ticker or "").strip()
+                    if code:
+                        return code.zfill(6) if code.isdigit() else code
+        except Exception:
+            pass
         try:
             cfg_path = company_config_path(slug, create_parent=False)
             if cfg_path.exists():
@@ -703,6 +1056,9 @@ def run_finance_intake(
     slug = company_dir or company or "unknown"
     out_dir = company_agent_dir(slug, "finance", create=True) / "intake"
     out_dir.mkdir(parents=True, exist_ok=True)
+    router_payload, router_path = _find_router_context(str(company_dir or company or slug), field=field)
+    upstream_router = _router_summary(router_payload, router_path)
+    finance_router_bridge = _build_finance_router_bridge(router_payload, router_path)
     resolved_stock = _resolve_stock()
     years = _finance_intake_years_from_env(years)
     steps: list[dict[str, object]] = []
@@ -721,6 +1077,9 @@ def run_finance_intake(
             "start_date": _timestamp_to_ymd(_finance_stock_start_ts()),
             "end_date": _timestamp_to_ymd(_finance_stock_end_ts()),
             "years": years,
+            "upstream_jb_affiliate_router": upstream_router,
+            "finance_router_bridge": finance_router_bridge,
+            "decision_label_scope": "finance_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
         }
         path = out_dir / "finance_intake_manifest.json"
         path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -740,6 +1099,9 @@ def run_finance_intake(
             "end_date": _timestamp_to_ymd(_finance_stock_end_ts()),
             "years": years,
             "error": "stock_code를 확인하지 못했습니다.",
+            "upstream_jb_affiliate_router": upstream_router,
+            "finance_router_bridge": finance_router_bridge,
+            "decision_label_scope": "finance_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
         }
         path = out_dir / "finance_intake_manifest.json"
         path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -840,6 +1202,9 @@ def run_finance_intake(
         "end_date": _timestamp_to_ymd(_finance_stock_end_ts()),
         "force_fetch": force_fetch,
         "steps": steps,
+        "upstream_jb_affiliate_router": upstream_router,
+        "finance_router_bridge": finance_router_bridge,
+        "decision_label_scope": "finance_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
     }
     path = out_dir / "finance_intake_manifest.json"
     path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

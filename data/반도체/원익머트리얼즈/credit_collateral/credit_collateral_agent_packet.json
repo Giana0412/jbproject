@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "wonik_materials",
+  "company": "원익머트리얼즈",
+  "company_name": "원익머트리얼즈",
+  "field": "반도체",
+  "stock_code": "104830",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:44",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "원익머트리얼즈 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/원익머트리얼즈/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/원익머트리얼즈/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 606,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 15
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 606,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 606,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 15,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 606,
+    "amount_candidate_numeric_sum_raw_unit": 6956678898.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 606,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=606"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "66,026 3,317,037 공구와기구 12,991,531 - (127,855) (3,853,023) - 6,054,532 15,037,373 집기비품 2,871,496 185,403 (37,728) (1,114,526) 13,276 2,003,096 3,921,018 건설중인자산 24,695,560 32,330,208 - - 811,740 (36,772,842) 21,064,666 기타의유형자산 25,200 - - - - - 25,200 합 계 215,221,742 32,180,015 (330,583) (17,454,039) 1,061,907 - 230,679,042 (*1) 기계장치 감가상각비에는 정부보조금 464,296천원이 차감되어 있습니다. (*2) 환율 변동으로 인한 효과입니다. 다. 유형자산 담보제공 내역 연결기업의 자산 중 Wonik Materials North America, LLC.의 유형자산이 RJN Holding LLC으로부터의 차입금에 대한 담보로 제공되어 있습니다. Wonik Materials North America, LLC.가 차입금에 대한 담보로 제공한 유형자산의 금액은 606,322천원입니다. 라. 당분기와 전분기 중 유형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비와관리비 3,528,199 4,086,249 경상개발비 889,048 544,921 제조원가 13,030,333 12,822,869 합 계 17,447,580 17,454,039 13. 무형자산 가. 보고기간종료일 현재 무형자산 장부금액의 구성내역은 다음"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "당 사항이 없습니다. 라. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2021.03.10~2022.03.09 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2021.04.29~2022.04.29 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2021.05.28~2022.05.28 차입금의 130% 채무보증 마. 채무인수약정 현황 - 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다. 바. 제재현황 - 보고서 제출일 현재 해당 사항이 없습니다. 2. 우발부채 등에 관한 사항 가. 그 밖의 우발채무 등 1. 당기말 현재 계류중인 소송사건이 존재하지 아니하며, 우발부채로부터 발생할 것으로 예상되는 중요한 부채도 없습니다. 2. 당기말 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. - 보고기간 종료일 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. (단위:USD,천원) 구 분 거래은행 약정한도액 미실행잔액 전자거래약정 ㈜우리은행 KRW 2,400,000 KRW 2,400,000 일반자금대출 ㈜신한은행 KRW 30,000,000 KRW 30,000,000 무역금융대출 ㈜하나은행 KRW 20,000,000 KRW 20,000,000 무역금융대출 ㈜국민은행 KRW 20,000,000 KRW 20,000,0"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "가중평균유통보통주식수의 산정내역 (단위: 주) 구 분 당분기 전분기 3분기 누적 3분기 누적 기초보통유통주식수 12,608,000 12,608,000 12,608,000 12,608,000 가중평균유통보통주식수 12,608,000 12,608,000 12,608,000 12,608,000 한편, 당사는 희석화증권을 보유하고 있지 아니하므로, 희석주당이익은 기본주당이익과 일치합니다 32. 현금흐름표 가. 당분기와 전분기의 연결기업의 현금 유입과 유출이 없는 중요한 거래의 내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 유형자산 취득 관련 미지급금의 감소(증가) 362,535 (1,355,714) 장기대여금 유동성 대체 34,425 28,825 장기차입금의 유동성 대체 297,204 - 33. 특수관계자 공시 가. 지배기업 보고기간 종료일 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)입니다. 나. 보고기간 종료일 현재 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과같습니다. 구 분 당분기말 전기말 지배기업 ㈜원익홀딩스 ㈜원익홀딩스 관계기업 ㈜원익큐브 ㈜원익큐브 공동기업 Wonik Global Pte Ltd. Wonik Global Pte Ltd. 기 타 ㈜원익 등 원익기업집단 계열회사 (*1) ㈜원익 등 원익기업집단 계열회사 (*1) (*1) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 다. 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) (단위: 천원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "66,026 3,317,037 공구와기구 12,991,531 - (127,855) (3,853,023) - 6,054,532 15,037,373 집기비품 2,871,496 185,403 (37,728) (1,114,526) 13,276 2,003,096 3,921,018 건설중인자산 24,695,560 32,330,208 - - 811,740 (36,772,842) 21,064,666 기타의유형자산 25,200 - - - - - 25,200 합 계 215,221,742 32,180,015 (330,583) (17,454,039) 1,061,907 - 230,679,042 (*1) 기계장치 감가상각비에는 정부보조금 464,296천원이 차감되어 있습니다. (*2) 환율 변동으로 인한 효과입니다. 다. 유형자산 담보제공 내역 연결기업의 자산 중 Wonik Materials North America, LLC.의 유형자산이 RJN Holding LLC으로부터의 차입금에 대한 담보로 제공되어 있습니다. Wonik Materials North America, LLC.가 차입금에 대한 담보로 제공한 유형자산의 금액은 606,322천원입니다. 라. 당분기와 전분기 중 유형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비와관리비 3,528,199 4,086,249 경상개발비 889,048 544,921 제조원가 13,030,333 12,822,869 합 계 17,447,580 17,454,039 13. 무형자산 가. 보고기간종료일 현재 무형자산 장부금액의 구성내역은 다음"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "당 사항이 없습니다. 라. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2021.03.10~2022.03.09 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2021.04.29~2022.04.29 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2021.05.28~2022.05.28 차입금의 130% 채무보증 마. 채무인수약정 현황 - 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다. 바. 제재현황 - 보고서 제출일 현재 해당 사항이 없습니다. 2. 우발부채 등에 관한 사항 가. 그 밖의 우발채무 등 1. 당기말 현재 계류중인 소송사건이 존재하지 아니하며, 우발부채로부터 발생할 것으로 예상되는 중요한 부채도 없습니다. 2. 당기말 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. - 보고기간 종료일 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. (단위:USD,천원) 구 분 거래은행 약정한도액 미실행잔액 전자거래약정 ㈜우리은행 KRW 2,400,000 KRW 2,400,000 일반자금대출 ㈜신한은행 KRW 30,000,000 KRW 30,000,000 무역금융대출 ㈜하나은행 KRW 20,000,000 KRW 20,000,000 무역금융대출 ㈜국민은행 KRW 20,000,000 KRW 20,000,0"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "가중평균유통보통주식수의 산정내역 (단위: 주) 구 분 당분기 전분기 3분기 누적 3분기 누적 기초보통유통주식수 12,608,000 12,608,000 12,608,000 12,608,000 가중평균유통보통주식수 12,608,000 12,608,000 12,608,000 12,608,000 한편, 당사는 희석화증권을 보유하고 있지 아니하므로, 희석주당이익은 기본주당이익과 일치합니다 32. 현금흐름표 가. 당분기와 전분기의 연결기업의 현금 유입과 유출이 없는 중요한 거래의 내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 유형자산 취득 관련 미지급금의 감소(증가) 362,535 (1,355,714) 장기대여금 유동성 대체 34,425 28,825 장기차입금의 유동성 대체 297,204 - 33. 특수관계자 공시 가. 지배기업 보고기간 종료일 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)입니다. 나. 보고기간 종료일 현재 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과같습니다. 구 분 당분기말 전기말 지배기업 ㈜원익홀딩스 ㈜원익홀딩스 관계기업 ㈜원익큐브 ㈜원익큐브 공동기업 Wonik Global Pte Ltd. Wonik Global Pte Ltd. 기 타 ㈜원익 등 원익기업집단 계열회사 (*1) ㈜원익 등 원익기업집단 계열회사 (*1) (*1) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 다. 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) (단위: 천원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "66,026 3,317,037 공구와기구 12,991,531 - (127,855) (3,853,023) - 6,054,532 15,037,373 집기비품 2,871,496 185,403 (37,728) (1,114,526) 13,276 2,003,096 3,921,018 건설중인자산 24,695,560 32,330,208 - - 811,740 (36,772,842) 21,064,666 기타의유형자산 25,200 - - - - - 25,200 합 계 215,221,742 32,180,015 (330,583) (17,454,039) 1,061,907 - 230,679,042 (*1) 기계장치 감가상각비에는 정부보조금 464,296천원이 차감되어 있습니다. (*2) 환율 변동으로 인한 효과입니다. 다. 유형자산 담보제공 내역 연결기업의 자산 중 Wonik Materials North America, LLC.의 유형자산이 RJN Holding LLC으로부터의 차입금에 대한 담보로 제공되어 있습니다. Wonik Materials North America, LLC.가 차입금에 대한 담보로 제공한 유형자산의 금액은 606,322천원입니다. 라. 당분기와 전분기 중 유형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비와관리비 3,528,199 4,086,249 경상개발비 889,048 544,921 제조원가 13,030,333 12,822,869 합 계 17,447,580 17,454,039 13. 무형자산 가. 보고기간종료일 현재 무형자산 장부금액의 구성내역은 다음"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "당 사항이 없습니다. 라. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2021.03.10~2022.03.09 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2021.04.29~2022.04.29 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2021.05.28~2022.05.28 차입금의 130% 채무보증 마. 채무인수약정 현황 - 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다. 바. 제재현황 - 보고서 제출일 현재 해당 사항이 없습니다. 2. 우발부채 등에 관한 사항 가. 그 밖의 우발채무 등 1. 당기말 현재 계류중인 소송사건이 존재하지 아니하며, 우발부채로부터 발생할 것으로 예상되는 중요한 부채도 없습니다. 2. 당기말 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. - 보고기간 종료일 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. (단위:USD,천원) 구 분 거래은행 약정한도액 미실행잔액 전자거래약정 ㈜우리은행 KRW 2,400,000 KRW 2,400,000 일반자금대출 ㈜신한은행 KRW 30,000,000 KRW 30,000,000 무역금융대출 ㈜하나은행 KRW 20,000,000 KRW 20,000,000 무역금융대출 ㈜국민은행 KRW 20,000,000 KRW 20,000,0"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "가중평균유통보통주식수의 산정내역 (단위: 주) 구 분 당분기 전분기 3분기 누적 3분기 누적 기초보통유통주식수 12,608,000 12,608,000 12,608,000 12,608,000 가중평균유통보통주식수 12,608,000 12,608,000 12,608,000 12,608,000 한편, 당사는 희석화증권을 보유하고 있지 아니하므로, 희석주당이익은 기본주당이익과 일치합니다 32. 현금흐름표 가. 당분기와 전분기의 연결기업의 현금 유입과 유출이 없는 중요한 거래의 내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 유형자산 취득 관련 미지급금의 감소(증가) 362,535 (1,355,714) 장기대여금 유동성 대체 34,425 28,825 장기차입금의 유동성 대체 297,204 - 33. 특수관계자 공시 가. 지배기업 보고기간 종료일 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)입니다. 나. 보고기간 종료일 현재 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과같습니다. 구 분 당분기말 전기말 지배기업 ㈜원익홀딩스 ㈜원익홀딩스 관계기업 ㈜원익큐브 ㈜원익큐브 공동기업 Wonik Global Pte Ltd. Wonik Global Pte Ltd. 기 타 ㈜원익 등 원익기업집단 계열회사 (*1) ㈜원익 등 원익기업집단 계열회사 (*1) (*1) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 다. 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) (단위: 천원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "원의 선임 및 해임(6) 이사회 내 위원회의 결의사항에 대한 재결의(7) 지배인의 선임 및 해임(8) 지사, 공장, 사무소, 사업장의 설치, 이전 및 폐지(9) 간이합병, 간이분할합병, 소규모합병 및 소규모분할합병의 결정(10) 흡수합병 또는 신설합병의 보고(11) 내부회계관리 및 감사 운영 규정 등 각 규정에 의한 규정 제·개정1-3. 재무에 관한 사항(1) 투자에 관한 사항 등(최근 사업연도말 연결 기준)(1-1) 자기자본의 10% 이상인 신규 시설 및 시설외 투자 (1-2) 자기자본의 5% 이상의 타법인 출자 또는 출자 지분의 처분 (1-3) 자산총액의 10% 이상의 유형자산취득 및 처분 (1-4) 자기자본의 10% 이상의 자금차입 (장기차입금은 제외) (1-5) 자기자본의 10% 이상의 타인을 위한 담보제공 및 보증 (1-6) 자기자본의 5% 이상의 채무인수 및 채무면제 (1-7) 자기자본의 5% 이상의 저당권, 질권의 설정 (2) 결손의 처분(3) 신주의 발행(4) 사채의 발행(5) 준비금의 자본전입(6) 전환사채의 발행(7) 신주인수권부사채의 발행(8) 기타 이사회에 부의하고자 하는 주요 재무 사항1-4. 이사에 관한 사항(1) 이사와 회사간 거래의 승인(2) 타회사의 임원 겸임1-5. 기타(1) 중요한 소송의 제기(2) 주식매수선택권 부여의 취소(3) 기타 법령 또는 정관에 정하여진 사항, 주주총회에서 위임 받은 사항 및 대표이사가 필요하다고 인정하는 사항2. 이사회에 보고할 사항은 다음과 같다(1) 이사회 내 위원회에 위임한 사항의 처리결과(2) 이사가 법령 또는 정관에 위반한 행위를 하거나 그"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "결재무제표를 함께 이용하여야 합니다.중간재무제표의 작성에 적용된 중요한 회계정책은 아래에서 설명하는 기준서나 해석서의 도입과 관련된 영향을 제외하고는 2021년 12월 31일로 종료하는 회계연도에 대한 연차재무제표 작성시 채택한 회계정책과 동일합니다. 2.1.1 연결회사가 채택한 제ㆍ개정 기준서 및 해석서당분기부터 새로 도입된 기준서 및 해석서와 그로 인한 회계정책변경의 내용은 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' - 개념체계에 대한 참조(개정) 동 개정사항은 기업회계기준서 제1103호에서 종전의 개념체계('개념체계'(2007)) 대신 '개념체계'(2018)를 참조하도록 하는 내용을 포함하고 있습니다. 또한 동 개정사항은 기업회계기준서 제1037호의 적용범위에 포함되는 충당부채나 우발부채의 경우취득자는 취득일에 과거사건의 결과로 현재의무가 존재하는지를 판단하기 위해 기업회계기준서 제1037호를 적용한다는 요구사항을 추가합니다. 기업회계기준해석서 제2121호의 적용범위에 해당하는 부담금의 경우 취득자는 부담금을 납부할 부채를 생기게 하는 의무발생사건이 취득일까지 일어났는지를 판단하기 위해 기업회계기준해석서 제2121호를 적용합니다. 동 개정사항은 취득자는 사업결합에서 우발자산을 인식하지 않는다는 명시적인 문구를 추가합니다. 동 개정사항은 취득일이 2022년 1월 1일 이후 최초로 시작되는 회계연도의 개시일 이후인 사업결합에 적용합니다. (2) 기업회계기준서 제1016호 '유형자산' - 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가(개정) 동 개정사항은 유형자산을 경"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",793 투자부동산감가상각비 - - 27,976 83,927 견본비 535 41,876 19,589 30,212 광고선전비 9,873 66,458 7,774 42,532 경상연구개발비 1,446,547 4,772,794 1,624,354 4,864,929 무형자산상각비 33,462 121,255 34,663 102,401 판매촉진비 - 288 34,293 35,293 잡비 3,620 10,206 2,220 7,375 합 계 21,128,301 48,510,974 11,293,230 31,005,117 16. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간법인세율의 추정에 기초하여 인식하였습니다. 당분기 및 전분기의 적용 법인세율은 각각 23.66% 및 16.01%입니다. 17. 특수관계자 거래 17.1 보고기간 종료일 현재 연결회사의 지배기업은 ㈜원익홀딩스(지분율 45.69%)이며, 보고기간 종료일 현재 연결회사와 특수관계에 있는 지배기업 등의 현황은 다음과같습니다. 구 분 회사명 최상위 지배자 이용한 연결회사에 유의적인 영향력을 행사하는 회사 ㈜원익 연결회사에 지배력을 행사하는 회사 ㈜원익홀딩스 관계기업 ㈜원익큐브 공동기업 Wonik Global Pte Ltd. 기 타 ㈜원익 등 원익기업집단 계열회사(*1) (*1) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 17.2 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) 구 분 회사명 매 출 유형자산취득 금융자산취득 금융자산매각 기타수익 등 기타비용 등 지배기업"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "원의 선임 및 해임(6) 이사회 내 위원회의 결의사항에 대한 재결의(7) 지배인의 선임 및 해임(8) 지사, 공장, 사무소, 사업장의 설치, 이전 및 폐지(9) 간이합병, 간이분할합병, 소규모합병 및 소규모분할합병의 결정(10) 흡수합병 또는 신설합병의 보고(11) 내부회계관리 및 감사 운영 규정 등 각 규정에 의한 규정 제·개정1-3. 재무에 관한 사항(1) 투자에 관한 사항 등(최근 사업연도말 연결 기준)(1-1) 자기자본의 10% 이상인 신규 시설 및 시설외 투자 (1-2) 자기자본의 5% 이상의 타법인 출자 또는 출자 지분의 처분 (1-3) 자산총액의 10% 이상의 유형자산취득 및 처분 (1-4) 자기자본의 10% 이상의 자금차입 (장기차입금은 제외) (1-5) 자기자본의 10% 이상의 타인을 위한 담보제공 및 보증 (1-6) 자기자본의 5% 이상의 채무인수 및 채무면제 (1-7) 자기자본의 5% 이상의 저당권, 질권의 설정 (2) 결손의 처분(3) 신주의 발행(4) 사채의 발행(5) 준비금의 자본전입(6) 전환사채의 발행(7) 신주인수권부사채의 발행(8) 기타 이사회에 부의하고자 하는 주요 재무 사항1-4. 이사에 관한 사항(1) 이사와 회사간 거래의 승인(2) 타회사의 임원 겸임1-5. 기타(1) 중요한 소송의 제기(2) 주식매수선택권 부여의 취소(3) 기타 법령 또는 정관에 정하여진 사항, 주주총회에서 위임 받은 사항 및 대표이사가 필요하다고 인정하는 사항2. 이사회에 보고할 사항은 다음과 같다(1) 이사회 내 위원회에 위임한 사항의 처리결과(2) 이사가 법령 또는 정관에 위반한 행위를 하거나 그"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "결재무제표를 함께 이용하여야 합니다.중간재무제표의 작성에 적용된 중요한 회계정책은 아래에서 설명하는 기준서나 해석서의 도입과 관련된 영향을 제외하고는 2021년 12월 31일로 종료하는 회계연도에 대한 연차재무제표 작성시 채택한 회계정책과 동일합니다. 2.1.1 연결회사가 채택한 제ㆍ개정 기준서 및 해석서당분기부터 새로 도입된 기준서 및 해석서와 그로 인한 회계정책변경의 내용은 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' - 개념체계에 대한 참조(개정) 동 개정사항은 기업회계기준서 제1103호에서 종전의 개념체계('개념체계'(2007)) 대신 '개념체계'(2018)를 참조하도록 하는 내용을 포함하고 있습니다. 또한 동 개정사항은 기업회계기준서 제1037호의 적용범위에 포함되는 충당부채나 우발부채의 경우취득자는 취득일에 과거사건의 결과로 현재의무가 존재하는지를 판단하기 위해 기업회계기준서 제1037호를 적용한다는 요구사항을 추가합니다. 기업회계기준해석서 제2121호의 적용범위에 해당하는 부담금의 경우 취득자는 부담금을 납부할 부채를 생기게 하는 의무발생사건이 취득일까지 일어났는지를 판단하기 위해 기업회계기준해석서 제2121호를 적용합니다. 동 개정사항은 취득자는 사업결합에서 우발자산을 인식하지 않는다는 명시적인 문구를 추가합니다. 동 개정사항은 취득일이 2022년 1월 1일 이후 최초로 시작되는 회계연도의 개시일 이후인 사업결합에 적용합니다. (2) 기업회계기준서 제1016호 '유형자산' - 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가(개정) 동 개정사항은 유형자산을 경"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",793 투자부동산감가상각비 - - 27,976 83,927 견본비 535 41,876 19,589 30,212 광고선전비 9,873 66,458 7,774 42,532 경상연구개발비 1,446,547 4,772,794 1,624,354 4,864,929 무형자산상각비 33,462 121,255 34,663 102,401 판매촉진비 - 288 34,293 35,293 잡비 3,620 10,206 2,220 7,375 합 계 21,128,301 48,510,974 11,293,230 31,005,117 16. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간법인세율의 추정에 기초하여 인식하였습니다. 당분기 및 전분기의 적용 법인세율은 각각 23.66% 및 16.01%입니다. 17. 특수관계자 거래 17.1 보고기간 종료일 현재 연결회사의 지배기업은 ㈜원익홀딩스(지분율 45.69%)이며, 보고기간 종료일 현재 연결회사와 특수관계에 있는 지배기업 등의 현황은 다음과같습니다. 구 분 회사명 최상위 지배자 이용한 연결회사에 유의적인 영향력을 행사하는 회사 ㈜원익 연결회사에 지배력을 행사하는 회사 ㈜원익홀딩스 관계기업 ㈜원익큐브 공동기업 Wonik Global Pte Ltd. 기 타 ㈜원익 등 원익기업집단 계열회사(*1) (*1) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 17.2 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) 구 분 회사명 매 출 유형자산취득 금융자산취득 금융자산매각 기타수익 등 기타비용 등 지배기업"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "원의 선임 및 해임(6) 이사회 내 위원회의 결의사항에 대한 재결의(7) 지배인의 선임 및 해임(8) 지사, 공장, 사무소, 사업장의 설치, 이전 및 폐지(9) 간이합병, 간이분할합병, 소규모합병 및 소규모분할합병의 결정(10) 흡수합병 또는 신설합병의 보고(11) 내부회계관리 및 감사 운영 규정 등 각 규정에 의한 규정 제·개정1-3. 재무에 관한 사항(1) 투자에 관한 사항 등(최근 사업연도말 연결 기준)(1-1) 자기자본의 10% 이상인 신규 시설 및 시설외 투자 (1-2) 자기자본의 5% 이상의 타법인 출자 또는 출자 지분의 처분 (1-3) 자산총액의 10% 이상의 유형자산취득 및 처분 (1-4) 자기자본의 10% 이상의 자금차입 (장기차입금은 제외) (1-5) 자기자본의 10% 이상의 타인을 위한 담보제공 및 보증 (1-6) 자기자본의 5% 이상의 채무인수 및 채무면제 (1-7) 자기자본의 5% 이상의 저당권, 질권의 설정 (2) 결손의 처분(3) 신주의 발행(4) 사채의 발행(5) 준비금의 자본전입(6) 전환사채의 발행(7) 신주인수권부사채의 발행(8) 기타 이사회에 부의하고자 하는 주요 재무 사항1-4. 이사에 관한 사항(1) 이사와 회사간 거래의 승인(2) 타회사의 임원 겸임1-5. 기타(1) 중요한 소송의 제기(2) 주식매수선택권 부여의 취소(3) 기타 법령 또는 정관에 정하여진 사항, 주주총회에서 위임 받은 사항 및 대표이사가 필요하다고 인정하는 사항2. 이사회에 보고할 사항은 다음과 같다(1) 이사회 내 위원회에 위임한 사항의 처리결과(2) 이사가 법령 또는 정관에 위반한 행위를 하거나 그"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "결재무제표를 함께 이용하여야 합니다.중간재무제표의 작성에 적용된 중요한 회계정책은 아래에서 설명하는 기준서나 해석서의 도입과 관련된 영향을 제외하고는 2021년 12월 31일로 종료하는 회계연도에 대한 연차재무제표 작성시 채택한 회계정책과 동일합니다. 2.1.1 연결회사가 채택한 제ㆍ개정 기준서 및 해석서당분기부터 새로 도입된 기준서 및 해석서와 그로 인한 회계정책변경의 내용은 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' - 개념체계에 대한 참조(개정) 동 개정사항은 기업회계기준서 제1103호에서 종전의 개념체계('개념체계'(2007)) 대신 '개념체계'(2018)를 참조하도록 하는 내용을 포함하고 있습니다. 또한 동 개정사항은 기업회계기준서 제1037호의 적용범위에 포함되는 충당부채나 우발부채의 경우취득자는 취득일에 과거사건의 결과로 현재의무가 존재하는지를 판단하기 위해 기업회계기준서 제1037호를 적용한다는 요구사항을 추가합니다. 기업회계기준해석서 제2121호의 적용범위에 해당하는 부담금의 경우 취득자는 부담금을 납부할 부채를 생기게 하는 의무발생사건이 취득일까지 일어났는지를 판단하기 위해 기업회계기준해석서 제2121호를 적용합니다. 동 개정사항은 취득자는 사업결합에서 우발자산을 인식하지 않는다는 명시적인 문구를 추가합니다. 동 개정사항은 취득일이 2022년 1월 1일 이후 최초로 시작되는 회계연도의 개시일 이후인 사업결합에 적용합니다. (2) 기업회계기준서 제1016호 '유형자산' - 의도한 방식으로 사용하기 전에 생산된 재화의 매각금액과 관련 원가(개정) 동 개정사항은 유형자산을 경"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",793 투자부동산감가상각비 - - 27,976 83,927 견본비 535 41,876 19,589 30,212 광고선전비 9,873 66,458 7,774 42,532 경상연구개발비 1,446,547 4,772,794 1,624,354 4,864,929 무형자산상각비 33,462 121,255 34,663 102,401 판매촉진비 - 288 34,293 35,293 잡비 3,620 10,206 2,220 7,375 합 계 21,128,301 48,510,974 11,293,230 31,005,117 16. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간법인세율의 추정에 기초하여 인식하였습니다. 당분기 및 전분기의 적용 법인세율은 각각 23.66% 및 16.01%입니다. 17. 특수관계자 거래 17.1 보고기간 종료일 현재 연결회사의 지배기업은 ㈜원익홀딩스(지분율 45.69%)이며, 보고기간 종료일 현재 연결회사와 특수관계에 있는 지배기업 등의 현황은 다음과같습니다. 구 분 회사명 최상위 지배자 이용한 연결회사에 유의적인 영향력을 행사하는 회사 ㈜원익 연결회사에 지배력을 행사하는 회사 ㈜원익홀딩스 관계기업 ㈜원익큐브 공동기업 Wonik Global Pte Ltd. 기 타 ㈜원익 등 원익기업집단 계열회사(*1) (*1) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 17.2 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) 구 분 회사명 매 출 유형자산취득 금융자산취득 금융자산매각 기타수익 등 기타비용 등 지배기업"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "94 339,340 583,272 21. 보고기간후사건당사는 2023년 10월 23일에 지배기업인 ㈜원익홀딩스로부터 판교사옥을 매수하는 계약을 체결하였습니다. 6. 배당에 관한 사항 당사의 정관상 배당에 관련한 사항은 다음과 같습니다.(신주의 배당 기산일) 회사가 유상증자, 무상증자 및 주식배당에 의하여 신주를 발행하는 경우 신주에 대한 이익의 배당에 관하여는 신주를 발행한 때가 속하는 영업년도의 직전영업년도 말에 발행한 것으로 본다.(이익배당)① 이익의 배당은 금전 또는 금전 외의 재산으로 할 수 있다.② 이익의 배당을 주식으로 하는 경우 회사가 수종의 주식을 발행한 때에는 주주총회 결의로 그와 다른 종류의 주식으로도 할 수 있다.③ 제1항의 배당은 매 결산기말 현재의 주주명부에 기재된 주주 또는 등록된 질권자에게 지급한다.④ 이익배당은 주주총회의 결의로 정한다. 다만, 제50조 제7항에 따라 재무제표를 이사회가 승인하는 경우 이사회 결의로 이익배당을 정한다.(배당금 지급청구권의 소멸시효)① 배당금의 지급청구권은 5년간 행사하지 아니하면 그 소멸시효가 완성한다.② 제1항의 시효의 발생으로 인한 배당금은 이 회사에 귀속한다.당사는 정관에 의거 이사회 결의 및 주주총회의 결의를 통하여 배당을 실시하고있습니다. 당사는 안정적인 재무구조를 바탕으로 꾸준히 현금이 유입되고 있습니다만, 이러한 현금을 미래의 성장을 위한 동력 확보에 최우선적으로 사용할 예정입니다. 당사는 배당성향을 기준으로 2018년(제13기) 6.1%, 2019년(제14기) 6.7%, 2020년(제15기) 7.6%, 2021년(제16기) 9.6%, "
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사항 없습니다. 3. 대주주와의 영업거래 - 당분기 중 대주주와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (별도) (단위 : 백만원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금융상품 취득 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 379 - 61 - 89 1,758 - 보고기간 종료일 현재 대주주와의 채권ㆍ채무의 내역은 다음과 같습니다. (별도) (단위 : 백만원) 구 분 회사명 채 권 채 무 매출채권 미수금 금융상품 매입채무 미지급금 기타비유동부채 지배기업 ㈜원익홀딩스 - 38 - - 626 12 4. 대주주 이외의 이해관계자와의 거래- 해당사항없음 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 1. 공시사항의 진행ㆍ변경상황- 해당사항 없습니다. 2. 우발부채 등에 관한 사항 1. 중요한 소송사건- 보고서 제출일 현재 해당 사항이 없습니다.2. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2023.03.08~2024.03.07 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2023.05.02~2024.04.02 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2023.05.31~2024.05.31 차입금의 130% 채무보증 3. 채무인수약정 현황- 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다.4"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "7,660 5,582,446 1,750,732 5,217,352 견본비 5,398 10,208 535 41,876 광고선전비 (15,859) 28,235 9,873 66,458 경상연구개발비 1,953,280 5,556,753 1,446,547 4,772,794 무형자산상각비 72,794 193,520 33,462 121,255 판매촉진비 - 690 - 288 잡비 211,027 218,677 3,620 10,206 합 계 12,669,193 38,869,213 21,128,301 48,510,974 16. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간법인세율의 추정에 기초하여 인식하였습니다. 당분기 및 전분기의 적용 법인세율은 각각 13.11% 및 23.66%입니다. 17. 특수관계자 거래17.1 당분기말 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)이며, 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과 같습니다. 구 분 회사명 최상위 지배자 이용한 연결기업에 유의적인 영향력을 행사하는 회사 ㈜원익 연결기업에 지배력을 행사하는 회사 ㈜원익홀딩스 관계기업 ㈜원익큐브 공동기업 WONIK GLOBAL PTE LTD. 기 타 ㈜원익 등 원익기업집단 계열회사(*) (*) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 17.2 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) 구 분 회사명 매 출 유형자산취득 금융자산취득 금융자산회수 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 379 60,800"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "94 339,340 583,272 21. 보고기간후사건당사는 2023년 10월 23일에 지배기업인 ㈜원익홀딩스로부터 판교사옥을 매수하는 계약을 체결하였습니다. 6. 배당에 관한 사항 당사의 정관상 배당에 관련한 사항은 다음과 같습니다.(신주의 배당 기산일) 회사가 유상증자, 무상증자 및 주식배당에 의하여 신주를 발행하는 경우 신주에 대한 이익의 배당에 관하여는 신주를 발행한 때가 속하는 영업년도의 직전영업년도 말에 발행한 것으로 본다.(이익배당)① 이익의 배당은 금전 또는 금전 외의 재산으로 할 수 있다.② 이익의 배당을 주식으로 하는 경우 회사가 수종의 주식을 발행한 때에는 주주총회 결의로 그와 다른 종류의 주식으로도 할 수 있다.③ 제1항의 배당은 매 결산기말 현재의 주주명부에 기재된 주주 또는 등록된 질권자에게 지급한다.④ 이익배당은 주주총회의 결의로 정한다. 다만, 제50조 제7항에 따라 재무제표를 이사회가 승인하는 경우 이사회 결의로 이익배당을 정한다.(배당금 지급청구권의 소멸시효)① 배당금의 지급청구권은 5년간 행사하지 아니하면 그 소멸시효가 완성한다.② 제1항의 시효의 발생으로 인한 배당금은 이 회사에 귀속한다.당사는 정관에 의거 이사회 결의 및 주주총회의 결의를 통하여 배당을 실시하고있습니다. 당사는 안정적인 재무구조를 바탕으로 꾸준히 현금이 유입되고 있습니다만, 이러한 현금을 미래의 성장을 위한 동력 확보에 최우선적으로 사용할 예정입니다. 당사는 배당성향을 기준으로 2018년(제13기) 6.1%, 2019년(제14기) 6.7%, 2020년(제15기) 7.6%, 2021년(제16기) 9.6%, "
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사항 없습니다. 3. 대주주와의 영업거래 - 당분기 중 대주주와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (별도) (단위 : 백만원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금융상품 취득 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 379 - 61 - 89 1,758 - 보고기간 종료일 현재 대주주와의 채권ㆍ채무의 내역은 다음과 같습니다. (별도) (단위 : 백만원) 구 분 회사명 채 권 채 무 매출채권 미수금 금융상품 매입채무 미지급금 기타비유동부채 지배기업 ㈜원익홀딩스 - 38 - - 626 12 4. 대주주 이외의 이해관계자와의 거래- 해당사항없음 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 1. 공시사항의 진행ㆍ변경상황- 해당사항 없습니다. 2. 우발부채 등에 관한 사항 1. 중요한 소송사건- 보고서 제출일 현재 해당 사항이 없습니다.2. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2023.03.08~2024.03.07 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2023.05.02~2024.04.02 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2023.05.31~2024.05.31 차입금의 130% 채무보증 3. 채무인수약정 현황- 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다.4"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "7,660 5,582,446 1,750,732 5,217,352 견본비 5,398 10,208 535 41,876 광고선전비 (15,859) 28,235 9,873 66,458 경상연구개발비 1,953,280 5,556,753 1,446,547 4,772,794 무형자산상각비 72,794 193,520 33,462 121,255 판매촉진비 - 690 - 288 잡비 211,027 218,677 3,620 10,206 합 계 12,669,193 38,869,213 21,128,301 48,510,974 16. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간법인세율의 추정에 기초하여 인식하였습니다. 당분기 및 전분기의 적용 법인세율은 각각 13.11% 및 23.66%입니다. 17. 특수관계자 거래17.1 당분기말 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)이며, 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과 같습니다. 구 분 회사명 최상위 지배자 이용한 연결기업에 유의적인 영향력을 행사하는 회사 ㈜원익 연결기업에 지배력을 행사하는 회사 ㈜원익홀딩스 관계기업 ㈜원익큐브 공동기업 WONIK GLOBAL PTE LTD. 기 타 ㈜원익 등 원익기업집단 계열회사(*) (*) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 17.2 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) 구 분 회사명 매 출 유형자산취득 금융자산취득 금융자산회수 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 379 60,800"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "94 339,340 583,272 21. 보고기간후사건당사는 2023년 10월 23일에 지배기업인 ㈜원익홀딩스로부터 판교사옥을 매수하는 계약을 체결하였습니다. 6. 배당에 관한 사항 당사의 정관상 배당에 관련한 사항은 다음과 같습니다.(신주의 배당 기산일) 회사가 유상증자, 무상증자 및 주식배당에 의하여 신주를 발행하는 경우 신주에 대한 이익의 배당에 관하여는 신주를 발행한 때가 속하는 영업년도의 직전영업년도 말에 발행한 것으로 본다.(이익배당)① 이익의 배당은 금전 또는 금전 외의 재산으로 할 수 있다.② 이익의 배당을 주식으로 하는 경우 회사가 수종의 주식을 발행한 때에는 주주총회 결의로 그와 다른 종류의 주식으로도 할 수 있다.③ 제1항의 배당은 매 결산기말 현재의 주주명부에 기재된 주주 또는 등록된 질권자에게 지급한다.④ 이익배당은 주주총회의 결의로 정한다. 다만, 제50조 제7항에 따라 재무제표를 이사회가 승인하는 경우 이사회 결의로 이익배당을 정한다.(배당금 지급청구권의 소멸시효)① 배당금의 지급청구권은 5년간 행사하지 아니하면 그 소멸시효가 완성한다.② 제1항의 시효의 발생으로 인한 배당금은 이 회사에 귀속한다.당사는 정관에 의거 이사회 결의 및 주주총회의 결의를 통하여 배당을 실시하고있습니다. 당사는 안정적인 재무구조를 바탕으로 꾸준히 현금이 유입되고 있습니다만, 이러한 현금을 미래의 성장을 위한 동력 확보에 최우선적으로 사용할 예정입니다. 당사는 배당성향을 기준으로 2018년(제13기) 6.1%, 2019년(제14기) 6.7%, 2020년(제15기) 7.6%, 2021년(제16기) 9.6%, "
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "사항 없습니다. 3. 대주주와의 영업거래 - 당분기 중 대주주와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (별도) (단위 : 백만원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금융상품 취득 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 379 - 61 - 89 1,758 - 보고기간 종료일 현재 대주주와의 채권ㆍ채무의 내역은 다음과 같습니다. (별도) (단위 : 백만원) 구 분 회사명 채 권 채 무 매출채권 미수금 금융상품 매입채무 미지급금 기타비유동부채 지배기업 ㈜원익홀딩스 - 38 - - 626 12 4. 대주주 이외의 이해관계자와의 거래- 해당사항없음 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 1. 공시사항의 진행ㆍ변경상황- 해당사항 없습니다. 2. 우발부채 등에 관한 사항 1. 중요한 소송사건- 보고서 제출일 현재 해당 사항이 없습니다.2. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2023.03.08~2024.03.07 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2023.05.02~2024.04.02 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2023.05.31~2024.05.31 차입금의 130% 채무보증 3. 채무인수약정 현황- 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다.4"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "7,660 5,582,446 1,750,732 5,217,352 견본비 5,398 10,208 535 41,876 광고선전비 (15,859) 28,235 9,873 66,458 경상연구개발비 1,953,280 5,556,753 1,446,547 4,772,794 무형자산상각비 72,794 193,520 33,462 121,255 판매촉진비 - 690 - 288 잡비 211,027 218,677 3,620 10,206 합 계 12,669,193 38,869,213 21,128,301 48,510,974 16. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간법인세율의 추정에 기초하여 인식하였습니다. 당분기 및 전분기의 적용 법인세율은 각각 13.11% 및 23.66%입니다. 17. 특수관계자 거래17.1 당분기말 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)이며, 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과 같습니다. 구 분 회사명 최상위 지배자 이용한 연결기업에 유의적인 영향력을 행사하는 회사 ㈜원익 연결기업에 지배력을 행사하는 회사 ㈜원익홀딩스 관계기업 ㈜원익큐브 공동기업 WONIK GLOBAL PTE LTD. 기 타 ㈜원익 등 원익기업집단 계열회사(*) (*) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 17.2 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) 구 분 회사명 매 출 유형자산취득 금융자산취득 금융자산회수 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 379 60,800"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ") (4,471) - 상 품 15,608 11,687 13,039 - - 상품평가손실충당금 (737) (56) (99) - 재공품 2,949 3,456 3,855 - 원재료 5,299 8,167 65,473 - - 원재료평가손실충당금 (87) (1,529) (13,737) - 저장품 5,864 5,638 3,590 - - 저장품평가손실충당금 (952) (717) (40) 미착품 4,142 7,315 15,980 - 합 계 36,069 40,307 121,791 - 총자산대비 재고자산 구성비율(%)[재고자산합계÷기말자산총계×100] 6.11% 8.09% 20.9% - 재고자산회전율(회수)[연환산매출원가÷{(기초재고+기말재고)÷2}] 5.0회 3.9회 5.4회 - ※ 연결 기준으로 작성되었습니다.※ 재고자산의 담보제공 사실은 없습니다.- 재고자산의 실사내역 등매년 12월 외부감사인 입회 하에 연 1회 실시하며, 내부통제기준에 따라 자체적으로 분기/반기/연간 기준 재고자산 실사를 진행하고 있습니다.- 장기체화 재고 등 현황당사는 동 일자 미사용 장기재고자산에 대하여 당기 평가손실로 반영하였습니다. (단위 : 백만원) 계정과목 취득원가 보유금액 평가충당금 기말잔액 비 고 제 품 4,461 4,461 (478) 3,983 - 상 품 15,608 15,608 (737) 14,871 - 재공품 2,949 2,949 - 2,949 - 원재료 5,299 5,299 (87) 5,212 - 저장품 5,864 5,864 (952) 4,912 - 합 계 34,181 34,181 (2,254) 31,927 - ※ 연결 기준으로 작성되"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "Y",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "기 중 대주주와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위 : 백만원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 유형자산 처분 금융상품 취득 기타수익 등 기타비용 등 지배기업 (주)원익홀딩스 699 - - 1 - 436 1,324 ※ 별도 기준으로 작성되었습니다. 나. 보고기간 종료일 현재 대주주와의 채권ㆍ채무의 내역은 다음과 같습니다. (단위 : 백만원) 구 분 회사명 채 권 채 무 매출채권 미수금 금융상품 매입채무 미지급금 기타비유동부채 지배기업 (주)원익홀딩스 14 9 - - 511 845 ※ 별도 기준으로 작성되었습니다.4. 대주주 이외의 이해관계자와의 거래해당사항 없습니다. XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항 해당사항 없습니다. 2. 우발부채 등에 관한 사항 1. 중요한 소송사건해당사항 없습니다. 2. 견질 또는 담보용 어음ㆍ수표 현황해당사항 없습니다. 3. 채무보증 현황 (단위:CNY,USD) 구분 제공받는자 보증처 화폐 채무보증금액 보증기간 비고 종속기업 WEINAN WONIK SEMICONDUCTOR NEW MATERIALS CO.,LTD 한국산업은행 CNY 102,000,000 2024.09.14~2025.09.12 차입금의 120% 채무보증 종속기업 WEINAN WONIK SEMICONDUCTOR NEW MATERIALS CO.,LTD 우리은행 CNY 120,000,000 2024.09.27~2028.09.27 차입금의 120% 채무보증 종속기업 XIAN NEW WONIK SEMICONDUCTOR MATERIALS CO.,LTD"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",697,493 1,797,660 5,582,446 견본비 - 9,450 5,398 10,208 광고선전비 56,966 170,341 (15,859) 28,235 경상연구개발비 1,956,773 6,648,320 1,953,280 5,556,753 무형자산상각비 115,399 322,035 72,794 193,520 판매촉진비 1,480 2,380 - 690 잡비 2,677 15,239 211,027 218,677 합 계 20,132,051 49,186,139 12,669,193 38,869,213 16. 법인세비용 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균 연간법인세율의 추정에 기초하여 인식하였습니다. 당분기 및 전분기의 적용 법인세율은 각각 21.64 % 및 13.11%입니다. 17. 특수관계자 거래17.1 당분기말 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)이며, 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과 같습니다. 구 분 회사명 최상위 지배자 이용한 연결기업에 유의적인 영향력을 행사하는 회사 ㈜원익 연결기업에 지배력을 행사하는 회사 ㈜원익홀딩스 관계기업 ㈜원익큐브 공동기업 WONIK GLOBAL PTE LTD. 기 타 ㈜원익 등 원익기업집단 계열회사(*) (*) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 17.2 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) 구 분 회사명 매 출 유형자산취득 금융자산취득 금융자산취득 금융자산회수 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 698"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "원익머트리얼즈",
+          "stock_code": "104830",
+          "corp_code": "00623661",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000408",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "66,026 3,317,037 공구와기구 12,991,531 - (127,855) (3,853,023) - 6,054,532 15,037,373 집기비품 2,871,496 185,403 (37,728) (1,114,526) 13,276 2,003,096 3,921,018 건설중인자산 24,695,560 32,330,208 - - 811,740 (36,772,842) 21,064,666 기타의유형자산 25,200 - - - - - 25,200 합 계 215,221,742 32,180,015 (330,583) (17,454,039) 1,061,907 - 230,679,042 (*1) 기계장치 감가상각비에는 정부보조금 464,296천원이 차감되어 있습니다. (*2) 환율 변동으로 인한 효과입니다. 다. 유형자산 담보제공 내역 연결기업의 자산 중 Wonik Materials North America, LLC.의 유형자산이 RJN Holding LLC으로부터의 차입금에 대한 담보로 제공되어 있습니다. Wonik Materials North America, LLC.가 차입금에 대한 담보로 제공한 유형자산의 금액은 606,322천원입니다. 라. 당분기와 전분기 중 유형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비와관리비 3,528,199 4,086,249 경상개발비 889,048 544,921 제조원가 13,030,333 12,822,869 합 계 17,447,580 17,454,039 13. 무형자산 가. 보고기간종료일 현재 무형자산 장부금액의 구성내역은 다음과 같습니다. (단위: 천원) 구 분 취득원가 감가상각누계액 손상차손누계액 장부금액 산업재산권 160,073 (66,312) - 93,761 회원권 3,206,192 - - 3,206,192 기타의무형자산 2,049,072 (1,512,041) - 537,031 합 계 5,415,338 (1,578,353) - 3,836,984 (단위: 천원) 구 분 취득원가 감가상각누계액 손상차손누계액 장부금액 산업재산권 133,017 (57,440) - 75,577 회원권 3,206,192 - - 3,206,192 기타의무형자산 1,929,120 (1,431,938) - 497,182 합 계 5,268,329 (1,489,378) - 3,778,951 나. 당분기와 전분기 중 무형자산의 변동내역은 다음과 같습니다. (단위: 천원) 구 분 기초 장부가액 취득 처분 상각 손상차손 환입 기타 (*1) 분기말 장부가액 산업재산권 75,577 27,057 - (8,872) - - 93,762 회원권 3,206,192 - - - - - 3,206,192 기타의무형자산 497,182 105,608 - (101,239) - 35,479 537,030 합 계 3,778,951 132,665 - (110,111) - 35,479 3,836,984 (*1) 환율 변동으로 인한 효과입니다. (단위: 천원) 구 분 기초 장부가액 취득 처분 상각 손상차손 환입 기타 (*1) 분기말 장부가액 산업재산권 81,321 6,230 - (9,064) - - 78,487 회원권 2,740,807 212,367 - - - - 2,953,174 기타의무형자산 582,871 26,845 - (115,849) - 78,005 571,872 합 계 3,404,999 245,442 - (124,913) - 78,005 3,603,533 (*1) 환율 변동으로 인한 효과입니다. 다. 당분기와 전분기 중 무형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비와관리비 102,401 118,160 경상개발비 7,710 6,753 합 계 110,111 124,913 14. 사용권자산 및 리스부채 가. 당기 중 사용권자산의 장부금액과 변동내역은 다음과 같습니다. (단위: 천원) 구분 부동산 차량운반구 시설장치 합계 취득가액: 기초 2,079,297 555,171 34,512 2,668,980 취득 12,000 491,929 - 503,929 제거 (185,365) (108,231) - (293,596) 기타 (*1) 150,496 - - 150,496 기말 2,056,428 938,869 34,512 3,029,809 감가상각누계액: 기초 (380,201) (254,616) (13,207) (648,024) 감가상각비 (154,109) (89,842) (3,642) (247,593) 제거 184,865 38,886 - 223,751 기타 (*1) 6,314 - - 6,314 기말 (343,130) (305,572) (16,849) (665,551) 순장부금액: 당기말 1,713,297 633,296 17,663 2,364,256 (*1) 환율 변동으로 인한 효과입니다. 나. 당분기 중 리스부채의 장부금액과 변동내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 기초 524,819 657,509 증가 360,828 184,467 지급 (247,594) (260,682) 제거 105,510 기타 6,314 (3,316) 기말 749,877 577,979 당기 중 리스의 총 현금 유출액은 756,977원(단기 및 소액 리스료 509,383천원 포함)입니다. 15. 투자부동산 당분기와 전분기 중 투자부동산의 변동내역은 다음과 같습니다. (단위: 천원) 구 분 계 정 명 기 초 대체 (*1) 감가상각비 분기말 취득원가 토 지 3,859,639 - - 3,859,639 건 물 5,101,146 - - 5,101,146 합 계 8,960,785 - - 8,960,785 감가상각누계액 건 물 (700,908) (99,326) (67",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:24"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "stock_code": "104830",
+          "corp_code": "00623661",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000408",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "Y",
+          "excerpt": "당 사항이 없습니다. 라. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2021.03.10~2022.03.09 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2021.04.29~2022.04.29 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2021.05.28~2022.05.28 차입금의 130% 채무보증 마. 채무인수약정 현황 - 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다. 바. 제재현황 - 보고서 제출일 현재 해당 사항이 없습니다. 2. 우발부채 등에 관한 사항 가. 그 밖의 우발채무 등 1. 당기말 현재 계류중인 소송사건이 존재하지 아니하며, 우발부채로부터 발생할 것으로 예상되는 중요한 부채도 없습니다. 2. 당기말 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. - 보고기간 종료일 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. (단위:USD,천원) 구 분 거래은행 약정한도액 미실행잔액 전자거래약정 ㈜우리은행 KRW 2,400,000 KRW 2,400,000 일반자금대출 ㈜신한은행 KRW 30,000,000 KRW 30,000,000 무역금융대출 ㈜하나은행 KRW 20,000,000 KRW 20,000,000 무역금융대출 ㈜국민은행 KRW 20,000,000 KRW 20,000,000 포괄외화지급보증 ㈜국민은행 USD 1,700,000 USD 1,700,000 D/A약정 ㈜국민은행 USD 300,000 USD 300,000 수출성장 자금 한국수출입은행 KRW 45,000,000 KRW 45,000,000 나. 작성기준일 이후에 발생한 주요사항 - 보고서 제출일 현재 해당사항 없습니다. 견질 또는 담보용 어음ㆍ수표 현황 (기준일 : ) (단위 : 매, 백만원) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - 해당사항없음 3. 제재 등과 관련된 사항 가. 제재현황 해당사항 없습니다. 나. 한국거래소 등으로부터 받은 제재 해당사항 없습니다. 다 . 단기매매차익 발생 및 환수현황 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가 . 작성기준일 이후 발생한 주요사항 해당사항 없습니다. 나. 중소기업기준 검토표 당사는「중소기업기본법」제2조에 의한 중소기업에 해당되지 않습니다. 다. 외국지주회사의 자회사 현황 해당사항 없습니다. 라. 법적위험 변동사항 해 당 사항 없습니다. 외국지주회사의 자회사 현황 (기준일 : ) (단위 : 백만원) 구 분 A지주회사 B법인 C법인 D법인 ... 연결조정 연결 후 금액 매출액 ( ) 내부 매출액 ( ) ( ) ( ) ( ) ( ) - 순 매출액 - 영업손익 ( ) 계속사업손익 ( ) 당기순손익 ( ) 자산총액 ( ) 현금및현금성자산 유동자산 단기금융상품 부채총액 ( ) 자기자본 ( ) 자본금 ( ) 감사인 - 감사ㆍ검토 의견 - 비 고 XII. 상세표 1. 연결대상 종속회사 현황(상세) ☞ 본문 위치로 이동 (단위 : 백만원) 상호 설립일 주소 주요사업 최근사업연도말 자산총액 지배관계 근거 주요종속 회사 여부 서안신원익반도체재료유한공사(중국) XIAN NEW WONIK SEMICONDUCTOR MATERIALS CO.,LTD 2018.01.18 No.701 Baoer Road, Comp rehensive Bonded Zone, Hi-Tech Zone, Xi'an, Shaanxi, China 산업용가스 제조업 38,004 기업의결권의 과반수 소유 (기업회계기준서 제1110호 근거) 해당 위남원익반도체신재료유한공사(중국) WEINAN WONIK SEMICONDUCTOR NEW MATERIALS CO.,LTD 2018.04.12 The Southwest Corner of Wei Er Road and Jing Si Road, Pucheng High-Tech industrial Development zone, Weinan Shaanxi Provence, China 산업용가스 제조업 28,648 기업의결권의 과반수 소유 (기업회계기준서 제1110호 근거) 미해당 Wonik Materials North America, LLC. 2012.04.15 N 115 w19392 Edison Drive, Germantown, WI 530229, US 프리커서(전구체)의 제조 및 판매 2,246 기업의결권의 과반수 소유 (기업회계기준서 제1110호 근거) 미해당 ※ 주요 종속회사 여부에 대한 판단기준은 아래와 같습니다. - 직전 년도 자산총액이 지배회사 자산총액의 10% 이상인 종속회사 - 직전 년도 자산총액이 750억원 이상인 종속회사 ※ 주요종속회사인 서안신원익반도체재료유한공사는 (주)원익머트리얼즈와 동일한 사업을 영위하고 있어 별도의 사업내용을 기재하지 않았습니다. 2. 계열회사 현황(상세) ☞ 본문 위치로 이동 (기준일 : 2021년 09월 30일 ) (단위 : 사) 상장여부 회사수 기업명 법인등록번호 상장 7 (주)원익 513-81-01732 (주)원익홀딩스 133-81-27249 (주)원익아이피에스 695-81-00374 (주)원익머트리얼즈 317-81-02448 (주)원익큐엔씨 513-81-31648 (주)원익큐브 220-81-05078 (주)원익피앤이 126-81-77853 비상장 39 (주)씨엠에스랩 206-86-32439 (주)하늘물빛정원 305-81-30596 농업법인 장산 3",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:24"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "stock_code": "104830",
+          "corp_code": "00623661",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000408",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "가중평균유통보통주식수의 산정내역 (단위: 주) 구 분 당분기 전분기 3분기 누적 3분기 누적 기초보통유통주식수 12,608,000 12,608,000 12,608,000 12,608,000 가중평균유통보통주식수 12,608,000 12,608,000 12,608,000 12,608,000 한편, 당사는 희석화증권을 보유하고 있지 아니하므로, 희석주당이익은 기본주당이익과 일치합니다 32. 현금흐름표 가. 당분기와 전분기의 연결기업의 현금 유입과 유출이 없는 중요한 거래의 내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 유형자산 취득 관련 미지급금의 감소(증가) 362,535 (1,355,714) 장기대여금 유동성 대체 34,425 28,825 장기차입금의 유동성 대체 297,204 - 33. 특수관계자 공시 가. 지배기업 보고기간 종료일 현재 연결기업의 지배기업은 ㈜원익홀딩스(지분율 45.69%)입니다. 나. 보고기간 종료일 현재 연결기업과 특수관계에 있는 지배기업 등의 현황은 다음과같습니다. 구 분 당분기말 전기말 지배기업 ㈜원익홀딩스 ㈜원익홀딩스 관계기업 ㈜원익큐브 ㈜원익큐브 공동기업 Wonik Global Pte Ltd. Wonik Global Pte Ltd. 기 타 ㈜원익 등 원익기업집단 계열회사 (*1) ㈜원익 등 원익기업집단 계열회사 (*1) (*1) ㈜원익의 종속기업 및 관계기업 등이 포함되어 있습니다. 다. 당분기와 전분기 중 연결기업과 주요 특수관계자와의 매출ㆍ매입 등의 거래내역은 다음과 같습니다. (단위: 천원) (단위: 천원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금융자산 취득 금융자산 매각 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 - - - - 3,795 730,569 관계기업 ㈜원익큐브 - - - - - - 공동기업 Wonik Global Pte Ltd. - - - 352,087 310,080 - - 기 타 ㈜원익 - - - - - 118,558 원익엘앤디㈜ - - - - - 2,438 ㈜씨엠에스랩 - - - - - 12,780 ㈜원익큐엔씨 - - - - - 20,662 ㈜원익아이피에스 41,655 - - - 750 - ㈜원익로보틱스 - - - - 238,500 - (단위: 천원) (단위: 천원) 구 분 회사명 매 출 원재료 매입 유형자산 취득 금융자산 취득 기타수익 등 기타비용 등 지배기업 ㈜원익홀딩스 248,000 - - - - 828,690 관계기업 ㈜원익큐브 - - - - 30,500 - 공동기업 Wonik Global Pte Ltd. - - - 748,106 - - 기 타 ㈜원익 - - 5,682 - - 175,563 원익엘앤디㈜ - - - - - 2,771 ㈜씨엠에스랩 - - - 50,886 ㈜원익아이피에스 85,840 - - - - - ㈜원익로보틱스 - - - - 138,400 - 라. 보고기간종료일 현재의 특수관계자에 대한 채권 및 채무의 내용은 다음과 같습니다. (단위: 천원) 구 분 회사명 채 권 채 무 매출채권 미수금 등 금융자산 미지급금 등 임대보증금 지배기업 ㈜원익홀딩스 - - - 272,588 - 공동기업 Wonik Global Pte Ltd. - - 2,332,447 - - 기 타 원익엘앤디㈜ - 600,000 - - - ㈜씨엠에스랩 - - - 6,486 - ㈜원익아이피에스 8,246 - - - - ㈜원익로보틱스 - - - - 150,300 (단위: 천원) (단위: 천원) 구 분 회사명 채 권 채 무 매출채권 미수금 등 금융자산 미지급금 등 임대보증금 지배기업 ㈜원익홀딩스 - - - 435,886 - 공동기업 Wonik Global Pte Ltd. - - 2,290,440 - - 기 타 원익엘앤디㈜ - 600,000 - - - ㈜씨엠에스랩 - - - 6,111 - ㈜원익아이피에스 5,918 - - - - ㈜원익로보틱스 - - - - 150,300 마. 당분기와 전분기 중 특수관계자와의 지분거래내역은 다음과 같습니다. (단위: 천원) 구 분 거래상대방 당분기 전분기 배당금 지급 ㈜원익홀딩스 1,152,000 864,000 사 . 당분기와 전분기 중 지배기업의 주요경영진에 대한 보상내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 급 여 981,681 905,385 퇴직급여 74,539 75,290 합 계 1,056,220 980,675 34. 영업부문 정보 가. 영업부문에 대한 일반정보 연결기업은 한국채택국제회계기준 제1108호(영업부문)에 따른 보고부문이 단일부문으로 기업전체 수준에서의 부문별 정보는 다음과 같습니다. 구 분 영업의 성격 가스부문 반도체용 및 일반산업용 가스 제조, 정제 및 판매 나. 영업부문의 재무현황 (단위: 천원) 구 분 가스부문 조정 및 제거 연결 총매출액 249,032,321 - 249,032,321 내부매출액 27,765,346 - 27,765,346 순매출액 221,266,975 - 221,266,975 영업이익 36,810,575 150,328 36,960,903 총자산 500,799,711 (47,397,607) 453,402,104 (단위: 천원) 구 분 가스부문 조정 및 제거 연결 총매출액 229,882,706 - 229,882,706 내부매출액 22,445,801 - 22,445,801 순매출액 207,436,905 - 207,436,905 영업이익 36,089,824 (290,396) 35,799,428 총자산 435,675,905 (43,000,540) 392,675,365 다. 지역에 대한 정보 (외부고객으로부터의 수익) (단위: 천원) 구 분 당분기 전분기 국내 165,510,860 163,641,144 해외 55,756,115 43,795,761 합 계 221,266,975 207",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:24"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "stock_code": "104830",
+          "corp_code": "00623661",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000408",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "66,026 3,317,037 공구와기구 12,991,531 - (127,855) (3,853,023) - 6,054,532 15,037,373 집기비품 2,871,496 185,403 (37,728) (1,114,526) 13,276 2,003,096 3,921,018 건설중인자산 24,695,560 32,330,208 - - 811,740 (36,772,842) 21,064,666 기타의유형자산 25,200 - - - - - 25,200 합 계 215,221,742 32,180,015 (330,583) (17,454,039) 1,061,907 - 230,679,042 (*1) 기계장치 감가상각비에는 정부보조금 464,296천원이 차감되어 있습니다. (*2) 환율 변동으로 인한 효과입니다. 다. 유형자산 담보제공 내역 연결기업의 자산 중 Wonik Materials North America, LLC.의 유형자산이 RJN Holding LLC으로부터의 차입금에 대한 담보로 제공되어 있습니다. Wonik Materials North America, LLC.가 차입금에 대한 담보로 제공한 유형자산의 금액은 606,322천원입니다. 라. 당분기와 전분기 중 유형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비와관리비 3,528,199 4,086,249 경상개발비 889,048 544,921 제조원가 13,030,333 12,822,869 합 계 17,447,580 17,454,039 13. 무형자산 가. 보고기간종료일 현재 무형자산 장부금액의 구성내역은 다음과 같습니다. (단위: 천원) 구 분 취득원가 감가상각누계액 손상차손누계액 장부금액 산업재산권 160,073 (66,312) - 93,761 회원권 3,206,192 - - 3,206,192 기타의무형자산 2,049,072 (1,512,041) - 537,031 합 계 5,415,338 (1,578,353) - 3,836,984 (단위: 천원) 구 분 취득원가 감가상각누계액 손상차손누계액 장부금액 산업재산권 133,017 (57,440) - 75,577 회원권 3,206,192 - - 3,206,192 기타의무형자산 1,929,120 (1,431,938) - 497,182 합 계 5,268,329 (1,489,378) - 3,778,951 나. 당분기와 전분기 중 무형자산의 변동내역은 다음과 같습니다. (단위: 천원) 구 분 기초 장부가액 취득 처분 상각 손상차손 환입 기타 (*1) 분기말 장부가액 산업재산권 75,577 27,057 - (8,872) - - 93,762 회원권 3,206,192 - - - - - 3,206,192 기타의무형자산 497,182 105,608 - (101,239) - 35,479 537,030 합 계 3,778,951 132,665 - (110,111) - 35,479 3,836,984 (*1) 환율 변동으로 인한 효과입니다. (단위: 천원) 구 분 기초 장부가액 취득 처분 상각 손상차손 환입 기타 (*1) 분기말 장부가액 산업재산권 81,321 6,230 - (9,064) - - 78,487 회원권 2,740,807 212,367 - - - - 2,953,174 기타의무형자산 582,871 26,845 - (115,849) - 78,005 571,872 합 계 3,404,999 245,442 - (124,913) - 78,005 3,603,533 (*1) 환율 변동으로 인한 효과입니다. 다. 당분기와 전분기 중 무형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비와관리비 102,401 118,160 경상개발비 7,710 6,753 합 계 110,111 124,913 14. 사용권자산 및 리스부채 가. 당기 중 사용권자산의 장부금액과 변동내역은 다음과 같습니다. (단위: 천원) 구분 부동산 차량운반구 시설장치 합계 취득가액: 기초 2,079,297 555,171 34,512 2,668,980 취득 12,000 491,929 - 503,929 제거 (185,365) (108,231) - (293,596) 기타 (*1) 150,496 - - 150,496 기말 2,056,428 938,869 34,512 3,029,809 감가상각누계액: 기초 (380,201) (254,616) (13,207) (648,024) 감가상각비 (154,109) (89,842) (3,642) (247,593) 제거 184,865 38,886 - 223,751 기타 (*1) 6,314 - - 6,314 기말 (343,130) (305,572) (16,849) (665,551) 순장부금액: 당기말 1,713,297 633,296 17,663 2,364,256 (*1) 환율 변동으로 인한 효과입니다. 나. 당분기 중 리스부채의 장부금액과 변동내역은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 기초 524,819 657,509 증가 360,828 184,467 지급 (247,594) (260,682) 제거 105,510 기타 6,314 (3,316) 기말 749,877 577,979 당기 중 리스의 총 현금 유출액은 756,977원(단기 및 소액 리스료 509,383천원 포함)입니다. 15. 투자부동산 당분기와 전분기 중 투자부동산의 변동내역은 다음과 같습니다. (단위: 천원) 구 분 계 정 명 기 초 대체 (*1) 감가상각비 분기말 취득원가 토 지 3,859,639 - - 3,859,639 건 물 5,101,146 - - 5,101,146 합 계 8,960,785 - - 8,960,785 감가상각누계액 건 물 (700,908) (99,326) (67",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:26"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "stock_code": "104830",
+          "corp_code": "00623661",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000408",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "Y",
+          "excerpt": "당 사항이 없습니다. 라. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2021.03.10~2022.03.09 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2021.04.29~2022.04.29 차입금의 130% 채무보증 종속기업 서안신원익반도체재료유한공사(중국) 한국수출입은행 11,180,000 2021.05.28~2022.05.28 차입금의 130% 채무보증 마. 채무인수약정 현황 - 보고기간 종료일 현재 회사가 특수관계자를 위하여 제공하고 있는 채무인수약정은 없습니다. 바. 제재현황 - 보고서 제출일 현재 해당 사항이 없습니다. 2. 우발부채 등에 관한 사항 가. 그 밖의 우발채무 등 1. 당기말 현재 계류중인 소송사건이 존재하지 아니하며, 우발부채로부터 발생할 것으로 예상되는 중요한 부채도 없습니다. 2. 당기말 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. - 보고기간 종료일 현재 회사가 체결하고 있는 약정한도액과 미인출잔액의 내역은 다음과 같습니다. (단위:USD,천원) 구 분 거래은행 약정한도액 미실행잔액 전자거래약정 ㈜우리은행 KRW 2,400,000 KRW 2,400,000 일반자금대출 ㈜신한은행 KRW 30,000,000 KRW 30,000,000 무역금융대출 ㈜하나은행 KRW 20,000,000 KRW 20,000,000 무역금융대출 ㈜국민은행 KRW 20,000,000 KRW 20,000,000 포괄외화지급보증 ㈜국민은행 USD 1,700,000 USD 1,700,000 D/A약정 ㈜국민은행 USD 300,000 USD 300,000 수출성장 자금 한국수출입은행 KRW 45,000,000 KRW 45,000,000 나. 작성기준일 이후에 발생한 주요사항 - 보고서 제출일 현재 해당사항 없습니다. 견질 또는 담보용 어음ㆍ수표 현황 (기준일 : ) (단위 : 매, 백만원) 제 출 처 매 수 금 액 비 고 은 행 - - - 금융기관(은행제외) - - - 법 인 - - - 기타(개인) - - - 해당사항없음 3. 제재 등과 관련된 사항 가. 제재현황 해당사항 없습니다. 나. 한국거래소 등으로부터 받은 제재 해당사항 없습니다. 다 . 단기매매차익 발생 및 환수현황 해당사항 없습니다. 4. 작성기준일 이후 발생한 주요사항 등 기타사항 가 . 작성기준일 이후 발생한 주요사항 해당사항 없습니다. 나. 중소기업기준 검토표 당사는「중소기업기본법」제2조에 의한 중소기업에 해당되지 않습니다. 다. 외국지주회사의 자회사 현황 해당사항 없습니다. 라. 법적위험 변동사항 해 당 사항 없습니다. 외국지주회사의 자회사 현황 (기준일 : ) (단위 : 백만원) 구 분 A지주회사 B법인 C법인 D법인 ... 연결조정 연결 후 금액 매출액 ( ) 내부 매출액 ( ) ( ) ( ) ( ) ( ) - 순 매출액 - 영업손익 ( ) 계속사업손익 ( ) 당기순손익 ( ) 자산총액 ( ) 현금및현금성자산 유동자산 단기금융상품 부채총액 ( ) 자기자본 ( ) 자본금 ( ) 감사인 - 감사ㆍ검토 의견 - 비 고 XII. 상세표 1. 연결대상 종속회사 현황(상세) ☞ 본문 위치로 이동 (단위 : 백만원) 상호 설립일 주소 주요사업 최근사업연도말 자산총액 지배관계 근거 주요종속 회사 여부 서안신원익반도체재료유한공사(중국) XIAN NEW WONIK SEMICONDUCTOR MATERIALS CO.,LTD 2018.01.18 No.701 Baoer Road, Comp rehensive Bonded Zone, Hi-Tech Zone, Xi'an, Shaanxi, China 산업용가스 제조업 38,004 기업의결권의 과반수 소유 (기업회계기준서 제1110호 근거) 해당 위남원익반도체신재료유한공사(중국) WEINAN WONIK SEMICONDUCTOR NEW MATERIALS CO.,LTD 2018.04.12 The Southwest Corner of Wei Er Road and Jing Si Road, Pucheng High-Tech industrial Development zone, Weinan Shaanxi Provence, China 산업용가스 제조업 28,648 기업의결권의 과반수 소유 (기업회계기준서 제1110호 근거) 미해당 Wonik Materials North America, LLC. 2012.04.15 N 115 w19392 Edison Drive, Germantown, WI 530229, US 프리커서(전구체)의 제조 및 판매 2,246 기업의결권의 과반수 소유 (기업회계기준서 제1110호 근거) 미해당 ※ 주요 종속회사 여부에 대한 판단기준은 아래와 같습니다. - 직전 년도 자산총액이 지배회사 자산총액의 10% 이상인 종속회사 - 직전 년도 자산총액이 750억원 이상인 종속회사 ※ 주요종속회사인 서안신원익반도체재료유한공사는 (주)원익머트리얼즈와 동일한 사업을 영위하고 있어 별도의 사업내용을 기재하지 않았습니다. 2. 계열회사 현황(상세) ☞ 본문 위치로 이동 (기준일 : 2021년 09월 30일 ) (단위 : 사) 상장여부 회사수 기업명 법인등록번호 상장 7 (주)원익 513-81-01732 (주)원익홀딩스 133-81-27249 (주)원익아이피에스 695-81-00374 (주)원익머트리얼즈 317-81-02448 (주)원익큐엔씨 513-81-31648 (주)원익큐브 220-81-05078 (주)원익피앤이 126-81-77853 비상장 39 (주)씨엠에스랩 206-86-32439 (주)하늘물빛정원 305-81-30596 농업법인 장산 3",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:59:26"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 606,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "원익머트리얼즈",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000408",
+          "note_type": "collateral",
+          "raw_amount": "230,679,042",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "230679042",
+          "context_excerpt": "- - - - - 25,200 합 계 215,221,742 32,180,015 (330,583) (17,454,039) 1,061,907 - 230,679,042 (*1) 기계장치 감가상각비에는 정부보조금 464,296천원이 차감되어 있습니다. (*2) 환율 변동으로 인한 효과입니다. 다. 유형자산 담보제",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000408",
+          "note_type": "collateral",
+          "raw_amount": "464,296",
+          "unit": "천원",
+          "numeric_value_raw_unit": "464296",
+          "context_excerpt": ",180,015 (330,583) (17,454,039) 1,061,907 - 230,679,042 (*1) 기계장치 감가상각비에는 정부보조금 464,296천원이 차감되어 있습니다. (*2) 환율 변동으로 인한 효과입니다. 다. 유형자산 담보제공 내역 연결기업의 자산 중 Wonik Materials N",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000408",
+          "note_type": "collateral",
+          "raw_amount": "606,322",
+          "unit": "천원",
+          "numeric_value_raw_unit": "606322",
+          "context_excerpt": "한 담보로 제공되어 있습니다. Wonik Materials North America, LLC.가 차입금에 대한 담보로 제공한 유형자산의 금액은 606,322천원입니다. 라. 당분기와 전분기 중 유형자산상각액이 포함되어 있는 계정과목별 금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 판매비",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000408",
+          "note_type": "contingent_commitment",
+          "raw_amount": "11,000,000",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "11000000",
+          "context_excerpt": "라. 채무보증 현황 (단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2021.03.10~2022.03.09 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "원익머트리얼즈",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000408",
+          "note_type": "contingent_commitment",
+          "raw_amount": "2021",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2021",
+          "context_excerpt": "(단위:USD) 구분 제공받는자 보증처 채무보증금액 보증기간 비고 종속기업 서안신원익반도체재료유한공사(중국) KB국민은행 11,000,000 2021.03.10~2022.03.09 차입금의 110% 채무보증 종속기업 위남원익반도체신재료유한공사(중국) 한국수출입은행 15,600,000 2021",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/원익머트리얼즈/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/원익머트리얼즈/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/원익머트리얼즈/credit_collateral/wonik_materials_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/원익머트리얼즈/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/원익머트리얼즈/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/원익머트리얼즈/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

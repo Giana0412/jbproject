@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "LX세미콘",
+    "company_dir": "lxsemicon",
+    "stock_code": "108320",
+    "ticker": "108320.KS",
+    "market": "KOSPI",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 50200.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KS11",
+    "return_1m": -0.156303,
+    "relative_return_vs_benchmark_1m": -0.219165,
+    "return_3m": -0.036468,
+    "relative_return_vs_benchmark_3m": -0.484542,
+    "return_6m": -0.01482,
+    "relative_return_vs_benchmark_6m": -1.02746,
+    "return_12m": -0.145741,
+    "relative_return_vs_benchmark_12m": -2.188125,
+    "ma20_gap": -0.074995,
+    "ma60_gap": -0.081917,
+    "trading_value_ma20": 8298872165.0,
+    "trading_value_ma60": 7569901990.833333,
+    "beta_120d": 0.642595,
+    "corr_120d": 0.60002,
+    "price_to_52w_high": -0.247376,
+    "price_to_52w_low": 0.063559
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.156303,
+      "return_3m": -0.036468,
+      "return_6m": -0.01482,
+      "return_12m": -0.145741
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": -0.219165,
+      "relative_return_vs_benchmark_3m": -0.484542,
+      "relative_return_vs_benchmark_6m": -1.02746,
+      "relative_return_vs_benchmark_12m": -2.188125
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 8298872165.0,
+      "trading_value_ma60": 7569901990.833333
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 0.642595,
+      "corr_120d": 0.60002
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

@@ -1,0 +1,4332 @@
+{
+  "agent": "risk",
+  "intake": "risk_intake",
+  "display_name": "Risk Intake",
+  "intake_version": "risk_intake_v1.20_internal_control_no_weakness_guard",
+  "status": "RISK_INTAKE_READY",
+  "created_at": "2026-06-12T18:51:55",
+  "company": {
+    "name": "넥스틴",
+    "company_dir": "nextin",
+    "stock_code": "348210",
+    "ticker": "348210.KQ",
+    "market": "",
+    "field": "반도체"
+  },
+  "collection_window": {
+    "start_date": "20210101",
+    "end_date": "20260612"
+  },
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "data/반도체/넥스틴/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": []
+  },
+  "risk_router_bridge": {
+    "bridge_version": "risk_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/넥스틴/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": null,
+    "primary_affiliates": [],
+    "secondary_affiliates": [],
+    "group_coordinators": [],
+    "risk_output_scope": "company_level_hard_gate_evidence_only__no_final_approval_decision",
+    "required_risk_evidence_focus": [
+      "audit_opinion",
+      "going_concern",
+      "litigation",
+      "sanction",
+      "unfaithful_disclosure",
+      "trading_halt_warning",
+      "restatement_correction_events",
+      "internal_control_weakness_events",
+      "financing_overhang_events"
+    ],
+    "auditor_handoff": "Risk Intake evidence is routed to Risk Agent, Auditor hard-gate review, and Chair final opinion."
+  },
+  "decision_label_scope": "risk_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "source_map": {
+    "source_map_version": "risk_source_map_v1.20_internal_control_no_weakness_guard",
+    "agent": "risk",
+    "intake": "risk_intake",
+    "owner_boundary": "30개 반도체 universe 기업의 회사별 hard-gate risk evidence 수집. 5개 JB 계열사의 자체 리스크를 수집하지 않는다.",
+    "targets": [
+      {
+        "metric_key": "audit_opinion",
+        "korean_name": "감사의견",
+        "source_family": "DART 감사보고서 / 연결감사보고서 / 사업보고서",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '감사보고서', '연결감사보고서', '사업보고서'가 포함된 공시",
+          "OpenDART document.xml 원문 내 '감사의견', '감사인의 의견', '독립된 감사인의 감사보고서' 주변 본문",
+          "사업보고서 본문 내 감사인의 감사의견, 내부회계관리제도 관련 단락"
+        ],
+        "extraction_strategy": [
+          "감사보고서/연결감사보고서/사업보고서는 원천 문서 후보로 수집하되, 제목 자체를 risk event로 계산하지 않는다.",
+          "document.xml 원문을 평문으로 변환한 뒤 audit opinion 관련 keyword window를 추출한다.",
+          "적정의견은 정상 확인 신호로 저장하고, 한정/부적정/의견거절/감사보고서 제출 지연만 caution 이상으로 분류한다.",
+          "v1.8부터 ISA 705 기준의 실제 변형의견 값이 구조화되어 확인될 때만 hard_gate 후보로 두고, DART 본문 snippet의 회계정책 예시·표 헤더는 elevated/watch로 제한한다.",
+          "내부회계관리제도 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구는 watch로만 저장하고 key_risks에 올리지 않는다.",
+          "실제 내부회계관리제도 비적정, 중대한 취약점, 유의적 미비점 문구가 확인될 때만 elevated 이상으로 분류한다."
+        ],
+        "positive_keywords": [
+          "적정의견",
+          "적정 의견",
+          "중요성의 관점에서 공정하게 표시"
+        ],
+        "negative_keywords": [
+          "한정의견",
+          "부적정의견",
+          "의견거절",
+          "감사의견 거절",
+          "내부회계관리제도 비적정",
+          "중대한 취약점",
+          "유의적 미비점"
+        ],
+        "hard_gate_keywords": [
+          "부적정",
+          "의견거절",
+          "한정의견"
+        ],
+        "expected_use": [
+          "은행/캐피탈 여신 hard gate",
+          "자산운용 포트폴리오 편입 제외 또는 편입 한도 축소 근거",
+          "JB금융지주 평판·규제 리스크 관제 근거"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "going_concern",
+        "korean_name": "계속기업 불확실성",
+        "source_family": "DART 감사보고서 / 사업보고서",
+        "exact_location": [
+          "감사보고서 본문 내 '계속기업', '계속기업 관련 중요한 불확실성', '중요한 불확실성' 단락",
+          "사업보고서 재무제표 주석 중 계속기업 가정 또는 유동성 위험 관련 주석"
+        ],
+        "extraction_strategy": [
+          "감사보고서와 사업보고서 원문에서 계속기업 keyword window를 추출한다.",
+          "단순한 표준 문구의 '계속기업'은 watch 후보로만 저장하고, '계속기업 관련 중요한 불확실성', '존속능력에 유의적 의문' 등 실제 위험 문구가 있을 때만 caution/hard_gate로 분류한다.",
+          "v1.8부터 ISA 570 기준의 실제 material uncertainty 값이 구조화되어 확인될 때만 hard_gate 후보로 두고, 표 헤더와 해당사항 없음/미해당/- 문맥은 neutral/watch로 처리한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "계속기업",
+          "중요한 불확실성",
+          "존속능력",
+          "유동성 위험"
+        ],
+        "hard_gate_keywords": [
+          "계속기업 관련 중요한 불확실성",
+          "계속기업으로서의 존속능력"
+        ],
+        "expected_use": [
+          "여신 취급 부적합/보완요청 판단의 핵심 hard gate",
+          "자산운용·인베스트먼트 중대 리스크 flag"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "litigation",
+        "korean_name": "소송·분쟁",
+        "source_family": "DART 사업보고서 / 주요사항보고서 / 수시공시",
+        "exact_location": [
+          "사업보고서 주석 및 본문 내 '우발부채와 약정사항', '소송', '분쟁', '피소', '우발채무' 단락",
+          "DART 공시목록 report_nm 중 '소송', '분쟁', '손해배상', '횡령', '배임' 관련 공시"
+        ],
+        "extraction_strategy": [
+          "사업보고서/감사보고서 document.xml 본문에서 소송·우발부채 keyword window를 추출한다.",
+          "DART 전체 공시목록에서 소송/횡령/배임/분쟁 관련 report_nm을 event로 저장한다.",
+          "v1.8부터 DART 사건 공시 제목 또는 구조화된 기재여부 예/있음일 때만 hard_gate 후보로 두고, 기재여부 아니오/없음과 과거 대손충당금 주석은 제외한다.",
+          "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항은 하도급 정기 공시로 보고 실제 소송·분쟁 event가 아니면 watch로 제한한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "소송",
+          "분쟁",
+          "피소",
+          "손해배상",
+          "우발부채",
+          "우발채무",
+          "횡령",
+          "배임"
+        ],
+        "hard_gate_keywords": [
+          "횡령",
+          "배임",
+          "중대한 소송",
+          "상장적격성"
+        ],
+        "expected_use": [
+          "은행/캐피탈 보완자료 요청",
+          "자산운용·인베스트먼트 중대 사건 리스크",
+          "JB금융지주 평판 리스크"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "sanction",
+        "korean_name": "제재·과징금·벌금",
+        "source_family": "DART 사업보고서 / 수시공시 / KRX 공시",
+        "exact_location": [
+          "사업보고서 본문 내 '제재현황', '제재', '과징금', '벌금', '행정처분' 단락",
+          "DART 공시목록 report_nm 중 '제재', '과징금', '벌금', '행정처분', '불성실공시법인지정' 관련 공시"
+        ],
+        "extraction_strategy": [
+          "사업보고서 document.xml 본문에서 제재/과징금 keyword window를 추출한다.",
+          "'제재 등과 관련된 사항' 같은 목차/섹션 제목은 source_ref/watch로만 저장하고 caution으로 올리지 않는다.",
+          "과징금·벌금·행정처분·시정명령·영업정지·기소·고발·부과·처분 등 실제 제재 행위 문구가 있을 때만 elevated 이상으로 분류한다.",
+          "v1.9부터 불성실공시법인지정예고는 elevated로 두고, 불성실공시법인지정 확정 공시만 hard_gate로 분류한다.",
+          "v1.10부터 제목에 종속회사의주요경영사항/종속회사/자회사/해외시장이 포함된 영업정지는 모회사 본체 직접 hard_gate가 아니라 subsidiary_material_event/elevated로 분류한다.",
+          "v1.11부터 유무기소재·무기소재·소재 LAB장처럼 단어 내부에 포함된 '기소'는 실제 형사기소·검찰·공소·고소/고발 문맥이 없으면 watch로 제한한다.",
+          "'해당사항 없음', '미해당', '기재할 사항이 없습니다' 등 부정 문맥은 no adverse evidence로 해석한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "제재",
+          "과징금",
+          "벌금",
+          "행정처분",
+          "시정명령",
+          "검찰",
+          "기소",
+          "고발",
+          "과태료",
+          "제재금",
+          "부과",
+          "처분"
+        ],
+        "hard_gate_keywords": [
+          "중대한 제재",
+          "영업정지",
+          "상장적격성",
+          "불성실공시법인지정"
+        ],
+        "expected_use": [
+          "법규준수·내부통제 정합성 점검",
+          "JB금융지주 규제 리스크 관제"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "unfaithful_disclosure",
+        "korean_name": "불성실공시",
+        "source_family": "KRX/KIND 불성실공시법인 지정 / DART·KIND 공시",
+        "exact_location": [
+          "KIND 공시/시장조치 페이지의 '불성실공시법인지정' 관련 게시물",
+          "DART list.json 전체 공시목록 report_nm 중 '불성실공시법인지정' 또는 '공시불이행/공시번복/공시변경' 관련 항목"
+        ],
+        "extraction_strategy": [
+          "DART 공시목록에서 불성실공시 관련 report_nm을 먼저 추출한다.",
+          "KIND/거래소 페이지는 URL/source_ref와 page text snippet을 연결하고, v1.5부터 --fetch-kind-dynamic 또는 --kind-dynamic-file로 동적 테이블 Excel/CSV를 행 단위 매칭한다.",
+          "v1.9부터 불성실공시법인지정예고는 hard_gate가 아니라 elevated로 두고, 불성실공시법인지정 확정 공시만 hard_gate로 분류한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "불성실공시",
+          "공시불이행",
+          "공시번복",
+          "공시변경",
+          "벌점",
+          "제재금"
+        ],
+        "hard_gate_keywords": [
+          "불성실공시법인지정",
+          "거래정지",
+          "관리종목"
+        ],
+        "expected_use": [
+          "자산운용 편입 제외/한도축소",
+          "은행·캐피탈 평판 리스크 점검"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "trading_halt_warning",
+        "korean_name": "거래정지·관리종목·투자주의/경고/위험",
+        "source_family": "KRX/KIND 시장조치 / finance warning CSV",
+        "exact_location": [
+          "KIND 투자주의/경고/위험종목 화면: https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskyMain",
+          "KIND/KRX 시장조치 화면의 관리종목 지정, 매매거래정지 및 재개, 상장폐지 관련 게시물",
+          "프로젝트 로컬 data/_global_common/warning_data.csv 또는 사용자가 지정한 warning CSV"
+        ],
+        "extraction_strategy": [
+          "로컬 warning CSV가 있으면 종목코드/회사명 기준으로 투자주의·경고·위험 이력을 매칭한다.",
+          "KIND page fetch가 가능한 경우 keyword snippet을 저장한다.",
+          "v1.5부터 --fetch-kind-dynamic 또는 --kind-dynamic-file로 KIND 동적 테이블 Excel/CSV를 종목코드·회사명 기준으로 행 단위 검증한다.",
+          "v1.8부터 종목코드 완전일치 또는 회사명 완전일치만 matched로 인정하고, 테스↔두산테스나 같은 부분문자열 오탐은 제외한다. 매칭이 없으면 오류가 아니라 verified_no_match로 기록한다.",
+          "v1.9부터 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지는 기술적/절차적 거래정지로 보아 hard_gate에서 제외한다. 종속회사 해외증권시장 상장폐지는 모회사 직접 국내 상장폐지가 아니므로 elevated로 제한한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "거래정지",
+          "매매거래정지",
+          "관리종목",
+          "투자주의",
+          "투자경고",
+          "투자위험",
+          "상장폐지"
+        ],
+        "hard_gate_keywords": [
+          "거래정지",
+          "관리종목",
+          "상장폐지",
+          "투자위험"
+        ],
+        "expected_use": [
+          "자산운용 포트폴리오 편입 hard gate",
+          "JB금융지주 평판·시장 리스크 관제"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "restatement_correction_events",
+        "korean_name": "회계오류·정정공시·재무제표 재작성",
+        "source_family": "DART 정정공시 / 정기보고서 정정 / 감사보고서 정정 / 주요사항보고서 정정",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '[기재정정]', '[첨부정정]', '정정신고', '재무제표 정정', '사업보고서 정정', '감사보고서 정정'이 포함된 공시",
+          "정기보고서·감사보고서·재무제표·주요사항보고서 핵심 조건이 정정된 경우 해당 공시 제목과 document.xml 본문",
+          "전환사채권 발행결정, 신주인수권부사채권 발행결정, 유상증자 결정 등 투자조건 공시가 정정된 경우 정정공시 제목 및 본문"
+        ],
+        "extraction_strategy": [
+          "Li·Park·Wynn의 재무제표 재작성 연구에 따라 restatement는 내부통제 취약성과 결합될 때 재무보고 신뢰성 및 투자자 반응에 영향을 주는 정보품질 리스크로 본다.",
+          "Beneish·Billings·Hodder의 내부통제 취약점 연구에 따라 reporting credibility와 information uncertainty를 높일 수 있는 공시 품질 사건만 별도 metric으로 수집한다.",
+          "모든 '[기재정정]'을 위험으로 올리지 않고, 단순 첨부 교체·일반 일정 정정·표기 정정은 watch로 둔다.",
+          "주주총회소집공고, 주주총회소집결의, 의결권대리행사권유참고서류, 주식등의대량보유상황보고서, 주식매수선택권부여에관한신고처럼 정례·절차성 정정은 watch로 제한한다.",
+          "DART document.xml 본문에서 단순히 '사업보고서 / 재작성', '분기보고서 / 재작성', '정정 전', '정정 후'처럼 잡힌 snippet은 원 공시의 본문 조각 또는 재렌더링성 중복 evidence로 보고 watch로 둔다. 본문 snippet은 회계오류, 오류수정, 수정재무제표, 감사보고서 정정, 내부회계관리제도 비적정, 매출액또는손익구조 등 강한 문맥이 있을 때만 elevated로 둔다. document_text_snippet 분류 시에는 snippet 본문뿐 아니라 생성된 이벤트 제목(report_nm / keyword)을 함께 평가한다. 또한 metric summary 계산 직전 최종 post-filter를 한 번 더 적용해 제목에만 남는 '/ 재작성', '/ 정정 전', '/ 정정 후' 패턴이 이후 흐름에서 elevated로 덮이지 않도록 watch로 강제한다. 특히 document_text_snippet의 '/ 정정 전', '/ 정정 후'는 감사보고서제출 같은 강한 키워드가 함께 있어도 본문 조각으로 보아 예외 없이 watch로 분류한다.",
+          "재무제표 수치, 사업보고서·분기/반기보고서·감사보고서 공식 정정, 내부회계관리제도, 감사의견, 횡령·배임, 영업정지, 불성실공시, 전환사채/신주인수권부사채/유상증자 등 핵심 조건 정정은 elevated로 분류한다.",
+          "정정공시 자체만으로 hard_gate를 만들지 않는다. hard_gate는 기존 metric의 실제 변형의견, 횡령·배임, 모회사 직접 영업정지 등 확정 사건 rulebook을 따른다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "기재정정",
+          "첨부정정",
+          "정정신고",
+          "재무제표 정정",
+          "사업보고서 정정",
+          "감사보고서 정정",
+          "분기보고서 정정",
+          "반기보고서 정정",
+          "재작성",
+          "재공시",
+          "수정재무제표"
+        ],
+        "hard_gate_keywords": [],
+        "expected_use": [
+          "재무보고 신뢰성 및 정보품질 리스크 보조 신호",
+          "은행·캐피탈 여신심사 시 자료 신뢰성 검토",
+          "자산운용·인베스트먼트 편입/투자조건 재검증 필요 여부",
+          "Auditor Step 1 Data Integrity Check와 Step 3 Policy/Affiliate Fit의 보조 evidence"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "internal_control_weakness_events",
+        "korean_name": "내부회계관리제도 실제 취약점",
+        "source_family": "DART 감사보고서 / 사업보고서 / 내부회계관리제도 운영실태보고서",
+        "exact_location": [
+          "OpenDART list.json에서 report_nm에 '사업보고서', '감사보고서제출', '내부회계관리제도 운영실태보고서'가 포함된 공시",
+          "OpenDART document.xml 원문 내 '내부회계관리제도', '내부통제', '중대한 취약점', '유의적 미비점', '비적정' 주변 본문",
+          "감사보고서·사업보고서의 내부회계관리제도 감사(검토)의견, 운영실태보고서, 내부통제 취약점 관련 단락"
+        ],
+        "extraction_strategy": [
+          "Donelson·Ege·McInnis의 연구에 따라 내부통제 중대한 취약점은 향후 재무보고 부정 적발 가능성과 연결되는 별도 위험 신호로 수집한다.",
+          "Zhou의 주가 급락 위험 연구에 따라 내부통제 취약점은 정보생산 시스템의 품질 저하와 bad news hoarding 가능성을 높이는 정보위험 신호로 수집한다.",
+          "Beneish·Billings·Hodder의 정보불확실성 연구에 따라 내부통제 취약점 공시는 reporting credibility와 information uncertainty를 높일 수 있는 공시 품질 사건으로 분리한다.",
+          "'내부회계관리제도 비적정', '검토의견 비적정', '감사의견 비적정', '중대한 취약점이 발견', '중요한 취약점이 발견', '유의적 미비점이 발견', '내부통제 취약점이 발견', '효과적으로 설계되어 운영되고 있지 않음'처럼 실제 부정 의견·취약점 문구가 있을 때만 elevated로 분류한다.",
+          "'중요한 취약점'이라는 단어만으로 elevated를 만들지 않고, 발견·존재·식별·비적정·운영되고 있지 않음·시정조치 필요 같은 부정 문맥이 함께 있을 때만 elevated로 둔다.",
+          "'중요한 취약점은 발견되지 않았으며', '중요성의 관점에서 효과적으로 설계되어 운영', '효과적으로 가동', '중요한취약점 -', '시정조치계획 등 -', '비적정 등 여부 미해당', '해당사항 없음', '미기재'처럼 부정 사실이 없음을 나타내는 표준 확인 문구는 watch로만 보관한다.",
+          "내부회계관리제도 운영실태보고서라는 제목 자체는 원천 문서 source_ref로는 의미가 있지만, 실제 취약점 문구가 없으면 elevated로 올리지 않는다.",
+          "이 metric은 hard_gate를 직접 만들지 않는다. hard_gate는 기존 감사의견·횡령배임·시장조치 등 확정 사건 rulebook을 따른다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "내부회계관리제도 비적정",
+          "내부회계관리제도 검토의견 비적정",
+          "내부회계관리제도 감사의견 비적정",
+          "중대한 취약점이 발견",
+          "중요한 취약점이 발견",
+          "유의적 미비점이 발견",
+          "중대한 미비점이 발견",
+          "내부통제 취약점이 발견",
+          "효과적으로 설계되어 운영되고 있지",
+          "시정조치 필요",
+          "내부회계관리제도 운영실태보고서",
+          "내부회계관리제도 운영보고서"
+        ],
+        "hard_gate_keywords": [],
+        "expected_use": [
+          "재무보고 신뢰성 및 정보품질 리스크 보조 신호",
+          "은행·캐피탈 여신심사 시 자료 신뢰성·내부통제 취약점 검토",
+          "자산운용·인베스트먼트 편입/투자조건 재검증 필요 여부",
+          "Auditor Step 1 Data Integrity Check와 Step 3 Policy/Affiliate Fit의 보조 evidence"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      },
+      {
+        "metric_key": "financing_overhang_events",
+        "korean_name": "CB/BW/유상증자 등 투자조건·희석 이벤트",
+        "source_family": "DART 주요사항보고서",
+        "exact_location": [
+          "DART list.json report_nm 중 '전환사채권 발행결정', '신주인수권부사채권 발행결정', '유상증자 결정', '주식매수선택권부여'",
+          "주식의 총수 현황은 Valuation Agent가 희석률 산식에 활용하므로 Risk Intake는 이벤트 존재와 source_ref를 저장한다."
+        ],
+        "extraction_strategy": [
+          "DART 주요사항보고서/발행공시 목록에서 희석 이벤트 report_nm을 event로 저장한다.",
+          "전환가능주식수·희석률 계산은 Valuation Agent에 넘기고 Risk Intake는 hard event source_ref를 제공한다."
+        ],
+        "positive_keywords": [],
+        "negative_keywords": [
+          "전환사채",
+          "신주인수권부사채",
+          "유상증자",
+          "제3자배정",
+          "주식매수선택권",
+          "CB",
+          "BW"
+        ],
+        "hard_gate_keywords": [
+          "대규모 유상증자",
+          "전환사채권 발행결정",
+          "신주인수권부사채권 발행결정"
+        ],
+        "expected_use": [
+          "JB인베스트먼트 투자조건·회수 가능성 검토",
+          "Valuation Agent 희석률 산식의 source_ref"
+        ],
+        "owner_boundary": "risk_intake_collects_company_level_hard_gate_evidence_only"
+      }
+    ],
+    "official_rulebook": [
+      {
+        "rule_id": "OPENDART_CORP_CODE_DISCLOSURE",
+        "source_type": "official_api",
+        "source_name": "금융감독원 OpenDART 고유번호/공시정보 API",
+        "basis": "corp_code는 공시대상회사의 8자리 고유번호, stock_code는 상장회사 6자리 종목코드로 제공되므로, Risk Intake는 stock_code 완전일치로 corp_code를 해석한 뒤 공시목록과 document.xml을 수집한다.",
+        "applied_to": [
+          "dart_corp_code_mapping",
+          "dart_disclosure_list_collection",
+          "dart_document_text_extraction"
+        ],
+        "implementation_rule": "stock_code는 zfill(6)으로 정규화하고, corp_code는 8자리 고유번호 완전일치 결과만 사용한다."
+      },
+      {
+        "rule_id": "ISA_705_MODIFIED_OPINION",
+        "source_type": "audit_standard",
+        "source_name": "ISA 705 Revised, Modifications to the Opinion in the Independent Auditor's Report",
+        "basis": "변형의견은 qualified opinion, adverse opinion, disclaimer of opinion으로 구분된다. 따라서 감사의견 hard_gate는 실제 회사 감사의견 값이 한정/부적정/의견거절로 확인될 때만 허용한다.",
+        "applied_to": [
+          "audit_opinion"
+        ],
+        "implementation_rule": "DART 본문 snippet의 회계정책 예시·대손충당금 기준 문구는 hard_gate에서 제외하고, 구조화된 실제 감사의견 값 또는 명시적 사건 공시가 있을 때만 hard_gate 후보로 둔다."
+      },
+      {
+        "rule_id": "ISA_570_GOING_CONCERN",
+        "source_type": "audit_standard",
+        "source_name": "ISA 570 Revised, Going Concern",
+        "basis": "계속기업 관련 중요한 불확실성은 실제 material uncertainty가 감사보고서에 기재될 때 리스크 신호가 된다. 표 헤더만 있거나 값이 해당사항 없음이면 hard_gate가 아니다.",
+        "applied_to": [
+          "going_concern"
+        ],
+        "implementation_rule": "계속기업 표 헤더와 해당사항 없음/미해당/-/미기재 문맥은 watch로 제한하고, 구조화된 실제 기재/존재 값만 hard_gate 후보로 둔다."
+      },
+      {
+        "rule_id": "KRX_KIND_MARKET_ACTION",
+        "source_type": "official_market_disclosure",
+        "source_name": "KRX KIND 투자유의사항·공시 검색",
+        "basis": "KIND는 관리종목, 매매거래정지종목, 불성실공시법인, 투자주의/경고/위험종목 등 투자유의사항 메뉴를 제공한다. Risk Intake는 해당 동적 테이블에서 종목코드 또는 회사명 완전일치 행만 시장조치 evidence로 인정한다.",
+        "applied_to": [
+          "unfaithful_disclosure",
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "부분문자열 매칭은 금지하고, row-level exact match가 없으면 verified_no_match로 기록한다. verified_no_match는 오류가 아니라 행 단위 검증 완료 후 미매칭 상태다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지와 종속회사 해외시장 상장폐지는 hard_gate가 아니라 watch/elevated로 처리한다."
+      },
+      {
+        "rule_id": "SUBSIDIARY_MATERIAL_EVENT_SCOPE_SPLIT",
+        "source_type": "implementation_guardrail",
+        "source_name": "종속회사/자회사 주요경영사항과 모회사 직접 hard-gate 분리 원칙",
+        "basis": "DART 제목에 종속회사의주요경영사항, 종속회사, 자회사, 해외증권시장, 해외시장 등이 포함된 경우 해당 공시는 모회사 본체의 직접 영업정지·상장폐지와 동일하게 보지 않는다. 계열/종속회사 단위의 중요한 이벤트로 보되, 모회사 직접 hard_gate와 분리한다.",
+        "applied_to": [
+          "sanction",
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "영업정지/상장폐지/시장조치 제목에 종속회사·자회사·해외시장 marker가 있으면 issuer_direct_hard_gate가 아니라 subsidiary_material_event로 기록하고 elevated로 제한한다. 모회사 본체 직접 영업정지, 국내 상장폐지, 관리종목 지정, 상장적격성 실질심사는 hard_gate를 유지한다."
+      },
+      {
+        "rule_id": "REGULAR_DISCLOSURE_AND_KEYWORD_NOISE_FILTER",
+        "source_type": "implementation_guardrail",
+        "source_name": "정기공시·단어 내부 키워드 오탐 제거 원칙",
+        "basis": "DART 공시 제목과 사업보고서 본문에는 실제 분쟁·제재 사건이 아니라 정기 하도급 공시명, 임원 직무명, 소재 분야명처럼 리스크 키워드를 포함하는 일반 문구가 존재한다. 키워드가 포함되어도 실제 사건 문맥이 아니면 risk evidence로 승격하지 않는다.",
+        "applied_to": [
+          "litigation",
+          "sanction"
+        ],
+        "implementation_rule": "지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구에 관한 사항은 실제 소송·분쟁 event가 아니라 정기 공시로 보아 watch로 둔다. 유무기소재·무기소재·소재 LAB장 등의 단어 내부 '기소'는 검찰·공소·고소/고발·혐의·수사 등 실제 형사기소 문맥이 없으면 watch로 처리한다."
+      },
+      {
+        "rule_id": "RESTATEMENT_CORRECTION_INFORMATION_QUALITY",
+        "source_type": "accounting_research_rule",
+        "source_name": "Investor reactions to restatements conditional on disclosure of internal control weaknesses / Internal Control Weaknesses and Information Uncertainty",
+        "basis": "재무제표 재작성과 내부통제 취약점 공시는 재무보고 신뢰성, 정보불확실성, 투자자 반응에 영향을 주는 사건으로 해석된다. 따라서 Risk Intake는 정정공시와 재작성 관련 공시를 별도 정보품질 리스크 metric으로 수집한다.",
+        "applied_to": [
+          "restatement_correction_events",
+          "audit_opinion",
+          "sanction",
+          "litigation"
+        ],
+        "implementation_rule": "정정공시는 hard_gate가 아니라 정보품질 보조 신호로 수집한다. 재무제표·감사보고서·정기보고서·내부회계·감사의견·CB/BW·유상증자·합병 등 핵심 조건 정정은 elevated로 두되, 주주총회·의결권대리·대량보유·주식매수선택권·단순 첨부/표기/일정 정정과 DART document_text_snippet의 재렌더링성 '재작성'·'정정 전'·'정정 후' 조각은 최종 events 저장 직전 post-filter에서도 watch로 강제 분류한다. 공식 disclosure_title_keyword의 [첨부정정]감사보고서제출은 elevated로 유지하지만, document_text_snippet의 감사보고서제출 / 정정 전·후는 watch로 강제한다."
+      },
+      {
+        "rule_id": "INTERNAL_CONTROL_WEAKNESS_ACTUAL_DEFICIENCY",
+        "source_type": "accounting_research_rule",
+        "source_name": "Material Weaknesses in Internal Control and Financial Reporting Fraud / Material Weakness in Internal Control and Stock Price Crash Risk / Internal Control Weaknesses and Information Uncertainty",
+        "basis": "내부통제 중대한 취약점은 재무보고 부정 위험, 주가 급락 위험, reporting credibility 저하 및 information uncertainty 증가와 연결되는 정보품질 리스크로 해석된다. 따라서 Risk Intake는 표준 내부회계 확인 문구가 아니라 실제 비적정·중대한 취약점·유의적 미비점 문구를 별도 metric으로 수집한다.",
+        "applied_to": [
+          "internal_control_weakness_events",
+          "audit_opinion",
+          "restatement_correction_events"
+        ],
+        "implementation_rule": "내부회계관리제도 비적정, 검토의견 비적정, 감사의견 비적정, 중대한/중요한 취약점이 발견·존재·식별·보고된 문맥, 유의적 미비점이 발견된 문맥, 효과적으로 설계·운영되고 있지 않음, 시정조치 필요 문맥만 elevated로 분류한다. '중요한 취약점'이라는 컬럼명·키워드만으로 elevated를 만들지 않으며, 발견되지 않았음/효과적으로 설계되어 운영/효과적으로 가동/중요한취약점 '-' / 시정조치계획 '-' / 해당사항 없음/미해당/미기재는 watch로 기록한다. 운영실태보고서 제목 자체는 source_ref로만 취급하고 실제 취약점 문구가 없으면 elevated로 승격하지 않는다. 이 metric 자체는 hard_gate를 만들지 않는다."
+      },
+      {
+        "rule_id": "TECHNICAL_TRADING_HALT_EXCLUSION",
+        "source_type": "implementation_guardrail",
+        "source_name": "KRX/DART 거래정지 사유 정밀 분리 원칙",
+        "basis": "주권매매거래정지 공시에는 관리종목·상장폐지 등 부정적 시장조치뿐 아니라 액면분할, 무상증자, 주식분할/병합, 전자등록 변경, 단일판매·공급계약 등 일시적 권리처리·공시처리 목적의 기술적 정지도 포함될 수 있다.",
+        "applied_to": [
+          "trading_halt_warning"
+        ],
+        "implementation_rule": "거래정지 제목에 기술적 사유가 함께 있으면 hard_gate에서 제외하고 watch로 둔다. 국내 상장폐지·상장적격성 실질심사·관리종목 지정·투자위험종목처럼 부정적 시장조치가 명시된 경우에만 hard_gate로 둔다."
+      },
+      {
+        "rule_id": "UNFAITHFUL_DISCLOSURE_NOTICE_SPLIT",
+        "source_type": "implementation_guardrail",
+        "source_name": "불성실공시법인 지정예고와 지정 확정 분리 원칙",
+        "basis": "불성실공시법인지정예고는 확정 지정 전 단계이므로 즉시 hard_gate로 확정하지 않고, 실제 불성실공시법인지정 확정 공시만 hard_gate로 분류한다.",
+        "applied_to": [
+          "unfaithful_disclosure",
+          "sanction"
+        ],
+        "implementation_rule": "제목에 지정예고/예고가 포함되면 elevated로 두고, 예고가 없는 불성실공시법인지정 확정 공시만 hard_gate로 둔다."
+      },
+      {
+        "rule_id": "DISCLOSURE_TITLE_EVENT_ONLY_HARD_GATE",
+        "source_type": "implementation_guardrail",
+        "source_name": "공식 공시 제목/구조화 값 우선 원칙",
+        "basis": "사업보고서 본문에는 회계정책, 표 헤더, 과거 주석, 부정 문맥이 혼재하므로 키워드 존재만으로 hard_gate를 확정하지 않는다.",
+        "applied_to": [
+          "litigation",
+          "sanction",
+          "financing_overhang_events"
+        ],
+        "implementation_rule": "DART document_text_snippet은 hard_gate를 만들지 않고 watch/elevated로 제한한다. hard_gate는 실제 사건 공시 제목, KIND/KRX 시장조치 행, 구조화된 실제 값에 한정한다."
+      }
+    ]
+  },
+  "collection_status": {
+    "dart": {
+      "enabled": true,
+      "api_key_present": true,
+      "status": "success",
+      "corp_code_resolution": {
+        "corp_code_cache_source": "C:\\Agent_6.9\\data\\_global_common\\corp_codes.csv",
+        "corp_code_rows_count": 3968,
+        "live_download_error": null,
+        "refresh_corp_code_cache": false,
+        "lookup_status": "success",
+        "lookup_source": "stock_code",
+        "input_company": "넥스틴",
+        "input_stock_code": "348210",
+        "resolved_corp_code": "01080252",
+        "resolved_corp_name": "넥스틴",
+        "resolved_stock_code": "348210"
+      },
+      "corp_code": "01080252",
+      "company": "넥스틴",
+      "stock_code": "348210",
+      "disclosure_rows_count": 238,
+      "used_disclosure_rows_count": 120,
+      "document_candidates_count": 8,
+      "document_selection_stats": {
+        "audit_doc_candidates": 3,
+        "business_doc_candidates": 5,
+        "risk_title_doc_candidates": 24,
+        "quarterly_doc_candidates": 9,
+        "selected_document_count": 8
+      },
+      "document_status": [
+        {
+          "rcept_no": "20260316901960",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3282
+        },
+        {
+          "rcept_no": "20250314900313",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3210
+        },
+        {
+          "rcept_no": "20240320900908",
+          "report_nm": "감사보고서제출              ",
+          "status": "text_extracted",
+          "text_chars": 3178
+        },
+        {
+          "rcept_no": "20260323000883",
+          "report_nm": "[기재정정]사업보고서 (2025.12)",
+          "status": "text_extracted",
+          "text_chars": 12433
+        },
+        {
+          "rcept_no": "20260316001405",
+          "report_nm": "사업보고서 (2025.12)",
+          "status": "text_extracted",
+          "text_chars": 11935
+        },
+        {
+          "rcept_no": "20260324000999",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "status": "text_extracted",
+          "text_chars": 1994
+        },
+        {
+          "rcept_no": "20250814003642",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "status": "text_extracted",
+          "text_chars": 11850
+        },
+        {
+          "rcept_no": "20250324000904",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "status": "text_extracted",
+          "text_chars": 1997
+        }
+      ]
+    },
+    "kind": {
+      "status": "source_ref_only",
+      "target_count": 2,
+      "fetch_pages": false,
+      "status_rows": [
+        {
+          "reference_name": "KIND 투자주의·투자경고·투자위험종목",
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
+        },
+        {
+          "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
+          "fetch_status": "source_ref_only",
+          "extraction_level": "source_ref_only"
+        }
+      ]
+    },
+    "kind_dynamic": {
+      "status": "not_run",
+      "enabled": false
+    },
+    "local_warning_csv": {
+      "status": "verified_no_match",
+      "path": "C:\\Agent_6.9\\data\\_global_common\\투자경고종목.csv",
+      "matched_rows": 0
+    }
+  },
+  "quality_checks": {
+    "overall_collection_pipeline": {
+      "status": "정상",
+      "basis": "DART status가 success이면 corp_code, 공시목록, 본문 후보 수집이 연결된 상태로 본다."
+    },
+    "dart_corp_code_mapping": {
+      "status": "정상",
+      "corp_code": "01080252",
+      "resolved_corp_code": "01080252"
+    },
+    "dart_disclosure_list_collection": {
+      "status": "정상",
+      "used_disclosure_rows_count": 120,
+      "disclosure_rows_count": 238
+    },
+    "dart_document_text_extraction": {
+      "status": "정상",
+      "text_extracted_document_count": 8,
+      "selected_document_count": 8
+    },
+    "risk_source_ref_collection": {
+      "status": "정상",
+      "covered_metrics": [
+        "audit_opinion",
+        "going_concern",
+        "sanction",
+        "financing_overhang_events",
+        "restatement_correction_events",
+        "internal_control_weakness_events"
+      ],
+      "note": "감사의견/계속기업/소송/제재/희석 이벤트/정정공시/내부회계 실제 취약점 source_ref 또는 본문 watch snippet 수집 여부"
+    },
+    "restatement_correction_event_collection": {
+      "status": "정상_정보품질_정정공시_evidence_확인",
+      "value": 18,
+      "risk_label": "caution",
+      "hard_gate_count": 0,
+      "elevated_count": 3,
+      "note": "재무제표 재작성·정정공시는 내부통제 취약점 및 정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 단순 첨부/표기 정정은 watch로 제한하고, 재무제표·감사보고서·정기보고서·주요사항보고서 핵심 조건 정정은 elevated로 분류한다."
+    },
+    "internal_control_weakness_event_collection": {
+      "status": "정상_내부회계_실제취약점_evidence_확인",
+      "value": 3,
+      "risk_label": "neutral",
+      "hard_gate_count": 0,
+      "elevated_count": 0,
+      "note": "내부회계관리제도 실제 취약점은 재무보고 부정위험·주가 급락위험·정보불확실성 연구에 따라 별도 정보품질 리스크로 수집한다. 비적정 등 여부 미해당/-/미기재 같은 표준 확인 문구는 watch로 제한하고, 실제 비적정·중대한 취약점·유의적 미비점만 elevated로 분류한다. hard_gate는 만들지 않는다."
+    },
+    "unfaithful_disclosure_direct_evidence": {
+      "status": "직접_evidence_확인",
+      "value": 2,
+      "interpretation": "elevated_risk_evidence_found"
+    },
+    "trading_halt_warning_direct_evidence": {
+      "status": "정상_직접_evidence_미검출",
+      "value": 0,
+      "interpretation": "no_direct_evidence_in_collected_sources"
+    },
+    "kind_dynamic_table_collection": {
+      "status": "미실행",
+      "kind_dynamic_status": "not_run",
+      "matched_rows": null,
+      "file_count": null,
+      "table_count": null,
+      "note": "KIND/KRX 동적 테이블 Excel/CSV 또는 Selenium 다운로드 결과를 종목코드·회사명 기준으로 행 단위 매칭한다."
+    },
+    "sanction_actual_case_filter": {
+      "status": "실제_제재_evidence_재검증필요",
+      "value": 2,
+      "risk_label": "caution",
+      "hard_gate_count": 0,
+      "elevated_count": 1,
+      "note": "제재 등과 관련된 사항 같은 목차/섹션 제목은 caution으로 올리지 않고 watch/neutral로만 기록한다."
+    },
+    "audit_internal_control_standard_phrase_filter": {
+      "status": "정상_표준문구는_watch_처리",
+      "note": "내부회계관리제도 비적정 등 여부가 미해당/미기재/-로 표시되는 표준 문구는 key_risks에 올리지 않고 watch로만 기록한다. 실제 비적정·중대한 취약점·유의적 미비점 문구가 있을 때만 elevated로 분류한다."
+    },
+    "regular_disclosure_noise_filter": {
+      "status": "정상_정기공시_단어내부오탐_watch처리",
+      "note": "v1.11부터 지급수단별ㆍ지급기간별 지급금액 및 분쟁조정기구 공시는 실제 소송·분쟁 사건이 아니므로 watch로 제한한다. 유무기소재/무기소재/소재LAB장처럼 단어 내부에 포함된 '기소'도 실제 형사기소 문맥이 없으면 watch로 처리한다."
+    },
+    "hard_gate_precision_filter": {
+      "status": "정상_기술적거래정지_확정사건분리",
+      "note": "v1.13 기준 hard_gate는 모회사 직접 횡령·배임혐의발생, 모회사 직접 영업정지, 국내 상장폐지/상장적격성 실질심사, 관리종목 지정, 불성실공시법인지정 확정, 실제 변형의견/계속기업 불확실성에 한정한다. 액면분할·무상증자·주식분할/병합·전자등록 변경·단일판매공급계약 관련 거래정지, 지정예고, 종속회사/자회사/해외시장 주요경영사항, 정기 하도급 공시, 단어 내부 기소 오탐은 hard_gate/elevated에서 제외 또는 완화한다."
+    }
+  },
+  "source_refs": [
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260515001843",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "분기보고서 (2026.03)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20260515",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001843"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260324000999",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20260324",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260323000883",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20260323",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260316001405",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "사업보고서 (2025.12)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20260316",
+      "rm": "정연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001405"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20260316901960",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20260316",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20251114002851",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "분기보고서 (2025.09)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20251114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002851"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250814003721",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "반기보고서 (2025.06)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20250814",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003721"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250814003642",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20250814",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250515002926",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "분기보고서 (2025.03)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20250515",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515002926"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250324000904",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20250324",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250314001000",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "사업보고서 (2024.12)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20250314",
+      "rm": "정연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314001000"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20250314900313",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20250314",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20241113000168",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "분기보고서 (2024.09)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20241113",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241113000168"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20241022900485",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "불성실공시법인미지정              (지정유예)",
+      "flr_nm": "코스닥시장본부",
+      "rcept_dt": "20241022",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20241014900537",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]최대주주변경              ",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20241014",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240927900875",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+      "flr_nm": "코스닥시장본부",
+      "rcept_dt": "20240927",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240927900840",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240927",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900840"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240814004044",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "반기보고서 (2024.06)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240814",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814004044"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240731000740",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "flr_nm": "케이씨지아이",
+      "rcept_dt": "20240731",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240731000740"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240730900612",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240730",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900612"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240730000364",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240730",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240730000344",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "flr_nm": "APS",
+      "rcept_dt": "20240730",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000344"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240730900344",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240730",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900344"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240703000257",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "flr_nm": "케이씨지아이",
+      "rcept_dt": "20240703",
+      "rm": "정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240703000257"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240624000071",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "flr_nm": "케이씨지아이",
+      "rcept_dt": "20240624",
+      "rm": "정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240624000071"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240621000719",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "주요사항보고서(유상증자결정)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240621",
+      "rm": "정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240621000719"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240513000390",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "분기보고서 (2024.03)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240513",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240513000390"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240329002983",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240329",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002983"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240328001848",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240329",
+      "rm": "정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240328001848"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240320001253",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "사업보고서 (2023.12)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240320",
+      "rm": "연",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001253"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240320900908",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "감사보고서제출              ",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240320",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20240216900543",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20240216",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240216900543"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20231226900531",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20231226",
+      "rm": "코정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231226900531"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20231114001139",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "분기보고서 (2023.09)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20231114",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114001139"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230831900313",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20230831",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230831900313"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230811000602",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "반기보고서 (2023.06)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20230811",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230811000602"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230717000364",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[첨부정정]주요사항보고서(유형자산양수결정)",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20230717",
+      "rm": "",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230717000364"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230714900296",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20230714",
+      "rm": "코정",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230714900296"
+    },
+    {
+      "source_type": "dart_api_list",
+      "rcept_no": "20230522900387",
+      "corp_code": "01080252",
+      "corp_name": "넥스틴",
+      "stock_code": "348210",
+      "report_nm": "주식매수선택권행사",
+      "flr_nm": "넥스틴",
+      "rcept_dt": "20230522",
+      "rm": "코",
+      "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230522900387"
+    },
+    {
+      "source_type": "local_warning_csv",
+      "path": "data/_global_common/warning_data.csv",
+      "status": "verified_no_match"
+    },
+    {
+      "source_type": "local_warning_csv",
+      "path": "data/_global_common/투자경고종목.csv",
+      "status": "verified_no_match"
+    },
+    {
+      "source_type": "kind_public_page",
+      "reference_name": "KIND 투자주의·투자경고·투자위험종목",
+      "official_url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskyMain",
+      "risk_metrics": [
+        "trading_halt_warning"
+      ],
+      "notes": "동적 테이블은 Selenium/엑셀 다운로드 또는 로컬 warning CSV로 보강한다.",
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
+    },
+    {
+      "source_type": "kind_public_page",
+      "reference_name": "KIND 상장공시 검색 / 불성실공시·거래정지·관리종목 확인",
+      "official_url": "https://kind.krx.co.kr/disclosure/todaydisclosure.do?method=searchTodayDisclosureMain",
+      "risk_metrics": [
+        "unfaithful_disclosure",
+        "trading_halt_warning",
+        "sanction"
+      ],
+      "notes": "KIND 검색/시장조치 화면에서 불성실공시법인 지정, 매매거래정지, 관리종목 관련 게시물을 확인한다.",
+      "fetch_status": "source_ref_only",
+      "extraction_level": "source_ref_only",
+      "authority_score": 0.6
+    }
+  ],
+  "events": [
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20260324",
+      "rcept_no": "20260324000999",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260324000999",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20260324",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2025.12)",
+      "date": "20260323",
+      "rcept_no": "20260323000883",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883",
+      "snippet": "[기재정정]사업보고서 (2025.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260323000883",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]사업보고서 (2025.12)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20260323",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2024.12)",
+      "date": "20250814",
+      "rcept_no": "20250814003642",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642",
+      "snippet": "[기재정정]사업보고서 (2024.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250814003642",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]사업보고서 (2024.12)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20250814",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20250324",
+      "rcept_no": "20250324000904",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250324000904",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20250324",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "sanction",
+      "event_type": "disclosure_title_keyword",
+      "title": "불성실공시법인미지정              (지정유예)",
+      "date": "20241022",
+      "rcept_no": "20241022900485",
+      "report_nm": "불성실공시법인미지정              (지정유예)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
+      "snippet": "불성실공시법인미지정              (지정유예)",
+      "matched_keywords": [
+        "불성실공시"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20241022900485",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "불성실공시법인미지정              (지정유예)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20241022",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "unfaithful_disclosure",
+      "event_type": "disclosure_title_keyword",
+      "title": "불성실공시법인미지정              (지정유예)",
+      "date": "20241022",
+      "rcept_no": "20241022900485",
+      "report_nm": "불성실공시법인미지정              (지정유예)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
+      "snippet": "불성실공시법인미지정              (지정유예)",
+      "matched_keywords": [
+        "불성실공시"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20241022900485",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "불성실공시법인미지정              (지정유예)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20241022",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]최대주주변경              ",
+      "date": "20241014",
+      "rcept_no": "20241014900537",
+      "report_nm": "[기재정정]최대주주변경              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537",
+      "snippet": "[기재정정]최대주주변경              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20241014900537",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]최대주주변경              ",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20241014",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "sanction",
+      "event_type": "disclosure_title_keyword",
+      "title": "불성실공시법인지정예고              (공시번복 2건)",
+      "date": "20240927",
+      "rcept_no": "20240927900875",
+      "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875",
+      "snippet": "불성실공시법인지정예고              (공시번복 2건)",
+      "matched_keywords": [
+        "불성실공시"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240927900875",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20240927",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "unfaithful_disclosure",
+      "event_type": "disclosure_title_keyword",
+      "title": "불성실공시법인지정예고              (공시번복 2건)",
+      "date": "20240927",
+      "rcept_no": "20240927900875",
+      "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875",
+      "snippet": "불성실공시법인지정예고              (공시번복 2건)",
+      "matched_keywords": [
+        "불성실공시",
+        "공시번복"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240927900875",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20240927",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "date": "20240927",
+      "rcept_no": "20240927900840",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900840",
+      "snippet": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240927900840",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240927",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900840"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "date": "20240731",
+      "rcept_no": "20240731000740",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240731000740",
+      "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240731000740",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+        "flr_nm": "케이씨지아이",
+        "rcept_dt": "20240731",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240731000740"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+      "date": "20240730",
+      "rcept_no": "20240730900612",
+      "report_nm": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900612",
+      "snippet": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+      "matched_keywords": [
+        "유상증자",
+        "제3자배정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240730900612",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240730",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900612"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주요사항보고서(유상증자결정)",
+      "date": "20240730",
+      "rcept_no": "20240730000364",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364",
+      "snippet": "[기재정정]주요사항보고서(유상증자결정)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240730000364",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240730",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주요사항보고서(유상증자결정)",
+      "date": "20240730",
+      "rcept_no": "20240730000364",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364",
+      "snippet": "[기재정정]주요사항보고서(유상증자결정)",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240730000364",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240730",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "date": "20240730",
+      "rcept_no": "20240730000344",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000344",
+      "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240730000344",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+        "flr_nm": "APS",
+        "rcept_dt": "20240730",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000344"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+      "date": "20240730",
+      "rcept_no": "20240730900344",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900344",
+      "snippet": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240730900344",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240730",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900344"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "date": "20240703",
+      "rcept_no": "20240703000257",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240703000257",
+      "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240703000257",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+        "flr_nm": "케이씨지아이",
+        "rcept_dt": "20240703",
+        "rm": "정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240703000257"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "date": "20240624",
+      "rcept_no": "20240624000071",
+      "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240624000071",
+      "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240624000071",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+        "flr_nm": "케이씨지아이",
+        "rcept_dt": "20240624",
+        "rm": "정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240624000071"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주요사항보고서(유상증자결정)",
+      "date": "20240621",
+      "rcept_no": "20240621000719",
+      "report_nm": "주요사항보고서(유상증자결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240621000719",
+      "snippet": "주요사항보고서(유상증자결정)",
+      "matched_keywords": [
+        "유상증자"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240621000719",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "주요사항보고서(유상증자결정)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240621",
+        "rm": "정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240621000719"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식매수선택권부여에관한신고",
+      "date": "20240329",
+      "rcept_no": "20240329002983",
+      "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002983",
+      "snippet": "[기재정정]주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240329002983",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240329",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002983"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주식매수선택권부여에관한신고",
+      "date": "20240329",
+      "rcept_no": "20240329002983",
+      "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002983",
+      "snippet": "[기재정정]주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240329002983",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240329",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002983"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권부여에관한신고",
+      "date": "20240329",
+      "rcept_no": "20240328001848",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240328001848",
+      "snippet": "주식매수선택권부여에관한신고",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240328001848",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "주식매수선택권부여에관한신고",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240329",
+        "rm": "정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240328001848"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "date": "20240216",
+      "rcept_no": "20240216900543",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240216900543",
+      "snippet": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240216900543",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240216",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240216900543"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]단일판매ㆍ공급계약체결",
+      "date": "20231226",
+      "rcept_no": "20231226900531",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231226900531",
+      "snippet": "[기재정정]단일판매ㆍ공급계약체결",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20231226900531",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20231226",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231226900531"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]단일판매ㆍ공급계약체결",
+      "date": "20230831",
+      "rcept_no": "20230831900313",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230831900313",
+      "snippet": "[기재정정]단일판매ㆍ공급계약체결",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20230831900313",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20230831",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230831900313"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[첨부정정]주요사항보고서(유형자산양수결정)",
+      "date": "20230717",
+      "rcept_no": "20230717000364",
+      "report_nm": "[첨부정정]주요사항보고서(유형자산양수결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230717000364",
+      "snippet": "[첨부정정]주요사항보고서(유형자산양수결정)",
+      "matched_keywords": [
+        "첨부정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20230717000364",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[첨부정정]주요사항보고서(유형자산양수결정)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20230717",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230717000364"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]단일판매ㆍ공급계약체결",
+      "date": "20230714",
+      "rcept_no": "20230714900296",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230714900296",
+      "snippet": "[기재정정]단일판매ㆍ공급계약체결",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20230714900296",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20230714",
+        "rm": "코정",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230714900296"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "financing_overhang_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "주식매수선택권행사",
+      "date": "20230522",
+      "rcept_no": "20230522900387",
+      "report_nm": "주식매수선택권행사",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230522900387",
+      "snippet": "주식매수선택권행사",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "watch",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20230522900387",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "주식매수선택권행사",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20230522",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230522900387"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20260316",
+      "rcept_no": "20260316901960",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+      "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 222,879,250,398 189,816,880,876 - 부채총계 72,740,126,627 32,176,812,442 - 자본총계 150,139,1",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260316901960",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260316",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20260316",
+      "rcept_no": "20260316901960",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+      "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260316901960",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260316",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20260316",
+      "rcept_no": "20260316901960",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+      "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 222,879,250,398 189,816,880,876 - 부채총계 72,740,126,627 32,176,812,442 - 자본총계 150,139,1",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260316901960",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260316",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20260316",
+      "rcept_no": "20260316901960",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+      "snippet": "px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 222,879,250,398 189,816,880,876 - 부채총계 72,740,126,6",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260316901960",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260316",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20250314",
+      "rcept_no": "20250314900313",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+      "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 189,816,880,876 142,961,730,739 - 부채총계 32,176,812,442 15,952,635,677 - 자본총계 157,6",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250314900313",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250314",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20250314",
+      "rcept_no": "20250314900313",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+      "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250314900313",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250314",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20250314",
+      "rcept_no": "20250314900313",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+      "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 189,816,880,876 142,961,730,739 - 부채총계 32,176,812,442 15,952,635,677 - 자본총계 157,6",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250314900313",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250314",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20250314",
+      "rcept_no": "20250314900313",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+      "snippet": "px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 189,816,880,876 142,961,730,739 - 부채총계 32,176,8",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250314900313",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250314",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "internal_control_weakness_events",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20240320",
+      "rcept_no": "20240320900908",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+      "snippet": "ign:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 142,961,730,739 121,191,635,691 - 부채총계 15,952,635,677 21,553,973,431 - 자본총계 127,0",
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320900908",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+        },
+        "keyword": "내부회계관리제도",
+        "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+        "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 감사의견",
+      "date": "20240320",
+      "rcept_no": "20240320900908",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+      "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320900908",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+        },
+        "keyword": "감사의견"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "audit_opinion",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 내부회계관리제도",
+      "date": "20240320",
+      "rcept_no": "20240320900908",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+      "snippet": "ign:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 142,961,730,739 121,191,635,691 - 부채총계 15,952,635,677 21,553,973,431 - 자본총계 127,0",
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320900908",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+        },
+        "keyword": "내부회계관리제도"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "going_concern",
+      "event_type": "document_text_snippet",
+      "title": "감사보고서제출               / 계속기업",
+      "date": "20240320",
+      "rcept_no": "20240320900908",
+      "report_nm": "감사보고서제출              ",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+      "snippet": "x; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 142,961,730,739 121,191,635,691 - 부채총계 15,952,6",
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20240320900908",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "감사보고서제출              ",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20240320",
+          "rm": "코",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+        },
+        "keyword": "계속기업"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2025.12) / 전환사채",
+      "date": "20260323",
+      "rcept_no": "20260323000883",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883",
+      "snippet": "25일 제9기 정기주총 - 액면분할에 따른 발행주식총수 변경 및 주당금액 변경 - 기명식 보통주 명 변경 - 신주인수권 관련 내용 변경 및 추가 - 주식매수선택권 관련 변경 및 추가 - 명의개서 대리인 선임 및 업무규정 추가 - 주주명부의 폐쇄 및 기준일 변경 및 추가 - 자기주식 소각 관련 추가 - 전환사채발행 관련 내용 구체화 - 주총 소집통지 및 공고 내용추가 - 이사회 관련사항 변경 및 추가 - 액면분할 일정에 따른 해당내역 변경 - 상법상 무기명식 주식제도 폐지에 따른 변경 - 코스닥 상장을 고려하여 관련문구 변경 및 추가 - 부여방식의 명확화 및 기타사항 반영 - 명의개서대리인 선임관련 표준정관",
+      "matched_keywords": [
+        "전환사채",
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260323000883",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "[기재정정]사업보고서 (2025.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260323",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2025.12) / 주식매수선택권",
+      "date": "20260323",
+      "rcept_no": "20260323000883",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883",
+      "snippet": "및 사채 발행 액면 총액 상향- 이사의 원수 및 이사회의 결의방법 변경- 분기배당 관련 내용 수정 - 발행한도 상향- 표준정관 내용 반영- 자본시장법개정 내용을 반영하여 개정 2024년 03월 28일 제14기 정기주총 - 주식 및 주권의 종류 일부 내용 삭제- 주주명부의 폐쇄 및 기준일 일부내용 삭제- 주식매수선택권 일부 내용 수정 - 전자증권법 도입에 따라 삭제- 전자증권법 도입에 따라 삭제- 일부 문구 수정 2023년 03월 28일 제13기 정기주총 - 사업목적 추가- 신주 동등배당- 이익배당 기준일 관련 변경 - 신규사업 등의 목적으로 사업목적 추가- 배당기준일 전 발행주식에 관한 동등배당- 배당기준일에 글로",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260323000883",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "[기재정정]사업보고서 (2025.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260323",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 전환사채",
+      "date": "20260316",
+      "rcept_no": "20260316001405",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001405",
+      "snippet": "25일 제9기 정기주총 - 액면분할에 따른 발행주식총수 변경 및 주당금액 변경 - 기명식 보통주 명 변경 - 신주인수권 관련 내용 변경 및 추가 - 주식매수선택권 관련 변경 및 추가 - 명의개서 대리인 선임 및 업무규정 추가 - 주주명부의 폐쇄 및 기준일 변경 및 추가 - 자기주식 소각 관련 추가 - 전환사채발행 관련 내용 구체화 - 주총 소집통지 및 공고 내용추가 - 이사회 관련사항 변경 및 추가 - 액면분할 일정에 따른 해당내역 변경 - 상법상 무기명식 주식제도 폐지에 따른 변경 - 코스닥 상장을 고려하여 관련문구 변경 및 추가 - 부여방식의 명확화 및 기타사항 반영 - 명의개서대리인 선임관련 표준정관",
+      "matched_keywords": [
+        "전환사채",
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260316001405",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260316",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001405"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "사업보고서 (2025.12) / 주식매수선택권",
+      "date": "20260316",
+      "rcept_no": "20260316001405",
+      "report_nm": "사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001405",
+      "snippet": "및 사채 발행 액면 총액 상향- 이사의 원수 및 이사회의 결의방법 변경- 분기배당 관련 내용 수정 - 발행한도 상향- 표준정관 내용 반영- 자본시장법개정 내용을 반영하여 개정 2024년 03월 28일 제14기 정기주총 - 주식 및 주권의 종류 일부 내용 삭제- 주주명부의 폐쇄 및 기준일 일부내용 삭제- 주식매수선택권 일부 내용 수정 - 전자증권법 도입에 따라 삭제- 전자증권법 도입에 따라 삭제- 일부 문구 수정 2023년 03월 28일 제13기 정기주총 - 사업목적 추가- 신주 동등배당- 이익배당 기준일 관련 변경 - 신규사업 등의 목적으로 사업목적 추가- 배당기준일 전 발행주식에 관한 동등배당- 배당기준일에 글로",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260316001405",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "사업보고서 (2025.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260316",
+          "rm": "정연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001405"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 주식매수선택권",
+      "date": "20260324",
+      "rcept_no": "20260324000999",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
+      "snippet": "주식매수선택권 부여에 관한 신고 6.0 넥스틴 주식매수선택권 부여에 관한 신고 금융위원회/한국거래소 귀중 2026년 3월 24일 회 사 명 : 주식회사 넥스틴 대 표 이 사 : 박 태 훈 본 점 소 재 지 : 경기도 화성시 동탄산단9길 23-12 (전 화) 031-629-2300 (홈페이지)http:// www.ne",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260324000999",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260324",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 행사가액",
+      "date": "20260324",
+      "rcept_no": "20260324000999",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
+      "snippet": "과거 2개월, 1개월 및 1주일간의 종가를 거래량으로 가중산술평균한 각 산정금액의 산술평균 가격으로 산정 함.(3) 상기 4. '부여방법'과 관련하여, 주식매수선택권의 권리 행사시에는 이사회 결의를 통해 아래 중 하나의 방법을 회사에서 선택 예정임. ① 신주 교부, ② 자기주식 교부, ③ 차액 보상 (행사가액이 행사 시의 주식 실질가액보다낮을 경우에는 차액 또는 차액 상당 자기주식을 교부)(4) 상기 5. '이사회결의일'과 관련하여, 본 이사회 결의일은 주주총회소집결의 이사회의 주식매수선택권의 부여의 건 안건 상정에 관한 이사회일 입니다. (5) 행사가격 조정에 관한 사항상기 해당 주식매수선택권은 부여 이후",
+      "matched_keywords": [
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20260324000999",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20260324",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
+        },
+        "keyword": "행사가액"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "restatement_correction_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 정정 전",
+      "date": "20250814",
+      "rcept_no": "20250814003642",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642",
+      "snippet": "2) 2. 정정대상 공시서류의 최초제출일 : 2025년 3월 14일 3. 정정사항 항 목 정정요구ㆍ명령관련 여부 정정사유 정 정 전 정 정 후 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항1) 단일판매ㆍ공급계약체결 공시 진행상황 예 기재사항 추가 주1) 주2) 주1) 정정 전 - 해당사항 없음. 주2) 정정 후 가. 공시사항의 진행ㆍ변경상황 (기준일 : 2024년 12월 31일 ) 신고일자 제 목 신 고 내 용 신고사항의 진행상황 2023.06.29 주요사항보고서 유형자산 양수결정 1. 내용 : 경기도 용인시 처인구 원삼면 A11-3 구입2. 주요내용- 양수금액: 16,49",
+      "matched_keywords": [
+        "정정 전",
+        "정정 후"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250814003642",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250814",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+        },
+        "keyword": "정정 전",
+        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
+        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "restatement_correction_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 정정 후",
+      "date": "20250814",
+      "rcept_no": "20250814003642",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642",
+      "snippet": "출일 : 2025년 3월 14일 3. 정정사항 항 목 정정요구ㆍ명령관련 여부 정정사유 정 정 전 정 정 후 XI. 그 밖에 투자자 보호를 위하여 필요한 사항 1. 공시내용 진행 및 변경사항1) 단일판매ㆍ공급계약체결 공시 진행상황 예 기재사항 추가 주1) 주2) 주1) 정정 전 - 해당사항 없음. 주2) 정정 후 가. 공시사항의 진행ㆍ변경상황 (기준일 : 2024년 12월 31일 ) 신고일자 제 목 신 고 내 용 신고사항의 진행상황 2023.06.29 주요사항보고서 유형자산 양수결정 1. 내용 : 경기도 용인시 처인구 원삼면 A11-3 구입2. 주요내용- 양수금액: 16,496,319,000원- 자산총액: 12",
+      "matched_keywords": [
+        "정정 전",
+        "정정 후"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250814003642",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250814",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+        },
+        "keyword": "정정 후",
+        "post_filter_rule": "RESTATEMENT_DOCUMENT_SNIPPET_FINAL_WATCH_GUARD",
+        "post_filter_reason": "document_text_snippet title contains /재작성 or /정정 전후; /정정 전후 is always watch for document snippets"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 전환사채",
+      "date": "20250814",
+      "rcept_no": "20250814003642",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642",
+      "snippet": "25일 제9기 정기주총 - 액면분할에 따른 발행주식총수 변경 및 주당금액 변경 - 기명식 보통주 명 변경 - 신주인수권 관련 내용 변경 및 추가 - 주식매수선택권 관련 변경 및 추가 - 명의개서 대리인 선임 및 업무규정 추가 - 주주명부의 폐쇄 및 기준일 변경 및 추가 - 자기주식 소각 관련 추가 - 전환사채발행 관련 내용 구체화 - 주총 소집통지 및 공고 내용추가 - 이사회 관련사항 변경 및 추가 - 액면분할 일정에 따른 해당내역 변경 - 상법상 무기명식 주식제도 폐지에 따른 변경 - 코스닥 상장을 고려하여 관련문구 변경 및 추가 - 부여방식의 명확화 및 기타사항 반영 - 명의개서대리인 선임관련 표준정관",
+      "matched_keywords": [
+        "전환사채",
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250814003642",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250814",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+        },
+        "keyword": "전환사채"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "[기재정정]사업보고서 (2024.12) / 주식매수선택권",
+      "date": "20250814",
+      "rcept_no": "20250814003642",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642",
+      "snippet": "정관 안건 포함 여부 2025년 3월 24일 개최될 제15기 정기주주총회에 정관 개정 안건이 포함되었습니다. 다. 정관 변경 이력 정관변경일 해당주총명 주요변경사항 변경이유 2024년 03월 28일 제14기 정기주총 - 주식 및 주권의 종류 일부 내용 삭제- 주주명부의 폐쇄 및 기준일 일부내용 삭제- 주식매수선택권 일부 내용 수정 - 전자증권법 도입에 따라 삭제- 전자증권법 도입에 따라 삭제- 일부 문구 수정 2023년 03월 28일 제13기 정기주총 - 사업목적 추가- 신주 동등배당- 이익배당 기준일 관련 변경 - 신규사업 등의 목적으로 사업목적 추가- 배당기준일 전 발행주식에 관한 동등배당- 배당기준일에 글로",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250814003642",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250814",
+          "rm": "연",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 주식매수선택권",
+      "date": "20250324",
+      "rcept_no": "20250324000904",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904",
+      "snippet": "주식매수선택권 부여에 관한 신고 6.0 넥스틴 주식매수선택권 부여에 관한 신고 금융위원회/한국거래소 귀중 2025년 3월 24일 회 사 명 : 주식회사 넥스틴 대 표 이 사 : 박 태 훈 본 점 소 재 지 : 경기도 화성시 동탄산단9길 23-12 (전 화) 031-629-2300 (홈페이지)http:// www.ne",
+      "matched_keywords": [
+        "주식매수선택권"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250324000904",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250324",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904"
+        },
+        "keyword": "주식매수선택권"
+      }
+    },
+    {
+      "source_type": "dart_api_document",
+      "metric_key": "financing_overhang_events",
+      "event_type": "document_text_snippet",
+      "title": "주식매수선택권부여에관한신고 / 행사가액",
+      "date": "20250324",
+      "rcept_no": "20250324000904",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904",
+      "snippet": "터 과거 2개월, 1개월 및 1주일간의 종가를 거래량으로 가중산술평균한 각 산정금액의 산술평균 가격으로 산정 함. (3) 상기 4. '부여방법'과 관련하여, 주식매수선택권의 권리 행사시에는 이사회 결의를 통해 아래 중 하나의 방법을 회사에서 선택 예정임① 신주 교부, ② 자기주식 교부, ③ 차액 보상 (행사가액이 행사 시의 주식 실질가액보다낮을 경우에는 차액 또는 차액 상당 자기주식을 교부) (4) 상기 5. '이사회결의일'과 관련하여, 본 이사회 결의일 은 주주총회소집결의 이사회의 주식매수선택권의 부여의 건 안건 상정에 관한 이사회일 입니다. (5) 행사가격 조정에 관한 사항상기 해당 주식매수선택권은 부여",
+      "matched_keywords": [
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "authority_score": 0.95,
+      "risk_level": "watch",
+      "event_scope": "document_context",
+      "raw": {
+        "source_ref": {
+          "source_type": "dart_api_list",
+          "rcept_no": "20250324000904",
+          "corp_code": "01080252",
+          "corp_name": "넥스틴",
+          "stock_code": "348210",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "flr_nm": "넥스틴",
+          "rcept_dt": "20250324",
+          "rm": "",
+          "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904"
+        },
+        "keyword": "행사가액"
+      }
+    }
+  ],
+  "hard_gate_events": [],
+  "elevated_events": [
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2025.12)",
+      "date": "20260323",
+      "rcept_no": "20260323000883",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883",
+      "snippet": "[기재정정]사업보고서 (2025.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20260323000883",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]사업보고서 (2025.12)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20260323",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]사업보고서 (2024.12)",
+      "date": "20250814",
+      "rcept_no": "20250814003642",
+      "report_nm": "[기재정정]사업보고서 (2024.12)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642",
+      "snippet": "[기재정정]사업보고서 (2024.12)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20250814003642",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]사업보고서 (2024.12)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20250814",
+        "rm": "연",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "unfaithful_disclosure",
+      "event_type": "disclosure_title_keyword",
+      "title": "불성실공시법인미지정              (지정유예)",
+      "date": "20241022",
+      "rcept_no": "20241022900485",
+      "report_nm": "불성실공시법인미지정              (지정유예)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
+      "snippet": "불성실공시법인미지정              (지정유예)",
+      "matched_keywords": [
+        "불성실공시"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20241022900485",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "불성실공시법인미지정              (지정유예)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20241022",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "sanction",
+      "event_type": "disclosure_title_keyword",
+      "title": "불성실공시법인지정예고              (공시번복 2건)",
+      "date": "20240927",
+      "rcept_no": "20240927900875",
+      "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875",
+      "snippet": "불성실공시법인지정예고              (공시번복 2건)",
+      "matched_keywords": [
+        "불성실공시"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240927900875",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20240927",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "unfaithful_disclosure",
+      "event_type": "disclosure_title_keyword",
+      "title": "불성실공시법인지정예고              (공시번복 2건)",
+      "date": "20240927",
+      "rcept_no": "20240927900875",
+      "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875",
+      "snippet": "불성실공시법인지정예고              (공시번복 2건)",
+      "matched_keywords": [
+        "불성실공시",
+        "공시번복"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240927900875",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+        "flr_nm": "코스닥시장본부",
+        "rcept_dt": "20240927",
+        "rm": "코",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
+      }
+    },
+    {
+      "source_type": "dart_api_list",
+      "metric_key": "restatement_correction_events",
+      "event_type": "disclosure_title_keyword",
+      "title": "[기재정정]주요사항보고서(유상증자결정)",
+      "date": "20240730",
+      "rcept_no": "20240730000364",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+      "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364",
+      "snippet": "[기재정정]주요사항보고서(유상증자결정)",
+      "matched_keywords": [
+        "기재정정"
+      ],
+      "authority_score": 0.9,
+      "risk_level": "elevated",
+      "event_scope": "issuer_direct_or_market_event",
+      "raw": {
+        "source_type": "dart_api_list",
+        "rcept_no": "20240730000364",
+        "corp_code": "01080252",
+        "corp_name": "넥스틴",
+        "stock_code": "348210",
+        "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+        "flr_nm": "넥스틴",
+        "rcept_dt": "20240730",
+        "rm": "",
+        "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364"
+      }
+    }
+  ],
+  "metric_snapshots": [
+    {
+      "name": "audit_opinion",
+      "value": 6,
+      "unit": "events_or_snippets",
+      "period": "20260316",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20260316",
+          "rcept_no": "20260316901960",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+          "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원)",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260316901960",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20260316",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260316",
+          "rcept_no": "20260316901960",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+          "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 222,879,250,398 189,816,880,876 - 부채총계 72,740,126,627 32,176,812,442 - 자본총계 150,139,1",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260316901960",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20260316",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20250314",
+          "rcept_no": "20250314900313",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+          "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314900313",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250314",
+          "rcept_no": "20250314900313",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+          "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 189,816,880,876 142,961,730,739 - 부채총계 32,176,812,442 15,952,635,677 - 자본총계 157,6",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314900313",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 감사의견",
+          "date": "20240320",
+          "rcept_no": "20240320900908",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+          "snippet": "ng-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320900908",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+            },
+            "keyword": "감사의견"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "audit_opinion",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20240320",
+          "rcept_no": "20240320900908",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+          "snippet": "ign:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 142,961,730,739 121,191,635,691 - 부채총계 15,952,635,677 21,553,973,431 - 자본총계 127,0",
+          "matched_keywords": [
+            "감사의견",
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320900908",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+            },
+            "keyword": "내부회계관리제도"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "감사의견",
+        "내부회계관리제도"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "going_concern",
+      "value": 3,
+      "unit": "events_or_snippets",
+      "period": "20260316",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20260316",
+          "rcept_no": "20260316901960",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+          "snippet": "px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 222,879,250,398 189,816,880,876 - 부채총계 72,740,126,6",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260316901960",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20260316",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20250314",
+          "rcept_no": "20250314900313",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+          "snippet": "px; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 189,816,880,876 142,961,730,739 - 부채총계 32,176,8",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314900313",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+            },
+            "keyword": "계속기업"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "going_concern",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 계속기업",
+          "date": "20240320",
+          "rcept_no": "20240320900908",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+          "snippet": "x; padding-bottom:0px; text-align:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 142,961,730,739 121,191,635,691 - 부채총계 15,952,6",
+          "matched_keywords": [
+            "계속기업"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320900908",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+            },
+            "keyword": "계속기업"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "계속기업"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "litigation",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "sanction",
+      "value": 2,
+      "unit": "events_or_snippets",
+      "period": "20241022",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "sanction",
+          "event_type": "disclosure_title_keyword",
+          "title": "불성실공시법인미지정              (지정유예)",
+          "date": "20241022",
+          "rcept_no": "20241022900485",
+          "report_nm": "불성실공시법인미지정              (지정유예)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
+          "snippet": "불성실공시법인미지정              (지정유예)",
+          "matched_keywords": [
+            "불성실공시"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20241022900485",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "불성실공시법인미지정              (지정유예)",
+            "flr_nm": "코스닥시장본부",
+            "rcept_dt": "20241022",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "sanction",
+          "event_type": "disclosure_title_keyword",
+          "title": "불성실공시법인지정예고              (공시번복 2건)",
+          "date": "20240927",
+          "rcept_no": "20240927900875",
+          "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875",
+          "snippet": "불성실공시법인지정예고              (공시번복 2건)",
+          "matched_keywords": [
+            "불성실공시"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240927900875",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+            "flr_nm": "코스닥시장본부",
+            "rcept_dt": "20240927",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "elevated_risk_evidence_found",
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "matched_keywords": [
+        "불성실공시"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 1
+    },
+    {
+      "name": "unfaithful_disclosure",
+      "value": 2,
+      "unit": "events_or_snippets",
+      "period": "20241022",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "unfaithful_disclosure",
+          "event_type": "disclosure_title_keyword",
+          "title": "불성실공시법인미지정              (지정유예)",
+          "date": "20241022",
+          "rcept_no": "20241022900485",
+          "report_nm": "불성실공시법인미지정              (지정유예)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485",
+          "snippet": "불성실공시법인미지정              (지정유예)",
+          "matched_keywords": [
+            "불성실공시"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20241022900485",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "불성실공시법인미지정              (지정유예)",
+            "flr_nm": "코스닥시장본부",
+            "rcept_dt": "20241022",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022900485"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "unfaithful_disclosure",
+          "event_type": "disclosure_title_keyword",
+          "title": "불성실공시법인지정예고              (공시번복 2건)",
+          "date": "20240927",
+          "rcept_no": "20240927900875",
+          "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875",
+          "snippet": "불성실공시법인지정예고              (공시번복 2건)",
+          "matched_keywords": [
+            "불성실공시",
+            "공시번복"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240927900875",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "불성실공시법인지정예고              (공시번복 2건)",
+            "flr_nm": "코스닥시장본부",
+            "rcept_dt": "20240927",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900875"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "elevated_risk_evidence_found",
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "matched_keywords": [
+        "공시번복",
+        "불성실공시"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 2
+    },
+    {
+      "name": "trading_halt_warning",
+      "value": 0,
+      "unit": "events_or_snippets",
+      "period": "collection_window",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [],
+      "missing": true,
+      "interpretation": "no_direct_evidence_in_collected_sources",
+      "risk_label": "insufficient",
+      "risk_signal": 0.0,
+      "matched_keywords": [],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "restatement_correction_events",
+      "value": 18,
+      "unit": "events_or_snippets",
+      "period": "20260323",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]사업보고서 (2025.12)",
+          "date": "20260323",
+          "rcept_no": "20260323000883",
+          "report_nm": "[기재정정]사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883",
+          "snippet": "[기재정정]사업보고서 (2025.12)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260323000883",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]사업보고서 (2025.12)",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20260323",
+            "rm": "연",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]사업보고서 (2024.12)",
+          "date": "20250814",
+          "rcept_no": "20250814003642",
+          "report_nm": "[기재정정]사업보고서 (2024.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642",
+          "snippet": "[기재정정]사업보고서 (2024.12)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250814003642",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]사업보고서 (2024.12)",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20250814",
+            "rm": "연",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003642"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]최대주주변경              ",
+          "date": "20241014",
+          "rcept_no": "20241014900537",
+          "report_nm": "[기재정정]최대주주변경              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537",
+          "snippet": "[기재정정]최대주주변경              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20241014900537",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]최대주주변경              ",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20241014",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241014900537"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]단일판매ㆍ공급계약체결              ",
+          "date": "20240927",
+          "rcept_no": "20240927900840",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900840",
+          "snippet": "[기재정정]단일판매ㆍ공급계약체결              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240927900840",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240927",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240927900840"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "date": "20240731",
+          "rcept_no": "20240731000740",
+          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240731000740",
+          "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240731000740",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+            "flr_nm": "케이씨지아이",
+            "rcept_dt": "20240731",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240731000740"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주요사항보고서(유상증자결정)",
+          "date": "20240730",
+          "rcept_no": "20240730000364",
+          "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364",
+          "snippet": "[기재정정]주요사항보고서(유상증자결정)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "elevated",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240730000364",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240730",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "date": "20240730",
+          "rcept_no": "20240730000344",
+          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000344",
+          "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240730000344",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+            "flr_nm": "APS",
+            "rcept_dt": "20240730",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000344"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+          "date": "20240730",
+          "rcept_no": "20240730900344",
+          "report_nm": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900344",
+          "snippet": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240730900344",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]최대주주변경을수반하는주식양수도계약체결              ",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240730",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900344"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "date": "20240703",
+          "rcept_no": "20240703000257",
+          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240703000257",
+          "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240703000257",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+            "flr_nm": "케이씨지아이",
+            "rcept_dt": "20240703",
+            "rm": "정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240703000257"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "restatement_correction_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "date": "20240624",
+          "rcept_no": "20240624000071",
+          "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240624000071",
+          "snippet": "[기재정정]주식등의대량보유상황보고서(일반)",
+          "matched_keywords": [
+            "기재정정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240624000071",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]주식등의대량보유상황보고서(일반)",
+            "flr_nm": "케이씨지아이",
+            "rcept_dt": "20240624",
+            "rm": "정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240624000071"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "elevated_risk_evidence_found",
+      "risk_label": "caution",
+      "risk_signal": -0.6,
+      "matched_keywords": [
+        "기재정정",
+        "정정 전",
+        "정정 후",
+        "첨부정정"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 3
+    },
+    {
+      "name": "internal_control_weakness_events",
+      "value": 3,
+      "unit": "events_or_snippets",
+      "period": "20260316",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20260316",
+          "rcept_no": "20260316901960",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960",
+          "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2026.03.16)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 - - 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 222,879,250,398 189,816,880,876 - 부채총계 72,740,126,627 32,176,812,442 - 자본총계 150,139,1",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260316901960",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20260316",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316901960"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20250314",
+          "rcept_no": "20250314900313",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313",
+          "snippet": "lign:left; } 넥스틴/감사보고서 제출/(2025.03.14)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 189,816,880,876 142,961,730,739 - 부채총계 32,176,812,442 15,952,635,677 - 자본총계 157,6",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20250314900313",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20250314",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250314900313"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "internal_control_weakness_events",
+          "event_type": "document_text_snippet",
+          "title": "감사보고서제출               / 내부회계관리제도",
+          "date": "20240320",
+          "rcept_no": "20240320900908",
+          "report_nm": "감사보고서제출              ",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908",
+          "snippet": "ign:left; } 넥스틴/감사보고서 제출/(2024.03.20)감사보고서 제출 감사보고서 제출 [지배회사 또는 지주회사의 연결재무제표 기준 감사의견 및 재무요건] 구분 당해 사업연도 직전 사업연도 1. 연결 감사의견 등 - 감사의견 적정 적정 - 계속기업 존속불확실성 사유 해당여부 미해당 미해당 - 내부회계관리제도 감사(검토)의견 비적정 등 여부 미해당 미해당 2. 감사의견과 관련 없는 계속기업 존속 불확실성 기재여부 미기재 미기재 3. 연결 재무내용(원) - 자산총계 142,961,730,739 121,191,635,691 - 부채총계 15,952,635,677 21,553,973,431 - 자본총계 127,0",
+          "matched_keywords": [
+            "내부회계관리제도"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20240320900908",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "감사보고서제출              ",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20240320",
+              "rm": "코",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320900908"
+            },
+            "keyword": "내부회계관리제도",
+            "post_filter_rule": "INTERNAL_CONTROL_NO_WEAKNESS_FINAL_WATCH_GUARD",
+            "post_filter_reason": "internal control snippet says no weakness, effective operation, no adverse finding, or standard dash/none pattern"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "내부회계관리제도"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    },
+    {
+      "name": "financing_overhang_events",
+      "value": 18,
+      "unit": "events_or_snippets",
+      "period": "20260324",
+      "formula": "count(DART/KIND/local warning events and text snippets matched to this metric)",
+      "source_refs": [
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20260324",
+          "rcept_no": "20260324000999",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20260324000999",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20260324",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260324000999"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20250324",
+          "rcept_no": "20250324000904",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20250324000904",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20250324",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250324000904"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+          "date": "20240730",
+          "rcept_no": "20240730900612",
+          "report_nm": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900612",
+          "snippet": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+          "matched_keywords": [
+            "유상증자",
+            "제3자배정"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240730900612",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "기타주요경영사항              (제3자배정 유상증자 결정 철회)",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240730",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730900612"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주요사항보고서(유상증자결정)",
+          "date": "20240730",
+          "rcept_no": "20240730000364",
+          "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364",
+          "snippet": "[기재정정]주요사항보고서(유상증자결정)",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240730000364",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]주요사항보고서(유상증자결정)",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240730",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240730000364"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주요사항보고서(유상증자결정)",
+          "date": "20240621",
+          "rcept_no": "20240621000719",
+          "report_nm": "주요사항보고서(유상증자결정)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240621000719",
+          "snippet": "주요사항보고서(유상증자결정)",
+          "matched_keywords": [
+            "유상증자"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240621000719",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "주요사항보고서(유상증자결정)",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240621",
+            "rm": "정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240621000719"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "[기재정정]주식매수선택권부여에관한신고",
+          "date": "20240329",
+          "rcept_no": "20240329002983",
+          "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002983",
+          "snippet": "[기재정정]주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240329002983",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240329",
+            "rm": "",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002983"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권부여에관한신고",
+          "date": "20240329",
+          "rcept_no": "20240328001848",
+          "report_nm": "주식매수선택권부여에관한신고",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240328001848",
+          "snippet": "주식매수선택권부여에관한신고",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20240328001848",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "주식매수선택권부여에관한신고",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20240329",
+            "rm": "정",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240328001848"
+          }
+        },
+        {
+          "source_type": "dart_api_list",
+          "metric_key": "financing_overhang_events",
+          "event_type": "disclosure_title_keyword",
+          "title": "주식매수선택권행사",
+          "date": "20230522",
+          "rcept_no": "20230522900387",
+          "report_nm": "주식매수선택권행사",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230522900387",
+          "snippet": "주식매수선택권행사",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.9,
+          "risk_level": "watch",
+          "event_scope": "issuer_direct_or_market_event",
+          "raw": {
+            "source_type": "dart_api_list",
+            "rcept_no": "20230522900387",
+            "corp_code": "01080252",
+            "corp_name": "넥스틴",
+            "stock_code": "348210",
+            "report_nm": "주식매수선택권행사",
+            "flr_nm": "넥스틴",
+            "rcept_dt": "20230522",
+            "rm": "코",
+            "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230522900387"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]사업보고서 (2025.12) / 전환사채",
+          "date": "20260323",
+          "rcept_no": "20260323000883",
+          "report_nm": "[기재정정]사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883",
+          "snippet": "25일 제9기 정기주총 - 액면분할에 따른 발행주식총수 변경 및 주당금액 변경 - 기명식 보통주 명 변경 - 신주인수권 관련 내용 변경 및 추가 - 주식매수선택권 관련 변경 및 추가 - 명의개서 대리인 선임 및 업무규정 추가 - 주주명부의 폐쇄 및 기준일 변경 및 추가 - 자기주식 소각 관련 추가 - 전환사채발행 관련 내용 구체화 - 주총 소집통지 및 공고 내용추가 - 이사회 관련사항 변경 및 추가 - 액면분할 일정에 따른 해당내역 변경 - 상법상 무기명식 주식제도 폐지에 따른 변경 - 코스닥 상장을 고려하여 관련문구 변경 및 추가 - 부여방식의 명확화 및 기타사항 반영 - 명의개서대리인 선임관련 표준정관",
+          "matched_keywords": [
+            "전환사채",
+            "주식매수선택권"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323000883",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "[기재정정]사업보고서 (2025.12)",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+            },
+            "keyword": "전환사채"
+          }
+        },
+        {
+          "source_type": "dart_api_document",
+          "metric_key": "financing_overhang_events",
+          "event_type": "document_text_snippet",
+          "title": "[기재정정]사업보고서 (2025.12) / 주식매수선택권",
+          "date": "20260323",
+          "rcept_no": "20260323000883",
+          "report_nm": "[기재정정]사업보고서 (2025.12)",
+          "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883",
+          "snippet": "및 사채 발행 액면 총액 상향- 이사의 원수 및 이사회의 결의방법 변경- 분기배당 관련 내용 수정 - 발행한도 상향- 표준정관 내용 반영- 자본시장법개정 내용을 반영하여 개정 2024년 03월 28일 제14기 정기주총 - 주식 및 주권의 종류 일부 내용 삭제- 주주명부의 폐쇄 및 기준일 일부내용 삭제- 주식매수선택권 일부 내용 수정 - 전자증권법 도입에 따라 삭제- 전자증권법 도입에 따라 삭제- 일부 문구 수정 2023년 03월 28일 제13기 정기주총 - 사업목적 추가- 신주 동등배당- 이익배당 기준일 관련 변경 - 신규사업 등의 목적으로 사업목적 추가- 배당기준일 전 발행주식에 관한 동등배당- 배당기준일에 글로",
+          "matched_keywords": [
+            "주식매수선택권"
+          ],
+          "authority_score": 0.95,
+          "risk_level": "watch",
+          "event_scope": "document_context",
+          "raw": {
+            "source_ref": {
+              "source_type": "dart_api_list",
+              "rcept_no": "20260323000883",
+              "corp_code": "01080252",
+              "corp_name": "넥스틴",
+              "stock_code": "348210",
+              "report_nm": "[기재정정]사업보고서 (2025.12)",
+              "flr_nm": "넥스틴",
+              "rcept_dt": "20260323",
+              "rm": "연",
+              "detail_url_public": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000883"
+            },
+            "keyword": "주식매수선택권"
+          }
+        }
+      ],
+      "missing": false,
+      "interpretation": "watch_keyword_or_source_ref_found",
+      "risk_label": "neutral",
+      "risk_signal": -0.2,
+      "matched_keywords": [
+        "유상증자",
+        "전환사채",
+        "제3자배정",
+        "주식매수선택권",
+        "행사가액"
+      ],
+      "hard_gate_count": 0,
+      "elevated_count": 0
+    }
+  ],
+  "domain_preview": {
+    "domain_label": "caution",
+    "domain_signal": -0.65,
+    "summary": "elevated risk evidence 6건이 확인되었습니다(sanction, unfaithful_disclosure, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "is_final_decision": false,
+    "final_decision_owner": "risk_agent/auditor/chair"
+  },
+  "key_findings": [
+    "elevated risk evidence 6건이 확인되었습니다(sanction, unfaithful_disclosure, restatement_correction_events). 조건부/유보 판단에서 세부 확인이 필요합니다.",
+    "DART 공시 120건을 점검하고 document.xml 후보 8건을 본문 snippet 대상으로 사용했습니다.",
+    "KIND/KRX source_ref 2개를 risk source map에 연결했습니다.",
+    "내부회계관리제도 항목은 비적정 등 여부가 미해당/미기재/-인 표준 확인 문구를 key_risks에서 제외하고 watch로 처리했습니다.",
+    "정정공시·재무제표 재작성 관련 정보품질 이벤트 18건을 별도 metric으로 수집했습니다. 단순 첨부/표기 정정은 watch, 재무제표·감사·주요사항보고서 핵심 조건 정정은 elevated로 분류합니다.",
+    "내부회계관리제도 실제 취약점 관련 이벤트 3건을 별도 metric으로 수집했습니다. 표준 확인 문구는 watch, 실제 비적정·중대한 취약점·유의적 미비점은 elevated로 분류합니다."
+  ],
+  "key_risks": [
+    "[기재정정]사업보고서 (2025.12)",
+    "[기재정정]사업보고서 (2024.12)",
+    "불성실공시법인미지정              (지정유예)",
+    "불성실공시법인지정예고              (공시번복 2건)",
+    "불성실공시법인지정예고              (공시번복 2건)"
+  ],
+  "required_followups": [
+    "직접 evidence가 없는 risk metric 확인 필요: litigation, trading_halt_warning",
+    "KIND public page는 --fetch-kind-pages로 page snippet을 수집할 수 있습니다.",
+    "KIND 동적 테이블은 --fetch-kind-dynamic 또는 --kind-dynamic-file로 행 단위 Excel/CSV 검증을 수행해야 합니다."
+  ],
+  "data_gaps": [
+    "litigation",
+    "trading_halt_warning"
+  ],
+  "dma_inputs_preview": {
+    "data_coverage": 0.7778,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 2
+  },
+  "responsibility_boundary": {
+    "collects_company_universe_risk": true,
+    "collects_jb_affiliate_own_risk": false,
+    "note": "Risk Intake는 30개 반도체 기업의 감사의견·계속기업·소송·제재·불성실공시·거래정지 등 hard-gate 리스크를 수집한다. JB 5개 계열사 자체 리스크는 JB Business Intake의 법령/API·FISIS·공개문서 기준으로 관리한다."
+  },
+  "output_files": {
+    "bundle_json": "data/반도체/넥스틴/risk/intake/risk_intake_bundle.json",
+    "bundle_md": "data/반도체/넥스틴/risk/intake/risk_intake_bundle.md",
+    "events_csv": "data/반도체/넥스틴/risk/intake/risk_source_events.csv",
+    "source_map_json": "data/반도체/넥스틴/risk/intake/risk_source_map.json",
+    "manifest_json": "data/반도체/넥스틴/risk/intake/risk_intake_manifest.json"
+  }
+}

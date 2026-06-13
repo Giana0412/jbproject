@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "woldex",
+  "company": "월덱스",
+  "company_name": "월덱스",
+  "field": "반도체",
+  "stock_code": "101160",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:46",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "월덱스 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/월덱스/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/월덱스/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/월덱스/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/월덱스/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/월덱스/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "WARN_STEP_FAILURE_WITH_FALLBACK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/월덱스/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/월덱스/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 582,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 582,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 582,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 582,
+    "amount_candidate_numeric_sum_raw_unit": 42013241511.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 582,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=582"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "금액입니다. 당분기말 현재 연결회사의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말 187,258 7,532,072 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 28,377,350 28,232,000 유동성장기차입금 861,547 732,098 비유동 장기차입금 11,405,573 11,356,413 합 계 40,644,470 40,320,511 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물, 종속기업투자 2,360,000 3,000,000 KEB하나은행 토지, 건물, 기계장치, 종속기업투자 JPY 2,450,000천엔 18,430,000 KDB산업은행 2,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,937,120 8,937,120 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채 10.1 순확정급여부채 산정 내역 (단위:천원) 구 분 당분기말 전기말 확정급여채무의 현재가치 8,261,398 8,010,686 사외적립자산의 공정가치 (6,530,868) (7,178,235) 재무상태표상 순확정급여부채 1,730,530 8"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- 이자율지표 개혁(2단계 개정) 이자율지표개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표대체가 발생한 경우에도 중단없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. 2.1.2 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표되었으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은없을 것으로 예상하고 있습니다. (2) 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",083 금융보증비용 - 1,381 유형자산처분이익 (1,498) (9,999) 외화환산이익 (2,858,913) (213,198) 유형자산처분손실 60,288 - 이자수익 (73,085) (268,178) 금융보증수익 (356) (1,967) 잡이익 (1,686) (124) 운전자본의 변동: 매출채권 3,881,876 (4,723,712) 기타수취채권 45,230 9,524 기타유동자산 202,949 (51,481) 재고자산 (16,282,570) (7,364,550) 매입채무 1,712,117 221,433 기타지급채무 777,417 1,590,757 기타유동부채 36,560 146,514 퇴직금의 지급 (11,604) 58,508 영업으로부터 창출된 현금 28,395,796 23,223,022 21. 특수관계자 거래 21.1 지급보증 당분기말 현재 연결회사는 회사의 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9). 21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 급여 및 기타 단기종업원 급여 1,950,680 1,641,481 퇴직급여 198,017 185,315 지급수수료 12,307 9,000 합 계 2,161,004 1,835,796 22. 영업부문 정보 연결회사는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문이 단일 부문이므로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "금액입니다. 당분기말 현재 연결회사의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말 187,258 7,532,072 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 28,377,350 28,232,000 유동성장기차입금 861,547 732,098 비유동 장기차입금 11,405,573 11,356,413 합 계 40,644,470 40,320,511 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물, 종속기업투자 2,360,000 3,000,000 KEB하나은행 토지, 건물, 기계장치, 종속기업투자 JPY 2,450,000천엔 18,430,000 KDB산업은행 2,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,937,120 8,937,120 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채 10.1 순확정급여부채 산정 내역 (단위:천원) 구 분 당분기말 전기말 확정급여채무의 현재가치 8,261,398 8,010,686 사외적립자산의 공정가치 (6,530,868) (7,178,235) 재무상태표상 순확정급여부채 1,730,530 8"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- 이자율지표 개혁(2단계 개정) 이자율지표개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표대체가 발생한 경우에도 중단없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. 2.1.2 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표되었으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은없을 것으로 예상하고 있습니다. (2) 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",083 금융보증비용 - 1,381 유형자산처분이익 (1,498) (9,999) 외화환산이익 (2,858,913) (213,198) 유형자산처분손실 60,288 - 이자수익 (73,085) (268,178) 금융보증수익 (356) (1,967) 잡이익 (1,686) (124) 운전자본의 변동: 매출채권 3,881,876 (4,723,712) 기타수취채권 45,230 9,524 기타유동자산 202,949 (51,481) 재고자산 (16,282,570) (7,364,550) 매입채무 1,712,117 221,433 기타지급채무 777,417 1,590,757 기타유동부채 36,560 146,514 퇴직금의 지급 (11,604) 58,508 영업으로부터 창출된 현금 28,395,796 23,223,022 21. 특수관계자 거래 21.1 지급보증 당분기말 현재 연결회사는 회사의 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9). 21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 급여 및 기타 단기종업원 급여 1,950,680 1,641,481 퇴직급여 198,017 185,315 지급수수료 12,307 9,000 합 계 2,161,004 1,835,796 22. 영업부문 정보 연결회사는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문이 단일 부문이므로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "금액입니다. 당분기말 현재 연결회사의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말 187,258 7,532,072 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 28,377,350 28,232,000 유동성장기차입금 861,547 732,098 비유동 장기차입금 11,405,573 11,356,413 합 계 40,644,470 40,320,511 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물, 종속기업투자 2,360,000 3,000,000 KEB하나은행 토지, 건물, 기계장치, 종속기업투자 JPY 2,450,000천엔 18,430,000 KDB산업은행 2,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,937,120 8,937,120 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채 10.1 순확정급여부채 산정 내역 (단위:천원) 구 분 당분기말 전기말 확정급여채무의 현재가치 8,261,398 8,010,686 사외적립자산의 공정가치 (6,530,868) (7,178,235) 재무상태표상 순확정급여부채 1,730,530 8"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "- 이자율지표 개혁(2단계 개정) 이자율지표개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표대체가 발생한 경우에도 중단없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. 2.1.2 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표되었으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은없을 것으로 예상하고 있습니다. (2) 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",083 금융보증비용 - 1,381 유형자산처분이익 (1,498) (9,999) 외화환산이익 (2,858,913) (213,198) 유형자산처분손실 60,288 - 이자수익 (73,085) (268,178) 금융보증수익 (356) (1,967) 잡이익 (1,686) (124) 운전자본의 변동: 매출채권 3,881,876 (4,723,712) 기타수취채권 45,230 9,524 기타유동자산 202,949 (51,481) 재고자산 (16,282,570) (7,364,550) 매입채무 1,712,117 221,433 기타지급채무 777,417 1,590,757 기타유동부채 36,560 146,514 퇴직금의 지급 (11,604) 58,508 영업으로부터 창출된 현금 28,395,796 23,223,022 21. 특수관계자 거래 21.1 지급보증 당분기말 현재 연결회사는 회사의 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9). 21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 급여 및 기타 단기종업원 급여 1,950,680 1,641,481 퇴직급여 198,017 185,315 지급수수료 12,307 9,000 합 계 2,161,004 1,835,796 22. 영업부문 정보 연결회사는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문이 단일 부문이므로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "다.당분기말 현재 연결실체의 토지를 포함한 유형자산 등이 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위: 천원) 구 분 당분기 전분기 기 초 169,448 164,930 취 득 86,898 70,817 상 각 (60,184) (49,174) 대 체 5,000 - 환율조정 3,278 685 분 기 말 204,440 187,258 9. 차입금 (단위: 천원) 구 분 당분기말 전기말 유 동 단기차입금 20,652,200 28,378,250 유동성장기차입금 1,439,600 869,992 비유동 장기차입금 26,673,237 11,188,780 합 계 48,765,037 40,437,022 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위: 천원, JPY) 담보제공자산 담보설정액 관련 차입금 담보권자 종속기업투자 3,600,000 3,000,000 (주)하나은행 토지, 건물,기계장치, 종속기업투자 JPY 2,450,000,000 25,330,000 한국산업은행 22,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 9,782,837 9,782,837 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채10.1 순확정급여부채 산정 내역 (단위: 천원) 구 분 당분기말 전기말 기금이 적립된 확정급여채무의 현재가치 9,405,804 8,461,366 기금이 적립되지 않은 확정급여채무의 현재가치 2,992 - 소 계 9,408,796 8,461,366 사외적립"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "었거나 제외된 종속기업은 없습니다.2. 중요한 회계정책2.1 재무제표 작성기준 연결실체의 2022년 9월 30일로 종료하는 9개월 보고기간에 대한 분기연결재무제표는 기업회계기준서 제1034호 '중간재무보고'에 따라 작성되었습니다. 이 분기연결재무제표는 보고기간말인 2022년 9월 30일 현재 유효한 한국채택국제회계기준에 따라 작성되었습니다. 2.1.1 연결실체가 채택한 제ㆍ개정 기준서연결실체는 2022년 1월 1일로 개시하는 회계기간부터 다음의 개정 기준서를 신규로 적용하였습니다. (가) 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제 2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용됩니다. 상기 개정 내용이 연결재무제표에 미치는 유의적인 영향은 없습니다. (나) 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 이로 인해 당기손익에 포함한 매각금액과 원가를 공시하도록 요구하고 있습니다. 동 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "재무활동관련 부채 기 초 재무현금흐름 비현금 변동 기 말 환율변동 유동성 대체 기타변동 단기차입금 28,378,250 (8,100,000) 373,950 - - 20,652,200 유동성장기차입금 869,991 (691,154) 186,381 1,074,382 - 1,439,600 유동리스부채 1,100,871 (941,251) 207,563 719,746 233,429 1,320,358 장기차입금 11,188,780 15,000,000 1,558,839 (1,074,382) - 26,673,237 리스부채 5,085,750 60,390 980,818 (719,746) 198,014 5,605,226 합 계 46,623,642 5,327,985 3,307,551 - 431,443 55,690,621 21. 특수관계자 거래 21.1 지급보증당분기말 현재 연결실체는 회사의 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9,11).21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 급여 및 기타 종업원 급여 1,956,136 1,950,680 퇴직급여 259,866 198,017 지급수수료 13,961 12,307 합 계 2,229,963 2,161,004 22. 영업부문 정보연결실체는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문은 단일 부문으로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 재"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "다.당분기말 현재 연결실체의 토지를 포함한 유형자산 등이 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위: 천원) 구 분 당분기 전분기 기 초 169,448 164,930 취 득 86,898 70,817 상 각 (60,184) (49,174) 대 체 5,000 - 환율조정 3,278 685 분 기 말 204,440 187,258 9. 차입금 (단위: 천원) 구 분 당분기말 전기말 유 동 단기차입금 20,652,200 28,378,250 유동성장기차입금 1,439,600 869,992 비유동 장기차입금 26,673,237 11,188,780 합 계 48,765,037 40,437,022 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위: 천원, JPY) 담보제공자산 담보설정액 관련 차입금 담보권자 종속기업투자 3,600,000 3,000,000 (주)하나은행 토지, 건물,기계장치, 종속기업투자 JPY 2,450,000,000 25,330,000 한국산업은행 22,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 9,782,837 9,782,837 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채10.1 순확정급여부채 산정 내역 (단위: 천원) 구 분 당분기말 전기말 기금이 적립된 확정급여채무의 현재가치 9,405,804 8,461,366 기금이 적립되지 않은 확정급여채무의 현재가치 2,992 - 소 계 9,408,796 8,461,366 사외적립"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "었거나 제외된 종속기업은 없습니다.2. 중요한 회계정책2.1 재무제표 작성기준 연결실체의 2022년 9월 30일로 종료하는 9개월 보고기간에 대한 분기연결재무제표는 기업회계기준서 제1034호 '중간재무보고'에 따라 작성되었습니다. 이 분기연결재무제표는 보고기간말인 2022년 9월 30일 현재 유효한 한국채택국제회계기준에 따라 작성되었습니다. 2.1.1 연결실체가 채택한 제ㆍ개정 기준서연결실체는 2022년 1월 1일로 개시하는 회계기간부터 다음의 개정 기준서를 신규로 적용하였습니다. (가) 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제 2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용됩니다. 상기 개정 내용이 연결재무제표에 미치는 유의적인 영향은 없습니다. (나) 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 이로 인해 당기손익에 포함한 매각금액과 원가를 공시하도록 요구하고 있습니다. 동 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "재무활동관련 부채 기 초 재무현금흐름 비현금 변동 기 말 환율변동 유동성 대체 기타변동 단기차입금 28,378,250 (8,100,000) 373,950 - - 20,652,200 유동성장기차입금 869,991 (691,154) 186,381 1,074,382 - 1,439,600 유동리스부채 1,100,871 (941,251) 207,563 719,746 233,429 1,320,358 장기차입금 11,188,780 15,000,000 1,558,839 (1,074,382) - 26,673,237 리스부채 5,085,750 60,390 980,818 (719,746) 198,014 5,605,226 합 계 46,623,642 5,327,985 3,307,551 - 431,443 55,690,621 21. 특수관계자 거래 21.1 지급보증당분기말 현재 연결실체는 회사의 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9,11).21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 급여 및 기타 종업원 급여 1,956,136 1,950,680 퇴직급여 259,866 198,017 지급수수료 13,961 12,307 합 계 2,229,963 2,161,004 22. 영업부문 정보연결실체는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문은 단일 부문으로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 재"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "다.당분기말 현재 연결실체의 토지를 포함한 유형자산 등이 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위: 천원) 구 분 당분기 전분기 기 초 169,448 164,930 취 득 86,898 70,817 상 각 (60,184) (49,174) 대 체 5,000 - 환율조정 3,278 685 분 기 말 204,440 187,258 9. 차입금 (단위: 천원) 구 분 당분기말 전기말 유 동 단기차입금 20,652,200 28,378,250 유동성장기차입금 1,439,600 869,992 비유동 장기차입금 26,673,237 11,188,780 합 계 48,765,037 40,437,022 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위: 천원, JPY) 담보제공자산 담보설정액 관련 차입금 담보권자 종속기업투자 3,600,000 3,000,000 (주)하나은행 토지, 건물,기계장치, 종속기업투자 JPY 2,450,000,000 25,330,000 한국산업은행 22,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 9,782,837 9,782,837 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채10.1 순확정급여부채 산정 내역 (단위: 천원) 구 분 당분기말 전기말 기금이 적립된 확정급여채무의 현재가치 9,405,804 8,461,366 기금이 적립되지 않은 확정급여채무의 현재가치 2,992 - 소 계 9,408,796 8,461,366 사외적립"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "었거나 제외된 종속기업은 없습니다.2. 중요한 회계정책2.1 재무제표 작성기준 연결실체의 2022년 9월 30일로 종료하는 9개월 보고기간에 대한 분기연결재무제표는 기업회계기준서 제1034호 '중간재무보고'에 따라 작성되었습니다. 이 분기연결재무제표는 보고기간말인 2022년 9월 30일 현재 유효한 한국채택국제회계기준에 따라 작성되었습니다. 2.1.1 연결실체가 채택한 제ㆍ개정 기준서연결실체는 2022년 1월 1일로 개시하는 회계기간부터 다음의 개정 기준서를 신규로 적용하였습니다. (가) 기업회계기준서 제1103호 '사업결합' (개정) - 재무보고를 위한 개념체계 참조 식별할 수 있는 취득 자산과 인수 부채는 재무보고를 위한 개념체계의 정의를 충족하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제 2121호 '부담금' 의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용됩니다. 상기 개정 내용이 연결재무제표에 미치는 유의적인 영향은 없습니다. (나) 기업회계기준서 제1016호 '유형자산' (개정) - 의도한 사용 전의 매각금액 개정 기준서는 경영진이 의도한 방식으로 유형자산을 가동할 수 있는 장소와 상태에 이르게 하는 동안에 생산된 재화를 판매하여 얻은 매각금액과 그 재화의 원가는 당기손익으로 인식하도록 요구하며, 이로 인해 당기손익에 포함한 매각금액과 원가를 공시하도록 요구하고 있습니다. 동 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "재무활동관련 부채 기 초 재무현금흐름 비현금 변동 기 말 환율변동 유동성 대체 기타변동 단기차입금 28,378,250 (8,100,000) 373,950 - - 20,652,200 유동성장기차입금 869,991 (691,154) 186,381 1,074,382 - 1,439,600 유동리스부채 1,100,871 (941,251) 207,563 719,746 233,429 1,320,358 장기차입금 11,188,780 15,000,000 1,558,839 (1,074,382) - 26,673,237 리스부채 5,085,750 60,390 980,818 (719,746) 198,014 5,605,226 합 계 46,623,642 5,327,985 3,307,551 - 431,443 55,690,621 21. 특수관계자 거래 21.1 지급보증당분기말 현재 연결실체는 회사의 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9,11).21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위: 천원) 구 분 당분기 전분기 급여 및 기타 종업원 급여 1,956,136 1,950,680 퇴직급여 259,866 198,017 지급수수료 13,961 12,307 합 계 2,229,963 2,161,004 22. 영업부문 정보연결실체는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문은 단일 부문으로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 재"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "당분기말 현재 연결실체의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9).8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 214,810 169,448 취 득 344,210 86,898 대 체 - 5,000 상 각 (84,898) (60,184) 환율조정 3,218 3,278 분 기 말 477,340 204,440 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 20,517,200 20,400,950 유동성장기차입금 1,061,384 965,099 비유동 장기차입금 22,111,621 22,444,664 합 계 43,690,205 43,810,713 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원, JPY) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물,기계장치, 종속기업투자주식 JPY 2,450,000,000 22,000,000 KDB산업은행 22,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,173,006 8,173,006 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다.10. 순확정급여부채(자산)10.1 순확정급여부채(자산) 산정 내역 (단위:천원) 구 분 당분기말 전기말 기금이 적립된 확정급여채무의 현재가치 10,689,032 9,529,032 기금이 적립되지 않은 확정급여채무의 현재가치 - 3,569 소 계 10,689,032 9,532,601 사외적립자산의 공정가치 (9,775,790) (10"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "(단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 당기근무원가 349,240 1,048,442 283,920 853,026 순이자원가 111,073 93,763 49,479 148,436 재측정요소: - 재무적가정의 변동으로인한 보험수리적손익(세후) - 281,538 - 288,592 합 계 460,313 1,423,743 333,399 1,290,054 총 비용 중 614백만원(전분기: 508백만원)은 매출원가에 포함되었으며, 480백만원(전분기: 447백만원)은 판매비와관리비에 포함되었으며, 49백만원(전분기: 46백만원)은 개발비를 포함한 경상개발비에 포함되었습니다.10.3 연결실체가 당분기 중 확정기여제도와 관련해 비용으로 인식한 금액은 184백만원(전분기: 208백만원)입니다. 11. 우발부채와 약정사항11.1 당분기말 현재 연결실체는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9).11.2 당분기말 현재 연결실체는 법원 공탁보증 등과 관련하여 서울보증보험으로부터 661백만원의 지급보증을 제공받고 있습니다.11.3 금융기관과의 약정사항 (단위:천원,USD) 구분 금융기관명 당분기말 전기말 한도 사용액 한도 사용액 무역금융 등 (주)하나은행 6,000,000 3,000,000 - - 한국수출입은행 4,000,000 1,500,000 4,000,000 1,500,000 CitiBank N. A. USD3,500,000 USD1,500,000 USD3,500,000 USD1,500,000 11.4 당분기말 현재 연결실체가 피소된 소송사건은 1건(소송가액 100백만원)이며,"
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "무활동에서 생기는 부채의 변동 (단위:천원) 재무활동 관련 부채 당 기 초 재무현금흐름 비현금 변동 당분기말 환율변동 유동성 대체 기타변동 단기차입금 20,400,950 - 116,250 - - 20,517,200 유동성장기차입금 965,099 (726,204) 60,252 762,237 - 1,061,384 유동성리스부채 1,237,519 (1,056,552) 68,025 939,170 235,263 1,423,425 장기차입금 22,444,664 - 429,194 (762,237) - 22,111,621 리스부채 5,038,547 - 261,850 (939,170) 222,088 4,583,315 합 계 50,086,779 (1,782,756) 935,571 - 457,351 49,696,945 21. 특수관계자 거래 21.1 지급보증당분기말 현재 연결실체는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9,11). 21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 급여 및 기타 단기종업원 급여 1,960,510 1,956,136 퇴직급여 358,165 259,866 지급수수료 13,961 13,961 합 계 2,332,636 2,229,963 22. 영업부문 정보연결실체는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문이 단일 부문이므로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 재화"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "당분기말 현재 연결실체의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9).8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 214,810 169,448 취 득 344,210 86,898 대 체 - 5,000 상 각 (84,898) (60,184) 환율조정 3,218 3,278 분 기 말 477,340 204,440 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 20,517,200 20,400,950 유동성장기차입금 1,061,384 965,099 비유동 장기차입금 22,111,621 22,444,664 합 계 43,690,205 43,810,713 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원, JPY) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물,기계장치, 종속기업투자주식 JPY 2,450,000,000 22,000,000 KDB산업은행 22,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,173,006 8,173,006 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다.10. 순확정급여부채(자산)10.1 순확정급여부채(자산) 산정 내역 (단위:천원) 구 분 당분기말 전기말 기금이 적립된 확정급여채무의 현재가치 10,689,032 9,529,032 기금이 적립되지 않은 확정급여채무의 현재가치 - 3,569 소 계 10,689,032 9,532,601 사외적립자산의 공정가치 (9,775,790) (10"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "(단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 당기근무원가 349,240 1,048,442 283,920 853,026 순이자원가 111,073 93,763 49,479 148,436 재측정요소: - 재무적가정의 변동으로인한 보험수리적손익(세후) - 281,538 - 288,592 합 계 460,313 1,423,743 333,399 1,290,054 총 비용 중 614백만원(전분기: 508백만원)은 매출원가에 포함되었으며, 480백만원(전분기: 447백만원)은 판매비와관리비에 포함되었으며, 49백만원(전분기: 46백만원)은 개발비를 포함한 경상개발비에 포함되었습니다.10.3 연결실체가 당분기 중 확정기여제도와 관련해 비용으로 인식한 금액은 184백만원(전분기: 208백만원)입니다. 11. 우발부채와 약정사항11.1 당분기말 현재 연결실체는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9).11.2 당분기말 현재 연결실체는 법원 공탁보증 등과 관련하여 서울보증보험으로부터 661백만원의 지급보증을 제공받고 있습니다.11.3 금융기관과의 약정사항 (단위:천원,USD) 구분 금융기관명 당분기말 전기말 한도 사용액 한도 사용액 무역금융 등 (주)하나은행 6,000,000 3,000,000 - - 한국수출입은행 4,000,000 1,500,000 4,000,000 1,500,000 CitiBank N. A. USD3,500,000 USD1,500,000 USD3,500,000 USD1,500,000 11.4 당분기말 현재 연결실체가 피소된 소송사건은 1건(소송가액 100백만원)이며,"
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "무활동에서 생기는 부채의 변동 (단위:천원) 재무활동 관련 부채 당 기 초 재무현금흐름 비현금 변동 당분기말 환율변동 유동성 대체 기타변동 단기차입금 20,400,950 - 116,250 - - 20,517,200 유동성장기차입금 965,099 (726,204) 60,252 762,237 - 1,061,384 유동성리스부채 1,237,519 (1,056,552) 68,025 939,170 235,263 1,423,425 장기차입금 22,444,664 - 429,194 (762,237) - 22,111,621 리스부채 5,038,547 - 261,850 (939,170) 222,088 4,583,315 합 계 50,086,779 (1,782,756) 935,571 - 457,351 49,696,945 21. 특수관계자 거래 21.1 지급보증당분기말 현재 연결실체는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9,11). 21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 급여 및 기타 단기종업원 급여 1,960,510 1,956,136 퇴직급여 358,165 259,866 지급수수료 13,961 13,961 합 계 2,332,636 2,229,963 22. 영업부문 정보연결실체는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문이 단일 부문이므로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 재화"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "당분기말 현재 연결실체의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9).8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 214,810 169,448 취 득 344,210 86,898 대 체 - 5,000 상 각 (84,898) (60,184) 환율조정 3,218 3,278 분 기 말 477,340 204,440 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 20,517,200 20,400,950 유동성장기차입금 1,061,384 965,099 비유동 장기차입금 22,111,621 22,444,664 합 계 43,690,205 43,810,713 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원, JPY) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물,기계장치, 종속기업투자주식 JPY 2,450,000,000 22,000,000 KDB산업은행 22,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,173,006 8,173,006 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다.10. 순확정급여부채(자산)10.1 순확정급여부채(자산) 산정 내역 (단위:천원) 구 분 당분기말 전기말 기금이 적립된 확정급여채무의 현재가치 10,689,032 9,529,032 기금이 적립되지 않은 확정급여채무의 현재가치 - 3,569 소 계 10,689,032 9,532,601 사외적립자산의 공정가치 (9,775,790) (10"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "(단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 당기근무원가 349,240 1,048,442 283,920 853,026 순이자원가 111,073 93,763 49,479 148,436 재측정요소: - 재무적가정의 변동으로인한 보험수리적손익(세후) - 281,538 - 288,592 합 계 460,313 1,423,743 333,399 1,290,054 총 비용 중 614백만원(전분기: 508백만원)은 매출원가에 포함되었으며, 480백만원(전분기: 447백만원)은 판매비와관리비에 포함되었으며, 49백만원(전분기: 46백만원)은 개발비를 포함한 경상개발비에 포함되었습니다.10.3 연결실체가 당분기 중 확정기여제도와 관련해 비용으로 인식한 금액은 184백만원(전분기: 208백만원)입니다. 11. 우발부채와 약정사항11.1 당분기말 현재 연결실체는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9).11.2 당분기말 현재 연결실체는 법원 공탁보증 등과 관련하여 서울보증보험으로부터 661백만원의 지급보증을 제공받고 있습니다.11.3 금융기관과의 약정사항 (단위:천원,USD) 구분 금융기관명 당분기말 전기말 한도 사용액 한도 사용액 무역금융 등 (주)하나은행 6,000,000 3,000,000 - - 한국수출입은행 4,000,000 1,500,000 4,000,000 1,500,000 CitiBank N. A. USD3,500,000 USD1,500,000 USD3,500,000 USD1,500,000 11.4 당분기말 현재 연결실체가 피소된 소송사건은 1건(소송가액 100백만원)이며,"
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "무활동에서 생기는 부채의 변동 (단위:천원) 재무활동 관련 부채 당 기 초 재무현금흐름 비현금 변동 당분기말 환율변동 유동성 대체 기타변동 단기차입금 20,400,950 - 116,250 - - 20,517,200 유동성장기차입금 965,099 (726,204) 60,252 762,237 - 1,061,384 유동성리스부채 1,237,519 (1,056,552) 68,025 939,170 235,263 1,423,425 장기차입금 22,444,664 - 429,194 (762,237) - 22,111,621 리스부채 5,038,547 - 261,850 (939,170) 222,088 4,583,315 합 계 50,086,779 (1,782,756) 935,571 - 457,351 49,696,945 21. 특수관계자 거래 21.1 지급보증당분기말 현재 연결실체는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9,11). 21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 급여 및 기타 단기종업원 급여 1,960,510 1,956,136 퇴직급여 358,165 259,866 지급수수료 13,961 13,961 합 계 2,332,636 2,229,963 22. 영업부문 정보연결실체는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문이 단일 부문이므로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 재화"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보제공자산",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "현재 연결실체의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9).8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 508,606 214,810 취 득 590,897 344,210 대 체 730,879 - 상 각 (233,896) (84,898) 환율조정 1,930 3,218 분기말 1,598,416 477,340 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 20,479,400 20,434,100 유동성장기차입금 9,978,949 1,785,164 비유동 장기차입금 12,000,000 20,803,138 합계 42,458,349 43,022,402 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원, JPY) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물,기계장치, 종속기업투자주식 JPY 2,450,000,000 22,000,000 KDB산업은행 22,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 6,978,949 6,978,949 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 11, 21). 10. 순확정급여부채(자산)10.1 순확정급여부채(자산) 산정 내역 (단위:천원) 구 분 당분기말 전기말 기금이 적립된 확정급여채무의 현재가치 15,343,268 11,271,813 기금이 적립되지 않은 확정급여채무의 현재가치 - - 소 계 15,343,268 11,271,813 사외적립자산의 공정가치 (11,2"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 당기근무원가 412,027 1,236,082 349,240 1,048,442 순이자원가 110,117 99,335 111,073 93,763 재측정요소: - 재무적가정의 변동으로인한 보험수리적손익(세후) - 2,395,225 - 281,538 합계 522,144 3,730,642 460,313 1,423,743 총 비용 중 766백만원(전분기: 614백만원)은 매출원가에 포함되었으며, 504백만원(전분기: 480백만원)은 판매비와관리비에 포함되었으며, 65백만원(전분기: 49백만원)은 개발비를 포함한 경상개발비에 포함되었습니다.10.3 연결실체가 당분기 중 확정기여제도와 관련해 비용으로 인식한 금액은 164백만원(전분기: 184백만원)입니다. 11. 우발부채와 약정사항11.1 당분기말 현재 연결실체는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9, 21).11.2 당분기말 현재 연결실체는 법원 공탁보증 등과 관련하여 서울보증보험으로부터 695백만원의 지급보증을 제공받고 있습니다.11.3 금융기관과의 약정사항 (단위:천원,USD) 구분 금융기관명 당분기말 전기말 한도 사용액 한도 사용액 무역금융 등 (주)하나은행 6,000,000 3,000,000 6,000,000 3,000,000 CitiBank N.A. USD3,500,000 USD1,500,000 USD3,500,000 USD1,500,000 한국수출입은행 4,000,000 1,500,000 4,000,000 1,500,000 11.4 당분기말 현재 연결실체가 피소된 소송사건"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "활동 관련 부채 당기초 재무현금흐름 비현금 변동 당분기말 환율변동 유동성 대체 기타변동 단기차입금 20,434,100 - 45,300 - - 20,479,400 유동성장기차입금 1,785,164 (806,917) (124,909) 9,404,798 ( 279,187) 9,978,949 유동리스부채 1,373,918 (1,128,809) 28,051 1,318,840 ( 259,782 ) 1,332,218 장기차입금 20,803,138 - 322,473 (9,404,798) 279,187 12,000,000 리스부채 4,122,536 - 107,550 (1,318,840) 567,040 3,478,286 합계 48,518,856 (1,935,726) 378,465 - 307,258 47,268,853 21. 특수관계자 거래 21.1 당분기말 및 전기말 현재 특수관계자 내역 구 분 당분기말 전기말 기타의 특수관계자 (주)이코루미(*) (주)이코루미(*) (*) 당분기말 현재 (주)이코루미는 파산절차 진행 중에 있습니다. 21.2 특수관계자와의 거래 (단위:천원) 회사명 당분기 기타 매입 기타 수익 (주)이코루미 9,545 - 21.3 특수관계자와의 자금거래 (단위:천원) 회사명 당기초 증가 감소 당분기말 (주)이코루미 장기대여금 2,175,000 - - 2,175,000 미수수익 26,652 - - 26,652 연결실체는 상기와 같이 (주)이코루미에 대해 대여금을 지급하고 있습니다. 동 대여금 및 미수수익에 대하여 전액 대손충당금을 설정하였으며, 당분기말 현재 (주)이코루미는 파산절차 진행 중에 있습니다.21.4"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "월덱스",
+          "stock_code": "101160",
+          "corp_code": "00580065",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000418",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "금액입니다. 당분기말 현재 연결회사의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말 187,258 7,532,072 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 28,377,350 28,232,000 유동성장기차입금 861,547 732,098 비유동 장기차입금 11,405,573 11,356,413 합 계 40,644,470 40,320,511 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물, 종속기업투자 2,360,000 3,000,000 KEB하나은행 토지, 건물, 기계장치, 종속기업투자 JPY 2,450,000천엔 18,430,000 KDB산업은행 2,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,937,120 8,937,120 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채 10.1 순확정급여부채 산정 내역 (단위:천원) 구 분 당분기말 전기말 확정급여채무의 현재가치 8,261,398 8,010,686 사외적립자산의 공정가치 (6,530,868) (7,178,235) 재무상태표상 순확정급여부채 1,730,530 832,451 10.2 포괄손익계산서에 반영된 금액 (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 당기근무원가 259,344 778,033 262,475 799,134 순이자원가 43,883 131,649 23,465 70,394 합 계 303,227 909,682 285,940 869,528 총 비용 중 507백만원 (전분기: 457백만원)은 매출원가에 포함되었으며, 369백만원 (전분기: 366백만원)은 판매비와관리비에 포함되었으며, 34백만원 (전분기: 50백만원)은개발비를 포함한 경상개발비에 포 함되었습니다. 10.3 당분기 중 확정기여제도와 관련해 비용으로 인식한 금액 은 108백만원 (전분기: 168백만원)입니다. 11. 우발부채와 약정사항 11.1 당분기말 현재 연결회사는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9). 11.2 금융기관과의 약정사항 (단위:천원) 구분 금융기관명 당분기말 전기말 한도 사용액 한도 사용액 무역금융 등 KEB하나은행 1,000,000 - 1,000,000 - 한국수출입은행 4,000,000 1,500,000 - - 한국씨티은행 USD 3,500천불 - USD 3,500천불 1,500,000 12. 자본금과 주식발행초과금 당분기말 현재 회사의 발행할 주식의 총수는 100백만주이고, 발행한 주식수는 보통주식 16,510,993주(전기말: 16,510,993주)이며, 1주당 액면금액은 500원입니다. 13. 기타포괄손익누계액 및 기타자본항목 (단위:천원) 구 분 당분기말 전기말 기타포괄손익누계액 해외사업환산손익 (34,632) (3,193,531) 합 계 ( 34,632 ) (3,193,531) 기타자본항목 자기주식처분이익 693,319 693,319 전환권대가 87,141 87,141 지분변동차액 (895,866) (895,866) 합 계 (115,406) (115,406) 14. 이익잉여금 14.1 이익잉여금의 구성내역 (단위:천원) 구 분 당분기말 전기말 법정 적립금(주1) 671,731 556,154 미처분이익잉여금 95,724,803 71,878,759 합 계 96,396,534 72,434,913 (주1) 회사는 상법의 규정에 따라, 자본금의 50%에 달할 때까지 매 결산기마다 현금에 의한 이익배당금의 10% 이상을 이익준비금으로 적립하고 있습니다. 동 이익준비금은 현금으로 배당할 수 없으나 자본전입 또는 결손보전이 가능하며, 자본준비금과 이익준비금의 총액이 자본금의 1.5배를 초과하는 경우 (주주총회의 결의에 따라) 그 초과한 금액 범위에서 자본준비금과 이익준비금을 감액할 수 있습니다. 14.2 배당금 2020년 12월 31일로 종료하는 회계기간에 대한 보통주 주당 배당금 및 총배당금은 각각 70원과 1,155,770천원으로 2021년 4월에 지급되었습니다(전기지급액: 825,550천원). 15. 판매비와관리비 (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 1,959,126 6,364,901 1,781,681 5,918,776 퇴직급여 124,105 373,705 120,894 372,169 복리후생비 194,801 577,308 178,004 581,517 운반비 46,870 145,343 33,523 82,082 지급임차료 27,843 83,795 37,143 114,933 지급수수료 286,870 939,084 202,932 686,848 감가상각비 154,712 445,102 141,253 428,722 무형자산상각비 7,153 17,884 127,618 382,809 세금과공과 47,123 104,300 45,570 103,923 광고선전비 (346) 5,150 30,789 67,131 경상개발비 603,694 1,803,026 588,469 1,703,055 기 타 531,243 1,511,888 453,770 1,269,183 합 계 3,983,191 12,371,487 3,741,646 11,711,148 16. 기타수익과 기타비용 (단위:천원) 기타수익 당분기 전분기 3개월 누적 3개월 누",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:12"
+        },
+        {
+          "company": "월덱스",
+          "stock_code": "101160",
+          "corp_code": "00580065",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000418",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "- 이자율지표 개혁(2단계 개정) 이자율지표개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표대체가 발생한 경우에도 중단없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. 2.1.2 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표되었으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은없을 것으로 예상하고 있습니다. (2) 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. (3) 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 - 손실부담계약: 계약이행원가 손실부담계약을 식별할 때 계약이행원가의 범위를 계약 이행을 위한 증분원가와 계약 이행에 직접 관련되는 다른 원가의 배분이라는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. (4) 한국채택국제회계기준 연차개선 2018-2020 한국채택국제회계기준 연차개선 2018-2020은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. ·기업회계기준서 제1101호 '한국채택국제회계기준의 최초 채택': 최초채택기업인 종속기업 ·기업회계기준서 제1109호 '금융상품': 금융부채 제거 목적의 10% 테스트 관련 수수료 ·기업회계기준서 제1116호 '리스': 리스 인센티브 ·기업회계기준서 제1041호 '농립어업': 공정가치 측정 (5) 기업회계기준서 제1001호 '재무제표 표시' 개정 - 부채의 유동/비유동 분류 보고기간말 현재 존재하는 실질적인 권리에 따라 유동 또는 비유동으로 분류되며, 부채의 결제를 연기할 수 있는 권리의 행사가능성이나 경영진의 기대는 고려하지 않습니다. 또한, 부채의 결제에 자기지분상품의 이전도 포함되나, 복합금융상품에서 자기지분상품으로 결제하는 옵션이 지분상품의 정의를 충족하여 부채와 분리하여 인식된경우는 제외됩니다. 동 개정사항은 2023년 1월 1일 이후 시작하는 회계연도부터 적용하며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. 2.2 회계정책 분기연결재무제표의 작성에 적용된 유의적 회계정책과 계산방법은 주석 2.1.1에서 설명하는 제ㆍ개정 기준서의 적용으로 인한 변경 및 아래 문단에서 설명하는 사항을 제외하고는 전기 연결재무제표 작성에 적용된 회계정책이나 계산방법과 동일합니다. 2.2.1 법인세비용 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 중요한 회계추정 및 가정 연결회사는 미래에 대하여 추정 및 가정을 하고 있습니다. 추정 및 가정은 지속적으로 평가되며, 과거 경험과 현재의 상황에서 합리적으로 예측가능한 미래의 사건과 같은 다른 요소들을 고려하여 이루어집니다. 이러한 회계추정은 실제 결과와 다를 수도있습니다. 중간연결재무제표 작성시 사용된 중 요한 회계추정 및 가정은 법인세비용을 결정하는데 사용된 추정의 방법을 제외하고는 전기 연결재무제표 작성시 적용된 회계추정 및 가정과 동일합니다. 3. 범주별금융상품 (단위:천원) 당분기말 금융자산 금융부채 상각후원가측정 금융자산 상각후원가측정 금융부채 기 타 합 계 현금및현금성자산 32,826,788 - - - 단기금융자산 21,401,629 - - - 매출채권 26,004,490 - - - 기타유동수취채권 62,770 - - - 기타비유동수취채권 663,087 - - - 장기금융자산 1,187,639 - - - 유동성만기보유국공채 655 - - - 비유동성만기보유국공채 15,820 - - - 매입채무 - 11,053,369 - 11,053,369 기타유동지급채무 - 4,365,197 - 4,365,197 기타비유동지급채무 - 20,000 - 20,000 단기차입금 - 28,377,350 - 28,377,350 유동성장기차입금 - 861,547 - 861,547 장기차입금 - 11,405,573 - 11,405,573 유동성리스부채 - 820,301 - 820,301 리스부채(비유동) - 4,057,741 - 4,057,741 합 계 82,162,879 60,961,078 - 60,961,0",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:12"
+        },
+        {
+          "company": "월덱스",
+          "stock_code": "101160",
+          "corp_code": "00580065",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000418",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자 거래",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": ",083 금융보증비용 - 1,381 유형자산처분이익 (1,498) (9,999) 외화환산이익 (2,858,913) (213,198) 유형자산처분손실 60,288 - 이자수익 (73,085) (268,178) 금융보증수익 (356) (1,967) 잡이익 (1,686) (124) 운전자본의 변동: 매출채권 3,881,876 (4,723,712) 기타수취채권 45,230 9,524 기타유동자산 202,949 (51,481) 재고자산 (16,282,570) (7,364,550) 매입채무 1,712,117 221,433 기타지급채무 777,417 1,590,757 기타유동부채 36,560 146,514 퇴직금의 지급 (11,604) 58,508 영업으로부터 창출된 현금 28,395,796 23,223,022 21. 특수관계자 거래 21.1 지급보증 당분기말 현재 연결회사는 회사의 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9). 21.2 주요 경영진에 대한 보상 주요 경영진은 이사, 이사회의 구성원 및 내부감사책임자를 포함하고 있습니다. 주요경영진에게 지급되었거나 지급될 보상금액은 다음과 같습니다. (단위:천원) 구 분 당분기 전분기 급여 및 기타 단기종업원 급여 1,950,680 1,641,481 퇴직급여 198,017 185,315 지급수수료 12,307 9,000 합 계 2,161,004 1,835,796 22. 영업부문 정보 연결회사는 한국채택기업회계기준 제1108호 '영업부문'에 따른 보고부문이 단일 부문이므로 부문별 정보를 공시하지 않습니다. 22.1 사업부문의 일반정보 구 분 주요 재화 및 용역 주요 고객 정보 반도체용 장비재료 실리콘 전극 및 링 삼성전자(주), SK하이닉스(주) 22.2 연결회사 수익의 상세내역 (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 제 품 매 출 48,796,822 136,275,328 39,585,555 112,917,485 임 가 공 매 출 19,308 93,443 19,940 25,285 합 계 48,816,130 136,368,771 39,605,495 112,942,770 22.3 지역에 대한 정보 (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 한 국 21,629,501 57,293,044 13,812,558 32,856,178 중 국 6,680,442 15,673,031 3,205,906 10,026,395 미 국 8,475,265 26,121,748 9,455,634 30,814,218 일 본 3,955,977 12,661,277 5,541,411 16,562,898 기 타 8,074,945 24,619,671 7,589,986 22,683,081 합 계 48,816,130 136,368,771 39,605,495 112,942,770 22.4 연결회사 매출액의 10% 이상을 차지하는 주요 고객별 수익에 관한 정보 (단위:천원) 거래처 당분기 전분기 A 42,402,879 23,313,481 B 9,619,917 14,023,990 4. 재무제표 재무상태표 제 22 기 3분기말 2021.09.30 현재 제 21 기말 2020.12.31 현재 (단위 : 원) 제 22 기 3분기말 제 21 기말 자산 유동자산 102,528,486,003 86,693,087,272 현금및현금성자산 26,392,072,044 44,328,471,637 단기금융자산 21,401,628,633 124,751,000 유동만기보유국공채 655,000 0 매출채권 23,531,927,308 23,473,994,712 기타수취채권 78,014,592 99,061,845 재고자산 30,713,634,859 18,291,984,653 기타유동자산 410,553,567 374,823,425 비유동자산 78,300,698,017 66,358,350,515 장기금융자산 1,187,639,301 1,083,291,735 비유동성만기보유국공채 15,820,000 7,465,000 장기매출채권 0 0 유형자산 40,439,292,494 28,655,526,152 무형자산 172,574,864 161,769,217 종속기업투자 35,641,060,859 35,641,060,859 이연법인세자산 770,721,484 697,203,437 기타비유동자산 73,589,015 112,034,115 자산총계 180,829,184,020 153,051,437,787 부채 유동부채 44,247,703,402 38,950,618,521 매입채무 8,741,754,099 6,677,013,707 기타지급채무 2,027,019,949 1,814,054,930 단기차입금 26,600,000,000 26,600,000,000 당기법인세부채 5,935,713,044 3,040,207,851 유동성장기차입금 0 0 유동성리스부채 120,329,424 84,077,680 기타유동부채 822,886,886 735,264,353 비유동부채 5,239,540,908 4,255,039,705 장기차입금 3,330,000,000 3,330,000,000 비유동리스부채 159,011,318 92,588,546 기타비유동지급부채 20,000,000 0 순확정급여부채 1,730,529,590 832,451,159 부채총계 49,487,244,310 43,205,658,226 자본 보통주자본금 8,255,496,500 8,255,496,500 주식발행초과금 31,597,920,024 31,597,920,024 기타포괄손익누계액 0 0 기타자본항목 693,318,963 693,318,963 이익잉여금 90,795,204,223 69,299,044,074 자본총계 131,341,939,710 109,845,779,56",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:12"
+        },
+        {
+          "company": "월덱스",
+          "stock_code": "101160",
+          "corp_code": "00580065",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000418",
+          "note_type": "collateral",
+          "matched_keyword": "담보제공자산",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "금액입니다. 당분기말 현재 연결회사의 토지를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말 187,258 7,532,072 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 28,377,350 28,232,000 유동성장기차입금 861,547 732,098 비유동 장기차입금 11,405,573 11,356,413 합 계 40,644,470 40,320,511 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:천원) 담보제공자산 담보설정액 관련 차입금 담보권자 토지, 건물, 종속기업투자 2,360,000 3,000,000 KEB하나은행 토지, 건물, 기계장치, 종속기업투자 JPY 2,450,000천엔 18,430,000 KDB산업은행 2,760,000 재고자산 5,200,000 1,500,000 한국수출입은행 유형자산, 재고자산 8,937,120 8,937,120 Bank of Hope 또한, 상기 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다. 10. 순확정급여부채 10.1 순확정급여부채 산정 내역 (단위:천원) 구 분 당분기말 전기말 확정급여채무의 현재가치 8,261,398 8,010,686 사외적립자산의 공정가치 (6,530,868) (7,178,235) 재무상태표상 순확정급여부채 1,730,530 832,451 10.2 포괄손익계산서에 반영된 금액 (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 당기근무원가 259,344 778,033 262,475 799,134 순이자원가 43,883 131,649 23,465 70,394 합 계 303,227 909,682 285,940 869,528 총 비용 중 507백만원 (전분기: 457백만원)은 매출원가에 포함되었으며, 369백만원 (전분기: 366백만원)은 판매비와관리비에 포함되었으며, 34백만원 (전분기: 50백만원)은개발비를 포함한 경상개발비에 포 함되었습니다. 10.3 당분기 중 확정기여제도와 관련해 비용으로 인식한 금액 은 108백만원 (전분기: 168백만원)입니다. 11. 우발부채와 약정사항 11.1 당분기말 현재 연결회사는 차입금과 관련하여 대표이사로부터 지급보증을 제공받고 있습니다(주석 9). 11.2 금융기관과의 약정사항 (단위:천원) 구분 금융기관명 당분기말 전기말 한도 사용액 한도 사용액 무역금융 등 KEB하나은행 1,000,000 - 1,000,000 - 한국수출입은행 4,000,000 1,500,000 - - 한국씨티은행 USD 3,500천불 - USD 3,500천불 1,500,000 12. 자본금과 주식발행초과금 당분기말 현재 회사의 발행할 주식의 총수는 100백만주이고, 발행한 주식수는 보통주식 16,510,993주(전기말: 16,510,993주)이며, 1주당 액면금액은 500원입니다. 13. 기타포괄손익누계액 및 기타자본항목 (단위:천원) 구 분 당분기말 전기말 기타포괄손익누계액 해외사업환산손익 (34,632) (3,193,531) 합 계 ( 34,632 ) (3,193,531) 기타자본항목 자기주식처분이익 693,319 693,319 전환권대가 87,141 87,141 지분변동차액 (895,866) (895,866) 합 계 (115,406) (115,406) 14. 이익잉여금 14.1 이익잉여금의 구성내역 (단위:천원) 구 분 당분기말 전기말 법정 적립금(주1) 671,731 556,154 미처분이익잉여금 95,724,803 71,878,759 합 계 96,396,534 72,434,913 (주1) 회사는 상법의 규정에 따라, 자본금의 50%에 달할 때까지 매 결산기마다 현금에 의한 이익배당금의 10% 이상을 이익준비금으로 적립하고 있습니다. 동 이익준비금은 현금으로 배당할 수 없으나 자본전입 또는 결손보전이 가능하며, 자본준비금과 이익준비금의 총액이 자본금의 1.5배를 초과하는 경우 (주주총회의 결의에 따라) 그 초과한 금액 범위에서 자본준비금과 이익준비금을 감액할 수 있습니다. 14.2 배당금 2020년 12월 31일로 종료하는 회계기간에 대한 보통주 주당 배당금 및 총배당금은 각각 70원과 1,155,770천원으로 2021년 4월에 지급되었습니다(전기지급액: 825,550천원). 15. 판매비와관리비 (단위:천원) 구 분 당분기 전분기 3개월 누적 3개월 누적 급 여 1,959,126 6,364,901 1,781,681 5,918,776 퇴직급여 124,105 373,705 120,894 372,169 복리후생비 194,801 577,308 178,004 581,517 운반비 46,870 145,343 33,523 82,082 지급임차료 27,843 83,795 37,143 114,933 지급수수료 286,870 939,084 202,932 686,848 감가상각비 154,712 445,102 141,253 428,722 무형자산상각비 7,153 17,884 127,618 382,809 세금과공과 47,123 104,300 45,570 103,923 광고선전비 (346) 5,150 30,789 67,131 경상개발비 603,694 1,803,026 588,469 1,703,055 기 타 531,243 1,511,888 453,770 1,269,183 합 계 3,983,191 12,371,487 3,741,646 11,711,148 16. 기타수익과 기타비용 (단위:천원) 기타수익 당분기 전분기 3개월 누적 3개월 누",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:14"
+        },
+        {
+          "company": "월덱스",
+          "stock_code": "101160",
+          "corp_code": "00580065",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211112000418",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "- 이자율지표 개혁(2단계 개정) 이자율지표개혁과 관련하여 상각후원가로 측정되는 금융상품의 이자율지표대체시 장부금액이 아닌 유효이자율을 조정하고, 위험회피관계에서 이자율지표대체가 발생한 경우에도 중단없이 위험회피회계를 계속할 수 있도록 하는 등의 예외규정을 포함하고 있습니다. 해당 기준서의 개정이 연결재무제표에 미치는 중요한 영향은 없습니다. 2.1.2 연결회사가 적용하지 않은 제ㆍ개정 기준서 및 해석서 제정 또는 공표되었으나 시행일이 도래하지 않아 적용하지 아니한 제ㆍ개정 기준서 및 해석서는 다음과 같습니다. (1) 기업회계기준서 제1103호 '사업결합' 개정 - 개념체계의 인용 인식할 자산과 부채의 정의를 개정된 재무보고를 위한 개념체계를 참조하도록 개정되었으나, 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 및 해석서 제2121호 '부담금'의 적용범위에 포함되는 부채 및 우발부채에 대해서는 해당 기준서를 적용하도록 예외를 추가하고, 우발자산이 취득일에 인식되지 않는다는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은없을 것으로 예상하고 있습니다. (2) 기업회계기준서 제1016호 '유형자산' 개정 - 의도한 사용 전의 매각금액 기업이 자산을 의도한 방식으로 사용하기 전에 생산된 품목의 판매에서 발생하는 수익을 생산원가와 함께 당기손익으로 인식하도록 요구하며, 유형자산의 취득원가에서차감하는 것을 금지하고 있습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. (3) 기업회계기준서 제1037호 '충당부채, 우발부채 및 우발자산' 개정 - 손실부담계약: 계약이행원가 손실부담계약을 식별할 때 계약이행원가의 범위를 계약 이행을 위한 증분원가와 계약 이행에 직접 관련되는 다른 원가의 배분이라는 점을 명확히 하였습니다. 동 개정사항은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. (4) 한국채택국제회계기준 연차개선 2018-2020 한국채택국제회계기준 연차개선 2018-2020은 2022년 1월 1일 이후 시작하는 회계연도부터 적용되며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인해 연결재무제표에 중요한 영향은 없을 것으로 예상하고 있습니다. ·기업회계기준서 제1101호 '한국채택국제회계기준의 최초 채택': 최초채택기업인 종속기업 ·기업회계기준서 제1109호 '금융상품': 금융부채 제거 목적의 10% 테스트 관련 수수료 ·기업회계기준서 제1116호 '리스': 리스 인센티브 ·기업회계기준서 제1041호 '농립어업': 공정가치 측정 (5) 기업회계기준서 제1001호 '재무제표 표시' 개정 - 부채의 유동/비유동 분류 보고기간말 현재 존재하는 실질적인 권리에 따라 유동 또는 비유동으로 분류되며, 부채의 결제를 연기할 수 있는 권리의 행사가능성이나 경영진의 기대는 고려하지 않습니다. 또한, 부채의 결제에 자기지분상품의 이전도 포함되나, 복합금융상품에서 자기지분상품으로 결제하는 옵션이 지분상품의 정의를 충족하여 부채와 분리하여 인식된경우는 제외됩니다. 동 개정사항은 2023년 1월 1일 이후 시작하는 회계연도부터 적용하며, 조기적용이 허용됩니다. 연결회사는 동 개정으로 인한 연결재무제표의 영향을 검토 중에 있습니다. 2.2 회계정책 분기연결재무제표의 작성에 적용된 유의적 회계정책과 계산방법은 주석 2.1.1에서 설명하는 제ㆍ개정 기준서의 적용으로 인한 변경 및 아래 문단에서 설명하는 사항을 제외하고는 전기 연결재무제표 작성에 적용된 회계정책이나 계산방법과 동일합니다. 2.2.1 법인세비용 중간기간의 법인세비용은 전체 회계연도에 대해서 예상되는 최선의 가중평균연간법인세율, 즉 추정평균연간유효법인세율을 중간기간의 세전이익에 적용하여 계산합니다. 2.3 중요한 회계추정 및 가정 연결회사는 미래에 대하여 추정 및 가정을 하고 있습니다. 추정 및 가정은 지속적으로 평가되며, 과거 경험과 현재의 상황에서 합리적으로 예측가능한 미래의 사건과 같은 다른 요소들을 고려하여 이루어집니다. 이러한 회계추정은 실제 결과와 다를 수도있습니다. 중간연결재무제표 작성시 사용된 중 요한 회계추정 및 가정은 법인세비용을 결정하는데 사용된 추정의 방법을 제외하고는 전기 연결재무제표 작성시 적용된 회계추정 및 가정과 동일합니다. 3. 범주별금융상품 (단위:천원) 당분기말 금융자산 금융부채 상각후원가측정 금융자산 상각후원가측정 금융부채 기 타 합 계 현금및현금성자산 32,826,788 - - - 단기금융자산 21,401,629 - - - 매출채권 26,004,490 - - - 기타유동수취채권 62,770 - - - 기타비유동수취채권 663,087 - - - 장기금융자산 1,187,639 - - - 유동성만기보유국공채 655 - - - 비유동성만기보유국공채 15,820 - - - 매입채무 - 11,053,369 - 11,053,369 기타유동지급채무 - 4,365,197 - 4,365,197 기타비유동지급채무 - 20,000 - 20,000 단기차입금 - 28,377,350 - 28,377,350 유동성장기차입금 - 861,547 - 861,547 장기차입금 - 11,405,573 - 11,405,573 유동성리스부채 - 820,301 - 820,301 리스부채(비유동) - 4,057,741 - 4,057,741 합 계 82,162,879 60,961,078 - 60,961,0",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:14"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 582,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "월덱스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000418",
+          "note_type": "collateral",
+          "raw_amount": "164,930",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "164930",
+          "context_excerpt": "를 포함한 유형자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "월덱스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000418",
+          "note_type": "collateral",
+          "raw_amount": "7,793,597",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "7793597",
+          "context_excerpt": "자산의 대부분은 차입금과 관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말 187,258 7,",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "월덱스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000418",
+          "note_type": "collateral",
+          "raw_amount": "70,817",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "70817",
+          "context_excerpt": "관련하여 담보로 제공되어 있습니다(주석 9). 8. 무형자산 (단위:천원) 구 분 당분기 전분기 기 초 164,930 7,793,597 취 득 70,817 64,573 상 각 (49,174) (402,505) 대 체 - 76,367 환율조정 685 39 분기말 187,258 7,532,072 9.",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "월덱스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000418",
+          "note_type": "collateral",
+          "raw_amount": "732,098",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "732098",
+          "context_excerpt": "72 9. 차입금 (단위:천원) 구 분 당분기말 전기말 유 동 단기차입금 28,377,350 28,232,000 유동성장기차입금 861,547 732,098 비유동 장기차입금 11,405,573 11,356,413 합 계 40,644,470 40,320,511 상기 차입금과 관련하여 담보로 제공된 자",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "월덱스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211112000418",
+          "note_type": "collateral",
+          "raw_amount": "11,405,573",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "11405573",
+          "context_excerpt": "구 분 당분기말 전기말 유 동 단기차입금 28,377,350 28,232,000 유동성장기차입금 861,547 732,098 비유동 장기차입금 11,405,573 11,356,413 합 계 40,644,470 40,320,511 상기 차입금과 관련하여 담보로 제공된 자산의 내역은 다음과 같습니다. (단위:",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/월덱스/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/월덱스/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/월덱스/credit_collateral/woldex_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/월덱스/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/월덱스/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/월덱스/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

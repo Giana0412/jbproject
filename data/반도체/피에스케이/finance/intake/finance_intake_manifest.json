@@ -1,12 +1,235 @@
 {
   "agent": "finance",
-  "status": "SKIPPED_NETWORK_DISABLED",
-  "started_at": "2026-05-26T22:17:37",
-  "ended_at": "2026-05-26T22:17:38",
+  "status": "OK",
+  "created_at": "2026-06-12T17:13:02",
+  "started_at": "2026-06-12T17:10:28",
+  "ended_at": "2026-06-12T17:13:02",
   "company_dir": "psk",
   "company": "피에스케이",
   "field": "반도체",
   "stock_code": "319660",
-  "reason": "data_intake가 --skip-network로 실행되어 DART/주가/KIND 기반 finance_intake를 호출하지 않았습니다. 기존 finance 산출물이 있으면 finance_agent가 직접 읽습니다.",
-  "direct_command_example": "python -m data_intake.finance_intake.runner --mode all --stock 319660 --sector 반도체"
+  "mode": "all",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "start_date": "2021-01-01",
+  "end_date": null,
+  "force_fetch": false,
+  "steps": [
+    {
+      "name": "warning",
+      "status": "OK",
+      "started_at": "2026-06-12T17:10:28",
+      "ended_at": "2026-06-12T17:10:29",
+      "status_detail": "SKIPPED_BROWSER_UNAVAILABLE",
+      "skip_reason": "Chrome browser binary를 찾지 못해 KIND 투자경고 Selenium 수집을 생략합니다. 재무/주가 수집은 계속 진행합니다.",
+      "fallback_csv": "C:\\Agent_6.9\\data\\_global_common\\warning_data.csv"
+    },
+    {
+      "name": "financial",
+      "status": "OK",
+      "started_at": "2026-06-12T17:10:28",
+      "ended_at": "2026-06-12T17:11:40"
+    },
+    {
+      "name": "stock",
+      "status": "OK",
+      "started_at": "2026-06-12T17:10:28",
+      "ended_at": "2026-06-12T17:13:02"
+    }
+  ],
+  "upstream_jb_affiliate_router": {
+    "status": "FOUND",
+    "path": "C:\\Agent_6.9\\data\\반도체\\피에스케이\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "router_policy_version": "jb_affiliate_router_v1.2_dma_connected",
+    "primary_role": "R2_FACILITY_LEASING_FINANCE",
+    "secondary_roles": [],
+    "primary_affiliates": [
+      "JB우리캐피탈"
+    ],
+    "secondary_affiliates": [
+      "전북은행",
+      "광주은행"
+    ],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "joint_review_required": true,
+    "decision_label_scope": "affiliate_routing_only__approval_labels_reserved_for_auditor_and_chair",
+    "router_dma_handoff": {
+      "target_stage": "Auditor Step 3 Policy/Affiliate Fit + Step 4 DMA Reconciliation",
+      "purpose": "0단계 Role prior를 1단계 계열사 routing prior로 연결하여 후속 11개 Intake/Agent 실행 우선순위와 Auditor DMA 조정에 전달",
+      "not_decision_label": true,
+      "upstream_role_priors": {
+        "R1_BANK_CREDIT_SCREENING": 0.0,
+        "R2_FACILITY_LEASING_FINANCE": 0.7333,
+        "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2,
+        "R4_VENTURE_STRATEGIC_INVESTMENT": 0.0667,
+        "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+        "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+      },
+      "affiliate_priors": {
+        "전북은행": 0.1831,
+        "광주은행": 0.1831,
+        "JB우리캐피탈": 0.3521,
+        "JB자산운용": 0.0176,
+        "JB인베스트먼트": 0.007,
+        "JB금융지주": 0.257
+      },
+      "active_affiliates": [
+        "전북은행",
+        "광주은행",
+        "JB우리캐피탈",
+        "JB자산운용",
+        "JB인베스트먼트",
+        "JB금융지주"
+      ],
+      "primary_affiliates": [
+        "JB우리캐피탈"
+      ],
+      "secondary_affiliates": [
+        "전북은행",
+        "광주은행"
+      ],
+      "group_coordinators": [
+        "JB금융지주"
+      ],
+      "quality_inputs": {
+        "upstream_data_coverage": 0.869,
+        "upstream_source_authority_score": 0.55,
+        "router_route_coverage": 1.0,
+        "router_primary_strength": 1.0,
+        "missing_critical_count": 0
+      },
+      "reset_policy": {
+        "forgetting_factor_hint": 0.9,
+        "reset_cycle": "quarterly_or_major_capex_disclosure",
+        "reason": "CAPEX·설비투자·장비 공시가 나오면 role prior를 재평가한다."
+      },
+      "model_space_control": {
+        "prune_if_prior_below": 0.1,
+        "never_prune_if_hard_gate_or_group_risk_triggered": true,
+        "note": "0단계는 role prior만 제공한다. downstream Auditor Step 4에서 agent 품질지표와 결합한다."
+      }
+    },
+    "auditor_handoff": {
+      "use_in_step_1_data_integrity": false,
+      "use_in_step_2_domain_logic": false,
+      "use_in_step_3_policy_affiliate_fit": true,
+      "use_in_step_4_dma_reconciliation": true,
+      "router_output_is_final_decision": false,
+      "upstream_role_priors": {
+        "R1_BANK_CREDIT_SCREENING": 0.0,
+        "R2_FACILITY_LEASING_FINANCE": 0.7333,
+        "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2,
+        "R4_VENTURE_STRATEGIC_INVESTMENT": 0.0667,
+        "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+        "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+      },
+      "router_dma_handoff": {
+        "target_stage": "Auditor Step 3 Policy/Affiliate Fit + Step 4 DMA Reconciliation",
+        "purpose": "0단계 Role prior를 1단계 계열사 routing prior로 연결하여 후속 11개 Intake/Agent 실행 우선순위와 Auditor DMA 조정에 전달",
+        "not_decision_label": true,
+        "upstream_role_priors": {
+          "R1_BANK_CREDIT_SCREENING": 0.0,
+          "R2_FACILITY_LEASING_FINANCE": 0.7333,
+          "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT": 0.2,
+          "R4_VENTURE_STRATEGIC_INVESTMENT": 0.0667,
+          "R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE": 0.0,
+          "R6_GROUP_STRATEGIC_ALLOCATION": 0.0
+        },
+        "affiliate_priors": {
+          "전북은행": 0.1831,
+          "광주은행": 0.1831,
+          "JB우리캐피탈": 0.3521,
+          "JB자산운용": 0.0176,
+          "JB인베스트먼트": 0.007,
+          "JB금융지주": 0.257
+        },
+        "active_affiliates": [
+          "전북은행",
+          "광주은행",
+          "JB우리캐피탈",
+          "JB자산운용",
+          "JB인베스트먼트",
+          "JB금융지주"
+        ],
+        "primary_affiliates": [
+          "JB우리캐피탈"
+        ],
+        "secondary_affiliates": [
+          "전북은행",
+          "광주은행"
+        ],
+        "group_coordinators": [
+          "JB금융지주"
+        ],
+        "quality_inputs": {
+          "upstream_data_coverage": 0.869,
+          "upstream_source_authority_score": 0.55,
+          "router_route_coverage": 1.0,
+          "router_primary_strength": 1.0,
+          "missing_critical_count": 0
+        },
+        "reset_policy": {
+          "forgetting_factor_hint": 0.9,
+          "reset_cycle": "quarterly_or_major_capex_disclosure",
+          "reason": "CAPEX·설비투자·장비 공시가 나오면 role prior를 재평가한다."
+        },
+        "model_space_control": {
+          "prune_if_prior_below": 0.1,
+          "never_prune_if_hard_gate_or_group_risk_triggered": true,
+          "note": "0단계는 role prior만 제공한다. downstream Auditor Step 4에서 agent 품질지표와 결합한다."
+        }
+      },
+      "note": "JB Affiliate Router는 계열사 후보와 공동검토 흐름 및 DMA affiliate prior만 제공한다."
+    }
+  },
+  "finance_router_bridge": {
+    "bridge_version": "finance_intake_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "C:\\Agent_6.9\\data\\반도체\\피에스케이\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "primary_role": "R2_FACILITY_LEASING_FINANCE",
+    "primary_affiliates": [
+      "JB우리캐피탈"
+    ],
+    "secondary_affiliates": [
+      "전북은행",
+      "광주은행"
+    ],
+    "group_coordinators": [
+      "JB금융지주"
+    ],
+    "finance_relevance_score": 0.8,
+    "finance_output_scope": "finance_intake_evidence_only_not_final_decision",
+    "required_finance_evidence_focus": [
+      "매출·영업이익·EBITDA 추세",
+      "영업현금흐름과 잉여현금흐름",
+      "순차입금·총차입금·부채비율",
+      "이자보상배율·OCF/차입금 커버리지",
+      "차입금 만기구조와 단기상환부담",
+      "CAPEX·감가상각·R&D 투자 지속성",
+      "설비투자(CAPEX) 규모와 리스료/원리금 상환재원",
+      "리스부채·고정비 부담과 잔존가치 하락 시 재무여력",
+      "은행여신 관점의 상환능력·담보보완 필요성",
+      "운전자금/시설자금 구분에 따른 차입구조",
+      "그룹 공동검토 시 계열사별 익스포저 중복 가능성",
+      "재무 악화가 은행·캐피탈·투자 계열로 전이될 가능성"
+    ],
+    "auditor_handoff": {
+      "auditor_stage": "4-step",
+      "use_in_step_1_data_integrity": true,
+      "use_in_step_2_domain_logic": true,
+      "use_in_step_3_policy_affiliate_fit": true,
+      "use_in_step_4_dma_reconciliation": true,
+      "not_final_decision": true,
+      "note": "Finance Intake는 Router가 지정한 계열사/Role 맥락을 받아 재무 증거와 품질 신호만 제공한다. 승인/조건부 승인/유보/부결은 Auditor와 Chair에서만 정리한다."
+    }
+  },
+  "decision_label_scope": "finance_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair"
 }

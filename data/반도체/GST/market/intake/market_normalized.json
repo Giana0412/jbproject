@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "GST",
+    "company_dir": "gst",
+    "stock_code": "083450",
+    "ticker": "083450.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 64900.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": 0.018838,
+    "relative_return_vs_benchmark_1m": 0.146237,
+    "return_3m": 1.203735,
+    "relative_return_vs_benchmark_3m": 1.298543,
+    "return_6m": 1.519792,
+    "relative_return_vs_benchmark_6m": 1.415673,
+    "return_12m": 2.578402,
+    "relative_return_vs_benchmark_12m": 2.166404,
+    "ma20_gap": 0.150301,
+    "ma60_gap": 0.444362,
+    "trading_value_ma20": 23731748440.0,
+    "trading_value_ma60": 20635056189.166668,
+    "beta_120d": 1.17965,
+    "corr_120d": 0.666063,
+    "price_to_52w_high": -0.02406,
+    "price_to_52w_low": 2.581678
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": 0.018838,
+      "return_3m": 1.203735,
+      "return_6m": 1.519792,
+      "return_12m": 2.578402
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.146237,
+      "relative_return_vs_benchmark_3m": 1.298543,
+      "relative_return_vs_benchmark_6m": 1.415673,
+      "relative_return_vs_benchmark_12m": 2.166404
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 23731748440.0,
+      "trading_value_ma60": 20635056189.166668
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.17965,
+      "corr_120d": 0.666063
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

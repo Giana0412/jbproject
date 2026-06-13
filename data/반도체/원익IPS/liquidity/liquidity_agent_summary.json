@@ -1,0 +1,44 @@
+{
+  "agent": "liquidity",
+  "status": "LIQUIDITY_AGENT_READY",
+  "created_at": "2026-06-12T20:07:40",
+  "company_dir": "wonik_ips",
+  "company": "원익IPS",
+  "ticker": "240810",
+  "field": "반도체",
+  "domain_label": "caution",
+  "domain_signal": -0.45,
+  "summary": "원익IPS의 Liquidity Agent 판단은 caution입니다. 20일 평균 거래대금은 1,628.9억원, 20일 참여율 기준 편입 가능 금액은 81.4억원, 유동성 소화 압력지수는 66.88입니다. Universe percentile은 확인 필요입니다.",
+  "key_findings": [
+    "Liquidity Intake와 universe rank 기반 유동성 지표가 Agent packet으로 변환되었습니다."
+  ],
+  "key_risks": [
+    "유동성 소화 압력지수 66.88로 단기 편입 부담을 점검해야 합니다."
+  ],
+  "condition_candidates": [
+    "편입 비중 제한 또는 분할 편입 조건 검토"
+  ],
+  "required_followups": [
+    "거래대금은 close × volume proxy로 계산되었으므로 공식 KRX 거래대금 컬럼 확보 시 재검증 권장"
+  ],
+  "dma_inputs": {
+    "data_coverage": 0.9231,
+    "source_authority_score": 0.78,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 1
+  },
+  "quality_checks": {
+    "intake_status_ok": true,
+    "has_adv": true,
+    "has_position_capacity": true,
+    "has_liquidity_absorption": true,
+    "has_literature_liquidity": true,
+    "has_universe_rank": false,
+    "trading_value_proxy_used": true
+  },
+  "input_files": {
+    "liquidity_intake_manifest": "data/반도체/원익IPS/liquidity/intake/liquidity_intake_manifest.json",
+    "liquidity_universe_rank": null
+  }
+}

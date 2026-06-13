@@ -1,0 +1,154 @@
+{
+  "agent": "customer_contract",
+  "company": {
+    "name": "월덱스",
+    "ticker": "101160",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "월덱스의 고객계약·수주·매출채권 회수 분석 결과, 주요 고객 집중도 10.00%, 수주잔고 1.00원, 공급계약 0건를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 neutral, 신호값은 -0.1682입니다.",
+  "domain_label": "neutral",
+  "domain_signal": -0.17,
+  "metric_snapshots": [
+    {
+      "name": "major_customer_dependency",
+      "value": 10.0,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "상위 고객 매출 / 총매출",
+      "source_refs": [
+        "data/반도체/월덱스/customer_contract/intake/customer_contract_yearly_metrics.csv"
+      ],
+      "missing": false,
+      "interpretation": "매출 지속성, 고객 집중도, 수주 가시성, 현금 회수 가능성을 함께 보는 계약·채권 근거"
+    },
+    {
+      "name": "order_backlog",
+      "value": 1.0,
+      "unit": "KRW",
+      "period": "최신/원천 JSON",
+      "formula": "수주잔고 또는 계약잔액",
+      "source_refs": [
+        "data/반도체/월덱스/customer_contract/intake/customer_contract_normalized.json"
+      ],
+      "missing": false,
+      "interpretation": "매출 지속성, 고객 집중도, 수주 가시성, 현금 회수 가능성을 함께 보는 계약·채권 근거"
+    },
+    {
+      "name": "supply_contract_signal",
+      "value": 0.0,
+      "unit": "건",
+      "period": "최근 1년",
+      "formula": "공급계약 공시 및 계약금액/기간",
+      "source_refs": [
+        "data/반도체/월덱스/customer_contract/intake/customer_contract_yearly_metrics.csv"
+      ],
+      "missing": false,
+      "interpretation": "매출 지속성, 고객 집중도, 수주 가시성, 현금 회수 가능성을 함께 보는 계약·채권 근거"
+    },
+    {
+      "name": "receivable_collection_risk",
+      "value": 55464864557.0,
+      "unit": "KRW",
+      "period": "최근 1년",
+      "formula": "매출채권 회전·대손충당금 proxy",
+      "source_refs": [
+        "data/반도체/월덱스/customer_contract/intake/customer_contract_yearly_metrics.csv"
+      ],
+      "missing": false,
+      "interpretation": "매출 지속성, 고객 집중도, 수주 가시성, 현금 회수 가능성을 함께 보는 계약·채권 근거"
+    },
+    {
+      "name": "commercialization_proof",
+      "value": 91.0,
+      "unit": "회",
+      "period": "텍스트/공시 이벤트",
+      "formula": "고객 채택·양산·제품 적용 근거",
+      "source_refs": [
+        "keyword_scan"
+      ],
+      "missing": false,
+      "interpretation": "매출 지속성, 고객 집중도, 수주 가시성, 현금 회수 가능성을 함께 보는 계약·채권 근거"
+    }
+  ],
+  "component_signals": {
+    "major_customer_dependency": {
+      "signal": -0.76,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "order_backlog": {
+      "signal": 0.1,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "supply_contract_signal": {
+      "signal": 0.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "receivable_collection_risk": {
+      "signal": -0.76,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "commercialization_proof": {
+      "signal": 0.76,
+      "direction": "positive",
+      "confidence": 0.76,
+      "evidence_basis": "text_keyword"
+    }
+  },
+  "component_weights": {
+    "major_customer_dependency": 0.21,
+    "order_backlog": 0.2,
+    "supply_contract_signal": 0.19,
+    "receivable_collection_risk": 0.22,
+    "commercialization_proof": 0.18
+  },
+  "key_findings": [
+    "주요 고객 집중도는 10.00%로, 매출 지속성·현금 회수 가능성·사업화 단계를 해석하는 근거입니다.",
+    "수주잔고는 1.00원로, 매출 지속성·현금 회수 가능성·사업화 단계를 해석하는 근거입니다.",
+    "공급계약는 0건로, 매출 지속성·현금 회수 가능성·사업화 단계를 해석하는 근거입니다.",
+    "매출채권 회수 리스크는 554.65억 원로, 매출 지속성·현금 회수 가능성·사업화 단계를 해석하는 근거입니다.",
+    "양산·제품 적용 근거는 91회로, 매출 지속성·현금 회수 가능성·사업화 단계를 해석하는 근거입니다."
+  ],
+  "key_risks": [
+    "매출채권 회수 리스크는 554.65억 원로, 매출이 현금으로 전환되는 속도와 대손 가능성을 함께 봐야 합니다.",
+    "주요 고객 집중도은 10.00%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "수주잔고은 1.00원로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "공급계약은 0건로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "매출채권 회수 리스크은 554.65억 원로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
+  ],
+  "condition_candidates": [
+    "주요 고객별 매출 비중 확인",
+    "수주잔고의 납기·해지조건 확인",
+    "매출채권 연령분석과 대손충당금 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "customer_contract_agent_model",
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
+}

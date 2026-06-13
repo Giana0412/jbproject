@@ -52,15 +52,18 @@ def build_report(company: str, company_dir: str, metrics: dict[str, Any], valida
     football = advanced.get("football_field") or {}
     reverse_dcf = advanced.get("reverse_dcf") or {}
     owner = advanced.get("owner_earnings") or {}
-
+    dilution = metrics.get("dilution", {}) or {}
+    fair_value = metrics.get("fair_value_range", {}) or {}
+    peer_summary = metrics.get("peer_multiples_summary", {}) or {}
     lines = [
         f"# {company} 독립 Valuation Agent 리포트",
         "",
         "## 1. 역할과 차별점",
         "이 보고서는 finance_agent 산출물을 사용하지 않고 Valuation Agent 전용 intake 데이터(DART 재무제표, 주가, 발행주식 수, 피어 데이터, 모델링 가정)만으로 생성한 보조 가치평가 산출물입니다.",
         "업로드한 파이낸셜 모델링 자료는 런타임 원천 데이터로 복사하지 않고 DCF/WACC/Peer/Scenario/Dashboard 워크북 구조와 검증 체계로 코드화했습니다.",
+        "Valuation Agent는 주식추천을 생성하지 않으며, JB 심사 흐름의 domain_label/domain_signal 보조 신호만 제공합니다.",
         "",
-        "## 2. 핵심 결과",
+                "## 2. 핵심 결과",
         f"- WACC: **{pct(wacc.get('wacc'))}**",
         f"- DCF 기업가치(EV): **{_fmt_money(dcf.get('enterprise_value'))}**",
         f"- DCF 지분가치: **{_fmt_money(dcf.get('equity_value'))}**",
@@ -80,19 +83,40 @@ def build_report(company: str, company_dir: str, metrics: dict[str, Any], valida
         f"- ML 보조 가치평가 품질: **{_safe_text(ml.get('label_kr') or ml.get('label'))}** ({_fmt_score(ml.get('composite_score'))})",
         f"- 검증 상태: **{validation.get('status')}**",
         "",
-        "## 3. 자동 생성 워크북 구조",
+
+        "## 3. 희석 분석",
+        f"- 희석률: **{pct(dilution.get('dilution_ratio'))}**",
+        f"- 잠재신주수: **{_safe_text(dilution.get('potential_shares'))}주**",
+        f"- 희석 후 주식수: **{_safe_text(dilution.get('diluted_shares'))}주**",
+        f"- 희석 후 DCF 내재주가: **{_fmt_price(dcf.get('implied_price_diluted'))}**",
+        f"- 희석 후 괴리율: **{pct(dcf.get('upside_downside_diluted_pct'))}**",
+        "",
+
+        "## 4. Peer Multiple 분석",
+        f"- Peer 평균 PER: **{_fmt_multiple(peer_summary.get('peer_avg_per') or peer_summary.get('avg_per'))}**",
+        f"- Peer 평균 PBR: **{_fmt_multiple(peer_summary.get('peer_avg_pbr') or peer_summary.get('avg_pbr'))}**",
+        f"- Peer 평균 EV/EBITDA: **{_fmt_multiple(peer_summary.get('peer_avg_ev_ebitda') or peer_summary.get('avg_ev_ebitda'))}**",
+        f"- Exit Multiple: **{_fmt_multiple(peer_summary.get('exit_multiple'))}**",
+        "",
+
+        "## 5. 적정가 범위",
+        f"- 하단 적정가: **{_fmt_price(fair_value.get('floor_price'))}**",
+        f"- 기준 적정가: **{_fmt_price(fair_value.get('base_price') or fair_value.get('basic_fair_price'))}**",
+        f"- 상단 적정가: **{_fmt_price(fair_value.get('ceiling_price'))}**",
+        "",
+        "## 6. 자동 생성 워크북 구조",
         "- 00_대시보드: 투자자용 요약 카드, 가치평가 핵심 결과, 차트",
         "- 01_사용안내~05_정규재무제표: 출처, 원천 데이터, 전처리 재무제표",
         "- 04_주가_데이터: 종가, 이동평균, 수익률, 드로다운, 롤링 변동성, 거래대금",
         "- 06_핵심비율~10_피어비교: 수익성·안정성·현금흐름·PSR/PER/PBR 상대가치 분석",
         "- 11_ML_보조판단~12_민감도: ML overlay와 DCF 민감도",
         "- 22_종합가치평가~25_데이터수집현황: 가치범위표, 역산 DCF, 오너 이익/EPV, 시장내재 배수, 데이터 수집현황",
-        "- 17_투자자요약~21_품질_커버리지: 투자자용 요약, 208개 Universe, 가치평가 브릿지, 시나리오, 품질 커버리지",
+        "- 17_심사용요약~21_품질_커버리지: JB 심사용 요약, 208개 Universe, 가치평가 브릿지, 시나리오, 품질 커버리지",
         "",
-        "## 4. Chair·대시보드 반영 원칙",
+        "## 7. Chair·대시보드 반영 원칙",
         "Valuation Agent는 기존 5개 에이전트 판단을 대체하지 않고, Chair 최종 리포트의 보조 가치평가 근거와 대시보드 다운로드용 재무모델 산출물로 사용합니다.",
         "",
-        "## 5. 주요 검증/주의사항",
+        "## 8. 주요 검증/주의사항",
     ]
     issues = validation.get("issues") or []
     if issues:

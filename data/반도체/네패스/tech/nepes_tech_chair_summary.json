@@ -1,13 +1,18 @@
 {
   "agent": "tech",
   "summary_version": "tech_compact_chair_v3_prompt_policy_aligned",
-  "created_at": "2026-05-27T09:11:18",
+  "created_at": "2026-06-11T12:34:09",
   "field": "반도체",
   "company": "네패스",
   "company_name": "네패스",
   "company_dir": "nepes",
   "company_slug": "nepes",
-  "opinion": "매수",
+  "opinion": "승인",
+  "tech_review_opinion": "승인",
+  "domain_label": "positive",
+  "domain_signal": 0.65,
+  "stock_recommendation_policy": "Tech Agent는 주식 추천 모듈이 아니므로 매수/보유/매도 라벨을 출력하지 않는다. Chair/Auditor 전달용 opinion은 승인/유보·보완요청/부결 중 하나로만 정규화한다. 이 값은 Tech 전문 신호이며 최종 여신·투자·편입 확정 판단은 Auditor와 Chair가 수행한다.",
+  "decision_boundary_note": "Tech Agent는 기술/IP·사업화 근거를 정리하는 specialist agent이다. 최종 승인, 투자 확정, 여신 실행, 포트폴리오 편입 확정은 수행하지 않는다.",
   "tech_to_value": {
     "tech_agent_raw_score": 100.0,
     "auditor_adjusted_score": 70.0,
@@ -856,7 +861,7 @@
   ],
   "prompt_policy_alignment": {
     "final_tech_score_policy": {
-      "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
+      "description": "JB 심사용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
       "weights": {
         "tech_to_value_bridge": 0.4,
         "ip_evidence_composite": 0.2,
@@ -885,14 +890,14 @@
       }
     },
     "tech_to_value_bridge_prompt": "Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다.\n판단 순서는 다음과 같다.\n1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가?\n2. 양산성과 확장성이 확인되는가?\n3. 고객 채택 또는 매출 전환 가능성을 설명할 수 있는가?\n4. 특허/IP가 방어력, 협상력, 라이선스 가능성, 공급망 지위로 작동할 수 있는가?\n5. R&D와 특허가 단순 투입/산출에 머무르지 않고 상업화 결과로 이어지는가?\n6. CAPEX, 운전자본, 원가율, ASP, 마진, FCFF 등 사업타당성/Valuation 변수와 연결되는가?\n7. CB/BW·유상증자·정부과제·기술이전 등 자금조달/성장투자 신호가 기술사업화와 연결되는가?\n8. 재무 성과와 아직 연결되지 않았다면 어떤 watch point를 추적해야 하는가?\n\n판정 라벨:\n- VALUE_CONVERSION_CONFIRMED: 기술/IP/양산/고객/매출 또는 마진 개선 근거가 다층적으로 확인됨\n- TECH_TO_VALUE_READY: 가치전환 준비도가 높지만 일부 재무성과 확인은 추가 필요\n- COMMERCIALIZATION_WATCH: 기술성은 있으나 고객 채택·양산·매출 전환을 계속 추적해야 함\n- TECH_FINANCE_GAP: 기술/R&D는 있으나 자금소요·희석·현금흐름 부담 대비 사업화 근거가 약함\n- TECH_EVIDENCE_WEAK: 핵심 근거가 부족하거나 특허/IP 품질·출처 신뢰도가 낮음",
-    "investor_output_policy": "개인투자자용 Tech 산출물 작성 원칙:\n- 최상단에는 하나의 최종 Tech 점수와 판정을 제시한다.\n- 보조 점수는 최종 점수의 구성요소로만 제시하고, 서로 다른 결론처럼 보이게 나열하지 않는다.\n- 모든 점수는 최소 1개 이상의 근거와 연결한다.\n- 근거는 Excel 기반 정량 근거, KIPRIS/IP 근거, DART/IR/공시 근거, Tech-to-Value Bridge 근거, Tech Agent 해석 근거로 구분한다.\n- 동일 문장, 동일 수치, 동일 출처에서 반복되는 근거는 1회만 사용한다.\n- 확인 제한이 발생하면 숨기지 말고, 어떤 수집/권한/파일/API가 부족한지 명시한다.\n- “좋다/나쁘다”보다 “무엇은 확인되었고, 무엇은 아직 가치전환 근거가 부족한지”를 분리한다.\n- 최종 결론은 매수/매도 직접 권유가 아니라 Chair Agent가 활용할 기술근거 기반 보조 판단으로 작성한다.",
-    "literature_application_policy": "논문·IB·사업타당성 자료 반영 원칙:\n- Financing Deep Tech / Deep Tech Revolution / Missing Middle 계열 자료의 핵심은 딥테크의 자금공백, 긴 개발주기, 높은 CAPEX, 정보비대칭이다.\n  따라서 기술이 “투자 가능한 기업가치”로 전환되려면 기술성뿐 아니라 양산·고객·자금조달·시장 수요가 함께 확인되어야 한다.\n- R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 intermediate result, 고객 채택·매출·마진은 commercial outcome이라는 구분이다.\n  따라서 R&D 비용이 높다는 이유만으로 높은 점수를 주지 않는다.\n- Market Value and Patent Citations, patent family/citation 계열 연구의 핵심은 특허 건수보다 인용, 패밀리, 권리 범위, 존속/등록 상태 등 특허 품질이 중요하다는 점이다.\n  따라서 KIPRIS/IP Evidence는 count보다 quality와 핵심 제품 연결성을 우선한다.\n- 기술 M&A spillover와 patent-text similarity 연구의 핵심은 기술 유사성/차별성이 시장가치 신호가 될 수 있다는 점이다.\n  따라서 peer similarity, cluster, reference universe 결과는 기술 포지션과 대체가능성 판단에 사용한다.\n- 사업타당성/Financial Modeling/IB 자료의 핵심은 기술 근거가 Sales, COGS, CAPEX, Working Capital, WACC, FCFF, IRR, Valuation narrative로 연결되어야 한다는 점이다.\n  따라서 수익성 기여 점수는 매출·마진·원가·CAPEX·FCF 연결 근거가 있을 때만 높인다.\n- Equity Issues and Offering Dilution, CB/BW/SEO 관련 자료의 핵심은 성장자금과 희석/오버행 리스크를 구분해야 한다는 점이다.\n  따라서 희석성 자금조달은 목적·규모·반복성·기술사업화 연결 근거를 함께 본다.\n- 정부 R&D funding 연구의 핵심은 정부지원 자체보다 기술혁신 역량을 매개로 경영성과 개선에 연결되는지 확인해야 한다는 점이다.\n  따라서 정부과제는 긍정 신호가 될 수 있으나, 제품화·매출화 근거 없이 과대평가하지 않는다.",
-    "data_quality_policy": "데이터 품질 판정 기준:\n- OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨\n- FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨\n- PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요\n- MISSING: 필수 원천 파일 또는 필수 수치가 없음\n- API_PERMISSION_LIMITED: KIPRIS Plus, 뉴스 API, 외부 API 권한/승인 문제로 미수집\n- UNVERIFIED: LLM 또는 2차 요약에는 있으나 원천 근거가 없음\n\n점수 산정 시 OK와 FALLBACK_LOCAL_PROXY는 구분해서 표시한다.\nFALLBACK_LOCAL_PROXY는 사용할 수 있으나, Plus API 기반 claim/citation/family가 없는 경우 IP 품질 점수 상한을 보수적으로 둔다.",
+    "investor_output_policy": "JB 심사용 Tech 산출물 작성 원칙:\n- 최상단에는 하나의 Tech/IP domain_label, domain_signal, IP Evidence Composite, Tech-to-Value 해석을 제시한다.\n- 보조 점수는 최종 점수의 구성요소로만 제시하고, 서로 다른 결론처럼 보이게 나열하지 않는다.\n- 모든 점수는 최소 1개 이상의 근거와 연결한다.\n- 근거는 Excel 기반 정량 근거, KIPRIS/IP 근거, DART/IR/공시 근거, Tech-to-Value Bridge 근거, Tech Agent 해석 근거로 구분한다.\n- 동일 문장, 동일 수치, 동일 출처에서 반복되는 근거는 1회만 사용한다.\n- 확인 제한이 발생하면 숨기지 말고, 어떤 수집/권한/파일/API가 부족한지 명시한다.\n- “좋다/나쁘다”보다 “무엇은 확인되었고, 무엇은 아직 가치전환 근거가 부족한지”를 분리한다.\n- 최종 결론은 승인/조건부 승인/유보·보완요청/부결 직접 결정이 아니라 Auditor와 Chair가 활용할 기술근거 기반 보조 판단으로 작성한다.",
+    "literature_application_policy": "논문·공식자료 반영 원칙:\n- Harhoff, Scherer & Vopel (2003)의 특허가치 연구는 인용, 패밀리, opposition 등이 특허권 가치와 관련될 수 있음을 보여준다.\n  따라서 KIPRIS Plus citation/family는 IP 품질 proxy로 사용하되, citation 수만으로 기술사업화 성공을 단정하지 않는다.\n- OECD Measuring Patent Quality(2013)는 특허 품질을 forward citation, family size, claims, generality 등 다차원 지표로 본다.\n  따라서 patent count보다 청구항·인용·패밀리·권리상태·기술분야 조합을 우선한다.\n- Testoni (2022)의 patent-text analysis 연구는 기술 인수·M&A가 유사 특허 포트폴리오 보유 기업의 시장가치 신호가 될 수 있음을 보여준다.\n  따라서 peer similarity, patent-text similarity, technology cluster는 JB인베스트먼트의 전략투자·회수 가능성 보조 근거로만 사용한다.\n- IFC/Bpifrance Financing Deep Tech(2021)는 딥테크 금융이 기술 식별, 기술검증/첫 파일럿, 첫 상업계약, 초기 상업화, scale-up 단계로 이어진다고 설명한다.\n  따라서 Tech Agent는 특허/IP와 함께 PoC, 양산, 고객사 채택, 제품 적용처, 매출 전환 근거를 단계별로 구분한다.\n- 딥테크 missing middle 논의는 기술은 강하지만 CAPEX·scale-up·상용계약 근거가 부족한 구간에서 자금공백이 발생할 수 있음을 시사한다.\n  따라서 기술성은 높지만 고객/양산/매출 전환이 약하면 TECH_FINANCE_GAP 또는 COMMERCIALIZATION_WATCH로 보수 해석한다.\n- R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 intermediate result, 고객 채택·매출·마진은 commercial outcome이라는 구분이다.\n  따라서 R&D 비용이 높다는 이유만으로 높은 점수를 주지 않는다.\n- 사업타당성/Financial Modeling/IB 해석축은 기술 근거가 Sales, COGS, CAPEX, Working Capital, WACC, FCFF, IRR, Valuation narrative로 연결되어야 한다는 점이다.\n  따라서 수익성 기여 점수는 매출·마진·원가·CAPEX·FCF 연결 근거가 있을 때만 높인다.\n- 희석성 자금조달(CB/BW/유상증자)은 성장투자와 오버행 리스크를 구분한다. 기술사업화 목적이 명확하면 보조 긍정, 운영자금/채무상환 반복이면 watch point로 둔다.",
+    "data_quality_policy": "데이터 품질 판정 기준:\n- OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨\n- BACKFILLED_FROM_KIPRIS_PLUS: 기존 fallback citation/family/claim feature를 KIPRIS Plus API 원천 데이터로 별도 보강한 상태\n- FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨\n- PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요\n- MISSING: 필수 원천 파일 또는 필수 수치가 없음\n- API_PERMISSION_LIMITED: KIPRIS Plus, 뉴스 API, 외부 API 권한/승인 문제로 미수집\n- UNVERIFIED: LLM 또는 2차 요약에는 있으나 원천 근거가 없음\n\n점수 산정 시 OK와 FALLBACK_LOCAL_PROXY는 구분해서 표시한다.\nFALLBACK_LOCAL_PROXY는 사용할 수 있으나, Plus API 기반 claim/citation/family가 없는 경우 IP 품질 점수 상한을 보수적으로 둔다.",
     "capital_and_dilution_policy": "딥테크 자금조달·희석 리스크 해석 원칙:\n- CB/BW, 유상증자, 정부과제, 기술이전은 Tech Agent의 핵심 기술점수에 직접 과대 반영하지 않고 투자 지속성·사업화 가능성의 보조 신호로 사용한다.\n- CB/BW 발행잔액/시가총액, 전환가액/현재주가, 최근 1년 메자닌 발행, 최근 2년 유상증자 횟수, 증자규모/기존주식수, 3자배정/주주배정 여부는 희석·오버행 watch point로 분리한다.\n- 희석성 자금조달이라도 시설투자, R&D, 양산, 고객사 대응 CAPEX처럼 기술사업화 목적이 명확하면 GROWTH_FINANCING 후보로 본다.\n- 운영자금/채무상환 목적이 반복되고 기술사업화 근거가 약하면 DILUTION_WATCH, OVERHANG_RISK, CASH_BURN_RISK 후보로 본다.\n- 이 항목은 Chair/Finance/Valuation Agent와 연결될 보조 레이어이며, Tech 점수에서는 투자 지속성과 Tech-to-Value Bridge 조정 근거로만 사용한다.",
     "evidence_dedup_policy": "중복 제거 기준:\n- 같은 파일/같은 지표/같은 숫자가 반복되면 한 번만 사용한다.\n- 특허 건수, 청구항 수, 등록률, 존속률, 인용, 패밀리처럼 같은 의미의 수치가 여러 파일에 있으면 최신 공통 feature json 또는 IP Evidence Composite를 우선한다.\n- Excel 템플릿 항목은 실제 기업별 content, metric_value, source_text, evidence가 있는 행만 근거로 사용한다.\n- 뉴스/설명 문장보다 CSV·JSON·KIPRIS·Excel·DART에서 직접 나온 수치를 우선한다.\n- agent_output_unverified, self_generated, 추정 문장은 핵심 점수 근거로 쓰지 않는다.\n- 동일 특허가 원천 CSV와 normalized CSV에 중복 존재하면 원천 CSV 1건으로 본다.\n- 고객사/수주/양산/정부과제/기술이전은 같은 사건을 여러 기사에서 반복 언급해도 1건으로 본다."
   },
   "final_tech_score_policy": {
-    "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
+    "description": "JB 심사용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
     "weights": {
       "tech_to_value_bridge": 0.4,
       "ip_evidence_composite": 0.2,
@@ -938,7 +943,7 @@
     "company_name": "네패스",
     "field": "반도체",
     "status": "OK",
-    "created_at": "2026-05-27T09:07:46",
+    "created_at": "2026-06-04T01:45:08",
     "weights": {
       "legal_stability": 0.25,
       "claim_defense": 0.3,
@@ -1032,10 +1037,10 @@
     "tech_investor_scorecard_md": "data/반도체/네패스/tech/nepes_tech_investor_scorecard.md"
   },
   "ip_evidence_bridge_adjustment_status": "APPLIED",
-  "ip_evidence_bridge_adjustment_applied_at": "2026-05-27T09:12:03",
+  "ip_evidence_bridge_adjustment_applied_at": "2026-06-11T12:34:11",
   "tech_investor_view": {
     "version": "tech-investor-scorecard-v2",
-    "generated_at": "2026-05-27T09:12:54",
+    "generated_at": "2026-06-11T12:34:13",
     "company_slug": "nepes",
     "company_name": "네패스",
     "final_tech_investor_score": 75.52,
@@ -1045,7 +1050,7 @@
       "threshold": 68.0
     },
     "score_policy": {
-      "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
+      "description": "JB 심사용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
       "weights": {
         "tech_to_value_bridge": 0.4,
         "ip_evidence_composite": 0.2,
@@ -1069,7 +1074,7 @@
     },
     "prompt_policy_alignment": {
       "final_score_policy": {
-        "description": "개인투자자용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
+        "description": "JB 심사용 최종 Tech 점수는 기술-사업화 연결 가능성, IP 품질, Excel/DART 정량 근거, 근거 신뢰도, 딥테크 성장투자 지속성을 하나로 합성한다.",
         "weights": {
           "tech_to_value_bridge": 0.4,
           "ip_evidence_composite": 0.2,
@@ -1107,9 +1112,9 @@
         "investment_continuity": "투자 지속성"
       },
       "tech_to_value_bridge_prompt": "Tech-to-Value Bridge는 기술이 실제 기업가치로 연결될 가능성을 평가한다.\n판단 순서는 다음과 같다.\n1. 기술/IP 근거가 실제 제품·공정·고객 채택과 연결되는가?\n2. 양산성과 확장성이 확인되는가?\n3. 고객 채택 또는 매출 전환 가능성을 설명할 수 있는가?\n4. 특허/IP가 방어력, 협상력, 라이선스 가능성, 공급망 지위로 작동할 수 있는가?\n5. R&D와 특허가 단순 투입/산출에 머무르지 않고 상업화 결과로 이어지는가?\n6. CAPEX, 운전자본, 원가율, ASP, 마진, FCFF 등 사업타당성/Valuation 변수와 연결되는가?\n7. CB/BW·유상증자·정부과제·기술이전 등 자금조달/성장투자 신호가 기술사업화와 연결되는가?\n8. 재무 성과와 아직 연결되지 않았다면 어떤 watch point를 추적해야 하는가?\n\n판정 라벨:\n- VALUE_CONVERSION_CONFIRMED: 기술/IP/양산/고객/매출 또는 마진 개선 근거가 다층적으로 확인됨\n- TECH_TO_VALUE_READY: 가치전환 준비도가 높지만 일부 재무성과 확인은 추가 필요\n- COMMERCIALIZATION_WATCH: 기술성은 있으나 고객 채택·양산·매출 전환을 계속 추적해야 함\n- TECH_FINANCE_GAP: 기술/R&D는 있으나 자금소요·희석·현금흐름 부담 대비 사업화 근거가 약함\n- TECH_EVIDENCE_WEAK: 핵심 근거가 부족하거나 특허/IP 품질·출처 신뢰도가 낮음",
-      "investor_output_policy": "개인투자자용 Tech 산출물 작성 원칙:\n- 최상단에는 하나의 최종 Tech 점수와 판정을 제시한다.\n- 보조 점수는 최종 점수의 구성요소로만 제시하고, 서로 다른 결론처럼 보이게 나열하지 않는다.\n- 모든 점수는 최소 1개 이상의 근거와 연결한다.\n- 근거는 Excel 기반 정량 근거, KIPRIS/IP 근거, DART/IR/공시 근거, Tech-to-Value Bridge 근거, Tech Agent 해석 근거로 구분한다.\n- 동일 문장, 동일 수치, 동일 출처에서 반복되는 근거는 1회만 사용한다.\n- 확인 제한이 발생하면 숨기지 말고, 어떤 수집/권한/파일/API가 부족한지 명시한다.\n- “좋다/나쁘다”보다 “무엇은 확인되었고, 무엇은 아직 가치전환 근거가 부족한지”를 분리한다.\n- 최종 결론은 매수/매도 직접 권유가 아니라 Chair Agent가 활용할 기술근거 기반 보조 판단으로 작성한다.",
-      "literature_application_policy": "논문·IB·사업타당성 자료 반영 원칙:\n- Financing Deep Tech / Deep Tech Revolution / Missing Middle 계열 자료의 핵심은 딥테크의 자금공백, 긴 개발주기, 높은 CAPEX, 정보비대칭이다.\n  따라서 기술이 “투자 가능한 기업가치”로 전환되려면 기술성뿐 아니라 양산·고객·자금조달·시장 수요가 함께 확인되어야 한다.\n- R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 intermediate result, 고객 채택·매출·마진은 commercial outcome이라는 구분이다.\n  따라서 R&D 비용이 높다는 이유만으로 높은 점수를 주지 않는다.\n- Market Value and Patent Citations, patent family/citation 계열 연구의 핵심은 특허 건수보다 인용, 패밀리, 권리 범위, 존속/등록 상태 등 특허 품질이 중요하다는 점이다.\n  따라서 KIPRIS/IP Evidence는 count보다 quality와 핵심 제품 연결성을 우선한다.\n- 기술 M&A spillover와 patent-text similarity 연구의 핵심은 기술 유사성/차별성이 시장가치 신호가 될 수 있다는 점이다.\n  따라서 peer similarity, cluster, reference universe 결과는 기술 포지션과 대체가능성 판단에 사용한다.\n- 사업타당성/Financial Modeling/IB 자료의 핵심은 기술 근거가 Sales, COGS, CAPEX, Working Capital, WACC, FCFF, IRR, Valuation narrative로 연결되어야 한다는 점이다.\n  따라서 수익성 기여 점수는 매출·마진·원가·CAPEX·FCF 연결 근거가 있을 때만 높인다.\n- Equity Issues and Offering Dilution, CB/BW/SEO 관련 자료의 핵심은 성장자금과 희석/오버행 리스크를 구분해야 한다는 점이다.\n  따라서 희석성 자금조달은 목적·규모·반복성·기술사업화 연결 근거를 함께 본다.\n- 정부 R&D funding 연구의 핵심은 정부지원 자체보다 기술혁신 역량을 매개로 경영성과 개선에 연결되는지 확인해야 한다는 점이다.\n  따라서 정부과제는 긍정 신호가 될 수 있으나, 제품화·매출화 근거 없이 과대평가하지 않는다.",
-      "data_quality_policy": "데이터 품질 판정 기준:\n- OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨\n- FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨\n- PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요\n- MISSING: 필수 원천 파일 또는 필수 수치가 없음\n- API_PERMISSION_LIMITED: KIPRIS Plus, 뉴스 API, 외부 API 권한/승인 문제로 미수집\n- UNVERIFIED: LLM 또는 2차 요약에는 있으나 원천 근거가 없음\n\n점수 산정 시 OK와 FALLBACK_LOCAL_PROXY는 구분해서 표시한다.\nFALLBACK_LOCAL_PROXY는 사용할 수 있으나, Plus API 기반 claim/citation/family가 없는 경우 IP 품질 점수 상한을 보수적으로 둔다.",
+      "investor_output_policy": "JB 심사용 Tech 산출물 작성 원칙:\n- 최상단에는 하나의 Tech/IP domain_label, domain_signal, IP Evidence Composite, Tech-to-Value 해석을 제시한다.\n- 보조 점수는 최종 점수의 구성요소로만 제시하고, 서로 다른 결론처럼 보이게 나열하지 않는다.\n- 모든 점수는 최소 1개 이상의 근거와 연결한다.\n- 근거는 Excel 기반 정량 근거, KIPRIS/IP 근거, DART/IR/공시 근거, Tech-to-Value Bridge 근거, Tech Agent 해석 근거로 구분한다.\n- 동일 문장, 동일 수치, 동일 출처에서 반복되는 근거는 1회만 사용한다.\n- 확인 제한이 발생하면 숨기지 말고, 어떤 수집/권한/파일/API가 부족한지 명시한다.\n- “좋다/나쁘다”보다 “무엇은 확인되었고, 무엇은 아직 가치전환 근거가 부족한지”를 분리한다.\n- 최종 결론은 승인/조건부 승인/유보·보완요청/부결 직접 결정이 아니라 Auditor와 Chair가 활용할 기술근거 기반 보조 판단으로 작성한다.",
+      "literature_application_policy": "논문·공식자료 반영 원칙:\n- Harhoff, Scherer & Vopel (2003)의 특허가치 연구는 인용, 패밀리, opposition 등이 특허권 가치와 관련될 수 있음을 보여준다.\n  따라서 KIPRIS Plus citation/family는 IP 품질 proxy로 사용하되, citation 수만으로 기술사업화 성공을 단정하지 않는다.\n- OECD Measuring Patent Quality(2013)는 특허 품질을 forward citation, family size, claims, generality 등 다차원 지표로 본다.\n  따라서 patent count보다 청구항·인용·패밀리·권리상태·기술분야 조합을 우선한다.\n- Testoni (2022)의 patent-text analysis 연구는 기술 인수·M&A가 유사 특허 포트폴리오 보유 기업의 시장가치 신호가 될 수 있음을 보여준다.\n  따라서 peer similarity, patent-text similarity, technology cluster는 JB인베스트먼트의 전략투자·회수 가능성 보조 근거로만 사용한다.\n- IFC/Bpifrance Financing Deep Tech(2021)는 딥테크 금융이 기술 식별, 기술검증/첫 파일럿, 첫 상업계약, 초기 상업화, scale-up 단계로 이어진다고 설명한다.\n  따라서 Tech Agent는 특허/IP와 함께 PoC, 양산, 고객사 채택, 제품 적용처, 매출 전환 근거를 단계별로 구분한다.\n- 딥테크 missing middle 논의는 기술은 강하지만 CAPEX·scale-up·상용계약 근거가 부족한 구간에서 자금공백이 발생할 수 있음을 시사한다.\n  따라서 기술성은 높지만 고객/양산/매출 전환이 약하면 TECH_FINANCE_GAP 또는 COMMERCIALIZATION_WATCH로 보수 해석한다.\n- R&D와 특허 관련 연구의 핵심은 R&D는 effort, 특허는 intermediate result, 고객 채택·매출·마진은 commercial outcome이라는 구분이다.\n  따라서 R&D 비용이 높다는 이유만으로 높은 점수를 주지 않는다.\n- 사업타당성/Financial Modeling/IB 해석축은 기술 근거가 Sales, COGS, CAPEX, Working Capital, WACC, FCFF, IRR, Valuation narrative로 연결되어야 한다는 점이다.\n  따라서 수익성 기여 점수는 매출·마진·원가·CAPEX·FCF 연결 근거가 있을 때만 높인다.\n- 희석성 자금조달(CB/BW/유상증자)은 성장투자와 오버행 리스크를 구분한다. 기술사업화 목적이 명확하면 보조 긍정, 운영자금/채무상환 반복이면 watch point로 둔다.",
+      "data_quality_policy": "데이터 품질 판정 기준:\n- OK: 원천 파일/공식 출처가 있고 수치·기간·단위·회사명이 확인됨\n- BACKFILLED_FROM_KIPRIS_PLUS: 기존 fallback citation/family/claim feature를 KIPRIS Plus API 원천 데이터로 별도 보강한 상태\n- FALLBACK_LOCAL_PROXY: API는 없지만 기업별 CSV/Excel/DART 등 로컬 원천으로 대체 산출됨\n- PARTIAL: 일부 항목은 확인되지만 claim/citation/family/customer/adoption 등 핵심 보강 필요\n- MISSING: 필수 원천 파일 또는 필수 수치가 없음\n- API_PERMISSION_LIMITED: KIPRIS Plus, 뉴스 API, 외부 API 권한/승인 문제로 미수집\n- UNVERIFIED: LLM 또는 2차 요약에는 있으나 원천 근거가 없음\n\n점수 산정 시 OK와 FALLBACK_LOCAL_PROXY는 구분해서 표시한다.\nFALLBACK_LOCAL_PROXY는 사용할 수 있으나, Plus API 기반 claim/citation/family가 없는 경우 IP 품질 점수 상한을 보수적으로 둔다.",
       "capital_and_dilution_policy": "딥테크 자금조달·희석 리스크 해석 원칙:\n- CB/BW, 유상증자, 정부과제, 기술이전은 Tech Agent의 핵심 기술점수에 직접 과대 반영하지 않고 투자 지속성·사업화 가능성의 보조 신호로 사용한다.\n- CB/BW 발행잔액/시가총액, 전환가액/현재주가, 최근 1년 메자닌 발행, 최근 2년 유상증자 횟수, 증자규모/기존주식수, 3자배정/주주배정 여부는 희석·오버행 watch point로 분리한다.\n- 희석성 자금조달이라도 시설투자, R&D, 양산, 고객사 대응 CAPEX처럼 기술사업화 목적이 명확하면 GROWTH_FINANCING 후보로 본다.\n- 운영자금/채무상환 목적이 반복되고 기술사업화 근거가 약하면 DILUTION_WATCH, OVERHANG_RISK, CASH_BURN_RISK 후보로 본다.\n- 이 항목은 Chair/Finance/Valuation Agent와 연결될 보조 레이어이며, Tech 점수에서는 투자 지속성과 Tech-to-Value Bridge 조정 근거로만 사용한다.",
       "evidence_dedup_policy": "중복 제거 기준:\n- 같은 파일/같은 지표/같은 숫자가 반복되면 한 번만 사용한다.\n- 특허 건수, 청구항 수, 등록률, 존속률, 인용, 패밀리처럼 같은 의미의 수치가 여러 파일에 있으면 최신 공통 feature json 또는 IP Evidence Composite를 우선한다.\n- Excel 템플릿 항목은 실제 기업별 content, metric_value, source_text, evidence가 있는 행만 근거로 사용한다.\n- 뉴스/설명 문장보다 CSV·JSON·KIPRIS·Excel·DART에서 직접 나온 수치를 우선한다.\n- agent_output_unverified, self_generated, 추정 문장은 핵심 점수 근거로 쓰지 않는다.\n- 동일 특허가 원천 CSV와 normalized CSV에 중복 존재하면 원천 CSV 1건으로 본다.\n- 고객사/수주/양산/정부과제/기술이전은 같은 사건을 여러 기사에서 반복 언급해도 1건으로 본다.",
       "evidence_source_priority": [
@@ -1227,7 +1232,7 @@
           "score": 82.0,
           "evidence_count": 8,
           "claim_count": 4,
-          "patent_count": 425,
+          "patent_count": 830,
           "excel_coverage_ratio": 1.0
         }
       },
@@ -1395,12 +1400,12 @@
     "agent": "tech_intake",
     "artifact": "tech_intake_value_evidence_bridge",
     "version": "value_evidence_bridge_v2_url_fallback_batch_ready",
-    "created_at": "2026-05-27T09:14:49",
+    "created_at": "2026-06-11T12:34:50",
     "field": "반도체",
     "company": "네패스",
     "company_dir": "nepes",
     "company_slug": "nepes",
-    "source_document_count": 182,
+    "source_document_count": 197,
     "source_documents": [
       {
         "source_group": "KIPRIS",
@@ -1668,6 +1673,12 @@
       },
       {
         "source_group": "KIPRIS",
+        "source_file": "data/반도체/네패스/tech/nepes_tech_ip_evidence_composite_backfilled.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
         "source_file": "data/반도체/네패스/tech/nepes_tech_ip_family_features.json",
         "detected_url_count": 1,
         "fallback_url_count": 0
@@ -1809,6 +1820,18 @@
         "source_file": "data/반도체/네패스/tech/tech.json",
         "detected_url_count": 2,
         "fallback_url_count": 0
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/네패스/tech/tech_agent_packet_backfilled.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/네패스/tech/tech_agent_packet_backfilled.md",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
       },
       {
         "source_group": "TECH_OUTPUT",
@@ -2010,6 +2033,12 @@
       },
       {
         "source_group": "KIPRIS",
+        "source_file": "data/반도체/네패스/tech/tech_ip_citation_features_backfilled.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
         "source_file": "data/반도체/네패스/tech/tech_ip_claim_features.json",
         "detected_url_count": 0,
         "fallback_url_count": 4
@@ -2017,6 +2046,12 @@
       {
         "source_group": "KIPRIS",
         "source_file": "data/반도체/네패스/tech/tech_ip_evidence_composite.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/네패스/tech/tech_ip_evidence_composite_backfilled.json",
         "detected_url_count": 0,
         "fallback_url_count": 4
       },
@@ -2035,6 +2070,12 @@
       {
         "source_group": "TECH_OUTPUT",
         "source_file": "data/반도체/네패스/tech/tech_ip_ml.json",
+        "detected_url_count": 0,
+        "fallback_url_count": 2
+      },
+      {
+        "source_group": "TECH_OUTPUT",
+        "source_file": "data/반도체/네패스/tech/tech_jb_bridge_input_backfilled.json",
         "detected_url_count": 0,
         "fallback_url_count": 2
       },
@@ -2189,6 +2230,12 @@
         "fallback_url_count": 4
       },
       {
+        "source_group": "KIPRIS",
+        "source_file": "data/반도체/네패스/tech/source/네패스_kipris_plus_citations_backfill_normalized.csv",
+        "detected_url_count": 0,
+        "fallback_url_count": 4
+      },
+      {
         "source_group": "TECH_OUTPUT",
         "source_file": "data/반도체/네패스/tech/_template_refs/tech_template.xlsx",
         "detected_url_count": 0,
@@ -2319,48 +2366,6 @@
         "source_file": "data/반도체/네패스/valuation/intake/financials_normalized.csv",
         "detected_url_count": 0,
         "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/네패스/valuation/intake/peer_multiples.csv",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/네패스/valuation/intake/price_history.csv",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/네패스/valuation/intake/relative_valuation_inputs.json",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/네패스/valuation/intake/shares_outstanding.csv",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/네패스/valuation/intake/valuation_assumptions.csv",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/네패스/valuation/intake/valuation_assumptions.json",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
-      },
-      {
-        "source_group": "VALUATION",
-        "source_file": "data/반도체/네패스/valuation/intake/valuation_intake_manifest.json",
-        "detected_url_count": 0,
-        "fallback_url_count": 5
       }
     ],
     "source_url_map": {
@@ -2483,7 +2488,6 @@
       "IR_HOMEPAGE": {
         "detected_urls": [
           "https://www.nepes.co.kr",
-          "http://www.nepesrua.co.kr",
           "http://www.nepes.co.kr",
           "https://www.nepes.co.kr/kr/business/semiconductor/overview.php",
           "https://www.nepes.co.kr/kr/business/semiconductor/plp.php",
@@ -2502,6 +2506,7 @@
           "https://www.nepes.co.kr/kr/ir/ir_news.php?bgu=view&idx=1137",
           "https://www.nepes.co.kr/kr/business/intro.php",
           "https://www.nepes.co.kr/kr/business/energy/smart_film.php",
+          "https://www.nepes.co.kr/kr/rnd/advanced_materials.php",
           "http://www.w3.org/2001/XMLSchema-instance",
           "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+IR",
           "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%EA%B8%B0%EC%97%85%EC%86%8C%EA%B0%9C+IR+%EC%9E%90%EB%A3%8C",
@@ -2515,6 +2520,7 @@
           "http://plus.kipris.or.kr/openapi/fileToss.jsp?arg=6c650beb4cee9ce4122b704b88878c93f6548c790985d9b42df3b696cb0bd420628364929a7eeeebfe825a6a229a6517dc933a022c3933651a90fed613eac47cfdf019f60b965c6c",
           "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+KIPRIS+%ED%8A%B9%ED%97%88",
           "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%8A%B9%ED%97%88+%EC%B2%AD%EA%B5%AC%ED%95%AD+%EC%9D%B8%EC%9A%A9+%ED%8C%A8%EB%B0%80%EB%A6%AC",
+          "http://www.nepesrua.co.kr",
           "https://www.google.com/search?q=%EB%84%A4%ED%8C%A8%EC%8A%A4+%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EA%B8%B0%EC%88%A0+%EC%A0%9C%ED%92%88"
         ],
         "fallback_urls": [
@@ -2580,7 +2586,9 @@
         "fallback_urls": []
       },
       "VALUATION": {
-        "detected_urls": [],
+        "detected_urls": [
+          "http://data.krx.co.kr/comm/fileDn/GenerateOTP/generate.cmd"
+        ],
         "fallback_urls": [
           "https://dart.fss.or.kr/",
           "https://finance.naver.com/",

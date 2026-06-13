@@ -61,6 +61,15 @@ except Exception:  # pragma: no cover - script fallback
         path.write_text(text, encoding="utf-8")
         return path
 
+try:
+    from .decision_labels import sanitize_tech_payload
+except Exception:  # pragma: no cover - script fallback
+    try:
+        from tech_agent.decision_labels import sanitize_tech_payload
+    except Exception:
+        def sanitize_tech_payload(payload):
+            return payload
+
 
 try:  # prompt/rubric policy is the single source of truth for deterministic outputs too.
     from .prompts import (
@@ -1007,6 +1016,7 @@ def apply_investor_tech_view_saved_files(
     if not isinstance(summary, dict):
         summary = {}
     merged_summary = merge_investor_scorecard_into_summary(summary, scorecard)
+    merged_summary = sanitize_tech_payload(merged_summary)
     merged_summary.setdefault("summary_files", {})["tech_investor_scorecard_json"] = rel_project_path(scorecard_json_path)
     merged_summary.setdefault("summary_files", {})["tech_investor_scorecard_md"] = rel_project_path(scorecard_md_path)
 

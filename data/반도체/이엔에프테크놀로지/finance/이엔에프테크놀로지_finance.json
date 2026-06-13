@@ -1,23 +1,192 @@
 {
   "agent": "finance",
-  "company_name": "이엔에프테크놀로지",
-  "industry_type": "deeptech_semiconductor",
-  "summary": "이엔에프테크놀로지는 2023년 매출이 감소했으나 2024년 소폭 반등하며 역성장에서 벗어나는 모습을 보였습니다. 2023년 순이익이 큰 폭의 적자를 기록했으나 2024년 흑자전환에 성공하며 수익성이 개선될 가능성을 시사합니다. 다만, 부채비율이 80% 수준으로 높은 편이며, 최근 1개월 주가 변동성이 확대되는 양상입니다.",
-  "key_thesis": [
-    "2024년 매출성장률이 1.33%로 소폭 반등하며 이전의 역성장에서 벗어나는 흐름을 보였습니다.",
-    "2023년 큰 폭의 순이익 적자 이후 2024년 297억원의 순이익을 기록하며 흑자전환에 성공했습니다.",
-    "2024년 영업이익률이 10.19%로 2023년 4.30% 대비 크게 개선되었습니다.",
-    "2024년 ROE가 7.41%로 2023년 -6.35% 대비 개선되었으나 여전히 낮은 수준입니다.",
-    "2024년 FCF가 193억원을 기록하며 2023년 -553억원의 적자에서 흑자전환했습니다.",
-    "2025년 9월 기준 연수익률이 236.36%로 매우 높은 상승률을 기록했습니다.",
-    "2025년 연간 MDD가 -17.51%로 이전 연도 대비 크게 개선되었습니다."
+  "company": {
+    "name": "이엔에프테크놀로지",
+    "ticker": "102710",
+    "field": "반도체"
+  },
+  "as_of": "2026-06-13",
+  "summary": "이엔에프테크놀로지의 재무 안정성·상환능력 분석 결과, 매출성장률 15.19%, 영업이익률 14.58%, 이자보상배율 6.87배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.396입니다.",
+  "domain_label": "positive",
+  "domain_signal": 0.4,
+  "metric_snapshots": [
+    {
+      "name": "sales_growth",
+      "value": 15.19,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "최근 매출 성장률 또는 전년 대비 매출 변화율",
+      "source_refs": [
+        "data/반도체/이엔에프테크놀로지/finance/이엔에프테크놀로지_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "operating_margin",
+      "value": 14.58,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "영업이익 / 매출액",
+      "source_refs": [
+        "data/반도체/이엔에프테크놀로지/finance/이엔에프테크놀로지_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "interest_coverage",
+      "value": 6.87,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업이익 / 이자비용",
+      "source_refs": [
+        "data/반도체/이엔에프테크놀로지/finance/이엔에프테크놀로지_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "ocf_coverage",
+      "value": 0.03,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "영업현금흐름 / 이자성차입금",
+      "source_refs": [
+        "data/반도체/이엔에프테크놀로지/finance/이엔에프테크놀로지_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "debt_ratio",
+      "value": 62.16,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "부채총계 / 자본총계",
+      "source_refs": [
+        "data/반도체/이엔에프테크놀로지/finance/이엔에프테크놀로지_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "current_ratio",
+      "value": 125.59,
+      "unit": "%",
+      "period": "최근 1년",
+      "formula": "유동자산 / 유동부채",
+      "source_refs": [
+        "data/반도체/이엔에프테크놀로지/finance/이엔에프테크놀로지_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    },
+    {
+      "name": "net_debt_ebitda",
+      "value": 5.18,
+      "unit": "배",
+      "period": "최근 1년",
+      "formula": "순차입금 / EBITDA",
+      "source_refs": [
+        "data/반도체/이엔에프테크놀로지/finance/이엔에프테크놀로지_재무.csv"
+      ],
+      "missing": false,
+      "interpretation": "재무 안정성·상환능력 판단용 수치로, 같은 기간의 수익성·현금흐름·레버리지 지표와 함께 해석해야 함"
+    }
+  ],
+  "component_signals": {
+    "sales_growth": {
+      "signal": 1.0,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "operating_margin": {
+      "signal": 0.99,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "interest_coverage": {
+      "signal": 0.88,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "ocf_coverage": {
+      "signal": 0.01,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "debt_ratio": {
+      "signal": 0.53,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "current_ratio": {
+      "signal": 0.25,
+      "direction": "positive",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    },
+    "net_debt_ebitda": {
+      "signal": -0.62,
+      "direction": "negative",
+      "confidence": 0.94,
+      "evidence_basis": "csv_json_numeric"
+    }
+  },
+  "component_weights": {
+    "sales_growth": 0.12,
+    "operating_margin": 0.13,
+    "interest_coverage": 0.15,
+    "ocf_coverage": 0.16,
+    "debt_ratio": 0.15,
+    "current_ratio": 0.14,
+    "net_debt_ebitda": 0.15
+  },
+  "key_findings": [
+    "매출성장률은 15.19%, 영업이익률은 14.58%로, 외형 성장과 본업 수익성이 동시에 양수인지 확인할 수 있습니다.",
+    "이자보상배율은 6.87배로, 영업이익이 이자비용을 어느 정도 흡수하는지 보여줍니다.",
+    "영업현금흐름/이자성차입금은 0.03배로, 회계상 이익이 아니라 현금흐름으로 차입 부담을 감당하는 정도를 보여줍니다.",
+    "부채비율은 62.16%, 유동비율은 125.59%로, 장기 레버리지와 단기 지급여력을 동시에 봐야 하는 구조입니다.",
+    "순차입금/EBITDA는 5.18배로, 영업창출력 대비 차입금 회수 부담을 나타냅니다."
   ],
   "key_risks": [
-    "부채비율이 2023년 79.83%에서 2024년 80.26%로 높은 수준을 유지하고 있어 재무 건전성에 대한 우려가 있습니다.",
-    "2023년 이자보상배율이 1.50배로 낮아 이자 지급 능력이 불안정했으나, 2024년 4.16배로 개선되었습니다.",
-    "최근 1개월 주가 데이터에서 2025년 9월 12일 5.89% 상승 후 9월 26일 -2.04% 하락하는 등 변동성이 관찰됩니다.",
-    "2024년 매출 대비 R&D 비중은 2.96%로, 딥테크 기업으로서의 성장 동력 확보를 위한 지속적인 R&D 투자가 필요합니다.",
-    "2025년 9월 기준 PSR이 8.34로 높은 편이며, 이는 현재 주가가 미래 성장성에 대한 기대감을 반영하고 있음을 시사합니다."
+    "영업현금흐름/이자성차입금은 0.03배로 낮아 현금 상환재원보다 차환 계획 확인이 중요합니다.",
+    "순차입금/EBITDA는 5.18배로, 영업창출력 대비 차입금 회수기간이 길어질 수 있습니다.",
+    "매출성장률은 15.19%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "영업이익률은 14.58%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+    "이자보상배율은 6.87배로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다."
   ],
-  "warning_note": null
+  "condition_candidates": [
+    "차입금 만기구조와 1년 내 상환부담 확인",
+    "영업현금흐름과 이자보상배율의 원천 주석 대조",
+    "담보·보증 보강 필요 여부 확인"
+  ],
+  "required_followups": [
+    "최신 기준일과 이전 연도 흐름 비교",
+    "공시 원문에서 수치의 성격 확인"
+  ],
+  "data_gaps": [],
+  "hard_gate_flags": [],
+  "dma_inputs": {
+    "candidate_model_name": "finance_agent_model",
+    "data_coverage": 0.4,
+    "source_authority_score": 0.95,
+    "recency_score": 1.0,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "history_used": false,
+    "prior_policy": "component_evidence_prior_until_realized_outcome_history_is_available",
+    "forgetting_factor_alpha": 0.99
+  },
+  "auditor_handoff": {
+    "file_contract": "single Korean compact JSON per Specialist Agent; JB Business additionally writes a small bridge JSON",
+    "final_decision_reserved_for": "auditor_and_chair",
+    "can_be_used_as_dma_candidate_model": true
+  }
 }

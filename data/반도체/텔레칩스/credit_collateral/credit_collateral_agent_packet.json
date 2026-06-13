@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "telechips",
+  "company": "텔레칩스",
+  "company_name": "텔레칩스",
+  "field": "반도체",
+  "stock_code": "054450",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:37",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "텔레칩스 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/텔레칩스/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/텔레칩스/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/텔레칩스/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/텔레칩스/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/텔레칩스/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/텔레칩스/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/텔레칩스/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS_WITH_WARNINGS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 264,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 264,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 264,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 264,
+    "amount_candidate_numeric_sum_raw_unit": 5757617399088.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 264,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=264"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "말 장부금액 1,242,931,502 4,000 891,915,236 70,436,619 472,449,822 18,814,139,642 1,928,143,068 23,420,019,889 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 138,970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 나. 전기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 중 건설중인자산에 대해 자본화된 차입원가는 118백만원(전3분기 금액 : 4백만원)이며, 자본화가능차입원가를 산정하기 위해 사용된 자본화차입이자율은 2.09%(전3분기 이자율 : 1.68%)입니다. 1 0. 투 자부동산 10-1. 당3분기말 및 전기말 현재 투자부동산의 내역은 다음과 같 습니다. 가. 당3분기말 (단위: 원) 구분 당 3 분 기 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다 2-2. 연결기준 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "는 자기주식법을 이용하여 산출하였습니다. 3 2. 배당금산출내역 2020년 12월 31일로 종료하는 회계기간에 대한 배당금은 없습니다. 33. 현금흐름표 연결회사는 현금흐름표상의 현금을 관련 국고보조금 차감전 금액(주석 4참조)으로 표시하며, 영업활동 현금흐름을 간접법으로 산출하고 있습니다. 당3분기 및 전3분기 중현금의 유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 712,837,406 539,776,598 리스계약으로 인한 사용권자산 인식 1,793,834,591 688,561,216 국고보조금과 당기 감가상각비의 상계 146,064,625 75,026,277 기계장치의 금융리스채권 대체 2,223,530,035 - 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현 재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 회 사 명 의결권 지분율 연결회사와의 관계 (주)칩스앤미디어 34.50% 관계기업 주식회사 오토실리콘 42.50% 관계기업 34-2. 특 수관계자와의 주요 거래내역 (1) 당3분기 및 전3분기 의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘(주1) 대여 200,000 - (주)칩스앤미디어 배당금 수취 166,303 388,894 매입 등 16,723 133,434 합 계 배당금 수취 166,3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "말 장부금액 1,242,931,502 4,000 891,915,236 70,436,619 472,449,822 18,814,139,642 1,928,143,068 23,420,019,889 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 138,970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 나. 전기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 중 건설중인자산에 대해 자본화된 차입원가는 118백만원(전3분기 금액 : 4백만원)이며, 자본화가능차입원가를 산정하기 위해 사용된 자본화차입이자율은 2.09%(전3분기 이자율 : 1.68%)입니다. 1 0. 투 자부동산 10-1. 당3분기말 및 전기말 현재 투자부동산의 내역은 다음과 같 습니다. 가. 당3분기말 (단위: 원) 구분 당 3 분 기 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다 2-2. 연결기준 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "는 자기주식법을 이용하여 산출하였습니다. 3 2. 배당금산출내역 2020년 12월 31일로 종료하는 회계기간에 대한 배당금은 없습니다. 33. 현금흐름표 연결회사는 현금흐름표상의 현금을 관련 국고보조금 차감전 금액(주석 4참조)으로 표시하며, 영업활동 현금흐름을 간접법으로 산출하고 있습니다. 당3분기 및 전3분기 중현금의 유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 712,837,406 539,776,598 리스계약으로 인한 사용권자산 인식 1,793,834,591 688,561,216 국고보조금과 당기 감가상각비의 상계 146,064,625 75,026,277 기계장치의 금융리스채권 대체 2,223,530,035 - 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현 재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 회 사 명 의결권 지분율 연결회사와의 관계 (주)칩스앤미디어 34.50% 관계기업 주식회사 오토실리콘 42.50% 관계기업 34-2. 특 수관계자와의 주요 거래내역 (1) 당3분기 및 전3분기 의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘(주1) 대여 200,000 - (주)칩스앤미디어 배당금 수취 166,303 388,894 매입 등 16,723 133,434 합 계 배당금 수취 166,3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "말 장부금액 1,242,931,502 4,000 891,915,236 70,436,619 472,449,822 18,814,139,642 1,928,143,068 23,420,019,889 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 138,970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 나. 전기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 중 건설중인자산에 대해 자본화된 차입원가는 118백만원(전3분기 금액 : 4백만원)이며, 자본화가능차입원가를 산정하기 위해 사용된 자본화차입이자율은 2.09%(전3분기 이자율 : 1.68%)입니다. 1 0. 투 자부동산 10-1. 당3분기말 및 전기말 현재 투자부동산의 내역은 다음과 같 습니다. 가. 당3분기말 (단위: 원) 구분 당 3 분 기 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다 2-2. 연결기준 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "는 자기주식법을 이용하여 산출하였습니다. 3 2. 배당금산출내역 2020년 12월 31일로 종료하는 회계기간에 대한 배당금은 없습니다. 33. 현금흐름표 연결회사는 현금흐름표상의 현금을 관련 국고보조금 차감전 금액(주석 4참조)으로 표시하며, 영업활동 현금흐름을 간접법으로 산출하고 있습니다. 당3분기 및 전3분기 중현금의 유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 712,837,406 539,776,598 리스계약으로 인한 사용권자산 인식 1,793,834,591 688,561,216 국고보조금과 당기 감가상각비의 상계 146,064,625 75,026,277 기계장치의 금융리스채권 대체 2,223,530,035 - 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현 재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 회 사 명 의결권 지분율 연결회사와의 관계 (주)칩스앤미디어 34.50% 관계기업 주식회사 오토실리콘 42.50% 관계기업 34-2. 특 수관계자와의 주요 거래내역 (1) 당3분기 및 전3분기 의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘(주1) 대여 200,000 - (주)칩스앤미디어 배당금 수취 166,303 388,894 매입 등 16,723 133,434 합 계 배당금 수취 166,3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "733,993 4,000 2,966,852,042 45,418,982 404,817,420 28,851,952,798 2,079,693,623 35,546,472,858 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 850,542,328 138,970,626 판매비와관리비 876,445,915 793,473,058 연구비와개발비등 831,276,122 826,282,004 합 계 2,558,264,365 1,758,725,688 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 자기담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 건설중인자산 45,099,877,149 52,200,000,000 차입금(주석 19) 20,000,000,000 한국산업은행 나. 전기말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 및 전3분기 중 건설중인자산에 대해 자본화된 차입원가의 내용은 다음과 같습니다. (단위: 원) 구분 당 3 분 기 전 3 분 기 적격자산 건설중인자산(건물) 건설중인자산(건물) 자본화된 차입원가 693,940,233 83,3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다. 2-2. 연결기준연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "22년 4월에 지급되었습니다. 33. 현금흐름표 연결회사는 현금흐름표상의 현금을 관련 국고보조금 차감전 금액(주석 4참조)으로 표시하며, 영업활동 현금흐름을 간접법으로 산출하고 있습니다. 당3분기 및 전3분기의 현금의 유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 700,606,216 712,837,406 리스계약으로 인한 사용권자산 인식 322,530,090 1,793,834,591 국고보조금과 당기 감가상각비의 상계 191,420,083 146,064,625 국고보조금과 당기 무형자산상각비의 상계 119,216,826 102,540,185 기계장치의 금융리스채권 대체 2,278,582,400 2,223,530,035 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 특수관계자와의 지급보증내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 회 사 명 의결권 지분율 연결회사와의 관계 주식회사 오토실리콘 40.50% 관계기업 34-2. 특수관계자와의 주요 거래내역(1) 당3분기 및 전3분반기의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 기 전 기 주식회사 오토실리콘 대여 - 200,000 (주)칩스앤미디어(주1) 배당금 수취 542,148 166,303 매입 등 769,742 16,723 합 계 배당금 수취 542,148 166,303 매입 등 7"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "733,993 4,000 2,966,852,042 45,418,982 404,817,420 28,851,952,798 2,079,693,623 35,546,472,858 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 850,542,328 138,970,626 판매비와관리비 876,445,915 793,473,058 연구비와개발비등 831,276,122 826,282,004 합 계 2,558,264,365 1,758,725,688 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 자기담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 건설중인자산 45,099,877,149 52,200,000,000 차입금(주석 19) 20,000,000,000 한국산업은행 나. 전기말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 및 전3분기 중 건설중인자산에 대해 자본화된 차입원가의 내용은 다음과 같습니다. (단위: 원) 구분 당 3 분 기 전 3 분 기 적격자산 건설중인자산(건물) 건설중인자산(건물) 자본화된 차입원가 693,940,233 83,3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다. 2-2. 연결기준연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "22년 4월에 지급되었습니다. 33. 현금흐름표 연결회사는 현금흐름표상의 현금을 관련 국고보조금 차감전 금액(주석 4참조)으로 표시하며, 영업활동 현금흐름을 간접법으로 산출하고 있습니다. 당3분기 및 전3분기의 현금의 유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 700,606,216 712,837,406 리스계약으로 인한 사용권자산 인식 322,530,090 1,793,834,591 국고보조금과 당기 감가상각비의 상계 191,420,083 146,064,625 국고보조금과 당기 무형자산상각비의 상계 119,216,826 102,540,185 기계장치의 금융리스채권 대체 2,278,582,400 2,223,530,035 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 특수관계자와의 지급보증내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 회 사 명 의결권 지분율 연결회사와의 관계 주식회사 오토실리콘 40.50% 관계기업 34-2. 특수관계자와의 주요 거래내역(1) 당3분기 및 전3분반기의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 기 전 기 주식회사 오토실리콘 대여 - 200,000 (주)칩스앤미디어(주1) 배당금 수취 542,148 166,303 매입 등 769,742 16,723 합 계 배당금 수취 542,148 166,303 매입 등 7"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "733,993 4,000 2,966,852,042 45,418,982 404,817,420 28,851,952,798 2,079,693,623 35,546,472,858 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 850,542,328 138,970,626 판매비와관리비 876,445,915 793,473,058 연구비와개발비등 831,276,122 826,282,004 합 계 2,558,264,365 1,758,725,688 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 자기담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 건설중인자산 45,099,877,149 52,200,000,000 차입금(주석 19) 20,000,000,000 한국산업은행 나. 전기말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 및 전3분기 중 건설중인자산에 대해 자본화된 차입원가의 내용은 다음과 같습니다. (단위: 원) 구분 당 3 분 기 전 3 분 기 적격자산 건설중인자산(건물) 건설중인자산(건물) 자본화된 차입원가 693,940,233 83,3"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다. 2-2. 연결기준연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "22년 4월에 지급되었습니다. 33. 현금흐름표 연결회사는 현금흐름표상의 현금을 관련 국고보조금 차감전 금액(주석 4참조)으로 표시하며, 영업활동 현금흐름을 간접법으로 산출하고 있습니다. 당3분기 및 전3분기의 현금의 유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 700,606,216 712,837,406 리스계약으로 인한 사용권자산 인식 322,530,090 1,793,834,591 국고보조금과 당기 감가상각비의 상계 191,420,083 146,064,625 국고보조금과 당기 무형자산상각비의 상계 119,216,826 102,540,185 기계장치의 금융리스채권 대체 2,278,582,400 2,223,530,035 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 특수관계자와의 지급보증내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 회 사 명 의결권 지분율 연결회사와의 관계 주식회사 오토실리콘 40.50% 관계기업 34-2. 특수관계자와의 주요 거래내역(1) 당3분기 및 전3분반기의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 기 전 기 주식회사 오토실리콘 대여 - 200,000 (주)칩스앤미디어(주1) 배당금 수취 542,148 166,303 매입 등 769,742 16,723 합 계 배당금 수취 542,148 166,303 매입 등 7"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "8,613,400) (2,558,264,365) 24,790,336 67,119,439,685 (주1) 전3분기 중 2,278,582,400원은 금융리스채권으로 대체되었습니다. 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 888,920,714 850,542,328 판매비와관리비 1,458,770,629 876,445,915 연구비와개발비등 1,112,759,978 831,276,122 합 계 3,460,451,321 2,558,264,365 9-4. 당3분기말 현재 차입금과 관련하여 자기담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. (단위: 원) 구분 계정과목 장부금액 담보설정금액(*) 관련 계정과목 관련 금액 담보권자 토지 투자부동산 3,688,501,206 61,200,000,000 차입금(주석 19) 51,000,000,000 한국산업은행 유형자산 11,246,590,641 건물 투자부동산 15,743,647,704 유형자산 48,003,877,741 합계 78,682,617,292 61,200,000,000 51,000,000,000 (*) 당3분기말 현재 토지에 대한 저당권 설정등기가 완료되지 않았으며, 취득 완료된 토지에 대한 소유권 보존등기 후 저당권 설정 절차가 진행될 예정입니다. 9-5. 당3분기 및 전3분기 중 건설중인자산에 대해 자본화된 차입원가의 내용은 다음과 같습니다. (단위: 원) 구분 당 3 분 기 전 3 분 기 적격자산 건설중인자산(토지) 건설중인자산(건물) 자본화된 차입원가 2,661"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "⑵를 제외한 금액 해당 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다.2-2. 연결기준연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 1,518,257,737 700,606,216 리스계약으로 인한 사용권자산 인식 440,141,324 322,530,090 국고보조금과 당기 감가상각비의 상계 277,730,116 191,420,083 국고보조금과 당기 무형자산상각비의 상계 158,473,620 119,216,826 당기손익인식채무상품금융자산 유동성 대체 584,565,143 - 전환청구로 인한 유동성전환사채의 자본대체 20,000,000,000 - 전환청구로 인한 당기손익인식금융부채의 자본대체 4,960,362,215 - 장기선급금의 기타무형자산 대체 2,003,103,320 - 기계장치의 금융리스채권 대체 - 2,278,582,400 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 특수관계 회사명 연결회사(특수관계회사)가보유한 지분율 연결회사와의 관계 주식회사 오토실리콘 40.85% 관계기업 (주)LX세미콘 (10.00%) 연결회사에 유의적인 영향력을행사하는 회사 34-2. 특수관계자와의 주요 거래내역(1) 당3분기 및 전3분기의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘 대여(상환) (500,000) - (주)칩스앤미디어(주1) 배당금 수취 - 542,148 매입 등 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "8,613,400) (2,558,264,365) 24,790,336 67,119,439,685 (주1) 전3분기 중 2,278,582,400원은 금융리스채권으로 대체되었습니다. 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 888,920,714 850,542,328 판매비와관리비 1,458,770,629 876,445,915 연구비와개발비등 1,112,759,978 831,276,122 합 계 3,460,451,321 2,558,264,365 9-4. 당3분기말 현재 차입금과 관련하여 자기담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. (단위: 원) 구분 계정과목 장부금액 담보설정금액(*) 관련 계정과목 관련 금액 담보권자 토지 투자부동산 3,688,501,206 61,200,000,000 차입금(주석 19) 51,000,000,000 한국산업은행 유형자산 11,246,590,641 건물 투자부동산 15,743,647,704 유형자산 48,003,877,741 합계 78,682,617,292 61,200,000,000 51,000,000,000 (*) 당3분기말 현재 토지에 대한 저당권 설정등기가 완료되지 않았으며, 취득 완료된 토지에 대한 소유권 보존등기 후 저당권 설정 절차가 진행될 예정입니다. 9-5. 당3분기 및 전3분기 중 건설중인자산에 대해 자본화된 차입원가의 내용은 다음과 같습니다. (단위: 원) 구분 당 3 분 기 전 3 분 기 적격자산 건설중인자산(토지) 건설중인자산(건물) 자본화된 차입원가 2,661"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "⑵를 제외한 금액 해당 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다.2-2. 연결기준연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 1,518,257,737 700,606,216 리스계약으로 인한 사용권자산 인식 440,141,324 322,530,090 국고보조금과 당기 감가상각비의 상계 277,730,116 191,420,083 국고보조금과 당기 무형자산상각비의 상계 158,473,620 119,216,826 당기손익인식채무상품금융자산 유동성 대체 584,565,143 - 전환청구로 인한 유동성전환사채의 자본대체 20,000,000,000 - 전환청구로 인한 당기손익인식금융부채의 자본대체 4,960,362,215 - 장기선급금의 기타무형자산 대체 2,003,103,320 - 기계장치의 금융리스채권 대체 - 2,278,582,400 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 특수관계 회사명 연결회사(특수관계회사)가보유한 지분율 연결회사와의 관계 주식회사 오토실리콘 40.85% 관계기업 (주)LX세미콘 (10.00%) 연결회사에 유의적인 영향력을행사하는 회사 34-2. 특수관계자와의 주요 거래내역(1) 당3분기 및 전3분기의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘 대여(상환) (500,000) - (주)칩스앤미디어(주1) 배당금 수취 - 542,148 매입 등 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "8,613,400) (2,558,264,365) 24,790,336 67,119,439,685 (주1) 전3분기 중 2,278,582,400원은 금융리스채권으로 대체되었습니다. 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 888,920,714 850,542,328 판매비와관리비 1,458,770,629 876,445,915 연구비와개발비등 1,112,759,978 831,276,122 합 계 3,460,451,321 2,558,264,365 9-4. 당3분기말 현재 차입금과 관련하여 자기담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. (단위: 원) 구분 계정과목 장부금액 담보설정금액(*) 관련 계정과목 관련 금액 담보권자 토지 투자부동산 3,688,501,206 61,200,000,000 차입금(주석 19) 51,000,000,000 한국산업은행 유형자산 11,246,590,641 건물 투자부동산 15,743,647,704 유형자산 48,003,877,741 합계 78,682,617,292 61,200,000,000 51,000,000,000 (*) 당3분기말 현재 토지에 대한 저당권 설정등기가 완료되지 않았으며, 취득 완료된 토지에 대한 소유권 보존등기 후 저당권 설정 절차가 진행될 예정입니다. 9-5. 당3분기 및 전3분기 중 건설중인자산에 대해 자본화된 차입원가의 내용은 다음과 같습니다. (단위: 원) 구분 당 3 분 기 전 3 분 기 적격자산 건설중인자산(토지) 건설중인자산(건물) 자본화된 차입원가 2,661"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "⑵를 제외한 금액 해당 개정으로 인해 재무제표에 미치는 중요한 영향은 없습니다.2-2. 연결기준연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 1,518,257,737 700,606,216 리스계약으로 인한 사용권자산 인식 440,141,324 322,530,090 국고보조금과 당기 감가상각비의 상계 277,730,116 191,420,083 국고보조금과 당기 무형자산상각비의 상계 158,473,620 119,216,826 당기손익인식채무상품금융자산 유동성 대체 584,565,143 - 전환청구로 인한 유동성전환사채의 자본대체 20,000,000,000 - 전환청구로 인한 당기손익인식금융부채의 자본대체 4,960,362,215 - 장기선급금의 기타무형자산 대체 2,003,103,320 - 기계장치의 금융리스채권 대체 - 2,278,582,400 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 특수관계 회사명 연결회사(특수관계회사)가보유한 지분율 연결회사와의 관계 주식회사 오토실리콘 40.85% 관계기업 (주)LX세미콘 (10.00%) 연결회사에 유의적인 영향력을행사하는 회사 34-2. 특수관계자와의 주요 거래내역(1) 당3분기 및 전3분기의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘 대여(상환) (500,000) - (주)칩스앤미디어(주1) 배당금 수취 - 542,148 매입 등 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "담보권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "23,151 합 계 69,819,394,796 3,485,664,587 (32,084,024) (3,460,451,321) 4,106,978 69,816,631,016 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 920,425,548 888,920,714 판매비와관리비 1,664,152,281 1,458,770,629 연구비와개발비등 1,192,496,522 1,112,759,978 합 계 3,777,074,351 3,460,451,321 9-4. 당3분기말 현재 차입금 등과 관련하여 자기담보로 제공하고 있는 자산의 내역은 다음과 같습니다. (단위: 원) 구분 계정과목 장부금액 담보설정금액(주1) 관련 계정과목 관련 금액 담보권자 토지 투자부동산 3,688,501,206 61,200,000,000 차입금(주석 19) 53,000,000,000 한국산업은행 유형자산 11,246,590,641 건물 투자부동산(주2) 15,340,825,161 유형자산 46,775,633,535 합계 77,051,550,543 61,200,000,000 53,000,000,000 (주1) 당3분기말 현재 토지에 대한 저당권 설정등기가 완료되지 않았으며, 취득 완료된 토지에 대한 소유권 보존등기 후 저당권 설정 절차가 진행될 예정입니다.(주2) 당3분기말 현재 임대보증금과 관련하여 378백만원의 전세권이 설정되어 있습니다. 9-5. 당3분기 및 전3분기 중 건설중인자산에 대해 자본화된 차입원가의 내용은 다음과 같습니다. (단위: 원) 구분 당 3 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ". 해당 개정으로 인해 재무제표에 미치는 영향은 없을 것으로 예상하고 있습니다. 2-2. 연결기준연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은"
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 1,561,714,692 1,518,257,737 리스계약으로 인한 사용권자산 인식 1,767,275,209 440,141,324 국고보조금과 당기 감가상각비의 상계 294,751,171 254,964,265 국고보조금과 당기 무형자산상각비의 상계 237,259,499 158,473,620 장기선급금의 무형자산 대체 3,754,738,211 2,003,103,320 당기손익인식채무상품금융자산 유동성 대체 - 584,565,143 전환청구로 인한 유동성전환사채의 자본대체 - 20,000,000,000 전환청구로 인한 당기손익인식금융부채의 자본대체 - 4,960,362,215 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 특수관계 회사명 연결회사(특수관계회사)가보유한 지분율 연결회사와의 관계 주식회사 오토실리콘 31.28% 관계기업 (주)LX세미콘 (10.00%) 연결회사에 유의적인 영향력을행사하는 회사 34-2. 특수관계자와의 주요 거래내역(1) 당3분기 및 전3분기의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘 대여(상환) - (500,000) (2) 당3분기말 및 전기말 현재 특수관계자와의 채권/채무 내역은 "
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "텔레칩스",
+          "stock_code": "054450",
+          "corp_code": "00423177",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000834",
+          "note_type": "collateral",
+          "matched_keyword": "담보권",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "말 장부금액 1,242,931,502 4,000 891,915,236 70,436,619 472,449,822 18,814,139,642 1,928,143,068 23,420,019,889 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 138,970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 나. 전기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 중 건설중인자산에 대해 자본화된 차입원가는 118백만원(전3분기 금액 : 4백만원)이며, 자본화가능차입원가를 산정하기 위해 사용된 자본화차입이자율은 2.09%(전3분기 이자율 : 1.68%)입니다. 1 0. 투 자부동산 10-1. 당3분기말 및 전기말 현재 투자부동산의 내역은 다음과 같 습니다. 가. 당3분기말 (단위: 원) 구분 당 3 분 기 말 전 기 말 취득원가 상각누계액 장부금액 취득원가 상각누계액 장부금액 건 물 1,736,303,004 (586,002,263) 1,150,300,741 1,736,303,004 (553,446,581) 1,182,856,423 합 계 1,736,303,004 (586,002,263) 1,150,300,741 1,736,303,004 (553,446,581) 1,182,856,423 10-2. 당3분기 및 전3분기 중 투자부동산 변동 내역은 다음과 같습 니 다. 가. 당3분기 (단위: 원) 구분 기초 장부금액 취득/대체 처분/대체 감가상각비 기말 장부금액 건 물 1,182,856,423 - - (32,555,682) 1,150,300,741 합 계 1,182,856,423 - - (32,555,682) 1,150,300,741 나. 전3분기 (단위: 원) 구분 기초 장부금액 취득/대체 처분/대체 감가상각비 기말 장부금액 건 물 1,226,263,998 - - (32,555,682) 1,193,708,316 합 계 1,226,263,998 - - (32,555,682) 1,193,708,316 10-3. 당3분기 중 투자부동산에서 발생한 운용리스로부터의 임대수익은 173백만원(전3분기 : 193백만)이며, 임대수익이 발생한 투자부동산과 직접 관련된 운영비용( 감가상각비 포함)은 33백만원(전3분기: 33백만원) 입니다. 11. 무형자산 11-1. 당3분기 및 전3분기 중 무형자산의 변동 내역은 다음과 같습니다. 가. 당3분기 (단위: 원) 구 분 산업재산권 개 발 비 소프트웨어 기타무형자산 시설이용권 합 계 기초장부가액 80,882,233 15,612,455,283 557,749,313 4,161,670,601 485,248,990 20,898,006,420 증가금액 내부개발 - 12,542,807,434 - - - 12,542,807,434 개별취득 17,627,982 - 9,506,290 11,575,872,063 - 11,603,006,335 감소금액 상각 (17,625,831) (3,463,547,867) (278,347,204) (1,902,364,813) - (5,661,885,715) 정부보조금 507,312 83,044,692 102,032,873 - - 185,584,877 기말장부가액 81,391,696 24,774,759,542 390,941,272 13,835,177,851 485,248,990 39,567,519,351 나. 전3분기 (단위: 원) 구 분 산업재산권 개 발 비 소프트웨어 기타무형자산 시설이용권 합 계 기초장부가액 91,148,413 12,792,346,126 577,106,389 5,496,924,657 467,248,990 19,424,774,575 증가금액 내부개발 - 3,724,991,435 - - - 3,724,991,435 개별취득 19,123,934 - 217,496,687 3,445,431,140 - 3,682,051,761 감소금액 상각 (26,041,900) (2,454,882,060) (212,358,205) (2,258,301,255) - (4,951,583,420) 정부보조금 618,534 - 27,117,774 - - 27,736,308 기말장부가액 84,848,981 14,062,455,501 609,362,645 6,684,054,542 467,248,990 21,907,970,659 11-2. 당3분기 및 전3분기의 무형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 3,380,503,175 2,454,882,060 판매비와관리비 1,995,007,460 2,360,826,145 연구비와개발비등 100,790,203 108,138,907 합 계 5,476,300,838 4,923,847,112 11-3. 중요한 개별 무형자산에 대한 설명 (단위: 원) 분류 개별자산명 장부금액 잔여상각기간(주1) 개발비 A 11,410,977,679 2.75년 B 5,059,747,873 - C 4,262,512,772",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:56:07"
+        },
+        {
+          "company": "텔레칩스",
+          "stock_code": "054450",
+          "corp_code": "00423177",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000834",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다 2-2. 연결기준 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 제거됩니다. 또한 종속기업의 회계정책은 연결회사에서 채택한 회계정책을 일관성 있게 적용하기 위해 차이가 나는 경우 수정됩니다. (2) 관계기업 관계기업은 연결회사가 유의적 영향력을 보유하는 기업이며, 관계기업 투자는 최초에 취득원가로 인식하며 지분법을 적용합니다. 연결회사와 관계기업간의 거래에서 발생한 미실현이익은 연결회사의 관계기업에 대한 지분에 해당하는 부분만큼 제거 됩니다. 또한 관계기업투자에 대한 객관적인 손상의 징후가 있는 경우 연결회사는관계기업 투자의 회수가능액과 장부금액과의 차이는 손상차손으로 인식됩니다. (3) 공동약정 둘 이상의 당사자들이 공동지배력을 보유하는 공동약정은 공동영업 또는 공동기업으로 분류됩니다. 공동영업자는 공동영업의 자산과 부채에 대한 권리와 의무를 보유하며, 공동영업의 자산과 부채, 수익과 비용 중 자신의 몫을 인식합니다. 공동기업참여자는 공동기업의 순자산에 대한 권리를 가지며, 지분법을 적용합니다. 2-3. 재무제표 측정기준 연결회사의 재무제표는 금융상품 등 아래 회계정책에서 별도로 언급하고 있는 사항을 제외하고는 역사적 원가를 기준으로 작성되었습니다. 2-4. 영업부문 연결회사는 한국채택국제회계기준 제1108호(영업부문)에 따른 보고부문이 단일 부문이므로 영업부문별 정보는 공시하지 않고 기업전체 수준에서의 정보만 공시하고 있습니다. 연결회사의 최고영업의사결정자가 정기적으로 검토하는 보고자료는 재무제표와 일관된 방법으로 측정됩니다. 2-5. 외화환산 (1) 기능통화와 보고통화 연결회사는 재무제표에 포함되는 항목들을 영업활동이 이루어지는 주된 경제환경에서의 통화(\"기능통화\")를 이용하여 측정하고 있습니다. 연결회사의 재무제표는 연결회사의 기능통화인 대한민국 원화로 표시됩니다. (2) 외화거래와 기말잔액의 환산 외화거래는 거래일의 환율 또는 재측정되는 항목인 경우 평가일의 환율을 적용한 기능통화로 인식되고, 외화거래의 결제나 화폐성 외화 자산ㆍ부채의 환산에서 발생하는 외환차이는 당기손익으로 인식됩니다. 비화폐성 금융자산ㆍ부채로부터 발생하는 외환차이는 공정가치 변동손익의 일부로 보아 당기손익-공정가치 측정 지분상품으로부터 발생하는 외환차이는 당기손익으로, 기타포괄손익-공정가치 측정 지분상품의 외환차이는 기타포괄손익에 포함하여 인식됩니다. (3) 연결회사의 외화환산 연결회사의 표시통화와 다른 기능통화를 가진 모든 연결회사에 대해서는 다음과 같은 방법으로 환산하고 있습니다. - 자산과 부채는 보고기간말의 마감환율 - 수익과 비용은 해당 기간의 평균환율 - 자본은 역사적 환율 - 환산에서 발생하는 외환차이는 기타포괄손익으로 인식 2-6. 현금및현금성자산 현금및현금성자산은 보유중인 현금, 은행예금 및 기타 취득 당시 만기일이 3개월 이내에 도래하고 확정된 금액의 현금으로 전환이 용이하며 가치변동의 위험이 경미한 단기투자자산을 포함하고 있습니다. 2-7. 금융상품 (1) 금융자산의 분류 및 측정 연결회사는 금융자산의 관리를 위한 사업모형과 금융자산의 계약상 현금흐름 특성에근거하여 다음 표와 같이 금융자산을 후속적으로 상각후원가, 기타포괄손익-공정가치, 당기손익-공정가치로 측정되도록 분류하고, 복합계약이 금융자산을 주계약으로 포함하는 경우에는 내재파생상품을 분리하지 않고 해당 복합계약 전체를 기준으로 금융자산을 분류합니다. 계약상 현금흐름 특성/사업모형 원금과 이자만으로 구성 그 외의 경우 계약상 현금흐름 수취 목적 상각후원가 측정 (*1) 당기손익-공정가치 측정 (*2) 계약상 현금흐름 수취 및 매도 목적 기타포괄손익-공정가치 측정 (*1) 매도 목적, 기타 당기손익-공정가치 측정 (*1) 회계불일치를 제거하거나 감소시키기 위하여 당기손익-공정가치 측정 항목으로 지정할 수 있음(취소 불가) (*2) 단기매매목적이 아닌 지분증권의 경우 기타포괄손익-공정가치 측정 항목으로 지정할 수 있음(취소 불가) (2) 금융부채의 분류 및 측정 연결회사는 당기손익-공정가치 측정 항목으로 지정한 금융부채의 공정가치 변동 중 해당 금융부채의 신용위험 변동으로 인한 부분은 당기손익이 아닌 기타포괄손익으로표시하고,",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:56:07"
+        },
+        {
+          "company": "텔레칩스",
+          "stock_code": "054450",
+          "corp_code": "00423177",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000834",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "는 자기주식법을 이용하여 산출하였습니다. 3 2. 배당금산출내역 2020년 12월 31일로 종료하는 회계기간에 대한 배당금은 없습니다. 33. 현금흐름표 연결회사는 현금흐름표상의 현금을 관련 국고보조금 차감전 금액(주석 4참조)으로 표시하며, 영업활동 현금흐름을 간접법으로 산출하고 있습니다. 당3분기 및 전3분기 중현금의 유입과 유출이 없는 중요한 거래는 다음과 같습니다. (단위 : 원) 내 용 당 3 분 기 전 3 분 기 장기대여금 유동성 대체 712,837,406 539,776,598 리스계약으로 인한 사용권자산 인식 1,793,834,591 688,561,216 국고보조금과 당기 감가상각비의 상계 146,064,625 75,026,277 기계장치의 금융리스채권 대체 2,223,530,035 - 34. 특수관계자 공시 연결회사의 특수관계자 현황, 특수관계자와의 주요 거래 및 채권/채무의 내역, 주요경영진에 대한 보상내역은 다음과 같습니다. 34-1. 특수관계자 현황 당3분기말 현 재 연결회사와 특수관계에 있는 회사는 다음과 같습니다. 회 사 명 의결권 지분율 연결회사와의 관계 (주)칩스앤미디어 34.50% 관계기업 주식회사 오토실리콘 42.50% 관계기업 34-2. 특 수관계자와의 주요 거래내역 (1) 당3분기 및 전3분기 의 특수관계자와의 거래 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 전 3 분 기 주식회사 오토실리콘(주1) 대여 200,000 - (주)칩스앤미디어 배당금 수취 166,303 388,894 매입 등 16,723 133,434 합 계 배당금 수취 166,303 388,894 매입 등 16,723 133,434 대여 200,000 - (주1) 당사와 상기 관계회사 간의 대여-차입거래에 대하여는 만기 1개월, 연 4.6%의 이자율을 적용하고 있습니다. (2) 당3분 기말 및 전기말 현재 특수관계자와의 채권/채무 내역은 다음과 같습니다. (단위 : 천원) 회 사 명 구 분 당 3 분 기 말 전 기 말 주식회사 오토실리콘 대여금 200,000 - (3) 당3분기말 및 전기말 현재 주주, 임원, 종업원에 대한 거래 내역은 다음과 같습니다. (단위 : 천원) 대 상 계정과목 내 역 당 3 분 기 말 전 기 말 주주,임원 종업원 장기대여금 주거안정지원자금 1,153,683 973,600 단기대여금 주거안정지원자금 519,134 523,267 34-3. 주요경영진에 대한 보상 당3분기 및 전3분기의 기업활동의 계획, 운영, 통제에 대한 중요한 권한과 책임을 가지고 있는 등기 및 미등기임원을 포함한 주요 경영진에 대한 보상 내역은 다음과 같습니다. (단위 : 천원) 구 분 당 3 분 기 전 3 분 기 단기급여 1,181,905 1,322,815 퇴직급여 181,674 197,069 기타장기급여 308 593 주식보상비용 26,609 79,827 합 계 1,390,496 1,600,304 35. 재무위험관리 연결회사의 재무위험 관리는 영업활동에서 파생되는 시장위험, 신용위험 및 유동성위험을 최소화하는데 중점을 두고 있습니다. 연결회사는 이를 위하여 각각의 위험요인에 대해 면밀하게 모니터링하고 대응하는 재무위험 관리정책 및 프로그램을 운용하고 있습니다. 재무위험 관리는 재경팀이 주관하고 있으며, 국내외 종속회사 및 관계회사와의 공조하에 주기적으로 재무위험의 측정, 평가 및 헷지 등을 실행하고 재무위험 관리정책을수립하여 운영하고 있습니다. 연결회사의 재무위험관리의 주요 대상인 금융자산은 현금 및 현금성자산, 단기금융상품, 당기손익공정가치측정금융자 산, 매출채권및기타채권 등으로 구성되어 있으며 금융부채는 매입채무 및 기타지급채무, 단기차 입금, 장기차입금 등으로 구성되어 있습니다. 35-1. 시장위험 (1) 환율변동위험 연결회사는 제품수출 및 원재료 수입 거래 등과 관련하여 USD 등의 환율변동 위험에 노출되어 있습니다 . 가. 당3분기말 및 전기말 현재 기능통화 이외의 외화로 표시된 화폐성자산 및 부채의 기능통화로 환산 된 장부금액은 다음과 같습니다. (단위 : 천원) 구 분 당 3 분 기 말 전 기 말 USD CNY HKD EUR JPY SGD USD CNY HKD EUR JPY SGD 자 산 현금 및 현금성자산 1,064,737 106,776 34,725 3,970 53,950 30,055 1,832,872 116,520 32,018 3,251 72,563 30,265 매출채권및기타채권 13,809,830 317,473 - 33,739 94,293 21,095 10,516,129 128,743 - 26,870 96,818 21,049 기타자산 219,207 - - - - - - - - - - - 합 계 15,093,774 424,249 34,725 37,709 148,243 51,150 12,349,002 245,263 32,018 30,122 169,381 51,315 부 채 매입채무및기타채무 6,956,749 312,335 5,795 88,845 180,422 139,755 4,099,515 201,545 6,853 87,880 262,920 180,074 합 계 6,956,749 312,335 5,795 88,845 180,422 139,755 4,099,515 201,545 6,853 87,880 262,920 180,074 나. 당3분기말 및 전기말 현재 각 외화에 대한 원화환율 10% 변동가정시 환율 변동이 법인세차감전순이익에 미치는 영향 은 다음과 같습니다. (단위 : 천원) 구 분 당 3 분 기 말 전 기 말 10%상승시 10%하락시 10%상승시 10%하락시 USD 813,703 (813,703) 824,949 (824,949) CNY 11,191 (11,191) 4,",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:56:07"
+        },
+        {
+          "company": "텔레칩스",
+          "stock_code": "054450",
+          "corp_code": "00423177",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000834",
+          "note_type": "collateral",
+          "matched_keyword": "담보권",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "말 장부금액 1,242,931,502 4,000 891,915,236 70,436,619 472,449,822 18,814,139,642 1,928,143,068 23,420,019,889 9-3. 당3분기 및 전3분기의 유형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 138,970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 나. 전기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 9-5. 당3분기 중 건설중인자산에 대해 자본화된 차입원가는 118백만원(전3분기 금액 : 4백만원)이며, 자본화가능차입원가를 산정하기 위해 사용된 자본화차입이자율은 2.09%(전3분기 이자율 : 1.68%)입니다. 1 0. 투 자부동산 10-1. 당3분기말 및 전기말 현재 투자부동산의 내역은 다음과 같 습니다. 가. 당3분기말 (단위: 원) 구분 당 3 분 기 말 전 기 말 취득원가 상각누계액 장부금액 취득원가 상각누계액 장부금액 건 물 1,736,303,004 (586,002,263) 1,150,300,741 1,736,303,004 (553,446,581) 1,182,856,423 합 계 1,736,303,004 (586,002,263) 1,150,300,741 1,736,303,004 (553,446,581) 1,182,856,423 10-2. 당3분기 및 전3분기 중 투자부동산 변동 내역은 다음과 같습 니 다. 가. 당3분기 (단위: 원) 구분 기초 장부금액 취득/대체 처분/대체 감가상각비 기말 장부금액 건 물 1,182,856,423 - - (32,555,682) 1,150,300,741 합 계 1,182,856,423 - - (32,555,682) 1,150,300,741 나. 전3분기 (단위: 원) 구분 기초 장부금액 취득/대체 처분/대체 감가상각비 기말 장부금액 건 물 1,226,263,998 - - (32,555,682) 1,193,708,316 합 계 1,226,263,998 - - (32,555,682) 1,193,708,316 10-3. 당3분기 중 투자부동산에서 발생한 운용리스로부터의 임대수익은 173백만원(전3분기 : 193백만)이며, 임대수익이 발생한 투자부동산과 직접 관련된 운영비용( 감가상각비 포함)은 33백만원(전3분기: 33백만원) 입니다. 11. 무형자산 11-1. 당3분기 및 전3분기 중 무형자산의 변동 내역은 다음과 같습니다. 가. 당3분기 (단위: 원) 구 분 산업재산권 개 발 비 소프트웨어 기타무형자산 시설이용권 합 계 기초장부가액 80,882,233 15,612,455,283 557,749,313 4,161,670,601 485,248,990 20,898,006,420 증가금액 내부개발 - 12,542,807,434 - - - 12,542,807,434 개별취득 17,627,982 - 9,506,290 11,575,872,063 - 11,603,006,335 감소금액 상각 (17,625,831) (3,463,547,867) (278,347,204) (1,902,364,813) - (5,661,885,715) 정부보조금 507,312 83,044,692 102,032,873 - - 185,584,877 기말장부가액 81,391,696 24,774,759,542 390,941,272 13,835,177,851 485,248,990 39,567,519,351 나. 전3분기 (단위: 원) 구 분 산업재산권 개 발 비 소프트웨어 기타무형자산 시설이용권 합 계 기초장부가액 91,148,413 12,792,346,126 577,106,389 5,496,924,657 467,248,990 19,424,774,575 증가금액 내부개발 - 3,724,991,435 - - - 3,724,991,435 개별취득 19,123,934 - 217,496,687 3,445,431,140 - 3,682,051,761 감소금액 상각 (26,041,900) (2,454,882,060) (212,358,205) (2,258,301,255) - (4,951,583,420) 정부보조금 618,534 - 27,117,774 - - 27,736,308 기말장부가액 84,848,981 14,062,455,501 609,362,645 6,684,054,542 467,248,990 21,907,970,659 11-2. 당3분기 및 전3분기의 무형자산 상각 내역은 다음과 같습니다. (단위: 원) 구 분 당 3 분 기 전 3 분 기 제조원가 3,380,503,175 2,454,882,060 판매비와관리비 1,995,007,460 2,360,826,145 연구비와개발비등 100,790,203 108,138,907 합 계 5,476,300,838 4,923,847,112 11-3. 중요한 개별 무형자산에 대한 설명 (단위: 원) 분류 개별자산명 장부금액 잔여상각기간(주1) 개발비 A 11,410,977,679 2.75년 B 5,059,747,873 - C 4,262,512,772",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:56:11"
+        },
+        {
+          "company": "텔레칩스",
+          "stock_code": "054450",
+          "corp_code": "00423177",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211115000834",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "개정으로 인해 재무제표에 미치는 중요한 영향은 없을 것으로 예상하고 있습니다 2-2. 연결기준 연결회사는 기업회계기준서 제1110호 '연결재무제표'에 따라 연결재무제표를 작성하고 있습니다. (1) 종속기업 종속기업은 회사가 지배하고 있는 모든 기업입니다. 회사가 투자한 기업에 관여해서 변동이익에 노출되거나 변동이익에 대한 권리가 있고, 투자한 기업에 대하여 자신의 힘으로 그러한 이익에 영향을 미칠 능력이 있는 경우, 해당 기업을 지배한다고 판단합니다. 종속기업은 회사가 지배하게 되는 시점부터 연결재무제표에 포함되며, 지배력을 상실하는 시점부터 연결재무제표에서 제외됩니다. 연결회사의 사업결합은 취득법으로 회계처리 됩니다. 이전대가는 취득일의 공정가치로 측정하고, 사업결합으로 취득한 식별가능한 자산ㆍ부채 및 우발부채는 취득일의 공정가치로 최초 측정하고 있습니다. 연결회사는 청산 시 순자산의 비례적 몫을 제공하는 비지배지분을 사업결합 건별로 판단하여 피취득자의 순자산 중 비례적 지분 또는 공정가치로 측정합니다. 그밖의 비지배지분은 다른 기준서의 요구사항이 없다면 공정가치로 측정합니다. 취득관련원가는 발생 시 당기비용으로 인식됩니다. 영업권은 이전대가, 피취득자에 대한 비지배지분의 금액과 취득자가 이전에 보유하고 있던 피취득자에 대한 지분의 취득일의 공정가치 합계액이 취득한 식별가능한 순자산을 초과하는 금액으로 인식됩니다. 이전대가 등이 취득한 종속기업 순자산의 공정가액보다 작다면, 그 차액은 당기손익으로 인식합니다. 연결회사 내의 기업간에 발생하는 거래로 인한 채권, 채무의 잔액, 수익과 비용 및 미실현이익 등은 제거됩니다. 또한 종속기업의 회계정책은 연결회사에서 채택한 회계정책을 일관성 있게 적용하기 위해 차이가 나는 경우 수정됩니다. (2) 관계기업 관계기업은 연결회사가 유의적 영향력을 보유하는 기업이며, 관계기업 투자는 최초에 취득원가로 인식하며 지분법을 적용합니다. 연결회사와 관계기업간의 거래에서 발생한 미실현이익은 연결회사의 관계기업에 대한 지분에 해당하는 부분만큼 제거 됩니다. 또한 관계기업투자에 대한 객관적인 손상의 징후가 있는 경우 연결회사는관계기업 투자의 회수가능액과 장부금액과의 차이는 손상차손으로 인식됩니다. (3) 공동약정 둘 이상의 당사자들이 공동지배력을 보유하는 공동약정은 공동영업 또는 공동기업으로 분류됩니다. 공동영업자는 공동영업의 자산과 부채에 대한 권리와 의무를 보유하며, 공동영업의 자산과 부채, 수익과 비용 중 자신의 몫을 인식합니다. 공동기업참여자는 공동기업의 순자산에 대한 권리를 가지며, 지분법을 적용합니다. 2-3. 재무제표 측정기준 연결회사의 재무제표는 금융상품 등 아래 회계정책에서 별도로 언급하고 있는 사항을 제외하고는 역사적 원가를 기준으로 작성되었습니다. 2-4. 영업부문 연결회사는 한국채택국제회계기준 제1108호(영업부문)에 따른 보고부문이 단일 부문이므로 영업부문별 정보는 공시하지 않고 기업전체 수준에서의 정보만 공시하고 있습니다. 연결회사의 최고영업의사결정자가 정기적으로 검토하는 보고자료는 재무제표와 일관된 방법으로 측정됩니다. 2-5. 외화환산 (1) 기능통화와 보고통화 연결회사는 재무제표에 포함되는 항목들을 영업활동이 이루어지는 주된 경제환경에서의 통화(\"기능통화\")를 이용하여 측정하고 있습니다. 연결회사의 재무제표는 연결회사의 기능통화인 대한민국 원화로 표시됩니다. (2) 외화거래와 기말잔액의 환산 외화거래는 거래일의 환율 또는 재측정되는 항목인 경우 평가일의 환율을 적용한 기능통화로 인식되고, 외화거래의 결제나 화폐성 외화 자산ㆍ부채의 환산에서 발생하는 외환차이는 당기손익으로 인식됩니다. 비화폐성 금융자산ㆍ부채로부터 발생하는 외환차이는 공정가치 변동손익의 일부로 보아 당기손익-공정가치 측정 지분상품으로부터 발생하는 외환차이는 당기손익으로, 기타포괄손익-공정가치 측정 지분상품의 외환차이는 기타포괄손익에 포함하여 인식됩니다. (3) 연결회사의 외화환산 연결회사의 표시통화와 다른 기능통화를 가진 모든 연결회사에 대해서는 다음과 같은 방법으로 환산하고 있습니다. - 자산과 부채는 보고기간말의 마감환율 - 수익과 비용은 해당 기간의 평균환율 - 자본은 역사적 환율 - 환산에서 발생하는 외환차이는 기타포괄손익으로 인식 2-6. 현금및현금성자산 현금및현금성자산은 보유중인 현금, 은행예금 및 기타 취득 당시 만기일이 3개월 이내에 도래하고 확정된 금액의 현금으로 전환이 용이하며 가치변동의 위험이 경미한 단기투자자산을 포함하고 있습니다. 2-7. 금융상품 (1) 금융자산의 분류 및 측정 연결회사는 금융자산의 관리를 위한 사업모형과 금융자산의 계약상 현금흐름 특성에근거하여 다음 표와 같이 금융자산을 후속적으로 상각후원가, 기타포괄손익-공정가치, 당기손익-공정가치로 측정되도록 분류하고, 복합계약이 금융자산을 주계약으로 포함하는 경우에는 내재파생상품을 분리하지 않고 해당 복합계약 전체를 기준으로 금융자산을 분류합니다. 계약상 현금흐름 특성/사업모형 원금과 이자만으로 구성 그 외의 경우 계약상 현금흐름 수취 목적 상각후원가 측정 (*1) 당기손익-공정가치 측정 (*2) 계약상 현금흐름 수취 및 매도 목적 기타포괄손익-공정가치 측정 (*1) 매도 목적, 기타 당기손익-공정가치 측정 (*1) 회계불일치를 제거하거나 감소시키기 위하여 당기손익-공정가치 측정 항목으로 지정할 수 있음(취소 불가) (*2) 단기매매목적이 아닌 지분증권의 경우 기타포괄손익-공정가치 측정 항목으로 지정할 수 있음(취소 불가) (2) 금융부채의 분류 및 측정 연결회사는 당기손익-공정가치 측정 항목으로 지정한 금융부채의 공정가치 변동 중 해당 금융부채의 신용위험 변동으로 인한 부분은 당기손익이 아닌 기타포괄손익으로표시하고,",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T18:56:11"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 264,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "텔레칩스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000834",
+          "note_type": "collateral",
+          "raw_amount": "826,282,004",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "826282004",
+          "context_excerpt": "구 분 당 3 분 기 전 3 분 기 제조원가 138,970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "텔레칩스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000834",
+          "note_type": "collateral",
+          "raw_amount": "809,411,738",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "809411738",
+          "context_excerpt": "전 3 분 기 제조원가 138,970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "텔레칩스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000834",
+          "note_type": "collateral",
+          "raw_amount": "1,758,725,688",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "1758725688",
+          "context_excerpt": ",970,626 - 판매비와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "텔레칩스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000834",
+          "note_type": "collateral",
+          "raw_amount": "1,698,873,056",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "1698873056",
+          "context_excerpt": "와관리비 793,473,058 889,461,318 연구비와개발비등 826,282,004 809,411,738 합 계 1,758,725,688 1,698,873,056 9-4. 당3분기말 및 전기말 현재 차입금과 관련하여 담보로 제공하고 있는 유형자산의 내역은 다음과 같습니다. 가. 당3분기 말 (단위: 원)",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "텔레칩스",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211115000834",
+          "note_type": "collateral",
+          "raw_amount": "14,698,720,347",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "14698720347",
+          "context_excerpt": "유형자산의 내역은 다음과 같습니다. 가. 당3분기 말 (단위: 원) 구 분 장부금액 담보설정금액 관련 계정과목 관련 금액 담보권자 건설중인자산 14,698,720,347 13,680,000,000 차입금(주석 19) 11,400,000,000 한국산업은행 나. 전기 말 (단위: 원) 구 분 장부금액 담보설정금액",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/텔레칩스/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/텔레칩스/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/텔레칩스/credit_collateral/telechips_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/텔레칩스/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/텔레칩스/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/텔레칩스/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

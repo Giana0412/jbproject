@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "ISC",
+    "company_dir": "isc",
+    "stock_code": "095340",
+    "ticker": "095340.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 230000.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.074447,
+    "relative_return_vs_benchmark_1m": 0.052952,
+    "return_3m": 0.318807,
+    "relative_return_vs_benchmark_3m": 0.413615,
+    "return_6m": 1.033994,
+    "relative_return_vs_benchmark_6m": 0.929875,
+    "return_12m": 3.519986,
+    "relative_return_vs_benchmark_12m": 3.107988,
+    "ma20_gap": 0.09919,
+    "ma60_gap": -0.0005,
+    "trading_value_ma20": 66882166885.0,
+    "trading_value_ma60": 76911451570.0,
+    "beta_120d": 1.228309,
+    "corr_120d": 0.629865,
+    "price_to_52w_high": -0.151292,
+    "price_to_52w_low": 3.604605
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.074447,
+      "return_3m": 0.318807,
+      "return_6m": 1.033994,
+      "return_12m": 3.519986
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.052952,
+      "relative_return_vs_benchmark_3m": 0.413615,
+      "relative_return_vs_benchmark_6m": 0.929875,
+      "relative_return_vs_benchmark_12m": 3.107988
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 66882166885.0,
+      "trading_value_ma60": 76911451570.0
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.228309,
+      "corr_120d": 0.629865
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

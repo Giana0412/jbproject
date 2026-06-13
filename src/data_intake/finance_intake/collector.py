@@ -2,12 +2,83 @@ import os
 import time
 import glob
 import zipfile
+import shutil
 from io import StringIO, BytesIO
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import requests
-import yfinance as yf
+try:
+    import yfinance as yf  # type: ignore
+except Exception:  # pragma: no cover - optional runtime dependency
+    yf = None  # type: ignore
+
+
+def _require_yfinance():
+    if yf is None:
+        raise RuntimeError("yfinance 미설치로 주가/시장지수 수집을 실행할 수 없습니다. `pip install yfinance` 후 재실행하세요.")
+    return yf
+
+
+def find_chrome_binary() -> str | None:
+    """Return a usable Chrome/Chromium binary path if it is available.
+
+    KIND warning collection is optional in Finance Intake.  Selenium's
+    ChromeDriver can be installed by webdriver-manager, but it still needs an
+    actual Chrome/Chromium browser binary.  We detect it before launching the
+    driver so the optional warning step can be skipped cleanly instead of
+    emitting a long SessionNotCreatedException stacktrace.
+    """
+    env_names = [
+        "FINANCE_WARNING_CHROME_BINARY",
+        "CHROME_BINARY",
+        "GOOGLE_CHROME_BIN",
+        "CHROME_PATH",
+    ]
+    for name in env_names:
+        raw = os.getenv(name, "").strip().strip('"')
+        if raw and Path(raw).exists():
+            return str(Path(raw))
+
+    for exe in [
+        "chrome",
+        "chrome.exe",
+        "google-chrome",
+        "google-chrome-stable",
+        "chromium",
+        "chromium-browser",
+    ]:
+        found = shutil.which(exe)
+        if found:
+            return found
+
+    candidates: list[Path] = []
+    if os.name == "nt":
+        for base in [
+            os.getenv("PROGRAMFILES"),
+            os.getenv("PROGRAMFILES(X86)"),
+            os.getenv("LOCALAPPDATA"),
+        ]:
+            if not base:
+                continue
+            base_path = Path(base)
+            candidates.extend([
+                base_path / "Google" / "Chrome" / "Application" / "chrome.exe",
+                base_path / "Chromium" / "Application" / "chrome.exe",
+            ])
+    else:
+        candidates.extend([
+            Path("/usr/bin/google-chrome"),
+            Path("/usr/bin/google-chrome-stable"),
+            Path("/usr/bin/chromium"),
+            Path("/usr/bin/chromium-browser"),
+            Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+        ])
+
+    for candidate in candidates:
+        if candidate.exists():
+            return str(candidate)
+    return None
 
 
 # =========================
@@ -20,7 +91,7 @@ def resolve_ticker(stock_code: str) -> str:
 
     for suffix in [".KS", ".KQ"]:
         ticker = f"{stock_code}{suffix}"
-        data = yf.Ticker(ticker).history(period="5d")
+        data = _require_yfinance().Ticker(ticker).history(period="5d")
         if not data.empty:
             return ticker
 
@@ -39,7 +110,7 @@ def get_market_ticker(stock_ticker: str) -> str:
 
 
 def fetch_stock_price(ticker: str, start: str) -> pd.DataFrame:
-    df = yf.download(ticker, start=start, auto_adjust=True)
+    df = _require_yfinance().download(ticker, start=start, auto_adjust=True)
 
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
@@ -49,7 +120,7 @@ def fetch_stock_price(ticker: str, start: str) -> pd.DataFrame:
 
 
 def fetch_market_index(market_ticker: str, start: str) -> pd.DataFrame:
-    df = yf.download(market_ticker, start=start, auto_adjust=True)
+    df = _require_yfinance().download(market_ticker, start=start, auto_adjust=True)
 
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
@@ -166,7 +237,7 @@ def fetch_vkospi(start: str, csv_path: str | None = None) -> pd.DataFrame:
 
 def fetch_shares_yfinance(ticker: str) -> float:
     try:
-        info = yf.Ticker(ticker).info
+        info = _require_yfinance().Ticker(ticker).info
         shares = info.get("sharesOutstanding")
         return float(shares) if shares else np.nan
     except Exception:
@@ -179,7 +250,7 @@ def fetch_shares_from_marketcap(ticker: str, last_price: float) -> float:
     DART·yfinance sharesOutstanding 둘 다 실패했을 때 3순위 fallback.
     """
     try:
-        market_cap = yf.Ticker(ticker).info.get("marketCap")
+        market_cap = _require_yfinance().Ticker(ticker).info.get("marketCap")
         if market_cap and last_price and last_price > 0:
             return float(market_cap) / float(last_price)
         return np.nan
@@ -320,15 +391,27 @@ def fetch_dart_quarterly_raw(
     return pd.DataFrame(records)
 
 
-def fetch_financials_raw(api_key: str, corp_code: str, year: int):
+def fetch_financials_raw(
+    api_key: str,
+    corp_code: str,
+    year: int,
+    reprt_code: str = "11011",
+    fs_div: str = "CFS",
+):
+    """OpenDART 단일회사 주요계정 수집.
+
+    기본값은 사업보고서(11011)이지만, 현재 연도 최신 자료가 필요한 경우
+    분기/반기보고서(11013/11012/11014)도 같은 함수로 조회합니다.
+    기존 호출부와의 호환을 위해 reprt_code 기본값은 그대로 사업보고서입니다.
+    """
     r = requests.get(
         "https://opendart.fss.or.kr/api/fnlttSinglAcnt.json",
         params={
             "crtfc_key": api_key,
             "corp_code": corp_code,
             "bsns_year": str(year),
-            "reprt_code": "11011",
-            "fs_div": "CFS",
+            "reprt_code": str(reprt_code),
+            "fs_div": fs_div,
         },
         timeout=10,
     )
@@ -341,14 +424,20 @@ def fetch_financials_all_raw(
     corp_code: str,
     year: int,
     fs_div: str = "CFS",
+    reprt_code: str = "11011",
 ):
+    """OpenDART 전체 재무제표 수집.
+
+    기존 사업보고서 수집은 유지하면서 현재 연도 최신 분기/반기보고서까지
+    조회할 수 있도록 reprt_code 인자만 확장했습니다.
+    """
     r = requests.get(
         "https://opendart.fss.or.kr/api/fnlttSinglAcntAll.json",
         params={
             "crtfc_key": api_key,
             "corp_code": corp_code,
             "bsns_year": str(year),
-            "reprt_code": "11011",
+            "reprt_code": str(reprt_code),
             "fs_div": fs_div,
         },
         timeout=10,
@@ -357,7 +446,35 @@ def fetch_financials_all_raw(
     return data if data.get("status") == "000" else None
 
 
-def _get_business_report_rcept_no(api_key: str, corp_code: str, year: int):
+def _reprt_code_to_detail_type(reprt_code: str) -> str:
+    """OpenDART 정기보고서 코드 → 공시 상세유형 코드."""
+    code = str(reprt_code)
+    if code == "11011":
+        return "A001"  # 사업보고서
+    if code == "11012":
+        return "A002"  # 반기보고서
+    if code in {"11013", "11014"}:
+        return "A003"  # 분기보고서
+    return "A001"
+
+
+def _reprt_code_period_hint(reprt_code: str) -> str | None:
+    """분기/반기 보고서명 필터링용 결산월 힌트."""
+    code = str(reprt_code)
+    if code == "11013":
+        return "03"
+    if code == "11012":
+        return "06"
+    if code == "11014":
+        return "09"
+    if code == "11011":
+        return "12"
+    return None
+
+
+def _get_business_report_rcept_no(api_key: str, corp_code: str, year: int, reprt_code: str = "11011"):
+    detail_type = _reprt_code_to_detail_type(reprt_code)
+    period_hint = _reprt_code_period_hint(reprt_code)
     r = requests.get(
         "https://opendart.fss.or.kr/api/list.json",
         params={
@@ -366,7 +483,7 @@ def _get_business_report_rcept_no(api_key: str, corp_code: str, year: int):
             "bgn_de": f"{year}0101",
             "end_de": f"{year}1231",
             "pblntf_ty": "A",
-            "pblntf_detail_ty": "A001",
+            "pblntf_detail_ty": detail_type,
             "page_count": 100,
         },
         timeout=10,
@@ -380,7 +497,25 @@ def _get_business_report_rcept_no(api_key: str, corp_code: str, year: int):
     if not items:
         return None
 
-    return items[-1]["rcept_no"]
+    # A003은 1분기/3분기 보고서가 모두 잡힐 수 있으므로, 보고서명에
+    # 포함된 결산월 힌트(03/09)를 우선 확인합니다. 못 찾으면 최신 접수건 사용.
+    if period_hint:
+        hinted = []
+        for item in items:
+            name = str(item.get("report_nm", ""))
+            compact = name.replace(" ", "")
+            if (
+                f"{year}.{period_hint}" in compact
+                or f"{year}-{period_hint}" in compact
+                or f"{year}{period_hint}" in compact
+                or f"({year}.{period_hint}" in compact
+            ):
+                hinted.append(item)
+        if hinted:
+            items = hinted
+
+    items = sorted(items, key=lambda x: x.get("rcept_dt", ""), reverse=True)
+    return items[0].get("rcept_no")
 
 
 def _download_document_zip(api_key: str, rcept_no: str):
@@ -395,13 +530,13 @@ def _download_document_zip(api_key: str, rcept_no: str):
     return r.content
 
 
-def fetch_business_report_zip(api_key: str, corp_code: str, year: int):
+def fetch_business_report_zip(api_key: str, corp_code: str, year: int, reprt_code: str = "11011"):
     """
-    사업보고서 ZIP을 한 번만 다운로드합니다.
-    amortization / rnd 둘 다 같은 ZIP을 사용하므로 통합했습니다.
-    runner.py에서 zip_bytes를 받아 각 normalize 함수에 전달하세요.
+    DART document.xml ZIP bytes 반환
+    - R&D / 상각비 / 주석 파싱에 사용
+    - reprt_code를 받아 사업보고서뿐 아니라 최신 분기/반기보고서도 보조 파싱
     """
-    rcept_no = _get_business_report_rcept_no(api_key, corp_code, year)
+    rcept_no = _get_business_report_rcept_no(api_key, corp_code, year, reprt_code=reprt_code)
     if rcept_no is None:
         return None
     return _download_document_zip(api_key, rcept_no)
@@ -572,7 +707,15 @@ def fetch_kind_warning_excel(
         except Exception as e:
             print(f"[warning] 기존 엑셀 삭제 실패: {file} {e}")
 
+    chrome_binary = find_chrome_binary()
+    if not chrome_binary:
+        raise RuntimeError(
+            "Chrome browser binary를 찾지 못해 KIND 투자경고 Selenium 수집을 실행할 수 없습니다. "
+            "Google Chrome을 설치하거나 FINANCE_WARNING_CHROME_BINARY 환경변수로 chrome.exe 경로를 지정하세요."
+        )
+
     options = Options()
+    options.binary_location = chrome_binary
     options.add_argument("--disable-gpu")
     options.add_argument("--disable-extensions")
     options.add_argument("--disable-popup-blocking")

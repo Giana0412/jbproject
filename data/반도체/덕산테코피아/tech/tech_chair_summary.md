@@ -1,7 +1,7 @@
 # 덕산테코피아 Tech Chair Compact Summary
 
 ## 1. Chair 반영용 핵심 판단
-- **의견:** 매수
+- **Tech 전문 검토 의견:** 승인
 - **Tech-to-Value:** base 75.00/100 / 사업화 추적형(COMMERCIALIZATION_WATCH)
 - **Peer-adjusted:** 50.72/100 / 근거 보강 필요형(TECH_EVIDENCE_WEAK)
 - **IP Evidence Composite:** 39.12/100 / IP 근거 취약형(IP_EVIDENCE_WEAK)

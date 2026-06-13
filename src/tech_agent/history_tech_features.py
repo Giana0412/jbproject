@@ -19,7 +19,7 @@ Research design encoded in the implementation
 * Technology maturity is treated as a dated measurement.  TRL / readiness stage
   / commercialization gate columns are accepted when a date column proves they
   were observable at the evaluation as_of_date.
-* No Buy/Hold/Sell threshold is introduced here.  This module outputs a continuous
+* No Approval / Conditional Approval / Review Request / Rejection threshold is introduced here.  This module outputs a continuous
   ``tech_signal`` in [-1, +1].  Label conversion remains the evaluation layer's
   responsibility, where DMA / IC / probability tensor logic is applied.
 """
@@ -701,7 +701,7 @@ def build_history_tech_feature(
         files_used=len(set(sources)),
         notes=(
             "Tech history signal uses dated patent/IP, TRL/readiness, certification, qualification, "
-            "commercialization, R&D/workforce, risk and accounting evidence before as_of_date; no Buy/Hold/Sell threshold is applied."
+            "commercialization, R&D/workforce, risk and accounting evidence before as_of_date; no Approval / Conditional Approval / Review Request / Rejection threshold is applied."
         ),
     )
     result = asdict(feature)

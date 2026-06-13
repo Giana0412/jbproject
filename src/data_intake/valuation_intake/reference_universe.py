@@ -47,9 +47,9 @@ VALUATION_LABEL_KR = {
     "ATTRACTIVE": "가치 매력",
     "NEUTRAL": "중립",
     "UNATTRACTIVE": "가치 부담",
-    "BUY": "매수 후보",
-    "HOLD": "보유 후보",
-    "SELL": "매도/주의 후보",
+    "APPROVE": "승인 후보",
+    "REVIEW_REQUEST": "유보·보완요청 후보",
+    "REJECT": "부결/주의 후보",
 }
 
 CREDIT_LABEL_KR = {

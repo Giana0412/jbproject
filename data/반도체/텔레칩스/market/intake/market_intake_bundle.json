@@ -1,0 +1,98 @@
+{
+  "intake": "market_intake",
+  "company": {
+    "name": "텔레칩스",
+    "company_dir": "telechips",
+    "stock_code": "054450",
+    "ticker": "054450.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "created_at": "2026-06-12T18:27:54",
+  "status": "OK",
+  "normalized": {
+    "company": {
+      "name": "텔레칩스",
+      "company_dir": "telechips",
+      "stock_code": "054450",
+      "ticker": "054450.KQ",
+      "market": "KOSDAQ",
+      "field": "반도체"
+    },
+    "snapshot": {
+      "as_of_date": "2026-06-12",
+      "last_close": 13070.0,
+      "price_history_rows": 1330,
+      "source": "yfinance_download",
+      "benchmark_symbol": "^KQ11",
+      "return_1m": -0.228453,
+      "relative_return_vs_benchmark_1m": -0.101055,
+      "return_3m": -0.008346,
+      "relative_return_vs_benchmark_3m": 0.086461,
+      "return_6m": 0.057443,
+      "relative_return_vs_benchmark_6m": -0.046676,
+      "return_12m": -0.000765,
+      "relative_return_vs_benchmark_12m": -0.412763,
+      "ma20_gap": -0.118143,
+      "ma60_gap": -0.066617,
+      "trading_value_ma20": 5628785138.0,
+      "trading_value_ma60": 5044271871.5,
+      "beta_120d": 1.027012,
+      "corr_120d": 0.770115,
+      "price_to_52w_high": -0.291599,
+      "price_to_52w_low": 0.188182
+    },
+    "market_signal_inputs": {
+      "price_momentum": {
+        "return_1m": -0.228453,
+        "return_3m": -0.008346,
+        "return_6m": 0.057443,
+        "return_12m": -0.000765
+      },
+      "benchmark_relative": {
+        "relative_return_vs_benchmark_1m": -0.101055,
+        "relative_return_vs_benchmark_3m": 0.086461,
+        "relative_return_vs_benchmark_6m": -0.046676,
+        "relative_return_vs_benchmark_12m": -0.412763
+      },
+      "market_liquidity_proxy": {
+        "trading_value_ma20": 5628785138.0,
+        "trading_value_ma60": 5044271871.5
+      },
+      "market_sensitivity_proxy": {
+        "beta_120d": 1.027012,
+        "corr_120d": 0.770115
+      }
+    },
+    "mna_exit_market_proxy": {
+      "mna_possibility_inputs_owned_by_market": [
+        "market_cap",
+        "trading_value_ma20",
+        "price_momentum",
+        "benchmark_relative_return",
+        "market_attention_optional_source"
+      ],
+      "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+    }
+  },
+  "source_map": {
+    "primary_price_source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "local_fallback_candidates": [
+      "C:\\Agent_6.9\\data\\반도체\\텔레칩스\\market\\intake\\market_price_timeseries.csv",
+      "C:\\Agent_6.9\\data\\반도체\\텔레칩스\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+      "C:\\Agent_6.9\\data\\반도체\\텔레칩스\\finance\\텔레칩스_주식.csv",
+      "C:\\Agent_6.9\\data\\반도체\\텔레칩스\\finance\\intake\\텔레칩스_주식.csv",
+      "C:\\Agent_6.9\\data\\반도체\\텔레칩스\\valuation\\intake\\valuation_price_history.csv",
+      "C:\\Agent_6.9\\data\\반도체\\텔레칩스\\valuation\\intake\\텔레칩스_밸류에이션_시장.csv"
+    ],
+    "errors_or_warnings": [],
+    "data_ownership": [
+      "주가 반응: 일별 OHLCV, 수익률, 누적수익률, 이동평균 괴리율",
+      "시장 상대성과: KOSPI/KOSDAQ benchmark 대비 초과수익률, beta/correlation proxy",
+      "업종/peer 시장 반응: peer group, semiconductor proxy, relative momentum",
+      "시장 관심도/이벤트: 뉴스·검색 관심도는 optional source로 분리하고 미수집 시 명시",
+      "M&A 가능성 보조: 거래대금·시가총액·시장성 신호만 제공, 최종 회수가능성은 Valuation/Auditor로 이관"
+    ]
+  }
+}

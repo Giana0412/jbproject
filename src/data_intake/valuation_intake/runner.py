@@ -11,9 +11,13 @@ from typing import Any, Sequence
 
 from common.data_paths import company_agent_dir, rel_project_path, write_json
 from data_intake.valuation_intake.eval_enhancer import enhance_valuation_intake_outputs
+from data_intake.valuation_intake.consolidator import finalize_valuation_csv_outputs
 
 from .blueprints import CANONICAL_WORKBOOK_TABS, archetype_catalog_records
 from .reference_universe import export_reference_universe
+from .peer_multiples import collect_peer_multiples
+from .dilution import collect_dilution_data
+from .fair_value_range import compute_fair_value_range
 from .sources import (
     COMPANY_REGISTRY,
     compute_price_summary,
@@ -96,6 +100,197 @@ def _valuation_dirs(company_dir: str) -> tuple[Path, Path]:
     intake_dir = valuation_dir / "intake"
     intake_dir.mkdir(parents=True, exist_ok=True)
     return valuation_dir, intake_dir
+
+
+def _read_json_file(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    for enc in ("utf-8", "utf-8-sig", "cp949"):
+        try:
+            return json.loads(path.read_text(encoding=enc))
+        except UnicodeDecodeError:
+            continue
+        except Exception:
+            return {}
+    return {}
+
+
+def _find_router_context(company_key: str | None, field: str = "반도체") -> tuple[dict[str, Any], str | None]:
+    """Load upstream 1. JB Affiliate Router output for Valuation Intake bridge."""
+    try:
+        from common.data_paths import company_agent_dir, company_slug, company_name, field_dir
+    except Exception:
+        return {}, None
+
+    raw = str(company_key or "").strip()
+    if not raw:
+        return {}, None
+    try:
+        slug = company_slug(raw)
+    except Exception:
+        slug = raw
+
+    candidates: list[Path] = []
+    for agent_dir in ("jb_affiliate_router", "jb_business"):
+        try:
+            candidates.append(company_agent_dir(slug, agent_dir, create=False) / "jb_affiliate_routing_context.json")
+        except Exception:
+            pass
+    try:
+        display = company_name(slug)
+        candidates.append(field_dir(field, create=False) / display / "jb_affiliate_router" / "jb_affiliate_routing_context.json")
+        candidates.append(field_dir(field, create=False) / display / "jb_business" / "jb_affiliate_routing_context.json")
+    except Exception:
+        pass
+
+    seen: set[str] = set()
+    for path in candidates:
+        key = str(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        payload = _read_json_file(path)
+        if payload:
+            return payload, str(path)
+    return {}, None
+
+
+def _as_list(value: object) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    text = str(value or "").strip()
+    if not text:
+        return []
+    return [p.strip() for p in text.replace(";", ",").split(",") if p.strip()]
+
+
+def _router_context(router_payload: dict[str, Any]) -> dict[str, Any]:
+    ctx = router_payload.get("jb_affiliate_routing_context") if isinstance(router_payload, dict) else None
+    return ctx if isinstance(ctx, dict) else router_payload
+
+
+def _router_summary(router_payload: dict[str, Any], router_path: str | None) -> dict[str, Any]:
+    if not router_payload:
+        return {
+            "status": "MISSING",
+            "path": router_path,
+            "reason": "jb_affiliate_router output을 찾지 못했습니다. 0→1 pipeline을 먼저 실행하세요.",
+        }
+    ctx = _router_context(router_payload)
+    upstream_dma = ctx.get("upstream_deal_role_dma") if isinstance(ctx.get("upstream_deal_role_dma"), dict) else {}
+    dma_handoff = upstream_dma.get("dma_handoff") if isinstance(upstream_dma, dict) and isinstance(upstream_dma.get("dma_handoff"), dict) else {}
+    active_roles = dma_handoff.get("active_roles") if isinstance(dma_handoff, dict) else None
+    primary_role = ctx.get("primary_role") or (active_roles[0] if isinstance(active_roles, list) and active_roles else None)
+    return {
+        "status": "FOUND",
+        "path": router_path,
+        "router_policy_version": ctx.get("router_policy_version"),
+        "primary_role": primary_role,
+        "secondary_roles": ctx.get("secondary_roles") or (active_roles[1:] if isinstance(active_roles, list) and len(active_roles) > 1 else []),
+        "primary_affiliates": ctx.get("primary_affiliates") or ctx.get("primary_affiliate_candidates"),
+        "secondary_affiliates": ctx.get("secondary_affiliates") or ctx.get("secondary_affiliate_candidates"),
+        "group_coordinators": ctx.get("group_coordinators") or ctx.get("group_coordinator_candidates"),
+        "joint_review_required": ctx.get("joint_review_required"),
+        "decision_label_scope": ctx.get("decision_label_scope"),
+        "router_dma_handoff": ctx.get("router_dma_handoff"),
+        "auditor_handoff": ctx.get("auditor_handoff"),
+    }
+
+
+def _build_valuation_router_bridge(router_payload: dict[str, Any], router_path: str | None) -> dict[str, Any]:
+    summary = _router_summary(router_payload, router_path)
+    roles = [str(summary.get("primary_role") or "")] + _as_list(summary.get("secondary_roles"))
+    affiliates = _as_list(summary.get("primary_affiliates")) + _as_list(summary.get("secondary_affiliates"))
+    role_set = set(roles)
+    affiliate_set = set(affiliates)
+
+    evidence_focus = [
+        "PER·PBR·EV/EBITDA peer multiple",
+        "적정가 범위 floor/ceiling 산식과 희석효과",
+        "CB/BW/유상증자/스톡옵션 잠재신주수",
+        "시가총액·주가·발행주식수 정합성",
+        "회수 가능성 판단을 위한 exit multiple 기초자료",
+    ]
+    if "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT" in role_set or "JB자산운용" in affiliate_set:
+        evidence_focus.extend([
+            "포트폴리오 편입 관점의 가격 부담/가치 매력 구간",
+            "현재 주가 대비 적정가 범위 괴리율",
+        ])
+    if "R4_VENTURE_STRATEGIC_INVESTMENT" in role_set or "JB인베스트먼트" in affiliate_set:
+        evidence_focus.extend([
+            "전략투자 회수 가능성: exit multiple, overhang, 희석률",
+            "M&A/Exit 가정에 쓰일 peer multiple 데이터 품질",
+        ])
+    if "R1_BANK_CREDIT_SCREENING" in role_set or {"전북은행", "광주은행"} & affiliate_set:
+        evidence_focus.append("은행여신 관점의 valuation downside 및 담보/회수 여력 보조 신호")
+    if "R2_FACILITY_LEASING_FINANCE" in role_set or "JB우리캐피탈" in affiliate_set:
+        evidence_focus.append("설비금융 회수 시 기업가치 하방·희석 리스크 보조 신호")
+
+    score = 0.40
+    if "R3_ASSET_MANAGEMENT_PORTFOLIO_FIT" in role_set:
+        score += 0.25
+    if "R4_VENTURE_STRATEGIC_INVESTMENT" in role_set:
+        score += 0.25
+    if {"JB자산운용", "JB인베스트먼트"} & affiliate_set:
+        score += 0.10
+    if summary.get("status") == "FOUND":
+        score += 0.05
+    score = round(min(score, 0.95), 3)
+
+    return {
+        "bridge_version": "valuation_intake_router_bridge_v1.0",
+        "upstream_router_status": summary.get("status"),
+        "upstream_router_path": summary.get("path"),
+        "primary_role": summary.get("primary_role"),
+        "primary_affiliates": summary.get("primary_affiliates"),
+        "secondary_affiliates": summary.get("secondary_affiliates"),
+        "group_coordinators": summary.get("group_coordinators"),
+        "valuation_relevance_score": score,
+        "valuation_output_scope": "valuation_intake_evidence_only_not_final_decision",
+        "required_valuation_evidence_focus": list(dict.fromkeys(evidence_focus)),
+        "fair_value_formula_policy": {
+            "floor_equity_value": "expected_metric * peer_average_multiple * (1 - floor_discount_rate)",
+            "floor_price": "floor_equity_value / fully_diluted_shares",
+            "ceiling_equity_value": "expected_metric * peer_average_multiple * (1 + ceiling_premium_rate)",
+            "ceiling_price": "ceiling_equity_value / current_shares",
+            "note": "PER와 EV/EBITDA 중 사용 가능한 공식 출처·데이터 품질이 높은 쪽을 우선하며, 둘 다 부족하면 missing으로 둔다.",
+        },
+        "auditor_handoff": {
+            "auditor_stage": "4-step",
+            "use_in_step_1_data_integrity": True,
+            "use_in_step_2_domain_logic": True,
+            "use_in_step_3_policy_affiliate_fit": True,
+            "use_in_step_4_dma_reconciliation": True,
+            "not_final_decision": True,
+            "note": "Valuation Intake는 Router가 지정한 계열사/Role 맥락을 받아 밸류에이션·희석·회수가능성 기초 증거만 제공한다. 승인/조건부 승인/유보/부결은 Auditor와 Chair에서만 정리한다.",
+        },
+    }
+
+
+def _print_tail_preview(label: str, rows: list[dict[str, Any]], path: Path, max_rows: int = 5) -> None:
+    print(f"[{label}] 저장 완료: {path}")
+    if not rows:
+        print(f"[{label}] preview skipped: rows=0")
+        return
+    try:
+        import pandas as pd  # type: ignore
+        df = pd.DataFrame(rows)
+        if "date" in df.columns:
+            try:
+                df = df.sort_values("date")
+            except Exception:
+                pass
+        elif "year" in df.columns:
+            try:
+                df = df.sort_values("year")
+            except Exception:
+                pass
+        print(df.tail(max_rows))
+        print(f"[{min(max_rows, len(df))} rows x {len(df.columns)} columns]")
+    except Exception as exc:
+        print(f"[{label}] preview skipped: {exc}")
 
 
 def _default_assumptions(company_dir: str, company: str, price_summary: dict[str, Any], share_summary: dict[str, Any]) -> dict[str, Any]:
@@ -269,8 +464,12 @@ def run_valuation_intake(
     valuation_dir, intake_dir = _valuation_dirs(target.slug)
     diagnostics: list[str] = []
     started_at = _now()
+    router_payload, router_path = _find_router_context(target.slug, field=field)
+    upstream_router = _router_summary(router_payload, router_path)
+    valuation_router_bridge = _build_valuation_router_bridge(router_payload, router_path)
 
-    print(f"[Valuation Intake] 시작: {target.name} / {target.slug}")
+    print(f"[Valuation Intake] 시작: {target.name} ({target.stock_code}) / {target.slug}")
+    print(f"[Valuation Intake] upstream router: {upstream_router.get('status')} / {router_path}")
     print(f"[Valuation Intake] output_dir={valuation_dir}")
     range_start, range_end = valuation_date_range(years=years, start_date=start_date, end_date=end_date)
     start_date = range_start.isoformat()
@@ -372,17 +571,115 @@ def run_valuation_intake(
         ],
     )
     shares_path = write_csv(intake_dir / "valuation_share_count.csv", share_rows)
+    _print_tail_preview("valuation-financial", normalized, normalized_path)
+    _print_tail_preview("valuation-price", prices, price_path)
     price_summary_path = _json_dump(intake_dir / "valuation_price_summary.json", price_summary)
     market_snapshot_path = _json_dump(intake_dir / "valuation_market_snapshot.json", market_snapshot)
     market_snapshot_csv = write_csv(intake_dir / "valuation_market_snapshot.csv", [market_snapshot] if market_snapshot else [{"status": "보조 투자지표 수집값 없음", "source": "naver_finance_item_main"}])
     peer_path = write_csv(intake_dir / "valuation_peer_input.csv", peer_rows)
+
+    # ── Peer Multiples (PER / PBR / EV/EBITDA) ──────────────────────────────
+    dart_api_key = os.getenv("DART_API_KEY", "")
+    peer_ticker_list = [
+        str(r.get("stock_code") or "").zfill(6)
+        for r in peer_rows
+        if str(r.get("stock_code") or "").zfill(6) != target.stock_code.zfill(6)
+    ][:30]
+    peer_name_list = [
+        str(r.get("company") or "")
+        for r in peer_rows
+        if str(r.get("stock_code") or "").zfill(6) != target.stock_code.zfill(6)
+    ][:30]
+    if skip_network:
+        diagnostics.append("skip_network=True: peer multiples live collection skipped.")
+        multiples_rows = []
+        multiples_summary = {
+            "status": "SKIPPED_NETWORK_DISABLED",
+            "target_ticker": target.stock_code,
+            "target_name": target.name,
+            "target_ebitda_input": latest_financial.get("ebitda"),
+            "target_net_income_input": latest_financial.get("net_income"),
+            "peer_avg_ev_ebitda": None,
+            "peer_avg_per": None,
+            "peer_avg_psr": None,
+        }
+    else:
+        multiples_rows, multiples_summary = collect_peer_multiples(
+            target_ticker=target.stock_code,
+            target_name=target.name,
+            peer_tickers=peer_ticker_list,
+            peer_names=peer_name_list,
+            dart_api_key=dart_api_key or None,
+            diagnostics=diagnostics,
+            target_ebitda=latest_financial.get("ebitda"),
+            target_net_income=latest_financial.get("net_income"),
+        )
+    multiples_csv = write_csv(intake_dir / "valuation_peer_multiples.csv", multiples_rows)
+    multiples_summary_path = _json_dump(intake_dir / "valuation_peer_multiples_summary.json", multiples_summary)
+
+    # ── Dilution (CB / BW / 유상증자 / 스톡옵션) ────────────────────────────
+    if skip_network:
+        diagnostics.append("skip_network=True: dilution DART collection skipped.")
+        dilution_result = {
+            "created_at": _now(),
+            "company_name": target.name,
+            "stock_code": target.stock_code,
+            "status": "SKIPPED_NETWORK_DISABLED",
+            "securities": [],
+            "dilution": {
+                "current_shares": share_summary.get("shares_outstanding") or price_summary.get("shares_outstanding"),
+                "potential_new_shares": 0,
+                "fully_diluted_shares": share_summary.get("shares_outstanding") or price_summary.get("shares_outstanding"),
+                "overhang_ratio_pct": 0.0,
+                "post_issuance_dilution_pct": 0.0,
+            },
+            "diagnostics": diagnostics[-10:],
+        }
+    else:
+        dilution_result = collect_dilution_data(
+            stock_code=target.stock_code,
+            company_name=target.name,
+            dart_api_key=dart_api_key or None,
+            equity_value=price_summary.get("market_cap"),
+            current_stock_price=price_summary.get("latest_close"),
+            net_income_controlling=latest_financial.get("net_income"),
+            current_shares_override=share_summary.get("shares_outstanding"),
+            diagnostics=diagnostics,
+        )
+    dilution_json_path = _json_dump(intake_dir / "valuation_dilution.json", dilution_result)
+    _dilution_securities = dilution_result.get("securities") or []
+    dilution_csv_path = write_csv(
+        intake_dir / "valuation_dilution_securities.csv",
+        _dilution_securities if _dilution_securities else [{"security_type": "", "rcp_no": "", "convertible_shares": ""}],
+    )
+
+    # ── Fair Value Range (적정가 범위) ────────────────────────────────────────
+    fair_value = compute_fair_value_range(
+        peer_summary=multiples_summary,
+        dilution_result=dilution_result,
+        target_net_income=latest_financial.get("net_income"),
+        target_ebitda=latest_financial.get("ebitda"),
+        target_net_debt=None,
+        current_stock_price=price_summary.get("latest_close"),
+        discount_rate_floor=float(os.getenv("VALUATION_FLOOR_DISCOUNT", "0.20")),
+        premium_rate_ceiling=float(os.getenv("VALUATION_CEILING_PREMIUM", "0.0")),
+        diagnostics=diagnostics,
+    )
+    fair_value_path = _json_dump(intake_dir / "valuation_fair_value_range.json", fair_value)
+    _fv_summary = fair_value.get("summary_kr") or ""
+    if _fv_summary:
+        print(_fv_summary)
+
     assumptions_path = _json_dump(intake_dir / "valuation_assumptions.json", assumptions)
     source_map = {
         "created_at": _now(),
         "company": target.name,
         "company_dir": target.slug,
         "stock_code": target.stock_code,
-        "principle": "independent_valuation_agent_intake_only; does not read finance_agent outputs",
+        "principle": "valuation_intake_evidence_only; may use local finance CSV as fallback input but does not make final approval decisions",
+        "upstream_jb_affiliate_router": upstream_router,
+        "valuation_router_bridge": valuation_router_bridge,
+        "decision_label_scope": "valuation_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
         "template_design_seed": "uploaded_financial_modeling_packs_distilled_to_blueprints",
         "canonical_workbook_tabs": CANONICAL_WORKBOOK_TABS,
         "files": {
@@ -398,6 +695,11 @@ def run_valuation_intake(
             "market_snapshot_csv": rel_project_path(market_snapshot_csv),
             "peer_input_csv": rel_project_path(peer_path),
             "assumptions_json": rel_project_path(assumptions_path),
+            "peer_multiples_csv": rel_project_path(multiples_csv),
+            "peer_multiples_summary_json": rel_project_path(multiples_summary_path),
+            "dilution_json": rel_project_path(dilution_json_path),
+            "dilution_securities_csv": rel_project_path(dilution_csv_path),
+            "fair_value_range_json": rel_project_path(fair_value_path),
             "reference_universe_208_csv": rel_project_path(reference_pack.get("all_path")),
             "reference_universe_focus_csv": rel_project_path(reference_pack.get("focus_path")),
             "reference_universe_summary_json": rel_project_path(reference_pack.get("summary_path")),
@@ -432,6 +734,9 @@ def run_valuation_intake(
         "start_date": start_date,
         "end_date": end_date,
         "collection_range": {"start_date": start_date, "end_date": end_date},
+        "upstream_jb_affiliate_router": upstream_router,
+        "valuation_router_bridge": valuation_router_bridge,
+        "decision_label_scope": "valuation_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
         "outputs": {
             "intake_dir": rel_project_path(intake_dir),
             "valuation_source_map": rel_project_path(source_map_path),
@@ -447,6 +752,11 @@ def run_valuation_intake(
             "reference_universe_rows": int(reference_summary.get("reference_universe_rows") or 0),
             "reference_focus_rows": int(reference_summary.get("focus_rows") or 0),
             "template_archetypes": len(template_records),
+            "peer_multiples_rows": len(multiples_rows),
+            "dilution_securities": len(_dilution_securities),
+            "dilution_potential_shares": int(dilution_result.get("dilution", {}).get("potential_new_shares") or 0),
+            "fair_value_floor": fair_value.get("floor_price"),
+            "fair_value_ceiling": fair_value.get("ceiling_price"),
         },
         "price_summary": price_summary,
         "share_summary": share_summary,
@@ -472,6 +782,22 @@ def run_valuation_intake(
         diagnostics.append(f"[valuation-eval-v35] enhancer skipped: {exc}")
         manifest["diagnostics"] = diagnostics[-30:]
 
+    manifest["upstream_jb_affiliate_router"] = upstream_router
+    manifest["valuation_router_bridge"] = valuation_router_bridge
+    manifest["decision_label_scope"] = "valuation_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair"
+    try:
+        manifest = finalize_valuation_csv_outputs(
+            intake_dir=intake_dir,
+            valuation_dir=valuation_dir,
+            company=target.name,
+            stock_code=target.stock_code,
+            manifest=manifest,
+            diagnostics=diagnostics,
+        )
+    except Exception as exc:
+        diagnostics.append(f"[valuation-csv] consolidator skipped: {exc}")
+        manifest["diagnostics"] = diagnostics[-30:]
+
     manifest_path = _json_dump(intake_dir / "valuation_intake_manifest.json", manifest)
     print(f"[Valuation Intake] manifest 저장: {manifest_path}")
     print(f"[Valuation Intake] status={manifest['status']}, counts={manifest['counts']}")
@@ -484,6 +810,11 @@ def run_valuation_intake(
         for msg in [m for m in diagnostics if "price" in m.lower() or "yfinance" in m.lower() or "naver" in m.lower() or "yahoo" in m.lower()][-12:]:
             print(f"  - {msg}")
     return manifest
+
+
+
+def run_intake(company_dir: str | None = None, company: str | None = None, **kwargs: Any) -> dict[str, Any]:
+    return run_valuation_intake(company_dir=company_dir or company or "", company=company or company_dir or "", **kwargs)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

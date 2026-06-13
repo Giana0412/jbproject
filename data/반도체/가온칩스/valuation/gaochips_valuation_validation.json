@@ -1,27 +1,22 @@
 {
-  "status": "PASS_WITH_WARNINGS",
+  "status": "FAIL",
   "issues": [
     {
-      "severity": "MEDIUM",
-      "code": "NEGATIVE_FCF_MARGIN",
-      "message": "최근 연도 FCF margin이 음수입니다. DCF 결과 해석 시 보수적으로 봐야 합니다."
-    },
-    {
-      "severity": "MEDIUM",
-      "code": "NEGATIVE_EQUITY_VALUE",
-      "message": "DCF 지분가치가 음수입니다. 부채 proxy와 현금흐름 가정을 확인하세요."
+      "severity": "HIGH",
+      "code": "HIGH_DILUTION_RISK",
+      "message": "CB/BW/유상증자 잠재신주수가 현재 발행주식수의 21.1%입니다. 주당가치 희석 위험이 높습니다."
     }
   ],
   "audit_trail": [
     {
       "step": "normalized_financials",
       "status": "OK",
-      "rows": 4
+      "rows": 3
     },
     {
       "step": "price_history",
       "status": "OK",
-      "rows": 976
+      "rows": 741
     },
     {
       "step": "share_count",
@@ -36,17 +31,22 @@
     {
       "step": "market_cap",
       "status": "OK",
-      "market_cap": 642663268000.0
+      "market_cap": 667024150000.0
     },
     {
       "step": "liquidity_proxy",
       "status": "OK",
-      "avg_trading_value_20d": 15094698570.0
+      "avg_trading_value_20d": 7276045540.0
     },
     {
-      "step": "workbook_created",
+      "step": "dilution_check",
       "status": "OK",
-      "path": "C:\\Agent_6.8\\data\\반도체\\가온칩스\\valuation\\gaochips_valuation_workbook.xlsx"
+      "dilution_ratio_vs_existing_pct": 21.119924968233907
+    },
+    {
+      "step": "workbook_available",
+      "status": "OK",
+      "path": "C:\\Agent_6.9\\data\\반도체\\가온칩스\\valuation\\gaochips_valuation_workbook.xlsx"
     }
   ],
   "principle": "valuation_agent 자체 데이터/모델 일관성 검증; 기존 web-auditor 의존 없음"

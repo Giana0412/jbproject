@@ -3,781 +3,467 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import shutil
-import subprocess
+import re
 import sys
-import traceback
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
-from common.data_paths import company_agent_dir, field_common_dir, normalize_field_name, rel_project_path, script_path, templates_dir
-from data_intake.tech_intake.template_bridge import prepare_template_references
+import pandas as pd
 
-
+# Auto-resolve project root and src path even when PYTHONPATH is missing.
 ROOT = Path(__file__).resolve().parents[3]
-PYTHON = sys.executable
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+try:
+    from common.data_paths import DATA_DIR, normalize_field_name, safe_name
+except Exception:  # pragma: no cover
+    DATA_DIR = ROOT / "data"
+    def normalize_field_name(value: Any = None, default: str = "반도체") -> str:
+        return str(value or default or "반도체")
+    def safe_name(value: Any, default: str = "output") -> str:
+        return str(value or default or "output").replace("/", "_").replace("\\", "_")
+
+try:
+    from common.universe_targets import load_universe_targets
+except Exception:  # pragma: no cover
+    load_universe_targets = None
 
 DEFAULT_FIELD = "반도체"
-DEFAULT_COMPANIES: dict[str, str] = {
-    "nepes": "네패스",
-    "hanmi": "한미반도체",
-    "hansol": "한솔케미칼",
-    "duksan": "덕산테코피아",
-    "ltc": "엘티씨",
-    "dbhitek": "DB하이텍",
-    "mico": "미코",
-    "lxsemicon": "LX세미콘",
-    "jeju_semicon": "제주반도체",
-    "abov": "어보브반도체",
-    "telechips": "텔레칩스",
-    "coasia": "코아시아",
-    "gaochips": "가온칩스",
-    "wonik_ips": "원익IPS",
-    "eugene_tech": "유진테크",
-    "psk": "피에스케이",
-    "tes": "테스",
-    "gst": "GST",
-    "sti": "에스티아이",
-    "nextin": "넥스틴",
-    "soulbrain": "솔브레인",
-    "dongjin_semichem": "동진쎄미켐",
-    "wonik_materials": "원익머트리얼즈",
-    "enf_tech": "이엔에프테크놀로지",
-    "tck": "티씨케이",
-    "woldex": "월덱스",
-    "isc": "ISC",
-    "sfa_semicon": "SFA반도체",
-    "doosan_tesna": "두산테스나",
-    "leeno": "리노공업",
-}
 
-TECH_COMPANY_ALIASES: dict[str, set[str]] = {
-    "nepes": {"네패스", "nepes", "NEPES", "033640"},
-    "hanmi": {"한미반도체", "hanmi", "Hanmi", "Hanmi Semiconductor", "HANMI", "042700"},
-    "hansol": {"한솔케미칼", "한솔", "hansol", "Hansol", "Hansol Chemical", "HANSOL", "014680"},
-    "duksan": {"덕산테코피아", "덕산", "duksan", "Duksan", "DS Techopia", "DUKSAN TECHOPIA", "317330"},
-    "ltc": {"엘티씨", "LTC", "ltc", "170920"},
-    "dbhitek": {"DB하이텍", "디비하이텍", "dbhitek", "DB HiTek", "000990"},
-    "mico": {"미코", "mico", "MiCo", "059090"},
-    "lxsemicon": {"LX세미콘", "엘엑스세미콘", "lxsemicon", "LX Semicon", "108320"},
-    "jeju_semicon": {"제주반도체", "jeju_semicon", "jeju semicon", "Jeju Semiconductor", "080220"},
-    "abov": {"어보브반도체", "abov", "ABOV", "ABOV Semiconductor", "102120"},
-    "telechips": {"텔레칩스", "telechips", "Telechips", "054450"},
-    "coasia": {"코아시아", "coasia", "CoAsia", "045970"},
-    "gaochips": {"가온칩스", "gaochips", "gaonchips", "Gaonchips", "399720"},
-    "wonik_ips": {"원익IPS", "원익아이피에스", "wonik_ips", "wonik ips", "Wonik IPS", "240810"},
-    "eugene_tech": {"유진테크", "eugene_tech", "eugene tech", "Eugene Technology", "084370"},
-    "psk": {"피에스케이", "psk", "PSK", "319660"},
-    "tes": {"테스", "tes", "TES", "095610"},
-    "gst": {"GST", "지에스티", "gst", "Global Standard Technology", "083450"},
-    "sti": {"에스티아이", "sti", "STI", "039440"},
-    "nextin": {"넥스틴", "nextin", "NEXTIN", "348210"},
-    "soulbrain": {"솔브레인", "soulbrain", "Soulbrain", "357780"},
-    "dongjin_semichem": {"동진쎄미켐", "dongjin_semichem", "dongjin semichem", "Dongjin Semichem", "005290"},
-    "wonik_materials": {"원익머트리얼즈", "wonik_materials", "wonik materials", "Wonik Materials", "104830"},
-    "enf_tech": {"이엔에프테크놀로지", "ENF테크놀로지", "enf", "enf_tech", "ENF Technology", "102710"},
-    "tck": {"티씨케이", "TCK", "tck", "064760"},
-    "woldex": {"월덱스", "woldex", "Woldex", "101160"},
-    "isc": {"ISC", "아이에스시", "isc", "095340"},
-    "sfa_semicon": {"SFA반도체", "SFA 반도체", "에스에프에이반도체", "sfa", "sfa_semicon", "SFA Semicon", "036540"},
-    "doosan_tesna": {"두산테스나", "doosan_tesna", "doosan tesna", "Doosan Tesna", "131970"},
-    "leeno": {"리노공업", "leeno", "Leeno", "Leeno Industrial", "058470"},
-}
-
-REQUIRED_AFTER_AGENT = [
-    "tech_chair_summary.json",
-    "tech_chair_summary.md",
-    "tech_ip_evidence_composite.json",
-    "tech_to_value_bridge_ip_evidence_adjusted.json",
+FALLBACK_UNIVERSE_30 = [
+    {"company": "네패스", "company_dir": "nepes", "ticker": "033640", "market": "KOSDAQ"},
+    {"company": "한미반도체", "company_dir": "hanmi", "ticker": "042700", "market": "KOSPI"},
+    {"company": "한솔케미칼", "company_dir": "hansol", "ticker": "014680", "market": "KOSPI"},
+    {"company": "덕산테코피아", "company_dir": "duksan", "ticker": "317330", "market": "KOSDAQ"},
+    {"company": "엘티씨", "company_dir": "ltc", "ticker": "170920", "market": "KOSDAQ"},
+    {"company": "DB하이텍", "company_dir": "dbhitek", "ticker": "000990", "market": "KOSPI"},
+    {"company": "미코", "company_dir": "mico", "ticker": "059090", "market": "KOSDAQ"},
+    {"company": "LX세미콘", "company_dir": "lxsemicon", "ticker": "108320", "market": "KOSPI"},
+    {"company": "제주반도체", "company_dir": "jeju_semicon", "ticker": "080220", "market": "KOSDAQ"},
+    {"company": "어보브반도체", "company_dir": "abov", "ticker": "102120", "market": "KOSDAQ"},
+    {"company": "텔레칩스", "company_dir": "telechips", "ticker": "054450", "market": "KOSDAQ"},
+    {"company": "코아시아", "company_dir": "coasia", "ticker": "045970", "market": "KOSDAQ"},
+    {"company": "가온칩스", "company_dir": "gaochips", "ticker": "399720", "market": "KOSDAQ"},
+    {"company": "원익IPS", "company_dir": "wonik_ips", "ticker": "240810", "market": "KOSDAQ"},
+    {"company": "유진테크", "company_dir": "eugene_tech", "ticker": "084370", "market": "KOSDAQ"},
+    {"company": "피에스케이", "company_dir": "psk", "ticker": "319660", "market": "KOSDAQ"},
+    {"company": "테스", "company_dir": "tes", "ticker": "095610", "market": "KOSDAQ"},
+    {"company": "GST", "company_dir": "gst", "ticker": "083450", "market": "KOSDAQ"},
+    {"company": "에스티아이", "company_dir": "sti", "ticker": "039440", "market": "KOSDAQ"},
+    {"company": "넥스틴", "company_dir": "nextin", "ticker": "348210", "market": "KOSDAQ"},
+    {"company": "솔브레인", "company_dir": "soulbrain", "ticker": "357780", "market": "KOSDAQ"},
+    {"company": "동진쎄미켐", "company_dir": "dongjin_semichem", "ticker": "005290", "market": "KOSDAQ"},
+    {"company": "원익머트리얼즈", "company_dir": "wonik_materials", "ticker": "104830", "market": "KOSDAQ"},
+    {"company": "이엔에프테크놀로지", "company_dir": "enf_tech", "ticker": "102710", "market": "KOSDAQ"},
+    {"company": "티씨케이", "company_dir": "tck", "ticker": "064760", "market": "KOSDAQ"},
+    {"company": "월덱스", "company_dir": "woldex", "ticker": "101160", "market": "KOSDAQ"},
+    {"company": "ISC", "company_dir": "isc", "ticker": "095340", "market": "KOSDAQ"},
+    {"company": "SFA반도체", "company_dir": "sfa_semicon", "ticker": "036540", "market": "KOSDAQ"},
+    {"company": "두산테스나", "company_dir": "doosan_tesna", "ticker": "131970", "market": "KOSDAQ"},
+    {"company": "리노공업", "company_dir": "leeno", "ticker": "058470", "market": "KOSDAQ"},
 ]
 
-
-def _env_bool(name: str, default: bool = False) -> bool:
-    value = os.getenv(name)
-    if value is None:
-        return default
-    return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
-
-
-def _env_int(name: str, default: int) -> int:
-    try:
-        return int(str(os.getenv(name, default)).strip())
-    except Exception:
-        return default
+SLUG_ALIASES = {
+    "네패스": "nepes", "한미반도체": "hanmi", "한솔케미칼": "hansol", "덕산테코피아": "duksan",
+    "엘티씨": "ltc", "DB하이텍": "dbhitek", "미코": "mico", "LX세미콘": "lxsemicon",
+    "제주반도체": "jeju_semicon", "어보브반도체": "abov", "텔레칩스": "telechips", "코아시아": "coasia",
+    "가온칩스": "gaochips", "원익IPS": "wonik_ips", "유진테크": "eugene_tech", "피에스케이": "psk",
+    "테스": "tes", "GST": "gst", "에스티아이": "sti", "넥스틴": "nextin", "솔브레인": "soulbrain",
+    "동진쎄미켐": "dongjin_semichem", "원익머트리얼즈": "wonik_materials", "이엔에프테크놀로지": "enf_tech",
+    "티씨케이": "tck", "월덱스": "woldex", "ISC": "isc", "SFA반도체": "sfa_semicon", "두산테스나": "doosan_tesna", "리노공업": "leeno",
+}
 
 
-def _env_float(name: str, default: float) -> float:
-    try:
-        return float(str(os.getenv(name, default)).strip())
-    except Exception:
-        return default
+def _decode_escaped(text: str) -> str:
+    return re.sub(r"#U([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), str(text or ""))
 
 
-def _parse_components(value: str | Sequence[str] | None) -> set[str]:
-    """Parse KIPRIS Plus component selection.
-
-    Accepted component names: bibliographic/biblio, claims, citation/citations, family.
-    Empty value means all components. This keeps the old default behavior while
-    allowing safe call-budget splitting such as bibliographic first, claims/citation
-    second, and family later.
-    """
-    allowed = {"bibliographic", "claims", "citation", "family"}
-    if value is None:
-        raw = os.getenv("TECH_INTAKE_KIPRIS_PLUS_COMPONENTS", "all")
-    elif isinstance(value, str):
-        raw = value
-    else:
-        raw = ",".join(str(x) for x in value)
-
-    raw = (raw or "all").strip().lower()
-    if raw in {"", "all", "*", "plus", "kipris"}:
-        return set(allowed)
-
-    aliases = {
-        "biblio": "bibliographic",
-        "bibliographic": "bibliographic",
-        "bibliography": "bibliographic",
-        "patent_search": "bibliographic",
-        "public": "bibliographic",
-        "publication": "bibliographic",
-        "register": "bibliographic",
-        "registered": "bibliographic",
-        "claim": "claims",
-        "claims": "claims",
-        "citation": "citation",
-        "citations": "citation",
-        "citing": "citation",
-        "cited": "citation",
-        "family": "family",
-        "families": "family",
-        "patfam": "family",
-    }
-    result: set[str] = set()
-    unknown: list[str] = []
-    for token in raw.replace(";", ",").replace("|", ",").split(","):
-        key = token.strip().lower()
-        if not key:
-            continue
-        mapped = aliases.get(key)
-        if mapped:
-            result.add(mapped)
+def _encode_escaped(text: str) -> str:
+    out = []
+    for ch in str(text or ""):
+        if "가" <= ch <= "힣" or ord(ch) > 127:
+            out.append(f"#U{ord(ch):04x}")
         else:
-            unknown.append(key)
-    if unknown:
-        raise ValueError(
-            "Unknown --kipris-plus-components value(s): "
-            + ", ".join(unknown)
-            + ". Use bibliographic,claims,citation,family or all."
-        )
-    return result or set(allowed)
+            out.append(ch)
+    return "".join(out)
 
 
-def _norm_alias(value: Any) -> str:
-    return "".join(ch for ch in str(value or "").strip().lower() if ch.isalnum())
-
-
-def _canonical_tech_slug(value: Any) -> str:
-    raw = str(value or "").strip()
-    raw_norm = _norm_alias(raw)
-    for slug, aliases in TECH_COMPANY_ALIASES.items():
-        if raw == slug or raw_norm in {_norm_alias(slug), *{_norm_alias(alias) for alias in aliases}}:
-            return slug
-    return raw
-
-
-def _script(name: str) -> Path:
-    return script_path(name, field=DEFAULT_FIELD)
-
-
-def _mask_cmd(cmd: Sequence[str]) -> str:
-    text = " ".join(str(x) for x in cmd)
-    for key_name in (
-        "KIPRIS_PLUS_API_KEY",
-        "KIPRIS_PLUS_BIBLIO_API_KEY",
-        "KIPRIS_PLUS_CLAIMS_API_KEY",
-        "KIPRIS_PLUS_CITATION_API_KEY",
-        "KIPRIS_PLUS_FAMILY_API_KEY",
-        "KIPRIS_API_KEY",
-        "KIPRIS_ACCESS_KEY",
-        "NVIDIA_PARALLEL_API_KEY",
-        "ANTHROPIC_API_KEY",
-    ):
-        key = os.getenv(key_name)
-        if key:
-            text = text.replace(key, "***KEY***")
-    return text
-
-
-def _run_step(
-    *,
-    name: str,
-    cmd: list[str],
-    continue_on_error: bool = True,
-    timeout: int | None = None,
-) -> dict[str, Any]:
-    print(f"\n[Tech Intake] STEP: {name}")
-    print(f"[Tech Intake] CMD : {_mask_cmd(cmd)}")
-    started = datetime.now()
+def _field_roots(field: str) -> list[Path]:
+    norm = normalize_field_name(field or DEFAULT_FIELD, DEFAULT_FIELD)
+    names = []
+    for x in [norm, safe_name(norm, DEFAULT_FIELD), _encode_escaped(norm), _decode_escaped(norm)]:
+        if x and x not in names:
+            names.append(x)
+    roots = []
+    for name in names:
+        p = DATA_DIR / name
+        if p not in roots:
+            roots.append(p)
     try:
-        proc = subprocess.run(
-            cmd,
-            cwd=str(ROOT),
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout,
-        )
-        status = "DONE" if proc.returncode == 0 else "FAILED"
-        rec = {
-            "step": name,
-            "status": status,
-            "returncode": proc.returncode,
-            "started_at": started.isoformat(timespec="seconds"),
-            "ended_at": datetime.now().isoformat(timespec="seconds"),
-            "cmd": _mask_cmd(cmd),
-        }
-        if proc.returncode != 0:
-            print(f"[Tech Intake] WARN: {name} returncode={proc.returncode}")
-            if not continue_on_error:
-                raise RuntimeError(f"{name} failed with returncode={proc.returncode}")
-        return rec
-    except Exception as exc:
-        rec = {
-            "step": name,
-            "status": "FAILED_EXCEPTION",
-            "error": str(exc),
-            "traceback": traceback.format_exc(),
-            "started_at": started.isoformat(timespec="seconds"),
-            "ended_at": datetime.now().isoformat(timespec="seconds"),
-            "cmd": _mask_cmd(cmd),
-        }
-        print(f"[Tech Intake] ERROR: {name}: {exc}")
-        print(rec["traceback"])
-        if not continue_on_error:
-            raise
-        return rec
+        for child in DATA_DIR.iterdir():
+            if child.is_dir() and _decode_escaped(child.name) == norm and child not in roots:
+                roots.append(child)
+    except Exception:
+        pass
+    return roots
 
 
-def _append_if_exists(steps: list[tuple[str, list[str]]], name: str, args: list[str]) -> None:
-    path = _script(name)
-    if path.exists():
-        steps.append((name.replace(".py", ""), [PYTHON, str(path)] + args))
-    else:
-        print(f"[Tech Intake] SKIP missing script: {path}")
+def _canonical_field_root(field: str, create: bool = True) -> Path:
+    root = DATA_DIR / safe_name(normalize_field_name(field or DEFAULT_FIELD, DEFAULT_FIELD), DEFAULT_FIELD)
+    if create:
+        root.mkdir(parents=True, exist_ok=True)
+    return root
 
 
-def _find_source_csv(tech_dir: Path, slug: str) -> Path | None:
+def _load_targets(field: str):
+    if load_universe_targets is not None:
+        try:
+            return [t.to_dict() if hasattr(t, "to_dict") else dict(t) for t in load_universe_targets(field, strict_count=None)]
+        except Exception:
+            pass
+    return [dict(x) for x in FALLBACK_UNIVERSE_30]
+
+
+def _find_company_dir(field: str, company: str, company_dir: str) -> Path:
+    roots = _field_roots(field)
+    names = [company, company_dir, safe_name(company, company), _encode_escaped(company), _encode_escaped(company_dir), SLUG_ALIASES.get(company, "")]
+    seen: set[Path] = set()
+    for root in roots:
+        for name in names:
+            if not name:
+                continue
+            p = root / name
+            if p in seen:
+                continue
+            seen.add(p)
+            if p.exists():
+                return p
+    # Prefer latest canonical Korean directory.
+    return _canonical_field_root(field) / safe_name(company, company)
+
+
+def _read_csv(path: Path) -> tuple[pd.DataFrame | None, str | None, str | None]:
+    for enc in ("utf-8-sig", "utf-8", "cp949", "euc-kr"):
+        try:
+            return pd.read_csv(path, encoding=enc, low_memory=False), enc, None
+        except UnicodeDecodeError:
+            continue
+        except Exception as e:
+            return None, enc, str(e)
+    return None, None, "encoding_failed"
+
+
+def _dedupe_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Make duplicate/blank CSV columns safe before adding intake metadata."""
+    seen: dict[str, int] = {}
+    cols: list[str] = []
+    for raw in df.columns:
+        col = str(raw).strip() or "unnamed"
+        if col in seen:
+            seen[col] += 1
+            cols.append(f"{col}__dup{seen[col]}")
+        else:
+            seen[col] = 0
+            cols.append(col)
+    out = df.copy()
+    out.columns = cols
+    return out
+
+
+def _metadata_value_missing(series: pd.Series) -> pd.Series:
+    text = series.astype(str).str.strip().str.lower()
+    return series.isna() | text.isin({"", "nan", "none", "null", "na", "n/a"})
+
+
+def _ensure_metadata_column(df: pd.DataFrame, column: str, value: Any, position: int) -> pd.DataFrame:
+    """Add/fill metadata column without failing if legacy CSV already has it."""
+    out = _dedupe_columns(df)
+    if column in out.columns:
+        mask = _metadata_value_missing(out[column])
+        out.loc[mask, column] = value
+        cols = [c for c in out.columns if c != column]
+        cols.insert(min(position, len(cols)), column)
+        return out.loc[:, cols]
+    out.insert(min(position, len(out.columns)), column, value)
+    return out
+
+
+def _classify_csv(path: Path) -> str:
+    s = str(path).lower()
+    name = path.name.lower()
+    if "claim" in s or "청구" in s:
+        return "claims"
+    if "citation" in s or "cited" in s or "인용" in s:
+        return "citations"
+    if "family" in s or "패밀" in s:
+        return "family"
+    if "biblio" in s or "patents_normalized" in s or "patent_normalized" in s or "kipris_patents" in s:
+        return "bibliographic_patents"
+    if "ml" in s or "feature" in s or "cluster" in s or "semantic" in s:
+        return "ml_features"
+    if "quant" in s or "metric" in s or "metrix" in s:
+        return "quantified_metrics"
+    if "request_targets" in s or "target" in name:
+        return "request_targets"
+    if "/source/" in s.replace("\\", "/") or "raw" in s:
+        return "raw_source"
+    return "other_csv"
+
+
+def _find_router_context(company_path: Path) -> tuple[str, dict[str, Any] | None]:
     candidates = [
-        tech_dir / f"{slug}_kipris_bibliographic_normalized.csv",
-        tech_dir / f"{slug}_kipris_patents_normalized.csv",
-        tech_dir / f"{slug}_tech_patent_normalized.csv",
-        tech_dir / "kipris_bibliographic_normalized.csv",
-        tech_dir / "kipris_patents_normalized.csv",
-        tech_dir / "tech_patent_normalized.csv",
-        tech_dir / "source" / f"{slug}_kipris_bibliographic_normalized.csv",
-        tech_dir / "source" / f"{slug}_kipris_patents_normalized.csv",
-        tech_dir / "source" / "kipris_bibliographic_normalized.csv",
-        tech_dir / "source" / "kipris_patents_normalized.csv",
+        company_path / "jb_affiliate_router" / "jb_affiliate_routing_context.json",
+        company_path / "jb_business" / "jb_affiliate_routing_context.json",
     ]
     for p in candidates:
         if p.exists():
-            return p
-    found = sorted(tech_dir.glob("*kipris*bibliographic*normalized*.csv"))
-    return found[0] if found else None
+            try:
+                return str(p), json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                return str(p), None
+    return "", None
 
 
-def _copy_if_missing(src: Path, dst: Path) -> bool:
-    if dst.exists() or not src.exists():
-        return False
-    try:
-        shutil.copy2(src, dst)
-        return True
-    except Exception:
-        return False
-
-
-def _existing_kipris_data_status(*, tech_dir: Path, slug: str, field: str) -> dict[str, Any]:
-    paths: list[Path] = []
-    seen: set[Path] = set()
-
-    def add(path: Path | None) -> None:
-        if not path or not path.exists() or not path.is_file():
-            return
-        resolved = path.resolve()
-        if resolved in seen:
-            return
-        seen.add(resolved)
-        paths.append(path)
-
-    add(_find_source_csv(tech_dir, slug))
-    for root in [tech_dir, tech_dir / "source"]:
-        if not root.exists():
-            continue
-        for pattern in [
-            "*kipris*normalized*.csv",
-            "*kipris*features*.json",
-            "tech_ip_*features.json",
-        ]:
-            for path in root.glob(pattern):
-                name = path.name.lower()
-                if any(skip in name for skip in ["request_log", "request_targets"]):
-                    continue
-                add(path)
-
-    common_tech = field_common_dir("tech", field=field, create=False)
-    if common_tech.exists():
-        for pattern in [
-            "*kipris*.csv",
-            "*kipris*.json",
-            "daily/tech_patent_quality*.csv",
-            "monthly/tech_patent_quality*.csv",
-        ]:
-            for path in common_tech.glob(pattern):
-                add(path)
-
+def _router_summary(ctx: dict[str, Any] | None) -> dict[str, Any]:
+    if not isinstance(ctx, dict):
+        return {"status": "MISSING"}
+    def pick(*keys):
+        cur: Any = ctx
+        for key in keys:
+            if not isinstance(cur, dict):
+                return None
+            cur = cur.get(key)
+        return cur
     return {
-        "exists": bool(paths),
-        "sample_paths": [rel_project_path(path) for path in paths[:12]],
-        "count": len(paths),
+        "status": "FOUND",
+        "primary_role": pick("upstream_deal_role_dma", "primary_role") or pick("primary_role"),
+        "primary_affiliates": pick("routing", "primary_affiliates") or pick("primary_affiliates") or [],
+        "secondary_affiliates": pick("routing", "secondary_affiliates") or pick("secondary_affiliates") or [],
+        "group_coordinators": pick("routing", "group_coordinators") or pick("group_coordinators") or [],
     }
 
 
-def _ensure_alias_files(tech_dir: Path, slug: str) -> list[str]:
-    """Create common-name aliases from slug-name files.
+def run_intake(company: str, company_dir: str | None = None, ticker: str = "", market: str = "", field: str = DEFAULT_FIELD, *, max_preview_files: int = 3) -> dict[str, Any]:
+    field = normalize_field_name(field or DEFAULT_FIELD, DEFAULT_FIELD)
+    company_dir = company_dir or SLUG_ALIASES.get(company, safe_name(company, company))
+    company_path = _find_company_dir(field, company, company_dir)
+    tech_dir = company_path / "tech"
+    intake_dir = tech_dir / "intake"
+    intake_dir.mkdir(parents=True, exist_ok=True)
 
-    The Tech Agent historically saved some markdown files as
-    <slug>_tech_chair_summary.md.  Chair/check scripts prefer common names.
-    """
-    made: list[str] = []
-    alias_pairs = [
-        (tech_dir / f"{slug}_tech_chair_summary.md", tech_dir / "tech_chair_summary.md"),
-        (tech_dir / f"{slug}_tech_full_appendix.md", tech_dir / "tech_full_appendix.md"),
-        (tech_dir / f"{slug}_tech_patent_semantic_features.json", tech_dir / "tech_patent_semantic_features.json"),
-        (tech_dir / f"{slug}_tech_patent_semantic_features.md", tech_dir / "tech_patent_semantic_features.md"),
-    ]
-    for src, dst in alias_pairs:
-        if _copy_if_missing(src, dst):
-            made.append(rel_project_path(dst))
+    print(f"[Tech Intake] 시작: {company} ({ticker}) / {company_dir}")
+    print(f"[Tech Intake] output_dir={tech_dir}")
+    print("[tech-csv] 기존 CSV 기반 intake 시작")
 
-    # If only JSON summary exists, create a small markdown summary so Chair/check never misses it.
-    md = tech_dir / "tech_chair_summary.md"
-    js = tech_dir / "tech_chair_summary.json"
-    if not md.exists() and js.exists():
-        try:
-            obj = json.loads(js.read_text(encoding="utf-8"))
-            lines = [
-                f"# Tech Chair Summary - {obj.get('company_name') or obj.get('company') or slug}",
-                "",
-                f"- opinion: {obj.get('opinion', obj.get('recommendation', 'N/A'))}",
-                f"- confidence: {obj.get('confidence', 'N/A')}",
-                "",
-                "## Summary",
-                str(obj.get("summary") or obj.get("tech_summary") or obj.get("one_line_summary") or "")[:3000],
-                "",
-            ]
-            md.write_text("\n".join(lines), encoding="utf-8")
-            made.append(rel_project_path(md))
-        except Exception:
-            pass
-    return made
+    router_path, router_ctx = _find_router_context(company_path)
+    print(f"[Tech Intake] upstream router: {'FOUND' if router_path else 'MISSING'} / {router_path or 'N/A'}")
 
+    csv_paths = []
+    if tech_dir.exists():
+        csv_paths = sorted(p for p in tech_dir.rglob("*.csv") if "intake" not in [x.lower() for x in p.parts])
 
-def _copy_reference_from_nepes_if_requested(tech_dir: Path, slug: str) -> list[str]:
-    copied: list[str] = []
-    if slug == "nepes":
-        return copied
-    if not _env_bool("TECH_INTAKE_COPY_NEPES_REFERENCE_SCHEMA", True):
-        return copied
-    nepes_dir = company_agent_dir("nepes", "tech", create=False)
-    if not nepes_dir.exists():
-        return copied
+    inventory_rows: list[dict[str, Any]] = []
+    category_counts: dict[str, int] = {}
+    category_rows: dict[str, int] = {}
+    preview_records: list[dict[str, Any]] = []
+    read_errors: list[str] = []
 
-    ref_dir = tech_dir / "_nepes_reference_schema"
-    ref_dir.mkdir(parents=True, exist_ok=True)
-    for pattern in [
-        "tech_template_inventory.*",
-        "tech_chair_summary.md",
-        "*_tech_chair_summary.md",
-        "tech_full_appendix.json",
-        "*_tech_full_appendix.md",
-        "tech_ip_evidence_composite.json",
-        "tech_to_value_bridge_ip_evidence_adjusted.json",
-    ]:
-        for src in nepes_dir.glob(pattern):
-            if src.is_file():
-                dst = ref_dir / src.name
-                try:
-                    shutil.copy2(src, dst)
-                    copied.append(rel_project_path(dst))
-                except Exception:
-                    pass
-    return copied
+    for idx, path in enumerate(csv_paths, start=1):
+        rel = path.relative_to(company_path).as_posix() if company_path in path.parents else path.as_posix()
+        category = _classify_csv(path)
+        df, enc, err = _read_csv(path)
+        row_count = 0
+        col_count = 0
+        columns = []
+        if df is not None:
+            row_count = int(len(df))
+            col_count = int(len(df.columns))
+            columns = [str(c) for c in df.columns]
+            if idx <= max_preview_files and row_count > 0:
+                sample = df.tail(min(5, row_count)).copy()
+                sample = _ensure_metadata_column(sample, "source_file", rel, 0)
+                sample = _ensure_metadata_column(sample, "category", category, 1)
+                preview_records.extend(sample.astype(str).to_dict(orient="records"))
+        else:
+            read_errors.append(f"{rel}: {err}")
+        category_counts[category] = category_counts.get(category, 0) + 1
+        category_rows[category] = category_rows.get(category, 0) + row_count
+        inventory_rows.append({
+            "company": company,
+            "company_dir": company_dir,
+            "stock_code": ticker,
+            "market": market,
+            "relative_path": rel,
+            "category": category,
+            "rows": row_count,
+            "columns": col_count,
+            "encoding": enc or "UNKNOWN",
+            "file_size_bytes": path.stat().st_size if path.exists() else 0,
+            "read_status": "OK" if df is not None else "READ_ERROR",
+            "read_error": err or "",
+            "column_names": "|".join(columns[:80]),
+        })
 
+    inv_df = pd.DataFrame(inventory_rows)
+    inv_path = intake_dir / "tech_csv_inventory.csv"
+    inv_df.to_csv(inv_path, index=False, encoding="utf-8-sig")
+    print(f"[tech-csv-inventory] 저장 완료: {inv_path}")
+    print(inv_df.tail(5))
+    print(f"[{min(5, len(inv_df))} rows x {len(inv_df.columns)} columns]")
 
-def _artifact_status(tech_dir: Path, slug: str, skip_agent: bool) -> dict[str, Any]:
-    _ensure_alias_files(tech_dir, slug)
-    files = sorted(p.name for p in tech_dir.glob("*") if p.is_file())
-    required = [] if skip_agent else REQUIRED_AFTER_AGENT
-    missing = [name for name in required if not (tech_dir / name).exists()]
-    optional = {
-        "source_csv": _find_source_csv(tech_dir, slug),
-        "template_inventory": tech_dir / "tech_template_inventory.json",
-        "kipris_tech_ml": tech_dir / f"{slug}_kipris_tech_ml_features.json",
-        "legal": tech_dir / "tech_ip_legal_features.json",
-        "claim": tech_dir / "tech_ip_claim_features.json",
-        "citation": tech_dir / "tech_ip_citation_features.json",
-        "family": tech_dir / "tech_ip_family_features.json",
-        "composite": tech_dir / "tech_ip_evidence_composite.json",
-        "semantic": tech_dir / "tech_patent_semantic_features.json",
-        "chair_summary_json": tech_dir / "tech_chair_summary.json",
-        "chair_summary_md": tech_dir / "tech_chair_summary.md",
+    metric_rows = []
+    total_rows = sum(category_rows.values())
+    total_files = len(csv_paths)
+    for category in sorted(category_counts):
+        metric_rows.append({
+            "company": company,
+            "company_dir": company_dir,
+            "stock_code": ticker,
+            "metric_category": category,
+            "csv_files": category_counts.get(category, 0),
+            "source_rows": category_rows.get(category, 0),
+            "source": "legacy_tech_csv_restored_from_JB_VER2",
+        })
+    metric_rows.append({
+        "company": company,
+        "company_dir": company_dir,
+        "stock_code": ticker,
+        "metric_category": "TOTAL",
+        "csv_files": total_files,
+        "source_rows": total_rows,
+        "source": "legacy_tech_csv_restored_from_JB_VER2",
+    })
+    metrics_df = pd.DataFrame(metric_rows)
+    metrics_path = intake_dir / "tech_intake_metrics.csv"
+    metrics_df.to_csv(metrics_path, index=False, encoding="utf-8-sig")
+    print(f"[tech-metrics] 저장 완료: {metrics_path}")
+    print(metrics_df.tail(5))
+    print(f"[{min(5, len(metrics_df))} rows x {len(metrics_df.columns)} columns]")
+
+    preview_df = pd.DataFrame(preview_records)
+    preview_path = intake_dir / "tech_csv_preview.csv"
+    preview_df.to_csv(preview_path, index=False, encoding="utf-8-sig")
+    if len(preview_df) > 0:
+        print(f"[tech-csv-preview] 저장 완료: {preview_path}")
+        print(preview_df.tail(5))
+        print(f"[{min(5, len(preview_df))} rows x {len(preview_df.columns)} columns]")
+
+    source_map = {
+        "company": company,
+        "company_dir": company_dir,
+        "stock_code": ticker,
+        "market": market,
+        "source_policy": {
+            "mode": "CSV_BACKED_LEGACY_TECH_INTAKE",
+            "description": "구버전 JB-VER2 tech CSV 데이터를 그대로 읽어 최신 intake manifest/bundle로 변환합니다.",
+            "no_network_collection": True,
+            "raw_csv_values_preserved": True,
+        },
+        "csv_inventory": inventory_rows,
+        "read_errors": read_errors,
     }
-    return {
-        "file_count": len(files),
-        "required_missing": missing,
-        "optional_exists": {k: bool(v and Path(v).exists()) for k, v in optional.items()},
-        "files_sample": files[:100],
+    source_map_path = intake_dir / "tech_source_map.json"
+    source_map_path.write_text(json.dumps(source_map, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    status = "OK" if total_files > 0 and not read_errors else ("PARTIAL" if total_files > 0 else "NO_CSV_SOURCE")
+    router = _router_summary(router_ctx)
+    bridge = {
+        "bridge_version": "tech_intake_csv_router_bridge_v1.0",
+        "upstream_router_status": router.get("status"),
+        "upstream_router_path": router_path,
+        "primary_role": router.get("primary_role"),
+        "primary_affiliates": router.get("primary_affiliates", []),
+        "secondary_affiliates": router.get("secondary_affiliates", []),
+        "group_coordinators": router.get("group_coordinators", []),
+        "tech_output_scope": "intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+        "input_mode": "legacy_csv_read_only",
     }
-
-
-def run_tech_intake(
-    *,
-    company_dir: str,
-    company: str | None = None,
-    field: str = DEFAULT_FIELD,
-    max_patents: int | None = None,
-    sleep_sec: float | None = None,
-    timeout: int | None = None,
-    force_fetch: bool | None = None,
-    skip_network: bool | None = None,
-    skip_agent: bool | None = None,
-    kipris_plus_components: str | Sequence[str] | None = None,
-    continue_on_error: bool = True,
-) -> dict[str, Any]:
-    field = normalize_field_name(field)
-    requested_company_dir = company_dir
-    slug = _canonical_tech_slug(company_dir)
-    display = DEFAULT_COMPANIES.get(slug) or company or slug
-    max_patents = _env_int("TECH_INTAKE_MAX_PATENTS", 0) if max_patents is None else int(max_patents)
-    sleep_sec = _env_float("TECH_INTAKE_SLEEP_SEC", 0.6) if sleep_sec is None else float(sleep_sec)
-    timeout = _env_int("TECH_INTAKE_TIMEOUT", 60) if timeout is None else int(timeout)
-    force_fetch = _env_bool("TECH_INTAKE_FORCE_FETCH", False) if force_fetch is None else bool(force_fetch)
-    skip_network = _env_bool("TECH_INTAKE_SKIP_NETWORK", False) if skip_network is None else bool(skip_network)
-    skip_agent = _env_bool("TECH_INTAKE_SKIP_AGENT", False) if skip_agent is None else bool(skip_agent)
-    components = _parse_components(kipris_plus_components)
-
-    print("=" * 88)
-    print(f"Tech Data Intake: {display} / {slug}")
-    print("=" * 88)
-    print(f"field={field}")
-    print(f"max_patents={max_patents} (0 means all normalized CSV patents)")
-    print(f"sleep_sec={sleep_sec}, timeout={timeout}, force_fetch={force_fetch}")
-    print(f"skip_network={skip_network}, skip_agent={skip_agent}")
-    print(f"kipris_plus_components={','.join(sorted(components))}")
-    if requested_company_dir != slug:
-        print(f"[Tech Intake] company_dir alias resolved: {requested_company_dir} -> {slug}")
-
-    tech_dir = company_agent_dir(slug, "tech", create=True)
-    (tech_dir / "source").mkdir(parents=True, exist_ok=True)
-
-    source_csv = _find_source_csv(tech_dir, slug)
-    if not source_csv:
-        print(f"[Tech Intake] INFO: normalized KIPRIS CSV not found yet. Local/free KIPRIS normalizer will run first: {tech_dir}")
-
-    existing_kipris_data = _existing_kipris_data_status(tech_dir=tech_dir, slug=slug, field=field)
-    skip_kipris_network_for_existing_data = bool(existing_kipris_data.get("exists")) and not force_fetch
-    if skip_kipris_network_for_existing_data:
-        print(
-            "[Tech Intake] KIPRIS Plus network fetch skipped: existing tech/common KIPRIS data found "
-            f"(count={existing_kipris_data.get('count')}, sample={existing_kipris_data.get('sample_paths')})"
-        )
-
-    try:
-        tpl_dir = templates_dir(field=field, create=True)
-    except TypeError:
-        tpl_dir = templates_dir(create=True)
-
-    template_inventory = prepare_template_references(
-        template_dir=tpl_dir,
-        tech_dir=tech_dir,
-        company_slug=slug,
-        company_name=display,
-    )
-    nepes_refs = _copy_reference_from_nepes_if_requested(tech_dir, slug)
-
-    base_args = ["--field", field, "--company-name", display, "--company-slug", slug]
-    steps: list[tuple[str, list[str]]] = []
-
-    # Step 0-A. Excel-frame/template evidence extraction.
-    # This is local-only, fast, and must run before Tech Agent so that
-    # tech_chair_summary.json/MD can include investor-readable quantitative cards.
-    _append_if_exists(steps, "build_tech_excel_quantified_metrics.py", ["--field", field, "--company-dir", slug])
-
-    kipris_key_envs = [
-        "KIPRIS_PLUS_BIBLIO_API_KEY",
-        "KIPRIS_PLUS_API_KEY",
-        "KIPRIS_PLUS_CLAIMS_API_KEY",
-        "KIPRIS_PLUS_CITATION_API_KEY",
-        "KIPRIS_PLUS_FAMILY_API_KEY",
-        "KIPRIS_API_KEY",
-        "KIPRIS_ACCESS_KEY",
-    ]
-    has_kipris_key = any(bool(os.getenv(name)) for name in kipris_key_envs)
-    has_biblio_endpoint = bool(
-        os.getenv("KIPRIS_PLUS_BIBLIO_ENDPOINTS")
-        or os.getenv("KIPRIS_PLUS_BIBLIO_ENDPOINT")
-        or os.getenv("KIPRIS_PLUS_PUBLIC_REGISTER_ENDPOINTS")
-        or os.getenv("KIPRIS_PLUS_PUBLIC_REGISTER_ENDPOINT")
-        or os.getenv("KIPRIS_PLUS_PATENT_SEARCH_ENDPOINTS")
-        or os.getenv("KIPRIS_PLUS_PATENT_SEARCH_ENDPOINT")
-        or _env_bool("KIPRIS_PLUS_BIBLIO_USE_DEFAULT_ENDPOINTS", True)
-    )
-    has_claims_endpoint = bool(os.getenv("KIPRIS_PLUS_CLAIMS_ENDPOINT"))
-    has_citation_endpoint = bool(
-        os.getenv("KIPRIS_PLUS_CITATION_ENDPOINT")
-        or os.getenv("KIPRIS_CITATION_ENDPOINT")
-        or os.getenv("KIPRIS_PLUS_CITING_ENDPOINT")
-    )
-    has_family_endpoint = bool(os.getenv("KIPRIS_PLUS_FAMILY_URL") or os.getenv("KIPRIS_FAMILY_URL"))
-
-    # Step 0-B-0. KIPRIS Plus public/register bibliographic collector.
-    # For the 25 expanded companies, there may be no manual/free KIPRIS CSV yet.
-    # This step creates the same normalized CSV schema that the original 5 companies already use.
-    if not skip_network and not skip_kipris_network_for_existing_data and has_kipris_key and "bibliographic" in components and has_biblio_endpoint:
-        biblio_args = base_args + ["--max-patents", str(max_patents), "--sleep-sec", str(sleep_sec), "--timeout", str(timeout)]
-        if force_fetch:
-            biblio_args.append("--force")
-        _append_if_exists(steps, "fetch_kipris_plus_bibliographic.py", biblio_args)
-    elif "bibliographic" not in components:
-        print("[Tech Intake] KIPRIS Plus bibliographic skipped: component not requested")
-    elif skip_kipris_network_for_existing_data:
-        print("[Tech Intake] KIPRIS Plus bibliographic skipped: existing tech/common KIPRIS data")
-    elif skip_network:
-        print("[Tech Intake] KIPRIS Plus bibliographic skipped: skip_network=True")
-    elif not has_kipris_key:
-        print("[Tech Intake] KIPRIS Plus bibliographic skipped: KIPRIS API key not set")
-    else:
-        print("[Tech Intake] KIPRIS Plus bibliographic skipped: endpoint env/default not available")
-
-    # Step 0-B. KIPRIS free/manual fallback normalizer.
-    # It scans data/<field>/<company>/tech/source for KIPRIS CSV/XLSX exports and
-    # generates the normalized CSVs required by all IP feature scripts.
-    # This also normalizes the paid KIPRIS Plus bibliographic raw CSV generated above.
-    prepare_args = base_args + (["--force"] if force_fetch else [])
-    _append_if_exists(steps, "prepare_kipris_bibliographic_normalized.py", prepare_args)
-
-    _append_if_exists(steps, "build_kipris_tech_ml_features.py", base_args)
-    _append_if_exists(steps, "build_tech_ip_legal_features.py", base_args)
-
-    if not skip_network and not skip_kipris_network_for_existing_data and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint):
-        claims_key_param = os.getenv("KIPRIS_PLUS_CLAIMS_KEY_PARAM", "accessKey") or "accessKey"
-        claims_app_param = os.getenv("KIPRIS_PLUS_CLAIMS_APP_PARAM", "applicationNumber") or "applicationNumber"
-        citation_key_param = os.getenv("KIPRIS_PLUS_CITATION_KEY_PARAM", "accessKey") or "accessKey"
-        citation_app_param = os.getenv("KIPRIS_PLUS_CITATION_APP_PARAM", "applicationNumber") or "applicationNumber"
-        family_key_param = os.getenv("KIPRIS_PLUS_FAMILY_KEY_PARAM", "ServiceKey") or "ServiceKey"
-        family_app_param = (
-            os.getenv("KIPRIS_PLUS_FAMILY_APP_PARAM")
-            or os.getenv("KIPRIS_PLUS_APPNO_PARAM")
-            or "applicationNumber"
-        )
-
-        network_args = base_args + ["--max-patents", str(max_patents), "--sleep-sec", str(sleep_sec), "--timeout", str(timeout)]
-        if force_fetch:
-            network_args.append("--force")
-
-        if "claims" in components and has_claims_endpoint:
-            _append_if_exists(steps, "fetch_kipris_plus_claims.py", network_args + ["--key-param", claims_key_param, "--app-param", claims_app_param])
-        elif "claims" not in components:
-            print("[Tech Intake] KIPRIS Plus claims skipped: component not requested")
-        else:
-            print("[Tech Intake] KIPRIS Plus claims skipped: KIPRIS_PLUS_CLAIMS_ENDPOINT not set")
-
-        if "citation" in components and has_citation_endpoint:
-            # Current citation fetcher already tries accessKey first and ServiceKey second.
-            # Keep env-specific values in the manifest/printout for traceability.
-            print(f"[Tech Intake] KIPRIS Plus citation param preference: key={citation_key_param}, app={citation_app_param}")
-            _append_if_exists(steps, "fetch_kipris_plus_citations.py", network_args)
-        elif "citation" not in components:
-            print("[Tech Intake] KIPRIS Plus citations skipped: component not requested")
-        else:
-            print("[Tech Intake] KIPRIS Plus citations skipped: KIPRIS_PLUS_CITATION_ENDPOINT not set")
-
-        if "family" in components and has_family_endpoint:
-            _append_if_exists(
-                steps,
-                "fetch_kipris_plus_family.py",
-                base_args
-                + ["--max-patents", str(max_patents), "--sleep-sec", str(sleep_sec), "--timeout", str(timeout), "--key-param", family_key_param, "--app-param", family_app_param]
-                + (["--force"] if force_fetch else []),
-            )
-        elif "family" not in components:
-            print("[Tech Intake] KIPRIS Plus family skipped: component not requested")
-        else:
-            print("[Tech Intake] KIPRIS Plus family skipped: KIPRIS_PLUS_FAMILY_URL not set")
-    else:
-        if skip_kipris_network_for_existing_data:
-            reason = "existing tech/common KIPRIS data"
-        elif skip_network:
-            reason = "skip_network=True"
-        elif not has_kipris_key:
-            reason = "KIPRIS API key not set"
-        else:
-            reason = "KIPRIS Plus endpoint env not set yet; using free/local KIPRIS fallback"
-        print(f"[Tech Intake] KIPRIS Plus network collection skipped: {reason}")
-
-    # Fallback builder is non-destructive by default: it fills only missing/bad
-    # claim/citation/family feature files.  Do not force-overwrite richer KIPRIS
-    # Plus outputs merely because approval/endpoint is temporarily unavailable.
-    force_local_fallback = _env_bool("TECH_INTAKE_FORCE_LOCAL_FALLBACK", False)
-    _append_if_exists(steps, "build_tech_ip_fallback_features.py", base_args + (["--force"] if force_local_fallback else []))
-    _append_if_exists(steps, "build_tech_ip_evidence_composite.py", base_args)
-    _append_if_exists(steps, "build_patent_semantic_fallback.py", ["--company-dir", slug, "--company", display])
-    _append_if_exists(steps, "run_tech_ip_ml.py", ["--company-dir", slug])
-    _append_if_exists(steps, "run_tech_ml_signal.py", ["--company-dir", slug, "--company", display])
-
-    bridge_checker = _script("check_ip_evidence_bridge_one.py")
-    if bridge_checker.exists():
-        steps.append(("check_ip_evidence_bridge_one", [PYTHON, str(bridge_checker), "--tech", str(tech_dir), "--slug", slug, "--company-name", display]))
-
-    records: list[dict[str, Any]] = []
-    for name, cmd in steps:
-        records.append(_run_step(name=name, cmd=cmd, continue_on_error=continue_on_error, timeout=max(timeout * 10, 120)))
-
-    if not skip_agent:
-        records.append(
-            _run_step(
-                name="main_py_tech_agent",
-                cmd=[PYTHON, str(ROOT / "main.py"), "tech", "--company-dir", slug, "--company", display],
-                continue_on_error=continue_on_error,
-                timeout=max(timeout * 15, 180),
-            )
-        )
-    else:
-        print("[Tech Intake] main.py tech skipped by --tech-skip-agent / TECH_INTAKE_SKIP_AGENT=1")
-
-    # Re-detect the source CSV after the local/free KIPRIS normalizer has run.
-    source_csv = _find_source_csv(tech_dir, slug)
-    if not source_csv:
-        print(f"[Tech Intake] WARNING: normalized KIPRIS CSV still not found under {tech_dir}")
-
-    aliases = _ensure_alias_files(tech_dir, slug)
-    artifact = _artifact_status(tech_dir, slug, skip_agent=skip_agent)
-    failed = [r for r in records if str(r.get("status", "")).startswith("FAILED")]
-    if artifact["required_missing"]:
-        status = "WARN_MISSING_REQUIRED_ARTIFACTS"
-    elif failed:
-        status = "WARN_STEP_FAILURE_WITH_FALLBACK"
-    elif skip_agent:
-        status = "READY_WITHOUT_AGENT"
-    else:
-        status = "OK"
-
-    manifest = {
-        "pipeline": "tech_intake",
+    bundle = {
+        "company": company,
+        "company_dir": company_dir,
+        "stock_code": ticker,
+        "market": market,
         "status": status,
         "created_at": datetime.now().isoformat(timespec="seconds"),
-        "field": field,
-        "company_dir": slug,
-        "company": display,
-        "tech_dir": rel_project_path(tech_dir),
-        "source_csv": rel_project_path(source_csv) if source_csv else None,
-        "template_inventory_status": template_inventory.get("status"),
-        "nepes_reference_files": nepes_refs,
-        "alias_files_created": aliases,
-        "kipris_plus_network_enabled": (
-            not skip_network
-            and not skip_kipris_network_for_existing_data
-            and has_kipris_key
-            and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint)
-        ),
-        "existing_kipris_data": existing_kipris_data,
-        "kipris_plus_network_config": {
-            "has_key": has_kipris_key,
-            "has_biblio_endpoint": has_biblio_endpoint,
-            "has_claims_endpoint": has_claims_endpoint,
-            "has_citation_endpoint": has_citation_endpoint,
-            "has_family_endpoint": has_family_endpoint,
-            "mode": (
-                "existing_local_or_common_data"
-                if skip_kipris_network_for_existing_data
-                else "plus_network"
-                if (not skip_network and has_kipris_key and (has_biblio_endpoint or has_claims_endpoint or has_citation_endpoint or has_family_endpoint))
-                else "free_local_fallback"
-            ),
+        "counts": {
+            "csv_files": total_files,
+            "csv_source_rows": total_rows,
+            "read_errors": len(read_errors),
+            "categories": category_counts,
         },
-        "max_patents": max_patents,
-        "kipris_plus_components_requested": sorted(components),
-        "steps": records,
-        "artifacts": artifact,
-        "reference_design": {
-            "korean_patent_mcp": "Search/detail/citing functions are mirrored through local KIPRIS Plus scripts when API credentials are available.",
-            "patent_sberta": "Offline TF-IDF cosine fallback is generated now; sentence-transformer PatentSBERTa can be added later without breaking intake.",
+        "category_rows": category_rows,
+        "key_outputs": {
+            "tech_csv_inventory": str(inv_path),
+            "tech_intake_metrics": str(metrics_path),
+            "tech_csv_preview": str(preview_path),
+            "tech_source_map": str(source_map_path),
         },
+        "upstream_jb_affiliate_router": router,
+        "tech_router_bridge": bridge,
+        "decision_label_scope": "tech_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+        "read_errors": read_errors[:20],
     }
+    bundle_path = intake_dir / "tech_intake_bundle.json"
+    bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    manifest_path = tech_dir / "tech_intake_manifest.json"
+    md_path = intake_dir / "tech_intake_summary.md"
+    md_lines = [
+        f"# Tech Intake Summary - {company}", "",
+        f"- status: {status}",
+        f"- csv_files: {total_files}",
+        f"- csv_source_rows: {total_rows}",
+        f"- router: {router.get('status')}",
+        "", "## Category rows",
+    ]
+    for k in sorted(category_rows):
+        md_lines.append(f"- {k}: files={category_counts.get(k,0)}, rows={category_rows.get(k,0)}")
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+
+    manifest = {
+        "intake": "tech_intake",
+        "version": "tech_intake_csv_legacy_latest_v1.0",
+        "company": company,
+        "company_dir": company_dir,
+        "stock_code": ticker,
+        "market": market,
+        "field": field,
+        "created_at": bundle["created_at"],
+        "status": status,
+        "counts": bundle["counts"],
+        "outputs": {
+            "tech_csv_inventory.csv": str(inv_path),
+            "tech_intake_metrics.csv": str(metrics_path),
+            "tech_csv_preview.csv": str(preview_path),
+            "tech_source_map.json": str(source_map_path),
+            "tech_intake_bundle.json": str(bundle_path),
+            "tech_intake_summary.md": str(md_path),
+        },
+        "upstream_jb_affiliate_router": router,
+        "tech_router_bridge": bridge,
+        "decision_label_scope": "tech_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+        "raw_csv_values_preserved": True,
+        "network_collection": "disabled_by_design_csv_backed_intake",
+    }
+    manifest_path = intake_dir / "tech_intake_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    (tech_dir / "tech_intake_manifest.md").write_text(
-        "\n".join(
-            [
-                f"# Tech Intake Manifest - {display} ({slug})",
-                "",
-                f"- status: {status}",
-                f"- source_csv: {manifest.get('source_csv')}",
-                f"- kipris_plus_network_enabled: {manifest.get('kipris_plus_network_enabled')}",
-                f"- kipris_mode: {(manifest.get('kipris_plus_network_config') or {}).get('mode')}",
-                f"- required_missing: {artifact.get('required_missing')}",
-                "",
-                "## Steps",
-                *[f"- {r.get('step')}: {r.get('status')} ({r.get('returncode', '')})" for r in records],
-            ]
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    print(f"\n[Tech Intake] manifest saved: {manifest_path}")
+    print(f"[Tech Intake] manifest 저장: {manifest_path}")
     print(f"[Tech Intake] status: {status}")
-    if artifact["required_missing"]:
-        print(f"[Tech Intake] missing: {artifact['required_missing']}")
     return manifest
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run AlphaProve Tech Data Intake.")
-    parser.add_argument("--field", default=DEFAULT_FIELD)
-    parser.add_argument("--company-dir", required=True)
-    parser.add_argument("--company", default="")
-    parser.add_argument("--max-patents", type=int, default=None)
-    parser.add_argument("--sleep-sec", type=float, default=None)
-    parser.add_argument("--timeout", type=int, default=None)
-    parser.add_argument("--force-fetch", action="store_true")
-    parser.add_argument("--skip-network", action="store_true")
-    parser.add_argument("--skip-agent", action="store_true")
-    parser.add_argument(
-        "--kipris-plus-components",
-        default=None,
-        help="Comma-separated KIPRIS Plus collectors to run: bibliographic,claims,citation,family or all. Example: bibliographic,claims,citation",
-    )
-    parser.add_argument("--stop-on-error", action="store_true")
-    parser.add_argument("--tech-force-fetch", action="store_true")
-    parser.add_argument("--tech-skip-network", action="store_true")
-    parser.add_argument("--tech-skip-agent", action="store_true")
-    args = parser.parse_args(argv)
-
-    run_tech_intake(
-        company_dir=args.company_dir,
-        company=args.company or None,
-        field=args.field,
-        max_patents=args.max_patents,
-        sleep_sec=args.sleep_sec,
-        timeout=args.timeout,
-        force_fetch=args.force_fetch or args.tech_force_fetch,
-        skip_network=args.skip_network or args.tech_skip_network,
-        skip_agent=args.skip_agent or args.tech_skip_agent,
-        kipris_plus_components=args.kipris_plus_components,
-        continue_on_error=not args.stop_on_error,
-    )
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="CSV-backed legacy Tech Intake runner")
+    ap.add_argument("--company", required=True)
+    ap.add_argument("--company-dir", default=None)
+    ap.add_argument("--ticker", default="")
+    ap.add_argument("--market", default="")
+    ap.add_argument("--field", default=DEFAULT_FIELD)
+    ap.add_argument("--skip-network", action="store_true", help="Kept for interface compatibility; tech CSV mode never uses network.")
+    ns = ap.parse_args(argv)
+    run_intake(ns.company, ns.company_dir, ns.ticker, ns.market, ns.field)
     return 0
 
 

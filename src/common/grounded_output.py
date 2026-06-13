@@ -1133,9 +1133,6 @@ def finalize_agent_output(
             f"최종 grounding score가 기준({pass_threshold:.2f})에 미달했습니다. "
             f"score={final_check.get('score')}",
         )
-
-    packet["packet_version"] = "grounded_agent_v3"
-
     return packet
 
 

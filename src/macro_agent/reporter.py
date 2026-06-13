@@ -56,11 +56,11 @@ def save_markdown_report(result: Dict[str, Any], path: Path) -> None:
 
 | 점수 구간 | 의미 |
 |---|---|
-| +4 이상 | 강한 매수 환경 |
-| +2 ~ +3 | 매수 우위 |
+| +4 이상 | 강한 승인 우호 환경 |
+| +2 ~ +3 | 승인 우호 |
 | -1 ~ +1 | 중립 |
-| -2 ~ -3 | 매도 우위 |
-| -4 이하 | 강한 매도 환경 |
+| -2 ~ -3 | 부결 우려 |
+| -4 이하 | 강한 부결 우려 환경 |
 
 ### ⚠️ 위험도 Risk Level
 
@@ -125,15 +125,35 @@ def save_markdown_report(result: Dict[str, Any], path: Path) -> None:
 
     # ── score_breakdown ────────────────────────────────────────
     score_breakdown_sections = [
-        k for k in ["ecos_일별", "ext_일별", "ecos_월별", "ecos_분기별", "ext_월별", "뉴스", "규제"]
+        k for k in [
+            # 기존 거시 섹션
+            "ecos_일별", "ext_일별", "ecos_월별", "ecos_분기별", "ext_월별", "뉴스", "규제",
+            # 2026-06-08 추가: 반도체 업황 직접 지표 + TAM/SAM/SOM
+            "semicon_업황", "market_size_summary", "som_intake",
+        ]
         if k in details and isinstance(details[k], dict)
     ]
     if score_breakdown_sections:
         report += "\n---\n\n## 📊 항목별 핵심 수치 (Score Breakdown)\n\n"
+
+        # 섹션별 표시 레이블
+        _section_labels: dict[str, str] = {
+            "ecos_일별": "ECOS 일별",
+            "ext_일별": "외부 일별 (FRED·yfinance)",
+            "ecos_월별": "ECOS 월별",
+            "ecos_분기별": "ECOS 분기별",
+            "ext_월별": "외부 월별 (FRED·OECD)",
+            "뉴스": "뉴스/이슈",
+            "규제": "규제/정책",
+            "semicon_업황": "🔭 반도체 업황 직접 지표",        # 2026-06-08 추가
+            "market_size_summary": "📐 TAM/SAM/SOM 시장 규모",   # 2026-06-08 추가
+            "som_intake": "💼 기업별 분기 SOM",                  # 2026-06-08 추가
+        }
+
         for section in score_breakdown_sections:
             d = details[section]
-            report += f"### {section}\n"
-            # _zone 키는 별도 표기, 수치 키만 먼저 출력
+            label = _section_labels.get(section, section)
+            report += f"### {label}\n"
             num_rows = [(k, v) for k, v in d.items() if not str(k).endswith("_zone")]
             zone_rows = [(k, v) for k, v in d.items() if str(k).endswith("_zone")]
             for k, v in num_rows:
@@ -158,6 +178,14 @@ def save_markdown_report(result: Dict[str, Any], path: Path) -> None:
         if llm_analysis.get("sector_impact"):
             report += f"### 🔬 반도체 섹터 종합 영향\n{llm_analysis['sector_impact']}\n\n"
 
+        # 반도체 업황 사이클 평가 (2026-06-08 추가)
+        if llm_analysis.get("semiconductor_cycle_assessment"):
+            report += f"### 🔭 반도체 업황 사이클 평가\n{llm_analysis['semiconductor_cycle_assessment']}\n\n"
+
+        # TAM/SAM/SOM 시장 위치 평가 (2026-06-08 추가)
+        if llm_analysis.get("market_position_assessment"):
+            report += f"### 📐 시장 내 기업 위치 (TAM/SAM/SOM)\n{llm_analysis['market_position_assessment']}\n\n"
+
         # 주요 리스크
         key_risks = llm_analysis.get("key_risks") or []
         if key_risks:
@@ -170,7 +198,6 @@ def save_markdown_report(result: Dict[str, Any], path: Path) -> None:
         watch_points = llm_analysis.get("watch_points") or []
         if watch_points:
             report += "### 📌 확인 포인트 (Watch Points)\n\n"
-            # 구조화 객체인지 문자열인지 판별
             if watch_points and isinstance(watch_points[0], dict):
                 report += "| 지표 | 현재 상태 | 주의 기준 | 반도체 관련성 |\n"
                 report += "|---|---|---|---|\n"

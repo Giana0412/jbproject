@@ -1,0 +1,1204 @@
+{
+  "agent": "customer_contract",
+  "agent_name": "customer_contract",
+  "agent_display_name": "Customer Contract Agent",
+  "company_dir": "enf_tech",
+  "company": "이엔에프테크놀로지",
+  "company_name": "이엔에프테크놀로지",
+  "field": "반도체",
+  "stock_code": "102710",
+  "corp_code": "00530185",
+  "created_at": "2026-06-12T20:17:59",
+  "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+  "domain_label": "positive",
+  "domain_signal": 0.44,
+  "decision_label_scope": "customer_contract_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "summary": "이엔에프테크놀로지 Customer Contract Agent는 customer_contract_intake_manifest.json과 output_files의 yearly/receivable/supply/snippet/source CSV 및 raw/normalized/source_map JSON을 읽어 고객계약·수주잔고·매출채권 회수가능성 신호를 평가했습니다. domain_label=positive, domain_signal=0.4400, reason=customer_contract_and_receivable_evidence_available. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 Customer Contract 도메인 신호입니다.",
+  "agent_input_manifest_context": {
+    "bridge_version": "customer_contract_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 13,
+    "customer_contract_intake_manifest": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/이엔에프테크놀로지/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/이엔에프테크놀로지/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      }
+    ]
+  },
+  "customer_contract_csv_input_context": {
+    "csv_enrichment_version": "customer_contract_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "yearly_metrics_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "receivable_metrics_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "supply_contracts_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_supply_contracts.csv",
+      "snippets_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_snippets.csv",
+      "source_events_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "normalized_json": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_normalized.json",
+      "raw_json": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_raw.json",
+      "source_map_json": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_map.json"
+    },
+    "mapped_values": {
+      "real_yearly_rows": 6,
+      "real_receivable_rows": 6,
+      "real_supply_contract_rows": 0,
+      "real_snippet_rows": 0,
+      "real_source_event_rows": 51,
+      "latest_dso_proxy": 42.87,
+      "allowance_to_receivable_ratio_proxy": null,
+      "coverage_ratio_proxy": 0.6
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "customer_contract_evidence_group_count",
+      "value": 3,
+      "unit": "groups",
+      "source_refs": [
+        "customer_contract_intake_manifest",
+        "output_files CSV"
+      ],
+      "missing": false,
+      "interpretation": "yearly/receivable/supply/snippet/source_event CSV 중 실제 evidence가 있는 그룹 수"
+    },
+    {
+      "name": "supply_contract_rows",
+      "value": 0,
+      "unit": "rows",
+      "source_refs": [
+        "supply_contracts_csv"
+      ],
+      "missing": false,
+      "interpretation": "단일판매·공급계약/수주 공시 후보 행 수"
+    },
+    {
+      "name": "receivable_rows",
+      "value": 6,
+      "unit": "rows",
+      "source_refs": [
+        "receivable_metrics_csv"
+      ],
+      "missing": false,
+      "interpretation": "매출채권·대손충당금·DSO proxy 근거 행 수"
+    }
+  ],
+  "domain_components": {
+    "major_customer_disclosure": {
+      "status": "not_confirmed",
+      "signal": 0.0
+    },
+    "supply_contract_signal": {
+      "count": 0,
+      "signal": 0.0
+    },
+    "receivable_collection_quality": {
+      "rows": 6,
+      "latest_dso_proxy": 42.87,
+      "allowance_ratio_proxy": null
+    },
+    "evidence_coverage": {
+      "coverage_ratio_proxy": 0.6,
+      "evidence_group_count": 3
+    }
+  },
+  "metrics": {
+    "collection_status": "OK",
+    "collection_mode": "opendart_periodic_reports_financials_supply_contracts",
+    "yearly_metric_rows": 6,
+    "receivable_metric_rows": 6,
+    "supply_contract_rows": 1,
+    "snippet_rows": 1,
+    "source_event_rows": 51,
+    "csv_yearly_rows": 6,
+    "csv_receivable_rows": 6,
+    "csv_supply_contract_rows": 1,
+    "csv_snippet_rows": 1,
+    "csv_source_event_rows": 51,
+    "real_yearly_rows": 6,
+    "real_receivable_rows": 6,
+    "real_supply_contract_rows": 0,
+    "real_snippet_rows": 0,
+    "real_source_event_rows": 51,
+    "supply_contract_numeric_count": 0,
+    "supply_contract_numeric_sum": null,
+    "receivable_numeric_count": 0,
+    "allowance_numeric_count": 0,
+    "dso_numeric_count": 6,
+    "latest_dso_proxy": 42.87,
+    "keyword_hits": {
+      "major_customer": 0,
+      "backlog": 12,
+      "receivable": 6,
+      "contract_asset_liability": 0,
+      "bad_debt": 6
+    },
+    "normalized_top_keys": [
+      "metric_definitions",
+      "yearly_metrics",
+      "supply_contract_total_count",
+      "data_quality"
+    ],
+    "raw_top_keys": [
+      "agent",
+      "intake",
+      "company_dir",
+      "company",
+      "field",
+      "stock_code",
+      "corp_code",
+      "years",
+      "created_at",
+      "by_year"
+    ],
+    "evidence_group_count": 3,
+    "coverage_ratio_proxy": 0.6,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "customer_contract_and_receivable_evidence_available"
+  },
+  "key_findings": [
+    "customer_contract_intake_manifest: FOUND",
+    "real_supply_contract_rows=0",
+    "real_receivable_rows=6",
+    "coverage_ratio_proxy=0.6"
+  ],
+  "key_risks": [
+    "주요 고객/계약/수주 및 매출채권 evidence는 공시 원문과 기간·상대방·금액 단위 확인 전까지 확정 회수재원으로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "공급계약 공시 부재 시 반복발주/주요 고객처 문맥의 지속성 확인",
+    "매출채권 회수기간·연령분석·대손충당금 추이 확인"
+  ],
+  "required_followups": [
+    "주요 고객 10% 이상 공시 여부 및 상위 고객 매출 비중 확인",
+    "공급계약/수주잔고의 계약금액·계약기간·상대방·해지조건 확인",
+    "매출채권 연령분석·DSO·대손충당금/손실충당금 추이 확인",
+    "IFRS15 계약자산·계약부채·미이행 수행의무 주석 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 0.6,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 65
+  },
+  "prompt_contract": {
+    "system_prompt_name": "CUSTOMER_CONTRACT_SYSTEM_PROMPT_KO",
+    "summary_schema_name": "CUSTOMER_CONTRACT_SUMMARY_JSON_SCHEMA",
+    "methodology_references": [
+      {
+        "id": "IFRS8_MAJOR_CUSTOMER_10PCT",
+        "title": "IFRS 8 Operating Segments - major customer disclosure threshold",
+        "use_in_agent": "A single external customer >=10% revenue disclosure is treated as a dependency flag, not automatically as a negative score unless value/segment concentration is confirmed."
+      },
+      {
+        "id": "DHALIWAL_CUSTOMER_CONCENTRATION_COST_OF_EQUITY",
+        "title": "Customer concentration risk and the cost of equity capital",
+        "use_in_agent": "Customer concentration is interpreted as supplier risk when dependency is explicit or confirmed, but not fabricated from generic customer mentions."
+      },
+      {
+        "id": "ORDER_BACKLOG_FUTURE_REVENUE_VISIBILITY",
+        "title": "Order backlog as a non-GAAP leading indicator of future demand/revenue visibility",
+        "use_in_agent": "Order backlog amount, supply-contract disclosures, recurring orders, and non-disclosure reason are separated to avoid overstating unaudited backlog evidence."
+      },
+      {
+        "id": "IFRS15_CONTRACT_BALANCES_RPO",
+        "title": "IFRS 15 Revenue from Contracts with Customers - contract assets, contract liabilities, performance obligations",
+        "use_in_agent": "Contract asset/liability and remaining performance obligation notes support commercialization and revenue-conversion evidence when values are clearly parsed."
+      },
+      {
+        "id": "DSO_RECEIVABLES_COLLECTION_QUALITY",
+        "title": "Days Sales Outstanding and cash conversion / working-capital burden",
+        "use_in_agent": "DSO YoY, three-year average/volatility, and AR growth minus sales growth are used as receivables collection quality proxies."
+      },
+      {
+        "id": "BAD_DEBT_ALLOWANCE_CREDIT_LOSS",
+        "title": "Allowance for doubtful accounts / expected credit loss as bad-debt risk proxy",
+        "use_in_agent": "Allowance ratios, credit-loss keywords, aging notes, and individual/collective impairment notes are used to flag bad-debt risk conservatively."
+      }
+    ],
+    "no_final_approval_decision": true
+  },
+  "claims": [
+    {
+      "claim_id": "customer_contract.intake_output_files_read",
+      "text": "Customer Contract Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "customer_contract.yearly_metrics.1",
+        "customer_contract.yearly_metrics.2",
+        "customer_contract.yearly_metrics.3",
+        "customer_contract.yearly_metrics.4",
+        "customer_contract.yearly_metrics.5",
+        "customer_contract.yearly_metrics.6",
+        "customer_contract.receivable_metrics.7",
+        "customer_contract.receivable_metrics.8",
+        "customer_contract.receivable_metrics.9",
+        "customer_contract.receivable_metrics.10",
+        "customer_contract.receivable_metrics.11",
+        "customer_contract.receivable_metrics.12"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "customer_contract.yearly_metrics.1",
+      "source_type": "yearly_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2021 | reports_found=annual,half,q1,q3 | major_customer_note_available=True | order_backlog_note_available=True | receivable_note_available=True | segment_major_customer_note_available=True | supply_contract_disclosure_count=0 | revenue=521795722530 | trade_receivables_end=94527017587 | allowance_for_doubtful_accounts= | dso_average_ar_days=58.1 | dso_ending_ar_days_proxy=66.12 | ar_allowance_ratio_to_reported_ar= | major_customer_10pct_status=explicit_10pct_disclosure_text_detected | order_backlog_visibility_status=recurring_orders_but_no_backlog_amount | contract_balance_status=note_detected_value_not_parsed"
+    },
+    {
+      "evidence_id": "customer_contract.yearly_metrics.2",
+      "source_type": "yearly_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2022 | reports_found=annual,half,q1,q3 | major_customer_note_available=True | order_backlog_note_available=True | receivable_note_available=True | segment_major_customer_note_available=True | supply_contract_disclosure_count=0 | revenue=680206980850 | trade_receivables_end=92667489357 | allowance_for_doubtful_accounts= | dso_average_ar_days=50.22 | dso_ending_ar_days_proxy=49.73 | ar_allowance_ratio_to_reported_ar= | major_customer_10pct_status=explicit_10pct_disclosure_text_detected | order_backlog_visibility_status=recurring_orders_but_no_backlog_amount | contract_balance_status=note_detected_value_not_parsed"
+    },
+    {
+      "evidence_id": "customer_contract.yearly_metrics.3",
+      "source_type": "yearly_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2023 | reports_found=annual,half,q1,q3 | major_customer_note_available=True | order_backlog_note_available=True | receivable_note_available=True | segment_major_customer_note_available=True | supply_contract_disclosure_count=0 | revenue=574762367332 | trade_receivables_end=89659553268 | allowance_for_doubtful_accounts= | dso_average_ar_days=57.89 | dso_ending_ar_days_proxy=56.94 | ar_allowance_ratio_to_reported_ar= | major_customer_10pct_status=explicit_10pct_disclosure_text_detected | order_backlog_visibility_status=recurring_orders_but_no_backlog_amount | contract_balance_status=note_detected_value_not_parsed"
+    },
+    {
+      "evidence_id": "customer_contract.yearly_metrics.4",
+      "source_type": "yearly_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2024 | reports_found=annual,half,q1,q3 | major_customer_note_available=True | order_backlog_note_available=True | receivable_note_available=True | segment_major_customer_note_available=True | supply_contract_disclosure_count=0 | revenue=582433714374 | trade_receivables_end=77202455729 | allowance_for_doubtful_accounts= | dso_average_ar_days=52.28 | dso_ending_ar_days_proxy=48.38 | ar_allowance_ratio_to_reported_ar= | major_customer_10pct_status=explicit_10pct_disclosure_text_detected | order_backlog_visibility_status=recurring_orders_but_no_backlog_amount | contract_balance_status=note_detected_value_not_parsed"
+    },
+    {
+      "evidence_id": "customer_contract.yearly_metrics.5",
+      "source_type": "yearly_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2025 | reports_found=annual,half,q1,q3 | major_customer_note_available=True | order_backlog_note_available=True | receivable_note_available=True | segment_major_customer_note_available=True | supply_contract_disclosure_count=0 | revenue=670896289801 | trade_receivables_end=75380992825 | allowance_for_doubtful_accounts= | dso_average_ar_days=41.51 | dso_ending_ar_days_proxy=41.01 | ar_allowance_ratio_to_reported_ar= | major_customer_10pct_status=explicit_10pct_disclosure_text_detected | order_backlog_visibility_status=recurring_orders_but_no_backlog_amount | contract_balance_status=note_detected_value_not_parsed"
+    },
+    {
+      "evidence_id": "customer_contract.yearly_metrics.6",
+      "source_type": "yearly_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2026 | reports_found=q1 | major_customer_note_available=True | order_backlog_note_available=True | receivable_note_available=True | segment_major_customer_note_available=True | supply_contract_disclosure_count=0 | revenue=170869057158 | trade_receivables_end=87385636792 | allowance_for_doubtful_accounts= | dso_average_ar_days=42.87 | dso_ending_ar_days_proxy=46.03 | ar_allowance_ratio_to_reported_ar= | major_customer_10pct_status=explicit_10pct_disclosure_text_detected | order_backlog_visibility_status=recurring_orders_but_no_backlog_amount | contract_balance_status=not_found"
+    },
+    {
+      "evidence_id": "customer_contract.receivable_metrics.7",
+      "source_type": "receivable_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2021 | source_period_used=annual | source_id=dart_financial:2021:annual:11011:CFS | revenue=521795722530 | trade_receivables_end=94527017587 | trade_receivables_prior=71601916853 | trade_receivables_average=83064467220.0 | allowance_for_doubtful_accounts= | estimated_gross_trade_receivables= | dso_average_ar_days=58.1 | dso_ending_ar_days_proxy=66.12 | ar_allowance_ratio_to_reported_ar= | ar_allowance_ratio_to_estimated_gross_ar= | formula_notes={\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+    },
+    {
+      "evidence_id": "customer_contract.receivable_metrics.8",
+      "source_type": "receivable_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2022 | source_period_used=annual | source_id=dart_financial:2022:annual:11011:CFS | revenue=680206980850 | trade_receivables_end=92667489357 | trade_receivables_prior=94527017587 | trade_receivables_average=93597253472.0 | allowance_for_doubtful_accounts= | estimated_gross_trade_receivables= | dso_average_ar_days=50.22 | dso_ending_ar_days_proxy=49.73 | ar_allowance_ratio_to_reported_ar= | ar_allowance_ratio_to_estimated_gross_ar= | formula_notes={\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+    },
+    {
+      "evidence_id": "customer_contract.receivable_metrics.9",
+      "source_type": "receivable_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2023 | source_period_used=annual | source_id=dart_financial:2023:annual:11011:CFS | revenue=574762367332 | trade_receivables_end=89659553268 | trade_receivables_prior=92667489357 | trade_receivables_average=91163521312.0 | allowance_for_doubtful_accounts= | estimated_gross_trade_receivables= | dso_average_ar_days=57.89 | dso_ending_ar_days_proxy=56.94 | ar_allowance_ratio_to_reported_ar= | ar_allowance_ratio_to_estimated_gross_ar= | formula_notes={\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+    },
+    {
+      "evidence_id": "customer_contract.receivable_metrics.10",
+      "source_type": "receivable_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2024 | source_period_used=annual | source_id=dart_financial:2024:annual:11011:CFS | revenue=582433714374 | trade_receivables_end=77202455729 | trade_receivables_prior=89659553268 | trade_receivables_average=83431004498.0 | allowance_for_doubtful_accounts= | estimated_gross_trade_receivables= | dso_average_ar_days=52.28 | dso_ending_ar_days_proxy=48.38 | ar_allowance_ratio_to_reported_ar= | ar_allowance_ratio_to_estimated_gross_ar= | formula_notes={\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+    },
+    {
+      "evidence_id": "customer_contract.receivable_metrics.11",
+      "source_type": "receivable_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2025 | source_period_used=annual | source_id=dart_financial:2025:annual:11011:CFS | revenue=670896289801 | trade_receivables_end=75380992825 | trade_receivables_prior=77202455729 | trade_receivables_average=76291724277.0 | allowance_for_doubtful_accounts= | estimated_gross_trade_receivables= | dso_average_ar_days=41.51 | dso_ending_ar_days_proxy=41.01 | ar_allowance_ratio_to_reported_ar= | ar_allowance_ratio_to_estimated_gross_ar= | formula_notes={\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+    },
+    {
+      "evidence_id": "customer_contract.receivable_metrics.12",
+      "source_type": "receivable_metrics_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "snippet": "company=이엔에프테크놀로지 | stock_code=102710 | year=2026 | source_period_used=q1 | source_id=dart_financial:2026:q1:11013:CFS | revenue=170869057158 | trade_receivables_end=87385636792 | trade_receivables_prior=75380992825 | trade_receivables_average=81383314808.0 | allowance_for_doubtful_accounts= | estimated_gross_trade_receivables= | dso_average_ar_days=42.87 | dso_ending_ar_days_proxy=46.03 | ar_allowance_ratio_to_reported_ar= | ar_allowance_ratio_to_estimated_gross_ar= | formula_notes={\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+    },
+    {
+      "evidence_id": "customer_contract.source_events.13",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2021:annual:20220321001292 | source_type=dart_document_xml_zip | year=2021 | period=annual | report_label=사업보고서 | report_nm=사업보고서 (2021.12) | rcept_no=20220321001292 | rcept_dt=20220321 | query_bgn_de=20220101 | query_end_de=20221231 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20220321001292\", \"xml_file_count\": 3, \"selected_xml\": \"20220321001292.xml\", \"content_bytes\": 293861, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.14",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2021:half:20210817001647 | source_type=dart_document_xml_zip | year=2021 | period=half | report_label=반기보고서 | report_nm=반기보고서 (2021.06) | rcept_no=20210817001647 | rcept_dt=20210817 | query_bgn_de=20210701 | query_end_de=20210930 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20210817001647\", \"xml_file_count\": 1, \"selected_xml\": \"20210817001647.xml\", \"content_bytes\": 134991, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.15",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2021:q1:20210517000984 | source_type=dart_document_xml_zip | year=2021 | period=q1 | report_label=1분기보고서 | report_nm=분기보고서 (2021.03) | rcept_no=20210517000984 | rcept_dt=20210517 | query_bgn_de=20210401 | query_end_de=20210630 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20210517000984\", \"xml_file_count\": 1, \"selected_xml\": \"20210517000984.xml\", \"content_bytes\": 144749, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.16",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2021:q3:20211115001333 | source_type=dart_document_xml_zip | year=2021 | period=q3 | report_label=3분기보고서 | report_nm=분기보고서 (2021.09) | rcept_no=20211115001333 | rcept_dt=20211115 | query_bgn_de=20211001 | query_end_de=20211231 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20211115001333\", \"xml_file_count\": 1, \"selected_xml\": \"20211115001333.xml\", \"content_bytes\": 151019, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.17",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2021:annual:11011:CFS | source_type=opendart_fnlttSinglAcntAll | year=2021 | period=annual | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11011 | fs_div_used=CFS | row_count=196 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.18",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2021:half:11012:CFS | source_type=opendart_fnlttSinglAcntAll | year=2021 | period=half | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11012 | fs_div_used=CFS | row_count=151 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.19",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2021:q1:11013:CFS | source_type=opendart_fnlttSinglAcntAll | year=2021 | period=q1 | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11013 | fs_div_used=CFS | row_count=143 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.20",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2021:q3:11014:CFS | source_type=opendart_fnlttSinglAcntAll | year=2021 | period=q3 | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11014 | fs_div_used=CFS | row_count=159 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.21",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_supply_contract_search_audit:2021 | source_type=opendart_list_supply_contract_search_audit | year=2021 | period= | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code= | fs_div_used= | row_count= | search_done=True | search_targets=[{\"source_label\": \"주요사항보고서\", \"pblntf_ty\": \"B\", \"pblntf_detail_ty\": \"B001\", \"checked_report_count\": 0, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}, {\"source_label\": \"거래소 수시공시\", \"pblntf_ty\": \"I\", \"pblntf_detail_ty\": \"I001\", \"checked_report_count\": 10, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}, {\"source_label\": \"전체공시명보조검색\", \"pblntf_ty\": null, \"pblntf_detail_ty\": null, \"checked_report_count\": 22, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}] | total_checked_report_count=32"
+    },
+    {
+      "evidence_id": "customer_contract.source_events.22",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2022:annual:20230321001496 | source_type=dart_document_xml_zip | year=2022 | period=annual | report_label=사업보고서 | report_nm=사업보고서 (2022.12) | rcept_no=20230321001496 | rcept_dt=20230321 | query_bgn_de=20230101 | query_end_de=20231231 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20230321001496\", \"xml_file_count\": 3, \"selected_xml\": \"20230321001496.xml\", \"content_bytes\": 298598, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.23",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2022:half:20220816002042 | source_type=dart_document_xml_zip | year=2022 | period=half | report_label=반기보고서 | report_nm=반기보고서 (2022.06) | rcept_no=20220816002042 | rcept_dt=20220816 | query_bgn_de=20220701 | query_end_de=20220930 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20220816002042\", \"xml_file_count\": 1, \"selected_xml\": \"20220816002042.xml\", \"content_bytes\": 138528, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.24",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2022:q1:20220516001087 | source_type=dart_document_xml_zip | year=2022 | period=q1 | report_label=1분기보고서 | report_nm=분기보고서 (2022.03) | rcept_no=20220516001087 | rcept_dt=20220516 | query_bgn_de=20220401 | query_end_de=20220630 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20220516001087\", \"xml_file_count\": 1, \"selected_xml\": \"20220516001087.xml\", \"content_bytes\": 152676, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.25",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2022:q3:20221114001741 | source_type=dart_document_xml_zip | year=2022 | period=q3 | report_label=3분기보고서 | report_nm=분기보고서 (2022.09) | rcept_no=20221114001741 | rcept_dt=20221114 | query_bgn_de=20221001 | query_end_de=20221231 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20221114001741\", \"xml_file_count\": 1, \"selected_xml\": \"20221114001741.xml\", \"content_bytes\": 140984, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.26",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2022:annual:11011:CFS | source_type=opendart_fnlttSinglAcntAll | year=2022 | period=annual | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11011 | fs_div_used=CFS | row_count=200 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.27",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2022:half:11012:CFS | source_type=opendart_fnlttSinglAcntAll | year=2022 | period=half | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11012 | fs_div_used=CFS | row_count=151 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.28",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2022:q1:11013:CFS | source_type=opendart_fnlttSinglAcntAll | year=2022 | period=q1 | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11013 | fs_div_used=CFS | row_count=145 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.29",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2022:q3:11014:CFS | source_type=opendart_fnlttSinglAcntAll | year=2022 | period=q3 | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11014 | fs_div_used=CFS | row_count=157 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.30",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_supply_contract_search_audit:2022 | source_type=opendart_list_supply_contract_search_audit | year=2022 | period= | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code= | fs_div_used= | row_count= | search_done=True | search_targets=[{\"source_label\": \"주요사항보고서\", \"pblntf_ty\": \"B\", \"pblntf_detail_ty\": \"B001\", \"checked_report_count\": 0, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}, {\"source_label\": \"거래소 수시공시\", \"pblntf_ty\": \"I\", \"pblntf_detail_ty\": \"I001\", \"checked_report_count\": 15, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}, {\"source_label\": \"전체공시명보조검색\", \"pblntf_ty\": null, \"pblntf_detail_ty\": null, \"checked_report_count\": 25, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}] | total_checked_report_count=40"
+    },
+    {
+      "evidence_id": "customer_contract.source_events.31",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2023:annual:20240318000888 | source_type=dart_document_xml_zip | year=2023 | period=annual | report_label=사업보고서 | report_nm=사업보고서 (2023.12) | rcept_no=20240318000888 | rcept_dt=20240318 | query_bgn_de=20240101 | query_end_de=20241231 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20240318000888\", \"xml_file_count\": 3, \"selected_xml\": \"20240318000888.xml\", \"content_bytes\": 305717, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.32",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2023:half:20230814002588 | source_type=dart_document_xml_zip | year=2023 | period=half | report_label=반기보고서 | report_nm=반기보고서 (2023.06) | rcept_no=20230814002588 | rcept_dt=20230814 | query_bgn_de=20230701 | query_end_de=20230930 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20230814002588\", \"xml_file_count\": 1, \"selected_xml\": \"20230814002588.xml\", \"content_bytes\": 143395, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.33",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2023:q1:20230515002821 | source_type=dart_document_xml_zip | year=2023 | period=q1 | report_label=1분기보고서 | report_nm=분기보고서 (2023.03) | rcept_no=20230515002821 | rcept_dt=20230515 | query_bgn_de=20230401 | query_end_de=20230630 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20230515002821\", \"xml_file_count\": 1, \"selected_xml\": \"20230515002821.xml\", \"content_bytes\": 114367, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.34",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2023:q3:20231114002330 | source_type=dart_document_xml_zip | year=2023 | period=q3 | report_label=3분기보고서 | report_nm=분기보고서 (2023.09) | rcept_no=20231114002330 | rcept_dt=20231114 | query_bgn_de=20231001 | query_end_de=20231231 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20231114002330\", \"xml_file_count\": 1, \"selected_xml\": \"20231114002330.xml\", \"content_bytes\": 129678, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.35",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2023:annual:11011:CFS | source_type=opendart_fnlttSinglAcntAll | year=2023 | period=annual | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11011 | fs_div_used=CFS | row_count=192 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.36",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2023:half:11012:CFS | source_type=opendart_fnlttSinglAcntAll | year=2023 | period=half | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11012 | fs_div_used=CFS | row_count=147 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.37",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2023:q1:11013:CFS | source_type=opendart_fnlttSinglAcntAll | year=2023 | period=q1 | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11013 | fs_div_used=CFS | row_count=177 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.38",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_financial:2023:q3:11014:CFS | source_type=opendart_fnlttSinglAcntAll | year=2023 | period=q3 | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code=11014 | fs_div_used=CFS | row_count=146 | search_done= | search_targets= | total_checked_report_count="
+    },
+    {
+      "evidence_id": "customer_contract.source_events.39",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_supply_contract_search_audit:2023 | source_type=opendart_list_supply_contract_search_audit | year=2023 | period= | report_label= | report_nm= | rcept_no= | rcept_dt= | query_bgn_de= | query_end_de= | report_match_status= | document_meta= | reprt_code= | fs_div_used= | row_count= | search_done=True | search_targets=[{\"source_label\": \"주요사항보고서\", \"pblntf_ty\": \"B\", \"pblntf_detail_ty\": \"B001\", \"checked_report_count\": 0, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}, {\"source_label\": \"거래소 수시공시\", \"pblntf_ty\": \"I\", \"pblntf_detail_ty\": \"I001\", \"checked_report_count\": 7, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}, {\"source_label\": \"전체공시명보조검색\", \"pblntf_ty\": null, \"pblntf_detail_ty\": null, \"checked_report_count\": 14, \"matched_keyword_count\": 0, \"keywords\": [\"단일판매\", \"판매ㆍ공급계약\", \"판매·공급계약\", \"공급계약\", \"판매공급계약\", \"수주\", \"납품\", \"장기공급\"]}] | total_checked_report_count=21"
+    },
+    {
+      "evidence_id": "customer_contract.source_events.40",
+      "source_type": "source_events_csv",
+      "source_file": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "snippet": "source_id=dart_document:2024:annual:20250317000794 | source_type=dart_document_xml_zip | year=2024 | period=annual | report_label=사업보고서 | report_nm=사업보고서 (2024.12) | rcept_no=20250317000794 | rcept_dt=20250317 | query_bgn_de=20250101 | query_end_de=20251231 | report_match_status=exact_report_name_matched | document_meta={\"rcept_no\": \"20250317000794\", \"xml_file_count\": 3, \"selected_xml\": \"20250317000794.xml\", \"content_bytes\": 340091, \"http_status\": 200} | reprt_code= | fs_div_used= | row_count= | search_done= | search_targets= | total_checked_report_count="
+    }
+  ],
+  "source_map": {
+    "customer_contract_intake_manifest": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_intake_manifest.json",
+    "normalized_json": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_normalized.json",
+    "raw_json": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_raw.json",
+    "source_map_json": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_map.json",
+    "yearly_metrics_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+    "receivable_metrics_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+    "supply_contracts_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_supply_contracts.csv",
+    "snippets_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_snippets.csv",
+    "source_events_csv": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "data_ownership",
+        "upstream_jb_affiliate_router",
+        "customer_contract_router_bridge",
+        "decision_label_scope",
+        "counts",
+        "collection_mode",
+        "collection_scope",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 21
+    },
+    "raw_json": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "created_at",
+        "by_year"
+      ],
+      "key_count": 10
+    },
+    "normalized_json": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_normalized.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "metric_definitions",
+        "yearly_metrics",
+        "supply_contract_total_count",
+        "data_quality"
+      ],
+      "key_count": 4
+    },
+    "source_map_json": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_map.json",
+      "json_type": "array",
+      "row_count": 51,
+      "sample_item_keys": [
+        "source_id",
+        "source_type",
+        "year",
+        "period",
+        "report_label",
+        "report_nm",
+        "rcept_no",
+        "rcept_dt",
+        "query_bgn_de",
+        "query_end_de",
+        "report_match_status",
+        "document_meta"
+      ],
+      "sample_items": [
+        {
+          "source_id": "dart_document:2021:annual:20220321001292",
+          "source_type": "dart_document_xml_zip",
+          "year": 2021,
+          "period": "annual",
+          "report_label": "사업보고서",
+          "report_nm": "사업보고서 (2021.12)",
+          "rcept_no": "20220321001292",
+          "rcept_dt": "20220321",
+          "query_bgn_de": "20220101",
+          "query_end_de": "20221231",
+          "report_match_status": "exact_report_name_matched",
+          "document_meta": {
+            "rcept_no": "20220321001292",
+            "xml_file_count": 3,
+            "selected_xml": "20220321001292.xml",
+            "content_bytes": 293861,
+            "http_status": 200
+          }
+        },
+        {
+          "source_id": "dart_document:2021:half:20210817001647",
+          "source_type": "dart_document_xml_zip",
+          "year": 2021,
+          "period": "half",
+          "report_label": "반기보고서",
+          "report_nm": "반기보고서 (2021.06)",
+          "rcept_no": "20210817001647",
+          "rcept_dt": "20210817",
+          "query_bgn_de": "20210701",
+          "query_end_de": "20210930",
+          "report_match_status": "exact_report_name_matched",
+          "document_meta": {
+            "rcept_no": "20210817001647",
+            "xml_file_count": 1,
+            "selected_xml": "20210817001647.xml",
+            "content_bytes": 134991,
+            "http_status": 200
+          }
+        },
+        {
+          "source_id": "dart_document:2021:q1:20210517000984",
+          "source_type": "dart_document_xml_zip",
+          "year": 2021,
+          "period": "q1",
+          "report_label": "1분기보고서",
+          "report_nm": "분기보고서 (2021.03)",
+          "rcept_no": "20210517000984",
+          "rcept_dt": "20210517",
+          "query_bgn_de": "20210401",
+          "query_end_de": "20210630",
+          "report_match_status": "exact_report_name_matched",
+          "document_meta": {
+            "rcept_no": "20210517000984",
+            "xml_file_count": 1,
+            "selected_xml": "20210517000984.xml",
+            "content_bytes": 144749,
+            "http_status": 200
+          }
+        }
+      ]
+    },
+    "summary_md": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_intake_summary.md",
+      "char_count": 3639,
+      "snippet": "# Customer Contract Intake Summary - 이엔에프테크놀로지\n\n## 1. 수집 목적\n\n- 주요 매출처, 고객사 계약, 수주잔고, 주요 거래처, 매출채권, 대손충당금, 회수가능성 데이터를 DART 기반으로 수집한다.\n\n- Agent 판단이 아니라 원천 수집과 계산 가능한 proxy 생성까지만 수행한다.\n\n## 2. 상태\n\n- status: `OK`\n- years: `[2021, 2022, 2023, 2024, 2025, 2026]`\n- stock_code: `102710`\n- corp_code: `00530185`\n- coverage_ratio: `1.0`\n- warnings/errors: `1` / `0`\n\n## 3. 연도별 핵심 수집 결과\n\n| 연도 | 보고서 | 누락보고서 | 주요고객 | 수주 | 매출채권주석 | 부문정보 | 공급계약공시 | 공급계약검색검증 | IFRS8 10%고객 | 수주가시성 | 계약잔액 | 회수품질 | 대손위험 | DSO(avg) | DSO(proxy) | 대손/AR |\n|---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|---|---:|---:|---:|\n| 2021 | annual,half,q1,q3 | - | True | True | True | True | 0 | 32건 검사 | explicit_10pct_disclosure_text_detected | recurring_orders_but_no_backlog_amount | note_detected_value_not_parsed | stable | low | 58.1 | 66.12 | None |\n| 2022 | annual,half,q1,q3 | - | True | True | True | True | 0 | 40건 검사 | explicit_10pct_disclosure_text_detected | recurring_orders_but_no_backlog_amount | note_detected_value_not_parsed | improving | low | 50.22 | 49.73 | None |\n| 2023 | annual,half,q1,q3 | - | True | True | True | True | 0 | 21건 검사 | explicit_10pct_disclosure_text_detected | recurring_orders_but_no_backlog_amount | note_detected_value_not_parsed | deteriorating | low | 57.89 | 56.94 | None |\n| 2024 | annual,half,q1,q3 | - | True | True | True | True | 0 | 36건 검사 | explicit_10pct_disclosure_text_de"
+    },
+    "yearly_metrics_csv": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_yearly_metrics.csv",
+      "exists": true,
+      "row_count": 6,
+      "columns": [
+        "company",
+        "stock_code",
+        "year",
+        "reports_found",
+        "major_customer_note_available",
+        "order_backlog_note_available",
+        "receivable_note_available",
+        "segment_major_customer_note_available",
+        "supply_contract_disclosure_count",
+        "revenue",
+        "trade_receivables_end",
+        "allowance_for_doubtful_accounts",
+        "dso_average_ar_days",
+        "dso_ending_ar_days_proxy",
+        "ar_allowance_ratio_to_reported_ar",
+        "major_customer_10pct_status",
+        "order_backlog_visibility_status",
+        "contract_balance_status",
+        "collection_quality_flag",
+        "bad_debt_risk_status"
+      ],
+      "preview_rows": [
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2021",
+          "reports_found": "annual,half,q1,q3",
+          "major_customer_note_available": "True",
+          "order_backlog_note_available": "True",
+          "receivable_note_available": "True",
+          "segment_major_customer_note_available": "True",
+          "supply_contract_disclosure_count": "0",
+          "revenue": "521795722530",
+          "trade_receivables_end": "94527017587",
+          "allowance_for_doubtful_accounts": "",
+          "dso_average_ar_days": "58.1",
+          "dso_ending_ar_days_proxy": "66.12",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "major_customer_10pct_status": "explicit_10pct_disclosure_text_detected",
+          "order_backlog_visibility_status": "recurring_orders_but_no_backlog_amount",
+          "contract_balance_status": "note_detected_value_not_parsed",
+          "collection_quality_flag": "stable",
+          "bad_debt_risk_status": "low"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2022",
+          "reports_found": "annual,half,q1,q3",
+          "major_customer_note_available": "True",
+          "order_backlog_note_available": "True",
+          "receivable_note_available": "True",
+          "segment_major_customer_note_available": "True",
+          "supply_contract_disclosure_count": "0",
+          "revenue": "680206980850",
+          "trade_receivables_end": "92667489357",
+          "allowance_for_doubtful_accounts": "",
+          "dso_average_ar_days": "50.22",
+          "dso_ending_ar_days_proxy": "49.73",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "major_customer_10pct_status": "explicit_10pct_disclosure_text_detected",
+          "order_backlog_visibility_status": "recurring_orders_but_no_backlog_amount",
+          "contract_balance_status": "note_detected_value_not_parsed",
+          "collection_quality_flag": "improving",
+          "bad_debt_risk_status": "low"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2023",
+          "reports_found": "annual,half,q1,q3",
+          "major_customer_note_available": "True",
+          "order_backlog_note_available": "True",
+          "receivable_note_available": "True",
+          "segment_major_customer_note_available": "True",
+          "supply_contract_disclosure_count": "0",
+          "revenue": "574762367332",
+          "trade_receivables_end": "89659553268",
+          "allowance_for_doubtful_accounts": "",
+          "dso_average_ar_days": "57.89",
+          "dso_ending_ar_days_proxy": "56.94",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "major_customer_10pct_status": "explicit_10pct_disclosure_text_detected",
+          "order_backlog_visibility_status": "recurring_orders_but_no_backlog_amount",
+          "contract_balance_status": "note_detected_value_not_parsed",
+          "collection_quality_flag": "deteriorating",
+          "bad_debt_risk_status": "low"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2024",
+          "reports_found": "annual,half,q1,q3",
+          "major_customer_note_available": "True",
+          "order_backlog_note_available": "True",
+          "receivable_note_available": "True",
+          "segment_major_customer_note_available": "True",
+          "supply_contract_disclosure_count": "0",
+          "revenue": "582433714374",
+          "trade_receivables_end": "77202455729",
+          "allowance_for_doubtful_accounts": "",
+          "dso_average_ar_days": "52.28",
+          "dso_ending_ar_days_proxy": "48.38",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "major_customer_10pct_status": "explicit_10pct_disclosure_text_detected",
+          "order_backlog_visibility_status": "recurring_orders_but_no_backlog_amount",
+          "contract_balance_status": "note_detected_value_not_parsed",
+          "collection_quality_flag": "improving",
+          "bad_debt_risk_status": "low"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2025",
+          "reports_found": "annual,half,q1,q3",
+          "major_customer_note_available": "True",
+          "order_backlog_note_available": "True",
+          "receivable_note_available": "True",
+          "segment_major_customer_note_available": "True",
+          "supply_contract_disclosure_count": "0",
+          "revenue": "670896289801",
+          "trade_receivables_end": "75380992825",
+          "allowance_for_doubtful_accounts": "",
+          "dso_average_ar_days": "41.51",
+          "dso_ending_ar_days_proxy": "41.01",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "major_customer_10pct_status": "explicit_10pct_disclosure_text_detected",
+          "order_backlog_visibility_status": "recurring_orders_but_no_backlog_amount",
+          "contract_balance_status": "note_detected_value_not_parsed",
+          "collection_quality_flag": "improving",
+          "bad_debt_risk_status": "low"
+        }
+      ]
+    },
+    "receivable_metrics_csv": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_receivable_metrics.csv",
+      "exists": true,
+      "row_count": 6,
+      "columns": [
+        "company",
+        "stock_code",
+        "year",
+        "source_period_used",
+        "source_id",
+        "revenue",
+        "trade_receivables_end",
+        "trade_receivables_prior",
+        "trade_receivables_average",
+        "allowance_for_doubtful_accounts",
+        "estimated_gross_trade_receivables",
+        "dso_average_ar_days",
+        "dso_ending_ar_days_proxy",
+        "ar_allowance_ratio_to_reported_ar",
+        "ar_allowance_ratio_to_estimated_gross_ar",
+        "formula_notes"
+      ],
+      "preview_rows": [
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2021",
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2021:annual:11011:CFS",
+          "revenue": "521795722530",
+          "trade_receivables_end": "94527017587",
+          "trade_receivables_prior": "71601916853",
+          "trade_receivables_average": "83064467220.0",
+          "allowance_for_doubtful_accounts": "",
+          "estimated_gross_trade_receivables": "",
+          "dso_average_ar_days": "58.1",
+          "dso_ending_ar_days_proxy": "66.12",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "ar_allowance_ratio_to_estimated_gross_ar": "",
+          "formula_notes": "{\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2022",
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2022:annual:11011:CFS",
+          "revenue": "680206980850",
+          "trade_receivables_end": "92667489357",
+          "trade_receivables_prior": "94527017587",
+          "trade_receivables_average": "93597253472.0",
+          "allowance_for_doubtful_accounts": "",
+          "estimated_gross_trade_receivables": "",
+          "dso_average_ar_days": "50.22",
+          "dso_ending_ar_days_proxy": "49.73",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "ar_allowance_ratio_to_estimated_gross_ar": "",
+          "formula_notes": "{\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2023",
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2023:annual:11011:CFS",
+          "revenue": "574762367332",
+          "trade_receivables_end": "89659553268",
+          "trade_receivables_prior": "92667489357",
+          "trade_receivables_average": "91163521312.0",
+          "allowance_for_doubtful_accounts": "",
+          "estimated_gross_trade_receivables": "",
+          "dso_average_ar_days": "57.89",
+          "dso_ending_ar_days_proxy": "56.94",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "ar_allowance_ratio_to_estimated_gross_ar": "",
+          "formula_notes": "{\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2024",
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2024:annual:11011:CFS",
+          "revenue": "582433714374",
+          "trade_receivables_end": "77202455729",
+          "trade_receivables_prior": "89659553268",
+          "trade_receivables_average": "83431004498.0",
+          "allowance_for_doubtful_accounts": "",
+          "estimated_gross_trade_receivables": "",
+          "dso_average_ar_days": "52.28",
+          "dso_ending_ar_days_proxy": "48.38",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "ar_allowance_ratio_to_estimated_gross_ar": "",
+          "formula_notes": "{\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+        },
+        {
+          "company": "이엔에프테크놀로지",
+          "stock_code": "102710",
+          "year": "2025",
+          "source_period_used": "annual",
+          "source_id": "dart_financial:2025:annual:11011:CFS",
+          "revenue": "670896289801",
+          "trade_receivables_end": "75380992825",
+          "trade_receivables_prior": "77202455729",
+          "trade_receivables_average": "76291724277.0",
+          "allowance_for_doubtful_accounts": "",
+          "estimated_gross_trade_receivables": "",
+          "dso_average_ar_days": "41.51",
+          "dso_ending_ar_days_proxy": "41.01",
+          "ar_allowance_ratio_to_reported_ar": "",
+          "ar_allowance_ratio_to_estimated_gross_ar": "",
+          "formula_notes": "{\"dso_average_ar_days\": \"평균 매출채권 / 매출액 * 기간일수. 신용매출이 공시되지 않으면 매출액을 proxy로 사용.\", \"dso_ending_ar_days_proxy\": \"기말 매출채권 / 매출액 * 기간일수. 기초 매출채권을 못 잡을 때 보조 proxy.\", \"ar_allowance_ratio_to_reported_ar\": \"대손충당금 절댓값 / 보고된 매출채권 절댓값. 보고 매출채권이 순액인지 총액인지 확인 필요.\", \"ar_allowance_ratio_to_estimated_gross_ar\": \"대손충당금 절댓값 / (보고 매출채권 절댓값 + 대손충당금 절댓값). 보고 매출채권이 순액일 때의 보수적 proxy.\"}"
+        }
+      ]
+    },
+    "supply_contracts_csv": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_supply_contracts.csv",
+      "exists": true,
+      "row_count": 1,
+      "columns": [
+        "status",
+        "note"
+      ],
+      "preview_rows": [
+        {
+          "status": "NO_ROWS",
+          "note": "공식 수집 결과 행 없음"
+        }
+      ]
+    },
+    "snippets_csv": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_snippets.csv",
+      "exists": true,
+      "row_count": 1,
+      "columns": [
+        "status",
+        "note"
+      ],
+      "preview_rows": [
+        {
+          "status": "NO_ROWS",
+          "note": "공식 수집 결과 행 없음"
+        }
+      ]
+    },
+    "source_events_csv": {
+      "path": "data/반도체/이엔에프테크놀로지/customer_contract/intake/customer_contract_source_events.csv",
+      "exists": true,
+      "row_count": 51,
+      "columns": [
+        "source_id",
+        "source_type",
+        "year",
+        "period",
+        "report_label",
+        "report_nm",
+        "rcept_no",
+        "rcept_dt",
+        "query_bgn_de",
+        "query_end_de",
+        "report_match_status",
+        "document_meta",
+        "reprt_code",
+        "fs_div_used",
+        "row_count",
+        "search_done",
+        "search_targets",
+        "total_checked_report_count",
+        "matched_disclosure_count",
+        "zero_result_interpretation",
+        "unmatched_report_name_samples"
+      ],
+      "preview_rows": [
+        {
+          "source_id": "dart_document:2021:annual:20220321001292",
+          "source_type": "dart_document_xml_zip",
+          "year": "2021",
+          "period": "annual",
+          "report_label": "사업보고서",
+          "report_nm": "사업보고서 (2021.12)",
+          "rcept_no": "20220321001292",
+          "rcept_dt": "20220321",
+          "query_bgn_de": "20220101",
+          "query_end_de": "20221231",
+          "report_match_status": "exact_report_name_matched",
+          "document_meta": "{\"rcept_no\": \"20220321001292\", \"xml_file_count\": 3, \"selected_xml\": \"20220321001292.xml\", \"content_bytes\": 293861, \"http_status\": 200}",
+          "reprt_code": "",
+          "fs_div_used": "",
+          "row_count": "",
+          "search_done": "",
+          "search_targets": "",
+          "total_checked_report_count": "",
+          "matched_disclosure_count": "",
+          "zero_result_interpretation": "",
+          "unmatched_report_name_samples": ""
+        },
+        {
+          "source_id": "dart_document:2021:half:20210817001647",
+          "source_type": "dart_document_xml_zip",
+          "year": "2021",
+          "period": "half",
+          "report_label": "반기보고서",
+          "report_nm": "반기보고서 (2021.06)",
+          "rcept_no": "20210817001647",
+          "rcept_dt": "20210817",
+          "query_bgn_de": "20210701",
+          "query_end_de": "20210930",
+          "report_match_status": "exact_report_name_matched",
+          "document_meta": "{\"rcept_no\": \"20210817001647\", \"xml_file_count\": 1, \"selected_xml\": \"20210817001647.xml\", \"content_bytes\": 134991, \"http_status\": 200}",
+          "reprt_code": "",
+          "fs_div_used": "",
+          "row_count": "",
+          "search_done": "",
+          "search_targets": "",
+          "total_checked_report_count": "",
+          "matched_disclosure_count": "",
+          "zero_result_interpretation": "",
+          "unmatched_report_name_samples": ""
+        },
+        {
+          "source_id": "dart_document:2021:q1:20210517000984",
+          "source_type": "dart_document_xml_zip",
+          "year": "2021",
+          "period": "q1",
+          "report_label": "1분기보고서",
+          "report_nm": "분기보고서 (2021.03)",
+          "rcept_no": "20210517000984",
+          "rcept_dt": "20210517",
+          "query_bgn_de": "20210401",
+          "query_end_de": "20210630",
+          "report_match_status": "exact_report_name_matched",
+          "document_meta": "{\"rcept_no\": \"20210517000984\", \"xml_file_count\": 1, \"selected_xml\": \"20210517000984.xml\", \"content_bytes\": 144749, \"http_status\": 200}",
+          "reprt_code": "",
+          "fs_div_used": "",
+          "row_count": "",
+          "search_done": "",
+          "search_targets": "",
+          "total_checked_report_count": "",
+          "matched_disclosure_count": "",
+          "zero_result_interpretation": "",
+          "unmatched_report_name_samples": ""
+        },
+        {
+          "source_id": "dart_document:2021:q3:20211115001333",
+          "source_type": "dart_document_xml_zip",
+          "year": "2021",
+          "period": "q3",
+          "report_label": "3분기보고서",
+          "report_nm": "분기보고서 (2021.09)",
+          "rcept_no": "20211115001333",
+          "rcept_dt": "20211115",
+          "query_bgn_de": "20211001",
+          "query_end_de": "20211231",
+          "report_match_status": "exact_report_name_matched",
+          "document_meta": "{\"rcept_no\": \"20211115001333\", \"xml_file_count\": 1, \"selected_xml\": \"20211115001333.xml\", \"content_bytes\": 151019, \"http_status\": 200}",
+          "reprt_code": "",
+          "fs_div_used": "",
+          "row_count": "",
+          "search_done": "",
+          "search_targets": "",
+          "total_checked_report_count": "",
+          "matched_disclosure_count": "",
+          "zero_result_interpretation": "",
+          "unmatched_report_name_samples": ""
+        },
+        {
+          "source_id": "dart_financial:2021:annual:11011:CFS",
+          "source_type": "opendart_fnlttSinglAcntAll",
+          "year": "2021",
+          "period": "annual",
+          "report_label": "",
+          "report_nm": "",
+          "rcept_no": "",
+          "rcept_dt": "",
+          "query_bgn_de": "",
+          "query_end_de": "",
+          "report_match_status": "",
+          "document_meta": "",
+          "reprt_code": "11011",
+          "fs_div_used": "CFS",
+          "row_count": "196",
+          "search_done": "",
+          "search_targets": "",
+          "total_checked_report_count": "",
+          "matched_disclosure_count": "",
+          "zero_result_interpretation": "",
+          "unmatched_report_name_samples": ""
+        }
+      ]
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/이엔에프테크놀로지/customer_contract/customer_contract_agent_packet.json",
+    "alias_packet_json": "data/반도체/이엔에프테크놀로지/customer_contract/enf_tech_customer_contract_agent_packet.json",
+    "summary_json": "data/반도체/이엔에프테크놀로지/customer_contract/customer_contract_agent_summary.json",
+    "manifest_json": "data/반도체/이엔에프테크놀로지/customer_contract/customer_contract_agent_manifest.json",
+    "packet_md": "data/반도체/이엔에프테크놀로지/customer_contract/customer_contract_agent_packet.md"
+  }
+}

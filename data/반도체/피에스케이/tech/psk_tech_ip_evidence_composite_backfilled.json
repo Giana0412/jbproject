@@ -1,0 +1,122 @@
+{
+  "company_slug": "psk",
+  "company_name": "피에스케이",
+  "field": "반도체",
+  "status": "OK_BACKFILLED_PREVIEW",
+  "created_at": "2026-06-10T01:13:17",
+  "weights": {
+    "legal_stability": 0.25,
+    "claim_defense": 0.3,
+    "citation_influence": 0.25,
+    "global_extension": 0.2
+  },
+  "components": {
+    "legal_stability": {
+      "component": "legal_stability",
+      "label_ko": "등록·존속 안정성",
+      "status": "OK",
+      "feature_status": "OK",
+      "source_file": "data\\반도체\\피에스케이\\tech\\tech_ip_legal_features.json",
+      "weight": 0.25,
+      "score_estimated": 67.6,
+      "weighted_contribution_points": 16.9,
+      "bridge_signal": "IP_LEGAL_STABILITY_NEUTRAL",
+      "bridge_adjustment_points": 0.0
+    },
+    "claim_defense": {
+      "component": "claim_defense",
+      "label_ko": "청구항 방어 범위",
+      "status": "OK",
+      "feature_status": "OK",
+      "source_file": "data\\반도체\\피에스케이\\tech\\tech_ip_claim_features.json",
+      "weight": 0.3,
+      "score_estimated": 50.89,
+      "weighted_contribution_points": 15.27,
+      "bridge_signal": "IP_CLAIM_SCOPE_NEUTRAL",
+      "bridge_adjustment_points": 0.0
+    },
+    "citation_influence": {
+      "component": "citation_influence",
+      "label_ko": "인용 기반 기술 영향력",
+      "status": "OK",
+      "feature_status": "BACKFILLED_FROM_KIPRIS_PLUS",
+      "source_file": "C:/Agent_6.9/data/반도체/피에스케이/tech/tech_ip_citation_features_backfilled.json",
+      "weight": 0.25,
+      "score_estimated": 59.75,
+      "weighted_contribution_points": 14.94,
+      "bridge_signal": "IP_CITATION_BACKFILLED_POSITIVE",
+      "bridge_adjustment_points": 1.0,
+      "backfill_basis": {
+        "data_source_type": "KIPRIS_PLUS_CITATION_BACKFILL",
+        "citation_record_count": 132,
+        "cited_application_count": 17,
+        "citation_coverage_ratio": 0.68,
+        "avg_citation_per_patent": 7.764706,
+        "country_diversity_count": 4,
+        "kr_citation_count": 95,
+        "us_citation_count": 7,
+        "jp_citation_count": 29,
+        "score_formula": "citation_score = 25*coverage + 25*log_norm(citation_records) + 20*log_norm(unique_cited_literature) + 10*log_norm(avg_citation_per_patent) + 10*country_diversity_norm + 5*foreign_reference_share + 5*log_norm(recent_citations)",
+        "score_components": {
+          "coverage_component": 17.0,
+          "record_volume_component": 14.331283,
+          "unique_cited_literature_component": 10.968283,
+          "avg_citation_component": 8.454623,
+          "country_diversity_component": 5.0,
+          "foreign_reference_component": 1.401515,
+          "recent_reference_component": 2.591966
+        }
+      },
+      "previous_component_snapshot": {
+        "feature_status": "FALLBACK_ESTIMATED",
+        "source_file": "data\\반도체\\피에스케이\\tech\\tech_ip_citation_features.json",
+        "score_estimated": 45.0,
+        "weighted_contribution_points": 11.25,
+        "bridge_signal": "IP_CITATION_FALLBACK_ESTIMATED"
+      }
+    },
+    "global_extension": {
+      "component": "global_extension",
+      "label_ko": "해외 패밀리 기반 글로벌 확장성",
+      "status": "OK",
+      "feature_status": "OK",
+      "source_file": "data\\반도체\\피에스케이\\tech\\tech_ip_family_features.json",
+      "weight": 0.2,
+      "score_estimated": 66.4,
+      "weighted_contribution_points": 13.28,
+      "bridge_signal": "IP_GLOBAL_EXTENSION_POSITIVE",
+      "bridge_adjustment_points": 1.0
+    }
+  },
+  "score_calculation": {
+    "weighted_sum_on_full_100_scale": 60.38,
+    "available_weight": 1.0,
+    "data_coverage_rate": 1.0,
+    "composite_score_estimated": 60.38,
+    "formula": "IP Evidence Composite Score = legal_stability*0.25 + claim_defense*0.30 + citation_influence*0.25 + global_extension*0.20. If a component score is missing, the score is normalized by available weight.",
+    "missing_components": []
+  },
+  "tech_to_value_bridge": {
+    "bridge_adjustment_points": 1.0,
+    "bridge_signal": "IP_EVIDENCE_POSITIVE",
+    "usage_rule": "Use this backfilled composite IP evidence score as the integrated IP-quality layer in Tech-to-Value Bridge. It summarizes legal stability, claim scope defense, KIPRIS Plus citation influence, and global family expansion. It is not direct revenue evidence and should be combined with finance, market, customer, and commercialization signals.",
+    "backfill_note": "KIPRIS Plus citation backfill supports a positive IP evidence layer."
+  },
+  "bridge_adjustment_points": 1.0,
+  "bridge_signal": "IP_EVIDENCE_POSITIVE",
+  "ip_evidence_composite_score": 60.38,
+  "ip_evidence_data_coverage_rate": 1.0,
+  "strengths": [
+    "공식 KIPRIS Plus 인용문헌 기반으로 IP 증거력이 보강되었습니다."
+  ],
+  "cautions": [],
+  "missing_components": [],
+  "backfill_update": {
+    "applied_component": "citation_influence",
+    "basis": "KIPRIS Plus citationInfoV3 backfilled citation features",
+    "original_composite_file_preserved": "C:/Agent_6.9/data/반도체/피에스케이/tech/tech_ip_evidence_composite.json",
+    "backfilled_citation_feature_file": "C:/Agent_6.9/data/반도체/피에스케이/tech/tech_ip_citation_features_backfilled.json",
+    "quality_preview_csv": "C:/Agent_6.9/data/반도체/_sector_common/tech_quality/ip_evidence_composite_backfill_preview.csv",
+    "decision_boundary_note": "This backfilled composite is an evidence layer only. It does not independently determine JB approval labels."
+  }
+}

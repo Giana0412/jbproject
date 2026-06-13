@@ -1,0 +1,180 @@
+{
+  "agent": "facility_leasing",
+  "intake": "facility_leasing_intake",
+  "display_name": "Facility & Leasing",
+  "status": "OK",
+  "created_at": "2026-06-12T19:32:35",
+  "company_dir": "soulbrain",
+  "company": "솔브레인",
+  "field": "반도체",
+  "stock_code": "357780",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "collection_mode": "dart_api_without_g2b",
+  "data_ownership": [
+    "CAPEX 집행액, 최근 CAPEX 증가율, CAPEX 변동성",
+    "유형자산·기계장치·건설중인자산·감가상각·손상·처분 evidence",
+    "리스 사용권자산, 리스부채, 리스료, 리스 만기 및 계약조건 evidence",
+    "설비투자/유형자산 취득 수시공시 후보",
+    "장비 범용성·잔존가치·담보/보험/소유권 회수가능성 proxy"
+  ],
+  "upstream_jb_affiliate_router": {
+    "bridge_version": "facility_leasing_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/솔브레인/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": "UNKNOWN",
+    "primary_affiliates": [],
+    "facility_leasing_relevance": "SUPPORTING",
+    "output_scope": "evidence_only__no_final_approval_label",
+    "required_evidence_focus": [
+      "CAPEX",
+      "PPE",
+      "machinery",
+      "construction_in_progress",
+      "right_of_use_asset",
+      "lease_liability",
+      "facility_disclosure"
+    ]
+  },
+  "facility_leasing_router_bridge": {
+    "bridge_version": "facility_leasing_router_bridge_v1.0",
+    "upstream_router_status": "FOUND",
+    "upstream_router_path": "data/반도체/솔브레인/jb_affiliate_router/jb_affiliate_routing_context.json",
+    "primary_role": "UNKNOWN",
+    "primary_affiliates": [],
+    "facility_leasing_relevance": "SUPPORTING",
+    "output_scope": "evidence_only__no_final_approval_label",
+    "required_evidence_focus": [
+      "CAPEX",
+      "PPE",
+      "machinery",
+      "construction_in_progress",
+      "right_of_use_asset",
+      "lease_liability",
+      "facility_disclosure"
+    ]
+  },
+  "decision_label_scope": "facility_leasing_intake_evidence_only__approval_labels_reserved_for_auditor_and_chair",
+  "normalized": {
+    "capex_by_year": {
+      "2021": 62166255070.0,
+      "2022": 94037419254.0,
+      "2023": 129366660990.0,
+      "2024": 95501812163.0,
+      "2025": 119808954457.0,
+      "2026": 16095787924.0
+    },
+    "capex_metrics": {
+      "capex_growth_rate_pct": -74.11,
+      "recent_capex_growth_rate_pct": -86.57,
+      "capex_3y_average": 77135518181.33,
+      "capex_volatility_pct": 44.02,
+      "ratios_by_year": {
+        "2021": {
+          "capex_amount": 62166255070.0,
+          "revenue_amount": 1023913370455.0,
+          "ppe_amount": 359909383283.0,
+          "capex_to_revenue_pct": 6.07,
+          "capex_to_ppe_pct": 17.27
+        },
+        "2022": {
+          "capex_amount": 94037419254.0,
+          "revenue_amount": 1090867446512.0,
+          "ppe_amount": 408624682145.0,
+          "capex_to_revenue_pct": 8.62,
+          "capex_to_ppe_pct": 23.01
+        },
+        "2023": {
+          "capex_amount": 129366660990.0,
+          "revenue_amount": 844029122465.0,
+          "ppe_amount": 462171830956.0,
+          "capex_to_revenue_pct": 15.33,
+          "capex_to_ppe_pct": 27.99
+        },
+        "2024": {
+          "capex_amount": 95501812163.0,
+          "revenue_amount": 863356156458.0,
+          "ppe_amount": 507653283153.0,
+          "capex_to_revenue_pct": 11.06,
+          "capex_to_ppe_pct": 18.81
+        },
+        "2025": {
+          "capex_amount": 119808954457.0,
+          "revenue_amount": 923381966875.0,
+          "ppe_amount": 574932545746.0,
+          "capex_to_revenue_pct": 12.98,
+          "capex_to_ppe_pct": 20.84
+        },
+        "2026": {
+          "capex_amount": 16095787924.0,
+          "revenue_amount": 263804789927.0,
+          "ppe_amount": 586152663790.0,
+          "capex_to_revenue_pct": 6.1,
+          "capex_to_ppe_pct": 2.75
+        }
+      }
+    },
+    "facility_disclosures_count": {
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0,
+      "2025": 0,
+      "2026": 0
+    },
+    "facility_note_available": {
+      "2021": true,
+      "2022": true,
+      "2023": true,
+      "2024": true,
+      "2025": true,
+      "2026": true
+    },
+    "property_asset_note_available": {
+      "2021": true,
+      "2022": true,
+      "2023": true,
+      "2024": true,
+      "2025": true,
+      "2026": true
+    },
+    "lease_note_available": {
+      "2021": true,
+      "2022": true,
+      "2023": true,
+      "2024": true,
+      "2025": true,
+      "2026": true
+    },
+    "external_price_reference_status": "G2B_EXCLUDED_BY_DESIGN_DART_PROXY_USED",
+    "data_quality": {
+      "years_attempted": 6,
+      "facility_notes_found": 6,
+      "capex_years": 6,
+      "coverage_ratio": 1.0,
+      "collection_error_count": 0
+    }
+  },
+  "validation_issues": [],
+  "counts": {
+    "source_event_rows": 144,
+    "capex_metric_rows": 6,
+    "asset_lease_metric_rows": 68,
+    "capex_years": 6,
+    "collection_error_count": 0
+  },
+  "output_files": {
+    "manifest_json": "data/반도체/솔브레인/facility_leasing/intake/facility_leasing_intake_manifest.json",
+    "raw_json": "data/반도체/솔브레인/facility_leasing/intake/facility_leasing_raw.json",
+    "source_events_csv": "data/반도체/솔브레인/facility_leasing/intake/facility_leasing_source_events.csv",
+    "capex_metrics_csv": "data/반도체/솔브레인/facility_leasing/intake/facility_leasing_capex_metrics.csv",
+    "asset_lease_metrics_csv": "data/반도체/솔브레인/facility_leasing/intake/facility_leasing_asset_lease_metrics.csv",
+    "source_map_json": "data/반도체/솔브레인/facility_leasing/intake/facility_leasing_source_map.json"
+  }
+}

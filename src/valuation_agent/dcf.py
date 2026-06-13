@@ -79,16 +79,27 @@ def build_dcf(financials: list[dict[str, Any]], assumptions: dict[str, Any], wac
         enterprise_value = pv_fcf + pv_terminal
 
     cash = to_float(latest.get("cash")) or 0.0
-    # Until detailed borrowings are collected, total liabilities are kept as a conservative debt proxy.
+    # net_debt 우선(sources.py 수집값), 없으면 총부채로 보수적 대체
+    net_debt = to_float(latest.get("net_debt"))
     liabilities = to_float(latest.get("liabilities")) or 0.0
-    equity_value = enterprise_value + cash - liabilities if enterprise_value is not None else None
+    debt_used = net_debt if net_debt is not None else liabilities
+    equity_value = enterprise_value - debt_used if enterprise_value is not None else None
+
     shares_outstanding = to_float(assumptions.get("shares_outstanding"))
     latest_close = to_float(assumptions.get("latest_close"))
     implied_price = safe_div(equity_value, shares_outstanding)
+
+    # 희석 후 주당가치: dilution.json의 diluted_shares 사용
+    diluted_shares = to_float(assumptions.get("diluted_shares"))
+    implied_price_diluted = safe_div(equity_value, diluted_shares) if diluted_shares else implied_price
+
     current_market_cap = latest_close * shares_outstanding if latest_close is not None and shares_outstanding is not None else None
     upside_downside = safe_div(implied_price, latest_close)
     if upside_downside is not None:
         upside_downside -= 1.0
+    upside_downside_diluted = safe_div(implied_price_diluted, latest_close)
+    if upside_downside_diluted is not None:
+        upside_downside_diluted -= 1.0
 
     return {
         "status": "OK" if enterprise_value is not None else "WARN_INVALID_TERMINAL_MATH",
@@ -107,14 +118,22 @@ def build_dcf(financials: list[dict[str, Any]], assumptions: dict[str, Any], wac
         "pv_terminal_value": pv_terminal,
         "enterprise_value": enterprise_value,
         "cash": cash,
+        "net_debt_used": net_debt,
         "debt_proxy_liabilities": liabilities,
+        "debt_used_for_equity_value": debt_used,
         "equity_value": equity_value,
         "shares_outstanding": shares_outstanding,
+        "diluted_shares": diluted_shares,
         "latest_close": latest_close,
         "current_market_cap": current_market_cap,
         "implied_price": implied_price,
+        "implied_price_diluted": implied_price_diluted,
         "upside_downside_pct": upside_downside,
-        "equity_value_note": "Equity value uses total liabilities as conservative debt proxy until detailed borrowings are available.",
+        "upside_downside_diluted_pct": upside_downside_diluted,
+        "equity_value_note": (
+            "net_debt(단기+장기차입금-현금) 사용. "
+            "net_debt 미수집 시 총부채로 보수적 대체."
+        ),
     }
 
 

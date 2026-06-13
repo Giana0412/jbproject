@@ -10,6 +10,17 @@ from .utils import clean_text, ensure_dir
 from common.output_paths import agent_output_path
 
 try:
+    from .decision_labels import (
+        annotate_tech_decision_payload,
+        tech_review_opinion_from_score,
+    )
+except Exception:  # pragma: no cover - script fallback
+    from tech_agent.decision_labels import (
+        annotate_tech_decision_payload,
+        tech_review_opinion_from_score,
+    )
+
+try:
     from .text_safety import deep_clean, is_probably_mojibake, normalize_spaces, repair_mojibake_text
 except Exception:
     from tech_agent.text_safety import deep_clean, is_probably_mojibake, normalize_spaces, repair_mojibake_text
@@ -698,11 +709,7 @@ def build_claims_and_evidences(
 
 
 def _opinion(total_score: int) -> str:
-    if total_score >= 29:
-        return "매수"
-    if total_score >= 18:
-        return "보유"
-    return "매도"
+    return tech_review_opinion_from_score(total_score)
 
 
 def _best_item_line(item: dict[str, Any]) -> str:
@@ -813,7 +820,7 @@ def write_outputs(
         ],
         "limitations": [
             "tech_template.xlsx의 기업별 예시값은 복사 근거로 사용하지 않고, 대출처·중출처·정량화 규칙만 추출 설계로 사용합니다.",
-            "기술 점수만으로 매수/매도 결론을 만들지 않고 Tech-to-Value Bridge로 고객 채택·양산·매출 전환·FCF 연결성을 확인합니다.",
+            "기술 점수만으로 승인/부결 결론을 만들지 않고 Tech-to-Value Bridge로 고객 채택·양산·매출 전환·FCF 연결성을 확인합니다.",
             "회사 식별어가 약하거나 타기업 중심인 URL은 제외합니다.",
         ],
         "evidence_harvest_summary": {
@@ -828,6 +835,9 @@ def write_outputs(
     packet_path = out / f"{company_dir}_tech_agent_packet.json"
     bridge_path = out / f"{company_dir}_tech_to_value_inputs.json"
     chair_packet_path = packet_dir / "tech.json"
+    # Chair/Auditor-facing Tech packet must never expose stock labels such as 매수/보유/매도.
+    packet = annotate_tech_decision_payload(packet)
+
     # JSON 저장 직전 전체 한글 깨짐 복구
     packet = deep_clean(packet)
     bridge = deep_clean(bridge)

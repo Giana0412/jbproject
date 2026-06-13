@@ -1,0 +1,65 @@
+{
+  "company": {
+    "name": "원익머트리얼즈",
+    "company_dir": "wonik_materials",
+    "stock_code": "104830",
+    "ticker": "104830.KQ",
+    "market": "KOSDAQ",
+    "field": "반도체"
+  },
+  "snapshot": {
+    "as_of_date": "2026-06-12",
+    "last_close": 47600.0,
+    "price_history_rows": 1330,
+    "source": "yfinance_download",
+    "benchmark_symbol": "^KQ11",
+    "return_1m": -0.026585,
+    "relative_return_vs_benchmark_1m": 0.100814,
+    "return_3m": 0.069663,
+    "relative_return_vs_benchmark_3m": 0.16447,
+    "return_6m": 0.540898,
+    "relative_return_vs_benchmark_6m": 0.436778,
+    "return_12m": 1.419209,
+    "relative_return_vs_benchmark_12m": 1.007211,
+    "ma20_gap": 0.080774,
+    "ma60_gap": 0.03764,
+    "trading_value_ma20": 3220060802.5,
+    "trading_value_ma60": 3943972437.5,
+    "beta_120d": 1.025666,
+    "corr_120d": 0.735486,
+    "price_to_52w_high": -0.132969,
+    "price_to_52w_low": 1.339066
+  },
+  "market_signal_inputs": {
+    "price_momentum": {
+      "return_1m": -0.026585,
+      "return_3m": 0.069663,
+      "return_6m": 0.540898,
+      "return_12m": 1.419209
+    },
+    "benchmark_relative": {
+      "relative_return_vs_benchmark_1m": 0.100814,
+      "relative_return_vs_benchmark_3m": 0.16447,
+      "relative_return_vs_benchmark_6m": 0.436778,
+      "relative_return_vs_benchmark_12m": 1.007211
+    },
+    "market_liquidity_proxy": {
+      "trading_value_ma20": 3220060802.5,
+      "trading_value_ma60": 3943972437.5
+    },
+    "market_sensitivity_proxy": {
+      "beta_120d": 1.025666,
+      "corr_120d": 0.735486
+    }
+  },
+  "mna_exit_market_proxy": {
+    "mna_possibility_inputs_owned_by_market": [
+      "market_cap",
+      "trading_value_ma20",
+      "price_momentum",
+      "benchmark_relative_return",
+      "market_attention_optional_source"
+    ],
+    "calculation_policy": "Market Intake only collects marketability and reaction proxies. Exit multiple/fair value are handled by Valuation Intake; final recoverability is decided by Auditor/Chair."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "agent": "market_agent",
+  "status": "READY_WITH_MARKET_INTAKE",
+  "created_at": "2026-06-12T20:10:56",
+  "company": "ISC",
+  "company_dir": "isc",
+  "field": "반도체",
+  "domain_label": "positive",
+  "domain_signal": 0.62,
+  "input_manifest_count": 13,
+  "market_primary_files": {
+    "market_price_timeseries_csv": "data/반도체/ISC/market/intake/market_price_timeseries.csv",
+    "market_metrics_csv": "data/반도체/ISC/market/intake/market_metrics.csv",
+    "market_attention_events_csv": "data/반도체/ISC/market/intake/market_attention_events.csv",
+    "market_normalized_json": "data/반도체/ISC/market/intake/market_normalized.json",
+    "market_source_map_json": "data/반도체/ISC/market/intake/market_source_map.json"
+  },
+  "market_csv_input_context": {
+    "csv_enrichment_version": "market_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "price_timeseries_csv": "data/반도체/ISC/market/intake/market_price_timeseries.csv",
+      "metrics_csv": "data/반도체/ISC/market/intake/market_metrics.csv",
+      "attention_events_csv": "data/반도체/ISC/market/intake/market_attention_events.csv"
+    },
+    "market_metrics_loaded_count": 18,
+    "price_series_features": {
+      "price_history_rows": 1330,
+      "last_close": 230000.0,
+      "return_1m": -0.07444668008048294,
+      "return_3m": 0.3188073394495412,
+      "return_6m": 1.0175438596491229,
+      "return_12m": 3.4834307992202733,
+      "moving_average_gap_20d": 0.09918994480154852,
+      "moving_average_gap_60d": -0.0004997501249375258,
+      "trading_value_ma20": 66882166885.0,
+      "trading_value_ma60": 76911451570.0,
+      "beta_120d": 1.2220448299530133,
+      "corr_120d": 0.5616463520708053
+    },
+    "attention_features": {
+      "attention_source_status": "csv_events_loaded",
+      "news_count_30d": 1,
+      "news_count_90d": 1,
+      "attention_event_rows": 1,
+      "attention_spike_30d": false,
+      "abnormal_attention_flag": false
+    },
+    "mapped_values": {
+      "return_1m": -0.0744466800804829,
+      "return_3m": 0.3188073394495412,
+      "return_6m": 1.0339938124858064,
+      "return_12m": 3.5199863540629366,
+      "relative_return_vs_benchmark_3m_as_peer_proxy": 0.4136147525129754,
+      "ma20_gap": 0.0991899448015485,
+      "ma60_gap": -0.0004997501249375,
+      "beta_120d": 1.2283085788963706,
+      "corr_120d": 0.6298647662233928,
+      "trading_value_ma20": 66882166885.0,
+      "trading_value_ma60": 76911451570.0
+    }
+  },
+  "output_files": {
+    "packet_json": "data/반도체/ISC/market/market_agent_packet.json",
+    "summary_json": "data/반도체/ISC/market/market_agent_summary.json",
+    "packet_md": "data/반도체/ISC/market/market_agent_packet.md",
+    "compat_packet_json": "data/반도체/ISC/market/isc_market_agent_packet.json"
+  },
+  "decision_label_scope": "market_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair"
+}

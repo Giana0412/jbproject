@@ -1,0 +1,1046 @@
+{
+  "agent": "credit_collateral",
+  "agent_name": "credit_collateral",
+  "agent_display_name": "Credit & Collateral Agent",
+  "company_dir": "tck",
+  "company": "티씨케이",
+  "company_name": "티씨케이",
+  "field": "반도체",
+  "stock_code": "064760",
+  "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+  "created_at": "2026-06-12T20:17:46",
+  "domain_label": "caution",
+  "domain_signal": -0.35,
+  "summary": "티씨케이 Credit & Collateral Agent는 credit_collateral_intake_manifest.json과 output_files의 source_events/amount_candidates/raw/source_map을 읽어 담보·보증·우발채무·특수관계자 evidence를 평가했습니다. domain_label=caution, domain_signal=-0.3500, reason=amount_candidates_require_exposure_validation. 이는 최종 승인/조건부 승인/유보/부결이 아니라 Auditor/Chair에 전달되는 신용보강·담보 도메인 신호입니다.",
+  "decision_label_scope": "credit_collateral_agent_domain_signal_only__approval_labels_reserved_for_auditor_and_chair",
+  "agent_input_manifest_context": {
+    "bridge_version": "credit_collateral_agent_manifest_output_files_bridge_v1.0",
+    "input_manifest_count": 24,
+    "credit_collateral_intake_manifest": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "manifests": [
+      {
+        "path": "data/반도체/티씨케이/credit_collateral/credit_collateral_agent_manifest.json",
+        "name": "credit_collateral_agent_manifest.json",
+        "status": "READY_WITH_CREDIT_COLLATERAL_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_intake_manifest.json",
+        "name": "credit_collateral_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "amount_candidates_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_supplementary_manifest.json",
+        "name": "credit_collateral_supplementary_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "supplementary_raw_json",
+          "supplementary_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/customer_contract/customer_contract_agent_manifest.json",
+        "name": "customer_contract_agent_manifest.json",
+        "status": "READY_WITH_CUSTOMER_CONTRACT_INTAKE",
+        "output_file_keys": [
+          "agent_packet_json",
+          "alias_packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/customer_contract/intake/customer_contract_intake_manifest.json",
+        "name": "customer_contract_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "normalized_json",
+          "source_map_json",
+          "summary_md",
+          "yearly_metrics_csv",
+          "receivable_metrics_csv",
+          "supply_contracts_csv",
+          "snippets_csv",
+          "source_events_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/facility_leasing/facility_leasing_agent_manifest.json",
+        "name": "facility_leasing_agent_manifest.json",
+        "status": "READY_WITH_FACILITY_LEASING_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "manifest_json",
+          "packet_md",
+          "company_dir_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/facility_leasing/intake/facility_leasing_intake_manifest.json",
+        "name": "facility_leasing_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "source_events_csv",
+          "capex_metrics_csv",
+          "asset_lease_metrics_csv",
+          "source_map_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/finance/finance_agent_manifest.json",
+        "name": "finance_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "chair_json",
+          "finance_agent_packet_json",
+          "finance_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/finance/intake/finance_intake_manifest.json",
+        "name": "finance_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/티씨케이/jb_business/intake/jb_business_intake_manifest.json",
+        "name": "jb_business_intake_manifest.json",
+        "status": "BUNDLE_READY",
+        "output_file_keys": [
+          "intake_bundle_json",
+          "intake_bundle_md",
+          "manifest_json",
+          "policy_reference_md",
+          "financial_statistics_reference_md",
+          "group_strategy_results_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/jb_business/jb_business_agent_manifest.json",
+        "name": "jb_business_agent_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "agent_packet_json",
+          "agent_packet_md",
+          "latest_agent_packet_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/liquidity/intake/liquidity_intake_manifest.json",
+        "name": "liquidity_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "manifest_json",
+          "raw_json",
+          "daily_ohlcv_csv",
+          "metrics_csv"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/liquidity/liquidity_agent_manifest.json",
+        "name": "liquidity_agent_manifest.json",
+        "status": "LIQUIDITY_AGENT_READY",
+        "output_file_keys": [
+          "packet_json",
+          "packet_md",
+          "summary_json",
+          "compat_packet_json",
+          "agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/macro/intake/macro_intake_manifest.json",
+        "name": "macro_intake_manifest.json",
+        "status": "OK_WITH_DATA_QC",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/티씨케이/macro/macro_agent_manifest.json",
+        "name": "macro_agent_manifest.json",
+        "status": "READY_WITH_MACRO_INTAKE",
+        "output_file_keys": [
+          "macro_agent_packet_json",
+          "macro_agent_packet_prefixed_json",
+          "macro_agent_summary_json",
+          "macro_agent_manifest_json",
+          "macro_agent_packet_md",
+          "macro_agent_packet_prefixed_md"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/market/intake/market_intake_manifest.json",
+        "name": "market_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": [
+          "market_price_timeseries_csv",
+          "market_metrics_csv",
+          "market_attention_events_csv",
+          "market_normalized_json",
+          "market_source_map_json",
+          "market_intake_bundle_json",
+          "manifest_json",
+          "market_intake_summary_md"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/market/market_agent_manifest.json",
+        "name": "market_agent_manifest.json",
+        "status": "READY_WITH_MARKET_INTAKE",
+        "output_file_keys": [
+          "packet_json",
+          "summary_json",
+          "packet_md",
+          "compat_packet_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/risk/intake/risk_intake_manifest.json",
+        "name": "risk_intake_manifest.json",
+        "status": "RISK_INTAKE_READY",
+        "output_file_keys": [
+          "bundle_json",
+          "bundle_md",
+          "events_csv",
+          "source_map_json",
+          "manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/risk/risk_agent_manifest.json",
+        "name": "risk_agent_manifest.json",
+        "status": "RISK_AGENT_READY",
+        "output_file_keys": [
+          "risk_agent_packet_json",
+          "risk_agent_packet_md",
+          "risk_agent_summary_json",
+          "risk_agent_packet_prefixed_json",
+          "risk_agent_manifest_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/tech/intake/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/티씨케이/tech/tech_agent_manifest.json",
+        "name": "tech_agent_manifest.json",
+        "status": "READY_WITH_TECH_INTAKE",
+        "output_file_keys": [
+          "tech_agent_packet_json",
+          "legacy_company_tech_agent_packet_json",
+          "tech_agent_summary_json",
+          "tech_agent_manifest_json",
+          "tech_agent_packet_md",
+          "legacy_company_tech_agent_packet_md",
+          "company_tech_json"
+        ]
+      },
+      {
+        "path": "data/반도체/티씨케이/tech/tech_intake_manifest.json",
+        "name": "tech_intake_manifest.json",
+        "status": "READY_WITHOUT_AGENT",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/티씨케이/valuation/intake/valuation_intake_manifest.json",
+        "name": "valuation_intake_manifest.json",
+        "status": "OK",
+        "output_file_keys": []
+      },
+      {
+        "path": "data/반도체/티씨케이/valuation/valuation_agent_manifest.json",
+        "name": "valuation_agent_manifest.json",
+        "status": "PASS",
+        "output_file_keys": [
+          "workbook_xlsx",
+          "metrics_json",
+          "dashboard_payload_json",
+          "validation_json",
+          "report_md",
+          "source_map_json",
+          "valuation_agent_packet_json",
+          "compat_valuation_agent_packet_json",
+          "valuation_agent_summary_json",
+          "valuation_agent_manifest_json",
+          "valuation_agent_packet_md"
+        ]
+      }
+    ]
+  },
+  "credit_collateral_csv_input_context": {
+    "csv_enrichment_version": "credit_collateral_agent_csv_input_bridge_v1.0",
+    "csv_input_files": {
+      "source_events_csv": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_source_events.csv",
+      "amount_candidates_csv": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "raw_json": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_raw.json",
+      "source_map_json": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_source_map.json"
+    },
+    "mapped_values": {
+      "source_event_rows": 54,
+      "note_found_rows": 54,
+      "note_found_rows_from_csv": 54,
+      "amount_candidate_rows": 378,
+      "coverage_ratio": 1.0,
+      "zero_exposure_sentence_rows_from_csv": 0
+    }
+  },
+  "metric_snapshots": [
+    {
+      "name": "credit_collateral_coverage_ratio",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_refs": [
+        "credit_collateral_intake_manifest",
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "담보/우발/특수관계자 주석 evidence 수집 coverage proxy"
+    },
+    {
+      "name": "amount_candidate_rows",
+      "value": 378,
+      "unit": "rows",
+      "source_refs": [
+        "amount_candidates_csv"
+      ],
+      "missing": false,
+      "interpretation": "금액 후보는 원천 단위·통화·상대방 확인 전 확정 익스포저로 사용하지 않음"
+    },
+    {
+      "name": "note_found_rows",
+      "value": 54,
+      "unit": "rows",
+      "source_refs": [
+        "source_events_csv"
+      ],
+      "missing": false,
+      "interpretation": "DART 정기보고서 내 관련 주석 문맥 확인 건수"
+    }
+  ],
+  "metrics": {
+    "source_event_rows": 54,
+    "note_found_rows": 54,
+    "amount_candidate_rows": 378,
+    "coverage_ratio": 1.0,
+    "warning_count": 0,
+    "collection_status": "OK",
+    "collection_mode": "opendart_document_xml",
+    "note_found_rows_from_csv": 54,
+    "zero_exposure_sentence_rows_from_csv": 0,
+    "by_note_type_from_csv": {
+      "collateral": {
+        "attempted": 18,
+        "found": 18
+      },
+      "contingent_commitment": {
+        "attempted": 18,
+        "found": 18
+      },
+      "related_party_guarantee": {
+        "attempted": 18,
+        "found": 18
+      }
+    },
+    "amount_candidate_numeric_count": 378,
+    "amount_candidate_numeric_sum_raw_unit": 6690871215.0,
+    "raw_summary_event_rows": 54,
+    "raw_summary_note_found_rows": 54,
+    "raw_summary_coverage_ratio": 1.0,
+    "raw_summary_amount_candidate_rows": 378,
+    "raw_summary_warning_count": 0,
+    "parallel_llm_provider": "gemini",
+    "missing_critical_count": 0,
+    "conflict_count": 0,
+    "scoring_reason": "amount_candidates_require_exposure_validation"
+  },
+  "key_findings": [
+    "credit_collateral_intake_manifest: FOUND",
+    "source_event_rows=54",
+    "amount_candidate_rows=378"
+  ],
+  "key_risks": [
+    "담보·우발·특수관계자 evidence는 금액 단위와 상대방 확인 전까지 확정 익스포저로 사용하지 않는다."
+  ],
+  "condition_candidates": [
+    "금액 후보의 통화·단위·상대방·만기·실행여부를 수동 검증",
+    "담보/약정/특수관계자 evidence의 최신 사업보고서 유지 여부 확인"
+  ],
+  "required_followups": [
+    "담보제공자산·우발채무·지급보증·특수관계자 주석의 최신 사업보고서 원문 대조",
+    "amount_candidates_csv 금액 후보의 통화/단위/상대방/만기 확인"
+  ],
+  "dma_inputs": {
+    "data_coverage": 1.0,
+    "source_authority_score": 0.95,
+    "recency_score": 0.75,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "evidence_quality_score": 60
+  },
+  "claims": [
+    {
+      "claim_id": "credit_collateral.intake_output_files_read",
+      "text": "Credit & Collateral Agent는 intake manifest와 output_files의 CSV/JSON을 함께 읽어 도메인 신호를 생성했습니다.",
+      "evidence_ids": [
+        "credit_collateral.event.1",
+        "credit_collateral.event.2",
+        "credit_collateral.event.3",
+        "credit_collateral.event.4",
+        "credit_collateral.event.5",
+        "credit_collateral.event.6",
+        "credit_collateral.event.7",
+        "credit_collateral.event.8",
+        "credit_collateral.event.9",
+        "credit_collateral.event.10"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "credit_collateral.event.1",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일 ⑧ TaC 제품류 및 코팅류의 제조 및 판매 ⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매 ⑫ 상기에 관한 수출입 및 대행업무 ⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소"
+    },
+    {
+      "evidence_id": "credit_collateral.event.2",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1,560,230 (4,509,387) 미지급금의 증가(감소) (20,216) 2,189,243 미지급비용의 감소 (1,843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (134,945) 소계 (13,103,815) (11,310,296) 영업으로부터 창출된 현금 76,182,234 56,859,597 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 당분기 전년동기 건설중인자산의 유형자산 대체 7,151,066 16,078,022 16. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO.,LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계 약에 의하면, TOKAI CARBON CO ., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변 경계약을 체결하였습니다. 당분기"
+    },
+    {
+      "evidence_id": "credit_collateral.event.3",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "분기 및 전년동기에 발생한 기술도입료는 각각 4,912,182천원 및 4,268,892천원입니다. (2) 회사는 주식회사 케이씨와 2018년 4월 18일자로 판매지원 수수료에 관한 계약을 2024년 12월 31일까지 체결하였으며, 동 계약에 의하면 Solid SiC Ring 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,168,544천원 및 2,649,339천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜ 로부터 2,367천 원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행과 통화선 도계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 U SD 12,413,293입 니다. 17. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 당분기말 전기말 비고 지배기업 TOKAI CARBON CO.,LTD. TOKAI CARBON CO.,LTD. 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO.,LTD.의 관계기업 TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARBON EUROPE LTD. TOKAI CARBO"
+    },
+    {
+      "evidence_id": "credit_collateral.event.4",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일 ⑧ TaC 제품류 및 코팅류의 제조 및 판매 ⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매 ⑫ 상기에 관한 수출입 및 대행업무 ⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소"
+    },
+    {
+      "evidence_id": "credit_collateral.event.5",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1,560,230 (4,509,387) 미지급금의 증가(감소) (20,216) 2,189,243 미지급비용의 감소 (1,843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (134,945) 소계 (13,103,815) (11,310,296) 영업으로부터 창출된 현금 76,182,234 56,859,597 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 당분기 전년동기 건설중인자산의 유형자산 대체 7,151,066 16,078,022 16. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO.,LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계 약에 의하면, TOKAI CARBON CO ., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변 경계약을 체결하였습니다. 당분기"
+    },
+    {
+      "evidence_id": "credit_collateral.event.6",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "분기 및 전년동기에 발생한 기술도입료는 각각 4,912,182천원 및 4,268,892천원입니다. (2) 회사는 주식회사 케이씨와 2018년 4월 18일자로 판매지원 수수료에 관한 계약을 2024년 12월 31일까지 체결하였으며, 동 계약에 의하면 Solid SiC Ring 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,168,544천원 및 2,649,339천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜ 로부터 2,367천 원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행과 통화선 도계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 U SD 12,413,293입 니다. 17. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 당분기말 전기말 비고 지배기업 TOKAI CARBON CO.,LTD. TOKAI CARBON CO.,LTD. 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO.,LTD.의 관계기업 TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARBON EUROPE LTD. TOKAI CARBO"
+    },
+    {
+      "evidence_id": "credit_collateral.event.7",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "일 ⑧ TaC 제품류 및 코팅류의 제조 및 판매 ⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매 ⑫ 상기에 관한 수출입 및 대행업무 ⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소"
+    },
+    {
+      "evidence_id": "credit_collateral.event.8",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "1,560,230 (4,509,387) 미지급금의 증가(감소) (20,216) 2,189,243 미지급비용의 감소 (1,843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (134,945) 소계 (13,103,815) (11,310,296) 영업으로부터 창출된 현금 76,182,234 56,859,597 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 당분기 전년동기 건설중인자산의 유형자산 대체 7,151,066 16,078,022 16. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO.,LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계 약에 의하면, TOKAI CARBON CO ., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변 경계약을 체결하였습니다. 당분기"
+    },
+    {
+      "evidence_id": "credit_collateral.event.9",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2021",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "분기 및 전년동기에 발생한 기술도입료는 각각 4,912,182천원 및 4,268,892천원입니다. (2) 회사는 주식회사 케이씨와 2018년 4월 18일자로 판매지원 수수료에 관한 계약을 2024년 12월 31일까지 체결하였으며, 동 계약에 의하면 Solid SiC Ring 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,168,544천원 및 2,649,339천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜ 로부터 2,367천 원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행과 통화선 도계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 U SD 12,413,293입 니다. 17. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 당분기말 전기말 비고 지배기업 TOKAI CARBON CO.,LTD. TOKAI CARBON CO.,LTD. 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO.,LTD.의 관계기업 TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARBON EUROPE LTD. TOKAI CARBO"
+    },
+    {
+      "evidence_id": "credit_collateral.event.10",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "~ ⑦ 동일⑧ TaC 제품류 및 코팅류의 제조 및 판매⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매⑫ 상기에 관한 수출입 및 대행업무⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집"
+    },
+    {
+      "evidence_id": "credit_collateral.event.11",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "40) 장기종업원급여의 감소 - (135,101) 소계 (23,082,343) (13,103,815) 영업으로부터 창출된 현금 88,791,868 76,182,234 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 제 28(당) 기 3분기 제 27(전) 기 3분기 건설중인자산의 유ㆍ무형자산 대체 4,575,182 7,151,066 유형자산 구입으로 인한 미지급금 (962,999) (984,170) (3) 재무활동으로 인한 부채의 변동 (단위: 천원) 구 분 유동리스부채 비유동리스부채 기초 278,258 307,121 현금흐름 (232,987) - 기타비금융변동 183,357 (151,105) 당분기말 228,627 156,016 21. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO., LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계약에 의하면, TOKAI CARBON CO., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변경계약을 체결하였습니다. 당분기 및"
+    },
+    {
+      "evidence_id": "credit_collateral.event.12",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "ing 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,728,233천원 및 3,168,544천원입니다.(3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜로부터 2,367천원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행 및 미즈호은행과 통화선도 계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 USD 17,293,385, JPY 239,409,782입니다. (5) 당분기말 현재 회사가 피고로 계류 중인 소송사건은 1건이며, 당분기말 현재 소송사건의 최종결과를 예측할 수 없습니다. 회사의 경영진은 동 소송의 최종결과가 회사의 재무상태에 중요한 영향을 주지 않을 것으로 예상하고 있습니다. 22. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 제 28(당) 기 3분기 제 27(전) 기 비고 지배기업 TOKAI CARBON CO., LTD. TOKAI CARBON CO., LTD. 지배기업 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO., LTD.의 관계기업 TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON CO., LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARB"
+    },
+    {
+      "evidence_id": "credit_collateral.event.13",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "~ ⑦ 동일⑧ TaC 제품류 및 코팅류의 제조 및 판매⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매⑫ 상기에 관한 수출입 및 대행업무⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집"
+    },
+    {
+      "evidence_id": "credit_collateral.event.14",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "40) 장기종업원급여의 감소 - (135,101) 소계 (23,082,343) (13,103,815) 영업으로부터 창출된 현금 88,791,868 76,182,234 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 제 28(당) 기 3분기 제 27(전) 기 3분기 건설중인자산의 유ㆍ무형자산 대체 4,575,182 7,151,066 유형자산 구입으로 인한 미지급금 (962,999) (984,170) (3) 재무활동으로 인한 부채의 변동 (단위: 천원) 구 분 유동리스부채 비유동리스부채 기초 278,258 307,121 현금흐름 (232,987) - 기타비금융변동 183,357 (151,105) 당분기말 228,627 156,016 21. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO., LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계약에 의하면, TOKAI CARBON CO., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변경계약을 체결하였습니다. 당분기 및"
+    },
+    {
+      "evidence_id": "credit_collateral.event.15",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "ing 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,728,233천원 및 3,168,544천원입니다.(3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜로부터 2,367천원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행 및 미즈호은행과 통화선도 계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 USD 17,293,385, JPY 239,409,782입니다. (5) 당분기말 현재 회사가 피고로 계류 중인 소송사건은 1건이며, 당분기말 현재 소송사건의 최종결과를 예측할 수 없습니다. 회사의 경영진은 동 소송의 최종결과가 회사의 재무상태에 중요한 영향을 주지 않을 것으로 예상하고 있습니다. 22. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 제 28(당) 기 3분기 제 27(전) 기 비고 지배기업 TOKAI CARBON CO., LTD. TOKAI CARBON CO., LTD. 지배기업 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO., LTD.의 관계기업 TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON CO., LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARB"
+    },
+    {
+      "evidence_id": "credit_collateral.event.16",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "~ ⑦ 동일⑧ TaC 제품류 및 코팅류의 제조 및 판매⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매⑫ 상기에 관한 수출입 및 대행업무⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집"
+    },
+    {
+      "evidence_id": "credit_collateral.event.17",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "40) 장기종업원급여의 감소 - (135,101) 소계 (23,082,343) (13,103,815) 영업으로부터 창출된 현금 88,791,868 76,182,234 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 제 28(당) 기 3분기 제 27(전) 기 3분기 건설중인자산의 유ㆍ무형자산 대체 4,575,182 7,151,066 유형자산 구입으로 인한 미지급금 (962,999) (984,170) (3) 재무활동으로 인한 부채의 변동 (단위: 천원) 구 분 유동리스부채 비유동리스부채 기초 278,258 307,121 현금흐름 (232,987) - 기타비금융변동 183,357 (151,105) 당분기말 228,627 156,016 21. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO., LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계약에 의하면, TOKAI CARBON CO., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변경계약을 체결하였습니다. 당분기 및"
+    },
+    {
+      "evidence_id": "credit_collateral.event.18",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2022",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "ing 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,728,233천원 및 3,168,544천원입니다.(3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜로부터 2,367천원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행 및 미즈호은행과 통화선도 계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 USD 17,293,385, JPY 239,409,782입니다. (5) 당분기말 현재 회사가 피고로 계류 중인 소송사건은 1건이며, 당분기말 현재 소송사건의 최종결과를 예측할 수 없습니다. 회사의 경영진은 동 소송의 최종결과가 회사의 재무상태에 중요한 영향을 주지 않을 것으로 예상하고 있습니다. 22. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 제 28(당) 기 3분기 제 27(전) 기 비고 지배기업 TOKAI CARBON CO., LTD. TOKAI CARBON CO., LTD. 지배기업 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO., LTD.의 관계기업 TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON CO., LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARB"
+    },
+    {
+      "evidence_id": "credit_collateral.event.19",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "~ ⑦ 동일⑧ TaC 제품류 및 코팅류의 제조 및 판매⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매⑫ 상기에 관한 수출입 및 대행업무⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집"
+    },
+    {
+      "evidence_id": "credit_collateral.event.20",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "입(사용) (17,728) (73,567) 소계 (36,773,418) (23,082,343) 영업으로부터 창출된 현금 29,198,040 88,791,868 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 제 29(당) 기 3분기 제 28(전) 기 3분기 건설중인자산의 유ㆍ무형자산 대체 15,514,513 4,575,182 유형자산 구입으로 인한 미지급금 증감 (4,164,231) (962,999) (3) 재무활동으로 인한 부채의 변동 (단위: 천원) 구 분 유동리스부채 비유동리스부채 기초 233,778 185,501 현금흐름 (238,985) - 기타비금융변동 249,782 300,175 당분기말 244,575 485,676 21. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO., LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계약에 의하면, TOKAI CARBON CO., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년 4월 24일자로 로열티 지급 대상 품목에 대한 부분 변경계약을 체결하였습니다. 당분기 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.21",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "의 대가로 지급해야 합니다. 당분기 및 전년동기에 발생한 지급수수료는 2,055,738천원 및 3,728,233천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜로부터 30,417천원의지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행 및 미즈호은행과 통화선도 계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 USD 10,386,699, JPY 247,983,510, CNY 14,235,116입니다. (5) 당분기말 현재 회사가 피고로 계류 중인 소송사건은 1건이며, 당분기말 현재 소송사건의 최종결과를 예측할 수 없습니다. 회사의 경영진은 동 소송의 최종결과가 회사의 재무상태에 중요한 영향을 주지 않을 것으로 예상하고 있습니다. 22. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO., LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 제 29(당) 기 3분기 제 28(전) 기 비고 지배기업 TOKAI CARBON CO., LTD. TOKAI CARBON CO., LTD. 지배기업 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO., LTD.의 관계기업 TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON CO., LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CAR"
+    },
+    {
+      "evidence_id": "credit_collateral.event.22",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "~ ⑦ 동일⑧ TaC 제품류 및 코팅류의 제조 및 판매⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매⑫ 상기에 관한 수출입 및 대행업무⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집"
+    },
+    {
+      "evidence_id": "credit_collateral.event.23",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "입(사용) (17,728) (73,567) 소계 (36,773,418) (23,082,343) 영업으로부터 창출된 현금 29,198,040 88,791,868 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 제 29(당) 기 3분기 제 28(전) 기 3분기 건설중인자산의 유ㆍ무형자산 대체 15,514,513 4,575,182 유형자산 구입으로 인한 미지급금 증감 (4,164,231) (962,999) (3) 재무활동으로 인한 부채의 변동 (단위: 천원) 구 분 유동리스부채 비유동리스부채 기초 233,778 185,501 현금흐름 (238,985) - 기타비금융변동 249,782 300,175 당분기말 244,575 485,676 21. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO., LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계약에 의하면, TOKAI CARBON CO., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년 4월 24일자로 로열티 지급 대상 품목에 대한 부분 변경계약을 체결하였습니다. 당분기 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.24",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A002",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "의 대가로 지급해야 합니다. 당분기 및 전년동기에 발생한 지급수수료는 2,055,738천원 및 3,728,233천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜로부터 30,417천원의지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행 및 미즈호은행과 통화선도 계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 USD 10,386,699, JPY 247,983,510, CNY 14,235,116입니다. (5) 당분기말 현재 회사가 피고로 계류 중인 소송사건은 1건이며, 당분기말 현재 소송사건의 최종결과를 예측할 수 없습니다. 회사의 경영진은 동 소송의 최종결과가 회사의 재무상태에 중요한 영향을 주지 않을 것으로 예상하고 있습니다. 22. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO., LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 제 29(당) 기 3분기 제 28(전) 기 비고 지배기업 TOKAI CARBON CO., LTD. TOKAI CARBON CO., LTD. 지배기업 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO., LTD.의 관계기업 TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON CO., LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CAR"
+    },
+    {
+      "evidence_id": "credit_collateral.event.25",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "~ ⑦ 동일⑧ TaC 제품류 및 코팅류의 제조 및 판매⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매⑫ 상기에 관한 수출입 및 대행업무⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집"
+    },
+    {
+      "evidence_id": "credit_collateral.event.26",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "입(사용) (17,728) (73,567) 소계 (36,773,418) (23,082,343) 영업으로부터 창출된 현금 29,198,040 88,791,868 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 제 29(당) 기 3분기 제 28(전) 기 3분기 건설중인자산의 유ㆍ무형자산 대체 15,514,513 4,575,182 유형자산 구입으로 인한 미지급금 증감 (4,164,231) (962,999) (3) 재무활동으로 인한 부채의 변동 (단위: 천원) 구 분 유동리스부채 비유동리스부채 기초 233,778 185,501 현금흐름 (238,985) - 기타비금융변동 249,782 300,175 당분기말 244,575 485,676 21. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO., LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계약에 의하면, TOKAI CARBON CO., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년 4월 24일자로 로열티 지급 대상 품목에 대한 부분 변경계약을 체결하였습니다. 당분기 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.27",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2023",
+      "report_type": "A003",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "의 대가로 지급해야 합니다. 당분기 및 전년동기에 발생한 지급수수료는 2,055,738천원 및 3,728,233천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜로부터 30,417천원의지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행 및 미즈호은행과 통화선도 계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 USD 10,386,699, JPY 247,983,510, CNY 14,235,116입니다. (5) 당분기말 현재 회사가 피고로 계류 중인 소송사건은 1건이며, 당분기말 현재 소송사건의 최종결과를 예측할 수 없습니다. 회사의 경영진은 동 소송의 최종결과가 회사의 재무상태에 중요한 영향을 주지 않을 것으로 예상하고 있습니다. 22. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO., LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 제 29(당) 기 3분기 제 28(전) 기 비고 지배기업 TOKAI CARBON CO., LTD. TOKAI CARBON CO., LTD. 지배기업 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO., LTD.의 관계기업 TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON CO., LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CAR"
+    },
+    {
+      "evidence_id": "credit_collateral.event.28",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "collateral",
+      "matched_keyword": "질권",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "~ ⑦ 동일⑧ TaC 제품류 및 코팅류의 제조 및 판매⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매⑫ 상기에 관한 수출입 및 대행업무⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집"
+    },
+    {
+      "evidence_id": "credit_collateral.event.29",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "contingent_commitment",
+      "matched_keyword": "우발부채 및 약정사항",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": ",049) - 소계 (11,579,622) (36,773,418) 영업으로부터 창출된 현금 67,350,177 29,198,040 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 제 30(당) 기 3분기 제 29(전) 기 3분기 건설중인자산의 유ㆍ무형자산 대체 3,511,734 15,514,513 유형자산 구입으로 인한 미지급금 (157,000) (4,164,231) (3) 당분기 중 재무활동으로 인한 부채의 변동은 다음과 같습니다. (단위: 천원) 구 분 유동리스부채 비유동리스부채 기초 255,645 444,743 현금흐름 (207,693) - 기타비금융변동 238,084 (111,152) 당분기말 286,036 333,591 21. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO., LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계약에 의하면, TOKAI CARBON CO., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년 4월 24일자로 로열티 지급 대상 품목에 대한 부분 변경계약을 체결하였습니다. 당분기 "
+    },
+    {
+      "evidence_id": "credit_collateral.event.30",
+      "source_type": "credit_collateral_intake_source_events_csv",
+      "period": "2024",
+      "report_type": "A001",
+      "note_type": "related_party_guarantee",
+      "matched_keyword": "특수관계자 거래",
+      "note_found": "Y",
+      "zero_exposure_sentence_found": "N",
+      "source": "opendart_document_xml_note_text",
+      "snippet": "018년 4월 18일자로 판매지원 수수료에 관한 계약 을 2024년 12월 31일까지 체결하였으며, 동 계약에 의하면 Solid SiC Ring 매출의 2%를 판매지원의 대가로 지급해야 합니다. 당분기 및 전년동기에 발생한 지급수수료는 2,661,832천원 및 2,055,738천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜로부터 2,367천원의지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행 및 미즈호은행과 통화선도 계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 USD 12,045,695, JPY 396,205,009, CNY 8,955,999 입니다. (5) 당분기말 현재 회사가 피고로 계류 중인 소송사건은 없습니다. 22. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 제 30(당) 기 3분기 제 29(전) 기 비고 지배기업 TOKAI CARBON CO., LTD. TOKAI CARBON CO., LTD. 지배기업 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO., LTD.의 관계기업 TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON (DALIAN) CO., LTD. TOKAI CARBON CO., LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARB"
+    }
+  ],
+  "source_map": {
+    "credit_collateral_intake_manifest": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_intake_manifest.json",
+    "raw_json": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_raw.json",
+    "source_events_csv": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_source_events.csv",
+    "amount_candidates_csv": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+    "source_map_json": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_source_map.json"
+  },
+  "output_file_previews": {
+    "manifest_json": {
+      "path": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_intake_manifest.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "agent",
+        "intake",
+        "display_name",
+        "status",
+        "created_at",
+        "company_dir",
+        "company",
+        "field",
+        "stock_code",
+        "corp_code",
+        "years",
+        "report_types",
+        "data_ownership",
+        "collection_mode",
+        "upstream_jb_affiliate_router",
+        "credit_collateral_router_bridge",
+        "decision_label_scope",
+        "source_policy",
+        "counts",
+        "normalized",
+        "validation_issues",
+        "output_files"
+      ],
+      "key_count": 22
+    },
+    "raw_json": {
+      "path": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_raw.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "company",
+        "company_dir",
+        "field",
+        "stock_code",
+        "corp_code",
+        "status",
+        "years",
+        "report_types",
+        "summary",
+        "events",
+        "amount_candidates",
+        "warnings"
+      ],
+      "key_count": 12
+    },
+    "source_events_csv": {
+      "path": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_source_events.csv",
+      "exists": true,
+      "row_count": 54,
+      "columns": [
+        "company",
+        "stock_code",
+        "corp_code",
+        "year",
+        "report_type",
+        "report_label",
+        "report_name",
+        "rcept_no",
+        "note_type",
+        "matched_keyword",
+        "note_found",
+        "zero_exposure_sentence_found",
+        "excerpt",
+        "source",
+        "collected_at"
+      ],
+      "preview_rows": [
+        {
+          "company": "티씨케이",
+          "stock_code": "064760",
+          "corp_code": "00245472",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211110000071",
+          "note_type": "collateral",
+          "matched_keyword": "질권",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "일 ⑧ TaC 제품류 및 코팅류의 제조 및 판매 ⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매 ⑫ 상기에 관한 수출입 및 대행업무 ⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집하여야 하고, 필요에 따라 임시주주총회를 소집한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제45조(감사의 선임·해임) ① 감사는 주주총회에서 선임·해임한다. ② 감사의 선임 또는 해임을 위한 의안은 이사의 선임 또는 해임을 위한 의안과는 별도로 상정하여 의결하여야 한다. ③ 감사의 선임은 출석한 주주의 의결권의 과반수로 하되 발행주식총수의 4분의 1 이상의 수로 하여야 한다. 다만, 상법 제368조의4제1항에 따라 전자적 방법으로 의결권을 행사할 수 있도록 한 경우에는 출석한 주주의 의결권의 과반수로써 감사의 선임을 결의할 수 있다. ④ 감사의 해임은 출석한 주주의 의결권의 3분의 2 이상의 수로 하되, 발행주식총수의 3분의 1 이상의 수로 하여야 한다. ⑤ 제3항·제4항의 감사의 선임 또는 해임에는 의결권 있는 발행주식총수의100분의3을 초과하는 수의 주식을 가진 주주(최대주주인 경우에는 그의 특수관계인, 최대주주 또는 그 특수관계인의 계산으로 주식을 보유하는 자, 최대주주 또는 그 특수관계인에게 의결권을 위임한 자가 소유하는 의결권 있는 주식의 수를 합산한다)는 그 초과하는 주식에 관하여 의결권을 행사하지 못한다. - 감사선임에 관한 조문 정비 - 전자투표 도입 시 감사선임의 주주총회 결의요건 완화에 관한 내용을 반영함 - 감사 선임 또는 해임 시 의결권 제한에 관한 내용을 반영함 2021.03.31 제26기 정기주주총회 제54조(이익배당) ② 제1항의 배당은 이사회 결의로 정하는 배당기준일 현재의 주주명부에 기재된 주주 또는 등록된 질권자에게 지급한다. ※ 제17조제1항에 따라 정한 정기주주총회의 기준일과 다른날로 배당기준일을 정할 수 있음. - 배당기준일을 이사회 결의로 정하는 날로 설정할 수 있도록 함. - 배당기준일 설정에 관한 주석 신설 ▲ 최근 개정일은 2021년 03월 31일 입니다. II. 사업의 내용 1. 사업의 개요 가. 산업의 개요 반도체 산업은 '산업의 쌀'로 표현되는 반도체칩을 제조하는 산업으로 반도체 제조업(소자산업)과 반도체 주변산업(후방산업)으로 크게 구분됩니다. 이 중 반도체 주변산업(후방산업)은 소자생산을 위한 반도체 장비산업(기계, 기구, 전자장비), 반도체 주변장치산업(클린룸 등) 및 소자생산용 소재를 공급하는 반도체 재료산업으로 구분됩니다. 이러한 반도체 산업의 분류방법에서 당사와 연관되어 있는 반도체 공정용 부분품에 대한 개념은 아직 명확히 구분되지 않습니다만, 일반적으로 반도체 소자를 생산하는 과정에서 소요되는 공정용 소모품으로 반도체 재료산업에 포함된 개념으로 설명되고 있습니다. 당사에서 생산하는 제품은 반도체 및 태양광 웨이퍼(실리콘웨이퍼)의 제조공정에 사용되는 장비의 부분품과 LED 및 반도체 소자제조 공정 장비용 부분품으로 사용되고 있습니다. 나. 경기변동의 특성 및 계절성 반도체 산업은 고정비 부담이 높고, 투자와 양산의 시차가 존재함으로써 가격변화에 대응하여 생산량을 탄력적으로 대응할 수 없는 이유로 가격 불안정성의 특성을 지니고 있습니다. 그러나 반도체 재료산업은 장비산업과 비교하여 반도체 경기변화에 상대적으로 덜 민감합니다. 그 이유는 장비산업은 소자산업의 시설투자와 직접적인 관련이 있지만, 재료산업은 소모성 중심의 구조로 이루어져 있기 때문입니다. 다. 시장여건 및 경쟁현황 1996년 당사 설립 이전에는 반도체용 고순도 흑연제품은 100% 수입하여 사용하였으나, 높은 가격, 제품 조달의 문제 등으로 국내 생산업체의 필요성이 대두되어, 일본의 TOKAI CARBON CO.,LTD.와 대한민국의 (주)케이씨, 슝크카본테크놀로지(유)의 합작계약에 의거 당사가 설립되었습니다. 설립 이후 최근까지 반도체시장의 꾸준한 확대로 고순도 흑연제품의 판매를 이어가고 있습니다. 아울러, 최근 반도체 시장의 미세화 공정 진전으로, SiC Coating 기술이 경쟁력으로 부각되고 있는 상황입니다. 2. 주요 제품 및 서비스 가. 주요 제품 등의 현황 당사는 반도체, 태양전지 및 LED용 부품 전문 제조회사입",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:12"
+        },
+        {
+          "company": "티씨케이",
+          "stock_code": "064760",
+          "corp_code": "00245472",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211110000071",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채 및 약정사항",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "1,560,230 (4,509,387) 미지급금의 증가(감소) (20,216) 2,189,243 미지급비용의 감소 (1,843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (134,945) 소계 (13,103,815) (11,310,296) 영업으로부터 창출된 현금 76,182,234 56,859,597 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 당분기 전년동기 건설중인자산의 유형자산 대체 7,151,066 16,078,022 16. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO.,LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계 약에 의하면, TOKAI CARBON CO ., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변 경계약을 체결하였습니다. 당분기 및 전년동기에 발생한 기술도입료는 각각 4,912,182천원 및 4,268,892천원입니다. (2) 회사는 주식회사 케이씨와 2018년 4월 18일자로 판매지원 수수료에 관한 계약을 2024년 12월 31일까지 체결하였으며, 동 계약에 의하면 Solid SiC Ring 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,168,544천원 및 2,649,339천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜ 로부터 2,367천 원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행과 통화선 도계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 U SD 12,413,293입 니다. 17. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 당분기말 전기말 비고 지배기업 TOKAI CARBON CO.,LTD. TOKAI CARBON CO.,LTD. 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO.,LTD.의 관계기업 TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARBON EUROPE LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON U.S.A.,INC. TOKAI CARBON U.S.A.,INC. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI FINE CARBON CO., LTD. TOKAI FINE CARBON CO., LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI KONETSU KOGYO CO.,LTD. TOKAI KONETSU KOGYO CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI KONETSU ENGINEERING CO.,LTD. TOKAI KONETSU ENGINEERING CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON SAVOIE CO.,LTD. - TOKAI CARBON CO.,LTD.의 종속기업 SHANGHAI TOKAI KONETSU CO.,LTD. - TOKAI CARBON CO.,LTD.의 종속기업 (3) 당분기와 전년동기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. (단위: 천원) 구분 특수관계자명 당분기 누계 매출 매입 기타비용 지배기업 TOKAI CARBON CO.,LTD. - 11,888,030 4,912,183 기타특수관계자 MWI, INC. - - 15,414 TOKAI CARBON (DALIAN) CO.,LTD. 3,624,148 - 144,321 TOKAI CARBON EUROPE LTD. 628,927 - - TOKAI CARBON U.S.A.,INC. 10,011 - 105,317 TOKAI KONETSU KOGYO CO.,LTD. - 1,784,243 - SHANGHAI TOKAI KONETSU CO.,LTD. - 67,963 - TOKAI CARBON SAVOIE CO.,LTD. - 141,586 - 합 계 4,263,086 13,881,823 5,177,235 (단위: 천원) 구분 특수관계자명 전년동기 누계 매출 매입 기타비용 지배기업 TOKAI CARBON CO.,LTD. 14,936 13,892,124 4,268,892 기타특수관계자 MWI, INC. - - 22,843 TOKAI CARBON (DALIAN) CO.,LTD. 2,104,362 - 327,379 TOKAI CARBON EUROPE LTD. 441,737 - 0 TOKAI CARBON U.S.A.,INC. 10,579 - 176,766 TOKAI FINE CAR",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:12"
+        },
+        {
+          "company": "티씨케이",
+          "stock_code": "064760",
+          "corp_code": "00245472",
+          "year": "2021",
+          "report_type": "A001",
+          "report_label": "사업보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211110000071",
+          "note_type": "related_party_guarantee",
+          "matched_keyword": "특수관계자 거래",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "분기 및 전년동기에 발생한 기술도입료는 각각 4,912,182천원 및 4,268,892천원입니다. (2) 회사는 주식회사 케이씨와 2018년 4월 18일자로 판매지원 수수료에 관한 계약을 2024년 12월 31일까지 체결하였으며, 동 계약에 의하면 Solid SiC Ring 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,168,544천원 및 2,649,339천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜ 로부터 2,367천 원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행과 통화선 도계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 U SD 12,413,293입 니다. 17. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 당분기말 전기말 비고 지배기업 TOKAI CARBON CO.,LTD. TOKAI CARBON CO.,LTD. 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO.,LTD.의 관계기업 TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARBON EUROPE LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON U.S.A.,INC. TOKAI CARBON U.S.A.,INC. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI FINE CARBON CO., LTD. TOKAI FINE CARBON CO., LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI KONETSU KOGYO CO.,LTD. TOKAI KONETSU KOGYO CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI KONETSU ENGINEERING CO.,LTD. TOKAI KONETSU ENGINEERING CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON SAVOIE CO.,LTD. - TOKAI CARBON CO.,LTD.의 종속기업 SHANGHAI TOKAI KONETSU CO.,LTD. - TOKAI CARBON CO.,LTD.의 종속기업 (3) 당분기와 전년동기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. (단위: 천원) 구분 특수관계자명 당분기 누계 매출 매입 기타비용 지배기업 TOKAI CARBON CO.,LTD. - 11,888,030 4,912,183 기타특수관계자 MWI, INC. - - 15,414 TOKAI CARBON (DALIAN) CO.,LTD. 3,624,148 - 144,321 TOKAI CARBON EUROPE LTD. 628,927 - - TOKAI CARBON U.S.A.,INC. 10,011 - 105,317 TOKAI KONETSU KOGYO CO.,LTD. - 1,784,243 - SHANGHAI TOKAI KONETSU CO.,LTD. - 67,963 - TOKAI CARBON SAVOIE CO.,LTD. - 141,586 - 합 계 4,263,086 13,881,823 5,177,235 (단위: 천원) 구분 특수관계자명 전년동기 누계 매출 매입 기타비용 지배기업 TOKAI CARBON CO.,LTD. 14,936 13,892,124 4,268,892 기타특수관계자 MWI, INC. - - 22,843 TOKAI CARBON (DALIAN) CO.,LTD. 2,104,362 - 327,379 TOKAI CARBON EUROPE LTD. 441,737 - 0 TOKAI CARBON U.S.A.,INC. 10,579 - 176,766 TOKAI FINE CARBON CO., LTD. 46,194 - 113,869 TOKAI KONETSU KOGYO CO.,LTD. - 840,302 0 TOKAI KONETSU ENGINEERING CO.,LTD. 69,271 - 0 합 계 2,687,079 14,732,425 4,909,749 (4) 당분기말과 전기말 현재 특수관계자에 대한 채권ㆍ채무내역은 다음과 같습니다. (단위: 천원) 구 분 특수관계자명 당분기말 채 권 채 무 매출채권 기타채권 매입채무 기타채무 지배기업 TOKAI CARBON CO.,LTD. - 247 2,741,340 1,666,840 기타특수관계자 MWI, INC. - - - 2,183 TOKAI CARBON (DALIAN) CO.,LTD. 2,049,709 - - 119,644 TOKAI CARBON EUROPE LTD. 103,548 - - - TOKAI CARBON U.S.A.,INC. - - - 52,906 TOKAI KONETSU KOGYO CO.,LTD. - 62 50,793 - TOKAI FINE CARBON CO., LTD. - - - - TOKAI KONETSU ENGINEERING CO.,LTD. - - - - 합 계 2,153,257 310 2,792,133 1,841,574 구 분 특수관계자명 전기말 채 권 채 무 매출채권 기타채권 매입채무 기타채무 지배기업 TOKAI CARBON CO.,LTD. - 24,875 1,077,553 1,611,621 기타특수관계자 MWI, INC. - - - 3,473 TOKAI CARBON (DALIAN) CO.,LTD. 1,293,492 - -",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:12"
+        },
+        {
+          "company": "티씨케이",
+          "stock_code": "064760",
+          "corp_code": "00245472",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211110000071",
+          "note_type": "collateral",
+          "matched_keyword": "질권",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "일 ⑧ TaC 제품류 및 코팅류의 제조 및 판매 ⑨ 에너지 저장장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑩ 광학장치 관련 소재, 부품 및 소모품 제조 및 판매 ⑪ 카본관련 소재,부품 및 부산물의 제조 및 판매 ⑫ 상기에 관한 수출입 및 대행업무 ⑬ 各個에 관한 부대사업 -사업 범위의 확대로 인한 사업 목적의 수정 2020.03.25 제25기 정기주주총회 제32조(이사의 임기) ① 이사의 임기는1년으로 한다. 단, 그 임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자로서 권리를 행사할 자를 정하기 위하여 이사회 결의로 일정한 기간을 정하여 주주명부의 기재변경을 정지하거나 일정한 날에 주주명부에 기재된 주주 또는 질권자를 그 권리를 행사할 주주 또는 질권자로 볼 수 있다. ② 회사가 제1항의 기간 또는 날을 정하는 경우 3개월을 경과하지 아니하는 일정한 기간을 정하여 권리에 관한 주주명부의 기재변경을 정지하거나, 3개월내로 정한 날에 주주명부에 기재되어 있는 주주를 그 권리를 행사할 주주로 할 수 있다. ③ 회사가 제1항의 기간 또는 날을 정한 때에는 그 기간 또는 날의 2주 전에 이를 공고하여야 한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제18조(소집시기) 회사는 매결산기마다 정기주주총회를 소집하여야 하고, 필요에 따라 임시주주총회를 소집한다. - 정기주주총회 개최시기의 유연성을 확보하기 위하여 조문을 정비함 2021.03.31 제26기 정기주주총회 제45조(감사의 선임·해임) ① 감사는 주주총회에서 선임·해임한다. ② 감사의 선임 또는 해임을 위한 의안은 이사의 선임 또는 해임을 위한 의안과는 별도로 상정하여 의결하여야 한다. ③ 감사의 선임은 출석한 주주의 의결권의 과반수로 하되 발행주식총수의 4분의 1 이상의 수로 하여야 한다. 다만, 상법 제368조의4제1항에 따라 전자적 방법으로 의결권을 행사할 수 있도록 한 경우에는 출석한 주주의 의결권의 과반수로써 감사의 선임을 결의할 수 있다. ④ 감사의 해임은 출석한 주주의 의결권의 3분의 2 이상의 수로 하되, 발행주식총수의 3분의 1 이상의 수로 하여야 한다. ⑤ 제3항·제4항의 감사의 선임 또는 해임에는 의결권 있는 발행주식총수의100분의3을 초과하는 수의 주식을 가진 주주(최대주주인 경우에는 그의 특수관계인, 최대주주 또는 그 특수관계인의 계산으로 주식을 보유하는 자, 최대주주 또는 그 특수관계인에게 의결권을 위임한 자가 소유하는 의결권 있는 주식의 수를 합산한다)는 그 초과하는 주식에 관하여 의결권을 행사하지 못한다. - 감사선임에 관한 조문 정비 - 전자투표 도입 시 감사선임의 주주총회 결의요건 완화에 관한 내용을 반영함 - 감사 선임 또는 해임 시 의결권 제한에 관한 내용을 반영함 2021.03.31 제26기 정기주주총회 제54조(이익배당) ② 제1항의 배당은 이사회 결의로 정하는 배당기준일 현재의 주주명부에 기재된 주주 또는 등록된 질권자에게 지급한다. ※ 제17조제1항에 따라 정한 정기주주총회의 기준일과 다른날로 배당기준일을 정할 수 있음. - 배당기준일을 이사회 결의로 정하는 날로 설정할 수 있도록 함. - 배당기준일 설정에 관한 주석 신설 ▲ 최근 개정일은 2021년 03월 31일 입니다. II. 사업의 내용 1. 사업의 개요 가. 산업의 개요 반도체 산업은 '산업의 쌀'로 표현되는 반도체칩을 제조하는 산업으로 반도체 제조업(소자산업)과 반도체 주변산업(후방산업)으로 크게 구분됩니다. 이 중 반도체 주변산업(후방산업)은 소자생산을 위한 반도체 장비산업(기계, 기구, 전자장비), 반도체 주변장치산업(클린룸 등) 및 소자생산용 소재를 공급하는 반도체 재료산업으로 구분됩니다. 이러한 반도체 산업의 분류방법에서 당사와 연관되어 있는 반도체 공정용 부분품에 대한 개념은 아직 명확히 구분되지 않습니다만, 일반적으로 반도체 소자를 생산하는 과정에서 소요되는 공정용 소모품으로 반도체 재료산업에 포함된 개념으로 설명되고 있습니다. 당사에서 생산하는 제품은 반도체 및 태양광 웨이퍼(실리콘웨이퍼)의 제조공정에 사용되는 장비의 부분품과 LED 및 반도체 소자제조 공정 장비용 부분품으로 사용되고 있습니다. 나. 경기변동의 특성 및 계절성 반도체 산업은 고정비 부담이 높고, 투자와 양산의 시차가 존재함으로써 가격변화에 대응하여 생산량을 탄력적으로 대응할 수 없는 이유로 가격 불안정성의 특성을 지니고 있습니다. 그러나 반도체 재료산업은 장비산업과 비교하여 반도체 경기변화에 상대적으로 덜 민감합니다. 그 이유는 장비산업은 소자산업의 시설투자와 직접적인 관련이 있지만, 재료산업은 소모성 중심의 구조로 이루어져 있기 때문입니다. 다. 시장여건 및 경쟁현황 1996년 당사 설립 이전에는 반도체용 고순도 흑연제품은 100% 수입하여 사용하였으나, 높은 가격, 제품 조달의 문제 등으로 국내 생산업체의 필요성이 대두되어, 일본의 TOKAI CARBON CO.,LTD.와 대한민국의 (주)케이씨, 슝크카본테크놀로지(유)의 합작계약에 의거 당사가 설립되었습니다. 설립 이후 최근까지 반도체시장의 꾸준한 확대로 고순도 흑연제품의 판매를 이어가고 있습니다. 아울러, 최근 반도체 시장의 미세화 공정 진전으로, SiC Coating 기술이 경쟁력으로 부각되고 있는 상황입니다. 2. 주요 제품 및 서비스 가. 주요 제품 등의 현황 당사는 반도체, 태양전지 및 LED용 부품 전문 제조회사입",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:15"
+        },
+        {
+          "company": "티씨케이",
+          "stock_code": "064760",
+          "corp_code": "00245472",
+          "year": "2021",
+          "report_type": "A002",
+          "report_label": "반기보고서",
+          "report_name": "분기보고서 (2021.09)",
+          "rcept_no": "20211110000071",
+          "note_type": "contingent_commitment",
+          "matched_keyword": "우발부채 및 약정사항",
+          "note_found": "Y",
+          "zero_exposure_sentence_found": "N",
+          "excerpt": "1,560,230 (4,509,387) 미지급금의 증가(감소) (20,216) 2,189,243 미지급비용의 감소 (1,843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (134,945) 소계 (13,103,815) (11,310,296) 영업으로부터 창출된 현금 76,182,234 56,859,597 (2) 당분기와 전년동기 중 현금의 유입과 유출이 없는 거래 중 중요한 사항은 다음과 같습니다. (단위: 천원) 구 분 당분기 전년동기 건설중인자산의 유형자산 대체 7,151,066 16,078,022 16. 우발부채 및 약정사항 (1) 회사는 1996년 8월 7일자로 특수관계자인 일본국 TOKAI CARBON CO.,LTD.와 기술도입계약을 체결하였으며, 동 기술도입계약은 매년 8월 1일부터 익년 7월 31일까지 연간 단위로 자동연장 되었습니다. 동 기술도입계 약에 의하면, TOKAI CARBON CO ., LTD.는 회사가 가장 유리한 조건에서 기술도입계약제품을 제조, 사용, 판매할 수 있도록 모든 기술정보를 제공하고, 회사는 이에 대한 대가를 지급하기로 되어 있습니다. 2018년 4월 2일자로 계약기간을 10년으로 개정하였으며, 계약기간 종료 후 변경사항이 없을 시 1년씩 자동연장 조건으로 재계약을 체결하였으며, 2019년4월 24일자로 로열티 지급 대상 품목에 대한 부분 변 경계약을 체결하였습니다. 당분기 및 전년동기에 발생한 기술도입료는 각각 4,912,182천원 및 4,268,892천원입니다. (2) 회사는 주식회사 케이씨와 2018년 4월 18일자로 판매지원 수수료에 관한 계약을 2024년 12월 31일까지 체결하였으며, 동 계약에 의하면 Solid SiC Ring 매출의 2%를 판매지원의 대가로 지급 합니다. 당분기 및 전년동기에 발생한 지급수수료는 각각 3,168,544천원 및 2,649,339천원입니다. (3) 당분기말 현재 회사는 이행보증과 관련하여 서울보증보험㈜ 로부터 2,367천 원의 지급보증을 받고 있습니다. (4) 회사는 외환거래에 대한 환위험 회피목적으로 신한은행과 통화선 도계약을 체결하고 있으며, 당분기말 현재 통화선도계약의 계약금액은 U SD 12,413,293입 니다. 17. 특수관계자 거래 (1) 당분기말 현재 회사의 지배기업은 TOKAI CARBON CO.,LTD.입니다. (2) 당분기말과 전기말 현재 회사와 매출 및 매입 등의 거래 또는 채권ㆍ채무 잔액이 있는 특수관계자 현황은 다음과 같습니다. 구 분 당분기말 전기말 비고 지배기업 TOKAI CARBON CO.,LTD. TOKAI CARBON CO.,LTD. 기타특수관계자 MWI, INC. MWI, INC. TOKAI CARBON CO.,LTD.의 관계기업 TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON (DALIAN) CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON EUROPE LTD. TOKAI CARBON EUROPE LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON U.S.A.,INC. TOKAI CARBON U.S.A.,INC. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI FINE CARBON CO., LTD. TOKAI FINE CARBON CO., LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI KONETSU KOGYO CO.,LTD. TOKAI KONETSU KOGYO CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI KONETSU ENGINEERING CO.,LTD. TOKAI KONETSU ENGINEERING CO.,LTD. TOKAI CARBON CO.,LTD.의 종속기업 TOKAI CARBON SAVOIE CO.,LTD. - TOKAI CARBON CO.,LTD.의 종속기업 SHANGHAI TOKAI KONETSU CO.,LTD. - TOKAI CARBON CO.,LTD.의 종속기업 (3) 당분기와 전년동기 중 특수관계자와의 중요한 거래내역은 다음과 같습니다. (단위: 천원) 구분 특수관계자명 당분기 누계 매출 매입 기타비용 지배기업 TOKAI CARBON CO.,LTD. - 11,888,030 4,912,183 기타특수관계자 MWI, INC. - - 15,414 TOKAI CARBON (DALIAN) CO.,LTD. 3,624,148 - 144,321 TOKAI CARBON EUROPE LTD. 628,927 - - TOKAI CARBON U.S.A.,INC. 10,011 - 105,317 TOKAI KONETSU KOGYO CO.,LTD. - 1,784,243 - SHANGHAI TOKAI KONETSU CO.,LTD. - 67,963 - TOKAI CARBON SAVOIE CO.,LTD. - 141,586 - 합 계 4,263,086 13,881,823 5,177,235 (단위: 천원) 구분 특수관계자명 전년동기 누계 매출 매입 기타비용 지배기업 TOKAI CARBON CO.,LTD. 14,936 13,892,124 4,268,892 기타특수관계자 MWI, INC. - - 22,843 TOKAI CARBON (DALIAN) CO.,LTD. 2,104,362 - 327,379 TOKAI CARBON EUROPE LTD. 441,737 - 0 TOKAI CARBON U.S.A.,INC. 10,579 - 176,766 TOKAI FINE CAR",
+          "source": "opendart_document_xml_note_text",
+          "collected_at": "2026-06-12T19:00:15"
+        }
+      ]
+    },
+    "amount_candidates_csv": {
+      "path": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_amount_candidates.csv",
+      "exists": true,
+      "row_count": 378,
+      "columns": [
+        "company",
+        "year",
+        "report_type",
+        "rcept_no",
+        "note_type",
+        "raw_amount",
+        "unit",
+        "numeric_value_raw_unit",
+        "context_excerpt",
+        "source"
+      ],
+      "preview_rows": [
+        {
+          "company": "티씨케이",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211110000071",
+          "note_type": "collateral",
+          "raw_amount": "2021",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "2021",
+          "context_excerpt": "임기가 최종 결산기의 종료 후, 당해 결산기에 관한 정기주주총회 전에 만료 될 경우에는, 그 총회의 종결 시까지 연장한다. - 이사의 임기변경 2021.03.31 제26기 정기주주총회 제17조(주주명부의 폐쇄 및 기준일) ① 본 회사는 의결권을 행사하거나 배당을 받을 자 기타 주주 또는 질권자",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "티씨케이",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211110000071",
+          "note_type": "contingent_commitment",
+          "raw_amount": "585,770",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "585770",
+          "context_excerpt": "20,216) 2,189,243 미지급비용의 감소 (1,843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,1",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "티씨케이",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211110000071",
+          "note_type": "contingent_commitment",
+          "raw_amount": "46,255",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "46255",
+          "context_excerpt": ",189,243 미지급비용의 감소 (1,843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (13",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "티씨케이",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211110000071",
+          "note_type": "contingent_commitment",
+          "raw_amount": "135,101",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "135101",
+          "context_excerpt": ",843,709) (265,482) 예수금의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (134,945) 소계 (13,103,815)",
+          "source": "opendart_document_xml_note_text"
+        },
+        {
+          "company": "티씨케이",
+          "year": "2021",
+          "report_type": "A001",
+          "rcept_no": "20211110000071",
+          "note_type": "contingent_commitment",
+          "raw_amount": "161,729",
+          "unit": "원문단위미확인",
+          "numeric_value_raw_unit": "161729",
+          "context_excerpt": "의 증가 59,349 44,796 선수금의 감소 585,770 (46,255) 장기종업원급여의 감소 (135,101) - 부가세예수금의 감소 (161,729) 136,528 판매보증충당부채의 감소 (88,140) (134,945) 소계 (13,103,815) (11,310,296) 영업으로부터 창출",
+          "source": "opendart_document_xml_note_text"
+        }
+      ]
+    },
+    "source_map_json": {
+      "path": "data/반도체/티씨케이/credit_collateral/intake/credit_collateral_source_map.json",
+      "json_type": "object",
+      "top_level_keys": [
+        "source_policy_version",
+        "official_sources",
+        "report_types",
+        "note_types",
+        "decision_scope"
+      ],
+      "key_count": 5
+    }
+  },
+  "output_files": {
+    "agent_packet_json": "data/반도체/티씨케이/credit_collateral/credit_collateral_agent_packet.json",
+    "alias_packet_json": "data/반도체/티씨케이/credit_collateral/tck_credit_collateral_agent_packet.json",
+    "summary_json": "data/반도체/티씨케이/credit_collateral/credit_collateral_agent_summary.json",
+    "manifest_json": "data/반도체/티씨케이/credit_collateral/credit_collateral_agent_manifest.json",
+    "packet_md": "data/반도체/티씨케이/credit_collateral/credit_collateral_agent_packet.md"
+  }
+}

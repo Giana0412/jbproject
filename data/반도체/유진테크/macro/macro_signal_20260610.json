@@ -1,0 +1,112 @@
+{
+  "agent": "macro",
+  "company": "유진테크",
+  "company_dir": "eugene_tech",
+  "date": "20260610",
+  "signal": "APPROVE",
+  "opinion": "승인",
+  "score": 81.0,
+  "confidence": 0.72,
+  "summary": "유진테크 Macro 보강 결과: TAM/SAM/SOM 및 반도체 경기 proxy를 반영한 rule-based 점수 81.0/100, Macro 신호는 승인입니다. 최종 여신/투자 판단이 아니라 Chair/Auditor 입력 신호입니다.",
+  "reasons": [
+    "SIA/WSTS 기반 글로벌 반도체 TAM은 2025년 7,917억 달러, WSTS Spring 2026 기준 2026년 1.51조 달러 전망으로 업황 배경은 우호적입니다.",
+    "최근 연간 SOM 매출 proxy가 전년 대비 2.9% 증가했습니다.",
+    "회사별 SOM 분기 파일의 기존 DART 수치가 모두 존재합니다.",
+    "이자성차입금/자산 비율이 1.1%로 금리 민감도 부담이 상대적으로 낮습니다.",
+    "WSTS 2026 전망에서 Memory는 8,000억 달러 이상, Logic은 37% 성장률이 제시되어 AI/HBM 중심 업황 민감도가 커졌습니다."
+  ],
+  "risks": [
+    "장비·소재·후공정 기업은 WSTS 제품 세그먼트와 직접 1:1 매핑되지 않아 TAM 중심 proxy로 해석합니다."
+  ],
+  "domain_label": "positive",
+  "domain_signal": 0.81,
+  "details": {
+    "tam_sam_sources": {
+      "tam_file": "data/반도체/_sector_common/macro/tam_global_manual.csv",
+      "sam_file": "data/반도체/_sector_common/macro/sam_global_manual.csv",
+      "market_size_summary_file": "data/반도체/_sector_common/macro/market_size_summary_20260610.csv"
+    },
+    "som_qc": {
+      "company": "유진테크",
+      "rows": 20,
+      "rows_with_any_numeric_before_patch": 20,
+      "rows_with_any_numeric_after_patch": 20,
+      "rows_filled_from_finance_csv": 0,
+      "remaining_missing_rows": 0,
+      "no_fabricated_quarterly_split": true
+    },
+    "company_macro_sensitivity": {
+      "company": "유진테크",
+      "company_dir": "eugene_tech",
+      "ticker": 84370,
+      "vc_role": "장비",
+      "export_sensitivity": 0.55,
+      "fx_debt_sensitivity": 0.25,
+      "import_cost_sensitivity": 0.35,
+      "rate_sensitivity": 0.55,
+      "cycle_sensitivity": 0.85,
+      "sensitivity_method": "rule_based_template_from_peer_group_plus_finance_debt_ratio",
+      "source_detail": "Template weights only; factual exposure ratios are in company_sensitivity_external.csv when available."
+    },
+    "company_sensitivity_external": {
+      "company": "유진테크",
+      "slug": "eugene_tech",
+      "company_dir": "eugene_tech",
+      "stock_code": 84370,
+      "peer_group": "장비",
+      "export_ratio_pct": NaN,
+      "raw_material_ratio_pct": NaN,
+      "china_revenue_ratio_pct": NaN,
+      "foreign_currency_debt_ratio_pct": NaN,
+      "interest_bearing_debt_ratio_pct": 1.1201,
+      "source": "유진테크_재무.csv",
+      "source_detail": "interest_bearing_debt_ratio_pct = total_interest_bearing_debt / total_assets * 100 from local Finance DART CSV; other exposure ratios left blank until DART/IR manual extraction",
+      "note": "Do not impute export/raw-material/china/fx-debt ratios without explicit DART/IR evidence."
+    },
+    "market_size_latest_rows": [
+      {
+        "company": "유진테크",
+        "company_dir": "eugene_tech",
+        "stock_code": 84370,
+        "peer_group": "장비",
+        "year": 2024,
+        "tam_usd_b": 630.5,
+        "sam_product_group": NaN,
+        "sam_usd_b": NaN,
+        "som_krw_mil": 338067.812,
+        "som_usd_m": 246.765,
+        "krw_usd_rate": 1370.0,
+        "source": "TAM/SAM: WSTS/SIA public release; SOM: local Finance DART CSV",
+        "source_detail": "SOM from 유진테크_재무.csv annual sales. SAM mapping quality=tam_only_value_chain_proxy_no_direct_wsts_sam",
+        "sam_mapping_quality": "tam_only_value_chain_proxy_no_direct_wsts_sam"
+      },
+      {
+        "company": "유진테크",
+        "company_dir": "eugene_tech",
+        "stock_code": 84370,
+        "peer_group": "장비",
+        "year": 2025,
+        "tam_usd_b": 791.7,
+        "sam_product_group": NaN,
+        "sam_usd_b": NaN,
+        "som_krw_mil": 350324.287,
+        "som_usd_m": 253.858,
+        "krw_usd_rate": 1380.0,
+        "source": "TAM/SAM: WSTS/SIA public release; SOM: local Finance DART CSV",
+        "source_detail": "SOM from 유진테크_재무.csv annual sales. SAM mapping quality=tam_only_value_chain_proxy_no_direct_wsts_sam",
+        "sam_mapping_quality": "tam_only_value_chain_proxy_no_direct_wsts_sam"
+      }
+    ],
+    "rule_based_score": 81.0,
+    "macro_numeric_criteria": {
+      "tam_2025_usd_b": 791.7,
+      "tam_2026_wsts_forecast_usd_b": 1510.0,
+      "memory_2026_forecast_lower_bound_usd_b": 800.0,
+      "logic_2026_growth_pct": 37.0
+    }
+  },
+  "data_gaps": [
+    "장비·소재·후공정 기업은 WSTS 제품 세그먼트와 직접 1:1 매핑되지 않아 TAM 중심 proxy로 해석합니다."
+  ],
+  "label_policy": "JB_SCREENING_LABEL_ONLY_NO_STOCK_RECOMMENDATION"
+}

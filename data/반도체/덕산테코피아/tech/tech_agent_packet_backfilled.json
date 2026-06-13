@@ -1,0 +1,229 @@
+{
+  "schema_name": "tech_agent_backfilled_packet",
+  "created_at": "2026-06-10T10:00:03",
+  "agent": "tech",
+  "company": {
+    "name": "덕산테코피아",
+    "company_dir": "C:\\Agent_6.9\\data\\반도체\\덕산테코피아",
+    "field": "반도체"
+  },
+  "domain_label": "positive",
+  "domain_signal": 0.2716,
+  "summary": "덕산테코피아의 Tech/IP specialist signal은 positive이며, backfilled IP evidence composite score는 63.58이다. 본 결과는 JB인베스트먼트 및 JB금융지주 검토를 위한 기술·IP evidence input이다.",
+  "ip_evidence": {
+    "source": "data/반도체/덕산테코피아/tech/tech_ip_evidence_composite_backfilled.json",
+    "score": 63.58,
+    "bridge_signal": "IP_EVIDENCE_POSITIVE",
+    "status": "OK_BACKFILLED_PREVIEW",
+    "citation_feature_status": "BACKFILLED_FROM_KIPRIS_PLUS",
+    "citation_score": 74.41,
+    "citation_record_count": 317,
+    "cited_application_count": 36,
+    "citation_coverage_ratio": 0.947368,
+    "avg_citation_per_patent": 8.805556,
+    "country_diversity_count": 6,
+    "citation_source_file": "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json"
+  },
+  "metric_snapshots": [
+    {
+      "name": "ip_evidence_composite_score",
+      "value": 63.58,
+      "unit": "score_0_100",
+      "period": "latest_backfilled",
+      "formula": "backfilled composite score from IP evidence components; citation influence replaced by KIPRIS Plus citation backfill feature",
+      "source_refs": [
+        "data/반도체/덕산테코피아/tech/tech_ip_evidence_composite_backfilled.json"
+      ],
+      "missing": false,
+      "interpretation": "기술/IP 종합근거 점수. Tech Agent의 domain_label/domain_signal 계산에 사용되며 최종 승인 판단은 하지 않는다."
+    },
+    {
+      "name": "citation_influence_score",
+      "value": 74.41,
+      "unit": "score_0_100",
+      "period": "latest_backfilled",
+      "formula": "KIPRIS Plus citation records, citing patent coverage, country diversity, and citation density based influence score",
+      "source_refs": [
+        "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json",
+        "data/반도체/덕산테코피아/tech/tech_ip_evidence_composite_backfilled.json"
+      ],
+      "missing": false,
+      "interpretation": "특허 인용 영향력. 기존 fallback 추정값을 KIPRIS Plus citationInfoV3 실측 기반으로 보강했다."
+    },
+    {
+      "name": "citation_record_count",
+      "value": 317,
+      "unit": "records",
+      "period": "latest_backfilled",
+      "formula": "count(KIPRIS Plus citationInfoV3 normalized citation records)",
+      "source_refs": [
+        "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json"
+      ],
+      "missing": false,
+      "interpretation": "KIPRIS Plus에서 정규화된 인용문헌 레코드 수."
+    },
+    {
+      "name": "citation_coverage_ratio",
+      "value": 0.947368,
+      "unit": "ratio",
+      "period": "latest_backfilled",
+      "formula": "cited_application_count / patent_count_in_backfill_scope",
+      "source_refs": [
+        "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json"
+      ],
+      "missing": false,
+      "interpretation": "backfill 대상 특허 중 인용문헌이 확인된 출원 비율."
+    },
+    {
+      "name": "citation_country_diversity_count",
+      "value": 6,
+      "unit": "countries",
+      "period": "latest_backfilled",
+      "formula": "count(distinct StandardCitationLiteratureCountryCode)",
+      "source_refs": [
+        "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json"
+      ],
+      "missing": false,
+      "interpretation": "인용문헌 국가 다양성. 글로벌 선행기술 참조 범위의 보조 proxy로 사용한다."
+    }
+  ],
+  "key_findings": [
+    "덕산테코피아의 backfilled IP evidence composite score는 63.58이며 bridge_signal은 IP_EVIDENCE_POSITIVE이다.",
+    "특허 인용 영향력은 KIPRIS Plus citationInfoV3 기반으로 보강되었고 citation record 317건이 확인되었다.",
+    "citation coverage ratio는 0.9474로, backfill 대상 특허 중 인용문헌 확인 범위를 보여준다.",
+    "평균 인용문헌 수는 특허당 8.8056건으로 계산되었다.",
+    "Tech Agent 관점에서는 JB인베스트먼트의 기술/IP 검토에 긍정적 specialist signal을 제공한다."
+  ],
+  "key_risks": [
+    "기술/IP 신호는 상환능력, 담보, 유동성, 밸류에이션, 공시 hard-gate 리스크를 대체하지 않는다.",
+    "특허 인용 수는 기술가치 proxy일 뿐이며 권리범위, 청구항 품질, 권리상태, 사업화 단계와 함께 해석해야 한다."
+  ],
+  "condition_candidates": [
+    "특허 권리상태 및 핵심 청구항 안정성 확인",
+    "고객사 채택, PoC, 양산, 제품 적용처, 매출 전환 근거 확인",
+    "투자조건, 희석, 회수 가능성, peer multiple과의 연결 확인"
+  ],
+  "required_followups": [
+    "핵심 특허의 권리상태, 등록 유지 여부, 청구항 범위, 소유권/전용실시권 변동을 확인한다.",
+    "고객사 채택, 양산 이력, PoC, 제품 적용처, 매출 전환 자료를 Customer Contract 및 Finance 산출물과 교차검증한다.",
+    "Valuation Agent와 연계해 특허/IP 강도가 회수 가능성, peer multiple, exit scenario에 어떻게 반영되는지 확인한다."
+  ],
+  "data_gaps": [],
+  "dma_inputs": {
+    "data_coverage": 0.9316,
+    "source_authority_score": 0.92,
+    "recency_score": 0.8,
+    "conflict_count": 0,
+    "missing_critical_count": 0,
+    "backfilled_citation_status": "BACKFILLED_FROM_KIPRIS_PLUS",
+    "score_basis": "tech_ip_evidence_composite_backfilled.json + tech_ip_citation_features_backfilled.json"
+  },
+  "affiliate_implications": {
+    "primary_affiliate_implications": {
+      "jb_investment": {
+        "fit_signal": "positive",
+        "domain_signal_input": 0.2716,
+        "reason": "특허/IP, KIPRIS Plus 인용 영향력, 기술 차별성, 사업화 후속확인 자료를 전략투자·벤처투자 검토의 specialist evidence로 제공한다.",
+        "required_cross_checks": [
+          "Customer Contract Agent: 고객사 채택, PoC, 수주, 매출 전환 근거",
+          "Valuation Agent: 투자조건, 희석, peer multiple, 회수 가능성",
+          "Risk Agent: 특허분쟁, 소송, 제재, 공시 hard-gate"
+        ]
+      },
+      "jb_financial_holding": {
+        "fit_signal": "neutral_positive",
+        "domain_signal_input": 0.2716,
+        "reason": "그룹 미래사업 후보 발굴과 계열사 공동검토에서 기술/IP 축의 전략성 판단 자료로 활용 가능하다.",
+        "required_cross_checks": [
+          "JB Business Agent: 그룹 전략성, 계열사 배분, 내부통제·규제 정합성",
+          "Risk Agent: 평판·규제·공시 리스크"
+        ]
+      }
+    },
+    "secondary_affiliate_implications": {
+      "jeonbuk_bank_gwangju_bank": {
+        "fit_signal": "supplementary_evidence_only",
+        "reason": "기술성은 기업여신의 보조 자료이며, 상환능력·담보·신용보강은 Finance/Credit/Risk가 판단한다."
+      },
+      "jb_woori_capital": {
+        "fit_signal": "supplementary_evidence_only",
+        "reason": "기술 적용처와 장비·공정 관련성은 보조 자료이며, 설비금융·리스 가능성은 Facility & Leasing/Finance가 판단한다."
+      },
+      "jb_asset_management": {
+        "fit_signal": "supplementary_evidence_only",
+        "reason": "기술/IP 신호는 포트폴리오 편입의 보조 thesis이며, 유동성·밸류에이션·변동성·리스크는 Liquidity/Valuation/Market/Risk가 판단한다."
+      }
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "tech_ip_backfilled_composite_signal",
+      "claim": "Backfilled KIPRIS Plus citation evidence has been incorporated into Tech/IP evidence composite as a specialist signal.",
+      "evidence_refs": [
+        "data/반도체/덕산테코피아/tech/tech_ip_evidence_composite_backfilled.json",
+        "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json"
+      ]
+    }
+  ],
+  "evidences": [
+    {
+      "evidence_id": "kipris_plus_citation_backfilled_feature",
+      "source_type": "KIPRIS_PLUS_BACKFILL_DERIVED_FEATURE",
+      "source_ref": "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json",
+      "status": "BACKFILLED_FROM_KIPRIS_PLUS"
+    },
+    {
+      "evidence_id": "ip_evidence_composite_backfilled",
+      "source_type": "TECH_DERIVED_COMPOSITE",
+      "source_ref": "data/반도체/덕산테코피아/tech/tech_ip_evidence_composite_backfilled.json",
+      "score": 63.58
+    }
+  ],
+  "literature_basis": [
+    {
+      "id": "Harhoff_Scherer_Vopel_2003",
+      "use": "특허 인용, 패밀리, 권리 이벤트가 특허권 가치 proxy로 활용될 수 있음을 IP evidence 해석 근거로 사용"
+    },
+    {
+      "id": "OECD_Patent_Quality_Indicators_2013",
+      "use": "citation, family size, claims 등 다차원 patent quality 지표를 단일 지표가 아닌 복합 IP evidence로 해석"
+    },
+    {
+      "id": "Testoni_2022_Patent_Text_Acquisitions",
+      "use": "특허 텍스트 유사도와 기술 인수/M&A spillover 관점을 기술 차별성·전략투자 fit 해석에 사용"
+    },
+    {
+      "id": "IFC_Bpifrance_2021_Financing_Deep_Tech",
+      "use": "기술검증, 파일럿, 첫 상업계약, 초기 상업화, scale-up 단계별 근거를 사업화 후속확인 기준에 사용"
+    }
+  ],
+  "quality_checks": {
+    "has_backfilled_composite": true,
+    "has_backfilled_citation_feature": true,
+    "has_original_composite": true,
+    "has_original_chair_summary": true,
+    "legacy_outputs_overwritten": false,
+    "errors": []
+  },
+  "source_files": {
+    "backfilled_composite": "data/반도체/덕산테코피아/tech/tech_ip_evidence_composite_backfilled.json",
+    "backfilled_citation_features": "data/반도체/덕산테코피아/tech/tech_ip_citation_features_backfilled.json",
+    "original_composite_preserved": "data/반도체/덕산테코피아/tech/tech_ip_evidence_composite.json",
+    "original_chair_summary_preserved": "data/반도체/덕산테코피아/tech/tech_chair_summary.json",
+    "investor_scorecard": "data/반도체/덕산테코피아/tech/tech_investor_scorecard.json",
+    "lifecycle_features": "data/반도체/덕산테코피아/tech/tech_lifecycle_features.json"
+  },
+  "source_boundary": {
+    "tech_agent_scope": [
+      "KIPRIS Plus 기반 특허 출원·등록, 청구항, 인용, 패밀리, 권리상태 등 IP 근거 해석",
+      "IPC/CPC, 키워드, 기술 클러스터, peer similarity 등 기술 차별성 보조 해석",
+      "양산, 고객사 채택, PoC, 제품 적용처, 매출 전환 가능성에 대한 기술 측면 후속확인 자료 제시"
+    ],
+    "not_decided_by_tech_agent": [
+      "최종 승인/조건부 승인/유보·보완요청/부결",
+      "상환능력, 담보·보증, 유동성, 밸류에이션, 공시 hard-gate 리스크의 최종 판단",
+      "계열사별 최종 배정 또는 여신·투자 집행 여부"
+    ]
+  },
+  "decision_boundary_note": "Tech Agent는 최종 승인/조건부 승인/유보·보완요청/부결을 결정하지 않는다. 본 산출물은 JB인베스트먼트, JB금융지주 및 타 계열사가 기술·IP·사업화 측면을 검토할 때 사용하는 specialist evidence packet이며, 최종 계열사 판단은 JB Business/JB Agent, Auditor, Chair가 수행한다."
+}
