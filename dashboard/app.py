@@ -31,6 +31,8 @@ def main() -> None:
         render_chair_report()
         return
 
+        return
+
     render_investor_report()
 
 

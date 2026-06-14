@@ -726,4 +726,76 @@ def render_chair_report() -> None:
         _render_empty_file(report_path)
         return
 
-    st.markdown(report_text)
+    decision_label = "확인 필요"
+    try:
+        import json
+        payload = json.loads((chair_dir / "chair_dashboard_payload.json").read_text(encoding="utf-8"))
+        decision_label = payload.get("company_overview_and_overall_opinion", {}).get("decision_label", "확인 필요")
+    except Exception:
+        pass
+
+    split_marker = f"- 심사 의견: {decision_label}"
+    if split_marker in report_text:
+        parts = report_text.split(split_marker, 1)
+        st.markdown(parts[0] + split_marker)
+        _render_feedback_buttons(company_name, decision_label)
+        st.markdown(parts[1])
+    else:
+        st.markdown(report_text)
+        _render_feedback_buttons(company_name, decision_label)
+
+
+
+def _render_feedback_buttons(company_name: str, decision_label: str) -> None:
+    """심사 결론 피드백 버튼 (✅ ❌) — DMA 가중치 사후 업데이트용"""
+    st.markdown("---")
+    st.markdown("### 심사 결론 피드백")
+    st.caption(f"AI 심사 결론: **{decision_label}** — 실제 심사 결과와 일치하나요?")
+
+    col1, col2, col3 = st.columns([1, 1, 4])
+
+    feedback_key = f"feedback_{company_name}"
+    current = st.session_state.get(feedback_key)
+
+    with col1:
+        if st.button("✅ 맞음", key=f"btn_correct_{company_name}",
+                     type="primary" if current == "correct" else "secondary"):
+            st.session_state[feedback_key] = "correct"
+            _save_feedback(company_name, decision_label, "correct")
+            st.rerun()
+
+    with col2:
+        if st.button("❌ 틀림", key=f"btn_wrong_{company_name}",
+                     type="primary" if current == "wrong" else "secondary"):
+            st.session_state[feedback_key] = "wrong"
+            _save_feedback(company_name, decision_label, "wrong")
+            st.rerun()
+
+    with col3:
+        if current == "correct":
+            st.success("✅ 정확한 심사로 기록됐습니다. DMA 가중치에 반영됩니다.")
+        elif current == "wrong":
+            st.error("❌ 오류로 기록됐습니다. DMA 가중치 조정에 활용됩니다.")
+        else:
+            st.caption("피드백을 입력하면 DMA 가중치 개선에 반영됩니다.")
+
+
+def _save_feedback(company_name: str, decision_label: str, result: str) -> None:
+    """피드백을 CSV에 저장"""
+    import csv
+    from datetime import datetime
+    from pathlib import Path
+
+    out = Path.cwd() / "data" / "반도체" / "_sector_common" / "evaluation" / "user_feedback.csv"
+    is_new = not out.exists()
+
+    with open(out, "a", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["as_of", "company", "decision_label", "feedback"])
+        if is_new:
+            writer.writeheader()
+        writer.writerow({
+            "as_of":          datetime.now().strftime("%Y-%m-%d"),
+            "company":        company_name,
+            "decision_label": decision_label,
+            "feedback":       result,
+        })
