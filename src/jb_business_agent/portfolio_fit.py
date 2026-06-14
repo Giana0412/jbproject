@@ -100,3 +100,71 @@ def apply_portfolio_fit_to_jb_payload(payload: dict[str, Any]) -> dict[str, Any]
         hard_gate=hard_gate,
     )
     return payload
+
+
+# ─────────────────────────────────────────────────────────────
+# 고정 가중치 버전 (베이스라인 비교용)
+# DMA 백테스트 결과와 비교하기 위한 고정 가중치
+# ─────────────────────────────────────────────────────────────
+
+FIXED_WEIGHTS: dict[str, float] = {
+    "liquidity": 0.25,
+    "risk":      0.25,
+    "market":    0.25,
+    "valuation": 0.25,
+}
+
+PORTFOLIO_FIT_FIXED_METHOD = "asset_management_portfolio_fit_fixed_weight_baseline_v1"
+
+
+def compute_portfolio_fit_fixed(
+    *,
+    liquidity_signal: Any = 0.0,
+    risk_signal: Any = 0.0,
+    market_signal: Any = 0.0,
+    valuation_signal: Any = 0.0,
+    hard_gate: bool = False,
+) -> dict[str, Any]:
+    """고정 가중치 Portfolio Fit (DMA 베이스라인 비교용).
+
+    DMA와 달리 가중치가 히스토리에 따라 변하지 않고 고정됩니다.
+    성능 비교:
+        고정(베이스라인) vs DMA(동적) → 어느 쪽이 심사 결론을 더 잘 반영하는지 측정
+    """
+    components = {
+        "liquidity": _signal(liquidity_signal),
+        "risk":      _signal(risk_signal),
+        "market":    _signal(market_signal),
+        "valuation": _signal(valuation_signal),
+    }
+    signal = weighted_average(components, FIXED_WEIGHTS)
+    if hard_gate:
+        signal = min(signal, -0.20)
+
+    return {
+        "method":                        PORTFOLIO_FIT_FIXED_METHOD,
+        "domain_signal":                 round(signal, 4),
+        "domain_label":                  signal_to_label(signal, insufficient=False),
+        "component_models":              components,
+        "component_weights":             FIXED_WEIGHTS,
+        "hard_gate_constraint_applied":  bool(hard_gate),
+    }
+
+
+def apply_portfolio_fit_fixed_to_jb_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """고정 가중치 버전을 JB payload에 적용."""
+    bridges = payload.get("specialist_bridge_audit", {}).get("packet_matrix", {}) if isinstance(payload, dict) else {}
+
+    def get(agent: str) -> float:
+        item = bridges.get(agent, {}) if isinstance(bridges, dict) else {}
+        return _signal(item.get("domain_signal", 0.0))
+
+    hard_gate = get("risk") <= -0.60
+    payload["asset_management_portfolio_fit_fixed"] = compute_portfolio_fit_fixed(
+        liquidity_signal=get("liquidity"),
+        risk_signal=get("risk"),
+        market_signal=get("market"),
+        valuation_signal=get("valuation"),
+        hard_gate=hard_gate,
+    )
+    return payload
