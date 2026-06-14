@@ -4,7 +4,7 @@
 - company_dir: wonik_materials
 - company: 원익머트리얼즈
 - field: 반도체
-- created_at: 2026-06-12T19:36:13
+- created_at: 2026-06-14T00:28:58
 
 ## Upstream Readiness
 - deal_role_found: True

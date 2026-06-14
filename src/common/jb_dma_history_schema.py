@@ -9,20 +9,23 @@ from common.jb_agent_outcome_targets import AGENTS, AGENT_OUTCOME_TARGETS, AFFIL
 SIGNAL_EXPORT_COLUMNS = [
     "as_of", "field", "company", "ticker", "agent", "domain_label", "domain_signal",
     "component_name", "component_signal", "component_weight", "metric_value", "metric_unit",
+    "data_cut_off", "source_as_of", "source_data_cut_off", "data_cut_off_status", "source_json_path",
 ]
 
 AGENT_OUTCOME_COLUMNS = [
     "as_of", "field", "company", "ticker", "agent", "component_name",
-    "signal_date", "outcome_date", "domain_signal", "component_signal",
+    "data_cut_off", "signal_date", "outcome_date", "domain_signal", "component_signal",
     "target_name", "target_value", "target_unit", "target_direction",
+    "target_status", "outcome_source", "outcome_formula",
     "actual_committee_decision", "actual_affiliate_assignment", "notes",
 ]
 
 AFFILIATE_OUTCOME_COLUMNS = [
     "as_of", "field", "company", "ticker", "affiliate", "agent_model",
-    "signal_date", "outcome_date", "agent_signal", "affiliate_signal",
+    "data_cut_off", "signal_date", "outcome_date", "agent_signal", "affiliate_signal",
     "target_name", "target_value", "target_unit", "target_direction",
-    "actual_committee_decision", "notes",
+    "target_status", "outcome_source", "outcome_formula",
+    "actual_committee_decision", "actual_affiliate_assignment", "notes",
 ]
 
 DMA_WEIGHT_COLUMNS = [
@@ -115,9 +118,11 @@ def build_history_readme() -> str:
         "- dma_posterior_weights.json/csv: target_value가 채워진 history가 있을 때 posterior weight가 계산됩니다. 없으면 prior 상태를 유지합니다.",
         "",
         "## target_value 입력 원칙",
+        "- data_cut_off는 Agent가 볼 수 있었던 마지막 데이터 기준일입니다. signal_date와 같거나 그 이전이어야 합니다. agent_signal_export.csv의 source_as_of/source_data_cut_off가 요청 cut-off보다 뒤이면 진짜 백테스트가 아니라 최신 산출물에 과거 라벨만 붙인 상태입니다.",
         "- target_value에는 원천 금액 자체가 아니라 예측 이후 실제 결과를 입력합니다.",
         "- 원화 금액은 가능하면 비율·변화율·0/1 flag로 변환합니다. 예: 매출채권 49억 원이 아니라 매출채권/매출액 23.5%, 대손충당금 증가 flag 1.",
         "- target_direction=1은 값이 클수록 좋은 결과, -1은 값이 클수록 나쁜 결과입니다.",
+        "- 0/1 target은 direction에 따라 해석합니다. 예: residual_value_shortfall_flag=0이고 direction=-1이면 좋은 결과입니다.",
         "- hard-gate는 posterior weight로 평균내지 않고 별도 constraint로 유지합니다.",
         "",
         "## Agent별 권장 target",

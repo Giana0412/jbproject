@@ -12,31 +12,17 @@ if str(PROJECT_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from common.data_paths import KNOWN_COMPANY_DIRS, company_name, normalize_field_name
-from common.jb_agent_outcome_targets import AGENT_OUTCOME_TARGETS, AFFILIATE_OUTCOME_TARGETS
+from common.jb_agent_outcome_targets import (
+    AFFILIATE_OUTCOME_TARGETS,
+    AGENT_OUTCOME_TARGETS,
+    TARGET_SPECS,
+    target_direction_for_name,
+    target_unit_for_name,
+)
 from common.jb_dma_history_schema import (
     AGENT_OUTCOME_COLUMNS,
     AFFILIATE_OUTCOME_COLUMNS,
-    SIGNAL_EXPORT_COLUMNS,
     create_evaluation_templates,
-    write_csv_template,
-)
-
-NEGATIVE_TARGET_KEYWORDS = (
-    "deterioration", "credit_event", "net_debt", "drawdown", "slippage",
-    "dry_up", "exit_pressure", "reversal", "spread_change", "stress_event",
-    "hard_gate", "restatement", "trading_halt", "shortfall", "contingent",
-    "condition_count", "collection_risk", "receivable_deterioration",
-    "cancellation", "post_decision_risk", "group_exposure", "overhang",
-    "residual_value_shortfall", "collateral_shortfall",
-)
-POSITIVE_TARGET_KEYWORDS = (
-    "interest_coverage", "revenue_persistence", "facility_approval",
-    "repossession_quality", "lease_capacity", "commercialization_event",
-    "customer_contract_event", "citation_growth", "revenue_conversion",
-    "deal_success", "valuation_range_hit", "actual_affiliate_assignment",
-    "actual_committee_decision", "next_20d_excess_return", "next_60d_excess_return",
-    "next_120d_excess_return", "sector_relative_return", "sector_return",
-    "fx_sensitive_return", "customer_shock_return",
 )
 
 
@@ -60,27 +46,6 @@ def _write_csv(path: Path, columns: list[str], rows: list[dict[str, Any]]) -> No
         writer.writerows([{c: r.get(c, "") for c in columns} for r in rows])
 
 
-def _merge_preserving_existing(path: Path, columns: list[str], skeleton_rows: list[dict[str, Any]], key_cols: tuple[str, ...]) -> tuple[int, int]:
-    """Create or extend a realized history CSV without overwriting target values.
-
-    Returns (existing_or_preserved_count, appended_count).
-    """
-    existing = _read_csv(path)
-    if not existing:
-        _write_csv(path, columns, skeleton_rows)
-        return (0, len(skeleton_rows))
-    seen = {tuple(str(r.get(k, "")) for k in key_cols) for r in existing}
-    appended = []
-    for row in skeleton_rows:
-        key = tuple(str(row.get(k, "")) for k in key_cols)
-        if key not in seen:
-            appended.append(row)
-            seen.add(key)
-    if appended:
-        _write_csv(path, columns, existing + appended)
-    return (len(existing), len(appended))
-
-
 def _read_json(path: Path) -> Any:
     if not path.exists():
         return None
@@ -92,28 +57,75 @@ def _read_json(path: Path) -> Any:
     return None
 
 
+def _fallback_cutoff(row: dict[str, Any]) -> str:
+    return str(row.get("data_cut_off") or row.get("signal_date") or row.get("as_of") or "").strip()
+
+
+def _normalize_existing_rows(rows: list[dict[str, Any]], columns: list[str], *, drop_deprecated_targets: bool = False) -> list[dict[str, Any]]:
+    allowed_targets = set(TARGET_SPECS.keys())
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        rr = {c: r.get(c, "") for c in columns}
+        if not str(rr.get("data_cut_off") or "").strip():
+            rr["data_cut_off"] = _fallback_cutoff(rr)
+        if not str(rr.get("signal_date") or "").strip():
+            rr["signal_date"] = str(rr.get("as_of") or rr.get("data_cut_off") or "")
+        if not str(rr.get("target_unit") or "").strip():
+            rr["target_unit"] = target_unit_for_name(str(rr.get("target_name") or ""))
+        if not str(rr.get("target_direction") or "").strip():
+            rr["target_direction"] = target_direction_for_name(str(rr.get("target_name") or ""))
+        if drop_deprecated_targets and str(rr.get("target_name") or "") not in allowed_targets:
+            continue
+        out.append(rr)
+    return out
+
+
+def _merge_preserving_existing(path: Path, columns: list[str], skeleton_rows: list[dict[str, Any]], key_cols: tuple[str, ...], *, drop_deprecated_targets: bool = False) -> tuple[int, int, int]:
+    """Create/extend realized history CSV without overwriting target_value.
+
+    The key includes data_cut_off so different historical snapshots do not collapse
+    into each other. Existing blank data_cut_off is backfilled from signal_date/as_of.
+
+    Returns (preserved_count, appended_count, dropped_duplicate_count).
+    """
+    existing_raw = _read_csv(path)
+    existing = _normalize_existing_rows(existing_raw, columns, drop_deprecated_targets=drop_deprecated_targets)
+    if not existing:
+        _write_csv(path, columns, skeleton_rows)
+        return (0, len(skeleton_rows), 0)
+
+    seen: set[tuple[str, ...]] = set()
+    preserved: list[dict[str, Any]] = []
+    dropped = 0
+    for row in existing:
+        key = tuple(str(row.get(k, "")) for k in key_cols)
+        if key in seen:
+            dropped += 1
+            # Keep first row. This preserves any manually filled target_value in the retained row.
+            continue
+        seen.add(key)
+        preserved.append(row)
+
+    appended: list[dict[str, Any]] = []
+    for row in skeleton_rows:
+        rr = {c: row.get(c, "") for c in columns}
+        if not str(rr.get("data_cut_off") or "").strip():
+            rr["data_cut_off"] = _fallback_cutoff(rr)
+        key = tuple(str(rr.get(k, "")) for k in key_cols)
+        if key not in seen:
+            appended.append(rr)
+            seen.add(key)
+    if appended or dropped or existing != existing_raw:
+        _write_csv(path, columns, preserved + appended)
+    return (len(preserved), len(appended), dropped)
+
+
 def target_direction_for(target_name: str) -> str:
-    low = str(target_name or "").lower()
-    if any(k in low for k in NEGATIVE_TARGET_KEYWORDS):
-        return "-1"
-    if any(k in low for k in POSITIVE_TARGET_KEYWORDS):
-        return "1"
-    return "1"
+    return target_direction_for_name(target_name)
 
 
 def target_unit_for(target_name: str) -> str:
-    low = str(target_name or "").lower()
-    if "return" in low or "drawdown" in low or "slippage" in low or "spread_change" in low:
-        return "%"
-    if "flag" in low or "assignment" in low or "decision" in low or "success" in low or "hit" in low or "quality" in low:
-        return "0/1"
-    if "count" in low or "condition_count" in low or "event" in low:
-        return "건"
-    if "coverage" in low or "net_debt_ebitda" in low:
-        return "배"
-    if "capacity" in low:
-        return "% 또는 KRW"
-    return "표준화수치"
+    return target_unit_for_name(target_name)
 
 
 def _normal_signal_export_rows(base: Path) -> list[dict[str, str]]:
@@ -122,18 +134,15 @@ def _normal_signal_export_rows(base: Path) -> list[dict[str, str]]:
 
 
 def build_agent_outcome_skeleton(signal_rows: list[dict[str, str]]) -> list[dict[str, Any]]:
-    """Expand exported Agent signals into fillable outcome-history rows.
-
-    target_value and outcome_date are intentionally blank.  They must be filled
-    only after realized outcomes exist.  Everything else is copied from the
-    Agent signal export so the user does not have to manually type 30x11 context.
-    """
+    """Expand exported Agent signals into fillable outcome-history rows."""
     out: list[dict[str, Any]] = []
     for row in signal_rows:
         agent = str(row.get("agent", "")).strip()
         targets = AGENT_OUTCOME_TARGETS.get(agent, {}).get("targets", [])
         if not targets:
             continue
+        data_cut_off = str(row.get("data_cut_off") or row.get("as_of") or "").strip()
+        signal_date = str(row.get("as_of") or data_cut_off or "").strip()
         for target in targets:
             out.append({
                 "as_of": row.get("as_of", ""),
@@ -142,7 +151,8 @@ def build_agent_outcome_skeleton(signal_rows: list[dict[str, str]]) -> list[dict
                 "ticker": row.get("ticker", ""),
                 "agent": agent,
                 "component_name": row.get("component_name", ""),
-                "signal_date": row.get("as_of", ""),
+                "data_cut_off": data_cut_off,
+                "signal_date": signal_date,
                 "outcome_date": "",
                 "domain_signal": row.get("domain_signal", ""),
                 "component_signal": row.get("component_signal", ""),
@@ -150,6 +160,9 @@ def build_agent_outcome_skeleton(signal_rows: list[dict[str, str]]) -> list[dict
                 "target_value": "",
                 "target_unit": target_unit_for(target),
                 "target_direction": target_direction_for(target),
+                "target_status": "PENDING_REALIZED_OUTCOME",
+                "outcome_source": "",
+                "outcome_formula": "",
                 "actual_committee_decision": "",
                 "actual_affiliate_assignment": "",
                 "notes": "target_value는 예측 이후 실제 사후성과가 확인된 뒤 입력",
@@ -162,7 +175,7 @@ def _bridge_path(field: str, company: str) -> Path:
     return PROJECT_ROOT / "data" / field / display / "jb_business" / f"{display}_jb_business_bridge.json"
 
 
-def build_affiliate_outcome_skeleton(field: str, companies: list[str]) -> list[dict[str, Any]]:
+def build_affiliate_outcome_skeleton(field: str, companies: list[str], *, as_of_override: str = "", data_cut_off_override: str = "") -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for company in companies:
         display = company_name(company)
@@ -170,7 +183,8 @@ def build_affiliate_outcome_skeleton(field: str, companies: list[str]) -> list[d
         if not isinstance(obj, dict):
             continue
         comp = obj.get("company") if isinstance(obj.get("company"), dict) else {}
-        as_of = obj.get("as_of", "")
+        as_of = str(as_of_override or obj.get("as_of") or "")
+        data_cut_off = str(data_cut_off_override or obj.get("data_cut_off") or as_of or "")
         ticker = comp.get("ticker", "")
         affiliate_fit = obj.get("affiliate_fit") if isinstance(obj.get("affiliate_fit"), dict) else {}
         for affiliate, aff_obj in affiliate_fit.items():
@@ -189,6 +203,7 @@ def build_affiliate_outcome_skeleton(field: str, companies: list[str]) -> list[d
                         "ticker": ticker,
                         "affiliate": affiliate,
                         "agent_model": agent_model,
+                        "data_cut_off": data_cut_off,
                         "signal_date": as_of,
                         "outcome_date": "",
                         "agent_signal": agent_signal,
@@ -197,56 +212,74 @@ def build_affiliate_outcome_skeleton(field: str, companies: list[str]) -> list[d
                         "target_value": "",
                         "target_unit": target_unit_for(target),
                         "target_direction": target_direction_for(target),
+                        "target_status": "PENDING_REALIZED_OUTCOME",
+                        "outcome_source": "",
+                        "outcome_formula": "",
                         "actual_committee_decision": "",
+                        "actual_affiliate_assignment": "",
                         "notes": "target_value는 실제 계열사 배정·승인결과·사후 리스크 확인 뒤 입력",
                     })
     return out
 
 
-def init_templates(field: str, *, reset_history: bool = False) -> dict[str, Any]:
+def init_templates(field: str, *, reset_history: bool = False, drop_deprecated_targets: bool = False) -> dict[str, Any]:
     field = normalize_field_name(field, "반도체")
     base = PROJECT_ROOT / "data" / field / "_sector_common" / "evaluation"
     paths = create_evaluation_templates(base, preserve_signal_export=True, preserve_realized_history=not reset_history)
 
     signal_rows = _normal_signal_export_rows(base)
     agent_rows = build_agent_outcome_skeleton(signal_rows)
-    # Always refresh template; it is generated from current Agent signals.
     _write_csv(base / "agent_outcome_history_template.csv", AGENT_OUTCOME_COLUMNS, agent_rows)
+    agent_key = ("as_of", "data_cut_off", "company", "ticker", "agent", "component_name", "target_name")
     if reset_history:
         _write_csv(base / "agent_outcome_history.csv", AGENT_OUTCOME_COLUMNS, agent_rows)
-        agent_preserved, agent_appended = (0, len(agent_rows))
+        agent_preserved, agent_appended, agent_dropped = (0, len(agent_rows), 0)
     else:
-        agent_preserved, agent_appended = _merge_preserving_existing(
+        agent_preserved, agent_appended, agent_dropped = _merge_preserving_existing(
             base / "agent_outcome_history.csv",
             AGENT_OUTCOME_COLUMNS,
             agent_rows,
-            ("as_of", "company", "ticker", "agent", "component_name", "target_name"),
+            agent_key,
+            drop_deprecated_targets=drop_deprecated_targets,
         )
 
     companies = sorted({r.get("company", "") for r in signal_rows if str(r.get("company", "")).strip()})
     if not companies:
         companies = [company_name(x) for x in KNOWN_COMPANY_DIRS]
-    affiliate_rows = build_affiliate_outcome_skeleton(field, companies)
+    signal_asofs = sorted({r.get("as_of", "") for r in signal_rows if str(r.get("as_of", "")).strip()})
+    signal_cutoffs = sorted({r.get("data_cut_off", "") for r in signal_rows if str(r.get("data_cut_off", "")).strip()})
+    affiliate_rows = build_affiliate_outcome_skeleton(
+        field,
+        companies,
+        as_of_override=signal_asofs[-1] if len(signal_asofs) == 1 else "",
+        data_cut_off_override=signal_cutoffs[-1] if len(signal_cutoffs) == 1 else "",
+    )
     _write_csv(base / "affiliate_outcome_history_template.csv", AFFILIATE_OUTCOME_COLUMNS, affiliate_rows)
+    affiliate_key = ("as_of", "data_cut_off", "company", "ticker", "affiliate", "agent_model", "target_name")
     if reset_history:
         _write_csv(base / "affiliate_outcome_history.csv", AFFILIATE_OUTCOME_COLUMNS, affiliate_rows)
-        affiliate_preserved, affiliate_appended = (0, len(affiliate_rows))
+        affiliate_preserved, affiliate_appended, affiliate_dropped = (0, len(affiliate_rows), 0)
     else:
-        affiliate_preserved, affiliate_appended = _merge_preserving_existing(
+        affiliate_preserved, affiliate_appended, affiliate_dropped = _merge_preserving_existing(
             base / "affiliate_outcome_history.csv",
             AFFILIATE_OUTCOME_COLUMNS,
             affiliate_rows,
-            ("as_of", "company", "ticker", "affiliate", "agent_model", "target_name"),
+            affiliate_key,
+            drop_deprecated_targets=drop_deprecated_targets,
         )
 
     paths.update({
         "signal_rows": len(signal_rows),
+        "signal_as_of_values": ",".join(signal_asofs),
+        "signal_data_cut_off_values": ",".join(signal_cutoffs),
         "agent_template_rows": len(agent_rows),
         "agent_history_preserved_rows": agent_preserved,
         "agent_history_appended_rows": agent_appended,
+        "agent_history_dropped_duplicate_rows": agent_dropped,
         "affiliate_template_rows": len(affiliate_rows),
         "affiliate_history_preserved_rows": affiliate_preserved,
         "affiliate_history_appended_rows": affiliate_appended,
+        "affiliate_history_dropped_duplicate_rows": affiliate_dropped,
     })
     return paths
 
@@ -255,8 +288,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Create DMA realized-outcome skeletons from agent_signal_export.csv without overwriting filled target_value rows.")
     parser.add_argument("--field", default="반도체")
     parser.add_argument("--reset-history", action="store_true", help="Overwrite agent_outcome_history.csv and affiliate_outcome_history.csv with blank skeleton rows. Use only when you intentionally want to discard filled target_value values.")
+    parser.add_argument("--drop-deprecated-targets", action="store_true", help="Remove targets not defined in current TARGET_SPECS while preserving current valid/manual rows.")
     args = parser.parse_args(argv)
-    paths = init_templates(args.field, reset_history=bool(args.reset_history))
+    paths = init_templates(args.field, reset_history=bool(args.reset_history), drop_deprecated_targets=bool(args.drop_deprecated_targets))
     for key, value in paths.items():
         print(f"[template] {key}: {value}")
     if not paths.get("signal_rows"):

@@ -4,7 +4,7 @@
 - company_dir: eugene_tech
 - company: 유진테크
 - field: 반도체
-- created_at: 2026-06-12T19:35:57
+- created_at: 2026-06-14T00:28:39
 
 ## Upstream Readiness
 - deal_role_found: True

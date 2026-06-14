@@ -4,67 +4,88 @@
     "ticker": "095340",
     "field": "반도체"
   },
-  "as_of": "2026-06-13",
+  "as_of": "2025-10-31",
+  "data_cut_off": "2025-10-31",
   "upstream_matrix": {
     "finance": {
       "exists": true,
       "path": "data/반도체/ISC/finance/ISC_finance.json",
       "domain_label": "positive",
-      "domain_signal": 0.37
+      "domain_signal": 0.38,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "valuation": {
       "exists": true,
       "path": "data/반도체/ISC/valuation/ISC_valuation.json",
       "domain_label": "positive",
-      "domain_signal": 0.23
+      "domain_signal": 0.23,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "liquidity": {
       "exists": true,
       "path": "data/반도체/ISC/liquidity/ISC_liquidity.json",
       "domain_label": "positive",
-      "domain_signal": 0.37
+      "domain_signal": 0.31,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "market": {
       "exists": true,
       "path": "data/반도체/ISC/market/ISC_market.json",
       "domain_label": "positive",
-      "domain_signal": 0.42
+      "domain_signal": 0.36,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "macro": {
       "exists": true,
       "path": "data/반도체/ISC/macro/isc_macro.json",
       "domain_label": "neutral",
-      "domain_signal": 0.08
+      "domain_signal": 0.08,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "risk": {
       "exists": true,
       "path": "data/반도체/ISC/risk/ISC_risk.json",
       "domain_label": "critical",
-      "domain_signal": -0.65
+      "domain_signal": -0.65,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "credit_collateral": {
       "exists": true,
       "path": "data/반도체/ISC/credit_collateral/ISC_credit_collateral.json",
       "domain_label": "neutral",
-      "domain_signal": 0.04
+      "domain_signal": 0.04,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "customer_contract": {
       "exists": true,
       "path": "data/반도체/ISC/customer_contract/ISC_customer_contract.json",
       "domain_label": "neutral",
-      "domain_signal": -0.17
+      "domain_signal": -0.17,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "facility_leasing": {
       "exists": true,
       "path": "data/반도체/ISC/facility_leasing/ISC_facility_leasing.json",
       "domain_label": "positive",
-      "domain_signal": 0.56
+      "domain_signal": 0.45,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "tech": {
       "exists": true,
       "path": "data/반도체/ISC/tech/isc_tech.json",
       "domain_label": "positive",
-      "domain_signal": 0.58
+      "domain_signal": 0.61,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     }
   },
   "affiliate_fit": {
@@ -73,7 +94,7 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": 0.37,
+        "finance": 0.38,
         "credit_collateral": 0.04,
         "customer_contract": -0.17,
         "risk": -0.65
@@ -91,7 +112,7 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": 0.37,
+        "finance": 0.38,
         "credit_collateral": 0.04,
         "customer_contract": -0.17,
         "risk": -0.65
@@ -109,8 +130,8 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "facility_leasing": 0.56,
-        "finance": 0.37,
+        "facility_leasing": 0.45,
+        "finance": 0.38,
         "credit_collateral": 0.04,
         "risk": -0.65
       },
@@ -127,8 +148,8 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "liquidity": 0.37,
-        "market": 0.42,
+        "liquidity": 0.31,
+        "market": 0.36,
         "valuation": 0.23,
         "risk": -0.65
       },
@@ -145,10 +166,10 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "tech": 0.58,
+        "tech": 0.61,
         "customer_contract": -0.17,
         "valuation": 0.23,
-        "market": 0.42,
+        "market": 0.36,
         "risk": -0.65
       },
       "dma_component_weights": {
@@ -166,10 +187,10 @@
       "candidate_opinion": "조건부 승인 검토 후보",
       "dma_component_models": {
         "jb_group_strategy": 0.2,
-        "finance": 0.37,
+        "finance": 0.38,
         "risk": -0.65,
-        "market": 0.42,
-        "tech": 0.58
+        "market": 0.36,
+        "tech": 0.61
       },
       "dma_component_weights": {
         "jb_group_strategy": 0.2,
@@ -185,9 +206,9 @@
     "domain_signal": -0.2,
     "domain_label": "caution",
     "component_models": {
-      "liquidity": 0.37,
+      "liquidity": 0.31,
       "risk": -0.65,
-      "market": 0.42
+      "market": 0.36
     },
     "component_weights": {
       "liquidity": 0.33,

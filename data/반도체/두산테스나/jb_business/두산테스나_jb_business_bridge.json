@@ -4,67 +4,88 @@
     "ticker": "131970",
     "field": "반도체"
   },
-  "as_of": "2026-06-13",
+  "as_of": "2025-10-31",
+  "data_cut_off": "2025-10-31",
   "upstream_matrix": {
     "finance": {
       "exists": true,
       "path": "data/반도체/두산테스나/finance/두산테스나_finance.json",
-      "domain_label": "neutral",
-      "domain_signal": 0.09
+      "domain_label": "positive",
+      "domain_signal": 0.22,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "valuation": {
       "exists": true,
       "path": "data/반도체/두산테스나/valuation/두산테스나_valuation.json",
       "domain_label": "positive",
-      "domain_signal": 0.23
+      "domain_signal": 0.23,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "liquidity": {
       "exists": true,
       "path": "data/반도체/두산테스나/liquidity/두산테스나_liquidity.json",
       "domain_label": "positive",
-      "domain_signal": 0.37
+      "domain_signal": 0.37,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "market": {
       "exists": true,
       "path": "data/반도체/두산테스나/market/두산테스나_market.json",
       "domain_label": "positive",
-      "domain_signal": 0.7
+      "domain_signal": 0.7,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "macro": {
       "exists": true,
       "path": "data/반도체/두산테스나/macro/두산테스나_macro.json",
       "domain_label": "neutral",
-      "domain_signal": 0.08
+      "domain_signal": 0.08,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "risk": {
       "exists": true,
       "path": "data/반도체/두산테스나/risk/두산테스나_risk.json",
       "domain_label": "critical",
-      "domain_signal": -0.65
+      "domain_signal": -0.65,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "credit_collateral": {
       "exists": true,
       "path": "data/반도체/두산테스나/credit_collateral/두산테스나_credit_collateral.json",
       "domain_label": "neutral",
-      "domain_signal": 0.04
+      "domain_signal": 0.04,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "customer_contract": {
       "exists": true,
       "path": "data/반도체/두산테스나/customer_contract/두산테스나_customer_contract.json",
       "domain_label": "neutral",
-      "domain_signal": -0.17
+      "domain_signal": -0.17,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "facility_leasing": {
       "exists": true,
       "path": "data/반도체/두산테스나/facility_leasing/두산테스나_facility_leasing.json",
       "domain_label": "positive",
-      "domain_signal": 0.52
+      "domain_signal": 0.43,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "tech": {
       "exists": true,
       "path": "data/반도체/두산테스나/tech/두산테스나_tech.json",
       "domain_label": "positive",
-      "domain_signal": 0.51
+      "domain_signal": 0.51,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     }
   },
   "affiliate_fit": {
@@ -73,7 +94,7 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": 0.09,
+        "finance": 0.22,
         "credit_collateral": 0.04,
         "customer_contract": -0.17,
         "risk": -0.65
@@ -91,7 +112,7 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": 0.09,
+        "finance": 0.22,
         "credit_collateral": 0.04,
         "customer_contract": -0.17,
         "risk": -0.65
@@ -109,8 +130,8 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "facility_leasing": 0.52,
-        "finance": 0.09,
+        "facility_leasing": 0.43,
+        "finance": 0.22,
         "credit_collateral": 0.04,
         "risk": -0.65
       },
@@ -161,12 +182,12 @@
       "basis": "전략투자 관점: 기술/IP, 고객 채택, 성장성, 회수 가능성"
     },
     "JB금융지주": {
-      "domain_signal": 0.17,
+      "domain_signal": 0.2,
       "domain_label": "neutral",
       "candidate_opinion": "조건부 승인 검토 후보",
       "dma_component_models": {
         "jb_group_strategy": 0.2,
-        "finance": 0.09,
+        "finance": 0.22,
         "risk": -0.65,
         "market": 0.7,
         "tech": 0.51

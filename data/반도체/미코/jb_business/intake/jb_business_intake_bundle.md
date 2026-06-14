@@ -4,7 +4,7 @@
 - company_dir: mico
 - company: 미코
 - field: 반도체
-- created_at: 2026-06-12T19:35:43
+- created_at: 2026-06-14T00:28:22
 
 ## Upstream Readiness
 - deal_role_found: True

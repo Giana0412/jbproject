@@ -4,7 +4,7 @@
 - company_dir: gst
 - company: GST
 - field: 반도체
-- created_at: 2026-06-12T19:36:02
+- created_at: 2026-06-14T00:28:45
 
 ## Upstream Readiness
 - deal_role_found: True

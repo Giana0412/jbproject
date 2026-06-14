@@ -4,7 +4,7 @@
 - company_dir: telechips
 - company: 텔레칩스
 - field: 반도체
-- created_at: 2026-06-12T19:35:49
+- created_at: 2026-06-14T00:28:29
 
 ## Upstream Readiness
 - deal_role_found: True

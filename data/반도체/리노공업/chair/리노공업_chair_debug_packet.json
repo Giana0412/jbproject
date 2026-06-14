@@ -1,0 +1,38 @@
+{
+  "input_bundle_keys": [
+    "field",
+    "company",
+    "company_dir",
+    "company_root",
+    "first_auditor",
+    "specialist_agents",
+    "optional_context"
+  ],
+  "llm_trace": {
+    "provider": "nvidia",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "model": "deepseek-ai/deepseek-v4-pro",
+    "enabled": true,
+    "api_key_present": true,
+    "ok": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": false,
+        "error": "TimeoutError: The read operation timed out"
+      },
+      {
+        "attempt": 2,
+        "ok": false,
+        "error": "TimeoutError: The read operation timed out"
+      },
+      {
+        "attempt": 3,
+        "ok": false,
+        "error": "HTTPError 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream request failed.\"}\n",
+        "http_status": 502
+      }
+    ],
+    "error": "HTTPError 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream request failed.\"}\n"
+  }
+}

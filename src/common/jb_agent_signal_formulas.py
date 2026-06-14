@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import os
 import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -18,8 +19,40 @@ from common.jb_agent_formula_catalog import (
 )
 
 
+def _date_from_env(value: str | None) -> date | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    for fmt in ("%Y-%m-%d", "%Y.%m.%d", "%Y/%m/%d"):
+        try:
+            return datetime.strptime(text[:10], fmt).date()
+        except Exception:
+            pass
+    return None
+
+
 def current_kst_date() -> date:
+    """Return the Agent-visible date.
+
+    During historical backtests, scripts set JB_DATA_CUT_OFF/JB_EVAL_AS_OF_DATE.
+    Older compact Agent code used the real wall-clock date, which made a
+    2025-12-31 backtest write 2026-06-xx as_of labels and let latest_rows()
+    prefer post-cutoff rows.  This function centralizes the cut-off date so all
+    compact Agent outputs and source-row selection share the same clock.
+    """
+    for key in ("JB_AGENT_AS_OF_DATE", "JB_EVAL_AS_OF_DATE", "JB_DATA_CUT_OFF"):
+        d = _date_from_env(os.getenv(key))
+        if d is not None:
+            return d
     return datetime.now(timezone(timedelta(hours=9))).date()
+
+
+def current_data_cut_off() -> str:
+    for key in ("JB_DATA_CUT_OFF", "JB_AGENT_AS_OF_DATE", "JB_EVAL_AS_OF_DATE"):
+        text = str(os.getenv(key) or "").strip()
+        if _date_from_env(text) is not None:
+            return text[:10].replace(".", "-").replace("/", "-")
+    return current_kst_date().isoformat()
 
 
 @dataclass
@@ -259,9 +292,10 @@ def collect_sources(agent_dir: Path, *, max_files: int = 220) -> list[SourceFile
 def latest_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     if not rows:
         return []
-    today = current_kst_date()
-    cutoff = today - timedelta(days=365)
+    visible_date = current_kst_date()
+    cutoff = visible_date - timedelta(days=365)
     dated: list[tuple[date, dict[str, Any]]] = []
+    undated: list[dict[str, Any]] = []
     for r in rows:
         d = None
         for k, v in r.items():
@@ -270,9 +304,13 @@ def latest_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if d:
                     break
         if d:
-            dated.append((d, r))
+            # Critical backtest guard: never let post-cutoff rows enter Agent signals.
+            if d <= visible_date:
+                dated.append((d, r))
+        else:
+            undated.append(r)
     if not dated:
-        return rows
+        return undated or rows
     recent = [r for d, r in dated if d >= cutoff]
     if recent:
         return recent
@@ -961,6 +999,7 @@ def build_specialist_output(agent: str, company: str, ticker: str, field: str, s
         "agent": agent,
         "company": {"name": company, "ticker": ticker or "", "field": field},
         "as_of": current_kst_date().isoformat(),
+        "data_cut_off": current_data_cut_off(),
         "summary": build_korean_summary(agent, company, label, signal, snapshots),
         "domain_label": label,
         "domain_signal": round(signal, 4),
@@ -1082,7 +1121,8 @@ def build_jb_business_outputs(company: str, ticker: str, field: str, jb_sources:
     bridge = {
         "company": {"name": company, "ticker": ticker or "", "field": field},
         "as_of": current_kst_date().isoformat(),
-        "upstream_matrix": {a: {"exists": v.get("exists", False), "path": v.get("path", ""), "domain_label": upstream_labels.get(a, "insufficient"), "domain_signal": upstream_signals.get(a, 0.0)} for a, v in upstream.items()},
+        "data_cut_off": current_data_cut_off(),
+        "upstream_matrix": {a: {"exists": v.get("exists", False), "path": v.get("path", ""), "domain_label": upstream_labels.get(a, "insufficient"), "domain_signal": upstream_signals.get(a, 0.0), "source_as_of": (v.get("json") or {}).get("as_of", "") if isinstance(v.get("json"), dict) else "", "source_data_cut_off": (v.get("json") or {}).get("data_cut_off", "") if isinstance(v.get("json"), dict) else ""} for a, v in upstream.items()},
         "affiliate_fit": affiliate_fit,
         "asset_management_portfolio_fit": {
             "domain_signal": portfolio_signal,
@@ -1111,6 +1151,7 @@ def build_jb_business_outputs(company: str, ticker: str, field: str, jb_sources:
         "agent": "jb_business",
         "company": {"name": company, "ticker": ticker or "", "field": field},
         "as_of": current_kst_date().isoformat(),
+        "data_cut_off": current_data_cut_off(),
         "summary": f"{company}의 JB Business Agent는 10개 Specialist compact JSON을 계열사 관점으로 bridge했습니다. 현재 최상위 후보는 {best[0]}이고 전체 bridge domain_label은 {overall_label}({overall_signal})입니다. 최종 승인/조건부/유보/부결은 Auditor와 Chair에서만 결정합니다.",
         "domain_label": overall_label,
         "domain_signal": overall_signal,
@@ -1795,3 +1836,201 @@ def build_findings_and_risks(agent: str, snapshots: list[dict[str, Any]], comp: 
     findings = pad_unique(findings, domain_fill, 5)
     risks = pad_unique(risks, domain_fill, 5)
     return findings[:5], risks[:5], conditions, followups, gaps
+
+
+# =============================================================================
+# JB-DMA v5 date_cut_off strict backtest overrides
+# =============================================================================
+# The team uses "date_cut_off" as the official backtest parameter.  Existing CSV
+# columns keep the legacy name "data_cut_off" for backward compatibility, but all
+# Agent-visible clocks and source-row selection below use JB_DATE_CUT_OFF first.
+
+try:
+    from common.jb_date_cutoff import (
+        apply_date_cutoff_env as _v5_apply_date_cutoff_env,
+        current_as_of_date as _v5_current_as_of_date,
+        current_date_cut_off as _v5_current_date_cut_off,
+        filter_rows_by_cutoff as _v5_filter_rows_by_cutoff,
+        filter_text_by_cutoff as _v5_filter_text_by_cutoff,
+        norm_date_text as _v5_norm_date_text,
+        parse_date as _v5_parse_date,
+        row_date as _v5_row_date,
+    )
+except Exception:  # pragma: no cover
+    _v5_apply_date_cutoff_env = None
+    _v5_current_as_of_date = None
+    _v5_current_date_cut_off = None
+    _v5_filter_rows_by_cutoff = None
+    _v5_filter_text_by_cutoff = None
+    _v5_norm_date_text = None
+    _v5_parse_date = None
+    _v5_row_date = None
+
+
+def current_kst_date() -> date:  # type: ignore[override]
+    if _v5_current_as_of_date is not None and _v5_parse_date is not None:
+        d = _v5_parse_date(_v5_current_as_of_date())
+        if d is not None:
+            return d
+    return datetime.now(timezone(timedelta(hours=9))).date()
+
+
+def current_date_cut_off() -> str:
+    if _v5_current_date_cut_off is not None:
+        return _v5_current_date_cut_off()
+    return current_kst_date().isoformat()
+
+
+def current_data_cut_off() -> str:  # legacy alias used by existing JSON schema
+    return current_date_cut_off()
+
+
+def read_csv_source(path: Path, *, max_rows: int = 12000) -> SourceFile:  # type: ignore[override]
+    text = read_text_safe(path, limit=12_000_000)
+    rows: list[dict[str, Any]] = []
+    cols: list[str] = []
+    if not text:
+        return SourceFile(str(path), path.suffix.lower(), 0, [], [], "")
+    try:
+        reader = csv.DictReader(text.splitlines())
+        cols = [str(c) for c in (reader.fieldnames or [])]
+        for i, row in enumerate(reader):
+            if i >= max_rows:
+                break
+            rows.append({str(k): v for k, v in row.items()})
+    except Exception:
+        pass
+    cut = current_date_cut_off()
+    removed = 0
+    if _v5_filter_rows_by_cutoff is not None:
+        rows, removed = _v5_filter_rows_by_cutoff(rows, cut)
+    src = SourceFile(str(path), path.suffix.lower(), len(rows), cols, rows, text[:30000])
+    if removed:
+        src.text = (src.text or "") + f"\n[date_cut_off_filter] removed_future_rows={removed} date_cut_off={cut}"
+    return src
+
+
+def latest_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:  # type: ignore[override]
+    if not rows:
+        return []
+    visible_date = current_kst_date()
+    cutoff = visible_date - timedelta(days=365)
+    dated: list[tuple[date, dict[str, Any]]] = []
+    undated: list[dict[str, Any]] = []
+    for r in rows:
+        d = _v5_row_date(r) if _v5_row_date is not None else None
+        if d:
+            if d <= visible_date:
+                dated.append((d, r))
+        else:
+            undated.append(r)
+    if not dated:
+        return undated or rows
+    recent = [r for d, r in dated if cutoff <= d <= visible_date]
+    if recent:
+        return recent
+    dated.sort(key=lambda x: x[0], reverse=True)
+    latest_year = dated[0][0].year
+    return [r for d, r in dated if d.year >= latest_year - 1 and d <= visible_date]
+
+
+def _v5_json_filter(obj: Any, cut: str) -> Any:
+    """Best-effort JSON guard: remove list rows whose own date is post-cutoff."""
+    if isinstance(obj, list):
+        kept = []
+        for item in obj[:8000]:
+            if isinstance(item, dict) and _v5_row_date is not None:
+                d = _v5_row_date(item)
+                c = _v5_parse_date(cut) if _v5_parse_date is not None else None
+                if d is not None and c is not None and d > c:
+                    continue
+            kept.append(_v5_json_filter(item, cut))
+        return kept
+    if isinstance(obj, dict):
+        return {k: _v5_json_filter(v, cut) for k, v in obj.items()}
+    return obj
+
+
+def collect_sources(agent_dir: Path, *, max_files: int = 220) -> list[SourceFile]:  # type: ignore[override]
+    out: list[SourceFile] = []
+    if not agent_dir.exists():
+        return out
+    cut = current_date_cut_off()
+    candidates: list[Path] = []
+    for p in agent_dir.rglob("*"):
+        if p.is_file() and p.suffix.lower() in {".csv", ".json", ".md", ".txt"} and not should_skip_source_file(p):
+            candidates.append(p)
+    candidates.sort(key=lambda p: (0 if "intake" in str(p).lower() else 1, 0 if p.suffix.lower() == ".csv" else 1, p.stat().st_size, len(str(p))))
+    for p in candidates[:max_files]:
+        try:
+            if p.stat().st_size > 35_000_000:
+                out.append(SourceFile(str(p), p.suffix.lower(), 0, [], [], f"large_source_file:{p.name}"))
+                continue
+            if p.suffix.lower() == ".csv":
+                out.append(read_csv_source(p))
+            elif p.suffix.lower() == ".json":
+                obj = read_json_safe(p)
+                obj = _v5_json_filter(obj, cut)
+                txt = json.dumps(obj, ensure_ascii=False) if obj is not None else read_text_safe(p, 30000)
+                if _v5_filter_text_by_cutoff is not None:
+                    txt, removed = _v5_filter_text_by_cutoff(txt, cut, max_chars=30000)
+                    if removed:
+                        txt += f"\n[date_cut_off_filter] removed_future_text_lines={removed} date_cut_off={cut}"
+                out.append(SourceFile(str(p), ".json", 0, [], [], txt[:30000], obj))
+            else:
+                txt = read_text_safe(p, 30000)
+                if _v5_filter_text_by_cutoff is not None:
+                    txt, removed = _v5_filter_text_by_cutoff(txt, cut, max_chars=30000)
+                    if removed:
+                        txt += f"\n[date_cut_off_filter] removed_future_text_lines={removed} date_cut_off={cut}"
+                out.append(SourceFile(str(p), p.suffix.lower(), 0, [], [], txt[:30000]))
+        except Exception:
+            continue
+    return out
+
+
+def text_corpus(sources: list[SourceFile]) -> str:  # type: ignore[override]
+    chunks: list[str] = []
+    cut = current_date_cut_off()
+    for sf in sources:
+        chunks.append(Path(sf.path).name)
+        if sf.columns:
+            chunks.append(" ".join(sf.columns))
+        if sf.rows:
+            for row in latest_rows(sf.rows)[:60]:
+                chunks.append(" ".join(str(v)[:250] for v in row.values()))
+        if sf.text:
+            txt = sf.text[:8000]
+            if _v5_filter_text_by_cutoff is not None:
+                txt, _ = _v5_filter_text_by_cutoff(txt, cut, max_chars=8000)
+            chunks.append(txt)
+        if sf.json_obj is not None:
+            try:
+                obj = _v5_json_filter(sf.json_obj, cut)
+                chunks.append(json.dumps(obj, ensure_ascii=False)[:20000])
+            except Exception:
+                pass
+    return "\n".join(chunks)
+
+
+def recency_score(sources: list[SourceFile]) -> float:  # type: ignore[override]
+    if not sources:
+        return 0.0
+    today = current_kst_date()
+    dates = []
+    for sf in sources:
+        if sf.rows:
+            for r in sf.rows[:2000]:
+                d = _v5_row_date(r) if _v5_row_date is not None else None
+                if d and d <= today:
+                    dates.append(d)
+        if sf.text:
+            for m in re.finditer(r"20\d{2}[-./]?\d{0,2}[-./]?\d{0,2}", sf.text[:20000]):
+                d = maybe_date(m.group(0))
+                if d and d <= today:
+                    dates.append(d)
+    if not dates:
+        return 0.65
+    latest = max(dates)
+    days = max(0, (today - latest).days)
+    return round(max(0.2, min(1.0, 1.0 - days / 730.0)), 4)

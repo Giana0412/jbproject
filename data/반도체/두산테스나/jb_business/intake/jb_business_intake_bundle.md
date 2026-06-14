@@ -4,7 +4,7 @@
 - company_dir: doosan_tesna
 - company: 두산테스나
 - field: 반도체
-- created_at: 2026-06-12T19:36:25
+- created_at: 2026-06-14T00:29:10
 
 ## Upstream Readiness
 - deal_role_found: True

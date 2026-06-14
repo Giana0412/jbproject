@@ -4,7 +4,7 @@
 - company_dir: woldex
 - company: 월덱스
 - field: 반도체
-- created_at: 2026-06-12T19:36:18
+- created_at: 2026-06-14T00:29:05
 
 ## Upstream Readiness
 - deal_role_found: True

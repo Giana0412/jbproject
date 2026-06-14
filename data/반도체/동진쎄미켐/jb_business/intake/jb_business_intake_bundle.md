@@ -4,7 +4,7 @@
 - company_dir: dongjin_semichem
 - company: 동진쎄미켐
 - field: 반도체
-- created_at: 2026-06-12T19:36:11
+- created_at: 2026-06-14T00:28:56
 
 ## Upstream Readiness
 - deal_role_found: True

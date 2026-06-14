@@ -4,7 +4,7 @@
 - company_dir: duksan
 - company: 덕산테코피아
 - field: 반도체
-- created_at: 2026-06-12T19:35:38
+- created_at: 2026-06-14T00:28:16
 
 ## Upstream Readiness
 - deal_role_found: True

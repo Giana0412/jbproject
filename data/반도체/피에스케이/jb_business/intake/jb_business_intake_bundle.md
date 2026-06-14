@@ -4,7 +4,7 @@
 - company_dir: psk
 - company: 피에스케이
 - field: 반도체
-- created_at: 2026-06-12T19:36:01
+- created_at: 2026-06-14T00:28:43
 
 ## Upstream Readiness
 - deal_role_found: True

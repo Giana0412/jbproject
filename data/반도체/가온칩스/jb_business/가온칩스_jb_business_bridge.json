@@ -4,78 +4,99 @@
     "ticker": "399720",
     "field": "반도체"
   },
-  "as_of": "2026-06-13",
+  "as_of": "2025-10-31",
+  "data_cut_off": "2025-10-31",
   "upstream_matrix": {
     "finance": {
       "exists": true,
       "path": "data/반도체/가온칩스/finance/가온칩스_finance.json",
-      "domain_label": "neutral",
-      "domain_signal": -0.18
+      "domain_label": "positive",
+      "domain_signal": 0.57,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "valuation": {
       "exists": true,
       "path": "data/반도체/가온칩스/valuation/가온칩스_valuation.json",
       "domain_label": "positive",
-      "domain_signal": 0.21
+      "domain_signal": 0.21,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "liquidity": {
       "exists": true,
       "path": "data/반도체/가온칩스/liquidity/가온칩스_liquidity.json",
       "domain_label": "neutral",
-      "domain_signal": 0.13
+      "domain_signal": 0.11,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "market": {
       "exists": true,
       "path": "data/반도체/가온칩스/market/가온칩스_market.json",
-      "domain_label": "neutral",
-      "domain_signal": 0.09
+      "domain_label": "positive",
+      "domain_signal": 0.7,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "macro": {
       "exists": true,
       "path": "data/반도체/가온칩스/macro/가온칩스_macro.json",
       "domain_label": "neutral",
-      "domain_signal": 0.08
+      "domain_signal": 0.08,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "risk": {
       "exists": true,
       "path": "data/반도체/가온칩스/risk/가온칩스_risk.json",
       "domain_label": "critical",
-      "domain_signal": -0.65
+      "domain_signal": -0.65,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "credit_collateral": {
       "exists": true,
       "path": "data/반도체/가온칩스/credit_collateral/가온칩스_credit_collateral.json",
       "domain_label": "neutral",
-      "domain_signal": 0.04
+      "domain_signal": 0.04,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "customer_contract": {
       "exists": true,
       "path": "data/반도체/가온칩스/customer_contract/가온칩스_customer_contract.json",
       "domain_label": "neutral",
-      "domain_signal": -0.17
+      "domain_signal": -0.09,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "facility_leasing": {
       "exists": true,
       "path": "data/반도체/가온칩스/facility_leasing/가온칩스_facility_leasing.json",
       "domain_label": "positive",
-      "domain_signal": 0.52
+      "domain_signal": 0.43,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "tech": {
       "exists": true,
       "path": "data/반도체/가온칩스/tech/가온칩스_tech.json",
       "domain_label": "positive",
-      "domain_signal": 0.42
+      "domain_signal": 0.42,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     }
   },
   "affiliate_fit": {
     "전북은행": {
-      "domain_signal": -0.24,
+      "domain_signal": -0.2,
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": -0.18,
+        "finance": 0.57,
         "credit_collateral": 0.04,
-        "customer_contract": -0.17,
+        "customer_contract": -0.09,
         "risk": -0.65
       },
       "dma_component_weights": {
@@ -87,13 +108,13 @@
       "basis": "기업여신 관점: 상환능력, 차입금 구조, 담보·보증, 고객계약 안정성"
     },
     "광주은행": {
-      "domain_signal": -0.24,
+      "domain_signal": -0.2,
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": -0.18,
+        "finance": 0.57,
         "credit_collateral": 0.04,
-        "customer_contract": -0.17,
+        "customer_contract": -0.09,
         "risk": -0.65
       },
       "dma_component_weights": {
@@ -109,8 +130,8 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "facility_leasing": 0.52,
-        "finance": -0.18,
+        "facility_leasing": 0.43,
+        "finance": 0.57,
         "credit_collateral": 0.04,
         "risk": -0.65
       },
@@ -127,8 +148,8 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "liquidity": 0.13,
-        "market": 0.09,
+        "liquidity": 0.11,
+        "market": 0.7,
         "valuation": 0.21,
         "risk": -0.65
       },
@@ -146,9 +167,9 @@
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
         "tech": 0.42,
-        "customer_contract": -0.17,
+        "customer_contract": -0.09,
         "valuation": 0.21,
-        "market": 0.09,
+        "market": 0.7,
         "risk": -0.65
       },
       "dma_component_weights": {
@@ -161,14 +182,14 @@
       "basis": "전략투자 관점: 기술/IP, 고객 채택, 성장성, 회수 가능성"
     },
     "JB금융지주": {
-      "domain_signal": -0.02,
-      "domain_label": "neutral",
-      "candidate_opinion": "유보·보완요청 후보",
+      "domain_signal": 0.25,
+      "domain_label": "positive",
+      "candidate_opinion": "조건부 승인 검토 후보",
       "dma_component_models": {
         "jb_group_strategy": 0.2,
-        "finance": -0.18,
+        "finance": 0.57,
         "risk": -0.65,
-        "market": 0.09,
+        "market": 0.7,
         "tech": 0.42
       },
       "dma_component_weights": {
@@ -185,9 +206,9 @@
     "domain_signal": -0.2,
     "domain_label": "caution",
     "component_models": {
-      "liquidity": 0.13,
+      "liquidity": 0.11,
       "risk": -0.65,
-      "market": 0.09
+      "market": 0.7
     },
     "component_weights": {
       "liquidity": 0.33,

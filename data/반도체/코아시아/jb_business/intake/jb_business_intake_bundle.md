@@ -4,7 +4,7 @@
 - company_dir: coasia
 - company: 코아시아
 - field: 반도체
-- created_at: 2026-06-12T19:35:50
+- created_at: 2026-06-14T00:28:31
 
 ## Upstream Readiness
 - deal_role_found: True

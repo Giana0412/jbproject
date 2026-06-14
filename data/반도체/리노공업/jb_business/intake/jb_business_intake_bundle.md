@@ -4,7 +4,7 @@
 - company_dir: leeno
 - company: 리노공업
 - field: 반도체
-- created_at: 2026-06-12T19:36:28
+- created_at: 2026-06-14T00:29:11
 
 ## Upstream Readiness
 - deal_role_found: True

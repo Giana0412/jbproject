@@ -4,7 +4,7 @@
 - company_dir: tck
 - company: 티씨케이
 - field: 반도체
-- created_at: 2026-06-12T19:36:17
+- created_at: 2026-06-14T00:29:02
 
 ## Upstream Readiness
 - deal_role_found: True

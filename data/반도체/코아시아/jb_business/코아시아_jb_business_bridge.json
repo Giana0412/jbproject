@@ -4,67 +4,88 @@
     "ticker": "045970",
     "field": "반도체"
   },
-  "as_of": "2026-06-13",
+  "as_of": "2025-10-31",
+  "data_cut_off": "2025-10-31",
   "upstream_matrix": {
     "finance": {
       "exists": true,
       "path": "data/반도체/코아시아/finance/코아시아_finance.json",
       "domain_label": "neutral",
-      "domain_signal": 0.05
+      "domain_signal": -0.14,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "valuation": {
       "exists": true,
       "path": "data/반도체/코아시아/valuation/코아시아_valuation.json",
       "domain_label": "positive",
-      "domain_signal": 0.26
+      "domain_signal": 0.26,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "liquidity": {
       "exists": true,
       "path": "data/반도체/코아시아/liquidity/코아시아_liquidity.json",
       "domain_label": "neutral",
-      "domain_signal": -0.19
+      "domain_signal": -0.13,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "market": {
       "exists": true,
       "path": "data/반도체/코아시아/market/코아시아_market.json",
-      "domain_label": "caution",
-      "domain_signal": -0.59
+      "domain_label": "positive",
+      "domain_signal": 0.7,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "macro": {
       "exists": true,
       "path": "data/반도체/코아시아/macro/코아시아_macro.json",
       "domain_label": "neutral",
-      "domain_signal": 0.08
+      "domain_signal": 0.08,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "risk": {
       "exists": true,
       "path": "data/반도체/코아시아/risk/코아시아_risk.json",
       "domain_label": "critical",
-      "domain_signal": -0.65
+      "domain_signal": -0.65,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "credit_collateral": {
       "exists": true,
       "path": "data/반도체/코아시아/credit_collateral/코아시아_credit_collateral.json",
       "domain_label": "neutral",
-      "domain_signal": 0.04
+      "domain_signal": 0.04,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "customer_contract": {
       "exists": true,
       "path": "data/반도체/코아시아/customer_contract/코아시아_customer_contract.json",
       "domain_label": "neutral",
-      "domain_signal": -0.17
+      "domain_signal": -0.06,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "facility_leasing": {
       "exists": true,
       "path": "data/반도체/코아시아/facility_leasing/코아시아_facility_leasing.json",
       "domain_label": "positive",
-      "domain_signal": 0.61
+      "domain_signal": 0.22,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     },
     "tech": {
       "exists": true,
       "path": "data/반도체/코아시아/tech/코아시아_tech.json",
       "domain_label": "positive",
-      "domain_signal": 0.62
+      "domain_signal": 0.62,
+      "source_as_of": "2025-10-31",
+      "source_data_cut_off": "2025-10-31"
     }
   },
   "affiliate_fit": {
@@ -73,9 +94,9 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": 0.05,
+        "finance": -0.14,
         "credit_collateral": 0.04,
-        "customer_contract": -0.17,
+        "customer_contract": -0.06,
         "risk": -0.65
       },
       "dma_component_weights": {
@@ -91,9 +112,9 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "finance": 0.05,
+        "finance": -0.14,
         "credit_collateral": 0.04,
-        "customer_contract": -0.17,
+        "customer_contract": -0.06,
         "risk": -0.65
       },
       "dma_component_weights": {
@@ -109,8 +130,8 @@
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "facility_leasing": 0.61,
-        "finance": 0.05,
+        "facility_leasing": 0.22,
+        "finance": -0.14,
         "credit_collateral": 0.04,
         "risk": -0.65
       },
@@ -123,12 +144,12 @@
       "basis": "설비금융·리스 관점: CAPEX, 설비자산, 담보성, 잔존가치, 회수 가능성"
     },
     "JB자산운용": {
-      "domain_signal": -0.29,
+      "domain_signal": -0.2,
       "domain_label": "caution",
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
-        "liquidity": -0.19,
-        "market": -0.59,
+        "liquidity": -0.13,
+        "market": 0.7,
         "valuation": 0.26,
         "risk": -0.65
       },
@@ -146,9 +167,9 @@
       "candidate_opinion": "유보·보완요청 후보",
       "dma_component_models": {
         "tech": 0.62,
-        "customer_contract": -0.17,
+        "customer_contract": -0.06,
         "valuation": 0.26,
-        "market": -0.59,
+        "market": 0.7,
         "risk": -0.65
       },
       "dma_component_weights": {
@@ -161,14 +182,14 @@
       "basis": "전략투자 관점: 기술/IP, 고객 채택, 성장성, 회수 가능성"
     },
     "JB금융지주": {
-      "domain_signal": -0.07,
+      "domain_signal": 0.15,
       "domain_label": "neutral",
-      "candidate_opinion": "유보·보완요청 후보",
+      "candidate_opinion": "조건부 승인 검토 후보",
       "dma_component_models": {
         "jb_group_strategy": 0.2,
-        "finance": 0.05,
+        "finance": -0.14,
         "risk": -0.65,
-        "market": -0.59,
+        "market": 0.7,
         "tech": 0.62
       },
       "dma_component_weights": {
@@ -182,12 +203,12 @@
     }
   },
   "asset_management_portfolio_fit": {
-    "domain_signal": -0.48,
+    "domain_signal": -0.2,
     "domain_label": "caution",
     "component_models": {
-      "liquidity": -0.19,
+      "liquidity": -0.13,
       "risk": -0.65,
-      "market": -0.59
+      "market": 0.7
     },
     "component_weights": {
       "liquidity": 0.33,

@@ -222,3 +222,66 @@ def run_all_compact_agents(argv: list[str] | None = None) -> int:
         step_rc = run_agent_30_main(agent, ["--field", args.field, "--only", args.only, "--max-workers", str(args.max_workers)])
         rc = rc or step_rc
     return rc
+
+
+# =============================================================================
+# JB-DMA v5 date_cut_off CLI overrides
+# =============================================================================
+# run_*_agent_30.py imports run_agent_30_main from this module.  The definitions
+# below override the earlier versions and add --date-cut-off for all 11 agents.
+
+from common.jb_date_cutoff import apply_date_cutoff_env as _v5_apply_date_cutoff_env
+
+
+def _v5_add_date_cutoff_args(pa: argparse.ArgumentParser) -> None:
+    pa.add_argument("--as-of-date", default="", help="Signal/as_of date for historical backtest.")
+    pa.add_argument("--date-cut-off", default="", help="Official backtest cutoff: last source date visible to Agent.")
+    pa.add_argument("--data-cut-off", default="", help="Legacy alias for --date-cut-off.")
+
+
+def run_agent_30_main(agent: str, argv: list[str] | None = None) -> int:  # type: ignore[override]
+    pa = argparse.ArgumentParser()
+    pa.add_argument("--field", default=DEFAULT_FIELD)
+    pa.add_argument("--only", default="")
+    pa.add_argument("--max-workers", type=int, default=1)
+    _v5_add_date_cutoff_args(pa)
+    pa.add_argument("--strict", action="store_true")
+    pa.add_argument("--compact-agent-output", action="store_true")
+    args, _ = pa.parse_known_args(argv)
+    date_cut_off = (args.date_cut_off or args.data_cut_off or args.as_of_date or "").strip()
+    if date_cut_off or args.as_of_date:
+        _v5_apply_date_cutoff_env(date_cut_off, as_of_date=args.as_of_date, agent=agent)
+        print(f"[{agent}] date_cut_off={date_cut_off or args.as_of_date} as_of_date={args.as_of_date or date_cut_off}")
+    comps = companies_from_args(args.only.strip() or None)
+    fails = 0
+    for c in comps:
+        try:
+            run_one_agent(agent, c, args.field)
+        except Exception as exc:
+            fails += 1
+            print(f"[{agent}][FAIL] {c}: {exc}", file=sys.stderr)
+    print(f"[{agent}] 완료: pass_count={len(comps)-fails} fail_count={fails}")
+    return 0 if fails == 0 else 1
+
+
+def run_all_compact_agents(argv: list[str] | None = None) -> int:  # type: ignore[override]
+    pa = argparse.ArgumentParser()
+    pa.add_argument("--field", default=DEFAULT_FIELD)
+    pa.add_argument("--only", default="")
+    pa.add_argument("--max-workers", type=int, default=1)
+    _v5_add_date_cutoff_args(pa)
+    args, _ = pa.parse_known_args(argv)
+    date_cut_off = (args.date_cut_off or args.data_cut_off or args.as_of_date or "").strip()
+    if date_cut_off or args.as_of_date:
+        _v5_apply_date_cutoff_env(date_cut_off, as_of_date=args.as_of_date)
+        print(f"[compact-agents] date_cut_off={date_cut_off or args.as_of_date} as_of_date={args.as_of_date or date_cut_off}")
+    rc = 0
+    for agent in ALL_COMPACT_AGENTS:
+        step_args = ["--field", args.field, "--only", args.only, "--max-workers", str(args.max_workers)]
+        if args.as_of_date:
+            step_args += ["--as-of-date", args.as_of_date]
+        if date_cut_off:
+            step_args += ["--date-cut-off", date_cut_off]
+        step_rc = run_agent_30_main(agent, step_args)
+        rc = rc or step_rc
+    return rc

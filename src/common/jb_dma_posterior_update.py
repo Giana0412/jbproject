@@ -28,6 +28,11 @@ def _now() -> str:
     return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
 
 
+def _as_of(value: str | None = None) -> str:
+    v = str(value or "").strip()
+    return v or _now()
+
+
 def normalize_weights(raw: dict[str, float]) -> dict[str, float]:
     cleaned = {str(k): max(0.0, float(v)) for k, v in raw.items() if str(k).strip()}
     total = sum(cleaned.values())
@@ -50,13 +55,18 @@ def _unit(row: dict[str, Any]) -> str:
     return str(row.get("target_unit") or row.get("unit") or "").strip().lower()
 
 
-def normalized_target_value(row: dict[str, Any]) -> float | None:
-    """Normalize realized outcome target to a [-1,1]-compatible scale.
+def _is_binary_target(row: dict[str, Any]) -> bool:
+    name = str(row.get("target_name") or "").lower()
+    unit = _unit(row)
+    return unit in {"0/1", "flag", "binary"} or name.endswith("_flag") or "flag" in name or name.endswith("_decision") or name.endswith("_assignment")
 
-    This is deliberately not a public-output transformation.  It prevents raw
-    values such as 8.15 (%) or 4,949,488,623 (KRW) from saturating the DMA
-    likelihood through tanh.  Users should still fill target_value with realized
-    outcome values in the unit named by target_unit.
+
+def normalized_target_value(row: dict[str, Any]) -> float | None:
+    """Normalize realized outcome target to a bounded scale.
+
+    target_value must be a realized outcome after signal_date/data_cut_off, not a raw
+    input value used by an Agent. This function prevents accidental large numbers
+    from dominating the likelihood. Direction is applied by realized_directional_score.
     """
     v = _f(row.get("target_value"))
     if v is None:
@@ -64,43 +74,60 @@ def normalized_target_value(row: dict[str, Any]) -> float | None:
     unit = _unit(row)
     name = str(row.get("target_name") or "").lower()
 
-    if unit in {"0/1", "flag", "binary"} or name.endswith("_flag") or "flag" in name:
+    if _is_binary_target(row):
         return 1.0 if v >= 0.5 else 0.0
     if unit in {"%", "percent", "pct", "%p", "pp"}:
-        return max(-1.0, min(1.0, v / 100.0))
+        # 20 percentage points is treated as a very strong realized signal.
+        return max(-1.0, min(1.0, v / 20.0))
     if unit == "bp" or "spread" in name:
-        # 100bp = 1 percentage point.  Keep it modest on [-1,1].
-        return max(-1.0, min(1.0, v / 1000.0))
+        return max(-1.0, min(1.0, v / 500.0))
     if unit in {"배", "x", "multiple"}:
         return math.tanh(v / 5.0)
     if unit in {"건", "회", "count"} or "count" in name or "event" in name:
-        return math.tanh(v / 10.0)
+        return math.tanh(v / 5.0)
     if unit in {"krw", "원", "원/주"}:
-        # Raw money is not recommended for target_value.  Log-scale fallback keeps
-        # accidental KRW inputs from dominating all likelihoods.
+        # Raw money is not recommended for target_value. Log-scale fallback keeps
+        # accidental KRW inputs from saturating all likelihoods.
         sign = 1.0 if v >= 0 else -1.0
         return sign * min(1.0, math.log1p(abs(v)) / 25.0)
     return math.tanh(v)
 
 
-def directional_error(signal: float, normalized_target: float, target_direction: float) -> float:
-    """Error between model signal [-1,1] and realized target direction.
+def realized_directional_score(row: dict[str, Any]) -> float | None:
+    """Return realized outcome score on [-1, 1] after applying target_direction.
 
-    target_direction: +1 means high target is good, -1 means high target is bad.
-    normalized_target must already be on a comparable scale.
+    Binary target examples:
+    - residual_value_shortfall_flag=0 and target_direction=-1 is favorable -> +1
+    - future_hard_gate_flag=1 and target_direction=-1 is unfavorable -> -1
     """
+    norm = normalized_target_value(row)
+    if norm is None:
+        return None
+    direction = _f(row.get("target_direction"), 1.0) or 1.0
+    if _is_binary_target(row):
+        occurred = norm >= 0.5
+        if direction >= 0:
+            return 1.0 if occurred else -1.0
+        return -1.0 if occurred else 1.0
+    return max(-1.0, min(1.0, float(norm))) * (1.0 if direction >= 0 else -1.0)
+
+
+def directional_error(signal: float, realized_score: float) -> float:
+    """Error between model signal [-1,1] and realized directional score [-1,1]."""
     s = max(-1.0, min(1.0, float(signal)))
-    tv = max(-1.0, min(1.0, float(normalized_target))) * (1.0 if target_direction >= 0 else -1.0)
+    tv = max(-1.0, min(1.0, float(realized_score)))
     return s - tv
 
 
 def row_likelihood(row: dict[str, Any], *, sigma: float = 0.50) -> float | None:
-    sig = _f(row.get("component_signal"), _f(row.get("domain_signal"), _f(row.get("agent_signal"))))
-    target_norm = normalized_target_value(row)
-    if sig is None or target_norm is None:
+    status = str(row.get("target_status") or "").strip().upper()
+    if status in {"PENDING_REALIZED_OUTCOME", "INSUFFICIENT_FUTURE_WINDOW", "MANUAL_REQUIRED", "NO_SOURCE", "SKIPPED"}:
         return None
-    direction = _f(row.get("target_direction"), 1.0) or 1.0
-    err = directional_error(sig, target_norm, direction)
+    sig = _f(row.get("component_signal"), _f(row.get("domain_signal"), _f(row.get("agent_signal"))))
+    realized = realized_directional_score(row)
+    if sig is None or realized is None:
+        return None
+    err = directional_error(sig, realized)
     return gaussian_likelihood(err, sigma=sigma)
 
 
@@ -117,10 +144,11 @@ def read_csv_rows(path: Path) -> list[dict[str, str]]:
 
 
 def model_name_from_row(row: dict[str, Any], *, scope: str) -> str:
+    # portfolio_fit is a report/view built from the same agent-level history rows.
+    if scope in {"agent", "portfolio_fit"}:
+        return str(row.get("agent") or row.get("agent_model") or row.get("model_name") or "").strip()
     if scope == "component":
         return str(row.get("component_name") or row.get("model_name") or "").strip()
-    if scope == "agent":
-        return str(row.get("agent") or row.get("agent_model") or row.get("model_name") or "").strip()
     if scope == "affiliate":
         return str(row.get("affiliate") or row.get("model_name") or "").strip()
     return str(row.get("model_name") or "").strip()
@@ -134,15 +162,18 @@ class PosteriorResult:
     history_rows: dict[str, int]
     history_used: bool
     pruned: list[str]
+    priors: dict[str, float]
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "scope": self.scope,
+            "prior_weights": self.priors,
             "weights": self.weights,
             "likelihoods": self.likelihoods,
             "history_rows": self.history_rows,
             "history_used": self.history_used,
             "pruned_by_dynamic_occam_window": self.pruned,
+            "note": "Models with zero realized target rows receive neutral likelihood and remain near prior until target_value history exists.",
         }
 
 
@@ -166,16 +197,30 @@ def update_posterior_from_history(
         lk = row_likelihood(row, sigma=sigma)
         if lk is not None:
             grouped[m].append(max(lk, 1e-12))
+
     likelihoods: dict[str, float] = {}
+    observed_likelihoods: list[float] = []
     for m in models:
         lks = grouped.get(m, [])
-        if not lks:
-            likelihoods[m] = 1.0
-        else:
+        if lks:
             # Geometric mean avoids one model dominating only because it has more rows.
-            likelihoods[m] = math.exp(sum(math.log(x) for x in lks) / len(lks))
-    unnorm = {m: prior_w.get(m, 0.0) * likelihoods.get(m, 1.0) for m in models}
+            val = math.exp(sum(math.log(x) for x in lks) / len(lks))
+            likelihoods[m] = val
+            observed_likelihoods.append(val)
+
+    if observed_likelihoods:
+        # Models with no realized target rows must not be rewarded or penalized yet.
+        # Neutral likelihood keeps them close to their prior until their own target_value history exists.
+        neutral = math.exp(sum(math.log(max(x, 1e-12)) for x in observed_likelihoods) / len(observed_likelihoods))
+    else:
+        neutral = 1.0
+    for m in models:
+        if m not in likelihoods:
+            likelihoods[m] = neutral
+
+    unnorm = {m: prior_w.get(m, 0.0) * likelihoods.get(m, neutral) for m in models}
     posterior = normalize_weights(unnorm)
+
     # Forgetting converts current posterior to next-period prior.
     next_prior = normalize_weights({m: posterior[m] ** max(0.5, min(1.0, alpha)) for m in posterior})
     best = max(next_prior.values()) if next_prior else 0.0
@@ -183,6 +228,7 @@ def update_posterior_from_history(
     kept = {m: w for m, w in next_prior.items() if m not in pruned}
     if kept:
         next_prior = normalize_weights(kept)
+
     return PosteriorResult(
         scope=scope,
         weights=next_prior,
@@ -190,34 +236,38 @@ def update_posterior_from_history(
         history_rows={m: len(grouped.get(m, [])) for m in models},
         history_used=any(grouped.get(m) for m in models),
         pruned=pruned,
+        priors=prior_w,
     )
 
 
-def write_weight_report(path: Path, reports: dict[str, Any]) -> None:
+def write_weight_report(path: Path, reports: dict[str, Any], *, as_of: str | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"as_of": _now(), "reports": reports}
+    payload = {"as_of": _as_of(as_of), "reports": reports}
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def flatten_weight_rows(reports: dict[str, PosteriorResult], *, field: str = "반도체") -> list[dict[str, Any]]:
+def flatten_weight_rows(reports: dict[str, PosteriorResult], *, field: str = "반도체", as_of: str | None = None) -> list[dict[str, Any]]:
     rows = []
-    as_of = _now()
-    for _key, res in reports.items():
+    as_of_value = _as_of(as_of)
+    for report_key, res in reports.items():
+        # Use the report key as the CSV scope so portfolio_fit is not shown as duplicate agent rows.
+        csv_scope = str(report_key or res.scope).strip() or res.scope
         for model, weight in res.weights.items():
+            model_history_rows = int(res.history_rows.get(model, 0) or 0)
             rows.append({
-                "as_of": as_of,
-                "scope": res.scope,
+                "as_of": as_of_value,
+                "scope": csv_scope,
                 "field": field,
                 "company": "",
                 "ticker": "",
-                "agent": model if res.scope in {"agent", "component"} else "",
-                "affiliate": model if res.scope == "affiliate" else "",
+                "agent": model if csv_scope in {"agent", "component", "portfolio_fit"} else "",
+                "affiliate": model if csv_scope == "affiliate" else "",
                 "model_name": model,
-                "prior_weight": "",
+                "prior_weight": res.priors.get(model, ""),
                 "predictive_likelihood": res.likelihoods.get(model, ""),
                 "posterior_weight": weight,
-                "history_rows": res.history_rows.get(model, 0),
-                "history_used": res.history_used,
+                "history_rows": model_history_rows,
+                "history_used": model_history_rows > 0,
                 "pruned_by_occam_window": model in res.pruned,
             })
     return rows
