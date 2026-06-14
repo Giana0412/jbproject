@@ -2,14 +2,14 @@
   "agent": "liquidity",
   "intake": "liquidity_intake",
   "display_name": "Liquidity",
-  "status": "OK",
-  "created_at": "2026-06-12T18:26:42",
+  "status": "ERROR_NO_DAILY_DATA",
+  "created_at": "2026-06-14T21:11:34",
   "company_dir": "nepes",
   "company": "네패스",
   "field": "반도체",
   "ticker": "033640",
   "market": "KOSDAQ",
-  "collection_mode": "pykrx_krx",
+  "collection_mode": "yfinance",
   "data_ownership": [
     "일평균 거래대금 20/60/120일, 거래량, 회전율",
     "시가총액, 상장주식수, 변동성, MDD, 베타",
@@ -17,47 +17,24 @@
     "스프레드 대체지표((high-low)/close), Amihud, zero-return/zero-volume proxy"
   ],
   "normalized": {
-    "metrics": {
-      "daily_record_count": 1333,
-      "latest_trade_date": "2026-06-12",
-      "latest_close": 32650.0,
-      "latest_volume": 552824,
-      "latest_trading_value_krw": 18049703600.0,
-      "adv_20d_krw": 15908713377.5,
-      "adv_60d_krw": 13750812577.833334,
-      "adv_120d_krw": 8330874792.75,
-      "avg_volume_20d": 464256.2,
-      "avg_volume_60d": 473808.13333333336,
-      "volatility_20d": 1.105287870742816,
-      "volatility_60d": 1.1545507155674632,
-      "volatility_120d": 0.9861105889349135,
-      "mdd_1y": -0.8354188759278891,
-      "latest_market_cap_krw": 752882945300.0,
-      "latest_shares_outstanding": 23059202,
-      "turnover_20d": 0.02013322924184453,
-      "hlc_spread_proxy_20d": 0.11147185970718423,
-      "zero_return_ratio_20d": 0.0,
-      "zero_volume_ratio_20d": 0.0,
-      "amihud_20d": 0.003944711307696551,
-      "participation_rate": 0.05,
-      "position_capacity_20d_krw": 795435668.875,
-      "position_capacity_60d_krw": 687540628.8916668,
-      "capacity_to_market_cap": 0.0010565197071346118,
-      "beta_1y": 1.2491977921519712
-    },
+    "metrics": {},
     "data_quality": {
-      "daily_record_count": 1333,
-      "adv_available": true,
-      "beta_available": true,
-      "market_cap_available": true,
-      "finance_fallback_used": true,
-      "validation_issues_count": 0
+      "daily_record_count": 0,
+      "adv_available": false,
+      "beta_available": false,
+      "market_cap_available": false,
+      "finance_fallback_used": false,
+      "validation_issues_count": 3
     }
   },
-  "validation_issues": [],
+  "validation_issues": [
+    "pykrx not installed",
+    "yfinance failed: arg must be a list, tuple, 1-d array, or Series",
+    "liquidity daily data unavailable"
+  ],
   "upstream_jb_affiliate_router": {
     "status": "FOUND",
-    "path": "C:\\Agent_6.9\\data\\반도체\\네패스\\jb_affiliate_router\\jb_affiliate_routing_context.json",
+    "path": "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\jb_affiliate_router\\jb_affiliate_routing_context.json",
     "primary_role": null,
     "primary_affiliates": []
   },
@@ -79,10 +56,10 @@
   },
   "decision_label_scope": "liquidity_evidence_only__approval_labels_reserved_for_auditor_and_chair",
   "output_files": {
-    "manifest_json": "C:\\Agent_6.9\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_intake_manifest.json",
-    "raw_json": "C:\\Agent_6.9\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_raw.json",
-    "daily_ohlcv_csv": "C:\\Agent_6.9\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
-    "metrics_csv": "C:\\Agent_6.9\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_metrics.csv"
+    "manifest_json": "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_intake_manifest.json",
+    "raw_json": "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_raw.json",
+    "daily_ohlcv_csv": "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+    "metrics_csv": "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_metrics.csv"
   },
   "source_policy": {
     "primary_source": "KRX daily OHLCV and market cap via pykrx when available",

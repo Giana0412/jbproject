@@ -1,6 +1,6 @@
 # JB Affiliate Router 30 Universe Run Summary
 
-- generated_at: 2026-06-12T16:30:44
+- generated_at: 2026-06-14T21:09:52
 - total_companies: 30
 - failed_companies: 0
 - scope: 1. JB Affiliate Router only

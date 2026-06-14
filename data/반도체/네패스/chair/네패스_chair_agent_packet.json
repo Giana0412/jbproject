@@ -105,7 +105,7 @@
           {
             "agent": "liquidity",
             "agent_name": "Liquidity Agent(유동성)",
-            "summary": "네패스의 유동성·편입 가능 규모 분석 결과, 20일 평균 거래대금 159.09억 원, 60일 평균 거래대금 137.51억 원, 회전율 2.40%를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.2028입니다."
+            "summary": "네패스의 유동성·편입 가능 규모 분석 결과, 회전율 2.40%, Amihud 비유동성 0.00|수익률|/거래대금를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.3542입니다."
           },
           {
             "agent": "market",
@@ -196,7 +196,7 @@
       {
         "rank": 5,
         "title": "Liquidity Agent(유동성)",
-        "risk": "20일 평균 거래대금은 159.09억 원로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
+        "risk": "회전율은 2.40%로, 절대 수준뿐 아니라 전년 대비 변화와 동종업계 상대 수준을 함께 확인해야 합니다.",
         "source_agent": "liquidity",
         "severity": "medium",
         "review_impact": "조건부 검토, 보완자료 요청, 한도·만기·담보조건 설정에 영향을 줍니다.",
@@ -324,7 +324,7 @@
         ],
         "caution": "최종 실행은 보완자료와 hard-gate 확인 이후 결정해야 합니다.",
         "review_points": [
-          "네패스의 유동성·편입 가능 규모 분석 결과, 20일 평균 거래대금 159.09억 원, 60일 평균 거래대금 137.51억 원, 회전율 2.40%를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.2028입니다.",
+          "네패스의 유동성·편입 가능 규모 분석 결과, 회전율 2.40%, Amihud 비유동성 0.00|수익률|/거래대금를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.3542입니다.",
           "네패스의 밸류에이션·희석·회수 가능성 분석 결과, PER 5.00배, PBR 6.08배, EV/EBITDA 12.83배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.2031입니다.",
           "네패스의 시장성·업황·모멘텀 분석 결과, 1개월 수익률 10.30%, 3개월 수익률 91.50%, 6개월 수익률 85.72%를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.703입니다."
         ]
@@ -453,7 +453,7 @@
         ],
         "caution": "최종 실행은 보완자료와 hard-gate 확인 이후 결정해야 합니다.",
         "review_points": [
-          "네패스의 유동성·편입 가능 규모 분석 결과, 20일 평균 거래대금 159.09억 원, 60일 평균 거래대금 137.51억 원, 회전율 2.40%를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.2028입니다.",
+          "네패스의 유동성·편입 가능 규모 분석 결과, 회전율 2.40%, Amihud 비유동성 0.00|수익률|/거래대금를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.3542입니다.",
           "네패스의 밸류에이션·희석·회수 가능성 분석 결과, PER 5.00배, PBR 6.08배, EV/EBITDA 12.83배를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.2031입니다.",
           "네패스의 시장성·업황·모멘텀 분석 결과, 1개월 수익률 10.30%, 3개월 수익률 91.50%, 6개월 수익률 85.72%를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.703입니다."
         ]
@@ -511,8 +511,8 @@
         "agent": "liquidity",
         "agent_name": "Liquidity Agent(유동성)",
         "domain_label": "positive",
-        "domain_signal": 0.2,
-        "summary": "네패스의 유동성·편입 가능 규모 분석 결과, 20일 평균 거래대금 159.09억 원, 60일 평균 거래대금 137.51억 원, 회전율 2.40%를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.2028입니다."
+        "domain_signal": 0.35,
+        "summary": "네패스의 유동성·편입 가능 규모 분석 결과, 회전율 2.40%, Amihud 비유동성 0.00|수익률|/거래대금를 중심으로 실무 의미를 해석했습니다. 종합 라벨은 positive, 신호값은 0.3542입니다."
       },
       {
         "agent": "risk",
@@ -585,7 +585,7 @@
       {
         "group": "agent_signal",
         "name": "liquidity",
-        "weight": 0.2
+        "weight": 0.35
       },
       {
         "group": "agent_signal",
@@ -634,7 +634,11 @@
     "agent_count": 11,
     "auditor_packet_present": true
   },
-  "warnings": [],
+  "warnings": [
+    "Risk agent reports critical status (-0.65) requiring manual oversight.",
+    "Valuation agent reports inconsistent fair value range (upper < lower).",
+    "JB Business agent reports neutral status with multiple data gaps in follow-up requirements."
+  ],
   "errors": [],
   "chair_llm_trace": {
     "provider": "nvidia",

@@ -1,6 +1,6 @@
 # JB Affiliate Router
 
-- generated_at: 2026-06-12T16:30:44
+- generated_at: 2026-06-14T21:09:52
 - router_policy_version: jb_affiliate_router_v1.2_dma_connected
 - joint_review_required: True
 

@@ -1,15 +1,17 @@
 {
-  "primary_price_source": "yfinance_download",
+  "primary_price_source": "local_fallback:market_price_timeseries.csv",
   "benchmark_symbol": "^KQ11",
   "local_fallback_candidates": [
-    "C:\\Agent_6.9\\data\\반도체\\네패스\\market\\intake\\market_price_timeseries.csv",
-    "C:\\Agent_6.9\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
-    "C:\\Agent_6.9\\data\\반도체\\네패스\\finance\\네패스_주식.csv",
-    "C:\\Agent_6.9\\data\\반도체\\네패스\\finance\\intake\\네패스_주식.csv",
-    "C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv",
-    "C:\\Agent_6.9\\data\\반도체\\네패스\\valuation\\intake\\네패스_밸류에이션_시장.csv"
+    "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\market\\intake\\market_price_timeseries.csv",
+    "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\liquidity\\intake\\liquidity_daily_ohlcv.csv",
+    "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\finance\\네패스_주식.csv",
+    "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\finance\\intake\\네패스_주식.csv",
+    "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\valuation\\intake\\valuation_price_history.csv",
+    "C:\\Users\\admin\\Documents\\GitHub\\project\\team-a_v2\\team-a-v2\\data\\반도체\\네패스\\valuation\\intake\\네패스_밸류에이션_시장.csv"
   ],
-  "errors_or_warnings": [],
+  "errors_or_warnings": [
+    "yfinance failed: 'date'"
+  ],
   "data_ownership": [
     "주가 반응: 일별 OHLCV, 수익률, 누적수익률, 이동평균 괴리율",
     "시장 상대성과: KOSPI/KOSDAQ benchmark 대비 초과수익률, beta/correlation proxy",

@@ -123,7 +123,8 @@ SPECIALIST_INTAKE_STEPS: tuple[PipelineStep, ...] = (
         script="run_macro_intake_30.py",
         check_script="check_macro_intake_30.py",
         max_workers_kind="intake",
-        # macro_intake supports nargs="*" for --only, so a single value is safe.
+        # The runner supports --only, but the current checker validates the full universe.
+        check_supports_only=False,
     ),
     PipelineStep(
         phase="2a-specialist-intakes",
@@ -132,7 +133,8 @@ SPECIALIST_INTAKE_STEPS: tuple[PipelineStep, ...] = (
         check_script="check_risk_intake_30.py",
         max_workers_kind="intake",
         supports_skip_network=True,
-        # risk_intake accepts repeated --only; a single --only works.
+        # The runner accepts repeated --only; the current checker validates the full universe.
+        check_supports_only=False,
     ),
     PipelineStep(
         phase="2a-specialist-intakes",
@@ -168,6 +170,7 @@ SPECIALIST_INTAKE_STEPS: tuple[PipelineStep, ...] = (
         check_script="check_tech_intake_30.py",
         max_workers_kind="intake",
         supports_skip_network=True,
+        check_supports_only=False,
         check_extra_args=("--require-csv-source",),
     ),
 )
@@ -179,6 +182,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_finance_agent_30.py",
         check_script="check_finance_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest",),
     ),
     PipelineStep(
@@ -187,6 +191,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_valuation_agent_30.py",
         check_script="check_valuation_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-valuation-intake"),
     ),
     PipelineStep(
@@ -195,6 +200,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_liquidity_agent_30.py",
         check_script="check_liquidity_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-liquidity-intake"),
     ),
     PipelineStep(
@@ -203,6 +209,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_market_agent_30.py",
         check_script="check_market_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-market-intake"),
     ),
     PipelineStep(
@@ -211,6 +218,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_macro_agent_30.py",
         check_script="check_macro_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-macro-intake"),
     ),
     PipelineStep(
@@ -219,6 +227,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_risk_agent_30.py",
         check_script="check_risk_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-risk-intake"),
     ),
     PipelineStep(
@@ -227,6 +236,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_credit_collateral_agent_30.py",
         check_script="check_credit_collateral_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-credit-collateral-intake"),
     ),
     PipelineStep(
@@ -235,6 +245,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_customer_contract_agent_30.py",
         check_script="check_customer_contract_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-customer-contract-intake"),
     ),
     PipelineStep(
@@ -243,6 +254,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_facility_leasing_agent_30.py",
         check_script="check_facility_leasing_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-facility-leasing-intake"),
     ),
     PipelineStep(
@@ -251,6 +263,7 @@ SPECIALIST_AGENT_STEPS: tuple[PipelineStep, ...] = (
         script="run_tech_agent_30.py",
         check_script="check_tech_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         check_extra_args=("--require-input-manifest", "--require-tech-intake"),
     ),
 )
@@ -289,6 +302,7 @@ PIPELINE_STEPS: tuple[PipelineStep, ...] = (
         script="run_jb_business_agent_30.py",
         check_script="check_jb_business_agent_30.py",
         max_workers_kind="agent",
+        check_supports_only=False,
         # Compact JB Business runner does not expose --strict.
         # Strict bridge validation belongs in the checker/Auditor stage, not in this runner CLI.
         run_extra_args=(),
@@ -575,6 +589,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--agent-only", action="store_true", help="Shortcut: reuse existing Intake and run only 3a specialist agents through 3b JB Business Agent and 3c post-Agent DMA prep.")
     parser.add_argument("--with-auditor", action="store_true", help="Extend the selected range through 4-first-auditor after post-Agent DMA prep.")
     parser.add_argument("--with-chair", action="store_true", help="Extend the selected range through 5-chair. This includes First Auditor before Chair.")
+    parser.add_argument("--post-agent-audit-warn-only", action="store_true", help="Do not fail 3c post-Agent DMA prep when compact output audit reports non-fatal quality issues.")
     parser.add_argument("--compact-agent-output", action="store_true", default=os.getenv("JB_AGENT_COMPACT_OUTPUT_ONLY", "1") == "1", help="Set JB_AGENT_COMPACT_OUTPUT_ONLY=1 for compact one-file Agent output mode.")
     parser.add_argument("--start-at", default=os.getenv("JB_PIPELINE_START_AT", "0"), help=f"Start phase. Available: {', '.join(PHASE_ORDER)}")
     parser.add_argument("--end-at", default="3c", help=f"End phase. Available: {', '.join(PHASE_ORDER)}")
@@ -683,6 +698,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             skip_network=args.skip_network,
             is_check=False,
         )
+        if step.name == "post_agent_dma_prep" and args.post_agent_audit_warn_only:
+            run_args.append("--audit-warn-only")
         cmd = [sys.executable, str(run_path), *run_args]
         t0 = time.perf_counter()
         rc = _run_subprocess(cmd, args.dry_run)

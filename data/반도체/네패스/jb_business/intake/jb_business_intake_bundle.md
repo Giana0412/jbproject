@@ -4,7 +4,7 @@
 - company_dir: nepes
 - company: 네패스
 - field: 반도체
-- created_at: 2026-06-12T19:35:31
+- created_at: 2026-06-14T21:12:24
 
 ## Upstream Readiness
 - deal_role_found: True
@@ -20,11 +20,11 @@
 - group_strategy_target_reference_loaded: True
 
 ## Located Upstream Files
-- deal_role_policy_context_json: C:\Agent_6.9\data\반도체\네패스\deal_role\deal_role_policy_context.json
-- jb_affiliate_routing_context_json: C:\Agent_6.9\data\반도체\네패스\jb_affiliate_router\jb_affiliate_routing_context.json
-- law_api_results_json: C:\Agent_6.9\data\반도체\네패스\jb_business\law_api_results.json
-- financial_statistics_results_json: C:\Agent_6.9\data\반도체\네패스\jb_business\financial_statistics_results.json
-- group_strategy_results_json: C:\Agent_6.9\data\반도체\네패스\jb_business\group_strategy_results.json
+- deal_role_policy_context_json: C:\Users\admin\Documents\GitHub\project\team-a_v2\team-a-v2\data\반도체\네패스\deal_role\deal_role_policy_context.json
+- jb_affiliate_routing_context_json: C:\Users\admin\Documents\GitHub\project\team-a_v2\team-a-v2\data\반도체\네패스\jb_affiliate_router\jb_affiliate_routing_context.json
+- law_api_results_json: C:\Users\admin\Documents\GitHub\project\team-a_v2\team-a-v2\data\반도체\네패스\jb_business\law_api_results.json
+- financial_statistics_results_json: C:\Users\admin\Documents\GitHub\project\team-a_v2\team-a-v2\data\반도체\네패스\jb_business\financial_statistics_results.json
+- group_strategy_results_json: C:\Users\admin\Documents\GitHub\project\team-a_v2\team-a-v2\data\반도체\네패스\jb_business\group_strategy_results.json
 
 ## Specialist Agent Hints
 - finance: found

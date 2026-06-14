@@ -1,6 +1,6 @@
 # Deal Role & Business Opportunity Lens
 
-- generated_at: 2026-06-12T16:30:41
+- generated_at: 2026-06-14T21:09:52
 - primary_role: R1_BANK_CREDIT_SCREENING
 - secondary_roles: R5_CUSTOMER_CONTRACT_SUPPLY_CHAIN_FINANCE, R6_GROUP_STRATEGIC_ALLOCATION
 - role_confidence: 0.81

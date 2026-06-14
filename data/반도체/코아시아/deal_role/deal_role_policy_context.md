@@ -1,6 +1,6 @@
 # Deal Role & Business Opportunity Lens
 
-- generated_at: 2026-06-12T16:30:41
+- generated_at: 2026-06-14T21:09:52
 - primary_role: R4_VENTURE_STRATEGIC_INVESTMENT
 - secondary_roles: 
 - role_confidence: 0.86

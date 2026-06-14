@@ -4,7 +4,7 @@
 - intake_version: risk_intake_v1.20_internal_control_no_weakness_guard
 - company_dir: nepes
 - stock_code: 033640
-- collection_window: 20210101 ~ 20260612
+- collection_window: 20210101 ~ 20260614
 - domain_label_preview: caution
 - domain_signal_preview: -0.65
 
