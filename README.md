@@ -1,3 +1,28 @@
+# JB Future Deal Screening AI
+
+**Multi-agent LLM system that screens listed deep-tech companies for JB Financial Group's affiliates** — bank lending, capital/leasing, asset management, venture investment and the holding company. Built for the JB Financial Group competition, extending a multi-agent project I led as Team Lead in the Multicampus finance bootcamp (2026).
+
+**Pipeline**
+
+```
+Deal Role Lens → Affiliate Router → 11 Data Intakes → 11 Specialist Agents
+   → First Auditor (4-step validation, Dynamic Model Averaging) → Chair → Next-Best-Action / Monitoring
+```
+
+- **Deal Role Lens** classifies each case first (corporate loan, equipment leasing, portfolio inclusion, venture investment, receivables / supply-chain finance, group allocation) and routes it to the relevant affiliate's perspective
+- **Specialist agents** each analyse one domain only and return a domain signal — they never approve or reject. Every number carries value, unit, period, formula and source; missing data is flagged and turned into follow-up requests instead of a higher score
+- **Auditor + DMA** re-weights the agents dynamically by data quality and affiliate objective
+- **Chair** produces a readable opinion: approve / conditional / hold / request more / reject, with key evidence, risks and a due-diligence checklist
+- Output: a 30-company screening dashboard, per-company reports, and affiliate-level recommendations with legal / internal-control references
+
+**My role:** PM in a team of four. Built the credit, facility, customer and liquidity agents and the DMA-based evaluation (redefined F1 scoring, DMA extension).
+
+**Stack:** Python · Gemini API · DART / NTIS data · Google Sheets history store · dashboard
+
+---
+
+> Full documentation below is in Korean. / 아래는 전체 실행 안내(한국어)입니다.
+
 # JB Future Deal Screening AI : JB 금융그룹의 DMA 기반 딥테크 기업 투자/여신 심사 지원 멀티에이전트
 
 ## 1. Overview
